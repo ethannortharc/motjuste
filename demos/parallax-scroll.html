@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltbrush Canyon in three cuts</title>
+<style id="core">
+.parallax-scroll {
+  --width: min(432px, 90vw);  /* window width; height follows at 4:5 */
+  --step: 5%;                 /* travel of a layer with --depth: 1 */
+  --sky: linear-gradient(#75608f, #c58692 38%, #f3b582 62%);
+  --sun: #ffe3b3;
+  --paper: #f6e8df;           /* copy panel */
+  --ink: #2e1836;
+  box-sizing: border-box;
+  width: var(--width);
+  height: calc(var(--width) * 1.25);
+  overflow: hidden auto;
+  border-radius: 6px;
+  color: var(--ink);
+  font: 1rem/1.6 "Gill Sans", "Gill Sans Nova", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+.parallax-scroll:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+/* The view stays put while the page scrolls over it.
+   Keep overflow: clip; "hidden" would capture the scroll timeline. */
+.parallax-scroll__view {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow: clip;
+  background: radial-gradient(circle at 63% 31%, var(--sun) 0 9%, #0000 9.4%), var(--sky);
+}
+/* Set --depth on each layer: 1 is far and slow, 3 is near and fast */
+.parallax-scroll__layer {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 132%;               /* spare art below, so no gap opens */
+  will-change: transform;
+  animation: parallax-scroll 12s linear infinite alternate; /* no scroll timelines: slow drift */
+}
+@supports (animation-timeline: scroll()) {
+  .parallax-scroll__layer {
+    animation: parallax-scroll linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes parallax-scroll {
+  to { transform: translateY(calc(var(--step) * var(--depth, 1) * -1)); }
+}
+/* Copy scrolls at normal speed, never shifted */
+.parallax-scroll__copy {
+  position: relative;
+  margin-top: -4rem;
+  padding: 1.1rem 1.6rem 4rem;
+  background: var(--paper);
+}
+.parallax-scroll__copy h2 { margin: 0 0 .5rem; font-size: 1.5rem; line-height: 1.2; }
+.parallax-scroll__copy p { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .parallax-scroll__layer { animation: none; }
+}
+</style>
+<style id="scene">
+body {
+  --bg: #ddcfdc; --plum: #2e1836; --rust: #c2552d;
+  margin: 0; min-height: 100vh; box-sizing: border-box; padding: 24px 50px;
+  display: grid; place-items: center;
+  background: var(--bg); color: var(--plum);
+  font-family: "Gill Sans", "Gill Sans Nova", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+.board {
+  width: min(1280px, 100%);
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  gap: 26px 76px; align-items: center;
+  timeline-scope: --canyon;
+}
+header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+h1 { margin: 0; font-size: 2.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.015em; }
+header p { margin: 0; font-size: 1.125rem; }
+.window { position: relative; }
+.window .parallax-scroll { --step: 4%; scroll-timeline: --canyon block; scrollbar-width: none; }
+.window .parallax-scroll::-webkit-scrollbar { display: none; }
+/* keeps the scroll range steady while the panel drifts */
+.window .parallax-scroll::after { content: ""; display: block; height: 1px; margin-top: -1px; }
+.window .parallax-scroll__copy { box-shadow: 0 110px 0 var(--paper); }
+.gauge { position: absolute; inset: 0 -28px 0 auto; width: 14px; border-radius: 7px; background: #2e183626; }
+.gauge::before, .thumb { content: ""; position: absolute; inset: 0 0 auto; height: 40%; border-radius: 7px; box-sizing: border-box; }
+.gauge::before { border: 2px dashed #2e183699; }
+.thumb { background: var(--rust); }
+.cuts { display: block; width: 100%; max-height: 78vh; }
+.cuts text { font-size: 19px; fill: var(--plum); }
+.cuts .rate { font-size: 25px; font-weight: 700; text-anchor: middle; }
+.ghost { fill: none; stroke: var(--plum); stroke-width: 2; stroke-dasharray: 3 7; opacity: .6; }
+.glass { fill: #fff; fill-opacity: .3; stroke: var(--plum); stroke-width: 2.5; }
+.tick { stroke: var(--rust); stroke-width: 8; stroke-linecap: round; }
+.pill { stroke: #f6e8df; stroke-width: 40; stroke-linecap: round; }
+.arrow { fill: none; stroke: var(--plum); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Idle drift stands in for a hand on the wheel; real scrolling adds to it */
+.parallax-scroll__layer { --move: calc(var(--step) * var(--depth) * -1); }
+.parallax-scroll__copy { --move: calc(var(--width) * -.23); }
+.plane { --move: calc(var(--depth) * -37px); }
+.thumb { --move: 75%; }
+.board :is(.parallax-scroll__layer, .parallax-scroll__copy, .plane, .thumb) {
+  animation: drift 9s -5s linear infinite alternate;
+}
+@supports (animation-timeline: scroll()) {
+  .board :is(.parallax-scroll__layer, .plane, .thumb) {
+    animation: drift 9s -5s linear infinite alternate, scrub linear both;
+    animation-timeline: auto, --canyon;
+  }
+  .board:has(.parallax-scroll:is(:hover, :focus-visible)) :is(.parallax-scroll__layer, .parallax-scroll__copy, .plane, .thumb) {
+    animation-play-state: paused, running;
+  }
+}
+@keyframes drift { 0%, 5% { translate: 0 0; } 95%, 100% { translate: 0 var(--move); } }
+@keyframes scrub { to { transform: translateY(var(--move)); } }
+
+@media (max-width: 900px) {
+  body { padding: 16px 20px; }
+  .board { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  header { display: block; }
+  h1 { font-size: 1.4rem; }
+  header p { font-size: .9rem; }
+  .window { justify-self: start; }
+  .window .parallax-scroll { --width: 280px; font-size: .875rem; line-height: 1.45; }
+  .cuts text, .cuts .rate { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board :is(.parallax-scroll__layer, .parallax-scroll__copy, .plane, .thumb) { animation: none; }
+  .board :is(.parallax-scroll__layer, .plane, .thumb) { translate: 0 var(--move); }
+}
+</style>
+</head>
+<body>
+<main class="board">
+  <header><h1>Saltbrush Canyon in three cuts</h1><p>Scroll inside the picture</p></header>
+
+  <div class="window">
+<!-- use:start -->
+<div class="parallax-scroll" tabindex="0" role="region" aria-label="Canyon trail notes">
+  <div class="parallax-scroll__view" aria-hidden="true">
+    <svg class="parallax-scroll__layer" style="--depth:1" viewBox="0 0 400 660" preserveAspectRatio="xMidYMin slice">
+      <linearGradient id="canyon-haze" x2="0" y2="1"><stop stop-color="#8f6a94"/><stop offset=".6" stop-color="#cf938f"/></linearGradient>
+      <g id="canyon-far">
+        <path fill="url(#canyon-haze)" d="M0 262h34l10-44h62l8 30h26l10 14h40l14-78h78l6 22h22l12 48h30l8-30h40v436H0z"/>
+        <path fill="#5f4574" opacity=".4" d="M256 184h26l6 22h22l12 48h-52zM90 218h16l8 30h26l10 14h-52z"/>
+      </g>
+    </svg>
+    <svg class="parallax-scroll__layer" style="--depth:2" viewBox="0 0 400 660" preserveAspectRatio="xMidYMin slice">
+      <linearGradient id="canyon-rust" x2="0" y2="1"><stop stop-color="#d4652f"/><stop offset=".6" stop-color="#8f3828"/></linearGradient>
+      <g id="canyon-mid">
+        <path fill="url(#canyon-rust)" d="M0 292h46l8 26h28l6 44 24 14 10 40 50 22 64 4 30-20 8-52h16l6-58h38l6 20h60v328H0z"/>
+        <path fill="none" stroke="#f0945a" stroke-width="5" opacity=".6" d="M0 330h66M0 346h50M0 384h84M296 336h26M294 352h20M278 392h44"/>
+        <path fill="#5c2230" opacity=".45" d="M34 292h12l8 26h28l6 44 24 14 10 40 50 22h-62l-44-58zM320 312h14l6 20h60v140h-66z"/>
+      </g>
+    </svg>
+    <svg class="parallax-scroll__layer" style="--depth:3" viewBox="0 0 400 660" preserveAspectRatio="xMidYMin slice">
+      <g id="canyon-near" fill="none" stroke="#2e1836" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#2e1836" stroke="none" d="M0 446q60-22 130-8t140 6 130-14v230H0zM186 446l-18-36 22 24 4-44 10 42 24-30-10 44z"/>
+        <path stroke-width="28" d="M86 470V256"/>
+        <path stroke-width="18" d="M86 384H48v-66M86 352h38v-58"/>
+        <path stroke-width="15" d="M334 460V330M334 412h-25v-36M334 394h24v-38"/>
+        <path stroke="#7d4a78" stroke-width="2.5" d="M80 440V262M89 440V256M46 370v-50M122 338v-42M332 430v-98"/>
+      </g>
+    </svg>
+  </div>
+  <article class="parallax-scroll__copy">
+    <h2>The noon ledge</h2>
+    <p>The trail drops off the rim and follows a dry wash for two miles. Carry water. The cacti crowd close here, the red shoulders stand a little behind, and the violet mesas hardly seem to come nearer at all.</p>
+  </article>
+</div>
+<!-- use:end -->
+    <div class="gauge" aria-hidden="true"><div class="thumb"></div></div>
+  </div>
+
+  <svg class="cuts" viewBox="0 0 730 644" role="img" aria-label="The canyon as three tilted glass sheets: mesas rise a little, rocks twice as far, cacti three times as far">
+    <clipPath id="pane"><path d="M0 0H400V500H0z"/></clipPath>
+    <g class="ghost">
+      <path d="M312 78 708 190M312 408 708 520"/>
+      <path d="M64 158 312 78V408L64 488zM262 214 510 134V464L262 544zM460 270 708 190V520L460 600z"/>
+    </g>
+    <g>
+      <path class="pill" d="M42 184V112"/><path class="arrow" d="M42 158V111m-12 13 12-13 12 13"/>
+      <text class="rate" x="42" y="192">1×</text>
+      <g transform="matrix(.62 -.2 0 .66 64 158)"><g class="plane" style="--depth:1">
+        <path class="glass" d="M0 0H400V500H0z"/><g clip-path="url(#pane)"><use href="#canyon-far"/></g><path class="tick" d="M-46 0H0"/>
+      </g></g>
+      <text x="68" y="532">Far mesas</text>
+    </g>
+    <g>
+      <path class="pill" d="M240 240V119"/><path class="arrow" d="M240 214V118m-12 13 12-13 12 13"/>
+      <text class="rate" x="240" y="248">2×</text>
+      <g transform="matrix(.62 -.2 0 .66 262 214)"><g class="plane" style="--depth:2">
+        <path class="glass" d="M0 0H400V500H0z"/><g clip-path="url(#pane)"><use href="#canyon-mid"/></g><path class="tick" d="M-46 0H0"/>
+      </g></g>
+      <text x="266" y="584">Middle rocks</text>
+    </g>
+    <g>
+      <path class="pill" d="M438 296V126"/><path class="arrow" d="M438 270V125m-12 13 12-13 12 13"/>
+      <text class="rate" x="438" y="304">3×</text>
+      <g transform="matrix(.62 -.2 0 .66 460 270)"><g class="plane" style="--depth:3">
+        <path class="glass" d="M0 0H400V500H0z"/><g clip-path="url(#pane)"><use href="#canyon-near"/></g><path class="tick" d="M-46 0H0"/>
+      </g></g>
+      <text x="464" y="634">Near cacti</text>
+    </g>
+  </svg>
+</main>
+</body>
+</html>

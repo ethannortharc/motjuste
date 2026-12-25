@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest book of the ferry Marrowby</title>
+<style id="scene">
+:root{--mist:#b9d5d8;--paper:#fbfdfb;--ink:#10263b;--sun:#ffd23f;--buoy:#de3f22;--dim:#87a3b7}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mist)}
+body{
+  min-height:100vh;color:var(--ink);background:var(--mist);
+  font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  display:grid;grid-template-columns:48px minmax(0,1fr) 104px 33vw;
+  grid-template-rows:48px 30fr 38fr 32fr 48px;
+}
+.tag{font-size:clamp(14px,1.25vw,20px);font-weight:600;line-height:1.3}
+.sheet{grid-column:2;background:var(--paper);padding:20px 36px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.sheet .tag{color:#4a6377}
+.task{grid-row:2}
+.task p+p{font-size:clamp(30px,3.4vw,60px);font-weight:700;line-height:1.12;letter-spacing:-.015em}
+.note{grid-row:4}
+.note p+p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:clamp(25px,2.7vw,48px);line-height:1.22}
+
+/* the place where samples would sit: cut out of the sheet */
+.hole{grid-column:2;grid-row:3;border-left:24px solid var(--paper);padding:16px 0 16px 30px;display:flex;align-items:center;gap:20px}
+.ring{flex:none;width:clamp(110px,11.6vw,210px);height:auto;display:block}
+.ring ellipse{fill:none;stroke:var(--buoy);stroke-width:42}
+.ring ellipse+ellipse{stroke:var(--paper);stroke-dasharray:5 20;stroke-dashoffset:-10}
+.hole b{font-size:clamp(34px,4vw,72px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.slots{flex:1;min-width:0;list-style:none;padding:0;display:grid;gap:12px;margin-left:8px}
+.slots li{height:48px;border:2px dashed #6f949d;display:flex;justify-content:flex-end;align-items:center;padding-right:10px}
+.slots li::after{content:"";width:32%;height:22px;border:2px dashed #6f949d}
+
+/* one trip */
+.go{grid-column:3;grid-row:4;align-self:center;position:relative;padding:0 6px 0 8px}
+.go .tag{position:absolute;left:0;right:6px;bottom:20px;text-align:center;white-space:nowrap}
+.line{position:relative;height:3px;background:var(--ink);margin-right:10px}
+.line::after{content:"";position:absolute;right:-11px;top:-8px;width:16px;height:19px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.line i{position:absolute;z-index:1;width:17px;height:17px;border-radius:50%;background:var(--buoy);left:36%;top:-7px;animation:trip 8s linear infinite}
+
+.model{grid-column:4;grid-row:1/-1;background:var(--ink);color:#fff;padding:60px 0 48px 40px;display:flex;flex-direction:column;overflow:hidden}
+.model>.tag{font-size:clamp(17px,1.65vw,28px);padding-right:32px}
+.words{color:var(--dim);font-size:clamp(15px,1.6vw,28px);line-height:1.62;margin:16px 36px 24px 0}
+.words em{font-style:normal;font-weight:700;color:var(--sun);animation:lit 8s ease-in-out infinite}
+.words em:nth-of-type(2){animation-delay:.25s}
+.words em:nth-of-type(3){animation-delay:.5s}
+.words em:nth-of-type(4){animation-delay:.75s}
+.words em:nth-of-type(5){animation-delay:1s}
+.answer{margin-top:auto;min-height:28vh;background:var(--sun);color:var(--ink);padding:18px 24px 18px 28px;display:flex;flex-direction:column;justify-content:center;animation:out 8s ease-in-out infinite}
+.answer strong{font-size:clamp(66px,7.7vw,140px);font-weight:800;line-height:1.05;letter-spacing:-.035em}
+
+@keyframes trip{
+  0%{left:0;opacity:0}
+  5%{left:0;opacity:1}
+  28%{left:calc(100% - 12px);opacity:1}
+  32%,100%{left:calc(100% - 12px);opacity:0}
+}
+@keyframes drop{
+  0%{top:0;opacity:0}
+  5%{top:0;opacity:1}
+  28%{top:calc(100% - 12px);opacity:1}
+  32%,100%{top:calc(100% - 12px);opacity:0}
+}
+@keyframes lit{
+  0%,30%,62%,100%{box-shadow:0 3px 0 transparent}
+  38%,54%{box-shadow:0 3px 0 var(--sun)}
+}
+@keyframes out{
+  0%,46%{transform:translateX(0)}
+  50%{transform:translateX(14px)}
+  58%,100%{transform:translateX(0)}
+}
+
+@media (max-width:979px){
+  body{display:flex;flex-direction:column}
+  .sheet,.hole{margin:0 16px}
+  .sheet{padding:14px 18px;gap:5px}
+  .task{margin-top:16px}
+  .task p+p{font-size:clamp(23px,6.2vw,40px)}
+  .note p+p{font-size:clamp(20px,5.3vw,34px)}
+  .hole{border-left-width:12px;padding:12px 0 12px 14px;gap:12px}
+  .ring{width:76px}
+  .hole b{font-size:clamp(31px,8.4vw,54px)}
+  .slots{gap:7px;margin-left:2px}
+  .slots li{height:26px;padding-right:5px}
+  .slots li::after{height:12px}
+  .go{align-self:center;padding:0;height:50px}
+  .go .tag{left:20px;right:auto;bottom:16px}
+  .line{width:3px;height:40px;margin:0}
+  .line::after{right:auto;left:-8px;top:auto;bottom:-9px;width:19px;height:16px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .line i{left:-7px;top:30%;animation-name:drop}
+  .model{flex:1;padding:18px 0 18px 22px}
+  .words{font-size:clamp(14px,3.9vw,22px);line-height:1.55;margin:8px 18px 14px 0}
+  .answer{min-height:0;padding:10px 20px 12px}
+  .answer strong{font-size:clamp(58px,16vw,110px);line-height:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .line i,.words em,.answer{animation:none}
+}
+</style>
+</head>
+<body>
+<section class="sheet task">
+  <p class="tag">Instruction</p>
+  <p>Sort this guest note as praise, complaint or mixed.</p>
+</section>
+
+<section class="hole">
+  <svg class="ring" viewBox="0 0 150 200" role="img" aria-label="0">
+    <ellipse cx="75" cy="100" rx="52" ry="77"/>
+    <ellipse cx="75" cy="100" rx="52" ry="77" pathLength="100"/>
+  </svg>
+  <b>examples</b>
+  <ul class="slots" aria-hidden="true"><li></li><li></li><li></li></ul>
+</section>
+
+<section class="sheet note">
+  <p class="tag">Input, from the ferry’s guest book</p>
+  <p>“The soup was cold, but the captain let my daughter ring the bell.”</p>
+</section>
+
+<div class="go">
+  <p class="tag">sent once</p>
+  <div class="line"><i></i></div>
+</div>
+
+<section class="model">
+  <p class="tag">The model learned this long before you asked</p>
+  <p class="words">thanks lukewarm delighted refund <em>cold</em> charming late kind rude smooth lovely <em>complaint</em> noisy helpful stale broken cheerful slow <em>but</em> damp gentle bland superb crowded spotless <em>praise</em> sorry glad soggy welcome missed patient dull <em>mixed</em> grand tired warm</p>
+  <div class="answer">
+    <span class="tag">Answer, first try</span>
+    <strong>Mixed</strong>
+  </div>
+</section>
+</body>
+</html>

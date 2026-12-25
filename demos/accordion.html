@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orrin Bay Aquarium: visitor questions</title>
+<style id="core">
+.accordion {
+  --accordion-bg: #082344;         /* behind the closed rows */
+  --accordion-ink: #e4f2f6;        /* closed row text */
+  --accordion-line: #3a6b95;       /* dividers */
+  --accordion-icon: #ffb547;       /* plus sign */
+  --accordion-hover: #ffffff14;    /* closed row under the pointer */
+  --accordion-open-bg: #dcf0f4;    /* open row and its content */
+  --accordion-open-ink: #06203f;   /* text and minus sign when open */
+  --accordion-type: clamp(1.15rem, .95rem + .8vw, 1.6rem); /* heading size */
+  --accordion-pad: clamp(1rem, 2.2vw, 1.75rem);            /* side padding */
+  --accordion-speed: .35s;         /* open and close */
+  background: var(--accordion-bg);
+  color: var(--accordion-ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  border-bottom: 2px solid var(--accordion-line);
+  interpolate-size: allow-keywords;
+}
+.accordion__item { border-top: 2px solid var(--accordion-line); }
+.accordion__item[open] { background: var(--accordion-open-bg); color: var(--accordion-open-ink); }
+
+.accordion__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8em var(--accordion-pad);
+  font-size: var(--accordion-type);
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.accordion__head::-webkit-details-marker { display: none; }
+.accordion__item:not([open]) > .accordion__head:hover { background: var(--accordion-hover); }
+.accordion__head:focus-visible { outline: 3px solid var(--accordion-icon); outline-offset: -5px; }
+
+/* two bars make the plus; the upright one shrinks away to leave a minus */
+.accordion__head::after {
+  content: "";
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--accordion-icon);
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 3px no-repeat,
+    linear-gradient(currentColor 0 0) center / 3px 100% no-repeat;
+}
+[open] > .accordion__head::after { color: inherit; background-size: 100% 3px, 3px 0; }
+
+.accordion__panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 0 var(--accordion-pad);
+  font-size: clamp(1rem, .9rem + .4vw, 1.25rem);
+  line-height: 1.5;
+}
+.accordion__panel p { flex: 0 1 34em; margin: 0; padding-bottom: 1.4em; }
+.accordion__art { display: block; width: clamp(210px, 23vw, 290px); margin: 0 0 0 auto; align-self: end; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion__item, .accordion__head::after { transition: var(--accordion-speed) ease; }
+  .accordion__item::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height var(--accordion-speed) ease, content-visibility var(--accordion-speed) allow-discrete;
+  }
+  .accordion__item[open]::details-content { height: auto; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#0e3d6b, #082344 45%, #051830) fixed;
+  color: #e4f2f6;
+  font-family: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+/* daylight falling through the water */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(112deg, #0000 46%, #7cc4e824 46% 55%, #0000 55% 60%, #7cc4e81a 60% 64%, #0000 64% 73%, #7cc4e824 73% 88%, #0000 88%);
+  -webkit-mask: linear-gradient(#000, #0000 60%);
+  mask: linear-gradient(#000, #0000 60%);
+}
+.page { max-width: 1240px; margin: auto; padding: clamp(22px, 3.1vw, 40px) clamp(20px, 4vw, 52px) 32px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 17px; line-height: 1.45; }
+.bar p { margin: 0; }
+.bar b { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.bar svg { width: 32px; fill: #ffb547; }
+.bar p { color: #b4d3e2; }
+h1 {
+  margin: clamp(24px, 3.2vw, 42px) 0 clamp(22px, 2.6vw, 34px);
+  font-size: clamp(36px, 4.8vw, 62px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.page .accordion { --accordion-bg: transparent; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="bar">
+    <b><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M0 9C7-2 18-1 24 7l8-6v16l-8-6C18 19 7 20 0 9Z"/><circle cx="7.500" cy="7.500" r="1.700" fill="#0e3d6b"/></svg>Orrin Bay Aquarium</b>
+    <p>Open daily 9:30 to 18:00, last entry 17:00</p>
+  </header>
+  <h1>Questions before you visit</h1>
+
+<!-- use:start -->
+<div class="accordion">
+  <details class="accordion__item" name="visit">
+    <summary class="accordion__head">Do I need to book ahead?</summary>
+    <div class="accordion__panel"><p>Only for weekends and school holidays. On any other day, walk up to the harbour door and pay there.</p></div>
+  </details>
+  <details class="accordion__item" name="visit" open>
+    <summary class="accordion__head">When are the penguins fed?</summary>
+    <div class="accordion__panel">
+      <p><strong>Every day at 11:00 and 15:30.</strong> Meet at the Cold Shore pool on the lower level. Come ten minutes early for a place by the glass, and stay on afterwards to ask the keepers anything.</p>
+      <svg class="accordion__art" viewBox="20 8 300 178" role="img" aria-label="Three penguins in a queue, the first holding a fish">
+        <path fill="#4a8db5" d="M40 11c11 11 11 29 1 40l8 11H33l6-11C29 40 29 22 40 11Z"/>
+        <g id="accordion-penguin">
+          <path fill="#f58a1f" d="M62 186c4-10 21-11 29 0Zm33 0c4-10 21-11 29 0ZM64 34C50 34 38 32 26 26c8 12 22 20 38 21Z"/>
+          <path fill="#0a2a4d" d="M60 44c0-18 14-26 28-24 16 2 22 16 22 30 2 16 22 36 24 70 1 26-6 42 6 60-16 0-24-1-32-1H78c-20-9-28-33-26-59 2-26 16-42 14-60-4-4-6-10-6-16Z"/>
+          <path fill="#fff" d="M66 62c12 4 24 14 30 34 8 28 4 62-8 83H78c-20-9-28-33-26-59 2-26 16-40 14-58Z"/>
+          <path fill="#ffb547" d="M91 35c13 3 15 20 1 29 3-9 1-15-4-20Z"/>
+          <path fill="#2b628f" d="M104 82c17 14 25 44 19 71-12-12-22-35-23-57Z"/>
+          <circle cx="76" cy="36" r="4.500" fill="#fff"/><circle cx="75" cy="36" r="2.300" fill="#0a2a4d"/>
+        </g>
+        <use href="#accordion-penguin" x="95"/>
+        <use href="#accordion-penguin" transform="translate(215 55.800) scale(.7)"/>
+      </svg>
+    </div>
+  </details>
+  <details class="accordion__item" name="visit">
+    <summary class="accordion__head">Can I bring a pushchair?</summary>
+    <div class="accordion__panel"><p>Yes. Every gallery is step-free, and the lift beside the kelp tank reaches all three levels.</p></div>
+  </details>
+  <details class="accordion__item" name="visit">
+    <summary class="accordion__head">Where can we eat lunch?</summary>
+    <div class="accordion__panel"><p>Bring your own to the long tables on the harbour deck, or try the soup counter by the ray pool. Please keep food out of the galleries.</p></div>
+  </details>
+  <details class="accordion__item" name="visit">
+    <summary class="accordion__head">How long does a visit take?</summary>
+    <div class="accordion__panel"><p>Most people stay about two hours. Your ticket lasts all day, so you can go out and come back in.</p></div>
+  </details>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

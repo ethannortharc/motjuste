@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two seats on the Friday ferry</title>
+<style id="scene">
+:root{--ink:#10354a;--mist:#cfdfe0;--red:#c9301f;--green:#1c7549;--sun:#f5b719}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--mist)}
+body{min-height:100vh;font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh}
+.tall{display:none;width:100%;max-width:520px;height:auto;margin:0 auto}
+text{fill:var(--ink);font-size:20px}
+.frame{fill:none;stroke:var(--red);stroke-width:6}
+.panel{fill:#fff}
+.panel.two{fill:#edf4f4}
+.real{fill:var(--ink)}
+.mock{fill:url(#hatch);stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6}
+.wire{fill:none;stroke:var(--ink);stroke-width:3}
+.wire.a{marker-end:url(#head)}
+.code{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+.h{font-weight:700;font-size:23px}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.on{fill:#fff;font-weight:700}
+.sub{fill:var(--sun)}
+.red{fill:var(--red);font-weight:700}
+.green{fill:var(--green);font-weight:700}
+.name{font-weight:700;font-size:19px;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.dot{fill:var(--sun);stroke:var(--ink);stroke-width:3;animation:go 10s linear infinite both}
+.ring{fill:none;stroke:var(--sun);stroke-width:6;animation:drop 10s ease-in-out 6.6s infinite both}
+.tick{transform-box:fill-box;transform-origin:center;animation:beat 10s ease-out infinite both}
+.t1{animation-delay:0s}.t2{animation-delay:2.2s}.t3{animation-delay:4.4s}
+@keyframes go{
+ 0%{transform:translateX(0);opacity:0}
+ 2%{opacity:1}
+ 18%{transform:translateX(var(--d));opacity:1}
+ 22%,100%{transform:translateX(var(--d));opacity:0}
+}
+@keyframes drop{
+ 0%{transform:translateY(0);opacity:0}
+ 4%{opacity:1}
+ 20%{transform:translateY(var(--d));opacity:1}
+ 27%,100%{transform:translateY(var(--d));opacity:0}
+}
+@keyframes beat{
+ 0%,17%{transform:scale(1)}
+ 20%{transform:scale(1.35)}
+ 27%,100%{transform:scale(1)}
+}
+.tall text{font-size:14.5px}
+.tall .h{font-size:16.5px}
+.tall .code{font-size:13px}
+.tall .name{font-size:15px;stroke-width:5px}
+.tall .big{font-size:20px}
+.tall .frame{stroke-width:4}
+.tall .wire,.tall .mock,.tall .dot{stroke-width:2.5}
+.wide .big{font-size:38px}
+.wide .story{font-size:27px}
+.wide .mid{font-size:23px}
+@media (max-width:880px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){
+ .dot,.ring,.tick{animation:none}
+ .dot{transform:translateX(calc(var(--d)*.6))}
+ .ring{opacity:0}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+   <rect width="9" height="9" fill="#fff"/><rect width="2" height="9" fill="#bcd0d3"/>
+  </pattern>
+  <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#10354a"/></marker>
+  <g id="ok"><circle r="13" fill="#1c7549"/><path d="M-6 0-1.5 5 6.5-5" fill="none" stroke="#fff" stroke-width="3.2"/></g>
+  <g id="no"><circle r="13" fill="#c9301f"/><path d="M-5-5 5 5M5-5-5 5" stroke="#fff" stroke-width="3.2"/></g>
+ </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A failing outer test surrounds a unit test. Booking is real; SeatPlan, Cashier and Courier are mocks, and the test checks the calls Booking makes to them. In the next test, Courier is real and Printer is a mock.">
+ <rect class="frame" x="32" y="32" width="1216" height="736"/>
+ <text class="red mid" x="64" y="89">Outer test</text>
+ <text class="story" x="194" y="89">A passenger books two seats on Friday’s ferry</text>
+ <text class="red e" x="1168" y="88">fails until every part is real</text>
+ <use href="#no" x="1196" y="82"/>
+
+ <rect class="panel" x="64" y="120" width="1152" height="392"/>
+ <text class="h" x="94" y="163">Test 1: Booking on its own</text>
+ <text class="h c" x="800" y="160">mocks</text>
+ <text class="h" x="886" y="160">The test checks the calls</text>
+
+ <path class="wire a" d="M335 222H748"/>
+ <path class="wire a" d="M395 330H748"/>
+ <path class="wire a" d="M335 438H748"/>
+ <circle class="real" cx="270" cy="330" r="130"/>
+ <text class="on big c" x="270" y="338">Booking</text>
+ <text class="sub mid c" x="270" y="372">real</text>
+
+ <text class="code" x="430" y="207">hold("Fri 08:40", 2)</text>
+ <text class="code" x="430" y="315">charge(card, 36)</text>
+ <text class="code" x="430" y="423">deliver(ticket, "Ida")</text>
+
+ <circle class="mock" cx="800" cy="222" r="48"/>
+ <circle class="mock" cx="800" cy="330" r="48"/>
+ <circle class="mock" cx="800" cy="438" r="48"/>
+ <text class="name" x="800" y="228">SeatPlan</text>
+ <text class="name" x="800" y="336">Cashier</text>
+ <text class="name" x="800" y="444">Courier</text>
+
+ <use class="tick t1" href="#ok" x="900" y="222"/>
+ <use class="tick t2" href="#ok" x="900" y="330"/>
+ <use class="tick t3" href="#ok" x="900" y="438"/>
+ <text class="green" x="926" y="229">called once, for 2 seats</text>
+ <text class="green" x="926" y="337">called once, for 36</text>
+ <text class="green" x="926" y="445">called once, for Ida</text>
+
+ <g style="--d:382px"><circle class="dot t1" cx="352" cy="222" r="10"/><circle class="dot t3" cx="352" cy="438" r="10"/></g>
+ <circle class="dot t2" style="--d:322px" cx="412" cy="330" r="10"/>
+
+ <path class="wire a" d="M150 512V650H322"/>
+ <text x="168" y="635">work inward</text>
+
+ <rect class="panel two" x="330" y="546" width="886" height="190"/>
+ <text class="h" x="360" y="589">Test 2: Courier, now real</text>
+ <path class="wire a" d="M800 488V584"/>
+ <path class="wire a" d="M360 650H734"/>
+ <path class="wire a" d="M860 650H1056"/>
+ <text class="code" x="360" y="636">deliver(ticket, name)</text>
+ <text x="360" y="680">the interface Booking asked for</text>
+ <circle class="real" cx="800" cy="650" r="62"/>
+ <text class="on mid c" x="800" y="657">Courier</text>
+ <text class="code" x="882" y="636" style="font-size:18px">print(ticket)</text>
+ <circle class="mock" cx="1108" cy="650" r="48"/>
+ <text class="name" x="1108" y="656">Printer</text>
+ <circle class="ring" style="--d:212px" cx="800" cy="438" r="48"/>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A failing outer test surrounds a unit test. Booking is real; its three collaborators are mocks and the test checks the calls. In the next test, Courier is real and Printer is a mock.">
+ <rect class="frame" x="8" y="8" width="374" height="784"/>
+ <text class="h red" x="22" y="36">Outer test</text>
+ <text class="red e" x="336" y="36">still failing</text>
+ <use href="#no" transform="translate(354 31) scale(.8)"/>
+ <text x="22" y="59">A passenger books two seats on Friday’s ferry</text>
+
+ <rect class="panel" x="18" y="72" width="354" height="424"/>
+ <text class="h" x="32" y="98">Test 1: Booking on its own</text>
+ <path class="wire" d="M50 190V442"/>
+ <path class="wire a" d="M50 262H274"/>
+ <path class="wire a" d="M50 352H274"/>
+ <path class="wire a" d="M50 442H274"/>
+ <circle class="real" cx="84" cy="164" r="52"/>
+ <text class="on big c" x="84" y="168">Booking</text>
+ <text class="sub c" x="84" y="187">real</text>
+ <text class="green" x="150" y="162">The test checks the calls</text>
+ <text class="h c" x="316" y="212">mocks</text>
+
+ <text class="code" x="62" y="248">hold("Fri 08:40", 2)</text>
+ <text class="code" x="62" y="338">charge(card, 36)</text>
+ <text class="code" x="62" y="428">deliver(ticket, "Ida")</text>
+ <use class="tick t1" href="#ok" x="76" y="284"/>
+ <use class="tick t2" href="#ok" x="76" y="374"/>
+ <use class="tick t3" href="#ok" x="76" y="464"/>
+ <text class="green" x="96" y="289">called once, for 2 seats</text>
+ <text class="green" x="96" y="379">called once, for 36</text>
+ <text class="green" x="96" y="469">called once, for Ida</text>
+
+ <circle class="mock" cx="316" cy="262" r="38"/>
+ <circle class="mock" cx="316" cy="352" r="38"/>
+ <circle class="mock" cx="316" cy="442" r="38"/>
+ <text class="name" x="316" y="267">SeatPlan</text>
+ <text class="name" x="316" y="357">Cashier</text>
+ <text class="name" x="316" y="447">Courier</text>
+ <g style="--d:202px"><circle class="dot t1" cx="58" cy="262" r="7"/><circle class="dot t2" cx="58" cy="352" r="7"/><circle class="dot t3" cx="58" cy="442" r="7"/></g>
+
+ <rect class="panel two" x="40" y="514" width="332" height="266"/>
+ <text class="h" x="54" y="543">Test 2: Courier, now real</text>
+ <path class="wire a" d="M316 481V549"/>
+ <path class="wire a" d="M54 596H269"/>
+ <path class="wire a" d="M316 638V686"/>
+ <text class="code" x="54" y="584">deliver(ticket, name)</text>
+ <text x="54" y="618">the interface</text>
+ <text x="54" y="636">Booking asked for</text>
+ <circle class="real" cx="316" cy="596" r="44"/>
+ <text class="on c" x="316" y="601" style="font-size:17px">Courier</text>
+ <text class="code e" x="302" y="668">print(ticket)</text>
+ <circle class="mock" cx="316" cy="729" r="38"/>
+ <text class="name" x="316" y="734">Printer</text>
+ <path class="wire a" d="M62 690V752"/>
+ <text x="76" y="726">work inward</text>
+ <circle class="ring" style="--d:154px" cx="316" cy="442" r="38"/>
+</svg>
+</body>
+</html>

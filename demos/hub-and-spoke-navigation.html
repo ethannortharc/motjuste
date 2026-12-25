@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fossil Hall Guide</title>
+<style id="core">
+.hub-and-spoke-navigation {
+  --ink: #17140f;    /* lines, hub, back bars */
+  --paper: #fff3da;  /* idle task screens */
+  --tile: #ecd3a2;   /* idle buttons in the hub */
+  --go: #17713d;     /* the trip under way */
+  --cycle: 24s;      /* one visit to all five tasks */
+  position: relative; isolation: isolate; container-type: size;
+  height: 100svh; min-height: 700px;
+  color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.2;
+}
+.hub-and-spoke-navigation *, .hub-and-spoke-navigation ::before, .hub-and-spoke-navigation ::after { box-sizing: border-box; }
+.hub-and-spoke-navigation :is(h1, h2, p) { margin: 0; }
+.hub-and-spoke-navigation a { color: inherit; text-decoration: none; font-weight: 700; }
+.hub-and-spoke-navigation a:focus-visible { outline: .2em solid; outline-offset: -.4em; }
+.hub-and-spoke-navigation svg { fill: currentColor; }
+
+/* Every screen sits at --x, --y (in em) from the hub's centre; the em scales with the container */
+.hub-and-spoke-navigation__hub, .hub-and-spoke-navigation__spoke {
+  --shift: 3; /* moves the whole figure down, in em */
+  position: absolute; display: grid;
+  width: calc(var(--w) * 1em); height: calc(var(--h) * 1em);
+  left: calc(50% + (var(--x) - var(--w) / 2) * 1em);
+  top: calc(50% + (var(--shift) + var(--y) - var(--h) / 2) * 1em);
+  font-size: min(1.25cqw, 2cqh);
+}
+.hub-and-spoke-navigation__hub {
+  --x: 0; --y: 0; --w: 26; --h: 20;
+  z-index: 1; padding: .9em; gap: .5em; border: .5em solid var(--ink); border-radius: 1em;
+  grid-template: auto 1fr 1fr / repeat(6, 1fr); background: var(--ink);
+  animation: hub-and-spoke-navigation-home calc(var(--cycle) / 5) calc(var(--cycle) * -.035) linear infinite;
+}
+.hub-and-spoke-navigation__hub h1 { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 .1em .15em; color: var(--paper); font-size: 1.9em; letter-spacing: -.02em; }
+.hub-and-spoke-navigation__hub h1 svg { width: 2em; height: .8em; }
+.hub-and-spoke-navigation__link {
+  --idle: var(--tile);
+  grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35em;
+  border-radius: .4em; background: var(--idle); font-size: max(12px, .875em); text-align: center;
+}
+.hub-and-spoke-navigation__link:nth-of-type(n + 4) { grid-column: span 3; }
+.hub-and-spoke-navigation__link:hover { box-shadow: 0 0 0 .2em var(--paper); }
+.hub-and-spoke-navigation__link svg { width: 3.2em; height: 3.2em; }
+
+.hub-and-spoke-navigation__spoke {
+  --w: 15; --h: 11.25; --idle: var(--paper);
+  grid-template: 2.8em 1fr auto / 1fr auto; border: .25em solid var(--ink); border-radius: .6em; background: var(--idle);
+}
+.hub-and-spoke-navigation__back { grid-column: 1 / -1; display: flex; align-items: center; gap: .4em; padding: 0 .7em; background: var(--ink); color: var(--paper) !important; font-size: max(12px, 1em); }
+.hub-and-spoke-navigation__back::before { content: "\2190"; font-size: 1.4em; line-height: 1; }
+.hub-and-spoke-navigation__back:hover { background: var(--go); }
+.hub-and-spoke-navigation__spoke h2 { align-self: center; margin: 0 .45em; font-size: 1.6em; line-height: 1.05; letter-spacing: -.02em; }
+.hub-and-spoke-navigation__spoke svg { align-self: center; width: 4.3em; height: 4.3em; margin-right: .7em; }
+.hub-and-spoke-navigation__spoke p { grid-column: 1 / -1; margin: 0 .8em .75em; font-size: max(12px, .9em); }
+
+/* The line runs from each task to the hub's centre; the dot runs along it */
+.hub-and-spoke-navigation__spoke::before, .hub-and-spoke-navigation__spoke::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; }
+.hub-and-spoke-navigation__spoke::before {
+  --idle: var(--ink);
+  width: calc(hypot(var(--x), var(--y)) * 1em); height: .75em; margin-top: -.375em; background: var(--idle);
+  transform-origin: 0 50%; transform: rotate(atan2(calc(var(--y) * -1), calc(var(--x) * -1)));
+}
+.hub-and-spoke-navigation__spoke::after {
+  width: 2.4em; height: 2.4em; margin: -1.2em; border: .4em solid var(--ink); border-radius: 50%; background: var(--go);
+  translate: calc(var(--x) * -.6em) calc(var(--y) * -.6em);
+}
+
+/* Order and place, clockwise */
+:is(.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke):nth-of-type(1) { --i: 0; }
+:is(.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke):nth-of-type(2) { --i: 1; }
+:is(.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke):nth-of-type(3) { --i: 2; }
+:is(.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke):nth-of-type(4) { --i: 3; }
+:is(.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke):nth-of-type(5) { --i: 4; }
+.hub-and-spoke-navigation__spoke:nth-of-type(1) { --x: 0; --y: -20.9; }
+.hub-and-spoke-navigation__spoke:nth-of-type(2) { --x: 30.6; --y: -11; }
+.hub-and-spoke-navigation__spoke:nth-of-type(3) { --x: 27.5; --y: 14.9; }
+.hub-and-spoke-navigation__spoke:nth-of-type(4) { --x: -27.5; --y: 14.9; }
+.hub-and-spoke-navigation__spoke:nth-of-type(5) { --x: -30.6; --y: -11; }
+
+/* Out, stay, back home, then the next one */
+.hub-and-spoke-navigation__link, .hub-and-spoke-navigation__spoke, .hub-and-spoke-navigation__spoke::before, .hub-and-spoke-navigation__spoke::after {
+  animation: hub-and-spoke-navigation-path var(--cycle) calc((var(--i) - 5) * var(--cycle) / 5 - var(--cycle) * .035) linear infinite;
+}
+.hub-and-spoke-navigation__spoke { animation-name: hub-and-spoke-navigation-open; }
+.hub-and-spoke-navigation__spoke::after { animation-name: hub-and-spoke-navigation-trip; animation-timing-function: ease-in-out; }
+@keyframes hub-and-spoke-navigation-trip {
+  0%, 16.5%, 100% { translate: calc(var(--x) * -.6em) calc(var(--y) * -.6em); }
+  5.5%, 11% { translate: calc(var(--x) * -.2em) calc(var(--y) * -.2em); }
+}
+@keyframes hub-and-spoke-navigation-path {
+  0%, 17%, 100% { background-color: var(--idle); color: var(--ink); }
+  .6%, 16.4% { background-color: var(--go); color: var(--paper); }
+}
+@keyframes hub-and-spoke-navigation-open {
+  0%, 2.5%, 13.5%, 100% { background-color: var(--idle); color: var(--ink); }
+  3.4%, 12.5% { background-color: var(--go); color: var(--paper); }
+}
+@keyframes hub-and-spoke-navigation-home { 0%, 86%, 100% { border-color: var(--go); } 8%, 80% { border-color: var(--ink); } }
+
+/* A task opened by hand: the tour stops, and the hub waits until you come home */
+.hub-and-spoke-navigation:has(.hub-and-spoke-navigation__spoke:target) :is(*, ::before, ::after) { animation: none; }
+.hub-and-spoke-navigation:has(.hub-and-spoke-navigation__spoke:target) .hub-and-spoke-navigation__link { opacity: .5; pointer-events: none; }
+.hub-and-spoke-navigation__spoke:target { background: var(--go); color: var(--paper); }
+.hub-and-spoke-navigation__spoke:target::before { background: var(--go); }
+.hub-and-spoke-navigation__spoke:target::after { translate: calc(var(--x) * -.34em) calc(var(--y) * -.34em); }
+
+@container (max-width: 900px) {
+  .hub-and-spoke-navigation__hub, .hub-and-spoke-navigation__spoke { --shift: 0; font-size: min(3.6cqw, 1.78cqh); }
+  .hub-and-spoke-navigation__hub { --w: 25; --h: 20.5; }
+  .hub-and-spoke-navigation__spoke { --w: 8.4; --h: 12; grid-template: 2.8em auto minmax(0, 1fr) auto / 1fr; }
+  .hub-and-spoke-navigation__spoke h2 { margin: .4em .5em .2em; font-size: 1.2em; }
+  .hub-and-spoke-navigation__spoke svg { width: auto; height: 100%; max-width: 4em; margin: 0 .6em; }
+  .hub-and-spoke-navigation__spoke p { margin: .3em .7em .5em; }
+  .hub-and-spoke-navigation__spoke:nth-of-type(1) { --w: 12.9; --x: -6.75; --y: -21.4; }
+  .hub-and-spoke-navigation__spoke:nth-of-type(2) { --w: 12.9; --x: 6.75; --y: -21.4; }
+  .hub-and-spoke-navigation__spoke:nth-of-type(3) { --x: 9; --y: 21.4; }
+  .hub-and-spoke-navigation__spoke:nth-of-type(4) { --x: 0; --y: 21.4; }
+  .hub-and-spoke-navigation__spoke:nth-of-type(5) { --x: -9; --y: 21.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-and-spoke-navigation :is(*, ::before, ::after) { animation-play-state: paused !important; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #e3c691; }
+.hall { position: relative; }
+.strata { position: absolute; inset: 0; width: 100%; height: 100%; }
+.beast { position: absolute; left: 50%; bottom: 3.8%; height: 16%; aspect-ratio: 420 / 150; transform: translateX(-50%); fill: #b98a48; }
+@media (max-width: 900px) { .beast { display: none; } }
+</style>
+</head>
+<body>
+<main class="hall">
+<svg class="strata" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#dcbb81" d="M0 30C20 26 34 35 55 31S86 25 100 29V100H0Z"/>
+<path fill="#d4af72" d="M0 57C18 61 38 53 60 58S88 62 100 56V100H0Z"/>
+<path fill="#caa261" d="M0 80C24 75 44 82 64 79S90 76 100 80V100H0Z"/>
+<path fill="#b98a48" d="M0 96H100V100H0Z"/>
+</svg>
+<svg class="beast" aria-hidden="true"><use href="#hs-beast"/></svg>
+<!-- use:start -->
+<div class="hub-and-spoke-navigation">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hs-beast" viewBox="0 0 420 150"><path d="M4 118C60 112 100 84 150 62C190 40 240 42 268 62C300 70 322 50 338 22C344 10 356 4 370 6C384 7 396 14 398 20C398 26 388 28 374 26C364 26 360 32 356 42C342 82 318 104 290 110L292 150H268L264 116C244 122 214 122 194 116L196 150H172L164 108C130 104 70 120 4 118Z"/></symbol>
+    <symbol id="hs-bone" viewBox="0 0 48 48"><path d="M15 33 33 15" stroke="currentColor" stroke-width="9"/><circle cx="10" cy="31" r="6.5"/><circle cx="17" cy="38" r="6.5"/><circle cx="31" cy="10" r="6.5"/><circle cx="38" cy="17" r="6.5"/></symbol>
+    <symbol id="hs-dig" viewBox="0 0 48 48"><path d="M24 47C13 41 11 33 12 25H21V10H14V2H34V10H27V25H36C37 33 35 41 24 47Z"/></symbol>
+    <symbol id="hs-lost" viewBox="0 0 48 48"><path d="M3 26a21 21 0 0 1 42 0Z"/><path d="M24 2v36a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="4.5"/></symbol>
+    <symbol id="hs-roar" viewBox="0 0 48 48"><path d="M3 17h9L25 7v34L12 31H3Z"/><path d="M31 17a10 10 0 0 1 0 14M36 9a20 20 0 0 1 0 30" fill="none" stroke="currentColor" stroke-width="4.5"/></symbol>
+    <symbol id="hs-size" viewBox="0 0 48 48"><circle cx="13" cy="15" r="6"/><path fill-rule="evenodd" d="M5 23H21V45H5ZM28 3H44V45H28ZM28 10V13H36V10ZM28 18V21H36V18ZM28 26V29H36V26ZM28 34V37H36V34Z"/></symbol>
+  </svg>
+
+  <nav class="hub-and-spoke-navigation__hub" id="hall-home" aria-label="Home">
+    <h1>Fossil Hall Guide <svg aria-hidden="true"><use href="#hs-beast"/></svg></h1>
+    <a class="hub-and-spoke-navigation__link" href="#find-a-bone"><svg aria-hidden="true"><use href="#hs-bone"/></svg>Find a Bone</a>
+    <a class="hub-and-spoke-navigation__link" href="#book-a-dig"><svg aria-hidden="true"><use href="#hs-dig"/></svg>Book a Dig</a>
+    <a class="hub-and-spoke-navigation__link" href="#lost-property"><svg aria-hidden="true"><use href="#hs-lost"/></svg>Lost Property</a>
+    <a class="hub-and-spoke-navigation__link" href="#hear-a-roar"><svg aria-hidden="true"><use href="#hs-roar"/></svg>Hear a Roar</a>
+    <a class="hub-and-spoke-navigation__link" href="#size-me-up"><svg aria-hidden="true"><use href="#hs-size"/></svg>Size Me Up</a>
+  </nav>
+
+  <section class="hub-and-spoke-navigation__spoke" id="find-a-bone">
+    <a class="hub-and-spoke-navigation__back" href="#hall-home">Home</a>
+    <h2>Find a Bone</h2><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#hs-bone"/></svg><p>Femur, Case 14</p>
+  </section>
+  <section class="hub-and-spoke-navigation__spoke" id="book-a-dig">
+    <a class="hub-and-spoke-navigation__back" href="#hall-home">Home</a>
+    <h2>Book a Dig</h2><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#hs-dig"/></svg><p>Saturday, 11:00</p>
+  </section>
+  <section class="hub-and-spoke-navigation__spoke" id="lost-property">
+    <a class="hub-and-spoke-navigation__back" href="#hall-home">Home</a>
+    <h2>Lost Property</h2><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#hs-lost"/></svg><p>Green umbrella</p>
+  </section>
+  <section class="hub-and-spoke-navigation__spoke" id="hear-a-roar">
+    <a class="hub-and-spoke-navigation__back" href="#hall-home">Home</a>
+    <h2>Hear a Roar</h2><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#hs-roar"/></svg><p>Hold to your ear</p>
+  </section>
+  <section class="hub-and-spoke-navigation__spoke" id="size-me-up">
+    <a class="hub-and-spoke-navigation__back" href="#hall-home">Home</a>
+    <h2>Size Me Up</h2><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#hs-size"/></svg><p>Stand on the mark</p>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

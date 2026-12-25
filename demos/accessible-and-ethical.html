@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Renew a card · Tidewell Library</title>
+<style id="core">
+.accessible-and-ethical{
+  --ink:#111;         /* text and borders, 18.9:1 on paper */
+  --paper:#fff;       /* surface */
+  --focus:#0057ff;    /* focus ring, 5.5:1 on paper */
+  --error:#b00020;    /* 7.3:1, always paired with icon and words */
+  --ring:.375rem;     /* focus ring thickness */
+  --line:.1875rem;    /* normal border; errors use double */
+  --target:4.25rem;   /* height of every control, keep above 3rem */
+  display:grid;gap:2rem;max-width:40rem;padding:1.5rem;
+  background:var(--paper);color:var(--ink);
+  font:500 1.25rem/1.35 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.accessible-and-ethical *{box-sizing:border-box}
+.accessible-and-ethical__skip{
+  display:inline-flex;align-items:center;justify-self:start;min-height:3.5rem;padding:0 1.25rem;
+  background:var(--paper);color:var(--ink);border:var(--line) solid var(--ink);
+  font-weight:700;text-underline-offset:.2em;text-decoration-thickness:.125rem;
+}
+.accessible-and-ethical__main{display:grid;gap:2rem}
+.accessible-and-ethical__title{margin:0;font-size:3.25rem;font-weight:800;line-height:1;letter-spacing:-.025em}
+.accessible-and-ethical__form{display:grid;gap:2.25rem}
+.accessible-and-ethical__field{min-width:0;margin:0;padding:0;border:0}
+.accessible-and-ethical__label{display:block;padding:0;font-size:1.625rem;font-weight:700;line-height:1.3}
+.accessible-and-ethical__hint{margin:0;font-size:1.125rem}
+.accessible-and-ethical__input{
+  display:block;width:100%;height:var(--target);margin-top:.75rem;padding:0 1.125rem;
+  background:var(--paper);color:inherit;border:var(--line) solid var(--ink);border-radius:0;
+  font:inherit;font-size:1.5rem;
+}
+.accessible-and-ethical__input[aria-invalid="true"]{border:calc(var(--line)*2) solid var(--error)}
+.accessible-and-ethical__error{display:flex;gap:.5rem;margin:.75rem 0 0;color:var(--error);font-weight:700}
+.accessible-and-ethical__error svg{flex:none;width:1.75rem;height:1.75rem}
+.accessible-and-ethical__choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:1.25rem;margin-top:.75rem}
+.accessible-and-ethical__choice{
+  display:flex;align-items:center;gap:.875rem;min-height:var(--target);padding:.5rem 1.125rem;
+  border:var(--line) solid var(--ink);font-size:1.375rem;font-weight:600;cursor:pointer;
+}
+.accessible-and-ethical__choice input{
+  appearance:none;flex:none;width:2rem;height:2rem;margin:0;
+  border:var(--line) solid var(--ink);border-radius:50%;cursor:pointer;
+}
+.accessible-and-ethical__choice input:checked{border-width:.625rem}
+.accessible-and-ethical__choice:has(:checked){box-shadow:inset 0 0 0 var(--line) var(--ink);font-weight:800}
+.accessible-and-ethical__actions{display:flex;flex-wrap:wrap;gap:1.25rem}
+.accessible-and-ethical__button{
+  flex:1 1 auto;min-height:var(--target);padding:.5rem 1.5rem;border:var(--line) solid var(--ink);border-radius:0;
+  background:var(--paper);color:var(--ink);font:inherit;font-size:1.375rem;font-weight:700;cursor:pointer;
+}
+.accessible-and-ethical__button--primary{flex-grow:2;background:var(--ink);color:var(--paper)}
+.accessible-and-ethical__button:hover{text-decoration:underline;text-underline-offset:.2em}
+/* One ring for everything. An outline also survives forced-colors mode. */
+.accessible-and-ethical :focus-visible,
+.accessible-and-ethical__choice:has(:focus-visible),
+:root:not(:focus-within) .accessible-and-ethical__input--current{ /* preview only: ring while nothing has focus */
+  outline:var(--ring) solid var(--focus);outline-offset:.25rem;
+}
+.accessible-and-ethical__choice:has(:focus-visible) input,
+.accessible-and-ethical__main:focus-visible{outline:none}
+@media (prefers-reduced-motion:no-preference){
+  .accessible-and-ethical :focus-visible{animation:accessible-and-ethical-ring .18s ease-out}
+  @keyframes accessible-and-ethical-ring{from{outline-offset:.75rem}}
+}
+</style>
+<style id="scene">
+html:has(#t2:checked){font-size:112.5%}
+html:has(#t3:checked){font-size:125%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#fff;color:#111;font:600 1.125rem/1.3 "Atkinson Hyperlegible","Avenir Next","Segoe UI",system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:.75rem;padding:.875rem 1.25rem;background:#111;color:#fff;font-size:1.375rem;font-weight:700}
+.bar p{margin:0}
+.bar svg{width:2.25rem;height:2.25rem}
+.accessible-and-ethical{max-width:none;padding:0;gap:0;background:none}
+.accessible-and-ethical__skip{position:relative;margin:1rem 1.25rem}
+.accessible-and-ethical__main{gap:0}
+.accessible-and-ethical__title{padding:2rem 1.25rem;background:#ffd43b}
+.accessible-and-ethical__form{padding:2rem 1.25rem 2.5rem}
+
+/* the error clears as soon as the number is complete */
+#card:valid{border:.1875rem solid #111}
+.accessible-and-ethical__field:has(#card:valid){--note:none!important}
+.accessible-and-ethical__field:has(#card:valid) .accessible-and-ethical__error{display:none}
+
+/* margin notes */
+.accessible-and-ethical__form>*{position:relative}
+.accessible-and-ethical__form>:nth-child(1){--note:"Icon, words and a thick border, not only red";--b:2.5rem}
+.accessible-and-ethical__form>:nth-child(2){--note:"6px focus ring, 5.5:1 on white"}
+.accessible-and-ethical__form>:nth-child(3){--note:"68px tall targets, 48px minimum"}
+.accessible-and-ethical__form>:nth-child(4){--note:"White on black, 18.9:1"}
+.accessible-and-ethical__form>::after{content:var(--note);display:block;flex-basis:100%;margin-top:1.125rem;padding-left:.75rem;border-left:2px solid;font-size:1rem;font-weight:600;line-height:1.3}
+
+.help{display:grid;gap:1.75rem;padding:2rem 1.25rem;background:#ffd43b}
+.keys{display:grid;grid-template-columns:max-content 1fr;gap:.625rem 1rem;align-items:center;margin:0}
+.keys dd{margin:0}
+kbd{display:block;min-width:4.5rem;padding:.375rem .75rem;background:#fff;border:.1875rem solid #111;border-bottom-width:.4375rem;border-radius:.5rem;font:inherit;font-weight:700;text-align:center}
+.size{display:grid;grid-template-columns:repeat(3,1fr);min-width:0;margin:0;padding:0;border:0}
+.size legend{padding:0;margin-bottom:.5rem;font-weight:700}
+.size label{position:relative;display:grid;place-items:center;height:3.5rem;background:#fff;border:.1875rem solid #111;font-size:1rem;font-weight:800}
+.size label+label{margin-left:-.1875rem;font-size:1.375rem}
+.size label:last-child{font-size:1.875rem}
+.size input{appearance:none;position:absolute;inset:0;margin:0;cursor:pointer;outline:none}
+.size label:has(:checked){background:#111;color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.size label:has(:focus-visible){z-index:1;outline:.375rem solid #0057ff;outline-offset:.25rem}
+
+@media (min-width:1180px){
+  body{display:grid;grid-template:auto 1fr auto/25rem minmax(0,1fr)}
+  .bar{grid-area:1/1/2/-1;justify-content:flex-end;padding:0 3rem}
+  .accessible-and-ethical{grid-area:1/1/-1/-1;grid-template:subgrid/subgrid}
+  .accessible-and-ethical__skip{grid-area:1/1;margin:.625rem 2.75rem;--note:"First Tab stop";--h:3.125rem}
+  .accessible-and-ethical__main{grid-area:2/1/-1/-1;grid-template:subgrid/subgrid;background:linear-gradient(90deg,#ffd43b 25rem,#fff 0)}
+  .accessible-and-ethical__title{grid-area:1/1;padding:2.5rem 2.5rem 1.5rem 2.75rem;font-size:4.5rem;background:none}
+  .accessible-and-ethical__form{grid-area:1/2/-1/3;align-content:center;max-width:56rem;padding:2.25rem 17.5rem 2.25rem 3.5rem}
+  .help{grid-area:3/1;padding:0 2.75rem 2.5rem;background:none}
+  .accessible-and-ethical__skip::after,.accessible-and-ethical__form>::after{
+    content:var(--note);position:absolute;left:calc(100% + 4.5rem);bottom:var(--b,0);display:flex;align-items:center;
+    width:11.75rem;height:var(--h,4.25rem);margin:0;padding:0;border:0;font-size:1.0625rem;font-weight:600;line-height:1.25;pointer-events:none}
+  .accessible-and-ethical__skip::after{color:#fff}
+  .accessible-and-ethical__skip::before,.accessible-and-ethical__form>::before{
+    content:"";position:absolute;left:calc(100% + 1rem);bottom:calc(var(--b,0rem) + var(--h,4.25rem)/2 - 5px);width:3rem;height:10px;
+    background:radial-gradient(circle at 5px 50%,var(--c,#111) 4.5px,transparent 5px),linear-gradient(var(--c,#111) 0 0) 0 50%/100% 2px no-repeat;pointer-events:none}
+  .accessible-and-ethical__skip::before{--c:#fff}
+  .accessible-and-ethical__field:has(#card:valid)::before{content:none}
+  @supports (content:"a"/""){.accessible-and-ethical__skip::after{content:var(--note)/""}}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4.500V19c4-.5 7-.5 10 1.500 3-2 6-2 10-1.500V4.500C18 4 15 4 12 6zv14"/></svg>
+  <p>Tidewell Library</p>
+</header>
+
+<!-- use:start -->
+<div class="accessible-and-ethical">
+  <a class="accessible-and-ethical__skip" href="#main">Skip to main content</a>
+  <main class="accessible-and-ethical__main" id="main" tabindex="-1">
+    <h1 class="accessible-and-ethical__title" id="title">Renew your library card</h1>
+    <!-- replace method="dialog" with your own action -->
+    <form class="accessible-and-ethical__form" method="dialog" aria-labelledby="title">
+      <div class="accessible-and-ethical__field">
+        <label class="accessible-and-ethical__label" for="card">Card number</label>
+        <p class="accessible-and-ethical__hint" id="card-hint">8 digits, printed under the barcode</p>
+        <!-- once fixed, remove aria-invalid and the error id -->
+        <input class="accessible-and-ethical__input" id="card" name="card" value="2104 88" inputmode="numeric" autocomplete="off" required pattern="\d{4} ?\d{4}" title="8 digits" aria-invalid="true" aria-describedby="card-error card-hint">
+        <p class="accessible-and-ethical__error" id="card-error">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500 23.500 22H.5z" fill="currentColor"/><path d="M12 9v6m0 2v2.400" stroke="#fff" stroke-width="2.400"/></svg>
+          <span>Error: 2 digits are missing. Enter all 8.</span>
+        </p>
+      </div>
+      <div class="accessible-and-ethical__field">
+        <label class="accessible-and-ethical__label" for="email">Email address</label>
+        <p class="accessible-and-ethical__hint" id="email-hint">For your receipt and nothing else</p>
+        <input class="accessible-and-ethical__input accessible-and-ethical__input--current" id="email" name="email" type="email" value="mira@tidewell.example" autocomplete="email" required aria-describedby="email-hint">
+      </div>
+      <fieldset class="accessible-and-ethical__field">
+        <legend class="accessible-and-ethical__label">Renew for</legend>
+        <div class="accessible-and-ethical__choices">
+          <label class="accessible-and-ethical__choice"><input type="radio" name="term" value="1">1 year</label>
+          <label class="accessible-and-ethical__choice"><input type="radio" name="term" value="3" checked>3 years</label>
+        </div>
+      </fieldset>
+      <div class="accessible-and-ethical__actions">
+        <button class="accessible-and-ethical__button accessible-and-ethical__button--primary">Renew my card</button>
+        <button class="accessible-and-ethical__button" type="reset">Undo changes</button>
+      </div>
+    </form>
+  </main>
+</div>
+<!-- use:end -->
+
+<footer class="help">
+  <dl class="keys">
+    <dt><kbd>Tab</kbd></dt><dd>Next field</dd>
+    <dt><kbd>← →</kbd></dt><dd>Change a choice</dd>
+    <dt><kbd>Enter</kbd></dt><dd>Renew the card</dd>
+  </dl>
+  <fieldset class="size">
+    <legend>Text size</legend>
+    <label>A<input type="radio" name="size" id="t1" aria-label="A, standard" checked></label>
+    <label>A<input type="radio" name="size" id="t2" aria-label="A, large"></label>
+    <label>A<input type="radio" name="size" id="t3" aria-label="A, largest"></label>
+  </fieldset>
+</footer>
+</body>
+</html>

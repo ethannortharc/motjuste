@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trip 2207 to Skerra</title>
+<style id="scene">
+:root{--sea:#0c313d;--deep:#17475a;--held:#2b7380;--foam:#c9e8e3;--sun:#ffc83d;--stop:#ff6a4a;--ink:#0a2530;--w:16px;--r:122px;--lab:104px;--t:16s;--d:-9.5s}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sea);color:var(--foam);font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1440px;height:100vh;min-height:680px;margin:auto;padding:34px 56px 28px 64px;display:flex;flex-direction:column;gap:8px}
+header{font-size:22px;line-height:1.3}
+header b{color:#fff;margin-right:14px}
+.route{position:relative;flex:1;max-height:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px}
+
+/* the line out and the line back */
+.u{position:absolute;inset:var(--lab) 100px var(--lab) -30px}
+.u::before,.u::after{content:"";position:absolute;border:0 solid var(--foam)}
+.u::before{inset:calc(var(--w)/-2) calc(var(--w)/-2) 50% 0;border-width:var(--w) var(--w) 0 0;border-radius:0 calc(var(--r) + var(--w)/2) 0 0}
+.u::after{inset:50% calc(var(--w)/-2) calc(var(--w)/-2) 0;border-color:var(--sun);border-width:0 var(--w) var(--w) 0;border-radius:0 0 calc(var(--r) + var(--w)/2) 0}
+.route::after{content:"";position:absolute;left:-54px;bottom:calc(var(--lab) - 21px);width:27px;height:42px;background:var(--sun);clip-path:polygon(0 50%,100% 0,100% 100%)}
+.tok{position:absolute;z-index:1;left:50%;top:100%;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--sea);border:8px solid var(--sun);animation:x var(--t) linear var(--d) infinite,y var(--t) linear var(--d) infinite,c var(--t) linear var(--d) infinite}
+
+/* stations */
+section{counter-increment:n;display:grid;grid-template-rows:var(--lab) 1fr var(--lab);min-width:0}
+h2{position:relative;z-index:2;font-size:clamp(26px,3.1vw,42px);line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:#fff}
+.do{display:flex;align-items:flex-end;padding-bottom:34px}
+.un{padding-top:34px;color:var(--sun)}
+.do::after,.s .un::after{content:counter(n);position:absolute;left:0;width:44px;height:44px;border-radius:50%;background:var(--foam);color:var(--ink);font-size:23px;line-height:44px;text-align:center;letter-spacing:0}
+.do::after{bottom:-22px}
+.s .un::after{top:-22px;background:var(--sun);--h:var(--sun);animation:p var(--t) linear 1.7s infinite}
+.s:nth-of-type(2) .un::after{animation-delay:3.45s}
+.s:nth-of-type(1) .un::after{animation-delay:5.2s}
+.go{grid-row:3;font-size:clamp(18px,1.9vw,25px);letter-spacing:0;font-weight:600;padding-top:28px}
+
+.obj{display:grid;grid-template-rows:1fr auto auto 1fr;row-gap:12px;min-height:0}
+.obj::before,.obj::after{content:"";width:4px;margin-left:20px;background:var(--foam)}
+.obj::after{background:var(--sun)}
+svg{display:block;width:100%;max-width:272px;height:auto;overflow:visible}
+.obj p{font-size:18px;line-height:1.3;min-height:47px}
+.obj b{color:#fff;display:block}
+.sw{display:inline-block;width:13px;height:15px;border-radius:3px;background:var(--foam);margin-right:7px;vertical-align:-2px}
+svg text{font-size:25px;font-weight:600}
+.held{fill:var(--held);stroke:var(--sun);stroke-width:4;stroke-dasharray:7 5;animation:h1 var(--t) linear var(--d) infinite}
+.h2{animation-name:h2}
+
+/* the turn */
+.disc{position:absolute;z-index:3;right:0;top:50%;width:200px;height:200px;margin-top:-100px;border-radius:50%;background:var(--stop);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:23px;line-height:1.1;font-weight:700;--h:var(--stop);animation:p var(--t) linear 13s infinite}
+.disc svg{width:86px}
+
+@keyframes x{0%{left:0}34%{left:calc(100% - var(--r));animation-timing-function:cubic-bezier(.39,.575,.565,1)}40%{left:100%}52%{left:100%;animation-timing-function:cubic-bezier(.47,0,.745,.715)}58%{left:calc(100% - var(--r))}94%,100%{left:0}}
+@keyframes y{0%{top:0}34%{top:0;animation-timing-function:cubic-bezier(.47,0,.745,.715)}40%{top:var(--r)}52%{top:calc(100% - var(--r));animation-timing-function:cubic-bezier(.39,.575,.565,1)}58%,100%{top:100%}}
+@keyframes mx{0%{left:0}34%{left:0;animation-timing-function:cubic-bezier(.47,0,.745,.715)}40%{left:var(--r)}52%{left:calc(100% - var(--r));animation-timing-function:cubic-bezier(.39,.575,.565,1)}58%,100%{left:100%}}
+@keyframes my{0%{top:0}34%{top:calc(100% - var(--r));animation-timing-function:cubic-bezier(.39,.575,.565,1)}40%{top:100%}52%{top:100%;animation-timing-function:cubic-bezier(.47,0,.745,.715)}58%{top:calc(100% - var(--r))}94%,100%{top:0}}
+@keyframes c{0%{opacity:0;border-color:var(--foam)}2%{opacity:1}45%{border-color:var(--foam)}46%{border-color:var(--sun)}93%{opacity:1}96%,100%{opacity:0;border-color:var(--sun)}}
+@keyframes p{0%{box-shadow:0 0 0 0 var(--h)}7%,100%{box-shadow:0 0 0 10px transparent}}
+@keyframes h1{0%,1%{fill:var(--sea)}3%,91%{fill:var(--held)}94%,100%{fill:var(--sea)}}
+@keyframes h2{0%,11%{fill:var(--sea)}13%,80%{fill:var(--held)}83%,100%{fill:var(--sea)}}
+
+@media (max-width:900px){
+:root{--w:12px;--r:50px}
+main{height:auto;min-height:100vh;max-width:520px;padding:16px 16px 14px;gap:10px}
+header{font-size:15px}
+header b{display:block;font-size:20px}
+.route{display:flex;flex-direction:column;justify-content:space-between;gap:6px;max-height:none}
+.u{inset:20px 20px 62px}
+.u::before{inset:0 50% calc(var(--w)/-2) calc(var(--w)/-2);border-width:0 0 var(--w) var(--w);border-radius:0 0 0 calc(var(--r) + var(--w)/2)}
+.u::after{inset:0 calc(var(--w)/-2) calc(var(--w)/-2) 50%;border-width:0 var(--w) var(--w) 0}
+.route::after{left:auto;right:3px;top:0;bottom:auto;width:34px;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tok{left:100%;top:50%;width:28px;height:28px;margin:-14px;border-width:6px;animation-name:mx,my,c}
+section{display:block;padding:0 46px}
+h2{font-size:22px;line-height:34px}
+.do,.un{display:block;padding:0}
+.un{text-align:right}
+.do::after,.s .un::after{width:34px;height:34px;line-height:34px;font-size:18px;top:0;bottom:auto;left:-43px}
+.s .un::after{left:auto;right:-43px}
+.obj{display:flex;align-items:center;gap:12px}
+.obj::before,.obj::after{display:none}
+.obj svg{width:145px;flex:none}
+.obj p{font-size:14px;min-height:0}
+.f{display:flex;justify-content:space-between;height:172px}
+.go{grid-row:3;font-size:16px;line-height:19px;padding-top:0;width:100px;white-space:normal}
+.disc{left:50%;right:auto;top:auto;bottom:0;width:124px;height:124px;margin:0 0 0 -62px;font-size:15px;gap:6px}
+.disc svg{width:50px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Trip 2207 to Skerra</b>one trip, four separate booking systems</header>
+<div class="route">
+<div class="u"><i class="tok"></i></div>
+
+<section class="s">
+<h2 class="do">Hold seat</h2>
+<div class="obj">
+<svg viewBox="0 0 260 184" role="img" aria-label="Ferry deck with 12 seats: ours is freed, one sold to someone else stays sold">
+<defs><pattern id="seat" patternUnits="userSpaceOnUse" x="22" y="22" width="44" height="50"><rect x="2" y="2" width="30" height="34" rx="6" fill="none" stroke="#7fb0b3" stroke-width="2.5"/></pattern></defs>
+<path d="M4 6H176C216 10 248 56 256 92C248 128 216 174 176 178H4Z" fill="#17475a" stroke="#c9e8e3" stroke-width="4" stroke-linejoin="round"/>
+<path d="M22 22H198V172H22Z" fill="url(#seat)"/>
+<rect class="held" x="68" y="74" width="30" height="34" rx="6"/>
+<rect x="111" y="73" width="32" height="36" rx="6" fill="#c9e8e3"/>
+</svg>
+<p><b>Ends 11 free, not 12</b><i class="sw"></i>sold meanwhile, stays</p>
+</div>
+<h2 class="un">Release seat</h2>
+</section>
+
+<section class="s">
+<h2 class="do">Book cabin</h2>
+<div class="obj">
+<svg viewBox="0 0 260 184" role="img" aria-label="Cabin with four nights: 15 and 16 are given back, 17 belongs to another guest">
+<path d="M188 4H212V30H188Z" fill="#c9e8e3"/>
+<path d="M16 62H244V178H16Z" fill="#17475a" stroke="#c9e8e3" stroke-width="4"/>
+<path d="M24 22H236L258 64H2Z" fill="#c9e8e3"/>
+<g fill="none" stroke="#7fb0b3" stroke-width="2.5"><rect x="28" y="88" width="44" height="62" rx="4"/></g>
+<rect class="held h2" x="80" y="88" width="44" height="62" rx="4"/>
+<rect class="held h2" x="134" y="88" width="44" height="62" rx="4"/>
+<rect x="187" y="87" width="46" height="64" rx="4" fill="#c9e8e3"/>
+<g text-anchor="middle" fill="#fff"><text x="50" y="128">14</text><text x="102" y="128">15</text><text x="156" y="128">16</text><text x="210" y="128" fill="#0a2530">17</text></g>
+</svg>
+<p><b>15 and 16 reopen</b>17 is another guest’s</p>
+</div>
+<h2 class="un">Cancel cabin</h2>
+</section>
+
+<section class="s">
+<h2 class="do">Charge card</h2>
+<div class="obj">
+<svg viewBox="0 0 260 184" role="img" aria-label="Card statement: charge minus 480 euros, refund plus 480 euros">
+<path d="M4 4H256V180l-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12-14-12-14 12Z" fill="#e6f5f2"/>
+<path d="M4 88H256V144H4Z" fill="#ffc83d"/>
+<g fill="#0a2530"><text x="20" y="56">Charge</text><text x="20" y="125">Refund</text><g text-anchor="end"><text x="240" y="56">−€480</text><text x="240" y="125">+€480</text></g></g>
+</svg>
+<p><b>A new line is added</b>the charge isn’t erased</p>
+</div>
+<h2 class="un">Refund card</h2>
+</section>
+
+<section class="f">
+<h2 class="do">Book guide</h2>
+<div class="disc"><svg viewBox="0 0 86 86" aria-hidden="true"><path d="M12 12 74 74M74 12 12 74" stroke="#0a2530" stroke-width="19" stroke-linecap="round"/></svg>No guide free</div>
+<h2 class="un go">Undo, newest first</h2>
+</section>
+</div>
+</main>
+</body>
+</html>

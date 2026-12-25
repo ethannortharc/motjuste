@@ -1,0 +1,25 @@
+type Paper =
+    { Colour: string
+      Angle: int
+      Stripes: int
+      TailBows: int }
+
+let square colour =
+    { Colour = colour; Angle = 0; Stripes = 0; TailBows = 0 }
+
+let turn (paper: Paper) = { paper with Angle = paper.Angle + 45 }
+let stripe (paper: Paper) = { paper with Stripes = 3 }
+let addTail (paper: Paper) = { paper with TailBows = 2 }
+
+// >> feeds each output into the next and returns a new Paper -> Paper function
+let makeKite = turn >> stripe >> addTail
+
+let redKite = makeKite (square "red")
+
+// the new function is passed around like any other
+let festival =
+    [ "yellow"; "pink"; "green" ]
+    |> List.map (square >> makeKite)
+
+printfn "%A" redKite
+printfn "%A" festival

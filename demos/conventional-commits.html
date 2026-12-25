@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Ferries app: the message that made 3.0.0</title>
+<style id="scene">
+:root{
+  --ink:#12292c;--page:#e3eae5;--sheet:#fff;--sea:#0f3b41;--foam:#eef5f0;--mist:#8db3b2;
+  --feat:#f4c531;--fix:#8fd6c3;--brk:#d2361e;--scope:#c3d2cb;
+  --p:max(4vw,calc(50vw - 576px));
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--sea);color:var(--ink);font-family:var(--sans)}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+small{font:500 15px/1.35 var(--sans);letter-spacing:0}
+
+/* the message */
+.msg{background:var(--page);padding:62px var(--p) 34px}
+h1{display:flex;width:max-content;font:700 min(5vw,64px)/1.5 var(--mono);white-space:pre;font-variant-ligatures:none}
+h1 span{position:relative;background:var(--sheet)}
+h1 .t{background:var(--feat);padding-left:.08em}
+h1 .s{background:var(--scope)}
+h1 .x{background:var(--brk);color:#fff}
+h1 .d{padding-right:.14em}
+h1 small{position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;color:var(--ink)}
+h1 .d small{left:.62em}
+h1 .x small{bottom:auto;top:100%;color:#b02a14;font-weight:700;border-left:3px solid var(--brk);padding:8px 0 0 9px}
+
+.rest{display:grid;grid-template-columns:max-content auto;grid-auto-flow:dense;justify-content:start;
+  column-gap:34px;row-gap:9px;margin-top:40px;font:400 20px/1.5 var(--mono)}
+.rest p{grid-column:1}
+.rest small{grid-column:2;align-self:center;color:#3d585a}
+.rest small b{color:var(--ink)}
+.gap{height:20px;align-self:center;
+  background:repeating-linear-gradient(135deg,#a9bdb5 0 1.5px,transparent 1.5px 8px)}
+.rest mark{background:var(--brk);color:#fff;font-weight:700;padding:.08em .2em;margin-left:-.2em}
+
+/* what a script makes of it */
+.log{flex:1;background:var(--sea);color:var(--foam);padding:22px var(--p) 24px;display:flex;flex-direction:column;--w:104px}
+.head,.row{display:grid;grid-template-columns:auto 1fr calc(var(--w)*3);align-items:center}
+.head{color:#b9d3d0}
+.head small:first-child{grid-column:1/3}
+.v{display:grid;grid-template-columns:repeat(3,var(--w));text-align:center;justify-items:center}
+ol{list-style:none;flex:1;display:flex;flex-direction:column}
+.row{flex:1;min-height:84px;border-top:1px solid #2b5a5f}
+.head+ol{margin-top:10px}
+.fix{--c:var(--fix);--k:var(--ink)}
+.feat{--c:var(--feat);--k:var(--ink);--n:3s}
+.brk{--c:#e8452b;--k:#fff;--n:6s}
+.row code{font:400 21px/1.5 var(--mono);color:#cfe1dd;white-space:nowrap}
+.row code b{color:var(--ink);background:var(--feat);padding:.1em .2em}
+.fix code b{background:var(--fix)}
+.row code b.x{background:var(--brk);color:#fff}
+.rail{position:relative;height:2px;margin:0 22px 0 24px;background:#4b7b7e}
+.rail::after{content:"";position:absolute;top:-6px;left:100%;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+  background:var(--c);animation:run 9s cubic-bezier(.45,0,.4,1) var(--n,0s) infinite backwards}
+.row .v{font:600 50px/68px var(--mono);color:var(--mist)}
+.v i{font-style:normal;position:relative;width:100%}
+.v i+i::before{content:".";position:absolute;left:0;transform:translateX(-50%);color:var(--mist);font-weight:600}
+.v em{display:block;font-style:normal;width:68px;margin:auto;background:var(--c);color:var(--k);font-weight:700;
+  animation:land 9s ease-out var(--n,0s) infinite backwards}
+
+@keyframes run{
+  0%{left:0;opacity:0}
+  4%{left:0;opacity:1}
+  24%{left:100%;opacity:1}
+  29%,100%{left:100%;opacity:0}
+}
+@keyframes land{
+  0%,23%{box-shadow:0 0 0 0 var(--c)}
+  27%{box-shadow:0 0 0 6px var(--c)}
+  40%,100%{box-shadow:0 0 0 0 var(--c)}
+}
+
+@media (max-width:959px){
+  small{font-size:clamp(12px,1.9vw,15px)}
+  .msg{padding-top:48px;padding-bottom:24px}
+  h1 .x small{padding:5px 0 0 6px;border-left-width:2px}
+  .rest{display:block;margin-top:38px;font-size:clamp(12.8px,2.2vw,20px)}
+  .rest small{display:block;margin-bottom:3px}
+  .rest p{margin-bottom:10px}
+  .rest p.gap{display:none}
+  .rest small.g{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .g::after{content:"";flex:1;height:14px;
+    background:repeating-linear-gradient(135deg,#a9bdb5 0 1.5px,transparent 1.5px 8px)}
+  .log{--w:56px;padding-top:16px;padding-bottom:16px}
+  .row{grid-template-columns:1fr calc(var(--w)*3);align-content:center;row-gap:6px;padding:10px 0}
+  .row code{grid-column:1/3;font-size:clamp(13px,2.2vw,20px);white-space:normal}
+  .rail{margin:0 14px 0 7px}
+  .row .v{font-size:30px;line-height:42px}
+  .v em{width:42px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rail::after,.v em{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="msg" aria-label="One commit message with its parts marked">
+    <h1><span class="t">feat<small>type</small></span><span class="s">(fares)<small>scope, optional</small></span><span class="x">!<small>breaking change</small></span><span class="d">: charge by zone<small>description</small></span></h1>
+    <div class="rest">
+      <small class="g">blank line</small><p class="gap"></p>
+      <small><b>body</b>, optional: why it changed</small>
+      <p>Fares now follow the zones a ferry crosses,<br>not the pier you board at.</p>
+      <small class="g">blank line</small><p class="gap"></p>
+      <small><b>footer</b>, optional: what breaks, which ticket</small>
+      <p><mark>BREAKING CHANGE</mark>: old pier passes expire<br>Refs: #218</p>
+    </div>
+  </section>
+
+  <section class="log" aria-label="Each commit type raises one part of the version number">
+    <div class="head">
+      <small>The release script reads each label, starting from 2.4.1</small>
+      <div class="v"><small>major</small><small>minor</small><small>patch</small></div>
+    </div>
+    <ol>
+      <li class="row fix"><code><b>fix</b>(map): show piers at night</code><span class="rail"></span><span class="v"><i>2</i><i>4</i><i><em>2</em></i></span></li>
+      <li class="row feat"><code><b>feat</b>(alerts): warn of late boats</code><span class="rail"></span><span class="v"><i>2</i><i><em>5</em></i><i>0</i></span></li>
+      <li class="row brk"><code><b>feat</b>(fares)<b class="x">!</b>: charge by zone</code><span class="rail"></span><span class="v"><i><em>3</em></i><i>0</i><i>0</i></span></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

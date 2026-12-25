@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernleaf develops three photos</title>
+<style id="scene">
+:root{--day:#d9e6ea;--ink:#14262e;--dark:#2a080d;--line:#bd6459;--sun:#ffb21a;--bad:#ee3a24}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--dark)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.pic{width:100vw;height:100vh;height:100dvh;overflow:visible}
+.tall{display:none}
+text{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.c{text-anchor:middle}.e{text-anchor:end}
+.b{font-weight:700}
+.act{fill:#46606b}
+.red{fill:#ab1d0c}
+.bg{fill:#ffd9cb;font-weight:700}
+.file{fill:#eba999}
+.ui{stroke:var(--ink);fill:none}
+.dots{fill:#8fb0bb}
+.ln{fill:none;stroke:var(--line)}
+.lnf{fill:var(--line)}
+.ev{fill:none;stroke:var(--sun)}
+.evf{fill:var(--sun)}
+.ev .x{stroke:var(--bad)}
+.evf .x{fill:var(--bad)}
+
+/* the photo comes up a little more in every frame */
+.dev use:nth-child(1){opacity:.08}
+.dev use:nth-child(2){opacity:.2}
+.dev use:nth-child(3){opacity:.32}
+.dev use:nth-child(4){opacity:.45}
+.dev use:nth-child(5){opacity:.58}
+.dev use:nth-child(6){opacity:.7}
+.dev use:nth-child(7){opacity:.8}
+.dev use:nth-child(8){opacity:.9}
+.gu use:nth-child(1){opacity:.18}
+.gu use:nth-child(2){opacity:.55}
+.gu use:nth-child(3){opacity:1}
+.pi use:nth-child(1){opacity:.15}
+.pi use:nth-child(2){opacity:.4}
+.pi use:nth-child(3){opacity:.65}
+.pi use:nth-child(4){opacity:.9}
+.pi use:nth-child(5){opacity:.72}
+.pi use:nth-child(6){opacity:1}
+
+/* one clock: the now-dot on the UI thread and the pulses share 12 s */
+.pulse{fill:none;stroke:var(--sun);stroke-linecap:round;stroke-dasharray:.6 300;opacity:0}
+.pd{stroke-dashoffset:-60;opacity:1;animation:pd 12s linear infinite}
+.pp{animation:pp 12s linear infinite}
+.pg{animation:pg 12s linear infinite}
+.now{fill:#fff}
+.wide .now{transform:translateX(736px);animation:nx 12s linear infinite}
+.tall .now{transform:translateY(460px);animation:ny 12s linear infinite}
+.ring{fill:none;stroke:var(--sun);opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 12s ease-out infinite}
+.ring:nth-child(1){animation-delay:-5.64s}
+.ring:nth-child(2){animation-delay:-3.45s;stroke:var(--bad)}
+.ring:nth-child(3){animation-delay:-1.27s}
+@keyframes nx{from{transform:translateX(-20px)}to{transform:translateX(1300px)}}
+@keyframes ny{from{transform:translateY(-12.5px)}to{transform:translateY(812.5px)}}
+@keyframes pd{0%,9%{stroke-dashoffset:0;opacity:0}9.1%{stroke-dashoffset:0;opacity:1}89.4%{stroke-dashoffset:-99;opacity:1}89.5%,to{stroke-dashoffset:-99;opacity:0}}
+@keyframes pp{0%,15.8%{stroke-dashoffset:0;opacity:0}15.9%{stroke-dashoffset:0;opacity:1}71.2%{stroke-dashoffset:-99;opacity:1}71.3%,to{stroke-dashoffset:-99;opacity:0}}
+@keyframes pg{0%,22.6%{stroke-dashoffset:0;opacity:0}22.7%{stroke-dashoffset:0;opacity:1}53%{stroke-dashoffset:-99;opacity:1}53.1%,to{stroke-dashoffset:-99;opacity:0}}
+@keyframes ring{0%{opacity:1;transform:scale(1)}11%,to{opacity:0;transform:scale(1.4)}}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.pulse,.pic .now,.ring{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="ph" width="110" height="72" patternUnits="userSpaceOnUse"><rect width="96" height="72" fill="#f8dccd"/></pattern>
+<pattern id="pv" width="96" height="122" patternUnits="userSpaceOnUse"><rect width="96" height="72" fill="#f8dccd"/></pattern>
+<g id="dune"><path fill="#dd8566" d="M6 6h84v60H6z"/><circle cx="66" cy="23" r="8" fill="#fff3e4"/><path fill="#8a2524" d="M6 48Q30 24 54 41T90 35V66H6z"/><path fill="#3d0b11" d="M6 61Q40 40 90 57V66H6z"/></g>
+<g id="pier"><path fill="#dd8566" d="M6 6h84v60H6z"/><path fill="#8a2524" d="M6 44h84v22H6z"/><path fill="#3d0b11" d="M6 35h44V24l8-8 8 8v11h4v5H6z"/><path stroke="#3d0b11" stroke-width="3" d="M14 38v22M30 38v19M46 38v16M62 38v13"/></g>
+<g id="gull"><path fill="#dd8566" d="M6 6h84v60H6z"/><circle cx="28" cy="46" r="10" fill="#fff3e4"/><path fill="#8a2524" d="M6 50h84v16H6z"/><path fill="none" stroke="#3d0b11" stroke-width="4" stroke-linecap="round" d="M40 32q8-11 15 0q7-11 15 0M16 21q5-7 10 0q5-7 10 0M66 16q4-6 8 0q4-6 8 0"/></g>
+<path id="fog" fill="#16040a" d="M6 6h84v60H6z"/>
+<g id="lost"><use href="#fog"/><path stroke="#ee3a24" stroke-width="8" stroke-linecap="round" d="M34 22l28 28M62 22L34 50"/></g>
+<path id="tip" d="M0 0l17 26h-34z"/>
+<circle id="call" r="13" fill="#d9e6ea" stroke="#14262e" stroke-width="6"/>
+<g id="ok" fill="none" stroke="#14262e"><circle r="27" fill="#ffb21a" stroke-width="5"/><path stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-12 1l8 9L12-9"/></g>
+<g id="no"><circle r="27" fill="#ee3a24" stroke="#14262e" stroke-width="5"/><path stroke="#fff" stroke-width="7" stroke-linecap="round" d="M-9-9L9 9M9-9L-9 9"/></g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="The UI thread runs on without a break while three photos develop on background threads. Each one reports back with an event: gulls ready, pier failed, dunes ready.">
+<path fill="#2a080d" d="M-3000 320h7000v3000h-7000z"/>
+<path fill="#d9e6ea" d="M-3000-3000h7000V320h-7000z"/>
+<g class="ln" stroke-width="5">
+<path id="D" pathLength="100" d="M100 230V676q0 24 24 24H1136q24 0 24-24V256"/>
+<path id="P" pathLength="100" d="M190 230V541q0 24 24 24H896q24 0 24-24V256"/>
+<path id="G" pathLength="100" d="M280 230V406q0 24 24 24H656q24 0 24-24V256"/>
+</g>
+<g class="lnf">
+<use href="#tip" transform="translate(100 362) rotate(180) scale(.8)"/>
+<use href="#tip" transform="translate(190 362) rotate(180) scale(.8)"/>
+<use href="#tip" transform="translate(280 362) rotate(180) scale(.8)"/>
+</g>
+<g class="ev" stroke-width="11"><path d="M680 406V280M1160 676V280"/><path class="x" d="M920 541V280"/></g>
+<g class="evf"><use href="#tip" x="680" y="262"/><use class="x" href="#tip" x="920" y="262"/><use href="#tip" x="1160" y="262"/></g>
+
+<g transform="translate(322 394)"><rect width="330" height="72" fill="url(#ph)"/><g class="dev gu"><use href="#gull"/><use href="#gull" x="110"/><use href="#gull" x="220"/></g></g>
+<g transform="translate(232 529)"><rect width="660" height="72" fill="url(#ph)"/><g class="dev pi"><use href="#pier"/><use href="#pier" x="110"/><use href="#pier" x="220"/><use href="#pier" x="330"/><use href="#fog" x="440"/><use href="#lost" x="550"/></g></g>
+<g transform="translate(142 664)"><rect width="990" height="72" fill="url(#ph)"/><g class="dev"><use href="#dune"/><use href="#dune" x="110"/><use href="#dune" x="220"/><use href="#dune" x="330"/><use href="#dune" x="440"/><use href="#dune" x="550"/><use href="#dune" x="660"/><use href="#dune" x="770"/><use href="#dune" x="880"/></g></g>
+<g class="m" font-size="21"><text class="m file" x="322" y="493">gulls.raw</text><text class="m file" x="232" y="628">pier.raw</text><text class="m file" x="142" y="763">dunes.raw</text></g>
+<g font-size="31"><text class="bg" x="704" y="396">Background</text><text class="bg" x="704" y="441">threads</text></g>
+
+<g stroke-width="17"><use class="pulse pd" href="#D"/><use class="pulse pp" href="#P"/><use class="pulse pg" href="#G"/></g>
+<path class="ui" stroke-width="18" d="M-3000 230H4000"/>
+<g class="dots"><circle cx="400" cy="230" r="5"/><circle cx="480" cy="230" r="5"/><circle cx="560" cy="230" r="5"/><circle cx="800" cy="230" r="5"/><circle cx="1040" cy="230" r="5"/><circle cx="1240" cy="230" r="5"/></g>
+<circle class="now" cy="230" r="8"/>
+<use href="#call" x="100" y="230"/><use href="#call" x="190" y="230"/><use href="#call" x="280" y="230"/>
+<g stroke-width="6"><circle class="ring" cx="680" cy="230" r="27"/><circle class="ring" cx="920" cy="230" r="27"/><circle class="ring" cx="1160" cy="230" r="27"/></g>
+<use href="#ok" x="680" y="230"/><use href="#no" x="920" y="230"/><use href="#ok" x="1160" y="230"/>
+
+<text x="84" y="88" font-size="56"><tspan class="b">UI thread</tspan><tspan class="act" dx="18">never waits</tspan></text>
+<g class="c b" font-size="28"><text x="190" y="152">3 photos started</text><text x="680" y="152">gulls ready</text><text class="red" x="920" y="152">pier failed</text><text x="1160" y="152">dunes ready</text></g>
+<g class="c" font-size="19"><text class="m" x="190" y="180">DevelopAsync()</text><text class="m" x="680" y="180">DevelopCompleted</text><text class="m" x="920" y="180">DevelopCompleted</text><text class="m" x="1160" y="180">DevelopCompleted</text></g>
+<g class="c" font-size="20"><text class="act" x="400" y="209">scroll</text><text class="act" x="480" y="209">crop</text><text class="act" x="560" y="209">zoom</text><text class="act" x="800" y="209">rotate</text><text class="act" x="1040" y="209">caption</text><text class="act" x="1240" y="209">undo</text></g>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="Time runs downwards. The UI thread runs on without a break while three photos develop on background threads and report back with events: gulls ready, pier failed, dunes ready.">
+<path fill="#d9e6ea" d="M-3000-3000H184V4000H-3000z"/>
+<g class="ln" stroke-width="3.5">
+<path id="d" pathLength="100" d="M152 62.5H340q12 0 12 12V713q0 12-12 12H168"/>
+<path id="p" pathLength="100" d="M152 119H276q12 0 12 12V563q0 12-12 12H168"/>
+<path id="g" pathLength="100" d="M152 175H212q12 0 12 12V413q0 12-12 12H168"/>
+</g>
+<g class="lnf">
+<use href="#tip" transform="translate(204 62.5) rotate(90) scale(.5)"/>
+<use href="#tip" transform="translate(204 119) rotate(90) scale(.5)"/>
+<use href="#tip" transform="translate(204 175) rotate(90) scale(.5)"/>
+</g>
+<g class="ev" stroke-width="7"><path d="M212 425H182M340 725H182"/><path class="x" d="M276 575H182"/></g>
+<g class="evf"><use href="#tip" transform="translate(171 425) rotate(-90) scale(.6)"/><use class="x" href="#tip" transform="translate(171 575) rotate(-90) scale(.6)"/><use href="#tip" transform="translate(171 725) rotate(-90) scale(.6)"/></g>
+
+<g transform="translate(196 208) scale(.58)"><rect width="96" height="366" fill="url(#pv)"/><g class="dev gu"><use href="#gull"/><use href="#gull" y="122"/><use href="#gull" y="244"/></g></g>
+<g transform="translate(260 149) scale(.58)"><rect width="96" height="732" fill="url(#pv)"/><g class="dev pi"><use href="#pier"/><use href="#pier" y="122"/><use href="#pier" y="244"/><use href="#pier" y="366"/><use href="#fog" y="488"/><use href="#lost" y="610"/></g></g>
+<g transform="translate(324 89) scale(.58)"><rect width="96" height="1098" fill="url(#pv)"/><g class="dev"><use href="#dune"/><use href="#dune" y="122"/><use href="#dune" y="244"/><use href="#dune" y="366"/><use href="#dune" y="488"/><use href="#dune" y="610"/><use href="#dune" y="732"/><use href="#dune" y="854"/><use href="#dune" y="976"/></g></g>
+<g font-size="18"><text class="bg" x="200" y="640">Background</text><text class="bg" x="200" y="668">threads</text></g>
+
+<g stroke-width="11"><use class="pulse pd" href="#d"/><use class="pulse pp" href="#p"/><use class="pulse pg" href="#g"/></g>
+<path class="ui" stroke-width="12" d="M152-3000V4000"/>
+<g class="dots"><circle cx="152" cy="250" r="3.5"/><circle cx="152" cy="300" r="3.5"/><circle cx="152" cy="350" r="3.5"/><circle cx="152" cy="500" r="3.5"/><circle cx="152" cy="650" r="3.5"/><circle cx="152" cy="775" r="3.5"/></g>
+<circle class="now" cx="152" r="5"/>
+<g transform="translate(152 0) scale(.62)"><use href="#call" y="100.8"/><use href="#call" y="192"/><use href="#call" y="282.3"/></g>
+<g stroke-width="4"><circle class="ring" cx="152" cy="425" r="16"/><circle class="ring" cx="152" cy="575" r="16"/><circle class="ring" cx="152" cy="725" r="16"/></g>
+<g transform="translate(152 0) scale(.62)"><use href="#ok" y="685.5"/><use href="#no" y="927.4"/><use href="#ok" y="1169.4"/></g>
+
+<text class="b" x="14" y="32" font-size="24">UI thread</text><text class="act" x="14" y="64" font-size="15">never waits</text>
+<g class="e b" font-size="16"><text x="130" y="114">3 started</text><text x="130" y="420">gulls ready</text><text class="red" x="130" y="570">pier failed</text><text x="130" y="720">dunes ready</text></g>
+<g class="e" font-size="12"><text class="m" x="130" y="134">DevelopAsync()</text><text class="m" x="130" y="440">DevelopCompleted</text><text class="m" x="130" y="590">DevelopCompleted</text><text class="m" x="130" y="740">DevelopCompleted</text></g>
+<g class="e" font-size="14"><text class="act" x="136" y="255">scroll</text><text class="act" x="136" y="305">crop</text><text class="act" x="136" y="355">zoom</text><text class="act" x="136" y="505">rotate</text><text class="act" x="136" y="655">caption</text><text class="act" x="136" y="780">undo</text></g>
+</svg>
+</body>
+</html>

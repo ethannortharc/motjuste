@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hollin Skerry Light, 1871 to 2019</title>
+<style id="core">
+.timeline{
+  --timeline-line:#cf9f5a;      /* rope, light strand */
+  --timeline-shade:#573817;     /* rope, dark strand */
+  --timeline-marker:#dba83a;    /* marker metal */
+  --timeline-ink:#1b2c3b;       /* text, outlines, leaders */
+  --timeline-thickness:11px;    /* width of the line */
+  --timeline-dot:30px;          /* marker diameter */
+  --timeline-reach:44px;        /* line centre to label */
+  --timeline-date:46px;         /* size of the dates */
+  --timeline-gap:28px;          /* space between events */
+  --_axis:calc(var(--timeline-dot)/2 + 3px);
+  position:relative;isolation:isolate;
+  display:grid;gap:var(--timeline-gap);
+  margin:0;padding:16px 0;list-style:none;
+  color:var(--timeline-ink);
+  font:16px/1.35 Baskerville,"Palatino Linotype","Book Antiqua",Palatino,serif;
+}
+/* the one continuous line */
+.timeline::before{
+  content:"";position:absolute;z-index:-1;inset-block:0;
+  left:calc(var(--_axis) - var(--timeline-thickness)/2);width:var(--timeline-thickness);
+  background:
+    linear-gradient(90deg,rgb(40 22 4/.5),transparent 35% 60%,rgb(40 22 4/.55)),
+    repeating-linear-gradient(155deg,var(--timeline-shade) 0 1.5px,var(--timeline-line) 3.5px 7px,var(--timeline-shade) 9px);
+}
+.timeline__item{position:relative;padding-left:calc(var(--_axis) + var(--timeline-reach))}
+/* marker, centred on the date */
+.timeline__item::before{
+  content:"";position:absolute;box-sizing:border-box;
+  left:calc(var(--_axis) - var(--timeline-dot)/2);
+  top:calc((var(--timeline-date) - var(--timeline-dot))/2);
+  width:var(--timeline-dot);height:var(--timeline-dot);
+  border:2px solid var(--timeline-ink);border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fff6d2,var(--timeline-marker) 42%,#80520f);
+  box-shadow:0 2px 4px rgb(40 22 4/.4);
+}
+/* leader from marker to date */
+.timeline__item::after{
+  content:"";position:absolute;z-index:-1;left:var(--_axis);
+  top:calc(var(--timeline-date)/2 - 1px);
+  width:calc(var(--timeline-reach) - 8px);height:2px;background:var(--timeline-ink);
+}
+.timeline__date{display:block;font-size:var(--timeline-date);font-weight:700;line-height:1;font-variant-numeric:lining-nums}
+.timeline__title{margin:3px 0 0;font-size:20px;font-weight:700;line-height:1.2}
+.timeline__text{margin:2px 0 0}
+/* room for both sides: centre the line and alternate */
+@media (min-width:720px){
+  .timeline{--_axis:50%}
+  .timeline__item:nth-child(even){padding:0 calc(50% + var(--timeline-reach)) 0 0;text-align:right}
+  .timeline__item:nth-child(even)::after{left:auto;right:50%}
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f0e1b9;color:#1b2c3b;font:17px/1.4 Baskerville,"Palatino Linotype","Book Antiqua",Palatino,serif}
+header{position:relative;padding:28px 20px 40px}
+header>*{position:relative}
+header::after{content:"";position:absolute;inset:auto 0 0;height:9px;border-block:1.5px solid;background:repeating-linear-gradient(90deg,#1b2c3b 0 32px,#f8f0d8 32px 64px)}
+.coast{position:absolute;inset:0;width:100%;height:100%;stroke:#1b2c3b}
+#shore{vector-effect:non-scaling-stroke}
+h1{max-width:210px;margin:0;font-size:46px;line-height:.95;letter-spacing:-.01em}
+header p{max-width:200px;margin:14px 0 0}
+.rose,header .flash{display:none}
+
+.stage{display:grid;width:100%;max-width:880px;margin-inline:auto;padding-inline:20px}
+.stage>*{grid-area:1/1;padding-block:32px;gap:26px;grid-auto-rows:1fr}
+.plates{display:grid;pointer-events:none}
+.plates svg{justify-self:end;width:98px;aspect-ratio:5/3;overflow:visible;fill:none;stroke:#1b2c3b;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.stage .timeline__title{padding-right:100px}
+.beam{animation:flash 5s ease-in-out infinite}
+@keyframes flash{0%,100%{opacity:.45}50%{opacity:1}}
+
+@media (min-width:720px){
+  .stage>*{gap:8px}
+  .stage .timeline__title{padding-right:0}
+  .plates svg{width:185px;margin-right:calc(50% + 44px)}
+  .plates svg:nth-child(even){justify-self:start;margin:0 0 0 calc(50% + 44px)}
+}
+@media (min-width:1060px){
+  body{display:grid;grid-template-columns:400px minmax(0,1fr);padding-right:20px}
+  header{display:flex;flex-direction:column;padding:44px 48px 40px}
+  header::after{display:none}
+  h1{font-size:62px}
+  header p{max-width:192px;margin-top:20px}
+  .rose{display:block;width:144px;margin-top:auto}
+  header .flash{display:block;max-width:215px;font-style:italic}
+  .stage>*{gap:0;padding-block:42px 20px}
+}
+@media (prefers-reduced-motion:reduce){.beam{animation:none;opacity:.85}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="coast" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+    <defs><path id="shore" d="M-9-9H330C360 90 300 170 322 260S380 400 340 500 290 640 330 720 350 780 340 809H-9z"/></defs>
+    <use href="#shore" fill="#a5c9c9" stroke-width="2"/>
+    <use href="#shore" x="-26" fill="#c6dddb" stroke-width=".8"/>
+    <use href="#shore" x="-52" fill="#e4ede5" stroke-width=".8"/>
+  </svg>
+  <h1>Hollin Skerry Light</h1>
+  <p>One tower on one rock, and a hundred and forty-eight years of weather.</p>
+  <svg class="rose" viewBox="-80 -80 160 160" fill="none" stroke="#1b2c3b" aria-hidden="true">
+    <defs><g id="point"><path d="M0-58L11-11 0 0z" fill="#1b2c3b"/><path d="M0-58L-11-11 0 0z" fill="#f8f0d8"/></g></defs>
+    <circle r="72" stroke-width="9" stroke-dasharray="1.5 4.783"/><circle r="64"/><circle r="30"/>
+    <g transform="rotate(45) scale(.68)"><use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/></g>
+    <use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+  </svg>
+  <p class="flash">White flash every five seconds, seen for seventeen miles.</p>
+</header>
+
+<main class="stage">
+<!-- use:start -->
+<ol class="timeline">
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="1871">1871</time>
+    <h2 class="timeline__title">Foundation</h2>
+    <p class="timeline__text">Forty masons row out and pin granite to the reef.</p>
+  </li>
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="1874">1874</time>
+    <h2 class="timeline__title">First light</h2>
+    <p class="timeline__text">An oil lamp burns through a November night.</p>
+  </li>
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="1903">1903</time>
+    <h2 class="timeline__title">The long gale</h2>
+    <p class="timeline__text">Waves reach the gallery for nine days. It holds.</p>
+  </li>
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="1931">1931</time>
+    <h2 class="timeline__title">Red bands</h2>
+    <p class="timeline__text">Electricity arrives, and with it two coats of red.</p>
+  </li>
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="1988">1988</time>
+    <h2 class="timeline__title">Last keeper</h2>
+    <p class="timeline__text">She locks the door, pockets the key and rows home.</p>
+  </li>
+  <li class="timeline__item">
+    <time class="timeline__date" datetime="2019">2019</time>
+    <h2 class="timeline__title">Restoration</h2>
+    <p class="timeline__text">Stone, lens and paint made good. The lamp turns.</p>
+  </li>
+</ol>
+<!-- use:end -->
+
+<div class="plates" aria-hidden="true">
+  <svg viewBox="0 0 180 108">
+    <defs>
+      <g id="rock">
+        <path d="M46 101l9-13 14-3 9-7h27l10 7 14 4 9 12z" fill="#8b8673"/>
+        <path d="M70 85l6 9M112 86l-5 8M6 101q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0M28 107q7-5 14 0t14 0 14 0M104 107q7-5 14 0t14 0 14 0" stroke="#2f6472"/>
+      </g>
+      <g id="tower">
+        <path d="M80 78L84 30H98L102 78z" fill="#fffaf0"/>
+        <path d="M85 16h12v11H85z" fill="#f6cf55"/>
+        <path d="M84 16q7-10 14 0zM80 27h22v3H80zM88 78v-9q3-4 6 0v9z" fill="#1b2c3b"/>
+        <path d="M91 11V5M91 47v5"/>
+      </g>
+      <g id="banded">
+        <use href="#rock"/><use href="#tower"/>
+        <path d="M81 66L82 55H100L101 66zM83 42L84 30H98L99 42z" fill="#bd3f2a"/>
+      </g>
+      <path id="beam" d="M84 21L14 5V37zM98 21L168 5V37z" fill="#f3c33c" stroke="none"/>
+    </defs>
+    <use href="#rock"/>
+    <path d="M80 78L81.300 62H100.700L102 78z" fill="#fffaf0"/>
+    <path d="M80.600 70H101.400M88 62v8M95 62v8M84 70v8M91 70v8M98 70v8"/>
+    <path d="M60 87V22M60 80L91 28M60 22L91 28V42" stroke-width="2.200"/>
+    <path d="M84 42h14v9H84z" fill="#fffaf0"/>
+  </svg>
+  <svg viewBox="0 0 180 108"><use class="beam" href="#beam"/><use href="#rock"/><use href="#tower"/></svg>
+  <svg viewBox="0 0 180 108">
+    <use href="#rock"/><use href="#tower"/>
+    <path d="M2 103C22 94 26 34 60 30c17-1 21 14 9 17-9-3-15 5-11 16 6 17 20 26 36 40z" fill="#6fa0a8"/>
+    <path d="M20 98C36 84 34 52 53 42M42 100C48 88 45 76 46 66" stroke="#fffaf0"/>
+    <path d="M124 10l-8 18M144 8l-8 18M164 14l-8 18M134 36l-8 18M156 40l-8 18M140 64l-7 15M166 66l-7 15"/>
+  </svg>
+  <svg viewBox="0 0 180 108"><use class="beam" href="#beam"/><use href="#banded"/></svg>
+  <svg viewBox="0 0 180 108">
+    <use href="#banded"/>
+    <path d="M143 88l2-14q5-5 9 0l3 14z" fill="#2f6472"/><circle cx="149.500" cy="66" r="4.500" fill="#fffaf0"/>
+    <path d="M128 87h44l-8 13h-28z" fill="#b98545"/>
+    <path d="M153 77l-22 24" stroke-width="2.200"/>
+    <path d="M20 30q6-6 10 0 4-6 10 0M42 16q4-4 7 0 3-4 7 0"/>
+  </svg>
+  <svg viewBox="0 0 180 108">
+    <use class="beam" href="#beam"/><use href="#banded"/>
+    <path d="M81 29Q60 66 26 84M101 29Q122 66 156 84"/>
+    <path d="M80 33Q59 69 27 87M102 33Q123 69 155 87" stroke="#bd3f2a" stroke-width="6" stroke-dasharray="5 6" stroke-linecap="butt"/>
+  </svg>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tern Point Herbarium, Sheet 27</title>
+<style id="core">
+.cyanotype {
+  --cyanotype-blue: #07305c;      /* full-strength Prussian blue */
+  --cyanotype-thin: #2f6fa5;      /* single thin coat at the brushed edges */
+  --cyanotype-paper: #f5f1e4;     /* bare paper, also the silhouettes */
+  --cyanotype-lifted: #a9cde8;    /* parts that did not touch the paper */
+  --cyanotype-brush: 130;         /* width of one brush stroke */
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--cyanotype-paper);
+  isolation: isolate;
+}
+.cyanotype__paper { fill: var(--cyanotype-paper); }
+
+/* brushed emulsion: draw plain lines, the filter frays their ends */
+.cyanotype__wash {
+  fill: none;
+  stroke: var(--cyanotype-blue);
+  stroke-width: var(--cyanotype-brush);
+  filter: url(#cyanotype-brush);
+}
+.cyanotype__wash--thin {
+  stroke: var(--cyanotype-thin);
+  stroke-width: calc(var(--cyanotype-brush) * .85);
+}
+
+/* any shape laid on the sheet: crisp where pressed, hazy where not */
+.cyanotype__print {
+  fill: currentColor;
+  filter: url(#cyanotype-expose);
+}
+.cyanotype__print--lifted {
+  color: var(--cyanotype-lifted);
+  opacity: .62;
+  filter: url(#cyanotype-lift);
+}
+
+/* cold-press tooth over everything */
+.cyanotype__grain {
+  filter: url(#cyanotype-grain);
+  mix-blend-mode: hard-light;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #f5f1e4; }
+.board > svg { position: absolute; inset: 0; width: 1280px; height: 800px; }
+.note {
+  font: 27px "Bradley Hand", "Segoe Print", "Ink Free", "Noteworthy", cursive;
+  fill: #123f70;
+}
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="cyanotype" viewBox="0 0 1280 800" role="img" aria-label="Pale fern and grass on a deep blue brushed ground">
+  <defs>
+    <filter id="cyanotype-brush" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="34 3" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".003 .11" numOctaves="3" seed="8" result="n"/>
+      <feComposite in="b" in2="n" operator="arithmetic" k2="5" k3="8" k4="-6" result="edge"/>
+      <feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 99 0"/>
+      <feComposite in2="edge" operator="in" result="coat"/>
+      <feColorMatrix in="n" values="0 0 0 0 .3 0 0 0 0 .56 0 0 0 0 .8 0 0 0 1.3 -.55"/>
+      <feComposite in2="edge" operator="in" result="streaks"/>
+      <feMerge><feMergeNode in="coat"/><feMergeNode in="streaks"/></feMerge>
+    </filter>
+    <filter id="cyanotype-expose" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.5"/>
+      <feColorMatrix values="0 0 0 0 .6 0 0 0 0 .79 0 0 0 0 .93 0 0 0 .62 0" result="haze"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".007" numOctaves="5" seed="4"/>
+      <feComponentTransfer result="contact"><feFuncA type="table" tableValues=".3 .3 .3 .5 .88 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="contact" operator="in" result="crisp"/>
+      <feMerge><feMergeNode in="haze"/><feMergeNode in="crisp"/></feMerge>
+    </filter>
+    <filter id="cyanotype-lift" x="-20%" y="-10%" width="140%" height="120%"><feGaussianBlur stdDeviation="2.6"/></filter>
+    <filter id="cyanotype-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="2"/>
+      <feDiffuseLighting surfaceScale="3" diffuseConstant=".72" lighting-color="#fff"><feDistantLight azimuth="225" elevation="44"/></feDiffuseLighting>
+    </filter>
+    <linearGradient id="cy-leaf" gradientUnits="userSpaceOnUse" x1="0" y1="-24" x2="0" y2="24">
+      <stop stop-color="currentColor" stop-opacity=".5"/><stop offset=".5" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+
+  <rect class="cyanotype__paper" width="100%" height="100%"/>
+  <path class="cyanotype__wash cyanotype__wash--thin" d="M56 98 1150 92M120 190 1236 182M48 380 1180 375M130 480 1232 486M62 652 1165 658"/>
+  <path class="cyanotype__wash" d="M94 118 1184 110M72 215 1204 222M100 320 1190 312M78 425 1210 430M96 530 1182 524M84 628 1200 632"/>
+
+  <g class="cyanotype__print cyanotype__print--lifted" style="fill:none" stroke="currentColor" stroke-linecap="round">
+    <path stroke-width="6" d="M742 676C770 480 850 240 985 110M742 676C764 560 756 420 806 300"/>
+    <path stroke-width="13" stroke-dasharray="5 17" d="M890 218C920 172 950 140 990 106"/>
+  </g>
+
+  <!-- one leaflet pair, doubled five times along the stem -->
+  <g class="cyanotype__print">
+    <g transform="translate(500 605)rotate(20)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="7.5" d="M0 0Q-2 40 6 70"/>
+      <g id="cy-f4"><g id="cy-f3"><g id="cy-f2"><g id="cy-f1"><g id="cy-f0">
+        <path stroke-width="7" d="M0 0V-48"/>
+        <g id="cy-pinna" transform="rotate(-18)">
+          <path stroke-width="3.5" d="M0 0H194"/>
+          <path stroke="url(#cy-leaf)" stroke-width="9.5" d="M14-14 6 0 14 14M28-17 20 0 28 17M42-19 34 0 42 19M56-19 48 0 56 19M70-18 62 0 70 18M84-17 76 0 84 17M98-16 90 0 98 16M112-15 104 0 112 15M126-13 118 0 126 13M139-11 131 0 139 11M152-9 144 0 152 9M163-7 156 0 163 7M174-5 167 0 174 5M183-3 178 0 183 3"/>
+        </g>
+        <use href="#cy-pinna" transform="translate(0-22)scale(-1 1)"/></g>
+        <use href="#cy-f0" transform="translate(0-48)rotate(1.2)scale(.925)"/></g>
+        <use href="#cy-f1" transform="translate(.9-92.4)rotate(2.4)scale(.856)"/></g>
+        <use href="#cy-f2" transform="translate(5-171.4)rotate(4.8)scale(.732)"/></g>
+        <use href="#cy-f3" transform="translate(19.2-296)rotate(9.6)scale(.536)"/></g>
+      <use href="#cy-f4" transform="translate(55.8-450.8)rotate(19.2)scale(.287)"/>
+    </g>
+  </g>
+
+  <rect class="cyanotype__grain" width="100%" height="100%"/>
+</svg>
+<!-- use:end -->
+
+<svg class="cyanotype" viewBox="0 0 1280 800" role="img" aria-label="Seaweed, a feather and a handwritten specimen note">
+  <defs>
+    <pattern id="barb" width="6.5" height="6.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><path d="M3.2 0V6.5" stroke="currentColor" stroke-width="3.6"/></pattern>
+    <pattern id="barb-r" href="#barb" patternTransform="rotate(36)"/>
+    <g id="seg">
+      <path opacity=".62" d="M-9 4C-15-40-7-90-15-134L0-124 15-136C8-90 15-40 8 4Z"/>
+      <path d="M-2 4C-5-40 3-90-1-128H2C6-90-1-40 3 4Z"/>
+      <ellipse cx="-9" cy="-84" rx="8" ry="11"/><ellipse cx="10" cy="-78" rx="7" ry="10"/>
+    </g>
+    <g id="w1"><use href="#seg"/><path opacity=".85" d="M-12-126C-28-150-30-180-21-198-8-188-2-164 0-138 4-164 12-190 27-202 32-178 26-150 12-126Z"/></g>
+    <g id="w2"><use href="#seg"/><use href="#w1" transform="translate(-4-126)rotate(-16)scale(.78)"/><use href="#w1" transform="translate(4-126)rotate(14)scale(.84)"/></g>
+    <g id="w3"><use href="#seg"/><use href="#w2" transform="translate(-4-126)rotate(-16)scale(.8)"/><use href="#w2" transform="translate(4-126)rotate(15)scale(.86)"/></g>
+  </defs>
+
+  <g class="cyanotype__print">
+    <g transform="translate(262 664)rotate(3)scale(1.2)">
+      <use href="#seg"/>
+      <use href="#w3" transform="translate(-4-126)rotate(-15)scale(.8)"/>
+      <use href="#w3" transform="translate(4-126)rotate(14)scale(.84)"/>
+      <path d="M-9 0C-24 4-30 12-34 20-20 14-14 14-8 20-4 12 4 12 8 20 14 12 22 12 32 18 28 8 20 2 8 0Z"/>
+    </g>
+  </g>
+
+  <g class="cyanotype__print cyanotype__print--lifted">
+    <path transform="translate(832 655)rotate(28)scale(1.15)" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M0-52C-20-54-36-66-44-88M0-62C-18-66-36-84-42-108M0-74C-14-80-30-100-36-128M0-46C14-50 28-60 34-80M0-56C14-62 28-78 32-100M0-68C12-76 24-94 28-118"/>
+  </g>
+  <g class="cyanotype__print">
+    <g transform="translate(832 655)rotate(28)scale(1.15)">
+      <g opacity=".5">
+        <path id="vane" d="M0-88C-30-106-52-150-56-204L-14-170-58-222C-61-290-52-360-39-410L1-374-34-425C-20-470 10-505 40-520 5-360 0-180 0-88Z"/>
+        <path id="vane-r" d="M0-74C18-95 34-130 38-180 42-215 44-250 46-280L14-246 47-296C50-330 52-370 53-396 56-440 52-490 40-520 5-360 0-180 0-74Z"/>
+      </g>
+      <use href="#vane" fill="url(#barb)"/><use href="#vane-r" fill="url(#barb-r)"/>
+      <path d="M-3.5 0C-3-180 2-360 40-520 9-360 4-180 3.5 0Z"/>
+    </g>
+  </g>
+
+  <g class="note" transform="rotate(-.5 640 750)">
+    <text x="98" y="757">No. 27 &#160;Wood fern, gull feather, wrack</text>
+    <text x="1182" y="757" text-anchor="end">Tern Point, low tide, 9 June</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>

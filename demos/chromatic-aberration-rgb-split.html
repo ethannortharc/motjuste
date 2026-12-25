@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Channel 47, 02:58 AM</title>
+<style id="core">
+.chromatic-aberration-rgb-split {
+  --red: #ff1a2e;      /* each channel keeps one full primary, */
+  --green: #1dff5a;    /* so all three add up to white         */
+  --blue: #2a4bff;
+  --split: 12px;       /* sideways pull of red and blue, in viewBox units */
+  --rise: 3px;         /* how far green drifts upwards */
+  --ground: #07070b;   /* keep it near black: the channels are light */
+  --scan: .3;          /* scan line strength, 0 to 1 */
+  --loop: 7s;          /* time from one burst to the next */
+  position: relative;
+  box-sizing: border-box;
+  padding: 5%;
+  overflow: hidden;
+  background: var(--ground);
+}
+.chromatic-aberration-rgb-split::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(#0000 0 2px, #000 2px 4px);
+  opacity: var(--scan);
+}
+.chromatic-aberration-rgb-split svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1000 / 556;
+  overflow: visible;
+  font: 900 330px Impact, "Helvetica Neue Condensed Black", "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  font-synthesis: none;
+  letter-spacing: 8px;
+}
+/* three copies of the words, added together as light */
+.chromatic-aberration-rgb-split g { isolation: isolate; }
+.chromatic-aberration-rgb-split use {
+  --x: calc(var(--dir) * var(--split));
+  mix-blend-mode: screen;
+  transform: translate(var(--x), var(--y, 0px));
+  animation: rgb-split-jitter var(--loop) step-end infinite;
+}
+.chromatic-aberration-rgb-split use:nth-child(1) { --dir: -1; fill: var(--red); }
+.chromatic-aberration-rgb-split use:nth-child(2) { --dir: 0; --y: calc(var(--rise) * -1); fill: var(--green); }
+.chromatic-aberration-rgb-split use:nth-child(3) { --dir: 1; fill: var(--blue); }
+
+/* bands torn further out than the rest */
+.chromatic-aberration-rgb-split__slice {
+  --split: 18px;
+  --shift: -30px;
+  transform: translate(var(--shift), 0);
+  animation: rgb-split-tear var(--loop) step-end infinite;
+}
+.chromatic-aberration-rgb-split__slice--right { --shift: 44px; }
+.chromatic-aberration-rgb-split__slice--right use:nth-child(2) { --dir: 1; }
+.chromatic-aberration-rgb-split__slice--right use:nth-child(3) { --dir: .1; }
+
+@keyframes rgb-split-jitter {
+  0%, 38%, 74% { transform: translate(var(--x), var(--y, 0px)); }
+  22% { transform: translate(calc(var(--x) * 1.2), var(--y, 0px)); }
+  62%, 69% { transform: translate(calc(var(--x) * 1.6), var(--y, 0px)); }
+  65% { transform: translate(calc(var(--x) * .7), var(--y, 0px)); }
+}
+@keyframes rgb-split-tear {
+  0%, 38%, 69% { transform: translate(var(--shift), 0); }
+  22%, 74% { transform: translate(calc(var(--shift) * .7), 0); }
+  62% { transform: translate(calc(var(--shift) * -.5), 0); }
+  65% { transform: translate(calc(var(--shift) * .9), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chromatic-aberration-rgb-split :is(g, use) { animation: none; }
+}
+</style>
+<style id="scene">
+:root {
+  --edge: clamp(20px, 4.7vw, 90px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.1'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+  --streaks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='60'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .93 0 0 0 0 1 7 0 0 0 -3.7'/%3E%3C/filter%3E%3Crect width='900' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { margin: 0; background: #07070b; }
+.tv {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 380px;
+  overflow: hidden;
+  color: #e9ecf2;
+  font: 600 clamp(13px, 1.35vw, 20px)/1.5 ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  text-shadow: -1px 0 #ff1a2e99, 1px 0 #2a4bffcc;
+}
+.tv .chromatic-aberration-rgb-split { height: 100%; padding: 70px var(--edge) 88px; }
+.tv svg { height: 100%; aspect-ratio: auto; }
+
+.row {
+  position: absolute;
+  inset: 24px var(--edge) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  letter-spacing: .04em;
+}
+.row--low { inset: auto var(--edge) 42px; }
+.row span { white-space: nowrap; }
+.meter {
+  display: inline-block;
+  width: 100px;
+  height: .75em;
+  margin-left: .8em;
+  background:
+    repeating-linear-gradient(90deg, #0000 0 6px, #07070b 6px 10px),
+    linear-gradient(90deg, currentColor 60%, #fff3 0);
+}
+.note { position: absolute; right: var(--edge); bottom: 94px; width: 21vw; margin: 0; }
+.note b { display: block; margin-top: .8em; color: #fff; }
+
+/* tape edge, grain, a slow hum bar and the falloff of the tube */
+.tape {
+  position: absolute;
+  inset: auto 0 0;
+  height: 26px;
+  background: var(--streaks);
+  animation: tape 1.6s steps(4) infinite;
+}
+.air, .air::before, .air::after { position: absolute; inset: 0; pointer-events: none; }
+.air { box-shadow: inset 0 0 14vmin #000b; }
+.air::before, .air::after { content: ""; }
+.air::before { inset: -160px; background: var(--grain); opacity: .3; animation: grain 1.2s step-end infinite; }
+.air::after {
+  height: 32%;
+  background: linear-gradient(#fff0, #cfe0ff14 60%, #fff0);
+  animation: hum 11s linear infinite;
+}
+@keyframes tape { to { background-position: -900px 0; } }
+@keyframes grain {
+  25% { transform: translate(90px, -60px); }
+  50% { transform: translate(-70px, 110px); }
+  75% { transform: translate(40px, 80px); }
+}
+@keyframes hum { from { transform: translateY(-100%); } to { transform: translateY(320%); } }
+
+@media (max-width: 720px), (orientation: portrait) {
+  .tv { min-height: 560px; }
+  .tv .chromatic-aberration-rgb-split { padding-top: 17vh; padding-bottom: 0; }
+  .tv svg { height: 42vh; }
+  .note { inset: 64vh var(--edge) auto; width: auto; max-width: 32ch; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape, .air::before, .air::after { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="tv">
+<!-- use:start -->
+<div class="chromatic-aberration-rgb-split" role="img" aria-label="Signal lost">
+  <svg viewBox="0 0 1000 556" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <!-- textLength holds the width, whichever font is found -->
+      <g id="rgb-words">
+        <text y="266" textLength="1000" lengthAdjust="spacingAndGlyphs">SIGNAL</text>
+        <text y="550" textLength="675" lengthAdjust="spacingAndGlyphs">LOST</text>
+      </g>
+      <clipPath id="rgb-rest"><path d="M-200-60h1400v178h-1400zM-200 164h1400v252h-1400zM-200 466h1400v150h-1400z"/></clipPath>
+      <clipPath id="rgb-band-1"><path d="M-200 118h1400v46h-1400z"/></clipPath>
+      <clipPath id="rgb-band-2"><path d="M-200 416h1400v50h-1400z"/></clipPath>
+    </defs>
+    <g clip-path="url(#rgb-rest)">
+      <use href="#rgb-words"/><use href="#rgb-words"/><use href="#rgb-words"/>
+    </g>
+    <g class="chromatic-aberration-rgb-split__slice" clip-path="url(#rgb-band-1)">
+      <use href="#rgb-words"/><use href="#rgb-words"/><use href="#rgb-words"/>
+    </g>
+    <g class="chromatic-aberration-rgb-split__slice chromatic-aberration-rgb-split__slice--right" clip-path="url(#rgb-band-2)">
+      <use href="#rgb-words"/><use href="#rgb-words"/><use href="#rgb-words"/>
+    </g>
+  </svg>
+</div>
+<!-- use:end -->
+  <div class="row"><span>CH 47 NIGHT SERVICE</span><span>02:58:41 AM</span></div>
+  <p class="note">The picture went first. The sound stayed a little longer.<b>Leave the set on.</b></p>
+  <div class="row row--low"><span>TRACKING<i class="meter"></i></span><span>RETRY 06</span></div>
+  <div class="tape"></div>
+  <div class="air"></div>
+</main>
+</body>
+</html>

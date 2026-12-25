@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The sea keeps time</title>
+<style id="core">
+.rhythm {
+  isolation: isolate;
+  --rhythm-unit: 8px;         /* base unit: every distance is a multiple of it */
+  --rhythm-lead: 3;           /* line height, in units */
+  --rhythm-pitch: 3;          /* stem-to-stem distance in the word, in units */
+  --rhythm-measure: 13.5;     /* line length, in stems */
+  --rhythm-size: 16px;        /* text size */
+  --rhythm-slant: 0deg;       /* stroke angle of the word */
+  --rhythm-drop: .35em;       /* seats text on the lines; .35em suits Georgia */
+  --rhythm-ink: #1c1a38;
+  --rhythm-paper: #f8f7fd;
+  --rhythm-grid: #dcd8ee;     /* baseline lines */
+  --rhythm-band: #d5ccfb;     /* spacing bands */
+  --rhythm-beat: #ff5b3d;     /* ticks through the stems */
+  --rhythm-line: calc(var(--rhythm-lead) * var(--rhythm-unit));
+  --rhythm-stem: calc(var(--rhythm-pitch) * var(--rhythm-unit));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(15 * var(--rhythm-stem));
+  max-width: 100%;
+  color: var(--rhythm-ink);
+  font: var(--rhythm-size)/var(--rhythm-line) Georgia, Gelasio, "Times New Roman", serif;
+  background: linear-gradient(transparent calc(100% - 1px), var(--rhythm-grid) 0) 0 0 / 100% var(--rhythm-line) var(--rhythm-paper);
+}
+@media (min-width: 560px) { .rhythm { --rhythm-lead: 4; --rhythm-pitch: 4; --rhythm-size: 20px; } }
+@media (min-width: 1000px) { .rhythm { --rhythm-pitch: 8; --rhythm-measure: 9; } }
+
+/* the ruler: one stripe on, one stripe off, one unit each */
+.rhythm::before {
+  content: "";
+  position: absolute;
+  inset: calc(5 * var(--rhythm-stem)) auto 0 0;
+  width: var(--rhythm-unit);
+  background: repeating-linear-gradient(#a897f0 0 var(--rhythm-unit), transparent 0 calc(2 * var(--rhythm-unit)));
+}
+
+/* the word: 15 stems, one pitch */
+.rhythm__word { display: block; width: 100%; height: auto; overflow: visible; }
+.rhythm__letters { fill: var(--rhythm-ink); transform: skewX(calc(-1 * var(--rhythm-slant))); transition: transform .5s; }
+.rhythm__ticks, .rhythm__beat { fill: none; stroke: var(--rhythm-beat); }
+.rhythm__beat { stroke-width: 7; animation: rhythm-beat 10.5s steps(15) infinite; }
+@keyframes rhythm-beat { to { transform: translateX(720px); } }
+
+/* the block: line heights and gaps are whole units, baselines land on the lines */
+.rhythm__title, .rhythm__text {
+  --gap: var(--rhythm-lead);  /* space above, in units */
+  --lines: 1;
+  --seat: calc(var(--lines) * var(--rhythm-line) / 2 - var(--rhythm-drop));
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--rhythm-measure) * var(--rhythm-stem));
+  max-width: calc(100% - 1.5 * var(--rhythm-stem));
+  margin: calc(var(--gap) * var(--rhythm-unit)) 0 calc(-1 * var(--seat)) calc(1.5 * var(--rhythm-stem));
+  padding: var(--seat) 0 0;
+}
+.rhythm__title {
+  --gap: calc(var(--rhythm-lead) * 2);
+  --lines: 2;
+  font-size: 2.1em;
+  font-weight: 400;
+  line-height: calc(2 * var(--rhythm-line));
+  letter-spacing: -.015em;
+}
+/* each gap drawn as a band, labelled with its number of units */
+.rhythm__title::before, .rhythm__text::before {
+  z-index: -1; /* behind the letters of the line above */
+  counter-reset: gap var(--gap);
+  content: "×" counter(gap);
+  position: absolute;
+  inset: auto 0 100% calc(-1.5 * var(--rhythm-stem) + var(--rhythm-unit));
+  height: calc(var(--gap) * var(--rhythm-unit));
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
+  box-sizing: border-box;
+  font: 600 13px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  color: #46379c;
+  background: var(--rhythm-band);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rhythm__beat { animation: none; }
+  .rhythm__letters { transition: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; background: #f8f7fd; }
+.stage { position: relative; width: fit-content; max-width: calc(100% - 30px); margin: auto; padding: 24px 0; }
+/* let the baseline lines run off both sides of the page */
+.stage .rhythm {
+  border-image: repeating-linear-gradient(transparent 0 calc(var(--rhythm-line) - 1px), var(--rhythm-grid) 0 var(--rhythm-line)) fill 0 / 0 / var(--rhythm-line) 100vw 100vh;
+}
+body:has(#slanted:checked) .rhythm { --rhythm-slant: 10deg; }
+body:has(#open:checked) .rhythm { --rhythm-lead: 5; }
+body:has(#open:checked) .rhythm__title { --gap: 5; }
+
+.panel { position: relative; display: flex; gap: 32px; margin: 35px 0 0 36px; font: 14px/32px system-ui, sans-serif; color: #1c1a38; }
+.panel fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.panel legend { padding: 0; }
+.panel div { display: flex; width: fit-content; border: 1px solid #1c1a38; border-radius: 4px; background: #f8f7fd; }
+.panel label { position: relative; padding: 0 14px; line-height: 30px; cursor: pointer; }
+.panel label:hover { background: #e6e0fd; }
+.panel label:has(:checked) { background: #1c1a38; color: #fff; }
+.panel label:has(:focus-visible) { outline: 3px solid #ff5b3d; outline-offset: 2px; z-index: 1; }
+.panel input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+@media (min-width: 560px) { .panel { margin-left: 48px; } }
+@media (min-width: 1000px) {
+  .stage { padding: 32px 0 0; }
+  .panel { position: absolute; left: 736px; top: 523px; margin: 0; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- use:start -->
+<article class="rhythm">
+  <svg class="rhythm__word" viewBox="0 -192 720 240" role="img" aria-label="minimum">
+    <defs>
+      <path id="rhythm-i" d="M-8-114-17-111V-117L8-130V-10C8-6 10-5 17-4V0H-17V-4C-10-5-8-6-8-10Z"/>
+      <path id="rhythm-arch" d="M7-104C14-120 24-130 36-130 49-130 56-120 56-104V-10C56-6 58-5 65-4V0H31V-4C38-5 40-6 40-10V-100C40-110 37-115 30-115 21-115 13-108 7-95Z"/>
+      <path id="rhythm-u" d="M-8-114-17-111V-117L8-130V-28C8-18 11-13 18-13 27-13 35-20 41-33V-24C34-8 24 2 12 2-1 2-8-8-8-24ZM40-114 31-111V-117L56-130V-10C56-6 58-5 65-4V0H40Z"/>
+      <g id="rhythm-n"><use href="#rhythm-i"/><use href="#rhythm-arch"/></g>
+      <g id="rhythm-m"><use href="#rhythm-n"/><use href="#rhythm-arch" x="48"/></g>
+    </defs>
+    <g class="rhythm__letters">
+      <use href="#rhythm-m" x="24"/>
+      <use href="#rhythm-i" x="168"/><circle cx="168" cy="-162" r="11"/>
+      <use href="#rhythm-n" x="216"/>
+      <use href="#rhythm-i" x="312"/><circle cx="312" cy="-162" r="11"/>
+      <use href="#rhythm-m" x="360"/>
+      <use href="#rhythm-u" x="504"/>
+      <use href="#rhythm-m" x="600"/>
+      <path class="rhythm__ticks" d="M23-72H720" stroke-width="240" stroke-dasharray="2 46"/>
+      <path class="rhythm__beat" d="M24-192V48"/>
+    </g>
+  </svg>
+  <h2 class="rhythm__title">The sea keeps time</h2>
+  <p class="rhythm__text">Six hours in, six hours out. The water climbs the harbour steps one at a time, rests at the top for as long as a held breath, then gives each step back in the order it was taken. Nobody winds it and nobody waits.</p>
+  <p class="rhythm__text">Boats settle, ropes slacken, gulls walk the mud. Then one ripple, and the count begins again.</p>
+</article>
+<!-- use:end -->
+<form class="panel">
+  <fieldset>
+    <legend>Stroke angle</legend>
+    <div>
+      <label><input type="radio" name="angle" checked>0°</label>
+      <label><input type="radio" name="angle" id="slanted">10°</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Line height</legend>
+    <div>
+      <label><input type="radio" name="lead" checked>Close</label>
+      <label><input type="radio" name="lead" id="open">Open</label>
+    </div>
+  </fieldset>
+</form>
+</main>
+</body>
+</html>

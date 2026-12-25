@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salt on the Window, now playing</title>
+<style id="core">
+.glassmorphism {
+  --blur: 22px;        /* how frosted the glass is */
+  --frost: .26;        /* white in the glass: 0 clear, 1 opaque */
+  --edge: 1.5px;       /* thickness of the bright rim */
+  --radius: 2.25rem;   /* panel corners */
+  --ink: #1b0f3b;      /* text and controls */
+  --backdrop: linear-gradient(135deg, #ffd9c6, #cdbcf8 70%);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: min(44rem, 88%); place-content: center;
+  min-height: 44rem; background: var(--backdrop); color: var(--ink);
+  font: 500 1rem/1.4 "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.glassmorphism *, .glassmorphism ::before { box-sizing: border-box; }
+
+/* Orbs: --x and --y are measured on the large panel */
+.glassmorphism__orb {
+  position: absolute; grid-area: 1 / 1; left: var(--x); top: var(--y);
+  width: var(--size); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--color), #fff 38%), var(--color) 62%);
+}
+.glassmorphism__orb:nth-of-type(1) { --x: 4%; --y: 15%; --size: 23rem; --color: #ff5340; }
+.glassmorphism__orb:nth-of-type(2) { --x: 86%; --y: 81%; --size: 28rem; --color: #7440ff; }
+.glassmorphism__orb:nth-of-type(3) { --x: 30%; --y: 100%; --size: 14rem; --color: #00c2b8; }
+.glassmorphism__orb:nth-of-type(4) { --x: 100%; --y: -5%; --size: 11rem; --color: #ffab1f; }
+
+/* Panels are siblings: a nested one could not blur the panel below it */
+.glassmorphism__panel {
+  position: relative; grid-area: 1 / 1; min-height: 27rem;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .75rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem); border-radius: var(--radius);
+  background: linear-gradient(135deg, rgb(255 255 255 / calc(var(--frost) + .26)), rgb(255 255 255 / var(--frost)) 65%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+  box-shadow: 0 2.25rem 4rem -1.5rem rgb(48 16 110 / .5), 0 .25rem 1rem rgb(48 16 110 / .1);
+}
+/* The rim: brightest at the top left, where the light comes from */
+.glassmorphism__panel::before {
+  content: ""; position: absolute; inset: 0; padding: var(--edge);
+  border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, #fff 20%, rgb(255 255 255 / .35) 50%, rgb(255 255 255 / .2) 75%, rgb(255 255 255 / .85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.glassmorphism__panel--small {
+  --radius: 1.5rem;
+  place-self: start end; width: 15rem; min-height: 0; gap: .15rem;
+  margin: -4.5rem max(-4rem, -4vw) 0 0; padding: 1.25rem 1.5rem;
+}
+.glassmorphism__title { margin: 0; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+.glassmorphism__text { margin: 0; }
+.glassmorphism__row { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; }
+.glassmorphism__row > svg { flex: 1; min-width: 0; }
+
+.glassmorphism__toggle { position: relative; flex: none; display: grid; width: 4rem; height: 4rem; border-radius: 50%; background: var(--ink); color: #fff; }
+.glassmorphism__toggle input { appearance: none; position: absolute; inset: 0; margin: 0; border-radius: 50%; cursor: pointer; }
+.glassmorphism__toggle input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.glassmorphism__toggle svg { width: 1.5rem; margin: auto; pointer-events: none; }
+.glassmorphism__toggle :checked + svg path:first-child,
+.glassmorphism__toggle :not(:checked) + svg path:last-child { display: none; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glassmorphism { --frost: .7; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #cdbcf8; }
+.glassmorphism { min-height: max(44rem, 100svh); }
+
+/* Fine crisp lines that dissolve wherever they pass behind a panel */
+.glassmorphism::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-radial-gradient(circle at calc(50% + 15.8rem) calc(50% + 8.5rem),
+    transparent 0 54px, rgb(92 40 190 / .3) 55px 56px, transparent 57px);
+}
+.glassmorphism__orb:nth-of-type(3)::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-linear-gradient(115deg, transparent 0 13px, rgb(0 74 92 / .6) 14px 19px, transparent 20px);
+}
+
+/* The orbs wander, the glass stays put. Pausing the track stops them. */
+.glassmorphism__orb { animation: drift 11s ease-in-out -4s infinite alternate; }
+.glassmorphism__orb:nth-of-type(1) { --dx: 2.5rem; --dy: -1.5rem; }
+.glassmorphism__orb:nth-of-type(2) { --dx: -1.5rem; --dy: 1.5rem; animation-duration: 14s; }
+.glassmorphism__orb:nth-of-type(3) { --dx: -4.5rem; --dy: .75rem; animation-duration: 9s; }
+.glassmorphism__orb:nth-of-type(4) { --dx: -1.75rem; --dy: -1rem; animation-duration: 12s; }
+.glassmorphism__row use { animation: play 252s linear infinite; }
+.glassmorphism:has(input:not(:checked)) :is(.glassmorphism__orb, use) { animation-play-state: paused; }
+@keyframes drift { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes play {
+  0%, 100% { clip-path: inset(-4px 56% -4px -4px); }
+  56% { clip-path: inset(-4px 0% -4px -4px); }
+  56.01% { clip-path: inset(-4px 100% -4px -4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glassmorphism__orb, .glassmorphism__row use { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="glassmorphism">
+  <i class="glassmorphism__orb"></i>
+  <i class="glassmorphism__orb"></i>
+  <i class="glassmorphism__orb"></i>
+  <i class="glassmorphism__orb"></i>
+
+  <article class="glassmorphism__panel">
+    <p class="glassmorphism__text">Marlow Quay Quartet</p>
+    <h2 class="glassmorphism__title">Salt on the Window</h2>
+    <div class="glassmorphism__row">
+      <label class="glassmorphism__toggle">
+        <input type="checkbox" aria-label="Play" autocomplete="off" checked>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5v17L21 12z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+      </label>
+      <svg viewBox="0 0 240 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+        <g opacity=".3"><path id="glassmorphism-wave" d="M4 16v8M12 12v16M20 8v24M28 13v14M36 6v28M44 3v34M52 10v20M60 15v10M68 11v18M76 5v30M84 8v24M92 14v12M100 9v22M108 4v32M116 2v36M124 7v26M132 12v16M140 16v8M148 10v20M156 6v28M164 3v34M172 9v22M180 14v12M188 11v18M196 7v26M204 4v32M212 11v18M220 15v10M228 12v16M236 17v6"/></g>
+        <use href="#glassmorphism-wave" style="clip-path:inset(-4px 56% -4px -4px)"/>
+      </svg>
+      <span class="glassmorphism__text">4:12</span>
+    </div>
+  </article>
+
+  <aside class="glassmorphism__panel glassmorphism__panel--small">
+    <p class="glassmorphism__text">Up next</p>
+    <strong>Tin Roof Weather</strong>
+    <p class="glassmorphism__text">3:36</p>
+  </aside>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

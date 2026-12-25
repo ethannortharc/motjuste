@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Winds Ascending, vault of the Sala d'Orsenna</title>
+<style id="core">
+.baroque{
+  --baroque-gold:#e09c30;     /* gilding, before light falls on it */
+  --baroque-crimson:#d81c20;  /* cloth near the light */
+  --baroque-oxblood:#6c0a13;  /* cloth far from the light */
+  --baroque-light:#ffe3ab;    /* colour of the single light source */
+  --baroque-glow:#f0a63c;     /* halo around the light */
+  --baroque-cloud:#8a5a3c;    /* storm clouds, half-lit */
+  --baroque-umber:#1b0c07;    /* the deepest shadow */
+  display:block;width:100%;height:auto;
+}
+/* one lamp lights everything: move the fePointLight x/y to move the drama */
+.baroque__lamp{lighting-color:var(--baroque-light)}
+.baroque__wall{fill:var(--baroque-umber)}
+.baroque__sky{fill:url(#baroque-sky)}
+/* billows: a fat dotted line, broken up and lit by the cloud filter */
+.baroque__cloud{
+  fill:none;stroke:url(#baroque-storm);stroke-linecap:round;stroke-opacity:.72;
+  filter:url(#baroque-cloud);
+}
+/* rays: a dashed circle whose stroke is as wide as its diameter */
+.baroque__glory{
+  fill:none;stroke:url(#baroque-ray);stroke-width:520;
+  stroke-dasharray:18 40 9 26 34 52 12 34 24 61;
+  filter:url(#baroque-soft);mix-blend-mode:screen;
+}
+/* carved and gilded relief: overlapping opacity becomes height */
+.baroque__gilt{
+  fill:var(--baroque-gold);stroke:var(--baroque-gold);stroke-width:1;
+  stroke-linecap:round;fill-opacity:.7;filter:url(#baroque-gilt);
+}
+/* modelled cloth, bodies, stone: overlapping opacity becomes height */
+.baroque__form{fill-opacity:.42;stroke-linecap:round;filter:url(#baroque-form)}
+.baroque__form--cloth{fill:url(#baroque-cloth);stroke:url(#baroque-cloth);stroke-width:0}
+</style>
+<style id="scene">
+body{margin:0;background:#0d0503}
+.vault{position:relative;width:1280px;height:800px;overflow:hidden;isolation:isolate;background:#1b0c07}
+.vault>svg{position:absolute;left:0;top:0;width:1280px;height:800px}
+.varnish{mix-blend-mode:overlay;opacity:.42}
+.bronze{fill:#c98a30;stroke:#c98a30;stroke-width:0;fill-opacity:.6}
+.wind{fill:#f0b98c;fill-opacity:.8;stroke-width:0}
+.plume{fill:#a9875f;fill-opacity:.72}
+.sash{fill:#d8952c;stroke:#d8952c}
+.hair{fill:#5a2c14;fill-opacity:.92}
+</style>
+</head>
+<body>
+<div class="vault" role="img" aria-label="Painted palace ceiling: winged winds and crimson cloth spiral through storm clouds toward a golden light, framed by gilded scrolls and twisted columns">
+<!-- use:start -->
+<svg class="baroque" viewBox="0 0 1280 800" aria-hidden="true">
+<defs>
+<radialGradient id="baroque-sky" gradientUnits="userSpaceOnUse" cx="835" cy="265" r="640"><stop style="stop-color:#fffbe6"/><stop offset=".07" style="stop-color:var(--baroque-light)"/><stop offset=".19" style="stop-color:var(--baroque-glow)"/><stop offset=".42" stop-color="#7d3d18"/><stop offset="1" style="stop-color:var(--baroque-umber)"/></radialGradient>
+<radialGradient id="baroque-storm" gradientUnits="userSpaceOnUse" cx="835" cy="265" r="720"><stop offset=".1" style="stop-color:var(--baroque-light)"/><stop offset=".45" style="stop-color:var(--baroque-cloud)"/><stop offset="1" stop-color="#3a2420"/></radialGradient>
+<radialGradient id="baroque-ray" gradientUnits="userSpaceOnUse" cx="835" cy="265" r="500"><stop style="stop-color:var(--baroque-light)"/><stop offset=".35" style="stop-color:var(--baroque-glow)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--baroque-glow)" stop-opacity="0"/></radialGradient>
+<radialGradient id="baroque-cloth" gradientUnits="userSpaceOnUse" cx="835" cy="265" r="950"><stop offset=".15" style="stop-color:var(--baroque-crimson)"/><stop offset="1" style="stop-color:var(--baroque-oxblood)"/></radialGradient>
+<clipPath id="baroque-opening"><ellipse cx="640" cy="400" rx="482" ry="352"/></clipPath>
+<filter id="baroque-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="baroque-cloud" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="11" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="95" xChannelSelector="R" yChannelSelector="G"/>
+<feGaussianBlur stdDeviation="5" result="g"/>
+<feGaussianBlur stdDeviation="6"/>
+<feComposite in2="n" operator="arithmetic" k2=".5" k3=".7"/>
+<feDiffuseLighting class="baroque__lamp" surfaceScale="60" diffuseConstant="1.5" result="d"><fePointLight x="835" y="265" z="230"/></feDiffuseLighting>
+<feComponentTransfer in="g"><feFuncA type="linear" slope="1.5"/></feComponentTransfer>
+<feComposite in2="d" operator="arithmetic" k1="1" k2=".14"/>
+</filter>
+<filter id="baroque-form" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="g"/>
+<feGaussianBlur stdDeviation="4.6"/>
+<feComposite in2="n" operator="arithmetic" k2=".8" k3=".16"/>
+<feDiffuseLighting class="baroque__lamp" surfaceScale="30" diffuseConstant="1.5" result="d"><fePointLight x="835" y="265" z="270"/></feDiffuseLighting>
+<feComponentTransfer in="g"><feFuncA type="linear" slope="6"/></feComponentTransfer>
+<feComposite in2="d" operator="arithmetic" k1="1" k2=".12"/>
+<feDropShadow dx="-9" dy="13" stdDeviation="9" flood-color="#0a0302" flood-opacity=".8"/>
+</filter>
+<filter id="baroque-gilt" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800" color-interpolation-filters="sRGB">
+<feComponentTransfer in="SourceGraphic" result="c"><feFuncA type="linear" slope="4"/></feComponentTransfer>
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="h"/>
+<feSpecularLighting in="h" surfaceScale="10" specularConstant=".85" specularExponent="16" lighting-color="#fff0c4" result="s"><fePointLight x="835" y="265" z="380"/></feSpecularLighting>
+<feDiffuseLighting class="baroque__lamp" in="h" surfaceScale="10" diffuseConstant="1.3" result="d"><fePointLight x="835" y="265" z="380"/></feDiffuseLighting>
+<feComposite in="c" in2="d" operator="arithmetic" k1="1" k2=".1"/>
+<feComposite in2="s" operator="arithmetic" k2="1" k3="1"/>
+<feComposite in2="c" operator="in"/>
+<feDropShadow dx="-4" dy="7" stdDeviation="5" flood-color="#0a0302" flood-opacity=".85"/>
+</filter>
+<path id="baroque-leaf" d="M0 4C-16-14-15-44 2-66C4-58 12-56 17-58C18-40 14-14 0 4z"/>
+<g id="baroque-acanthus"><use href="#baroque-leaf" transform="rotate(-82) scale(.7)"/><use href="#baroque-leaf" transform="rotate(82) scale(-.7 .7)"/><use href="#baroque-leaf" transform="rotate(-54) scale(.86)"/><use href="#baroque-leaf" transform="rotate(54) scale(-.86 .86)"/><use href="#baroque-leaf" transform="rotate(-27)"/><use href="#baroque-leaf" transform="rotate(27) scale(-1 1)"/><use href="#baroque-leaf" transform="scale(1 1.12)"/></g>
+<g id="baroque-corner">
+<use href="#baroque-acanthus" transform="translate(158 62) rotate(-40)"/>
+<use href="#baroque-acanthus" transform="translate(268 118) rotate(-14) scale(.95)"/>
+<use href="#baroque-acanthus" transform="translate(178 226) rotate(-62) scale(.85)"/>
+<use href="#baroque-acanthus" transform="translate(410 56) rotate(38) scale(.7)"/>
+<path fill="none" stroke-width="15" d="M205 92a10 10 0 0 1 20 0a20 20 0 0 1-40 0a31 31 0 0 1 62 0C247 150 165 170 148 300"/>
+<path fill="none" stroke-width="13" d="M322 54a8 8 0 0 0-16 0a17 17 0 0 0 34 0a27 27 0 0 0-54 0C286 112 390 84 486 28"/>
+</g>
+</defs>
+<rect class="baroque__wall" width="1280" height="800"/>
+<g clip-path="url(#baroque-opening)">
+<rect class="baroque__sky" width="1280" height="800"/>
+<g class="baroque__cloud">
+<path stroke-width="150" stroke-dasharray="0 88" d="M160 420C190 190 400 60 640 70M150 560C260 640 420 640 560 590M880 30C1010 60 1110 180 1130 340M1120 440C1090 590 960 690 800 730"/>
+<path stroke-width="84" stroke-dasharray="0 57" d="M250 440C290 280 420 160 640 150M260 520C380 560 470 540 560 480M1000 560C950 610 860 640 760 650"/>
+</g>
+<circle class="baroque__glory" cx="835" cy="265" r="260"/>
+</g>
+<g class="baroque__gilt">
+<use href="#baroque-corner"/><use href="#baroque-corner" transform="matrix(-1 0 0 1 1280 0)"/><use href="#baroque-corner" transform="matrix(1 0 0 -1 0 800)"/><use href="#baroque-corner" transform="matrix(-1 0 0 -1 1280 800)"/>
+<g fill="none"><ellipse cx="640" cy="400" rx="496" ry="366" stroke-width="36" stroke-opacity=".6"/><ellipse cx="640" cy="400" rx="497" ry="367" stroke-width="13" stroke-dasharray="22 21" stroke-opacity=".7"/><ellipse cx="640" cy="400" rx="467" ry="337" stroke-width="14" stroke-dasharray="0 20.5"/></g>
+<use href="#baroque-acanthus" transform="translate(596 58) rotate(-78)"/><use href="#baroque-acanthus" transform="translate(684 58) rotate(78)"/><use href="#baroque-acanthus" transform="translate(640 94) scale(1.2)"/>
+</g>
+<g class="baroque__form baroque__form--cloth">
+<path d="M110 655C230 800 520 815 730 735C930 660 1075 540 1062 372C1052 240 960 140 840 132C760 128 700 165 684 222C730 180 785 172 838 186C930 208 965 290 942 380C915 490 800 540 670 575C500 620 350 640 262 548C225 590 170 640 110 655z"/>
+<path d="M262 560C360 680 520 650 690 620C850 575 975 500 985 378C955 490 820 545 680 590C510 640 370 655 262 560z"/>
+<path d="M150 655C290 780 540 745 720 680C890 610 1030 510 1040 360C1010 490 870 585 708 648C530 715 300 745 150 655z"/>
+<path d="M200 715C330 805 560 790 735 720C880 660 990 590 1035 480C975 575 865 640 726 692C560 755 350 770 200 715z"/>
+<path d="M1000 400C1010 270 940 175 838 165C780 160 730 180 700 205C740 165 790 145 840 148C950 155 1045 260 1030 400C1025 440 990 450 1000 400z"/>
+<path d="M540 640C700 610 860 570 930 470C870 590 720 660 540 690z"/>
+<path fill="none" stroke-width="8" stroke-opacity=".34" d="M256 580C300 660 420 690 560 672M236 610C300 720 460 735 610 700M960 440C985 330 950 230 870 188M1012 450C1050 330 985 210 880 160M640 745C800 700 930 620 1000 520M300 610C340 640 350 690 330 740M770 560C800 590 800 640 780 690"/>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="baroque" viewBox="0 0 1280 800" aria-hidden="true">
+<defs>
+<linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="840" y1="260" x2="250" y2="600"><stop stop-color="#fff0c0" stop-opacity=".75"/><stop offset=".45" stop-color="#ffcf73" stop-opacity=".3"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></linearGradient>
+<radialGradient id="dusk" gradientUnits="userSpaceOnUse" cx="740" cy="330" r="800"><stop offset=".5" stop-color="#0a0302" stop-opacity="0"/><stop offset="1" stop-color="#0a0302" stop-opacity=".68"/></radialGradient>
+<pattern id="twist" patternUnits="userSpaceOnUse" x="15" width="110" height="64"><g fill="none" stroke-linecap="round"><path stroke="#c98a30" stroke-opacity=".62" stroke-width="42" d="M24 72C44 72 66 36 86 36M24 8C44 8 66-28 86-28"/><path stroke="#ffc960" stroke-width="8" stroke-dasharray="0 11" d="M20 40C44 40 66 4 90 4"/></g></pattern>
+<g id="column">
+<rect x="27" y="90" width="86" height="630" opacity=".6"/><rect x="15" y="84" width="110" height="640" style="fill:url(#twist);fill-opacity:1"/>
+<path stroke-width="20" stroke-opacity=".8" d="M10 10H130M26 100H114M24 716H116"/><path stroke-width="28" stroke-opacity=".8" d="M20 748H120M14 784H126"/>
+<use href="#baroque-acanthus" transform="translate(38 92) rotate(-24) scale(.85)"/><use href="#baroque-acanthus" transform="translate(102 92) rotate(24) scale(.85)"/><use href="#baroque-acanthus" transform="translate(70 96)"/>
+</g>
+<path id="quill" d="M0 0C-14-50-10-112 10-152C22-106 17-45 0 0z"/>
+<g id="wing"><use href="#quill" transform="scale(1.1)"/><use href="#quill" transform="rotate(12) scale(1.12)"/><use href="#quill" transform="rotate(24) scale(1.06)"/><use href="#quill" transform="rotate(36) scale(.98)"/><use href="#quill" transform="rotate(48) scale(.88)"/><use href="#quill" transform="rotate(60) scale(.76)"/><use href="#quill" transform="rotate(72) scale(.62)"/></g>
+<g id="wind" class="wind">
+<g class="plume"><use href="#wing" transform="translate(-14-92) rotate(-108)"/><use href="#wing" transform="translate(-14-92) rotate(-100) scale(.55)"/><use href="#wing" transform="translate(16-90) scale(-1 1) rotate(-132)"/><use href="#wing" transform="translate(16-90) scale(-1 1) rotate(-122) scale(.55)"/></g>
+<path d="M-38 10C-50 44-56 76-56 102C-66 130-80 160-82 188C-88 204-98 216-102 232C-92 234-76 214-70 192C-50 166-34 140-32 108C-20 76-2 46 4 16z"/>
+<path d="M-34-112C-60-116-84-102-106-92C-122-100-136-112-149-123C-162-134-174-132-190-140L-192-134L-178-126L-191-122L-188-116C-174-114-164-110-157-109C-146-92-128-74-108-66C-84-64-62-70-42-80z"/>
+<path d="M-12-134C-18-114-48-118-54-98C-58-76-36-62-32-36C-30-16-42-4-38 18C-20 36 20 36 38 18C44-6 28-20 30-38C34-62 56-76 54-98C48-118 18-114 14-134z"/>
+<path d="M-44-92C-36-108-10-106-5-92C-6-74-20-66-32-70zM44-92C36-108 10-106 5-92C6-74 20-66 32-70zM-20-58C-8-66-4-50-5-20C-14-16-24-34-20-58zM20-58C8-66 4-50 5-20C14-16 24-34 20-58z"/>
+<path d="M-4 14C0 40 26 74 44 100C46 112 28 138 10 163C0 172-14 184-28 190C-20 199 4 190 22 174C48 158 74 130 78 100C80 70 58 36 40 8z"/>
+<path d="M8 24C16 52 36 76 56 92C66 78 50 40 34 20z"/>
+<g class="sash"><path d="M-44-16C-20 6 20 2 40-16C58 10 52 40 42 56C10 44-20 62-52 48C-90 74-124 58-178 92C-146 40-90 30-44-16z"/><path fill="none" stroke-width="7" stroke-opacity=".6" d="M36-4C10 20-30 14-60 28C-90 42-110 46-140 66M44 18C20 32-10 28-46 38M46 38C30 42 20 40 4 42"/></g>
+<path d="M30-106C36-128 58-150 66-166C70-186 74-204 77-223C74-238 82-246 83-263L89-265C91-252 94-254 100-264L104-260C101-246 98-234 91-222C97-200 97-178 92-158C84-130 70-104 50-84z"/>
+<path d="M-8-174C6-186 20-178 21-165L28-154L22-151L23-143C21-133 10-132 6-133C8-126 12-122 16-116L-14-116C-10-128-14-150-8-174z"/>
+<path class="hair" d="M21-170C12-196-18-192-23-168C-34-160-46-170-62-160C-50-154-44-150-34-150C-42-146-50-148-58-140C-42-134-26-136-18-142C-12-134-4-136-3-144C-5-156 6-166 21-170z"/>
+</g>
+</defs>
+<path d="M846 226L140 420L330 760L880 306z" fill="url(#shaft)" filter="url(#baroque-soft)"/>
+<path class="baroque__cloud" stroke-width="88" stroke-dasharray="0 52" d="M960 712C1040 716 1110 670 1140 590"/>
+<g class="baroque__form bronze"><use href="#column"/><use href="#column" transform="matrix(-1 0 0 1 1280 0)"/></g>
+<g class="baroque__form">
+<use href="#wind" transform="translate(994 512) scale(-.66 .66) rotate(22)"/>
+<use href="#wind" transform="translate(462 468) rotate(40) scale(1.25)"/>
+</g>
+<rect width="1280" height="800" fill="url(#dusk)"/>
+</svg>
+<svg class="varnish" viewBox="0 0 1280 800" aria-hidden="true">
+<filter id="bristle" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".009 .13" numOctaves="3" seed="3"/><feColorMatrix values="2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 1"/></filter>
+<rect x="-160" y="-260" width="1600" height="1320" transform="rotate(-32 640 400)" filter="url(#bristle)"/>
+</svg>
+</div>
+</body>
+</html>

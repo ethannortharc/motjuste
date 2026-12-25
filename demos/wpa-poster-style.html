@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinder Lake, Oren County Parks</title>
+<style id="core">
+.wpa-poster-style {
+  --night: #142f35;  /* ink 1: darkest, for shadows, near trees and the band */
+  --teal: #2a6a6e;   /* ink 2: high sky, hills, near water */
+  --mist: #8fb5a5;   /* ink 3: open sky and far water */
+  --rust: #b9472a;   /* ink 4: main landform */
+  --gold: #e4a54c;   /* ink 5: horizon glow, small lettering */
+  --cream: #f3e6c6;  /* ink 6: paper, light, big lettering */
+  --margin: 28;      /* unprinted paper edge, in viewBox units */
+  --face: Futura, "Avenir Next", "Gill Sans", "Century Gothic", "Trebuchet MS", sans-serif;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--cream);
+}
+
+/* One class per ink. --lit is the ink used for the sunlit
+   planes of any shape printed in that colour. */
+.wpa-poster-style__night { fill: var(--night); --lit: var(--rust); }
+.wpa-poster-style__teal  { fill: var(--teal);  --lit: var(--mist); }
+.wpa-poster-style__mist  { fill: var(--mist);  --lit: var(--cream); }
+.wpa-poster-style__rust  { fill: var(--rust);  --lit: var(--cream); }
+.wpa-poster-style__gold  { fill: var(--gold);  --lit: var(--cream); }
+.wpa-poster-style__cream { fill: var(--cream); --lit: var(--gold); }
+.wpa-poster-style__lit   { fill: var(--lit); }
+
+/* Paper edge, printed last so it trims every shape */
+.wpa-poster-style__edge {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: var(--margin);
+}
+
+/* Drawn block capitals */
+.wpa-poster-style__title { fill: var(--cream); fill-rule: evenodd; }
+
+/* Supporting line, live text */
+.wpa-poster-style__line {
+  font: 700 24px/1 var(--face);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f3e6c6; }
+.board { width: 1280px; height: 800px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="wpa-poster-style" viewBox="0 0 1280 800" role="img" aria-label="Cinder Lake park poster: a volcanic cone and moon above a lake with pines and a canoe">
+  <defs>
+    <g id="wpa-pine">
+      <path d="M0 0L22 56 12 50 36 108 20 100 52 169 30 158 66 237 40 224 80 310 48 294 94 386 10 372V420H-10V372L-94 386-48 294-80 310-40 224-66 237-30 158-52 169-20 100-36 108-12 50-22 56Z"/>
+      <path class="wpa-poster-style__lit" d="M-2 18L-18 52-4 46ZM-5 62L-31 104-7 94ZM-7 116L-46 164-9 150ZM-9 178L-60 232-11 214ZM-11 246L-73 304-13 284ZM-13 318L-86 380-15 360Z"/>
+    </g>
+    <path id="wpa-far" d="M0 0V-10L9-26 17-12 29-38 42-10 52-22 62-12 76-32 90-8 101-20 111-12 124-42 138-12 150-26 161-14 174-34 188-10 200-20 211-12 224-30 238-8 246-16 252-10V0Z"/>
+    <path id="wpa-glint" d="M-100 0Q0-8 100 0 0 8-100 0Z"/>
+    <g id="wpa-paddler">
+      <path class="wpa-poster-style__rust" d="M-68-18L-62-56-50-64-36-58-14-42-18-34-36-42-32-18Z"/>
+      <path class="wpa-poster-style__night" d="M-50-64L-36-58-14-42-18-34-36-42-32-18H-50L-44-40ZM-62-79H-32V-83L-39-84-42-92H-53L-56-84-62-83ZM-24-66L-20-67-6-14-2 6-10 8-12-12Z"/>
+      <path class="wpa-poster-style__cream" d="M-55-79H-39L-41-68-47-64-54-69Z"/>
+    </g>
+    <path id="wpa-e" d="M0 0H66V24H28V41H60V64H28V88H66V112H0Z"/>
+  </defs>
+
+  <!-- sky, moon, horizon -->
+  <path class="wpa-poster-style__mist" d="M0 0H1280V560H0Z"/>
+  <path class="wpa-poster-style__teal" d="M0 0H1280V104H1090c-30 0-30 18-60 18H820c-40 0-40-24-80-24H470c-34 0-34 24-70 24H200c-30 0-30-16-60-16H0Z"/>
+  <path class="wpa-poster-style__gold" d="M0 406V286H170c34 0 34-20 70-20H900c40 0 40 22 80 22h120c30 0 30-18 60-18H1280V406ZM286 196c24 0 24-14 48-14h40c20 0 20-12 40-12 24 0 24 26 34 26Z"/>
+  <circle class="wpa-poster-style__cream" cx="800" cy="190" r="120"/>
+  <path class="wpa-poster-style__mist" d="M740 240c30 0 30-14 60-14h40c26 0 26-14 52-14h60v28Z"/>
+
+  <!-- hills -->
+  <path class="wpa-poster-style__teal" d="M0 406V330L90 306 150 330 210 300 290 346 380 372 470 406ZM860 406L940 350 1010 322 1060 338 1130 296 1200 326 1280 308V406Z"/>
+  <path class="wpa-poster-style__mist" d="M1010 322L984 356 996 366 960 406H870L940 350Z"/>
+
+  <!-- cone: body, lit plane, shadow planes -->
+  <path class="wpa-poster-style__rust" d="M120 400C300 360 420 230 500 132L526 122 552 146 592 148 618 128 644 142C720 240 840 350 1040 400Z"/>
+  <path class="wpa-poster-style__cream" d="M120 400C300 360 420 230 500 132L526 122 530 156 486 204 494 226 420 296 430 312 330 368 340 384 270 400Z"/>
+  <path class="wpa-poster-style__night" d="M572 147L592 148 618 128 644 142C720 240 840 350 1040 400H700L668 352 690 330 632 282 648 250 596 206 604 180ZM548 170L520 250 530 262 480 340 504 328 552 262 544 246ZM590 240L570 310 582 322 540 400H590L622 330 606 312Z"/>
+  <path class="wpa-poster-style__rust" d="M644 182L712 268 704 290 790 372 778 400H846L800 348 806 330Z"/>
+
+  <!-- far shore and water -->
+  <g class="wpa-poster-style__night">
+    <use href="#wpa-far" x="27" y="406"/><use href="#wpa-far" x="278" y="406"/><use href="#wpa-far" x="529" y="406"/><use href="#wpa-far" x="780" y="406"/><use href="#wpa-far" x="1031" y="406"/>
+    <path d="M600 413H930l-70 10h24l-90 12h22l-100 12H600Z"/>
+  </g>
+  <path class="wpa-poster-style__rust" d="M330 413H660l-20 12h16l-30 12h14l-40 12H500l-60-12h20l-80-12h22Z"/>
+  <g class="wpa-poster-style__teal">
+    <path d="M0 560V500H380c50 0 50-14 100-14H700c50 0 50 12 100 12h200c50 0 50-14 100-14H1280V560Z"/>
+    <use href="#wpa-glint" transform="translate(425 472) scale(.6 .8)"/>
+    <use href="#wpa-glint" transform="translate(950 462) scale(.7 .8)"/>
+  </g>
+  <g class="wpa-poster-style__cream">
+    <use href="#wpa-glint" transform="translate(800 425) scale(.9 1)"/>
+    <use href="#wpa-glint" transform="translate(812 444) scale(.6 1)"/>
+    <use href="#wpa-glint" transform="translate(796 464) scale(.75 1.1)"/>
+    <use href="#wpa-glint" transform="translate(818 486) scale(.5 1.1)"/>
+    <use href="#wpa-glint" transform="translate(806 510) scale(.66 1.2)"/>
+    <use href="#wpa-glint" transform="translate(822 534) scale(.4 1.1)"/>
+  </g>
+
+  <!-- canoe -->
+  <g transform="translate(600 524)">
+    <use class="wpa-poster-style__night" href="#wpa-glint" transform="translate(6 5) scale(1.2 1.5)"/>
+    <use href="#wpa-paddler"/><use href="#wpa-paddler" x="92"/>
+    <path class="wpa-poster-style__cream" d="M-120-36C-112-6-92 0-70 0H70C92 0 112-6 120-36 96-24 60-21 0-21S-96-24-120-36Z"/>
+    <path class="wpa-poster-style__rust" d="M-110-14C-100-3-88 0-70 0H70C88 0 100-3 110-14 80-9 40-9 0-9S-80-9-110-14Z"/>
+  </g>
+
+  <!-- pines and near shore, growing out of the band -->
+  <g class="wpa-poster-style__teal">
+    <use href="#wpa-pine" transform="translate(196 150) scale(.9)"/>
+    <use href="#wpa-pine" transform="translate(334 290) scale(.6)"/>
+    <use href="#wpa-pine" transform="translate(1082 196) scale(.8)"/>
+  </g>
+  <g class="wpa-poster-style__night">
+    <path d="M0 800V470L150 484C260 500 340 524 440 556H900C1000 520 1060 494 1130 480L1280 460V800Z"/>
+    <use href="#wpa-pine" transform="translate(118 84) scale(1.15)"/>
+    <use href="#wpa-pine" transform="translate(262 214) scale(.82)"/>
+    <use href="#wpa-pine" transform="translate(1176 60) scale(1.2)"/>
+    <use href="#wpa-pine" transform="translate(1026 330) scale(.54)"/>
+  </g>
+
+  <!-- lettering -->
+  <g class="wpa-poster-style__title" transform="translate(107.5 577) scale(1.25)">
+    <path d="M80 44V36A40 36 0 0 0 0 36V76A40 36 0 0 0 80 76V68H52V76A12 12 0 0 1 28 76V36A12 12 0 0 1 52 36V44Z"/>
+    <path d="M92 0h28V112H92Z"/>
+    <path transform="translate(132)" d="M0 0H28L54 60V0H82V112H54L28 52V112H0Z"/>
+    <path transform="translate(226)" d="M0 0H42A38 38 0 0 1 80 38V74A38 38 0 0 1 42 112H0ZM28 24V88H40A12 12 0 0 0 52 76V36A12 12 0 0 0 40 24Z"/>
+    <use href="#wpa-e" x="318"/>
+    <path transform="translate(395)" d="M0 0H46A34 34 0 0 1 64 62.8L82 112H53L38 68H28V112H0ZM28 23V46H42A11.5 11.5 0 0 0 42 23Z"/>
+    <path transform="translate(521)" d="M0 0H28V88H64V112H0Z"/>
+    <path transform="translate(593)" d="M30 0H60L90 112H61L57 94H33L29 112H0ZM45 28L53 72H37Z"/>
+    <path transform="translate(693)" d="M0 0H28V42L50 0H82L54 52 84 112H53L35 72 28 84V112H0Z"/>
+    <use href="#wpa-e" x="786"/>
+  </g>
+  <text class="wpa-poster-style__line wpa-poster-style__gold" x="108" y="753" textLength="590">Camp · Paddle · Climb the rim</text>
+  <text class="wpa-poster-style__line wpa-poster-style__cream" x="822" y="753" textLength="350">Oren County Parks</text>
+
+  <path class="wpa-poster-style__edge" d="M14 14H1266V786H14Z"/>
+</svg>
+<!-- use:end -->
+</div>
+</body>
+</html>

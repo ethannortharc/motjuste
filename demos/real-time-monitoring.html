@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saltmarch Aquarium, night watch</title>
+<style id="core">
+/* --rtm-v is the current reading, 0-100: it sets both the glowing point and the decimals */
+@property --rtm-v{syntax:"<number>";inherits:true;initial-value:50}
+.real-time-monitoring{
+  --bg:#141d22;        /* screen */
+  --ink:#e8f0ef;       /* main text */
+  --dim:#9badb2;       /* secondary text */
+  --ok:#6cc39c;        /* live, normal */
+  --warn:#edb84a;      /* needs watching */
+  --critical:#ff4a3d;  /* alert */
+  --stale:#8d9ca3;     /* old or missing data */
+  --window:20s;        /* time a point takes to cross the chart */
+  --figures:"DIN Alternate",Bahnschrift,"Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:18px 36px;padding:clamp(16px,2.2vw,28px);
+  background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.real-time-monitoring *{box-sizing:border-box;margin:0}
+.real-time-monitoring [data-state=ok]{--tone:var(--ok)}
+.real-time-monitoring [data-state=warn]{--tone:var(--warn)}
+.real-time-monitoring [data-state=critical]{--tone:var(--critical)}
+.real-time-monitoring :is([data-state=stale],[data-state=off]){--tone:var(--stale)}
+
+/* feed status */
+.real-time-monitoring__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.real-time-monitoring__title{font:700 1.75rem/1.1 var(--figures)}
+.real-time-monitoring__status{--pulse:var(--tone);--reach:9px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 14px;border-radius:99px;font-size:17px;font-weight:600;color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,transparent)}
+.real-time-monitoring__status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--tone);animation:rtm-pulse 2s ease-out infinite}
+
+/* streaming traces */
+.real-time-monitoring__traces{display:flex;flex-direction:column;gap:14px}
+.real-time-monitoring__trace{flex:1;display:grid;grid-template:auto 1fr/1fr auto;align-items:end;gap:8px 12px;padding-top:12px;border-top:1px solid #ffffff1f}
+.real-time-monitoring__trace[data-state=critical]{flex-grow:1.7}
+.real-time-monitoring__name{font-size:15px;font-weight:600}
+.real-time-monitoring__name small{margin-left:6px;font-size:13px;font-weight:400;color:var(--dim)}
+.real-time-monitoring__plot{position:relative;grid-column:1/-1;align-self:stretch;min-height:92px;margin-right:14px;border-right:1px solid var(--tone);background:linear-gradient(#ffffff12 1px,#0000 0) 0 0/100% 25%}
+.real-time-monitoring__plot svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 40%);mask:linear-gradient(90deg,#0000,#000 40%)}
+.real-time-monitoring__scroll{animation:rtm-scroll var(--window) linear infinite}
+.real-time-monitoring__line{fill:none;stroke:var(--tone);stroke-width:2.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.real-time-monitoring__ticks{stroke:#ffffff1c;stroke-width:100;stroke-dasharray:.15 9.85}
+.real-time-monitoring__dot{position:absolute;right:-6px;bottom:calc(var(--rtm-v)*1%);width:11px;height:11px;margin-bottom:-5.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px var(--tone),0 0 24px 9px color-mix(in srgb,var(--tone) 65%,transparent);animation:var(--feed) var(--window) linear infinite}
+.real-time-monitoring__limit{position:absolute;left:0;right:0;bottom:calc(var(--at)*1%);border-bottom:1px dashed var(--tone);font-size:12px;line-height:17px;color:var(--tone)}
+
+/* readings and severity tiles */
+.real-time-monitoring__reading{white-space:nowrap;color:var(--dim)}
+.real-time-monitoring__value{font:700 1.75rem/1 var(--figures);color:var(--tone);counter-reset:rtm var(--rtm-v);animation:var(--feed) var(--window) step-end var(--lag,0s) infinite}
+.real-time-monitoring__value::after{content:counter(rtm)}
+.real-time-monitoring [data-state=off] .real-time-monitoring__value::after{content:"--"}
+.real-time-monitoring__tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.real-time-monitoring__tile{display:grid;align-content:center;gap:5px;padding:11px 14px;border:1px solid #0000;border-radius:6px;background:color-mix(in srgb,var(--tone) 14%,transparent)}
+.real-time-monitoring__tile[data-state=off]{background:none;border:1px dashed var(--tone)}
+.real-time-monitoring__state{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tone)}
+.real-time-monitoring__state::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--tone)}
+.real-time-monitoring [data-state=warn] .real-time-monitoring__state::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.real-time-monitoring [data-state=stale] .real-time-monitoring__state::before{background:none;border:2px solid}
+.real-time-monitoring [data-state=off] .real-time-monitoring__state::before{border-radius:0;height:3px}
+.real-time-monitoring__tile[data-state=critical]{--tone:#170403;--dim:#170403;--pulse:var(--critical);--reach:16px;gap:8px;padding:18px 20px;color:#170403;background:var(--critical);animation:rtm-pulse 2s ease-out infinite}
+.real-time-monitoring__tile[data-state=critical] .real-time-monitoring__value{font-size:4rem}
+.real-time-monitoring__tile:has(:checked){animation:none}
+.real-time-monitoring__alert{font:700 1.65rem/1.1 var(--figures)}
+.real-time-monitoring__ack{display:flex;align-items:center;gap:9px;justify-self:start;font-weight:600;cursor:pointer}
+.real-time-monitoring__ack input{width:18px;height:18px;accent-color:#170403}
+.real-time-monitoring__ack :focus-visible{outline:3px solid #170403;outline-offset:2px}
+
+@media (min-width:900px){
+  .real-time-monitoring{grid-template:auto auto 1fr/minmax(0,1fr) 25rem}
+  .real-time-monitoring__bar{grid-column:1/-1}
+  .real-time-monitoring__traces{grid-area:2/1/4}
+  .real-time-monitoring__plot{grid-column:1}
+  .real-time-monitoring__trace .real-time-monitoring__reading{grid-area:1/2/-1;align-self:center;width:8.5rem}
+  .real-time-monitoring__trace .real-time-monitoring__value{display:block;font-size:3.4rem}
+}
+@keyframes rtm-scroll{to{transform:translateX(-100px)}}
+@keyframes rtm-pulse{0%{box-shadow:0 0 0 0 var(--pulse)}80%,100%{box-shadow:0 0 0 var(--reach) #0000}}
+/* sample feeds: one stop per point, each equal to 100 minus the y in its polyline */
+@keyframes rtm-oxygen{0%,100%{--rtm-v:62}5%{--rtm-v:58}10%{--rtm-v:52}15%{--rtm-v:55}20%{--rtm-v:44}25%{--rtm-v:38}30%{--rtm-v:41}35%{--rtm-v:30}40%{--rtm-v:24}45%{--rtm-v:28}50%{--rtm-v:19}55%{--rtm-v:16}60%{--rtm-v:22}65%{--rtm-v:18}70%{--rtm-v:27}75%{--rtm-v:35}80%{--rtm-v:31}85%{--rtm-v:44}90%{--rtm-v:52}95%{--rtm-v:57}}
+@keyframes rtm-temp{0%,100%{--rtm-v:48}5%{--rtm-v:52}10%{--rtm-v:47}15%{--rtm-v:55}20%{--rtm-v:61}25%{--rtm-v:57}30%{--rtm-v:64}35%{--rtm-v:70}40%{--rtm-v:63}45%{--rtm-v:66}50%{--rtm-v:58}55%{--rtm-v:49}60%{--rtm-v:53}65%{--rtm-v:44}70%{--rtm-v:38}75%{--rtm-v:42}80%{--rtm-v:35}85%{--rtm-v:40}90%{--rtm-v:46}95%{--rtm-v:43}}
+@keyframes rtm-salt{0%,100%{--rtm-v:30}5%{--rtm-v:31}10%{--rtm-v:29}15%{--rtm-v:44}20%{--rtm-v:46}25%{--rtm-v:45}30%{--rtm-v:47}35%{--rtm-v:62}40%{--rtm-v:64}45%{--rtm-v:63}50%{--rtm-v:61}55%{--rtm-v:65}60%{--rtm-v:48}65%{--rtm-v:47}70%{--rtm-v:49}75%{--rtm-v:45}80%{--rtm-v:33}85%{--rtm-v:34}90%{--rtm-v:32}95%{--rtm-v:35}}
+@media (prefers-reduced-motion:reduce){
+  .real-time-monitoring *,.real-time-monitoring *::before{animation-play-state:paused!important}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;display:grid;grid-template:1fr auto/minmax(0,1fr);background:#141d22}
+.log{display:grid;gap:8px 36px;margin:0;padding:14px clamp(16px,2.2vw,28px) 18px;list-style:none;background:#0f161a;color:#b4c3c7;font:14px/1.4 system-ui,sans-serif}
+.log time{margin-right:8px;color:#84969c;font-variant-numeric:tabular-nums}
+.log li:first-child{color:#ff8278}
+@media (min-width:900px){.log{grid-template-columns:repeat(3,auto);justify-content:space-between}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<section class="real-time-monitoring">
+  <header class="real-time-monitoring__bar">
+    <h2 class="real-time-monitoring__title">Saltmarch Aquarium</h2>
+    <p class="real-time-monitoring__status" data-state="ok">Live, updated 1 s ago</p>
+  </header>
+
+  <div class="real-time-monitoring__tile" data-state="critical" style="--feed:rtm-oxygen">
+    <h3 class="real-time-monitoring__alert" role="alert">Tank 4: oxygen critical</h3>
+    <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">4.</b> mg/L</p>
+    <p>Below minimum for 38 s. Backup air is starting.</p>
+    <label class="real-time-monitoring__ack"><input type="checkbox"> Acknowledge</label>
+  </div>
+
+  <div class="real-time-monitoring__traces">
+    <div class="real-time-monitoring__trace" data-state="critical" style="--feed:rtm-oxygen">
+      <h3 class="real-time-monitoring__name">Tank 4 oxygen <small>last 20 s</small></h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">4.</b> mg/L</p>
+      <div class="real-time-monitoring__plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="real-time-monitoring__scroll">
+          <path class="real-time-monitoring__ticks" d="M0 50H200"/>
+          <polyline id="rtm-o" class="real-time-monitoring__line" points="0,38 5,42 10,48 15,45 20,56 25,62 30,59 35,70 40,76 45,72 50,81 55,84 60,78 65,82 70,73 75,65 80,69 85,56 90,48 95,43 100,38"/>
+          <use href="#rtm-o" x="100"/></g></svg>
+        <span class="real-time-monitoring__limit" style="--at:80">Minimum 4.80</span>
+        <i class="real-time-monitoring__dot"></i>
+      </div>
+    </div>
+    <div class="real-time-monitoring__trace" data-state="ok" style="--feed:rtm-temp">
+      <h3 class="real-time-monitoring__name">Tank 4 water temperature <small>last 20 s</small></h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">24.</b> °C</p>
+      <div class="real-time-monitoring__plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="real-time-monitoring__scroll">
+          <path class="real-time-monitoring__ticks" d="M0 50H200"/>
+          <polyline id="rtm-t" class="real-time-monitoring__line" points="0,52 5,48 10,53 15,45 20,39 25,43 30,36 35,30 40,37 45,34 50,42 55,51 60,47 65,56 70,62 75,58 80,65 85,60 90,54 95,57 100,52"/>
+          <use href="#rtm-t" x="100"/></g></svg>
+        <i class="real-time-monitoring__dot"></i>
+      </div>
+    </div>
+    <div class="real-time-monitoring__trace" data-state="ok" style="--feed:rtm-salt">
+      <h3 class="real-time-monitoring__name">Tank 4 salinity <small>last 20 s</small></h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">34.</b> g/kg</p>
+      <div class="real-time-monitoring__plot">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="real-time-monitoring__scroll">
+          <path class="real-time-monitoring__ticks" d="M0 50H200"/>
+          <polyline id="rtm-s" class="real-time-monitoring__line" points="0,70 5,69 10,71 15,56 20,54 25,55 30,53 35,38 40,36 45,37 50,39 55,35 60,52 65,53 70,51 75,55 80,67 85,66 90,68 95,65 100,70"/>
+          <use href="#rtm-s" x="100"/></g></svg>
+        <i class="real-time-monitoring__dot"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="real-time-monitoring__tiles">
+    <div class="real-time-monitoring__tile" data-state="ok" style="--feed:rtm-temp;--lag:-3.3s">
+      <h3 class="real-time-monitoring__name">Tank 1 reef</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">7.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Normal</p>
+    </div>
+    <div class="real-time-monitoring__tile" data-state="ok" style="--feed:rtm-salt;--lag:-8.6s">
+      <h3 class="real-time-monitoring__name">Tank 2 jellies</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">7.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Normal</p>
+    </div>
+    <div class="real-time-monitoring__tile" data-state="ok" style="--feed:rtm-temp;--lag:-12.8s">
+      <h3 class="real-time-monitoring__name">Tank 3 rays</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">6.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Normal</p>
+    </div>
+    <div class="real-time-monitoring__tile" data-state="warn" style="--feed:rtm-salt;--lag:-14.1s">
+      <h3 class="real-time-monitoring__name">Tank 5 seahorses</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">5.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Watch</p>
+    </div>
+    <div class="real-time-monitoring__tile" data-state="stale" style="--rtm-v:12">
+      <h3 class="real-time-monitoring__name">Tank 6 eels</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">7.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Stale, 4 min old</p>
+    </div>
+    <div class="real-time-monitoring__tile" data-state="off">
+      <h3 class="real-time-monitoring__name">Tank 7 octopus</h3>
+      <p class="real-time-monitoring__reading"><b class="real-time-monitoring__value">-.</b> mg/L</p>
+      <p class="real-time-monitoring__state">Disconnected</p>
+    </div>
+  </div>
+</section>
+<!-- use:end -->
+<ol class="log">
+  <li><time>02:14:07</time>Tank 4 oxygen fell below 4.80 mg/L</li>
+  <li><time>02:10:31</time>Tank 6 stopped sending readings</li>
+  <li><time>02:03:55</time>Tank 7 sensor disconnected</li>
+</ol>
+</body>
+</html>

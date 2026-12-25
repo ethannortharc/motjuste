@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>otter, the computer in the clinic’s back room</title>
+<style id="scene">
+:root{--ink:#103238;--body:#123a40;--lit:#ffcf40;--hot:#ee4b2b;--bg:#bfd8d0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.pic{width:100%;height:100vh;height:100dvh}
+.dk{min-height:540px}
+.ph{display:none;min-height:min(800px,205vw)}
+text{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;fill:var(--ink);font-weight:500}
+.b{font-weight:700}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+.c text,text.c{text-anchor:middle}
+.e{text-anchor:end}
+.wire{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.in{fill:none;stroke:#8fbdb5;stroke-width:5;stroke-linejoin:round}
+.dark{fill:var(--ink)}
+.box{fill:var(--body)}
+.side{fill:#0a262b}
+.top{fill:#3a6d72}
+.plate{fill:#fff}
+.w{fill:var(--lit)}
+.pale{fill:#cfe5df}
+.q{fill:#fff;stroke:var(--ink);stroke-width:4}
+.a{fill:var(--hot);stroke:var(--ink);stroke-width:4}
+.ph .p use{transform:scale(.85)}
+.n1{--t:-7s}.n2{--t:-5.7s}.n3{--t:-4.4s}
+
+/* resting state: one question on its way, one being served, one answer leaving */
+.dk .n1{--c:160px;--s:280px}.dk .n2{--c:400px;--s:400px}.dk .n3{--c:640px;--s:520px}
+.ph .n1{--c:72px;--s:432px}.ph .n2{--c:195px;--s:526px}.ph .n3{--c:318px;--s:620px}
+.dk .p.n1{transform:translate(440px,270px)}
+.dk .p.n2{transform:translate(545px,400px)}
+.dk .p.n3{transform:translate(816px,520px)}
+.ph .p.n1{transform:translate(72px,184px)}
+.ph .p.n2{transform:translate(44px,335px)}
+.ph .p.n3{transform:translate(112px,620px)}
+.n1 .a,.n2 .q,.n3 .a{opacity:0}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){.dk{display:none}.ph{display:block}}
+
+@media (prefers-reduced-motion:no-preference){
+.p,.q,.a,.w,.s{animation:10s linear var(--t,0s) infinite}
+.key .q,.key .a{animation:none}
+.dk .p{animation-name:go}
+.ph .p{animation-name:down}
+.p .q{animation-name:ask}
+.p .a{animation-name:answer}
+.w{animation-name:serve}
+.s{animation-name:got}
+.on{animation:on 3s ease-in-out infinite}
+}
+@keyframes go{
+0%,90%,100%{transform:translate(195px,var(--c))}
+7%,83%{transform:translate(440px,var(--c))}
+17%,73%{transform:translate(440px,400px)}
+28%,62%{transform:translate(700px,400px)}
+33%,57%{transform:translate(700px,var(--s))}
+37%,53%{transform:translate(816px,var(--s))}
+}
+@keyframes down{
+0%,90%,100%{transform:translate(var(--c),125px)}
+8%,82%{transform:translate(var(--c),205px)}
+17%,73%{transform:translate(44px,205px)}
+33%,57%{transform:translate(44px,var(--s))}
+37%,53%{transform:translate(112px,var(--s))}
+}
+@keyframes ask{0%,44%{opacity:1}46%,100%{opacity:0}}
+@keyframes answer{0%,44%{opacity:0}46%,100%{opacity:1}}
+@keyframes serve{35%,56%{fill:#ffcf40}39%,52%{fill:#fff4cc}}
+@keyframes got{87%{fill:#fff}90%,94%{fill:#ffa793}}
+@keyframes on{50%{opacity:.35}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<circle id="s1" r="14"/>
+<rect id="s2" x="-13" y="-13" width="26" height="26"/>
+<path id="s3" d="M0-17 17 12H-17z"/>
+<g id="bone"><rect x="-18" y="-5" width="36" height="10"/><circle cx="-19" cy="-6" r="7"/><circle cx="-19" cy="6" r="7"/><circle cx="19" cy="-6" r="7"/><circle cx="19" cy="6" r="7"/></g>
+<pattern id="days" x="-38" y="-24" width="19" height="25" patternUnits="userSpaceOnUse"><rect class="dark" width="15" height="21"/></pattern>
+<g id="k1"><rect x="-38" y="-24" width="76" height="50" fill="url(#days)"/><rect x="0" y="1" width="15" height="21" fill="#ee4b2b"/></g>
+<g id="k2"><rect class="dark" x="-38" y="-26" width="76" height="52"/><use href="#bone" class="pale" transform="rotate(-20)"/></g>
+<g id="k3" fill="none" stroke-width="11"><path stroke="#103238" d="M-38-18H22M-38 18H34"/><path stroke="#ee4b2b" d="M-38 0H8"/></g>
+<g id="d1" class="c"><rect class="dark" x="-72" y="-55" width="144" height="98" rx="8"/><rect class="s plate" x="-64" y="-47" width="128" height="80"/><path class="dark" d="M-94 42H94L84 54H-84z"/><text class="b" y="6" font-size="38">14:30</text></g>
+<g id="d2"><rect class="dark" x="-78" y="-55" width="156" height="110" rx="12"/><rect class="s" x="-68" y="-45" width="136" height="90" fill="#2f666c"/><use href="#bone" class="pale" transform="rotate(-20) scale(1.7)"/></g>
+<g id="d3" class="c"><rect class="dark" x="-42" y="-65" width="84" height="130" rx="14"/><rect class="s plate" x="-35" y="-52" width="70" height="104"/><text class="b" y="-6" font-size="25">Dr</text><text class="b" y="22" font-size="25">Imre</text></g>
+</defs>
+</svg>
+
+<svg class="pic dk" viewBox="15 0 1280 800" role="img" aria-label="A back-room computer named otter, address 10.0.4.12, runs bookings, X-rays and the rota. A laptop, a tablet and a phone send it questions over the clinic network and get answers back.">
+<path class="wire" d="M180 160H440V640H180M180 400H640"/>
+<path class="top" d="M640 60 680 30H1230L1190 60z"/>
+<path class="side" d="M1190 60 1230 30V655L1190 690zM670 690h70v13h-70zM1090 690h70v13h-70z"/>
+<rect class="box" x="640" y="60" width="550" height="630"/>
+<path class="in" d="M640 400H770M770 280H700V520H770"/>
+<rect class="pale" x="626" y="376" width="26" height="48" stroke="#103238" stroke-width="4"/>
+<rect class="plate" x="672" y="76" width="488" height="136"/>
+<text x="695" y="98" font-size="18">name</text>
+<text class="b" x="692" y="188" font-size="72">otter</text>
+<text class="e" x="1140" y="98" font-size="18">address</text>
+<text class="m e" x="1140" y="187" font-size="34">10.0.4.12</text>
+<g class="n1"><rect class="w" x="760" y="228" width="400" height="104"/><use href="#s1" class="dark" transform="translate(816 280) scale(2)"/><text class="b" x="872" y="292" font-size="36">Bookings</text><use href="#k1" transform="translate(1100 280)"/></g>
+<g class="n2"><rect class="w" x="760" y="348" width="400" height="104"/><use href="#s2" class="dark" transform="translate(816 400) scale(2)"/><text class="b" x="872" y="412" font-size="36">X-rays</text><use href="#k2" transform="translate(1100 400)"/></g>
+<g class="n3"><rect class="w" x="760" y="468" width="400" height="104"/><use href="#s3" class="dark" transform="translate(816 520) scale(2)"/><text class="b" x="872" y="532" font-size="36">Rota</text><use href="#k3" transform="translate(1100 520)"/></g>
+<circle class="on" cx="682" cy="631" r="9" fill="#ffcf40"/>
+<text x="704" y="638" font-size="21" style="fill:#fff">3 services running</text>
+<path d="M960 631H1160" stroke="#0a262b" stroke-width="46" stroke-dasharray="6 9"/>
+<text x="640" y="744" font-size="18">A metal box here; a virtual machine or container elsewhere</text>
+<text class="b" x="466" y="374" font-size="20">clinic network</text>
+<g class="key"><use href="#s1" class="q" x="482" y="446"/><text x="508" y="453" font-size="20">question</text><use href="#s1" class="a" x="482" y="488"/><text x="508" y="495" font-size="20">answer</text></g>
+<g class="p n1"><use href="#s1" class="q"/><use href="#s1" class="a"/></g>
+<g class="p n2"><use href="#s2" class="q"/><use href="#s2" class="a"/></g>
+<g class="p n3"><use href="#s3" class="q"/><use href="#s3" class="a"/></g>
+<use href="#d1" class="n1" x="180" y="160"/><use href="#d2" class="n2" x="180" y="400"/><use href="#d3" class="n3" x="180" y="640"/>
+<g class="c" font-size="18">
+<text class="b" x="180" y="250" font-size="22">Front desk</text><text x="180" y="277">“otter, next free slot?”</text>
+<text class="b" x="180" y="490" font-size="22">Exam room</text><text x="180" y="517">“otter, Biscuit’s X-ray?”</text>
+<text class="b" x="180" y="734" font-size="22">Night vet</text><text x="180" y="761">“otter, who’s on call?”</text>
+</g>
+</svg>
+
+<svg class="pic ph" viewBox="0 0 390 800" role="img" aria-label="Three devices in a clinic send questions over the network to one computer named otter, address 10.0.4.12, and get answers from the services it runs.">
+<path class="wire" d="M72 125V205M195 125V205M318 125V205H44V270"/>
+<path class="top" d="M16 270 30 257H374L360 270z"/>
+<path class="side" d="M360 270 374 257V712L360 725zM36 725h44v9H36zM296 725h44v9h-44z"/>
+<rect class="box" x="16" y="270" width="344" height="455"/>
+<path class="in" d="M44 270V620H80M44 432H80M44 526H80"/>
+<rect class="pale" x="28" y="260" width="32" height="18" stroke="#103238" stroke-width="3"/>
+<rect class="plate" x="76" y="281" width="268" height="99"/>
+<text x="90" y="299" font-size="14">name</text>
+<text class="b" x="88" y="363" font-size="48">otter</text>
+<text class="e" x="333" y="299" font-size="14">address</text>
+<text class="m e" x="333" y="362" font-size="19">10.0.4.12</text>
+<g class="n1"><rect class="w" x="76" y="391" width="268" height="82"/><use href="#s1" class="dark" transform="translate(112 432) scale(1.6)"/><text class="b" x="146" y="440" font-size="24">Bookings</text><use href="#k1" transform="translate(302 432) scale(.72)"/></g>
+<g class="n2"><rect class="w" x="76" y="485" width="268" height="82"/><use href="#s2" class="dark" transform="translate(112 526) scale(1.6)"/><text class="b" x="146" y="534" font-size="24">X-rays</text><use href="#k2" transform="translate(302 526) scale(.72)"/></g>
+<g class="n3"><rect class="w" x="76" y="579" width="268" height="82"/><use href="#s3" class="dark" transform="translate(112 620) scale(1.6)"/><text class="b" x="146" y="628" font-size="24">Rota</text><use href="#k3" transform="translate(302 620) scale(.72)"/></g>
+<circle class="on" cx="84" cy="693" r="6" fill="#ffcf40"/>
+<text x="99" y="698" font-size="15" style="fill:#fff">3 services running</text>
+<path d="M260 693H344" stroke="#0a262b" stroke-width="28" stroke-dasharray="4 6"/>
+<text x="16" y="759" font-size="14">A metal box here; a virtual machine</text><text x="16" y="778" font-size="14">or container elsewhere</text>
+<text class="b" x="68" y="241" font-size="14">clinic network</text>
+<g class="key" font-size="14"><use href="#s1" class="q" transform="translate(198 236) scale(.6)"/><text x="212" y="241">question</text><use href="#s1" class="a" transform="translate(294 236) scale(.6)"/><text x="308" y="241">answer</text></g>
+<g class="p n1"><use href="#s1" class="q"/><use href="#s1" class="a"/></g>
+<g class="p n2"><use href="#s2" class="q"/><use href="#s2" class="a"/></g>
+<g class="p n3"><use href="#s3" class="q"/><use href="#s3" class="a"/></g>
+<use href="#d1" class="n1" transform="translate(72 125) scale(.62)"/><use href="#d2" class="n2" transform="translate(195 125) scale(.62)"/><use href="#d3" class="n3" transform="translate(318 125) scale(.62)"/>
+<g class="c" font-size="14">
+<text class="b" x="72" y="30" font-size="16">Front desk</text><text x="72" y="50">“otter, next</text><text x="72" y="67">free slot?”</text>
+<text class="b" x="195" y="30" font-size="16">Exam room</text><text x="195" y="50">“otter, Biscuit’s</text><text x="195" y="67">X-ray?”</text>
+<text class="b" x="318" y="30" font-size="16">Night vet</text><text x="318" y="50">“otter, who’s</text><text x="318" y="67">on call?”</text>
+</g>
+</svg>
+</body>
+</html>

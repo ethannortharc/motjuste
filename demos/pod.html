@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakery orders, one piece at a time</title>
+<style id="scene">
+html,body{margin:0;height:100%;background:#dce8d0}
+body{overflow:hidden}
+.v{display:block;width:100vw;height:100vh}
+.m{display:none}
+.d0{position:absolute;width:0;height:0}
+text{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#2a1038}
+.c{text-anchor:middle}
+.b{font-weight:700}
+.vine{fill:none;stroke:#47702f;stroke-linecap:round}
+.leaf{fill:#6d9a45}
+.lead{stroke:#2a1038;stroke-width:2;fill:none}
+.orders{fill:none;stroke:#ff6a33;stroke-width:17;stroke-linecap:round;stroke-dasharray:.1 45.9;animation:in 3s linear infinite}
+.logs{fill:none;stroke:#5a2a78;stroke-width:14;stroke-dasharray:24 36;animation:log 4s linear infinite}
+.track{fill:none;stroke:#b79a4c;stroke-width:3}
+.ghost{fill:none;stroke:#4a2162;stroke-width:7;stroke-dasharray:20 18;opacity:.55}
+.grow{animation:grow 13s ease-in-out infinite}
+@keyframes in{to{stroke-dashoffset:-46}}
+@keyframes log{to{stroke-dashoffset:-60}}
+@keyframes grow{0%,62%{transform:scale(1)}68%,73%{transform:scale(0)}90%,100%{transform:scale(1)}}
+.d .t{font-size:30px}.d .n1{font-size:30px}.d .n2{font-size:25px}
+.d .s{font-size:17px}.d .l{font-size:19px}.d .k{font-size:23px}
+.m .t{font-size:19px}.m .n1{font-size:20px}.m .n2{font-size:17px}
+.m .s{font-size:13px}.m .l{font-size:15px}.m .k{font-size:17px}
+@media (max-width:760px){.d{display:none}.m{display:block}}
+@media (prefers-reduced-motion:reduce){.orders,.logs,.grow{animation:none}}
+</style>
+</head>
+<body>
+<svg class="d0" aria-hidden="true">
+<defs>
+<path id="h" d="M10,70C140,-10 690,-30 850,100C800,320 640,430 430,430C200,430 50,290 10,70Z"/>
+<path id="leaf" d="M0,0C-6,-34 22,-62 66,-66C68,-26 42,2 0,0Z"/>
+<g id="u">
+<use href="#h" fill="#4a2162"/>
+<path fill="#dcc8e8" d="M42,88C170,22 680,8 816,112C765,305 620,402 430,402C220,402 80,280 42,88Z"/>
+<path fill="#fff0b8" d="M178,322H682C620,376 530,402 430,402C325,402 240,374 178,322Z"/>
+<g fill="none" stroke="#b483cf" stroke-width="6" stroke-linecap="round">
+<path d="M10,70C150,8 685,-10 833,106"/>
+<path stroke="#8a55a8" d="M288,24C300,34 300,50 300,70M569,30C588,56 590,80 590,114"/>
+</g>
+<circle cx="300" cy="190" r="125" fill="#8cc043"/>
+<circle cx="590" cy="210" r="100" fill="#bfd84e"/>
+<g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linecap="round">
+<path d="M202,154A104,104 0 0 1 264,92"/>
+<path d="M515,183A80,80 0 0 1 563,135"/>
+</g>
+</g>
+<g id="flow">
+<path class="track" d="M300,315V336Q300,350 314,350H576Q590,350 590,336V318"/>
+<path fill="#5a2a78" d="M576,322L590,302L604,322Z"/>
+<path class="logs" d="M300,304V336Q300,350 314,350H576Q590,350 590,336V310"/>
+<path class="orders" d="M-22,180C-30,130 -20,90 10,70C62,47 168,30 288,24C300,34 300,50 300,72"/>
+</g>
+</defs>
+</svg>
+
+<svg class="v d" viewBox="0 0 1280 800" role="img" aria-label="An opened purple hull holds two containers, orders-app and log-shipper, sharing one address and one volume. Two identical whole copies hang from the same vine, on other machines.">
+<g class="vine">
+<path stroke-width="12" d="M-10,150C200,110 380,150 640,140S1100,100 1290,130"/>
+<path stroke-width="9" d="M80,340C84,270 136,220 150,134"/>
+<path stroke-width="7" d="M928,124C955,180 946,220 946,300V470C946,490 955,500 972,500M946,205C948,225 958,232 972,232"/>
+</g>
+<g class="leaf">
+<use href="#leaf" x="730" y="136"/>
+<use href="#leaf" transform="translate(700 140) scale(-.8 -.8)"/>
+<use href="#leaf" transform="translate(1160 118) scale(.9)"/>
+<use href="#leaf" transform="translate(1130 118) scale(.7 -.7)"/>
+</g>
+<text x="80" y="76" class="t"><tspan class="b">Deployment “bakery-orders”</tspan><tspan dx="14">3 copies</tspan></text>
+
+<g transform="translate(70 270)">
+<use href="#u"/><use href="#flow"/>
+<g class="c">
+<text x="300" y="154" class="s">container</text>
+<text x="300" y="196" class="n1 b">orders-app</text>
+<text x="300" y="228" class="s">takes bread orders</text>
+<text x="590" y="178" class="s">container</text>
+<text x="590" y="216" class="n2 b">log-shipper</text>
+<text x="590" y="245" class="s">sends the logs on</text>
+<text x="430" y="386" class="s">shared volume <tspan class="b">/logs</tspan></text>
+</g>
+</g>
+<text x="18" y="484" class="s">bread</text><text x="18" y="505" class="s">orders</text>
+<text x="488" y="240" class="k c">one shared address <tspan class="b">10.4.2.17</tspan></text>
+<path class="lead" d="M488,252V288"/><circle cx="488" cy="291" r="6" fill="#fff0b8"/>
+<text x="495" y="757" class="k c b">Placed, started and stopped as one, on machine A</text>
+
+<g transform="translate(972 232)"><use href="#u" transform="scale(.32) translate(-10 -70)"/></g>
+<text x="1108" y="380" class="l c">machine B, <tspan class="b">10.4.3.8</tspan></text>
+<g transform="translate(972 500)">
+<use href="#h" class="ghost" transform="scale(.32) translate(-10 -70)"/>
+<g class="grow"><use href="#u" transform="scale(.32) translate(-10 -70)"/></g>
+</g>
+<text x="1108" y="648" class="l c">machine C, <tspan class="b">10.4.1.22</tspan></text>
+<text x="1108" y="757" class="l c">Scaling adds whole copies</text>
+</svg>
+
+<svg class="v m" viewBox="0 0 390 800" role="img" aria-label="An opened purple hull holds two containers, orders-app and log-shipper, sharing one address and one volume. Two identical whole copies hang beside it, on other machines.">
+<g class="vine">
+<path stroke-width="8" d="M-10,94C80,76 160,100 240,90S350,78 400,90"/>
+<path stroke-width="6" d="M57,157C48,135 56,110 52,88"/>
+<path stroke-width="4" d="M274,87C290,110 289,130 289,170V350C289,364 298,372 311,374M284,106C290,124 298,132 311,134"/>
+</g>
+<g class="leaf">
+<use href="#leaf" transform="translate(330 84) scale(.6)"/>
+<use href="#leaf" transform="translate(222 92) scale(-.45 -.45)"/>
+</g>
+<text x="16" y="36" class="t b">Deployment “bakery-orders”</text>
+<text x="16" y="60" class="l">3 copies</text>
+
+<g transform="matrix(0 .62 .62 0 14 150)"><use href="#u"/><use href="#flow"/></g>
+<text x="140" y="142" class="s">bread orders</text>
+<g class="c">
+<text x="132" y="313" class="s">container</text>
+<text x="132" y="341" class="n1 b">orders-app</text>
+<text x="132" y="363" class="s">takes bread orders</text>
+<text x="144" y="496" class="s">container</text>
+<text x="144" y="520" class="n2 b">log-shipper</text>
+<text x="144" y="541" class="s">sends logs on</text>
+<text transform="translate(243 417) rotate(90)" class="s">shared volume <tspan class="b">/logs</tspan></text>
+</g>
+<path class="lead" d="M80,664V692"/><circle cx="80" cy="664" r="4" fill="#fff0b8"/>
+<text x="16" y="710" class="l">one shared address <tspan class="b">10.4.2.17</tspan></text>
+<text x="16" y="750" class="k b">Placed, started and stopped</text>
+<text x="16" y="773" class="k b">as one, on machine A</text>
+
+<g transform="translate(311 134)"><use href="#u" transform="matrix(0 .19 .19 0 -13.3 -1.9)"/></g>
+<text x="340" y="314" class="s c">machine B</text><text x="340" y="331" class="s c b">10.4.3.8</text>
+<g transform="translate(311 374)">
+<use href="#h" class="ghost" transform="matrix(0 .19 .19 0 -13.3 -1.9)"/>
+<g class="grow"><use href="#u" transform="matrix(0 .19 .19 0 -13.3 -1.9)"/></g>
+</g>
+<text x="340" y="555" class="s c">machine C</text><text x="340" y="572" class="s c b">10.4.1.22</text>
+<text x="328" y="622" class="s c">Scaling adds</text><text x="328" y="640" class="s c">whole copies</text>
+</svg>
+</body>
+</html>

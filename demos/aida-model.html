@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odell Marrow, piano tuner: a flyer and its readers</title>
+<style id="scene">
+:root{
+  --u:min(1vw,1.6vh);
+  --bg:#dfe5ee;--ink:#17131c;--plum:#561a50;--red:#bd173d;--brass:#ffbe2e;
+  --serif:"Bodoni 72","Bodoni MT",Didot,"Playfair Display",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --h:calc(var(--u)*2.6);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:grid;place-items:center}
+main{
+  isolation:isolate;overflow:hidden;display:grid;
+  width:calc(var(--u)*100);height:calc(var(--u)*62.5);
+  padding:0 calc(var(--u)*3.2);
+  grid-template-rows:3.6fr 15.2fr 3.6fr 9.6fr 3.6fr 11.2fr 3.6fr 8fr 3.8fr;
+}
+
+/* the readers, between the stages */
+.r{position:relative;display:grid;place-items:center;margin-left:calc(var(--u)*20.5)}
+.r svg{display:block;height:var(--h);width:calc(var(--h)*.8*var(--n));overflow:visible}
+.r span{
+  position:absolute;top:50%;left:calc(50% + var(--h)*(.4*var(--n) + 1));
+  transform:translateY(-50%);white-space:nowrap;
+  font-size:max(13px,calc(var(--u)*1.4));font-weight:600;color:#434b5c;
+}
+.r use{fill:var(--c);animation:stay 8s ease-in-out infinite;animation-delay:calc(-2.4s - var(--k)*.6s)}
+.a{--n:24;--k:0;--c:var(--ink)}
+.b{--n:12;--k:1;--c:var(--plum)}
+.c{--n:6;--k:2;--c:var(--red)}
+.d{--n:3;--k:3;--c:var(--red)}
+.e{--n:1;--k:4;--c:var(--red)}
+.a use:nth-child(-n+6),.b use:nth-child(-n+3),.c use:first-child,.d use:first-child{--d:-1;fill:#a5afc1;animation-name:go}
+.a use:nth-child(n+19),.b use:nth-child(n+10),.c use:nth-child(n+5),.d use:nth-child(3){--d:1;fill:#a5afc1;animation-name:go}
+@keyframes stay{
+  0%{transform:translateY(-40px)}
+  9%,88%{transform:translateY(0)}
+  97%,100%{transform:translateY(40px)}
+}
+@keyframes go{
+  0%{transform:translate(0,-40px);fill:var(--c)}
+  9%{transform:translate(0,0);fill:var(--c)}
+  22%{fill:#a5afc1}
+  78%{transform:translate(0,0);opacity:1}
+  90%,100%{transform:translate(calc(var(--d)*18px),0);opacity:0}
+}
+
+/* the flyer, cut into four narrowing stages */
+.s{position:relative;display:grid;grid-template-columns:calc(var(--u)*20.5) 1fr;align-items:center;min-height:0}
+.s::before{content:"";position:absolute;z-index:-1;left:0;width:60%;top:50%;border-top:1px solid #8f9bb0}
+h2{
+  justify-self:start;background:var(--bg);padding-right:calc(var(--u)*1.1);
+  font:700 calc(var(--u)*2.9)/1.1 var(--serif);
+}
+h2 small{display:block;margin-top:.15em;font:500 max(13px,calc(var(--u)*1.35))/1.25 var(--sans);color:#434b5c}
+.f{
+  position:relative;z-index:1;justify-self:center;height:100%;
+  width:var(--w);padding:0 calc(var(--i) + 1%);
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--i)) 100%,var(--i) 100%);
+  background:var(--g);color:#fff;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.s1{--w:95.7%;--i:9.3%;--g:var(--ink)}
+.s2{--w:73.7%;--i:7.9%;--g:var(--plum)}
+.s3{--w:57.8%;--i:11.3%;--g:var(--red)}
+.s4{--w:40.4%;--i:10.9%;--g:var(--brass)}
+.s1 p{font:700 calc(var(--u)*6.9)/.94 var(--serif);letter-spacing:-.015em}
+.s2 p{font-size:calc(var(--u)*2);line-height:1.32;font-weight:500;max-width:25em;text-wrap:balance}
+.s3 p{font:italic 700 calc(var(--u)*2.7)/1.1 var(--serif);text-wrap:balance}
+.s3 q{margin-top:.55em;font-size:max(13px,calc(var(--u)*1.35));font-weight:500;color:#ffe3e4}
+.s4 b{
+  background:var(--ink);color:var(--brass);white-space:nowrap;
+  font-size:calc(var(--u)*1.85);font-weight:700;line-height:1;
+  padding:.85em 1.25em;border-radius:.3em;
+  animation:press 8s ease-in-out -4.2s infinite;
+}
+@keyframes press{0%,87%,99%,100%{transform:scale(1)}93%{transform:scale(.93)}}
+.p{display:none}
+
+@media (max-width:760px){
+  :root{--h:min(3.3vw,16px)}
+  main{
+    width:100%;height:auto;min-height:max(100vh,780px);padding:0 8px;
+    grid-template-rows:28px 226fr 28px 152fr 28px 167fr 28px 115fr 30px;
+  }
+  .r{margin-left:0}
+  .r span{font-size:12px;left:calc(50% + var(--h)*(.4*var(--n) + .7))}
+  .s{grid-template-columns:1fr}
+  .s::before{display:none}
+  h2,.f{grid-area:1/1}
+  h2{
+    z-index:2;align-self:start;justify-self:center;text-align:center;
+    background:none;padding:10px 0 0;color:#fff;font-size:20px;line-height:1.1;
+  }
+  h2 small{font-size:13px;margin-top:1px;color:#fff}
+  .s4 h2,.s4 small{color:var(--ink)}
+  .f{padding-top:50px}
+  .s1{--w:100%;--i:7.2%}
+  .s2{--w:83.7%;--i:6.5%}
+  .s3{--w:70.6%;--i:8%}
+  .s4{--w:57.2%;--i:7.2%}
+  .s1 p{font-size:54px}
+  .s2 p{font-size:16px}
+  .s3 p{font-size:21px}
+  .s3 q{font-size:13px;margin-top:5px}
+  .s4 b{font-size:17px;padding:12px 16px}
+  .p{display:inline}
+  .w{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .r use,.s4 b{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="m"><circle cx="12" cy="6" r="5.6"/><path d="M2.500 30v-8.500a9.500 8.500 0 0 1 19 0V30z"/></g>
+<g id="t"><use href="#m"/></g>
+</defs></svg>
+<main>
+<div class="r a"><svg viewBox="0 0 576 30" aria-hidden="true"><use href="#m"/><use href="#m" x="24"/><use href="#m" x="48"/><use href="#m" x="72"/><use href="#m" x="96"/><use href="#m" x="120"/><use href="#m" x="144"/><use href="#m" x="168"/><use href="#m" x="192"/><use href="#m" x="216"/><use href="#m" x="240"/><use href="#m" x="264"/><use href="#m" x="288"/><use href="#m" x="312"/><use href="#m" x="336"/><use href="#m" x="360"/><use href="#m" x="384"/><use href="#m" x="408"/><use href="#m" x="432"/><use href="#m" x="456"/><use href="#m" x="480"/><use href="#m" x="504"/><use href="#m" x="528"/><use href="#m" x="552"/></svg><span>24 pass</span></div>
+
+<section class="s s1"><h2>Attention<small>stop them</small></h2>
+<div class="f"><p>Your piano<br class="p"> is<br class="w"> lying<br class="p"> to you.</p></div></section>
+
+<div class="r b"><svg viewBox="0 0 288 30" aria-hidden="true"><use href="#m"/><use href="#m" x="24"/><use href="#m" x="48"/><use href="#m" x="72"/><use href="#m" x="96"/><use href="#m" x="120"/><use href="#m" x="144"/><use href="#m" x="168"/><use href="#m" x="192"/><use href="#m" x="216"/><use href="#m" x="240"/><use href="#m" x="264"/></svg><span>12 stop</span></div>
+
+<section class="s s2"><h2>Interest<small>make it about them</small></h2>
+<div class="f"><p>It slips a little flat every winter, so slowly your ear forgives it.</p></div></section>
+
+<div class="r c"><svg viewBox="0 0 144 30" aria-hidden="true"><use href="#m"/><use href="#m" x="24"/><use href="#m" x="48"/><use href="#m" x="72"/><use href="#m" x="96"/><use href="#m" x="120"/></svg><span>6 read on</span></div>
+
+<section class="s s3"><h2>Desire<small>make them want it</small></h2>
+<div class="f"><p>One hour, and the old songs come home.</p><q>I cried at the first chord.</q></div></section>
+
+<div class="r d"><svg viewBox="0 0 72 30" aria-hidden="true"><use href="#m"/><use href="#m" x="24"/><use href="#m" x="48"/></svg><span>3 want it</span></div>
+
+<section class="s s4"><h2>Action<small>ask for one thing</small></h2>
+<div class="f"><b>Book a tuning</b></div></section>
+
+<div class="r e"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#m"/></svg><span>1 books</span></div>
+</main>
+</body>
+</html>

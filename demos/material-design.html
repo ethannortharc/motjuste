@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dewpot, a watering round for houseplants</title>
+<style id="core">
+.material-design{
+  --md-key:#5b3cc4;      /* key colour: every tone below derives from it */
+  --md-on-key:#fff;      /* text and icons on the key colour */
+  --md-u:8px;            /* spacing grid */
+  --md-radius:16px;      /* card corners */
+  --md-inset:0px;        /* status bar height, if there is one */
+  --md-surface:color-mix(in srgb,var(--md-key) 4%,#fff);
+  --md-low:color-mix(in srgb,var(--md-key) 10%,#fff);
+  --md-container:color-mix(in srgb,var(--md-key) 20%,#fff);
+  --md-ink:color-mix(in srgb,var(--md-key) 20%,#15111c);
+  --md-soft:color-mix(in srgb,var(--md-key) 20%,#4a4553);
+  --md-level-1:0 1px 2px rgb(28 14 72/.22),0 2px 6px rgb(28 14 72/.1);
+  --md-level-2:0 2px 4px rgb(28 14 72/.24),0 4px 12px rgb(28 14 72/.16);
+  --md-level-3:0 4px 8px rgb(28 14 72/.26),0 10px 24px rgb(28 14 72/.24);
+  display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);isolation:isolate;
+  width:min(100%,360px);height:720px;overflow:hidden;border-radius:calc(4*var(--md-u));
+  background:var(--md-surface);color:var(--md-ink);box-shadow:var(--md-level-3);
+  font:400 16px/24px Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.material-design *{box-sizing:border-box}
+.material-design a{color:inherit;text-decoration:none}
+.material-design :focus-visible,.material-design__fab:has(:focus-visible){outline:3px solid var(--md-ink);outline-offset:2px}
+.material-design__icon{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.material-design__bar{z-index:1;display:flex;align-items:center;gap:calc(2*var(--md-u));height:calc(8*var(--md-u) + var(--md-inset));padding:var(--md-inset) calc(2*var(--md-u)) 0;background:var(--md-key);color:var(--md-on-key);box-shadow:var(--md-level-2)}
+.material-design__bar h2{margin:0 auto 0 0;font-size:22px;font-weight:500}
+.material-design__bar a{display:grid;place-items:center;width:40px;height:40px;margin:-8px;border-radius:50%}
+.material-design__bar a:hover{background:rgb(255 255 255/.16)}
+.material-design__body{grid-area:2/1;display:flex;flex-direction:column;gap:var(--md-u);padding:calc(2*var(--md-u)) calc(2*var(--md-u)) calc(12*var(--md-u));overflow:auto;scrollbar-width:thin}
+.material-design__card{flex:none;display:flex;align-items:center;gap:calc(2*var(--md-u));min-height:calc(9*var(--md-u));padding:12px;border-radius:var(--md-radius);background:#fff;box-shadow:var(--md-level-1);transition:background .3s,box-shadow .3s}
+.material-design__card > span{flex:1}
+.material-design__card b{display:block;font-weight:500}
+.material-design__card small{display:block;font-size:14px;line-height:20px;color:var(--md-soft)}
+label.material-design__card{cursor:pointer}
+label.material-design__card:hover{box-shadow:var(--md-level-2)}
+.material-design__card:has(.material-design__check:checked){background:var(--md-low);box-shadow:none}
+.material-design__card--tonal{min-height:calc(15*var(--md-u));padding:calc(2*var(--md-u));background:var(--md-container);box-shadow:none}
+.material-design__card--tonal b{font-size:24px;line-height:32px}
+.material-design__card--new{display:none}
+.material-design:has(.material-design__fab :checked) .material-design__card--new{display:flex}
+.material-design__art{flex:none;width:48px;height:48px;padding:4px;border-radius:12px;background:var(--md-container);color:var(--md-key)}
+.material-design__check{flex:none;appearance:none;width:24px;height:24px;margin:0 4px 0 0;border:2px solid var(--md-soft);border-radius:4px;cursor:pointer}
+.material-design__check:checked{border-color:var(--md-key);background:var(--md-key) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Cpath d='m4 10 4 4 8-8'/%3E%3C/svg%3E")}
+.material-design__fab{grid-area:2/1;place-self:end;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:var(--md-u);min-width:calc(9*var(--md-u));height:calc(9*var(--md-u));margin:calc(2*var(--md-u));border-radius:calc(3*var(--md-u));overflow:hidden;background:var(--md-key);color:var(--md-on-key);box-shadow:var(--md-level-3);font-weight:500;cursor:pointer}
+.material-design__fab input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.material-design__fab svg{width:32px;height:32px;transition:rotate .3s cubic-bezier(.2,0,0,1)}
+.material-design__fab :checked + svg{rotate:45deg}
+.material-design__fab::after{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:currentColor;opacity:0;pointer-events:none}
+.material-design__fab:hover::after{opacity:.1}
+.material-design__nav{display:flex;height:calc(10*var(--md-u));padding:12px var(--md-u);background:var(--md-low)}
+.material-design__nav a{flex:1;display:grid;justify-items:center;align-content:start;gap:4px;font-size:12px;line-height:16px;font-weight:500;border-radius:var(--md-radius)}
+.material-design__nav svg{width:64px;height:32px;padding:4px 20px;border-radius:16px;transition:background .3s}
+.material-design__nav a:hover svg{background:var(--md-container)}
+.material-design__nav [aria-current] svg{background:var(--md-key);color:var(--md-on-key)}
+@media (prefers-reduced-motion:no-preference){
+  .material-design__fab::after{animation:material-design-ripple 4s cubic-bezier(.2,0,0,1) infinite}
+  .material-design__card--new{animation:material-design-enter .4s cubic-bezier(.2,0,0,1)}
+}
+@keyframes material-design-ripple{0%{scale:0;opacity:.36}45%,to{scale:1;opacity:0}}
+@keyframes material-design-enter{from{opacity:0;transform:translateY(-16px) scale(.96)}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:40px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;background:#e9e3f9}
+.phone{position:relative;width:clamp(328px,28.125vw,400px);height:clamp(680px,100vh - 80px,800px);transition:translate .4s cubic-bezier(.2,0,0,1)}
+.phone:has(:target){translate:0 -8px}
+.phone::before{content:"9:30";position:absolute;z-index:2;inset:0 24px auto;font:500 12px/32px Roboto,system-ui,sans-serif;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' fill='%23fff'%3E%3Cpath d='M0 12 12 0v12z'/%3E%3Crect x='20' y='1' width='17' height='10' rx='2.5'/%3E%3Crect x='38' y='4' width='2' height='4' rx='1'/%3E%3C/svg%3E") right center no-repeat}
+.phone .material-design{--md-inset:24px;width:100%;height:100%;scroll-margin:16px}
+.on,.phone:has(.water :checked) .off{display:none}
+.phone:has(.water :checked) .on{display:inline}
+/* plant page */
+.hero{position:relative;flex:1 0 240px;justify-content:center;background:radial-gradient(circle at 50% 54%,var(--md-surface) 112px,transparent 113px) var(--md-container)}
+.hero svg{width:248px;height:248px;color:var(--md-key)}
+.chip{position:absolute;left:16px;top:16px;padding:4px 12px;border-radius:8px;background:var(--md-key);color:#fff;font-size:14px;font-weight:500}
+.stats{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{display:grid;align-content:space-between;justify-items:start;height:104px;box-shadow:none;background:var(--md-low);gap:0}
+.stats svg{color:var(--md-key)}
+.moist{display:block;padding:16px}
+.moist p{display:flex;justify-content:space-between;margin:0 0 8px;font-weight:500}
+.moist i{display:block;height:8px;border-radius:4px;background:linear-gradient(var(--md-key) 0 0) 0/32% 100% no-repeat var(--md-container);transition:background-size 1s cubic-bezier(.2,0,0,1)}
+.phone:has(.water :checked) .moist i{background-size:88% 100%}
+.water{padding:0 24px}
+.water svg{width:24px;height:24px}
+.water :checked + svg{rotate:0deg}
+/* week page */
+.week{flex-direction:column;align-items:stretch;gap:8px;height:200px;padding:16px}
+.days{flex:1;display:flex;gap:8px}
+.days label{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;line-height:16px;font-weight:500;cursor:pointer}
+.days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.days em{font-style:normal;color:var(--md-key);visibility:hidden}
+.days i{width:100%;height:calc(var(--v)*6px);margin:2px 0 4px;border-radius:8px;background:var(--md-container);transition:background .3s}
+.days label:hover em,.days :checked ~ em{visibility:visible}
+.days :checked ~ i{background:var(--md-key)}
+.days label:has(:focus-visible){outline:3px solid var(--md-ink);border-radius:8px}
+.remind .material-design__art{padding:12px}
+.switch{flex:none;appearance:none;width:56px;height:32px;margin:0;border:2px solid var(--md-soft);border-radius:16px;background:var(--md-low);cursor:pointer;transition:background .3s}
+.switch::before{content:"";display:block;width:16px;height:16px;margin:6px;border-radius:50%;background:var(--md-soft);transition:transform .3s cubic-bezier(.2,0,0,1)}
+.switch:checked{background:var(--md-key);border-color:var(--md-key)}
+.switch:checked::before{background:#fff;transform:translateX(24px) scale(1.5)}
+@media (min-width:1100px){body{flex-wrap:nowrap;gap:clamp(24px,3.125vw,64px);background:radial-gradient(circle at 12% 104%,#d9cff5 380px,transparent 381px),radial-gradient(circle at 92% -4%,#dfd6f7 420px,transparent 421px),#e9e3f9}}
+@media (max-width:480px){body{padding:16px;gap:24px}.phone{width:100%;height:720px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+<!-- use:start -->
+<svg style="display:none">
+  <symbol id="md-leaf" viewBox="0 0 24 24"><path d="M6 18C4 10 9 5 20 4c0 11-5 16-14 14ZM4 21c2-5 5-8 9-10"/></symbol>
+  <symbol id="md-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6M4 17h16M10 21h4"/></symbol>
+  <symbol id="md-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="md-drop" viewBox="0 0 24 24"><path d="M12 3c3.500 4 6 7.300 6 10.700a6 6 0 0 1-12 0C6 10.300 8.500 7 12 3Z"/></symbol>
+  <symbol id="md-cal" viewBox="0 0 24 24"><path d="M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM4 10h16M8 3v4M16 3v4"/></symbol>
+  <path id="md-pot" fill="currentColor" d="M14 32h20l-2.500 12h-15z"/>
+  <path id="md-blade" d="M0 0C-6 2-11-2-11-8L-5.500-8.500-10.600-11C-10-14-8.500-16.500-6.500-18.500L-3.500-13.500-4-20.500C-2.700-21.700-1.300-22.600 0-23 1.300-22.600 2.700-21.700 4-20.500L3.500-13.500 6.500-18.500C8.500-16.500 10-14 10.600-11L5.500-8.500 11-8C11-2 6 2 0 0Z"/>
+  <symbol id="md-monstera" viewBox="0 0 96 96">
+    <path d="M48 70C46 56 43 46 40 34M48 70C50 56 54 48 58 36M48 70C44 60 40 56 32 52M48 70C52 60 58 56 65 53" fill="none" stroke="#2f7458" stroke-width="2"/>
+    <g fill="#3f8f6d"><use href="#md-blade" transform="translate(40 36) rotate(-18) scale(1.15)"/><use href="#md-blade" transform="translate(65 54) rotate(58)"/></g>
+    <g fill="#74b897"><use href="#md-blade" transform="translate(58 38) rotate(24) scale(1.1)"/><use href="#md-blade" transform="translate(32 53) rotate(-58)"/></g>
+    <path fill="currentColor" d="M32 66h32v7h-2l-4 19H38l-4-19h-2z"/>
+  </symbol>
+  <symbol id="md-fig" viewBox="0 0 48 48">
+    <path d="M24 34V14" stroke="#2f7458" stroke-width="2"/>
+    <g fill="#3f8f6d"><ellipse cx="24" cy="10" rx="5" ry="8"/><ellipse cx="15" cy="26" rx="4.500" ry="8" transform="rotate(-62 15 26)"/><ellipse cx="33" cy="26" rx="4.500" ry="8" transform="rotate(62 33 26)"/></g>
+    <g fill="#74b897"><ellipse cx="15" cy="16" rx="4.500" ry="8" transform="rotate(-48 15 16)"/><ellipse cx="33" cy="16" rx="4.500" ry="8" transform="rotate(48 33 16)"/></g>
+    <use href="#md-pot"/>
+  </symbol>
+  <symbol id="md-snake" viewBox="0 0 48 48">
+    <path fill="#74b897" d="M19 34C12 28 11 19 13 11c6 6 8 14 8 23zM29 34c7-6 8-13 6-21-6 6-8 12-8 21z"/><path fill="#3f8f6d" d="M24 34c-5-9-5-20 0-30 5 10 5 21 0 30z"/>
+    <use href="#md-pot"/>
+  </symbol>
+  <symbol id="md-pothos" viewBox="0 0 48 48">
+    <path d="M17 17C8 18 9 30 11 40M31 17c9 1 8 9 7 17" fill="none" stroke="#2f7458" stroke-width="2"/>
+    <path fill="currentColor" d="M14 18h20l-2.500 14h-15z"/>
+    <g fill="#3f8f6d"><circle cx="18" cy="13" r="6"/><circle cx="30" cy="13" r="6"/><circle cx="8" cy="29" r="4"/><circle cx="38" cy="36" r="4"/></g>
+    <g fill="#74b897"><circle cx="24" cy="10" r="6"/><circle cx="11" cy="21" r="4"/><circle cx="12" cy="39" r="4"/><circle cx="38" cy="25" r="4"/></g>
+  </symbol>
+  <symbol id="md-cactus" viewBox="0 0 48 48">
+    <path d="M24 34V11M24 27h-6q-4 0-4-4v-3M24 23h6q4 0 4-4v-3" fill="none" stroke="#3f8f6d" stroke-width="7" stroke-linecap="round"/><circle cx="24" cy="7" r="4" fill="#e58fb4"/>
+    <use href="#md-pot"/>
+  </symbol>
+</svg>
+<section class="material-design" id="today">
+  <header class="material-design__bar">
+    <svg class="material-design__icon" aria-hidden="true"><use href="#md-leaf"/></svg>
+    <h2>Today</h2>
+    <a href="#week" aria-label="Reminders"><svg class="material-design__icon"><use href="#md-bell"/></svg></a>
+  </header>
+  <div class="material-design__body">
+    <div class="material-design__card material-design__card--tonal">
+      <span><small>Monday, 4 May</small><b>Morning round</b><small>1.2 litres to pour</small></span>
+      <svg width="88" height="80" viewBox="0 0 96 88" fill="none" stroke="var(--md-key)" style="stroke:var(--md-key)" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M36 66 14 34M6 38l15-10M66 44c24-6 24 28 0 26M38 36c0-20 24-20 24 0"/><path style="fill:var(--md-key)" stroke-linejoin="round" d="M35 38h30v36q0 6-6 6H41q-6 0-6-6z"/><path d="M5 52v4M14 58v6M5 70v4" stroke-width="4" opacity=".5"/></svg>
+    </div>
+    <label class="material-design__card material-design__card--new"><svg class="material-design__art" aria-hidden="true"><use href="#md-cactus"/></svg><span><b>Moon cactus</b><small>Desk, 50 ml</small></span><input class="material-design__check" type="checkbox"></label>
+    <label class="material-design__card"><svg class="material-design__art" aria-hidden="true"><use href="#md-fig"/></svg><span><b>Fiddle fig</b><small>Living room, 400 ml</small></span><input class="material-design__check" type="checkbox" checked></label>
+    <label class="material-design__card"><svg class="material-design__art" aria-hidden="true"><use href="#md-monstera"/></svg><span><b>Monstera</b><small>Hallway, 400 ml</small></span><input class="material-design__check" type="checkbox"></label>
+    <label class="material-design__card"><svg class="material-design__art" aria-hidden="true"><use href="#md-pothos"/></svg><span><b>Golden pothos</b><small>Kitchen shelf, 250 ml</small></span><input class="material-design__check" type="checkbox"></label>
+    <label class="material-design__card"><svg class="material-design__art" aria-hidden="true"><use href="#md-snake"/></svg><span><b>Snake plant</b><small>Bedroom, 150 ml</small></span><input class="material-design__check" type="checkbox"></label>
+  </div>
+  <label class="material-design__fab"><input type="checkbox" aria-label="Add moon cactus to today"><svg class="material-design__icon" aria-hidden="true"><use href="#md-add"/></svg></label>
+  <nav class="material-design__nav" aria-label="Main">
+    <a href="#today" aria-current="page"><svg class="material-design__icon" aria-hidden="true"><use href="#md-drop"/></svg>Today</a>
+    <a href="#plant"><svg class="material-design__icon" aria-hidden="true"><use href="#md-leaf"/></svg>Plants</a>
+    <a href="#week"><svg class="material-design__icon" aria-hidden="true"><use href="#md-cal"/></svg>Week</a>
+  </nav>
+</section>
+<!-- use:end -->
+</div>
+
+<svg style="display:none">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.600 5.600l.7.7M17.700 17.700l.7.7M18.400 5.600l-.7.7M6.300 17.700l-.7.7"/></symbol>
+</svg>
+
+<div class="phone">
+<section class="material-design" id="plant">
+  <header class="material-design__bar">
+    <a href="#today" aria-label="Back to today"><svg class="material-design__icon"><use href="#back"/></svg></a>
+    <h2>Monstera</h2>
+    <a href="#week" aria-label="Week"><svg class="material-design__icon"><use href="#md-cal"/></svg></a>
+  </header>
+  <div class="material-design__body">
+    <div class="material-design__card material-design__card--tonal hero"><div class="chip"><span class="off">Due today</span><span class="on">All done</span></div><svg role="img" aria-label="Monstera in a violet pot"><use href="#md-monstera"/></svg></div>
+    <div class="stats">
+      <div class="material-design__card"><svg class="material-design__icon" aria-hidden="true"><use href="#md-drop"/></svg><span><b>400 ml</b><small>Water</small></span></div>
+      <div class="material-design__card"><svg class="material-design__icon" aria-hidden="true"><use href="#sun"/></svg><span><b>Bright</b><small>Light</small></span></div>
+      <div class="material-design__card"><svg class="material-design__icon" aria-hidden="true"><use href="#md-cal"/></svg><span><b>7 days</b><small>Rhythm</small></span></div>
+    </div>
+    <div class="material-design__card moist"><p>Soil moisture <span><span class="off">32%</span><span class="on">88%</span></span></p><i></i></div>
+  </div>
+  <label class="material-design__fab water"><input type="checkbox" aria-label="Water now"><svg class="material-design__icon" aria-hidden="true"><use href="#md-drop"/></svg><span class="off">Water now</span><span class="on">Watered</span></label>
+</section>
+</div>
+
+<div class="phone">
+<section class="material-design" id="week">
+  <header class="material-design__bar">
+    <svg class="material-design__icon" aria-hidden="true"><use href="#md-leaf"/></svg>
+    <h2>Week</h2><span>4 to 10 May</span>
+  </header>
+  <div class="material-design__body remind">
+    <div class="material-design__card week">
+      <div><b>4.3 litres</b><small>Planned across seven days</small></div>
+      <div class="days">
+        <label style="--v:12"><input type="radio" name="day" aria-label="Monday" checked><em>1.2</em><i></i>M</label>
+        <label style="--v:4"><input type="radio" name="day" aria-label="Tuesday"><em>0.4</em><i></i>T</label>
+        <label style="--v:7"><input type="radio" name="day" aria-label="Wednesday"><em>0.7</em><i></i>W</label>
+        <label style="--v:3"><input type="radio" name="day" aria-label="Thursday"><em>0.3</em><i></i>T</label>
+        <label style="--v:10"><input type="radio" name="day" aria-label="Friday"><em>1.0</em><i></i>F</label>
+        <label style="--v:5"><input type="radio" name="day" aria-label="Saturday"><em>0.5</em><i></i>S</label>
+        <label style="--v:2"><input type="radio" name="day" aria-label="Sunday"><em>0.2</em><i></i>S</label>
+      </div>
+    </div>
+    <label class="material-design__card material-design__card--new"><svg class="material-design__art material-design__icon" aria-hidden="true"><use href="#md-leaf"/></svg><span><b>Repotting</b><small>First Sunday</small></span><input class="switch" type="checkbox" role="switch" checked></label>
+    <label class="material-design__card"><svg class="material-design__art material-design__icon" aria-hidden="true"><use href="#md-bell"/></svg><span><b>Morning nudge</b><small>Daily, 07:30</small></span><input class="switch" type="checkbox" role="switch" checked></label>
+    <label class="material-design__card"><svg class="material-design__art material-design__icon" aria-hidden="true"><use href="#md-drop"/></svg><span><b>Evening mist</b><small>Tue and Fri, 18:00</small></span><input class="switch" type="checkbox" role="switch" checked></label>
+    <label class="material-design__card"><svg class="material-design__art material-design__icon" aria-hidden="true"><use href="#sun"/></svg><span><b>Turn to the light</b><small>Sunday, 10:00</small></span><input class="switch" type="checkbox" role="switch"></label>
+  </div>
+  <label class="material-design__fab"><input type="checkbox" aria-label="Add repotting reminder"><svg class="material-design__icon" aria-hidden="true"><use href="#md-add"/></svg></label>
+  <nav class="material-design__nav" aria-label="Main, week">
+    <a href="#today"><svg class="material-design__icon" aria-hidden="true"><use href="#md-drop"/></svg>Today</a>
+    <a href="#plant"><svg class="material-design__icon" aria-hidden="true"><use href="#md-leaf"/></svg>Plants</a>
+    <a href="#week" aria-current="page"><svg class="material-design__icon" aria-hidden="true"><use href="#md-cal"/></svg>Week</a>
+  </nav>
+</section>
+</div>
+</body>
+</html>

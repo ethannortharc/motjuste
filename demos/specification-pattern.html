@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollin Dairy: which wheels are ready to sell</title>
+<style id="scene">
+:root{--ink:#143a36;--mid:#2a625a;--sky:#a5d5f3;--pink:#f7a3bb;--org:#f98f58;--i:0;
+--leaf:164px;--pad:18px;--word:78px;--wf:29px;--mk:46px;--drop:30px;--lf:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfe0d6;color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:600}
+main{width:100%;max-width:1280px;min-height:100vh;margin:auto;padding:22px 40px;display:grid;align-content:center}
+ul,ol{list-style:none}
+svg{display:block}
+em{font-style:normal;font-weight:800;text-transform:uppercase;color:#fff}
+
+/* the wheels */
+.a,.b,.c,.d{--t:#fbc531;--s:#d8901a}
+.b,.d{--t:#fff0b3;--s:#e6c76a}
+.b{--i:1}.c{--i:2}.d{--i:3}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);padding:0 110px;position:relative;z-index:2}
+.shelf li{position:relative;padding-bottom:var(--drop);display:grid;justify-items:center;gap:8px}
+.shelf li::after{content:"";position:absolute;bottom:0;left:calc(50% - 2px);width:4px;height:var(--drop);background:var(--ink)}
+.shelf span{background:var(--sky);padding:3px 12px;border-radius:3px;font-size:19px;white-space:nowrap}
+.shelf svg{width:190px;aspect-ratio:1.6;position:relative;z-index:1;opacity:.5;animation:dock 16s infinite}
+.shelf .a{opacity:1;transform:translateY(var(--drop))}
+.shelf svg,.ws .w,.m use{animation-delay:calc((var(--i) - 4)*4s - 1.6s + var(--d,0s))}
+
+/* the rule, built from rules */
+.rule{background:var(--ink);color:#fff;height:264px;border-radius:132px;padding:0 44px 0 32px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.rule em{font-size:var(--wf);text-align:center}
+.grp{background:var(--mid);border-radius:999px;padding:var(--pad);display:flex;align-items:center;position:relative}
+.grp>em{width:var(--word)}
+.not{padding-left:8px}
+.leaf{width:var(--leaf);height:var(--leaf);border-radius:50%;color:#10201f;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:var(--lf);line-height:1.15}
+.leaf b{font-size:2.7em;line-height:1;font-weight:800}
+.leaf .ic{width:3.3em;height:3.3em;margin-bottom:.15em}
+.m{width:var(--mk);height:var(--mk);position:absolute;overflow:visible}
+.leaf .m{top:0;right:0}
+.grp>.m{--d:.35s;bottom:calc(var(--mk)*-.46);left:calc(50% - var(--mk)/2)}
+.not>.m{left:26px;bottom:-10px}
+.m use{opacity:0;animation:on 16s infinite}
+.m use:first-child{opacity:1}
+.m use:nth-child(2){--i:1}.m use:nth-child(3){--i:2}.m use:nth-child(4){--i:3}
+.out{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:800;line-height:1.08}
+.out .m{--d:.7s;--mk:104px;position:static}
+
+/* the places that use it */
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:62px;position:relative}
+.uses li{position:relative;background:#fff;padding:32px 24px 20px;text-align:center;border-radius:4px}
+.uses .shop{background:#fff1bd}
+.uses .cell{background:#9dbdb0}
+.uses li::before{content:"";position:absolute;left:calc(50% - 2px);top:-62px;width:4px;height:42px;background:var(--ink)}
+.uses li::after{content:"";position:absolute;left:calc(50% - 8px);top:-72px;width:16px;height:16px;border-radius:50%;background:var(--ink);--y:38px;opacity:0;animation:go 2.6s linear infinite}
+.chip{position:absolute;z-index:1;top:-22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;border-radius:99px;font-size:18px;white-space:nowrap}
+.chip span{background:var(--ink);color:#fff;border-radius:99px;padding:0 20px 0 16px;height:44px;display:flex;align-items:center}
+.chip span::before{content:"";width:13px;height:13px;border-radius:50%;margin-right:34px;background:var(--sky);box-shadow:12px 0 var(--pink),24px 0 var(--org)}
+.neg{background:var(--mid);padding:5px 5px 5px 16px;gap:10px;top:-27px}
+h2{font-size:24px;font-weight:700;line-height:1.2}
+.ws{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin-top:16px;border-bottom:6px solid var(--ink)}
+.ws .w{width:136px;aspect-ratio:1.6;animation:hop 16s infinite;--d:.9s}
+.ws .s{width:62px;height:62px;margin-bottom:12px}
+
+@keyframes dock{0%{transform:none;opacity:.5}5%,22%{transform:translateY(var(--drop));opacity:1}27%,100%{transform:none;opacity:.5}}
+@keyframes on{0%{opacity:0}2%,25%{opacity:1}27%,100%{opacity:0}}
+@keyframes hop{0%{transform:none}4%,18%{transform:translateY(-8px)}23%,100%{transform:none}}
+@keyframes go{0%{transform:none;opacity:0}25%,80%{opacity:1}100%{transform:translate(var(--x,0),var(--y,0));opacity:0}}
+
+@media (max-width:1199px){
+:root{--leaf:110px;--pad:9px;--word:48px;--wf:18px;--mk:32px;--drop:18px;--lf:15px}
+main{max-width:460px;padding:12px 16px}
+.shelf{padding:0}
+.shelf li{gap:6px}
+.shelf span{font-size:13px;padding:3px 7px}
+.shelf svg{width:80px}
+.rule{height:auto;border-radius:48px;padding:14px 12px;display:grid;grid-template-columns:auto auto 1fr;gap:20px 8px}
+.or{grid-column:1/-1;justify-self:center}
+.not{padding-left:4px}
+.not>.m{left:14px;bottom:-6px}
+.eq{display:none}
+.out{flex-direction:column;gap:6px;font-size:18px;text-align:center}
+.out .m{--mk:50px}
+.uses{grid-template-columns:1fr;gap:10px;margin-top:20px;padding-left:28px}
+.uses::before{content:"";position:absolute;left:10px;top:-44px;bottom:42px;width:4px;background:var(--ink)}
+.uses li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:9px 12px;text-align:left;min-height:86px}
+.uses li::before{left:-18px;top:calc(50% - 2px);width:18px;height:4px}
+.uses li::after{left:-22px;top:calc(50% - 6px);width:12px;height:12px;--x:14px;--y:0}
+.chip{position:static;transform:none;justify-self:start;font-size:13px}
+.chip span{height:28px;padding:0 11px 0 9px}
+.chip span::before{width:9px;height:9px;margin-right:22px;box-shadow:8px 0 var(--pink),16px 0 var(--org)}
+.neg{padding:3px 3px 3px 9px;gap:6px}
+h2{font-size:16px;grid-column:1}
+.ws{grid-column:2;grid-row:1/3;margin:0;gap:5px;border-width:4px}
+.ws .w{width:56px}
+.ws .s{width:32px;height:32px;margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="w"><path d="M8 40V72A72 32 0 0 0 152 72V40Z" fill="var(--s)"/><ellipse cx="80" cy="40" rx="72" ry="32" fill="var(--t)"/><ellipse cx="80" cy="40" rx="58" ry="24" fill="none" stroke="var(--s)" stroke-width="3"/></g>
+<g id="med"><path d="M-10 6L-15 31L0 24L15 31L10 6Z" fill="#a82a58"/><circle r="18" fill="#f7a3bb" stroke="#7a1840" stroke-width="3"/><circle r="8" fill="#7a1840"/></g>
+<path id="crk" d="M66 14L84 34L74 50L92 68L82 84L95 103L93 85L106 68L90 50L98 34Z"/>
+<symbol id="w0" viewBox="0 6 160 100"><use href="#w"/></symbol>
+<symbol id="w1" viewBox="0 6 160 100"><use href="#w"/><use href="#med" x="80" y="58"/></symbol>
+<symbol id="w2" viewBox="0 6 160 100"><use href="#w"/><use href="#crk" fill="#b8340f"/></symbol>
+<g id="y"><circle cx="12" cy="12" r="11" fill="#cdf564" stroke="#143a36"/><path d="M6.8 12.6L10.6 16.2L17.4 8.2" fill="none" stroke="#143a36" stroke-width="2.8"/></g>
+<g id="n"><circle cx="12" cy="12" r="11" fill="#0c2220" stroke="#fff" stroke-width="1.5"/><path d="M8 8L16 16M16 8L8 16" stroke="#fff" stroke-width="2.6"/></g>
+</defs></svg>
+
+<main>
+<ol class="shelf">
+<li><span>14 months</span><svg class="a"><use href="#w0"/></svg></li>
+<li><span>5 months</span><svg class="b"><use href="#w1"/></svg></li>
+<li><span>18 months</span><svg class="c"><use href="#w2"/></svg></li>
+<li><span>4 months</span><svg class="d"><use href="#w0"/></svg></li>
+</ol>
+
+<section class="rule">
+<div class="grp or">
+<div class="leaf" style="background:var(--sky)"><b>12+</b>months<svg class="m" viewBox="0 0 24 24"><use href="#y"/><use href="#n"/><use href="#y"/><use href="#n"/></svg></div>
+<em>or</em>
+<div class="leaf" style="background:var(--pink)"><svg class="ic" viewBox="-26 -21 52 54"><use href="#med"/></svg>medal<svg class="m" viewBox="0 0 24 24"><use href="#n"/><use href="#y"/><use href="#n"/><use href="#n"/></svg></div>
+<svg class="m" viewBox="0 0 24 24"><use href="#y"/><use href="#y"/><use href="#y"/><use href="#n"/></svg>
+</div>
+<em>and</em>
+<div class="grp not">
+<em>not</em>
+<div class="leaf" style="background:var(--org)"><svg class="ic" viewBox="40 12 92 92"><use href="#crk" fill="#4a1405"/></svg>cracked<svg class="m" viewBox="0 0 24 24"><use href="#n"/><use href="#n"/><use href="#y"/><use href="#n"/></svg></div>
+<svg class="m" viewBox="0 0 24 24"><use href="#y"/><use href="#y"/><use href="#n"/><use href="#y"/></svg>
+</div>
+<em class="eq">=</em>
+<div class="out"><div>Ready<br>to sell</div><svg class="m" viewBox="0 0 24 24"><use href="#y"/><use href="#y"/><use href="#n"/><use href="#n"/></svg></div>
+</section>
+
+<ul class="uses">
+<li class="shop"><p class="chip"><span>Ready to sell</span></p><h2>Shop window shows</h2><div class="ws"><svg class="w a"><use href="#w0"/></svg><svg class="w b"><use href="#w1"/></svg></div></li>
+<li><p class="chip"><span>Ready to sell</span></p><h2>Order desk refuses</h2><div class="ws"><svg class="w c"><use href="#w2"/></svg><svg class="s" viewBox="0 0 24 24"><use href="#n"/></svg></div></li>
+<li class="cell"><p class="chip neg"><em>not</em><span>Ready to sell</span></p><h2>Cellar keeps</h2><div class="ws"><svg class="w c"><use href="#w2"/></svg><svg class="w d"><use href="#w0"/></svg></div></li>
+</ul>
+</main>
+</body>
+</html>

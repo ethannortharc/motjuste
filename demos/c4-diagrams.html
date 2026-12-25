@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry Booking, from the harbour down to the code</title>
+<style id="scene">
+:root{--w:80px;--ink:#0b2a3f;--foam:#f3fbf9;--buoy:#ff7449}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#f4e6c1;color:var(--ink);font:14px/18px "Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif}
+main{display:grid;grid-template-columns:33fr 33fr 33fr 29fr;min-height:max(100vh,760px)}
+
+/* every level is painted in the colour of the box it was opened from */
+section{position:relative;display:grid;grid-template-rows:1fr auto 1fr;padding:36px var(--w) 36px 28px;background:var(--c);min-width:0}
+.l1{--c:#f4e6c1;--n:#b5dadb}
+.l2{--c:#b5dadb;--n:#17677b;--t:var(--foam)}
+.l3{--c:#17677b;--n:#0b2a3f;--t:var(--foam);color:var(--foam)}
+.l4{--c:#0b2a3f;color:var(--foam);padding-right:24px;padding-left:20px}
+
+/* the zoom: a box widening into the next level */
+section+section::before{
+  content:"";position:absolute;top:0;bottom:0;left:calc(-1px - var(--w));width:calc(var(--w) + 2px);
+  background:linear-gradient(var(--buoy),var(--buoy)) -10px 0/5px 100% no-repeat var(--c);
+  clip-path:polygon(0 calc(50% - 62px),100% 0,100% 100%,0 calc(50% + 62px));
+  animation:across 9s ease-in-out infinite backwards}
+.l3::before{animation-delay:2.4s!important}
+.l4::before{animation-delay:4.8s!important}
+@keyframes across{0%{background-position:-10px 0}27%,100%{background-position:calc(100% + 10px) 0}}
+@keyframes down{0%{background-position:0 -10px}27%,100%{background-position:0 calc(100% + 10px)}}
+
+header{position:relative}
+header small{display:block;font-size:14px;letter-spacing:.04em}
+h2{margin:0;font-size:41px;line-height:44px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;font-size:16px;line-height:20px}
+footer{align-self:end;position:relative}
+
+.d{display:grid;grid-template-rows:124px 72px 124px 72px 124px;position:relative}
+.d>div{position:relative;display:flex;flex-direction:column;justify-content:center;border:2px solid;border-radius:3px;padding:0 14px}
+b{font-size:19px;line-height:23px}
+i{font-style:normal;font-size:13px;line-height:17px}
+.d span{margin-top:3px}
+.d .sel{border:0;border-radius:3px 0 0 3px;background:var(--n);color:var(--t,var(--ink));padding:0 16px}
+.sel b{font-size:23px;line-height:27px}
+
+.d>.person{margin-top:36px;border-radius:26px 26px 3px 3px;padding-left:20px}
+.person::before{content:"";position:absolute;left:50%;bottom:100%;width:34px;height:34px;margin-left:-17px;border:2px solid;border-radius:50%}
+.d>.db{margin-top:-4px;border-radius:50%/14px;padding-top:16px}
+.db::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:28px;border:2px solid;border-radius:50%}
+
+.l4 b,.l4 .d span{font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.l4 b{font-size:16px;line-height:20px}
+.l4 .d span{font-size:13px;line-height:17px;margin-top:7px;padding-top:6px;border-top:1px solid #6fa3b1}
+
+/* labelled arrows */
+.d>p{position:relative;margin:0;padding-left:58px;display:flex;align-items:center;font-size:15px}
+.d>p::before,.d>p::after{content:"";position:absolute}
+.d>p::before{left:40px;top:0;bottom:7px;border-left:2px solid}
+.d>p::after{left:35px;bottom:0;width:12px;height:11px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}
+
+@media (max-width:1039px){
+  :root{--w:60px}
+  main{display:block;min-height:0}
+  section,.l4{display:block;padding:20px max(16px,calc(50% - 179px)) var(--w)}
+  .l4{padding-bottom:36px}
+  section+section::before{
+    top:auto;bottom:calc(100% - 1px);left:0;width:100%;height:calc(var(--w) + 2px);
+    background-size:100% 5px;background-position:0 -10px;
+    clip-path:polygon(calc(50% - 110px) 0,calc(50% + 110px) 0,100% 100%,0 100%);
+    animation-name:down}
+  h2{font-size:36px;line-height:38px}
+  footer{display:none}
+  .d{grid-template:auto 58px auto/1fr 1fr;column-gap:16px;margin-top:16px}
+  .d>div{padding:10px}
+  .d>:nth-child(1){grid-area:1/1}
+  .d>:nth-child(2){grid-area:2/1}
+  .d>:nth-child(4){grid-area:2/2}
+  .d>:nth-child(5){grid-area:1/2}
+  .d>:nth-child(3){grid-area:3/1/4/3;width:220px;justify-self:center}
+  .d .sel{border-radius:3px 3px 0 0;padding:12px 16px}
+  .d>.person{padding-left:14px}
+  .l1 .d>:nth-child(5){margin-top:36px}
+  .d>.db{margin-top:0;padding:30px 10px 14px}
+  b{font-size:17px;line-height:21px}
+  .d>p{font-size:14px;line-height:16px}
+  .d>p:nth-child(2){padding:0 calc(100% - 90px) 0 0;justify-content:flex-end;text-align:right}
+  .d>p:nth-child(2)::before{left:99px}
+  .d>p:nth-child(2)::after{left:94px}
+  .d>p:nth-child(4){padding-left:84px}
+  .d>p:nth-child(4)::before{left:70px;top:7px;bottom:0}
+  .d>p:nth-child(4)::after{left:65px;top:0;bottom:auto;transform:rotate(180deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  section+section::before{animation:none;background-position:50% 50%}
+}
+</style>
+</head>
+<body>
+<main aria-label="Four nested diagrams of one ferry booking system, each opening one box of the diagram before it">
+
+<section class="l1">
+  <header><small>Level 1</small><h2>Context</h2><p>the system in its world</p></header>
+  <div class="d">
+    <div class="person"><b>Passenger</b><i>[Person]</i><span>Travels to the islands</span></div>
+    <p>books a crossing</p>
+    <div class="sel"><b>Ferry Booking</b><i>[Software System]</i><span>Sells island crossings</span></div>
+    <p>takes payment via</p>
+    <div><b>Card Gateway</b><i>[External System]</i><span>Charges bank cards</span></div>
+  </div>
+  <footer>For everyone</footer>
+</section>
+
+<section class="l2">
+  <header><small>Level 2</small><h2>Container</h2><p>inside Ferry Booking</p></header>
+  <div class="d">
+    <div><b>Web App</b><i>[Container: browser app]</i><span>Shows the sailings</span></div>
+    <p>sends the trip to</p>
+    <div class="sel"><b>Booking API</b><i>[Container: server app]</i><span>Holds seats, sells tickets</span></div>
+    <p>saves seats in</p>
+    <div class="db"><b>Ticket Store</b><i>[Container: database]</i><span>Keeps seats and tickets</span></div>
+  </div>
+  <footer>For developers and operators</footer>
+</section>
+
+<section class="l3">
+  <header><small>Level 3</small><h2>Component</h2><p>inside Booking API</p></header>
+  <div class="d">
+    <div><b>Trip Endpoint</b><i>[Component]</i><span>Receives the trip</span></div>
+    <p>asks for a price</p>
+    <div class="sel"><b>Fare Calculator</b><i>[Component]</i><span>Prices one trip</span></div>
+    <p>looks up sailing</p>
+    <div><b>Timetable Reader</b><i>[Component]</i><span>Finds date and route</span></div>
+  </div>
+  <footer>For the team on this app</footer>
+</section>
+
+<section class="l4">
+  <header><small>Level 4</small><h2>Code</h2><p>inside Fare Calculator</p></header>
+  <div class="d">
+    <div><b>FareCalculator</b><i>[class]</i><span>price(trip): Money</span></div>
+    <p>applies each</p>
+    <div><b>DiscountRule</b><i>[interface]</i><span>cut(fare): Money</span></div>
+    <p>returns</p>
+    <div><b>Money</b><i>[class]</i><span>amount: Decimal</span></div>
+  </div>
+  <footer>For whoever edits it</footer>
+</section>
+
+</main>
+</body>
+</html>

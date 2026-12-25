@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry Gate, decision 0007</title>
+<style id="scene">
+:root{
+  --sea:#0c3a44; --foam:#f3f8f6; --ink:#0c2a33; --mark:#4f6d74;
+  --buoy:#ffd02e; --good:#075c3a; --bad:#a52412; --line:#b9cbc9;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-height:100vh;display:grid;grid-template-columns:272px minmax(0,1fr);
+  background:var(--sea);color:var(--ink);
+  font:17px/1.38 "Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+ul{list-style:none}
+i{font:400 .8em var(--mono);color:var(--mark);margin-right:.3em}
+
+/* the repository */
+nav{padding:30px 0 30px;font:14px/34px var(--mono);color:#cfe2e0;display:flex;flex-direction:column}
+nav p{padding-left:18px;color:#fff}
+nav li{padding-left:42px;height:34px;position:relative;white-space:nowrap}
+.docs{margin:8px 0 14px}
+nav .old{height:56px;color:#a3c0c0}
+.old s{display:block}
+.old small{display:block;font-size:13px;line-height:18px;color:var(--buoy)}
+.old::before{
+  content:"";position:absolute;left:18px;top:17px;width:12px;height:132px;
+  border:2px solid var(--buoy);border-right:0;
+}
+.old::after{
+  content:"";position:absolute;left:26px;top:143px;
+  border:5px solid transparent;border-left:7px solid var(--buoy);border-right:0;
+}
+nav .now{
+  height:48px;line-height:48px;margin-left:34px;padding-left:8px;
+  background:var(--foam);color:var(--ink);font-weight:700;
+}
+
+/* the record */
+main{
+  background:var(--foam);min-height:100vh;
+  display:grid;grid-template-rows:auto auto auto auto 1fr auto;
+}
+.meta{
+  padding:26px 40px 0;font:13px/20px var(--mono);color:var(--mark);
+  display:flex;flex-wrap:wrap;gap:0 20px;
+}
+.meta b{color:var(--ink);font-weight:600}
+h1{font-size:clamp(32px,3.28vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:700;padding:8px 40px 0}
+h2{font-size:19px;line-height:1.25;font-weight:700}
+.why{display:grid;grid-template-columns:1.25fr 1fr;gap:0 44px;padding:20px 40px 0}
+.why h2{margin-bottom:5px}
+.why li::before{content:"* ";font-family:var(--mono);color:var(--mark)}
+.head{padding:22px 40px 10px}
+
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts>li{position:relative;padding:20px 22px 18px;border-top:2px solid var(--ink)}
+.opts>li:first-child{padding-left:40px}
+.opts>li:nth-child(2){border-left:1px solid var(--line)}
+.opts>li:nth-child(3){background:var(--buoy);padding-left:26px}
+.opts>li::before{
+  content:"";position:absolute;left:0;right:0;top:-2px;height:7px;background:var(--ink);
+  transform:scaleX(0);transform-origin:0 50%;animation:weigh 12s linear infinite both;
+}
+.opts>li:nth-child(2)::before{animation-delay:4s}
+.opts>li:nth-child(3)::before{animation-delay:8s}
+@keyframes weigh{
+  0%{transform:scaleX(0);opacity:1}
+  27%,32%{transform:scaleX(1);opacity:1}
+  38%,100%{transform:scaleX(1);opacity:0}
+}
+h3{font-size:clamp(23px,2.1vw,29px);line-height:1.12;letter-spacing:-.012em;font-weight:700;min-height:2.24em;margin-bottom:12px}
+h3 i{font-size:.62em;letter-spacing:0}
+.case li{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:7px;margin-bottom:9px;line-height:1.32}
+.case b{font-size:19px;line-height:1.18;font-weight:800;color:var(--bad)}
+.case .g{color:var(--good)}
+
+.out{
+  background:var(--buoy);padding:20px 40px 28px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
+}
+.out p{font-size:clamp(22px,2.2vw,30px);line-height:1.24;letter-spacing:-.01em;max-width:33em}
+.out strong{font-weight:800}
+.opts>li:nth-child(3) i,.out i{color:#665200}
+
+@media (max-width:900px){
+  body{display:block;font-size:16px}
+  nav{padding:14px 0 0}
+  nav .src{order:1}
+  .src ul{display:none}
+  .docs{order:2;margin:0}
+  main{display:block;min-height:0}
+  .meta{padding:18px 20px 0;gap:0 16px}
+  .meta i{display:none}
+  h1{font-size:31px;padding:8px 20px 0}
+  .why{display:block;padding:18px 20px 0}
+  .why ul{margin-bottom:0}
+  .why h2:not(:first-child),.why div+div{margin-top:16px}
+  .head{padding:22px 20px 10px}
+  .opts{display:block}
+  .opts>li,.opts>li:first-child,.opts>li:nth-child(3){padding:18px 20px 10px}
+  .opts>li:nth-child(2){border-left:0;border-top:1px solid var(--line)}
+  .opts>li:nth-child(3){border-top:0}
+  .opts>li:nth-child(n+2)::before{top:0}
+  h3{font-size:25px;min-height:0;margin-bottom:9px}
+  .out{padding:14px 20px 32px}
+  .out p{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  .opts>li::before{animation:none}
+  .opts>li:nth-child(3)::before{transform:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Files in the project">
+  <p>ferry-gate/</p>
+  <div class="docs">
+    <p>docs/decisions/</p>
+    <ul>
+      <li class="old"><s>0004-ask-server.md</s><small>superseded by 0007</small></li>
+      <li>0005-one-gate-app.md</li>
+      <li>0006-paper-backup.md</li>
+      <li class="now">0007-signed-codes.md</li>
+    </ul>
+  </div>
+  <div class="src">
+    <p>src/</p>
+    <ul><li>boarding.ts</li><li>scan.ts</li><li>tickets.ts</li></ul>
+  </div>
+</nav>
+
+<main>
+  <div class="meta">
+    <i aria-hidden="true">---</i>
+    <span>status: <b>accepted</b></span>
+    <span>date: <b>2031-03-14</b></span>
+    <span>decision-makers: <b>Runa, Teo, Ilse</b></span>
+    <i aria-hidden="true">---</i>
+  </div>
+
+  <h1><i aria-hidden="true">#</i>Check ferry tickets with signed codes</h1>
+
+  <section class="why">
+    <div>
+      <h2><i aria-hidden="true">##</i>Context and Problem Statement</h2>
+      <p>Halfway to Skarvoy the boat has no signal. How does the crew tell a real ticket from a fake one?</p>
+    </div>
+    <div>
+      <h2><i aria-hidden="true">##</i>Decision Drivers</h2>
+      <ul>
+        <li>Works with no signal</li>
+        <li>Accepts late bookings</li>
+        <li>Keeps the queue moving</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 class="head"><i aria-hidden="true">##</i>Considered Options</h2>
+
+  <ul class="opts">
+    <li>
+      <h3><i aria-hidden="true">###</i>Live server check</h3>
+      <ul class="case">
+        <li><b class="g">Good,</b><span>because refunds count at once</span></li>
+        <li><b>Bad,</b><span>because it stops working mid-crossing</span></li>
+        <li><b>Bad,</b><span>because a slow network holds up the queue</span></li>
+      </ul>
+    </li>
+    <li>
+      <h3><i aria-hidden="true">###</i>Downloaded passenger list</h3>
+      <ul class="case">
+        <li><b class="g">Good,</b><span>because it works at sea</span></li>
+        <li><b>Bad,</b><span>because late bookings are missing</span></li>
+        <li><b>Bad,</b><span>because every phone carries names</span></li>
+      </ul>
+    </li>
+    <li>
+      <h3><i aria-hidden="true">###</i>Signed ticket code</h3>
+      <ul class="case">
+        <li><b class="g">Good,</b><span>because it works at sea</span></li>
+        <li><b class="g">Good,</b><span>because a scan takes under a second</span></li>
+        <li><b>Bad,</b><span>because refunds show only after docking</span></li>
+      </ul>
+    </li>
+  </ul>
+
+  <section class="out">
+    <h2><i aria-hidden="true">##</i>Decision Outcome</h2>
+    <p>Chosen option: <strong>“Signed ticket code”</strong>, because it is the only one that works at sea and still accepts late bookings.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otterby Bakehouse</title>
+<style id="core">
+@property --scroll-reveal-shown { syntax: "<number>"; inherits: false; initial-value: 1 }
+@property --scroll-reveal-replay { syntax: "<number>"; inherits: false; initial-value: 0 }
+
+.scroll-reveal {
+  --scroll-reveal-rise: 16px;       /* how far below its place an item starts, 8-16px */
+  --scroll-reveal-duration: 350ms;  /* length of the reveal */
+  --scroll-reveal-ease: ease-out;   /* gentle landing */
+  --scroll-reveal-at: 35%;          /* share of the item inside the view that triggers it */
+  --scroll-reveal-width: min(760px, 92vw); /* box width; 100% fills the parent */
+  --scroll-reveal-height: 580px;    /* box height */
+  --scroll-reveal-card: 184px;      /* card height */
+  --scroll-reveal-gap: 24px;        /* space around cards */
+  --scroll-reveal-ink: #1b2740;     /* text and outline */
+  --scroll-reveal-paper: #fff;      /* behind the cards */
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--scroll-reveal-gap);
+  width: var(--scroll-reveal-width);
+  max-width: 100%;
+  height: var(--scroll-reveal-height);
+  margin-inline: auto;
+  padding: var(--scroll-reveal-gap);
+  overflow-y: auto; /* remove this and the height to follow the page's own scroll */
+  background: var(--scroll-reveal-paper);
+  color: var(--scroll-reveal-ink);
+  font-family: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+/* The item stays put and watches the viewport; the card inside it moves. */
+.scroll-reveal__item { position: relative; height: var(--scroll-reveal-card) }
+.scroll-reveal__card {
+  --scroll-reveal-shown: var(--scroll-reveal-in, 1); /* visible unless the browser can watch */
+  --p: max(var(--scroll-reveal-shown), var(--scroll-reveal-replay));
+  opacity: var(--p);
+  translate: 0 calc((1 - var(--p)) * var(--scroll-reveal-rise));
+  transition: --scroll-reveal-shown var(--scroll-reveal-duration) var(--scroll-reveal-ease);
+  display: grid;
+  grid-template: 100% / 32% minmax(0, 1fr);
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--tint, #f7cf5c);
+}
+@supports (animation-timeline: view()) {
+  .scroll-reveal__item {
+    animation: scroll-reveal-watch step-end both;
+    animation-timeline: view();
+    animation-range: entry 0% entry var(--scroll-reveal-at);
+  }
+}
+@keyframes scroll-reveal-watch { from { --scroll-reveal-in: 0 } to { --scroll-reveal-in: 1 } }
+
+/* Optional: replays slowly over a dashed outline until it is scrolled in. */
+.scroll-reveal__item--replay { --scroll-reveal-in: 0; --scroll-reveal-at: 90% }
+.scroll-reveal__item--replay::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 2px dashed var(--scroll-reveal-ink); border-radius: 14px;
+  opacity: calc(1 - var(--scroll-reveal-in)); transition: opacity var(--scroll-reveal-duration);
+}
+.scroll-reveal__item--replay .scroll-reveal__card { animation: scroll-reveal-replay 7s ease-out -2.4s infinite }
+@keyframes scroll-reveal-replay {
+  0%, 6% { --scroll-reveal-replay: 0 }
+  26%, 64% { --scroll-reveal-replay: .4 }
+  80%, 94% { --scroll-reveal-replay: 1 }
+  100% { --scroll-reveal-replay: 0 }
+}
+.scroll-reveal__art { display: block; width: 100%; height: 100% }
+.scroll-reveal__copy { padding: clamp(16px, 2vw, 26px) }
+.scroll-reveal__title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 6px; font-size: clamp(19px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -.01em }
+.scroll-reveal__title span { font-size: clamp(14px, 1.5vw, 19px); letter-spacing: 0 }
+.scroll-reveal__text { margin: 0; max-width: 25ch; font-size: clamp(14px, 1.35vw, 17px); line-height: 1.45 }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal__item:not(.scroll-reveal__item--replay) { animation: none }
+  .scroll-reveal__item .scroll-reveal__card { animation: none; transition: none }
+  .scroll-reveal__item--replay .scroll-reveal__card { --scroll-reveal-replay: .4 }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box }
+body {
+  --ink: #1b2740;
+  margin: 0; min-height: 100vh; padding: 32px 40px;
+  display: grid; grid-template-columns: minmax(0, 840px) 288px; gap: 52px;
+  place-content: center;
+  background: #bcd4e6; color: var(--ink);
+  font: 500 15px/1.4 "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.window { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 22px 44px -18px #1b274066 }
+.window .scroll-reveal { --scroll-reveal-width: 100% }
+.bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; background: var(--ink); color: #dce8f2; font-size: 13px }
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: #f7cf5c }
+.bar i:nth-child(2) { background: #b7cd86 }
+.bar i:nth-child(3) { background: #f0907f }
+.bar span { margin: 0 auto; padding: 3px 26px; border-radius: 20px; background: #ffffff1f; translate: -24px 0 }
+.site { display: flex; align-items: center; gap: 26px; height: 66px; padding: 0 26px; border-bottom: 2px solid var(--ink) }
+.site b { margin-right: auto; font-size: 23px; letter-spacing: -.02em }
+.window .scroll-reveal:focus-visible { outline: 3px solid #2f62c9; outline-offset: -5px }
+.window .scroll-reveal::-webkit-scrollbar { width: 14px; background: #e6eef5 }
+.window .scroll-reveal::-webkit-scrollbar-thumb { background: var(--ink); border: 3px solid #e6eef5; border-radius: 9px }
+
+.timing { display: flex; flex-direction: column; justify-content: space-between; gap: 18px }
+.frames { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none }
+.frame { position: relative; height: 122px; margin-bottom: 7px; padding: 18px 24px 26px; border: 2px solid var(--ink); border-radius: 12px; background: #fff }
+.frame::after { content: ""; position: absolute; inset: 18px 24px 26px; border: 2px dashed var(--ink); border-radius: 9px }
+.frame div { height: 100%; border-radius: 9px; background: linear-gradient(var(--ink) 0 0) 82% 36% / 42% 7px no-repeat, linear-gradient(var(--ink) 0 0) 68% 62% / 30% 5px no-repeat, #f0907f; opacity: var(--o); translate: 0 calc((1 - var(--o)) * 16px) }
+.frame svg { display: block; width: 44%; height: 100% }
+.frames p { display: flex; justify-content: space-between; margin: 0; font-variant-numeric: tabular-nums }
+.frames b, .ease b { font-weight: 700 }
+.ease svg { display: block; width: 100%; overflow: visible }
+.ease b { display: block; margin-top: 10px; font-size: 25px; line-height: 1.2; letter-spacing: -.02em }
+
+@media (max-width: 900px) {
+  body { grid-template-columns: minmax(0, 620px); gap: 16px; padding: 16px }
+  .bar { height: 34px; padding: 0 14px }
+  .site { height: 50px; padding: 0 16px; gap: 14px; font-size: 14px }
+  .site b { font-size: 18px }
+  .site span:last-child { display: none }
+  .window .scroll-reveal { --scroll-reveal-height: 420px; --scroll-reveal-card: 132px; --scroll-reveal-gap: 16px }
+  .timing { gap: 12px }
+  .frames { grid-template-columns: repeat(3, 1fr); gap: 10px }
+  .frame { height: 76px; padding: 9px 11px 19px }
+  .frame::after { inset: 9px 11px 19px }
+  .frames p { display: block; font-size: 13px; line-height: 1.35 }
+  .frames p > * { display: block }
+  .ease { display: flex; align-items: center; justify-content: space-between; gap: 18px }
+  .ease svg { width: 112px }
+  .ease b { margin: 0; font-size: 21px }
+}
+</style>
+</head>
+<body>
+<main class="window">
+  <div class="bar"><i></i><i></i><i></i><span>otterby.example</span></div>
+  <header class="site"><b>Otterby Bakehouse</b><span>Today</span><span>Orders</span><span>Find us</span></header>
+<!-- use:start -->
+<div class="scroll-reveal" tabindex="0" role="region" aria-label="Today's bake">
+  <article class="scroll-reveal__item"><div class="scroll-reveal__card">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="40" r="27" fill="#a3551f"/><path d="M60 20v41M60 31l-9-7M60 31l9-7M60 43l-12-9M60 43l12-9M60 55l-12-9M60 55l12-9" fill="none" stroke="#fbe6bf" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Field boule <span>£4.80</span></h2><p class="scroll-reveal__text">Two-day levain, baked until properly dark.</p></div>
+  </div></article>
+  <article class="scroll-reveal__item"><div class="scroll-reveal__card" style="--tint:#b7cd86">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 58l28-44M46 62l28-44M62 66l28-44" stroke="#a3551f" stroke-width="12"/><path d="M30 58l28-44M46 62l28-44M62 66l28-44" stroke="#fbe6bf" stroke-width="6" stroke-linecap="butt" stroke-dasharray="2.4 7.6"/></g></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Baguettes <span>£2.60</span></h2><p class="scroll-reveal__text">Out of the oven at seven, gone by ten.</p></div>
+  </div></article>
+  <article class="scroll-reveal__item scroll-reveal__item--replay"><div class="scroll-reveal__card" style="--tint:#f0907f">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="scroll-reveal-bun"><circle cx="60" cy="40" r="27" fill="#8f4517"/><path d="M60 40a5 5 0 0 1 10 0a10 10 0 0 1-20 0a15 15 0 0 1 30 0a20 20 0 0 1-40 0" fill="none" stroke="#fbe6bf" stroke-width="4" stroke-linecap="round"/></g></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Swirl bun <span>£3.20</span></h2><p class="scroll-reveal__text">Cinnamon, brown butter, a little salt.</p></div>
+  </div></article>
+  <article class="scroll-reveal__item"><div class="scroll-reveal__card" style="--tint:#93bce2">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none"><circle cx="60" cy="40" r="19" stroke="#a3551f" stroke-width="16"/><circle cx="60" cy="40" r="22" stroke="#fbe6bf" stroke-width="2" stroke-dasharray="3 6"/><circle cx="60" cy="40" r="16" stroke="#1b2740" stroke-width="2" stroke-dasharray="2 5"/></g></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Seeded ring <span>£1.90</span></h2><p class="scroll-reveal__text">Sesame, poppy and a proper chew.</p></div>
+  </div></article>
+  <article class="scroll-reveal__item"><div class="scroll-reveal__card">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="60" cy="40" r="27" fill="#a3551f"/><circle cx="60" cy="40" r="21.5" fill="#fbe6bf"/><circle cx="60" cy="40" r="13" fill="none" stroke="#6b2f5e" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="0 11.67"/><circle cx="60" cy="40" r="4.7" fill="#6b2f5e"/></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Plum tart <span>£4.10</span></h2><p class="scroll-reveal__text">Short crust, set custard, late plums.</p></div>
+  </div></article>
+  <article class="scroll-reveal__item"><div class="scroll-reveal__card" style="--tint:#b7cd86">
+    <svg class="scroll-reveal__art" viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="35" y="18" width="50" height="44" rx="12" fill="#6e3514"/><path d="M46 30h28M46 40h28M46 50h28" stroke="#fbe6bf" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="scroll-reveal__copy"><h2 class="scroll-reveal__title">Rye tin <span>£5.20</span></h2><p class="scroll-reveal__text">Dense, dark and better on day two.</p></div>
+  </div></article>
+</div>
+<!-- use:end -->
+</main>
+<aside class="timing" aria-label="Timing">
+  <ol class="frames">
+    <li><div class="frame" style="--o:0"><div><svg viewBox="30 10 60 60" aria-hidden="true"><use href="#scroll-reveal-bun"/></svg></div></div><p><b>0 ms</b><span>opacity 0</span></p></li>
+    <li><div class="frame" style="--o:.5"><div><svg viewBox="30 10 60 60" aria-hidden="true"><use href="#scroll-reveal-bun"/></svg></div></div><p><b>120 ms</b><span>opacity 0.5</span></p></li>
+    <li><div class="frame" style="--o:1"><div><svg viewBox="30 10 60 60" aria-hidden="true"><use href="#scroll-reveal-bun"/></svg></div></div><p><b>350 ms</b><span>opacity 1</span></p></li>
+  </ol>
+  <div class="ease">
+    <svg viewBox="0 0 200 84" aria-hidden="true"><path d="M8 76H192M8 8H192" stroke="#1b2740" stroke-opacity=".3" stroke-width="2" stroke-dasharray="4 5"/><path d="M8 76C8 76 114.7 8 192 8" fill="none" stroke="#1b2740" stroke-width="4" stroke-linecap="round"/><g fill="#f0907f" stroke="#1b2740" stroke-width="3"><circle cx="8" cy="76" r="6"/><circle cx="71" cy="42" r="6"/><circle cx="192" cy="8" r="6"/></g></svg>
+    <b>350 ms, ease-out</b>
+  </div>
+</aside>
+</body>
+</html>

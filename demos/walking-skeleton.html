@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry booking, day 3</title>
+<style id="scene">
+:root{--ink:#15303c;--go:#df4317;--back:#0d6a5f;--bone:#fffdf6;--w:320px;--t:40px;--g:16px}
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f1;color:var(--ink);font:16px/1.2 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}
+main{min-height:100vh;padding:30px 56px 34px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+h1{margin:0;font-size:50px;line-height:1;font-weight:700;letter-spacing:-.015em}
+header p{margin:0 0 6px;font-size:18px}
+.key{display:flex;gap:24px;margin:0;font-size:17px}
+.key span{display:flex;align-items:center;gap:9px}
+.key span::before{content:"";width:30px;height:20px;border:2px solid var(--ink);background:var(--bone)}
+.key span+span::before{border:1.5px dashed #2a4650;background:none}
+
+.live{flex:1;position:relative;display:grid;grid-auto-rows:minmax(92px,1fr);gap:var(--g)}
+.layer{display:grid;grid-template-columns:minmax(0,1fr) var(--w) minmax(0,1fr);position:relative}
+.live .layer:nth-child(1){background:#dce9e7}
+.live .layer:nth-child(2){background:#cadedd}
+.live .layer:nth-child(3){background:#b7d1d2}
+.live .layer:nth-child(4){background:#a4c4c7}
+
+.side{position:relative;display:flex;align-items:center;gap:12px;padding:0 34px 0 20px}
+.core+.side{padding:0 20px 0 34px}
+.live .side::after{content:"";position:absolute;right:0;top:50%;width:16px;height:26px;margin-top:-13px;background:var(--bone);border:2px solid var(--ink);border-right:0}
+.live .core+.side::after{right:auto;left:0;border:2px solid var(--ink);border-left:0}
+b{flex:0 0 116px;font-size:19px}
+.later{flex:1 1 0;min-width:0;height:60px;display:grid;place-items:center;text-align:center;border:1.5px dashed #4b6b75;color:#2a4650;font-size:15px;line-height:1.1}
+
+.core{position:relative;background:var(--bone);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.core>*{position:relative;z-index:2}
+.core::before,.core::after{content:"";position:absolute;z-index:2;top:-16px;border:9px solid transparent}
+.core::before{left:calc(var(--t) - 11px);border-top:13px solid var(--go);border-bottom:0}
+.core::after{right:calc(var(--t) - 11px);border-bottom:13px solid var(--back);border-top:0}
+.live .layer:first-child .core::before,.live .layer:first-child .core::after{display:none}
+code,.row{font:600 18px/1.2 ui-monospace,Menlo,Consolas,monospace}
+
+.screen{justify-content:space-between;padding:0 12px}
+.btn,.ok{width:138px;height:52px;display:grid;place-items:center;font-size:20px;font-weight:700;border:2px solid var(--go)}
+.btn{background:var(--go);color:#fff;border-radius:26px}
+.ok{border-color:var(--back);color:#fff;background:var(--back);animation:ok 9s infinite}
+.row{display:flex;background:var(--bone);border:2px solid var(--ink);animation:save 9s infinite}
+.row span{padding:11px 10px}
+.row span+span{border-left:2px solid var(--ink)}
+
+.run{position:absolute;z-index:1;--h:calc((100% - 3*var(--g))/8);top:var(--h);bottom:var(--h);left:calc(50% - var(--w)/2 + var(--t));width:calc(var(--w) - 2*var(--t))}
+.run::before,.run::after{content:"";position:absolute;top:0;bottom:-2px;width:50%}
+.run::before{left:-2px;border:solid var(--go);border-width:0 0 4px 4px}
+.run::after{right:-2px;border:solid var(--back);border-width:0 4px 4px 0}
+.dot{position:absolute;z-index:3;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:3px solid var(--bone);outline:2px solid var(--ink);background:var(--go);left:0;top:66.7%;animation:trip 9s infinite ease-in-out}
+
+.ground{margin-top:28px;height:84px;background:var(--ink);color:#fff}
+.ground .side:first-child{padding-right:0;gap:8px}
+.ground b{flex-basis:92px}
+.ground i{flex:1;height:3px;background:#8fb3b8}
+.ground .s{font-size:16px;white-space:nowrap}
+.ground .later{color:#c4d8db;border-color:#7d9ba3;height:46px}
+.ground .core{color:var(--ink);font-size:21px;font-weight:700}
+.ground .core::before,.ground .core::after{top:-30px;width:26px;height:30px;background:var(--bone);border:solid var(--ink);border-width:0 2px}
+.ground .core::before{left:calc(var(--t) + 22px)}
+.ground .core::after{right:calc(var(--t) + 22px)}
+
+@keyframes trip{
+0%{left:0;top:0;background:var(--go)}
+42%{left:0;top:100%}
+46.5%{background:var(--go)}
+47.5%{background:var(--back)}
+52%{left:100%;top:100%}
+92%,100%{left:100%;top:0;background:var(--back)}
+}
+@keyframes ok{
+0%,5%{background:var(--back);color:#fff}
+11%,88%{background:var(--bone);color:var(--back)}
+92%,100%{background:var(--back);color:#fff}
+}
+@keyframes save{
+0%,42%{background:var(--bone)}
+47%,56%{background:#ffd3bd}
+68%,100%{background:var(--bone)}
+}
+@media (max-width:1100px) and (min-width:721px){
+:root{--w:300px}
+main{padding:26px 24px}
+.side .later:last-child:not(:nth-child(2)){display:none}
+b{flex-basis:92px;font-size:17px}
+.ground b{display:none}
+}
+@media (max-width:720px){
+:root{--w:190px;--t:24px;--g:14px}
+main{padding:18px 16px}
+header{display:block;margin-bottom:14px}
+h1{font-size:34px}
+header p{font-size:15px;margin-bottom:4px}
+.key{margin-top:9px;font-size:14px;gap:18px}
+.key span::before{width:22px;height:15px}
+.live .side,.live .core+.side{padding:0 8px}
+.live .side::after{display:none}
+.live b{position:absolute;top:9px;left:8px;font-size:13px;letter-spacing:-.02em}
+.later{font-size:13px;height:46px}
+.live .side .later~.later{display:none}
+code,.row{font-size:13px}
+.row span{padding:9px 5px}
+.screen{padding:0 6px}
+.btn,.ok{width:84px;height:44px;font-size:15px}
+.dot{width:20px;height:20px;margin:-10px 0 0 -10px}
+.ground{height:auto;grid-template-columns:1fr;justify-items:center;margin-top:24px}
+.ground .core{grid-row:1;width:var(--w);height:44px;font-size:17px}
+.ground .core::before,.ground .core::after{top:-26px;height:26px;width:20px}
+.ground .side:first-child{grid-row:2;width:100%;height:46px;padding:0 12px}
+.ground .core+.side{display:none}
+.ground b{flex-basis:auto;font-size:14px;margin-right:6px}
+.ground .s{font-size:14px}
+.ground i:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){.dot,.ok,.row{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p>Ferry booking app, day 3</p><h1>One seat, every layer</h1></div>
+<div class="key"><span>Runs today</span><span>Later</span></div>
+</header>
+<div class="live">
+<section class="layer">
+<div class="side"><b>Screen</b><span class="later">timetable</span><span class="later">seat map</span></div>
+<div class="core screen"><span class="btn">Book seat</span><span class="ok">✓ Booked</span></div>
+<div class="side"><span class="later">my trips</span><span class="later">sign-in</span><span class="later">languages</span></div>
+</section>
+<section class="layer">
+<div class="side"><b>Application</b><span class="later">refunds</span><span class="later">payment</span></div>
+<div class="core"><code>POST /bookings</code></div>
+<div class="side"><span class="later">emails</span><span class="later">waiting list</span><span class="later">reports</span></div>
+</section>
+<section class="layer">
+<div class="side"><b>Domain</b><span class="later">fares</span><span class="later">season pass</span></div>
+<div class="core"><code>seats left ≥ 1</code></div>
+<div class="side"><span class="later">groups</span><span class="later">vehicles</span><span class="later">weather rules</span></div>
+</section>
+<section class="layer">
+<div class="side"><b>Database</b><span class="later">routes</span><span class="later">vessels</span></div>
+<div class="core"><div class="row"><span>#1</span><span>09:40</span><span>Oake</span></div></div>
+<div class="side"><span class="later">invoices</span><span class="later">customers</span><span class="later">archive</span></div>
+</section>
+<div class="run"><div class="dot"></div></div>
+</div>
+<section class="layer ground">
+<div class="side"><b>Pipeline</b><span class="s">commit ✓</span><i></i><span class="s">build ✓</span><i></i><span class="s">test ✓</span><i></i></div>
+<div class="core"><span>Live in production</span></div>
+<div class="side"><span class="later">staging</span><span class="later">autoscaling</span><span class="later">backups</span></div>
+</section>
+</main>
+</body>
+</html>

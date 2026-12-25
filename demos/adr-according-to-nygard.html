@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Skerry Ferry holds its seats</title>
+<style id="scene">
+:root{
+  --fog:#b9cdd3; --old:#e2ebec; --new:#fff; --ink:#10263b; --soft:#3a5164; --red:#c93211; --pip:#ffd3c4;
+  --s:184px; --band:76px; --gap:6px; --pad:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-height:100vh;padding:28px 40px 32px;background:var(--fog);color:var(--ink);
+  font:15px/23px ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  display:flex;flex-direction:column;justify-content:center;
+}
+header,.log{width:100%;max-width:1480px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-bottom:16px;font-size:17px}
+.path{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--soft)}
+.path b{color:var(--ink)}
+.path b:last-child{border-bottom:3px solid var(--ink)}
+.log{
+  list-style:none;position:relative;flex:1;max-height:780px;display:grid;gap:var(--gap);
+  grid-template-columns:repeat(3,46px) minmax(0,1fr) repeat(4,46px) minmax(0,1fr);
+}
+
+/* closed records */
+.shut{background:var(--old);color:var(--soft);display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.shut b{color:var(--ink);font-size:14px;line-height:18px;height:calc(var(--s) + var(--band) + 4px)}
+.shut span{writing-mode:vertical-rl;white-space:nowrap}
+
+/* open records */
+.open{display:flex;flex-direction:column;background:var(--old);color:var(--soft)}
+.open.now{background:var(--new);color:var(--ink)}
+.head{height:var(--s);padding:20px var(--pad) 0}
+.file{display:flex;justify-content:space-between;font-size:13px;line-height:18px;color:var(--soft)}
+.num{font-size:88px;line-height:80px;font-weight:700;letter-spacing:-.05em;margin:12px 0 10px -4px}
+h2{font-size:21px;line-height:26px;color:var(--ink)}
+h3{font-size:15px;line-height:23px;color:var(--ink)}
+h3::before{content:"## ";font-weight:400;opacity:.6}
+.status{height:var(--band);padding:11px var(--pad) 0;background:var(--red);color:#fff}
+.now .status{background:var(--ink)}
+.status h3{font-size:13px;line-height:20px;color:inherit;font-weight:400}
+.status h3::before{opacity:1}
+.status p{display:flex;align-items:baseline;gap:14px;line-height:32px;white-space:nowrap}
+.status strong{font-size:22px}
+.status a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+.status a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.text{flex:1;display:flex;flex-direction:column;gap:20px;padding:22px var(--pad) 20px}
+.text p{margin-top:2px}
+.text .foot{margin-top:auto;font-size:13px;line-height:18px;color:var(--red);font-weight:700}
+
+/* the link from the old status to the new one */
+.thread{
+  position:absolute;z-index:2;grid-area:1/5/2/9;
+  left:calc(var(--gap) * -1);width:calc(100% + var(--gap) * 2);
+  top:calc(var(--s) + var(--band) / 2 - 5px);height:10px;
+}
+.thread::before,.thread::after{content:"";position:absolute}
+.thread::before{
+  inset:0 18px 0 0;
+  background:repeating-linear-gradient(90deg,var(--red) 0 30px,var(--pip) 30px 38px) 0 0/38px 100%;
+  animation:along 2.2s linear infinite;
+}
+.thread::after{
+  right:0;top:-13px;width:28px;height:36px;background:var(--red);
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+@keyframes along{to{background-position:38px 0}}
+@keyframes down{to{background-position:0 38px}}
+
+@media (max-width:1099px){
+  :root{--s:116px;--band:60px;--gap:5px;--pad:14px}
+  body{display:block;padding:14px 8px 20px 14px;font-size:13px;line-height:19px}
+  header,.log{max-width:620px}
+  header{flex-direction:column;font-size:14px;padding:0 0 12px}
+  .path{gap:0 10px}
+  .log{max-height:none;grid-template-columns:minmax(0,1fr) 24px;grid-template-rows:repeat(9,auto);gap:var(--gap) 0}
+  .shut,.open{grid-column:1}
+  .shut{flex-direction:row;gap:12px;padding:6px var(--pad)}
+  .shut b{height:auto;font-size:13px;line-height:19px}
+  .shut span{writing-mode:horizontal-tb}
+  .head{padding-top:12px}
+  .file{font-size:12px;line-height:16px}
+  .file time{display:none}
+  .num{font-size:46px;line-height:40px;margin:6px 0 6px -2px}
+  h2{font-size:17px;line-height:22px}
+  h3{font-size:13px;line-height:19px}
+  .status{padding-top:7px}
+  .status h3{font-size:12px;line-height:17px}
+  .status p{gap:10px;line-height:26px}
+  .status strong{font-size:18px}
+  .text{gap:10px;padding:12px var(--pad)}
+  .text p{margin-top:0}
+  .text .foot{font-size:12px}
+  .thread{
+    grid-area:4/2/9/3;left:0;width:20px;
+    top:calc(var(--s) + var(--band) / 2 - 3px);height:calc(100% + var(--gap) + 6px);
+    border-top:6px solid var(--red);
+  }
+  .thread::before{
+    inset:-6px 0 0 auto;width:6px;
+    background:repeating-linear-gradient(180deg,var(--red) 0 30px,var(--pip) 30px 38px) 0 0/100% 38px;
+    animation-name:down;
+  }
+  .thread::after{
+    top:auto;bottom:-8px;width:20px;height:22px;
+    clip-path:polygon(0 50%,65% 0,65% 36%,100% 36%,100% 64%,65% 64%,65% 100%);
+  }
+}
+@media (prefers-reduced-motion:reduce){.thread::before{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="path"><b>skerry-ferry/</b><span>src/</span><span>tests/</span><b>doc/decisions/</b></p>
+  <p>9 written, 0 deleted</p>
+</header>
+<ol class="log">
+  <li class="shut"><b>0001</b><span>Write our decisions down</span></li>
+  <li class="shut"><b>0002</b><span>Build one web app, not three</span></li>
+  <li class="shut"><b>0003</b><span>Send tickets by email</span></li>
+  <li class="open" id="r4">
+    <div class="head">
+      <p class="file"><span>0004-hold-seats-in-memory.md</span><time datetime="2023-03">Mar 2023</time></p>
+      <p class="num">0004</p>
+      <h2>Hold seats in memory</h2>
+    </div>
+    <div class="status">
+      <h3>Status</h3>
+      <p><s>Accepted</s><strong>Superseded by <a href="#r9">0009</a></strong></p>
+    </div>
+    <div class="text">
+      <div><h3>Context</h3><p>One boat, one server, forty bookings a day. Passengers need ten minutes to pay. Nobody has time to run a database.</p></div>
+      <div><h3>Decision</h3><p>We will hold seats in the server’s memory.</p></div>
+      <div><h3>Consequences</h3><p>Ready this week. A restart drops every open hold.</p></div>
+      <p class="foot">Only the status line was edited.</p>
+    </div>
+  </li>
+  <li class="shut"><b>0005</b><span>Keep prices in whole cents</span></li>
+  <li class="shut"><b>0006</b><span>Let crew scan tickets offline</span></li>
+  <li class="shut"><b>0007</b><span>Load timetables once a day</span></li>
+  <li class="shut"><b>0008</b><span>Run a second server</span></li>
+  <li class="open now" id="r9">
+    <div class="head">
+      <p class="file"><span>0009-hold-seats-in-the-database.md</span><time datetime="2025-09">Sep 2025</time></p>
+      <p class="num">0009</p>
+      <h2>Hold seats in the database</h2>
+    </div>
+    <div class="status">
+      <h3>Status</h3>
+      <p><strong>Accepted</strong><span>supersedes <a href="#r4">0004</a></span></p>
+    </div>
+    <div class="text">
+      <div><h3>Context</h3><p>Three boats now, so two servers. Neither sees the other’s holds, and <b>seat 14 was sold twice</b> on Saturday.</p></div>
+      <div><h3>Decision</h3><p>We will hold seats as database rows that expire after ten minutes.</p></div>
+      <div><h3>Consequences</h3><p>Both servers agree. Restarts lose nothing. Each hold costs one extra write.</p></div>
+    </div>
+  </li>
+  <li class="thread" aria-hidden="true"></li>
+</ol>
+</body>
+</html>

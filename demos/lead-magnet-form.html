@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Balcony Bee Garden, a free guide</title>
+<style id="core">
+.lead-magnet-form {
+  --lmf-bg: #ffb67c;      /* page colour */
+  --lmf-ink: #3a1a2e;     /* text and outlines */
+  --lmf-accent: #2b44c4;  /* cover and button, nothing else */
+  --lmf-paper: #fffaf0;   /* field, pages, confirmation */
+  --lmf-book: clamp(10rem, 26.5cqi, 20rem); /* cover width */
+  --lmf-turn: 24deg;      /* how far the booklet turns to the form */
+  --lmf-fan: 1;           /* spread of the inside pages, 0 = closed */
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.5rem 3rem;
+  place-content: center stretch;
+  align-items: center;
+  padding: 1.5rem max(1.25rem, (100% - 72rem) / 2);
+  background-color: var(--lmf-bg);
+  color: var(--lmf-ink);
+  font: 1.0625rem/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.lead-magnet-form *, .lead-magnet-form ::after { box-sizing: border-box; }
+
+/* The preview: 1em = 1/20 of the cover width */
+.lead-magnet-form__preview { justify-self: center; font-size: calc(var(--lmf-book) / 20); perspective: 90em; }
+.lead-magnet-form__book {
+  position: relative; width: 20em; aspect-ratio: 200 / 276; margin: 1.5em 11em 3em 0;
+  transform-style: preserve-3d; transform: rotateZ(-5deg) rotateY(var(--lmf-turn));
+}
+.lead-magnet-form__book:hover { --lmf-fan: 1.15; }
+.lead-magnet-form__book > * { position: absolute; inset: 0; overflow: hidden; border-radius: .2em .5em .5em .2em; }
+.lead-magnet-form__book svg { display: block; width: 100%; height: 100%; }
+.lead-magnet-form__cover { background: var(--lmf-accent); box-shadow: .6em .8em 2em rgb(58 26 46 / .38); }
+.lead-magnet-form__cover::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / .22), transparent 3%, rgb(255 255 255 / .2) 5%, transparent 9%);
+}
+.lead-magnet-form__title {
+  position: absolute; inset: .42em .3em auto .6em; margin: 0; color: var(--lmf-paper);
+  font-size: 2.6em; font-weight: 800; line-height: 1.14; letter-spacing: -.025em;
+}
+.lead-magnet-form__book > .lead-magnet-form__spine {
+  right: auto; width: 1.2em; border-radius: 0; background: #1a2b86;
+  transform-origin: 0 50%; transform: rotateY(90deg);
+}
+.lead-magnet-form__page {
+  background: var(--lmf-paper); box-shadow: .4em .6em 1.6em rgb(58 26 46 / .24);
+  transform-origin: 0 100%; transition: transform .5s ease;
+  transform: translate3d(calc(26% * var(--lmf-fan)), 0, -1.4em) rotate(calc(8deg * var(--lmf-fan)));
+}
+.lead-magnet-form__page--back {
+  transform: translate3d(calc(52% * var(--lmf-fan)), 0, -2.4em) rotate(calc(16deg * var(--lmf-fan)));
+}
+
+/* The trade: one field, one button */
+.lead-magnet-form__offer { max-width: 32rem; }
+.lead-magnet-form__offer h1 {
+  margin: 0; font-size: clamp(2rem, 4.8cqi, 3.5rem); font-weight: 800;
+  line-height: 1.04; letter-spacing: -.03em; text-wrap: balance;
+}
+.lead-magnet-form__offer p { margin: .75rem 0 0; }
+.lead-magnet-form__ask { position: static; width: auto; max-width: none; margin: 1.5rem 0 0; padding: 0; border: 0; background: none; color: inherit; }
+.lead-magnet-form__ask label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.lead-magnet-form__ask :is(input, button) {
+  display: block; width: 100%; min-height: 3.5rem; margin: 0; padding: .5rem 1.1rem;
+  border: 2px solid var(--lmf-ink); border-radius: .6rem;
+  background: var(--lmf-paper); color: inherit; font: inherit; font-size: 1.125rem;
+}
+.lead-magnet-form__ask input::placeholder { color: #7a6470; opacity: 1; }
+.lead-magnet-form__ask button {
+  min-height: 3.9rem; margin-top: .7rem; border-color: transparent; cursor: pointer;
+  background: var(--lmf-accent); color: #fff; font-size: 1.3rem; font-weight: 700;
+}
+.lead-magnet-form__ask button:hover { background: #1f3399; }
+.lead-magnet-form__ask :focus-visible { outline: 3px solid var(--lmf-ink); outline-offset: 3px; }
+.lead-magnet-form__ask p { font-size: .9375rem; margin-top: .6rem; }
+
+/* Confirmation: a small inset first, full size once the form is sent */
+.lead-magnet-form__done {
+  display: flex; align-items: center; gap: .9rem; width: fit-content; margin-top: 1.25rem;
+  padding: .7rem 1.1rem .7rem .9rem; border-radius: .6rem; background: var(--lmf-paper); line-height: 1.35;
+}
+.lead-magnet-form__done svg { flex: none; width: 2.75rem; }
+.lead-magnet-form__done :is(strong, small) { display: block; }
+.lead-magnet-form__done small { font-size: .8125rem; }
+.lead-magnet-form__done small + strong + small,
+.lead-magnet-form__ask:not([open]) + .lead-magnet-form__done small:first-child { display: none; }
+.lead-magnet-form__ask:not([open]) + .lead-magnet-form__done { width: auto; padding: 1.75rem 1.5rem; animation: lmf-arrive .5s ease-out; }
+.lead-magnet-form__ask:not([open]) + .lead-magnet-form__done svg { width: 4.5rem; }
+.lead-magnet-form__ask:not([open]) + .lead-magnet-form__done strong { font-size: 1.4rem; line-height: 1.2; }
+.lead-magnet-form__ask:not([open]) + .lead-magnet-form__done strong + small { display: block; margin-top: .4rem; font-size: .9375rem; }
+@keyframes lmf-arrive { from { opacity: 0; transform: translateY(1rem); } }
+@media (prefers-reduced-motion: reduce) {
+  .lead-magnet-form * { animation: none !important; transition: none !important; }
+}
+</style>
+<style id="scene">
+body {
+  position: relative; display: grid; grid-template-rows: auto 1fr; min-height: 100vh; margin: 0;
+  background: #ffb67c; color: #3a1a2e; font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.club { margin: 0; padding: 1.25rem max(1.25rem, (100% - 72rem) / 2) 0; font-weight: 700; line-height: 1.4; }
+.lead-magnet-form { background-image: radial-gradient(circle at 50% 9.5rem, #ffd659 8.2rem, transparent 8.25rem); }
+.visitor { display: none; }
+@media (min-width: 860px) {
+  .lead-magnet-form { background-image: radial-gradient(circle at 27% 50%, #ffd659 min(24vw, 19rem), transparent calc(min(24vw, 19rem) + 1px)); }
+}
+@media (min-width: 1100px) {
+  .visitor { position: absolute; top: 4.6rem; left: calc(50% - 14rem); display: block; width: 13.75rem; overflow: visible; }
+  .visitor g { animation: hover-about 5s ease-in-out infinite alternate; }
+}
+@keyframes hover-about { from { transform: translate(0, 5px); } to { transform: translate(3px, -6px); } }
+@media (prefers-reduced-motion: reduce) { .visitor g { animation: none; } }
+</style>
+</head>
+<body>
+<p class="club">Third Floor Garden Club</p>
+<!-- use:start -->
+<main class="lead-magnet-form">
+  <div class="lead-magnet-form__preview" role="img" aria-label="The Balcony Bee Garden: the cover and two inside pages">
+    <div class="lead-magnet-form__book">
+      <div class="lead-magnet-form__page lead-magnet-form__page--back">
+        <svg viewBox="0 0 200 276" fill="none" stroke-linecap="round">
+          <path fill="#dcefd6" d="M0 0h200v276H0z"/>
+          <path stroke="#3d8a5a" stroke-width="5" d="M146 100V212"/>
+          <path fill="#3d8a5a" d="M146 188q30-2 34-32-32 2-34 32zM146 170q-26-2-30-28 28 2 30 28z"/>
+          <use href="#lmf-bloom" color="#2b44c4" transform="translate(146 76) scale(3)"/>
+          <path stroke="#3a1a2e" stroke-opacity=".45" stroke-width="4" d="M122 234H182M122 247H164"/>
+        </svg>
+      </div>
+      <div class="lead-magnet-form__page">
+        <svg viewBox="0 0 200 276" fill="none" stroke-linecap="round" stroke-width="11">
+          <path stroke="#3a1a2e" stroke-width="6" d="M128 30H184"/>
+          <path stroke="#f3e2ca" stroke-dasharray=".01 14.49" d="M24 60H184M24 88H184M24 116H184M24 144H184M24 172H184M24 200H184M24 228H184"/>
+          <path stroke="#ee6238" d="M82 60H140M125 228H169"/>
+          <path stroke="#2b44c4" d="M96 88H169M140 200H184"/>
+          <path stroke="#ffc93c" d="M53 116H154"/>
+          <path stroke="#f58fae" d="M111 144H184"/>
+          <path stroke="#5fb27c" d="M96 172H154"/>
+        </svg>
+      </div>
+      <div class="lead-magnet-form__spine"></div>
+      <div class="lead-magnet-form__cover">
+        <svg viewBox="0 0 200 276" fill="none" stroke-linecap="round">
+          <defs>
+            <linearGradient id="lmf-stripes" x2=".286" spreadMethod="repeat">
+              <stop offset=".5" stop-color="#ffc93c"/><stop offset=".5" stop-color="#3a1a2e"/>
+            </linearGradient>
+            <g id="lmf-bee">
+              <path stroke="#3a1a2e" stroke-width="2.5" stroke-linecap="round" fill="none" d="M33-8q3-12 12-13M37-5q6-8 14-6"/>
+              <circle cx="30" r="11" fill="#3a1a2e"/>
+              <ellipse rx="32" ry="19" fill="url(#lmf-stripes)"/>
+              <circle cx="33" cy="-3" r="2.4" fill="#fffaf0"/>
+              <g fill="#e3eaff" fill-opacity=".93">
+                <ellipse cx="-7" cy="-27" rx="10" ry="18" transform="rotate(-24 -7 -14)"/>
+                <ellipse cx="7" cy="-27" rx="11" ry="20" transform="rotate(12 7 -14)"/>
+              </g>
+            </g>
+            <g id="lmf-bloom">
+              <circle r="8" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" pathLength="6" stroke-dasharray=".01 .99"/>
+              <circle r="5" fill="#ffc93c"/>
+            </g>
+          </defs>
+          <path stroke="#fffaf0" stroke-width="2" stroke-dasharray="1 6" d="M4 125c10 34 34 38 50 20"/>
+          <use href="#lmf-bee" transform="translate(106 132) rotate(-12) scale(1.15)"/>
+          <path stroke="#fffaf0" stroke-width="44" stroke-linecap="butt" stroke-dasharray="4 14" d="M7 254H200"/>
+          <path fill="#fffaf0" d="M0 226h200v6H0z"/>
+          <path stroke="#86d19b" stroke-width="3" d="M42 216V190M71 216V180M100 216V194M129 216V180M158 216V188"/>
+          <path stroke="#cbb8ff" stroke-width="9" stroke-dasharray=".01 7" d="M71 172V194M129 172V194"/>
+          <use href="#lmf-bloom" color="#fffaf0" x="42" y="188"/>
+          <use href="#lmf-bloom" color="#ffa9c0" x="100" y="194"/>
+          <use href="#lmf-bloom" color="#fffaf0" x="158" y="186"/>
+          <rect x="24" y="212" width="152" height="30" rx="3" fill="#ee6238"/>
+        </svg>
+        <p class="lead-magnet-form__title">The Balcony Bee Garden</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lead-magnet-form__offer">
+    <h1>A free guide to feeding bees from a balcony</h1>
+    <p>What to plant in six pots, and when, so something is in flower from March to October. 24 pages, PDF.</p>
+    <!-- method="dialog" checks the email, then closes the dialog. For real sending, post to your server and remove "open" on success. -->
+    <dialog class="lead-magnet-form__ask" open aria-label="Get the guide">
+      <form method="dialog">
+        <label for="lmf-email">Your email</label>
+        <input id="lmf-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button>Send me the guide</button>
+        <p>One email with the guide attached. No newsletter.</p>
+      </form>
+    </dialog>
+    <div class="lead-magnet-form__done" role="status">
+      <svg viewBox="0 0 48 36" fill="#ffc93c" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="32" rx="4"/><path d="M4 5l20 16L44 5"/>
+      </svg>
+      <div>
+        <small>After you press send</small>
+        <strong>Check your inbox, it is on its way</strong>
+        <small>Nothing after five minutes? Have a look in your spam folder.</small>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- use:end -->
+<svg class="visitor" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+  <path stroke="#3a1a2e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8" d="M4 62C40 92 84 84 82 54S46 34 54 58s54 26 88-2"/>
+  <g><use href="#lmf-bee" transform="translate(176 50) rotate(-8) scale(.78)"/></g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runa and the ferry</title>
+<style id="scene">
+:root{--ink:#13262f;--loss:#c63f2a;--gain:#1a5f8d;--flag:#ffd23f;--water:#d3e0e3;--line:#c9d5d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;gap:14px;padding:22px 36px 24px;background:var(--water);color:var(--ink);font:clamp(16px,1.35vw,23px)/1.2 "Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 32px;flex-wrap:wrap}
+h1{font-size:clamp(34px,3.7vw,62px);line-height:1;font-weight:700;letter-spacing:-.01em}
+.key{display:flex;gap:8px 26px;flex-wrap:wrap;font-size:.94em}
+.key span{display:flex;align-items:center;gap:9px}
+.key i{width:60px;height:14px;background:linear-gradient(90deg,transparent calc(100% - 2px),var(--water) 0) 0 0/20% 100%,var(--ink)}
+
+main{flex:1;display:grid;grid-template-columns:150px 1fr 1fr;grid-template-rows:auto repeat(4,1fr);column-gap:28px}
+section{display:contents}
+.a>*{grid-column:2}
+.b>*{grid-column:3}
+.a>h3{grid-column:1}
+.b>h3{display:none}
+section>header{grid-row:1}
+h3:nth-of-type(1),.c:nth-of-type(1){grid-row:2}
+h3:nth-of-type(2),.c:nth-of-type(2){grid-row:3}
+h3:nth-of-type(3),.c:nth-of-type(3){grid-row:4}
+h3:nth-of-type(4),.c:nth-of-type(4){grid-row:5}
+h3{font-size:1.1em;line-height:1.15;font-weight:700;align-self:stretch;display:flex;align-items:center;border-top:1px solid #a9bdc2}
+
+section>header{background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1fr;padding:11px 0 9px;row-gap:5px}
+h2{grid-column:1/3;text-align:center;font-size:clamp(25px,2.2vw,38px);line-height:1.05;font-weight:700}
+section>header span{padding:0 12px;font-size:.94em}
+section>header span:nth-of-type(1){text-align:right;color:#ffb3a4}
+section>header span:nth-of-type(2){color:#a9d8f5}
+
+.c{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(var(--ink),var(--ink)) 50% 0/2px 100% no-repeat,#fff;border-top:1px solid var(--line)}
+.c p{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:9px 0 10px}
+.c p:first-child{align-items:flex-end;text-align:right;margin-right:1px}
+.c p:last-child{margin-left:1px}
+.c span{padding:0 12px;text-wrap:balance}
+.c b{display:block;width:calc(var(--w)*19%);height:clamp(26px,3.7vh,46px);padding:0 11px;display:flex;align-items:center;color:#fff;font-size:1.12em;line-height:1;background:linear-gradient(90deg,transparent calc(100% - 2px),rgba(255,255,255,.6) 0) 0 0/calc(100%/var(--w)) 100%,var(--gain)}
+.c p:first-child b{justify-content:flex-end;background-color:var(--loss)}
+
+.c .q{background:var(--flag)}
+.c .q span{padding-right:46px}
+.c .q:first-child span{padding:0 12px 0 46px}
+.q em,.key em,li em{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--flag);font-style:normal;font-weight:700;font-size:21px;line-height:30px;text-align:center}
+.q em{position:absolute;top:9px;right:9px}
+.q:first-child em{right:auto;left:9px}
+.main span{font-weight:700;font-size:1.12em;line-height:1.12}
+
+.check{display:grid;grid-template-columns:150px 1fr;column-gap:28px;align-items:center}
+.check h2{text-align:left;font-size:1.3em;line-height:1.1;grid-column:auto}
+ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+li{position:relative;display:flex;align-items:center;gap:12px;background:var(--flag);padding:11px 14px}
+li strong{display:block}
+
+.q::after,li::after{content:"";position:absolute;inset:0;border:4px solid var(--ink);opacity:0;pointer-events:none;animation:ask 12s linear infinite}
+.s2::after{animation-delay:-8s!important}
+.s3::after{animation-delay:-4s!important}
+@keyframes ask{0%{opacity:0}5%,32%{opacity:1}38%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+.q::after,li::after{animation:none}
+.s2::after{opacity:1}
+}
+
+@media (max-width:860px){
+body{padding:20px 12px 24px;gap:16px}
+h1{font-size:35px}
+.key{font-size:15px}
+main{display:block}
+section{display:block}
+.b{margin-top:18px}
+section>h3,.b>h3{display:block;background:#fff;border-top:1px solid var(--line);padding:8px 10px 5px;text-align:center;font-size:15px}
+.c{border-top:0}
+.c p{padding:6px 0 9px}
+.c span{padding:0 10px}
+.c .q span{padding-right:42px}
+.c .q:first-child span{padding:0 10px 0 42px}
+.q em{top:7px;right:7px}
+.q:first-child em{left:7px}
+.check{display:block}
+.check h2{margin-bottom:9px;font-size:22px}
+ul{grid-template-columns:1fr;gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>Take over Dad’s ferry?</h1>
+<div class="key"><span><i></i>how much it matters, 1 to 5</span><span><em>?</em>I’m not sure about this</span></div>
+</div>
+<main>
+<section class="a">
+<header><h2>Stay at the office</h2><span>I lose</span><span>I gain</span></header>
+<h3>Practical, for me</h3>
+<div class="c"><p><span>Two hours on the bus every day</span><b style="--w:3">3</b></p><p><span>Steady salary and a pension</span><b style="--w:5">5</b></p></div>
+<h3>Practical, for my family</h3>
+<div class="c"><p><span>Dad has to find a buyer</span><b style="--w:2">2</b></p><p><span>The mortgage stays easy</span><b style="--w:4">4</b></p></div>
+<h3>My own approval</h3>
+<div class="c"><p><span>I’d always wonder</span><b style="--w:4">4</b></p><p><span>I finish what I started</span><b style="--w:2">2</b></p></div>
+<h3>Approval from others</h3>
+<div class="c"><p><span>The island feels let down</span><b style="--w:2">2</b></p><p class="q s3"><em>?</em><span>My boss relies on me</span><b style="--w:3">3</b></p></div>
+</section>
+<section class="b">
+<header><h2>Take the ferry</h2><span>I lose</span><span>I gain</span></header>
+<h3>Practical, for me</h3>
+<div class="c"><p><span>Thin income all winter</span><b style="--w:4">4</b></p><p><span>Work outdoors, close to home</span><b style="--w:3">3</b></p></div>
+<h3>Practical, for my family</h3>
+<div class="c"><p class="q s1"><em>?</em><span>Summer weekends without the kids</span><b style="--w:4">4</b></p><p><span>Dad can finally retire</span><b style="--w:4">4</b></p></div>
+<h3>My own approval</h3>
+<div class="c"><p class="q s2 main"><em>?</em><span>Am I only doing it for Dad?</span><b style="--w:5">5</b></p><p><span>Proud of what I do all day</span><b style="--w:4">4</b></p></div>
+<h3>Approval from others</h3>
+<div class="c"><p><span>Colleagues call it reckless</span><b style="--w:1">1</b></p><p><span>The crew wants me aboard</span><b style="--w:3">3</b></p></div>
+</section>
+</main>
+<div class="check">
+<h2>Check before deciding</h2>
+<ul>
+<li class="s1"><em>?</em><div><strong>Ask the kids</strong>Which weekends matter most?</div></li>
+<li class="s2"><em>?</em><div><strong>Ask Dad</strong>Would he be fine with a no?</div></li>
+<li class="s3"><em>?</em><div><strong>Ask my boss</strong>Could someone else step in?</div></li>
+</ul>
+</div>
+</body>
+</html>

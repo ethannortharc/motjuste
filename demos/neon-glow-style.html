@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Ladle, noodles after dark</title>
+<style id="core">
+.neon-glow-style {
+  --neon-a: #ff2e88;        /* first gas colour */
+  --neon-b: #ff7a1c;        /* second gas colour */
+  --neon-c: #35b6ff;        /* third gas colour */
+  --neon-off: #5f7685;      /* glass while the current is cut */
+  --tube: 9;                /* tube thickness, in viewBox units (7 to 11) */
+  --metal: #1d1119;         /* brackets, end caps, wires */
+  --wall: #381b31;          /* wall colour away from the light */
+  --brick: 380px;           /* width of the brick tile (four bricks) */
+  --pool-a: 74% 28%;        /* where each colour lands on the wall */
+  --pool-b: 50% 66%;
+  --pool-c: 32% 22%;
+  --sign: 420px;            /* widest the sign may get */
+
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+  overflow: hidden;
+  /* bricks are multiplied by a map of coloured light */
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='352' height='128'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.25 .5' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 0 0 0 0 0 .08 0 0 0 1.6 -.55'/></filter><pattern id='b' width='88' height='64' patternUnits='userSpaceOnUse'><path fill='%23dcbac6' d='M2 2h84v28H2zM0 34h42v28H0zM46 34h42v28H46z'/><path fill='%23fff' opacity='.4' d='M2 2h84v2H2zM0 34h42v2H0zM46 34h42v2H46z'/></pattern><path fill='%235f4452' d='M0 0h352v128H0z'/><path fill='url(%23b)' d='M0 0h352v128H0z'/><path opacity='.26' d='M90 2h84v28H90zM222 34h84v28h-84zM2 66h84v28H2zM134 98h84v28h-84z'/><path fill='%23fff' opacity='.2' d='M266 2h84v28h-84zM46 34h84v28H46zM178 66h84v28h-84z'/><path filter='url(%23n)' opacity='.6' d='M0 0h352v128H0z'/></svg>") 50% 0 / var(--brick),
+    radial-gradient(52% 60% at var(--pool-a), color-mix(in srgb, var(--neon-a) 58%, #0000), color-mix(in srgb, var(--neon-a) 20%, #0000) 50%, #0000),
+    radial-gradient(48% 56% at var(--pool-b), color-mix(in srgb, var(--neon-b) 52%, #0000), color-mix(in srgb, var(--neon-b) 17%, #0000) 50%, #0000),
+    radial-gradient(40% 46% at var(--pool-c), color-mix(in srgb, var(--neon-c) 40%, #0000), #0000),
+    var(--wall);
+  background-blend-mode: multiply, screen, screen, screen, normal;
+}
+.neon-glow-style__sign {
+  display: block;
+  width: min(100%, var(--sign));
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Draw any open path in here: the filter adds the white core and the halo */
+.neon-glow-style__tube {
+  color: var(--neon-a);
+  stroke: currentColor;
+  stroke-width: var(--tube);
+  filter: url(#neon-glow-style-tube);
+}
+.neon-glow-style__tube--b { color: var(--neon-b); }
+.neon-glow-style__tube--c { color: var(--neon-c); }
+.neon-glow-style__wire  { stroke: var(--metal); stroke-width: 3; }
+.neon-glow-style__metal { stroke: var(--metal); stroke-width: 6; }
+
+.neon-glow-style__tube--flicker { animation: neon-glow-style-flicker 7s step-end infinite; }
+@keyframes neon-glow-style-flicker {
+  0%, 61%, 64%, 69%, 100% { stroke: currentColor; filter: url(#neon-glow-style-tube); }
+  60%, 62.5%, 66% { stroke: var(--neon-off); filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-glow-style__tube--flicker { animation: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #1c0d18; }
+.bar {
+  --pool-a: 67% 44%;
+  --pool-b: 21% 58%;
+  --pool-c: 18% 24%;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px 0;
+  grid-template-columns: min(36vw, 62vh) min(55vw, 96vh);
+  gap: 32px 2.6vw;
+  justify-content: center;
+  align-content: center;
+}
+.bar .neon-glow-style { display: contents; }
+.bar .neon-glow-style__sign { width: 100%; }
+.bar__name { width: 100%; }
+.bar__hours {
+  margin: 1.5em 0 0 7%;
+  font: 500 clamp(17px, 1.75vw, 28px)/1.3 "Avenir Next Condensed", "Futura", "Gill Sans", "Trebuchet MS", sans-serif;
+  letter-spacing: .02em;
+  color: #ffd3dc;
+  opacity: .82;
+  text-wrap: balance;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .bar {
+    --brick: 290px;
+    --pool-a: 52% 72%;
+    --pool-b: 50% 38%;
+    --pool-c: 42% 16%;
+    grid-template-columns: min(91vw, 80vh);
+    gap: 34px;
+  }
+  .bar .neon-glow-style > .neon-glow-style__sign { width: min(76vw, 40vh); }
+  .bar__hours { margin-left: 0; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main class="neon-glow-style bar">
+<!-- use:start -->
+<div class="neon-glow-style">
+  <svg class="neon-glow-style__sign" viewBox="0 0 400 410" role="img" aria-label="Steaming noodle bowl with the word Open">
+    <filter id="neon-glow-style-tube" filterUnits="userSpaceOnUse" x="-120" y="-120" width="860" height="640" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="36" result="far"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="13" result="mid"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="near"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.6"/>
+      <feColorMatrix values=".2 0 0 0 .82  0 .2 0 0 .82  0 0 .2 0 .82  0 0 0 5 -4" result="core"/>
+      <feMerge>
+        <feMergeNode in="far"/><feMergeNode in="mid"/><feMergeNode in="near"/>
+        <feMergeNode in="SourceGraphic"/><feMergeNode in="core"/>
+      </feMerge>
+    </filter>
+
+    <path class="neon-glow-style__wire" d="M24 206C-16 190 4 100 4-900M46 226C16 242 8 224 24 206M354 226C384 242 392 224 376 206M158 390C128 392 128 372 156 370"/>
+
+    <g class="neon-glow-style__tube neon-glow-style__tube--b">
+      <path d="M28 206H372M46 226C46 310 100 370 156 370H244C300 370 354 310 354 226M158 390H242"/>
+      <path d="M74 188a36 36 0 0 1 72 0M94 188a16 16 0 0 1 32 0M164 188a36 36 0 0 1 72 0M184 188a16 16 0 0 1 32 0"/>
+    </g>
+    <path class="neon-glow-style__tube" d="M262 186L338 46M292 186L372 62"/>
+    <path class="neon-glow-style__tube neon-glow-style__tube--c" d="M104 128c-18-20 18-36 0-58s12-28 4-42M154 122c-18-22 18-40 0-64s12-32 4-48M204 128c-18-20 18-36 0-58s12-28 4-42"/>
+    <g class="neon-glow-style__tube neon-glow-style__tube--c neon-glow-style__tube--flicker">
+      <path transform="translate(92 304) skewX(-10)" d="M12-50C5-45 2-37 2-27C2-10 10 0 23 0C37 0 45-12 45-29C45-45 37-56 25-56M62-31V27M62-16C64-27 71-32 78-32C88-32 95-26 95-16C95-6 88 0 78 0C70 0 65-4 62-10M110-15C124-16 135-20 135-26C135-30 130-32 125-32C115-32 109-25 109-16C109-6 116 0 126 0C135 0 142-5 147-13M161-31V0M161-16C163-27 170-32 177-32C186-32 191-26 191-17V-11C191-4 195 0 200 0C205 0 209-3 212-7"/>
+    </g>
+
+    <path class="neon-glow-style__metal" d="M24 206h9M367 206h9M46 222v9M354 222v9M155 390h8M237 390h8M120 198v16M280 198v16M200 362v16M293 112l14 8M325 119l14 9"/>
+  </svg>
+</div>
+<!-- use:end -->
+
+  <div class="bar__name">
+    <svg class="neon-glow-style__sign" viewBox="0 0 620 350" role="img" aria-label="Midnight Ladle">
+      <g class="neon-glow-style__wire">
+        <path d="M591 114C632 128 612 40 612-900M556 262C606 250 612 170 591 114M398 248C420 246 402 284 434 276"/>
+        <path transform="translate(24 130) skewX(-12)" d="M14 2C20 20 50 20 56 2C84 36 236 34 262 2C300 38 420 34 452 2C476 30 540 26 564-16"/>
+      </g>
+
+      <g class="neon-glow-style__tube">
+        <path transform="translate(24 130) skewX(-12)" d="M-12-76C-8-94 14-94 14-70V0M14-58C18-82 28-94 40-94C52-94 56-84 56-70V0M56-58C60-82 70-94 82-94C94-94 98-84 98-70V-16C98-5 103 0 111 0C122 0 130-10 134-26M134-44V-16C134-5 139 0 147 0C158 0 164-8 170-22M134-66v-5M214-30C212-40 203-45 193-45C179-45 170-36 170-22C170-8 179 0 192 0C204 0 214-8 214-22M214-100V-16C214-5 219 0 227 0C236 0 243-7 247-16M262-44V0M262-24C264-38 274-45 284-45C296-45 302-37 302-25V-16C302-5 307 0 315 0C325 0 332-10 336-26M336-44V-16C336-5 341 0 349 0C360 0 366-8 372-22M336-66v-5M416-30C414-40 405-45 395-45C381-45 372-36 372-22C372-8 381 0 394 0C406 0 416-8 416-22M416-44V24C416 38 407 46 394 46C381 46 374 39 374 31C374 14 418 8 437-14M452-100V0M452-24C454-38 464-45 474-45C486-45 492-37 492-25V-16C492-5 497 0 505 0C515 0 522-10 526-26M526-82V-16C526-5 532 0 540 0C550 0 558-6 564-16M510-52H550"/>
+        <path transform="translate(40 268) skewX(-12)" d="M58-76C60-92 50-100 40-100C26-100 20-88 20-70V-28C20-10 12 0 2 0C-8 0-12-6-12-12C-12-20-4-24 6-20C24-12 36 0 54 0C66 0 74-6 80-16M140-30C138-40 129-45 119-45C105-45 96-36 96-22C96-8 105 0 118 0C130 0 140-8 140-22M140-44V-16C140-5 145 0 153 0C164 0 170-8 176-22M220-30C218-40 209-45 199-45C185-45 176-36 176-22C176-8 185 0 198 0C210 0 220-8 220-22M220-100V-16C220-5 225 0 233 0C254 0 280-50 280-82C280-94 275-100 269-100C260-100 256-90 256-76V-16C256-5 261 0 269 0C280 0 284-14 296-19C316-24 328-28 328-36C328-42 322-45 316-45C302-45 294-35 294-22C294-8 303 0 316 0C332 0 344-8 354-20"/>
+      </g>
+      <path class="neon-glow-style__tube neon-glow-style__tube--b" d="M72 300C52 296 44 318 64 321C190 336 360 330 434 276M450 262H556C556 296 532 316 503 316C474 316 450 296 450 262Z"/>
+      <path class="neon-glow-style__tube neon-glow-style__tube--c" d="M486 240c-9-10 9-18 0-28s6-14 2-21M522 240c-9-10 9-18 0-28s6-14 2-21"/>
+
+      <g class="neon-glow-style__metal">
+        <path transform="translate(24 130) skewX(-12)" d="M14-5V3M56-5V3M262-5V3M452-5V3M244-10L248-17M433-10L438-16M560-10L565-17M206-72h16M444-72h16M90-44h16M518-34h16"/>
+        <path transform="translate(40 268) skewX(-12)" d="M58-80V-73M77-11L81-18M350-15L355-21M12-60h16M212-72h16"/>
+        <path d="M428 281L435 276M180 321v16M340 312l5 15M495 316h16M556 260v5M604-30h16"/>
+      </g>
+    </svg>
+    <p class="bar__hours">Hand-pulled noodles, ten at night till four</p>
+  </div>
+</main>
+</body>
+</html>

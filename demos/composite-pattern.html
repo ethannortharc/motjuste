@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A paper mobile on a spring scale</title>
+<style id="scene">
+:root{--wall:#b9d3dc;--ink:#1b2944;--hot:#d8371f;--deep:#a92216}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--wall);overflow:hidden}
+svg{display:block}
+.lib{position:absolute;width:0;height:0}
+.pic{width:100vw;height:100vh;overflow:hidden}
+.tall{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-weight:700;fill:var(--ink)}
+.m{text-anchor:middle}
+.call{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:500}
+.call tspan{font-weight:700;fill:var(--deep)}
+.rail{fill:var(--ink)}
+.onrail{fill:#dcebf0}
+.onrail tspan{fill:#ffd257}
+.w{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.tall .w{stroke-width:3}
+.ring{fill:var(--wall);stroke:var(--hot);stroke-width:5}
+.sh{fill:#1b2944;opacity:.13}
+.sum{font-weight:500}
+
+/* the question runs down the wires, the weights climb back up */
+.ask,.ans{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:.1 300;opacity:0;
+  animation:ask 12s ease-in-out calc(var(--i)*1s) infinite}
+.tall .ask,.tall .ans{stroke-width:10}
+.ask{stroke:#fff}
+.ans{stroke:var(--hot);animation-name:ans}
+@keyframes ask{0%{stroke-dashoffset:0;opacity:1}11%{stroke-dashoffset:-100;opacity:1}12%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes ans{0%{stroke-dashoffset:-100;opacity:1}11%{stroke-dashoffset:0;opacity:1}12%,100%{stroke-dashoffset:0;opacity:0}}
+.t{animation:hit 12s ease-out calc(var(--i)*1s) infinite}
+@keyframes hit{0%,6%{fill:var(--deep)}16%,100%{fill:var(--ink)}}
+.needle{stroke:var(--hot);stroke-width:7;stroke-linecap:round;transform:rotate(288deg)}
+.one{transform:rotate(24deg)}
+.live{animation:settle 12s ease-in-out 8s infinite}
+@keyframes settle{0%,12%,100%{transform:rotate(288deg)}3%{transform:rotate(297deg)}6%{transform:rotate(283deg)}9%{transform:rotate(290deg)}}
+.sw{animation:sway 7s ease-in-out infinite alternate}
+.sw.b{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){
+  .ask,.ans,.t,.live,.sw{animation:none}
+  .ans{opacity:1;stroke-dashoffset:-45}
+}
+</style>
+</head>
+<body>
+<svg class="lib" aria-hidden="true">
+<defs>
+  <circle id="r" class="ring" r="9"/>
+  <path id="fb" d="M-52 44Q-10-2 30 36L52 20V70L30 54Q-10 92-52 44Z"/>
+  <g id="fish">
+    <use href="#fb" class="sh" x="8" y="12"/>
+    <path class="w" d="M0 9V26"/>
+    <use href="#fb" fill="#fff"/>
+    <circle cx="-37" cy="42" r="3" fill="#1b2944"/>
+    <text class="m" x="-4" y="53" font-size="22">20 g</text>
+    <use href="#r"/>
+  </g>
+  <g id="moon">
+    <circle class="sh" cx="10" cy="122" r="88"/>
+    <path class="w" d="M0 9V24"/>
+    <circle cy="108" r="88" fill="#f7c948"/>
+    <path fill="#eaae26" d="M0 20A88 88 0 0 1 0 196A120 120 0 0 0 0 20"/>
+    <text class="m" x="-12" y="122" font-size="40">80 g</text>
+    <use href="#r"/>
+  </g>
+  <g id="boat">
+    <path class="sh" d="M-70 120H90L66 172H-46Z"/>
+    <path class="w" d="M0 9V110"/>
+    <path fill="#fff" d="M7 24L64 98H7Z"/>
+    <path fill="#e6f0f2" d="M-7 38V98H-50Z"/>
+    <path fill="#176357" d="M-80 108H80L56 160H-56Z"/>
+    <text class="m" y="145" font-size="31" style="fill:#fff">100 g</text>
+    <use href="#r"/>
+  </g>
+  <g id="scale">
+    <circle class="sh" cx="9" cy="107" r="70"/>
+    <path class="w" d="M0 0V26M0 162V188"/>
+    <circle cy="94" r="67" fill="#fff" stroke="#1b2944" stroke-width="7"/>
+    <circle cy="94" r="56" fill="none" stroke="#8fa6b3" stroke-width="7" pathLength="60" stroke-dasharray=".5 1.5"/>
+  </g>
+
+  <g id="a1">
+    <path pathLength="100" d="M690 225V270Q520 262 360 290V391"/>
+    <path pathLength="100" d="M690 225V270Q780 266 855 290V331"/>
+  </g>
+  <g id="a2">
+    <path pathLength="100" d="M855 349V404Q780 400 720 422V471"/>
+    <path pathLength="100" d="M855 349V404Q980 398 1080 428V471"/>
+  </g>
+  <g id="a3">
+    <path pathLength="100" d="M1080 489V548Q1010 547 960 562V611"/>
+    <path pathLength="100" d="M1080 489V653"/>
+    <path pathLength="100" d="M1080 489V548Q1150 547 1200 562V611"/>
+  </g>
+
+  <g id="b1">
+    <path pathLength="100" d="M150 181V218Q100 214 60 230V274"/>
+    <path pathLength="100" d="M150 181V218Q174 216 195 230V284"/>
+  </g>
+  <g id="b2">
+    <path pathLength="100" d="M195 296V346Q168 344 145 356V434"/>
+    <path pathLength="100" d="M195 296V346Q240 342 278 360V444"/>
+  </g>
+  <g id="b3">
+    <path pathLength="100" d="M278 456V518Q240 517 208 528V584"/>
+    <path pathLength="100" d="M278 456V630"/>
+    <path pathLength="100" d="M278 456V518Q316 517 348 528V584"/>
+  </g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Two identical spring scales. One weighs a single paper fish, 20 grams. The other weighs a whole mobile of bars, a moon, a boat and fish, 240 grams, each bar adding up what hangs from it.">
+  <rect class="rail" x="-3000" width="7280" height="20"/>
+
+  <use href="#a1" class="w"/><use href="#a2" class="w"/><use href="#a3" class="w"/>
+  <use href="#a1" class="ask" style="--i:0"/><use href="#a2" class="ask" style="--i:1.3"/><use href="#a3" class="ask" style="--i:2.6"/>
+  <use href="#a3" class="ans" style="--i:4.1"/><use href="#a2" class="ans" style="--i:5.4"/><use href="#a1" class="ans" style="--i:6.7"/>
+
+  <g transform="translate(140 20)">
+    <use href="#scale"/>
+    <g transform="translate(0 94)"><path class="needle one" d="M0-62V-47"/></g>
+    <text class="m" y="105" font-size="32">20 g</text>
+  </g>
+  <g transform="translate(140 216)"><use href="#fish" class="sw"/></g>
+  <text class="call" x="226" y="123" font-size="28">fish<tspan>.weight()</tspan></text>
+
+  <g transform="translate(690 20)">
+    <use href="#scale"/>
+    <g transform="translate(0 94)"><path class="needle live" d="M0-62V-47"/></g>
+    <text class="m t" style="--i:8" y="105" font-size="32">240 g</text>
+  </g>
+  <text class="call" x="776" y="123" font-size="28">mobile<tspan>.weight()</tspan></text>
+
+  <use href="#r" x="690" y="216"/>
+  <text class="sum" x="714" y="224" font-size="23">80 + 160</text>
+  <use href="#r" x="855" y="340"/>
+  <text class="t" style="--i:6.7" x="880" y="339" font-size="36">160 g</text>
+  <text class="sum" x="881" y="381" font-size="23">100 + 60</text>
+  <use href="#r" x="1080" y="480"/>
+  <text class="t" style="--i:5.4" x="1105" y="479" font-size="36">60 g</text>
+  <text class="sum" x="1106" y="521" font-size="23">20 + 20 + 20</text>
+
+  <g transform="translate(360 400)"><use href="#moon" class="sw b"/></g>
+  <g transform="translate(720 480)"><use href="#boat" class="sw"/></g>
+  <g transform="translate(960 620)"><use href="#fish" class="sw b"/></g>
+  <g transform="translate(1080 662)"><use href="#fish" class="sw"/></g>
+  <g transform="translate(1200 620)"><use href="#fish" class="sw b"/></g>
+
+  <use href="#r" x="82" y="734"/>
+  <text x="106" y="743" font-size="26">same hook on every piece</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Two identical spring scales: one weighs a whole paper mobile, 240 grams, the other a single fish, 20 grams.">
+  <rect class="rail" x="-3000" width="6390" height="34"/>
+  <text class="call onrail m" x="150" y="23" font-size="15">mobile<tspan>.weight()</tspan></text>
+  <text class="call onrail m" x="320" y="23" font-size="15">fish<tspan>.weight()</tspan></text>
+
+  <use href="#b1" class="w"/><use href="#b2" class="w"/><use href="#b3" class="w"/>
+  <use href="#b1" class="ask" style="--i:0"/><use href="#b2" class="ask" style="--i:1.3"/><use href="#b3" class="ask" style="--i:2.6"/>
+  <use href="#b3" class="ans" style="--i:4.1"/><use href="#b2" class="ans" style="--i:5.4"/><use href="#b1" class="ans" style="--i:6.7"/>
+
+  <g transform="translate(150 34) scale(.72)">
+    <use href="#scale"/>
+    <g transform="translate(0 94)"><path class="needle live" d="M0-62V-47"/></g>
+    <text class="m t" style="--i:8" y="105" font-size="32">240 g</text>
+    <use href="#r" y="196"/>
+  </g>
+  <g transform="translate(320 34) scale(.72)">
+    <use href="#scale"/>
+    <g transform="translate(0 94)"><path class="needle one" d="M0-62V-47"/></g>
+    <text class="m" y="105" font-size="32">20 g</text>
+  </g>
+  <g transform="translate(320 175) scale(.64)"><use href="#fish" class="sw"/></g>
+
+  <text class="sum" x="167" y="181" font-size="16">80 + 160</text>
+  <use href="#r" transform="translate(195 290) scale(.7)"/>
+  <text class="t" style="--i:6.7" x="212" y="290" font-size="25">160 g</text>
+  <text class="sum" x="212" y="320" font-size="16">100 + 60</text>
+  <use href="#r" transform="translate(278 450) scale(.7)"/>
+  <text class="t" style="--i:5.4" x="294" y="450" font-size="25">60 g</text>
+  <text class="sum" x="294" y="480" font-size="15">20+20+20</text>
+
+  <g transform="translate(60 280) scale(.62)"><use href="#moon" class="sw b"/></g>
+  <g transform="translate(145 440) scale(.7)"><use href="#boat" class="sw"/></g>
+  <g transform="translate(208 590) scale(.64)"><use href="#fish" class="sw b"/></g>
+  <g transform="translate(278 636) scale(.64)"><use href="#fish" class="sw"/></g>
+  <g transform="translate(348 590) scale(.64)"><use href="#fish" class="sw b"/></g>
+
+  <use href="#r" transform="translate(32 749) scale(.8)"/>
+  <text x="50" y="755" font-size="18">same hook on every piece</text>
+</svg>
+</body>
+</html>

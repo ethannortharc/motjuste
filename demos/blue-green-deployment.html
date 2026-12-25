@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quillhaven Books, release day</title>
+<style id="scene">
+*{box-sizing:border-box}
+html,body{margin:0;background:#f9d976;overflow-x:hidden}
+.pic{display:block;width:100%;height:100vh;height:100svh;overflow:visible}
+.tall,.defs{display:none}
+.defs{display:block;position:absolute;width:0;height:0}
+text{fill:#1b1a2e;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-weight:600}
+.name{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700}
+.big{font-weight:800}
+.e{text-anchor:end}.m{text-anchor:middle}
+
+.road{fill:none;stroke:#eec04a}
+.lit{fill:none;stroke:#fff7dc}
+.ico{fill:none;stroke:#1b1a2e;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.ico .f{fill:var(--c);stroke:none}
+.body{stroke:var(--s);stroke-width:4}
+
+/* resting state = after the switch: green live, blue kept */
+.c text{fill:currentColor}
+.c .k{fill:#1b1a2e}
+.blue{--s:#1c49c9;--c:#8ea9ee;fill:#cbd8f9;color:#17368f;animation:cb 18s -4.5s infinite}
+.green{--s:#0a7a4b;--c:#f0603a;fill:#0a7a4b;color:#fff;animation:cg 18s -4.5s infinite}
+.A{opacity:0;animation:onA 18s -4.5s infinite}
+.B{animation:onB 18s -4.5s infinite}
+@keyframes cb{0%,41%{fill:#1c49c9;color:#fff}43%,99%{fill:#cbd8f9;color:#17368f}100%{fill:#1c49c9;color:#fff}}
+@keyframes cg{0%,41%{fill:#c4e8d3;color:#07593a}43%,99%{fill:#0a7a4b;color:#fff}100%{fill:#c4e8d3;color:#07593a}}
+@keyframes onA{0%,41.66%{opacity:1}41.67%,100%{opacity:0}}
+@keyframes onB{0%,41.66%{opacity:0}41.67%,100%{opacity:1}}
+
+/* the switch */
+.arm{transform:rotate(var(--z));animation:sw 18s -4.5s infinite linear}
+@keyframes sw{0%{transform:rotate(var(--m))}2%,39.7%{transform:rotate(var(--a))}41.7%{transform:rotate(var(--m))}43.7%,98%{transform:rotate(var(--z))}100%{transform:rotate(var(--m))}}
+
+/* shoppers: each group steps one slot per 1.5s; slots open and close in turn, so nobody is dropped */
+.go{animation:go 1.5s linear infinite}
+@keyframes go{to{transform:translate(var(--x),var(--y))}}
+.sa>use{opacity:0;animation:onA 18s infinite}
+.sb>use{animation:onB 18s infinite}
+.sa>use,.sb>use{animation-delay:calc(var(--k)*1.5s - 22.5s)}
+.go>use{--k:0}
+.go>use:nth-child(2){--k:1}
+.go>use:nth-child(3){--k:2}
+.go>use:nth-child(4){--k:3}
+.go>use:nth-child(5){--k:4}
+
+/* checks passing, one by one */
+.t1{animation:t1 18s -4.5s infinite}
+.t2{animation:t2 18s -4.5s infinite}
+.t3{animation:t3 18s -4.5s infinite}
+@keyframes t1{0%,8%{opacity:0}10%,99%{opacity:1}100%{opacity:0}}
+@keyframes t2{0%,17%{opacity:0}19%,99%{opacity:1}100%{opacity:0}}
+@keyframes t3{0%,28%{opacity:0}30%,99%{opacity:1}100%{opacity:0}}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+.wide{display:none}
+.tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="aw" width="80" height="34" patternUnits="userSpaceOnUse"><path d="M0 0h40v20a20 14 0 0 1-40 0z" fill="#fff"/></pattern>
+<g id="p"><circle cy="-9" r="7.5" fill="#1b1a2e"/><path d="M-11 17v-6a11 11 0 0 1 22 0v6z" fill="#1b1a2e"/><path d="M7 6h11v12h-11z" fill="#f0603a"/></g>
+<g id="P"><use href="#p" transform="scale(1.35)"/></g>
+<g id="bay"><rect width="150" height="112" rx="4" fill="#fff"/></g>
+<g id="w"><use href="#bay"/><g class="ico"><path class="f" d="M47 36h14v28h-14zM68 36h14v28h-14zM89 36h14v28h-14z"/><path d="M37 12h76v60h-76zM37 27h76"/></g><text class="m" x="75" y="99" font-size="18">Website</text></g>
+<g id="o"><use href="#bay"/><g class="ico"><path class="f" d="M59 21h32v11h-32z"/><path d="M50 11h50v62l-8-7-8 7-9-7-9 7-8-7-8 7zM60 42h30M60 53h20"/></g><text class="m" x="75" y="99" font-size="18">Orders</text></g>
+<g id="d"><use href="#bay"/><g class="ico"><path class="f" d="M45 38c0 12 60 12 60 0v16c0 12-60 12-60 0z"/><ellipse cx="75" cy="20" rx="30" ry="9"/><path d="M45 20v44c0 12 60 12 60 0v-44M45 36c0 12 60 12 60 0M45 51c0 12 60 12 60 0"/></g><text class="m" x="75" y="99" font-size="18">Database</text></g>
+<g id="S"><rect class="body" width="520" height="300" rx="6"/><g transform="translate(0 106)"><rect width="520" height="34" fill="url(#aw)"/></g><use href="#w" x="17.5" y="160"/><use href="#o" x="185" y="160"/><use href="#d" x="352.5" y="160"/></g>
+<g id="T"><rect class="body" width="172" height="448" rx="5"/><g transform="translate(0 114) scale(.4778)"><rect width="360" height="34" fill="url(#aw)"/></g><g transform="translate(22 140) scale(.85)"><use href="#w"/><use href="#o" y="119"/><use href="#d" y="238"/></g></g>
+<circle id="q" r="17" fill="#fff" stroke="#0a7a4b" stroke-width="3" stroke-dasharray="5 4"/>
+<g id="v"><circle r="18.5" fill="#0a7a4b" stroke="#fff" stroke-width="3"/><path d="M-8 0l6 6 10-11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="Shoppers of an online bookshop walk to a switch. While version 2 is tested in the green shop, all go to version 1 in the blue shop. Then the switch turns and all go to green, while blue is kept.">
+<text class="name" x="48" y="100" font-size="50">Quillhaven Books</text>
+<text x="50" y="138" font-size="23">open all through the update</text>
+
+<g stroke-width="66">
+<path class="road" d="M800 149L470 400 800 651"/>
+<path class="lit A" d="M470 400L800 149"/>
+<path class="lit B" d="M470 400L800 651"/>
+<path class="lit" d="M-400 400H470"/>
+</g>
+<g transform="translate(470 400)">
+<circle r="68" fill="#1b1a2e"/>
+<path class="lit" stroke-width="46" d="M-69 0H0"/>
+<g class="arm" style="--a:-37.2deg;--m:0deg;--z:37.2deg"><circle r="23" fill="#fff7dc"/><path class="lit" stroke-width="46" d="M0 0H69"/><path d="M76-24L106 0 76 24z" fill="#f0603a"/></g>
+<g class="go" style="--x:80px;--y:0px"><use href="#P" x="-80"/><use href="#P" x="-160"/><use href="#P" x="-240"/><use href="#P" x="-320"/><use href="#P" x="-400"/><use href="#P" x="-480"/><use href="#P" x="-560"/><use href="#P" x="-640"/><use href="#P" x="-720"/></g>
+<g class="go sa" style="--x:64px;--y:-48.6px"><use href="#P"/><use href="#P" x="64" y="-48.6"/><use href="#P" x="128" y="-97.2"/><use href="#P" x="192" y="-145.8"/><use href="#P" x="256" y="-194.4"/></g>
+<g class="go sb" style="--x:64px;--y:48.6px"><use href="#P"/><use href="#P" x="64" y="48.6"/><use href="#P" x="128" y="97.2"/><use href="#P" x="192" y="145.8"/><use href="#P" x="256" y="194.4"/></g>
+</g>
+<text class="m big" x="425" y="508" font-size="25">Load balancer</text>
+<text class="m" x="425" y="539" font-size="20">moves everyone at once</text>
+
+<g class="c blue" transform="translate(720 60)">
+<use href="#S"/>
+<text class="big" x="20" y="83" font-size="80">v1</text>
+<g class="A"><rect x="370" y="17" width="132" height="50" rx="4" fill="#f9d976"/><text class="k m big" x="436" y="57" font-size="42">LIVE</text><text class="e" x="502" y="93" font-size="19">every shopper is here</text></g>
+<g class="B"><text class="e big" x="502" y="57" font-size="42">IDLE</text><text class="e" x="502" y="93" font-size="19">kept, to switch back</text></g>
+</g>
+
+<g class="c green" transform="translate(720 440)">
+<use href="#S"/>
+<text class="big" x="20" y="83" font-size="80">v2</text>
+<g class="A"><text class="e big" x="502" y="57" font-size="42">TESTING</text><text class="e" x="502" y="93" font-size="19">no shoppers yet</text></g>
+<g class="B"><rect x="370" y="17" width="132" height="50" rx="4" fill="#f9d976"/><text class="k m big" x="436" y="57" font-size="42">LIVE</text><text class="e" x="502" y="93" font-size="19">every shopper is here</text></g>
+<use href="#q" x="149" y="180"/><use href="#q" x="316" y="180"/><use href="#q" x="484" y="180"/>
+<g class="t1"><use href="#v" x="149" y="180"/></g><g class="t2"><use href="#v" x="316" y="180"/></g><g class="t3"><use href="#v" x="484" y="180"/></g>
+</g>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="Shoppers of an online bookshop walk to a switch that sends all of them either to version 1 in the blue shop or to the tested version 2 in the green shop.">
+<text class="name" x="18" y="48" font-size="32">Quillhaven Books</text>
+<text x="19" y="79" font-size="17">open all through the update</text>
+
+<g stroke-width="44">
+<path class="road" d="M72 381L195 185 318 381"/>
+<path class="lit A" d="M195 185L72 381"/>
+<path class="lit B" d="M195 185L318 381"/>
+<path class="lit" d="M-400 185H195"/>
+</g>
+<g transform="translate(195 185)">
+<g transform="scale(.66)">
+<circle r="68" fill="#1b1a2e"/>
+<path class="lit" stroke-width="46" d="M-69 0H0"/>
+<g class="arm" style="--a:122.2deg;--m:90deg;--z:57.8deg"><circle r="23" fill="#fff7dc"/><path class="lit" stroke-width="46" d="M0 0H69"/><path d="M76-24L106 0 76 24z" fill="#f0603a"/></g>
+</g>
+<g class="go" style="--x:80px;--y:0px"><use href="#p" x="-80"/><use href="#p" x="-160"/><use href="#p" x="-240"/><use href="#p" x="-320"/><use href="#p" x="-400"/><use href="#p" x="-480"/></g>
+<g class="go sa" style="--x:-42.6px;--y:67.7px"><use href="#p"/><use href="#p" x="-42.6" y="67.7"/><use href="#p" x="-85.2" y="135.4"/></g>
+<g class="go sb" style="--x:42.6px;--y:67.7px"><use href="#p"/><use href="#p" x="42.6" y="67.7"/><use href="#p" x="85.2" y="135.4"/></g>
+</g>
+<text class="big" x="252" y="160" font-size="17">Load balancer</text>
+<text x="252" y="183" font-size="15">moves everyone</text>
+<text x="252" y="205" font-size="15">at once</text>
+
+<g class="c blue" transform="translate(14 336)">
+<use href="#T"/>
+<text class="big" x="11" y="39" font-size="40">v1</text>
+<g class="A"><rect x="11" y="57" width="70" height="28" rx="3" fill="#f9d976"/><text class="k m big" x="46" y="79" font-size="22">LIVE</text><text x="11" y="105" font-size="14">every shopper is here</text></g>
+<g class="B"><text class="big" x="11" y="80" font-size="22">IDLE</text><text x="11" y="105" font-size="14">kept, to switch back</text></g>
+</g>
+
+<g class="c green" transform="translate(204 336)">
+<use href="#T"/>
+<text class="big" x="11" y="39" font-size="40">v2</text>
+<g class="A"><text class="big" x="11" y="80" font-size="22">TESTING</text><text x="11" y="105" font-size="14">no shoppers yet</text></g>
+<g class="B"><rect x="11" y="57" width="70" height="28" rx="3" fill="#f9d976"/><text class="k m big" x="46" y="79" font-size="22">LIVE</text><text x="11" y="105" font-size="14">every shopper is here</text></g>
+<g transform="translate(134 156) scale(.8)"><use href="#q"/><use href="#q" y="126"/><use href="#q" y="252"/><g class="t1"><use href="#v"/></g><g class="t2"><use href="#v" y="126"/></g><g class="t3"><use href="#v" y="252"/></g></g>
+</g>
+</svg>
+</body>
+</html>

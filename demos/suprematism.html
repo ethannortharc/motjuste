@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drift, Study No. 7</title>
+<style id="core">
+.suprematism {
+  --ground: #f5f2ea;  /* chalky white canvas */
+  --veil:   #e7e3d8;  /* white-on-white plane */
+  --black:  #16140f;  /* the heavy form */
+  --red:    #bf1730;  /* crimson accent */
+  --yellow: #ebb31c;  /* longest bar */
+  --blue:   #23408f;
+  --green:  #2f6d52;
+  --pink:   #dba698;
+  --tilt:   -34deg;   /* direction the bars fly in */
+  --grain:  1;        /* canvas tooth: 0 = none, 1 = full */
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ground);
+}
+/* flat paint only: no outline, no gradient, no shadow */
+.suprematism__black  { fill: var(--black); }
+.suprematism__red    { fill: var(--red); }
+.suprematism__yellow { fill: var(--yellow); }
+.suprematism__blue   { fill: var(--blue); }
+.suprematism__green  { fill: var(--green); }
+.suprematism__pink   { fill: var(--pink); }
+.suprematism__veil   { fill: var(--veil); }
+
+/* bars drawn level inside this group all share one tilt */
+.suprematism__flight { transform: rotate(var(--tilt)); }
+
+/* slightly uneven, hand-painted edges */
+.suprematism__paint  { filter: url(#suprematism-edge); }
+
+/* faint tooth on the empty ground */
+.suprematism__ground { filter: url(#suprematism-grain); opacity: var(--grain); }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { width: 1280px; height: 800px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="suprematism" viewBox="0 0 1280 800" role="img" aria-label="Abstract painting: tilted bars, a black quadrilateral, a small cross and a crimson circle floating on white">
+  <defs>
+    <!-- scale = how uneven the edges are -->
+    <filter id="suprematism-edge" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".45"/>
+    </filter>
+    <filter id="suprematism-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 .42  0 0 0 0 .37  0 0 0 0 .27  .5 0 0 0 -.19"/>
+    </filter>
+  </defs>
+
+  <rect class="suprematism__ground" width="1280" height="800"/>
+
+  <g class="suprematism__paint">
+    <path class="suprematism__veil" d="M782 366 1018 408 978 634 742 592Z"/>
+    <path class="suprematism__black" d="M328 398 590 306 674 540 414 634Z"/>
+
+    <g transform="translate(760 330)">
+      <g class="suprematism__flight">
+        <path class="suprematism__yellow" d="M-230-21 250-18 252 27-228 25Z"/>
+        <path class="suprematism__red" d="M-60 64 200 61 203 129-57 132ZM146 158 310 156V163L146 165Z"/>
+        <path class="suprematism__blue" d="M60-84 330-82 329-42 62-45ZM-600 3-524 2V17L-599 18Z"/>
+        <path class="suprematism__green" d="M232 82 292 84 290 118 231 116Z"/>
+        <path class="suprematism__pink" d="M22 188 94 186 95 220 24 221Z"/>
+        <path class="suprematism__black" d="M352-72 376-70 373 62 350 60ZM-120 45 330 43V50L-120 53ZM-20 157 122 155 121 168-20 169ZM-80-53 30-54V-48L-80-46ZM-672 7-632 6V15L-672 16Z"/>
+      </g>
+    </g>
+
+    <path class="suprematism__black" transform="translate(1092 566) rotate(12)" d="M-12-44 13-43 12-13 44-12 43 13 13 12 12 44-13 43-12 13-44 12-43-13-13-12Z"/>
+    <circle class="suprematism__red" cx="1165" cy="98" r="33"/>
+  </g>
+</svg>
+<!-- use:end -->
+</div>
+</body>
+</html>

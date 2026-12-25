@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two canals, one plan</title>
+<style id="scene">
+:root{--ink:#12292e;--water:#17565f;--ground:#dde6e1;--stop:#cf3820;--open:#fff6df;--boat:#f3b52e;--g:44px;--T:16s}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100svh;min-height:620px;background:var(--ground);color:var(--ink);
+font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT",Candara,"Trebuchet MS",sans-serif;
+display:grid;align-content:center;grid-template-columns:1fr auto;
+grid-template-rows:auto auto minmax(90px,16vw) auto minmax(90px,16vw) auto;
+grid-template-areas:"plan plan" "ta va" "ca ca" "pp pp" "cb cb" "tb vb"}
+.defs{position:absolute;width:0;height:0}
+.plan{grid-area:plan;padding:0 44px 4px;font-size:21px;color:#36545a}
+.plan b{color:var(--ink)}
+h2,.v{font-size:clamp(28px,2.9vw,46px);line-height:1.1;font-weight:700;padding:12px 44px 14px;letter-spacing:-.01em}
+.v{text-align:right;padding-left:0}
+.v small{display:block;font-size:19px;font-weight:400;letter-spacing:0;line-height:1.35}
+.ta{grid-area:ta;align-self:end}.va{grid-area:va;color:#a92a15}
+.tb{grid-area:tb}.vb{grid-area:vb;color:#0f5a4c}
+.v small{color:var(--ink)}
+
+.canal{position:relative;overflow:hidden;border:solid #93a69f;border-width:5px 0}
+.a{grid-area:ca;background:#c6cab7}
+.b{grid-area:cb}
+.w,.bed{position:absolute;inset:0;width:100%;height:100%}
+.w{background:var(--water)}
+.a .w{width:calc(20% + var(--g))}
+
+.canal i{position:absolute;top:0;left:calc(20%*var(--i) + var(--g) - 6px);width:12px;height:100%;
+background:var(--open);border:2px solid var(--ink);border-radius:3px;transform:rotate(var(--o))}
+.a i{--o:90deg;transform-origin:50% calc(100% - 6px)}
+.b i{--o:-90deg;transform-origin:50% 6px}
+i:nth-of-type(1){--i:0}i:nth-of-type(2){--i:1}i:nth-of-type(3){--i:2}i:nth-of-type(4){--i:3}i:nth-of-type(5){--i:4}
+.canal .shut{background:var(--stop);transform:none}
+
+.boat{position:absolute;top:50%;height:52%;max-height:120px;width:calc(20% - 78px);translate:0 -50%;
+background:var(--boat);padding:9px 2.7vw 9px 9px;
+clip-path:polygon(0 12%,4% 0,82% 0,100% 50%,82% 100%,4% 100%,0 88%)}
+.roof{height:100%;background:var(--open);border:2px solid var(--ink);border-radius:4px;display:flex;
+align-items:center;justify-content:center;gap:6px;font-size:1.95vw;font-weight:700;line-height:1.2}
+.a .boat{left:108px;animation:nudge 5s ease-in-out infinite}
+.a .roof{font-size:2.5vw}
+.b .boat{left:calc(80% + 64px);animation:go var(--T) ease-in-out -11.2s infinite}
+.b .g3{animation:gate var(--T) ease-in-out -11.2s infinite}
+.old{position:relative}
+.old:after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:3px;margin-top:-1px;background:var(--stop);
+transform-origin:0 50%;animation:strike var(--T) ease-in-out -11.2s infinite}
+.new{background:var(--stop);color:#fff;border-radius:3px;padding:1px 5px;animation:patch var(--T) ease-in-out -11.2s infinite}
+
+@keyframes nudge{50%{transform:translateX(-9px)}}
+@keyframes go{0%{left:-20%}18%,44%{left:calc(20% + 108px)}66%,97%{left:calc(80% + 64px);opacity:1}100%{left:calc(80% + 64px);opacity:0}}
+@keyframes gate{0%,5%{transform:rotate(var(--o));background:var(--open)}13%,37%{transform:none;background:var(--stop)}44%,100%{transform:rotate(var(--o));background:var(--open)}}
+@keyframes strike{0%,22%{transform:scaleX(0)}26%,100%{transform:none}}
+@keyframes patch{0%,27%{opacity:0;transform:scale(.6)}32%,100%{opacity:1;transform:none}}
+
+ol{grid-area:pp;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);background:#f1f5ef}
+li{display:flex;gap:10px;padding:20px 12px 20px 16px;min-width:0;align-items:center}
+li svg{flex:none;width:60px;height:76px;overflow:visible;color:#6c888b}
+li.y svg{color:var(--water)}
+li.x svg{color:var(--stop)}
+li p{font-size:19px;line-height:1.22}
+li span{display:block;font-size:14px;color:#46626a;margin-bottom:2px}
+li.y p,li.x p{font-weight:700}
+li span{font-weight:400}
+li.x p{color:#a92a15}
+
+@media (max-width:999px){
+:root{--g:14px}
+body{min-height:740px;align-content:stretch;
+grid-template-columns:clamp(84px,20vw,104px) 1fr 1fr clamp(84px,20vw,104px);
+grid-template-rows:auto auto 1fr auto;
+grid-template-areas:"plan plan plan plan" "ta ta tb tb" "ca pp pp cb" "va va vb vb"}
+.plan{font-size:16px;padding:14px 14px 4px}
+h2,.v{font-size:21px;padding:6px 14px 10px;align-self:end}
+.v{align-self:start;padding:9px 14px 14px}
+.v small{font-size:15px}
+.va{text-align:left}.tb{text-align:right}
+.ta{padding-right:22px}.tb{padding-left:10px}
+.canal{border-width:0 4px}
+.a{border-left:0}.b{border-right:0}
+.a .w{width:100%;height:calc(20% + var(--g))}
+.canal i{left:0;top:calc(20%*var(--i) + var(--g) - 4px);width:100%;height:8px}
+.a i{--o:-90deg;transform-origin:calc(100% - 4px) 50%}
+.b i{--o:90deg;transform-origin:4px 50%}
+.boat{left:50%;translate:-50% 0;width:58px;height:calc(20% - 28px);max-height:none;padding:6px 6px 17px;
+clip-path:polygon(12% 0,88% 0,100% 5%,100% 80%,50% 100%,0 80%,0 5%)}
+.roof,.a .roof{font-size:16px;flex-direction:column;gap:2px;line-height:1.1}
+.new{padding:1px 4px}
+.a .boat{left:50%;top:36px}
+.b .boat{left:50%;top:calc(80% + 22px)}
+@keyframes nudge{50%{transform:translateY(-6px)}}
+@keyframes go{0%{top:-20%}18%,44%{top:calc(20% + 36px)}66%,97%{top:calc(80% + 22px);opacity:1}100%{top:calc(80% + 22px);opacity:0}}
+ol{grid-template-columns:1fr;grid-template-rows:repeat(5,1fr)}
+li{padding:4px 8px 4px 10px;align-items:flex-start;gap:8px}
+li svg{width:42px;height:54px}
+li p{font-size:16px;line-height:1.18;padding-top:4px}
+li span{font-size:13px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){*,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<pattern id="rip" width="120" height="44" patternUnits="userSpaceOnUse"><path d="M8 12q9-5 18 0t18 0M66 33q9-5 18 0t18 0" fill="none" stroke="#3b7f87" stroke-width="2" stroke-linecap="round"/></pattern>
+<pattern id="dry" width="90" height="62" patternUnits="userSpaceOnUse"><path d="M10 14l14 6 6 13M24 20l12-7M58 44l13-5 9 8M71 39l-3-11" fill="none" stroke="#a9ae97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></pattern>
+<symbol id="who" viewBox="0 0 60 76"><circle cx="28" cy="22" r="12"/><path d="M7 76V59a21 21 0 0 1 42 0v17z"/></symbol>
+<g id="arm"><path d="M43 57L53 26" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></g>
+</defs></svg>
+
+<p class="plan">Five members, one plan: <b>open the boathouse at 6:00</b></p>
+
+<h2 class="ta">Go only if everyone says yes</h2>
+<p class="v va">Not decided<small>2 of 5 say yes</small></p>
+
+<div class="canal a" role="img" aria-label="The boat carrying the 6:00 plan is stuck: three of five gates are shut because three members did not say yes.">
+<svg class="bed"><rect width="100%" height="100%" fill="url(#dry)"/></svg>
+<svg class="w"><rect width="100%" height="100%" fill="url(#rip)"/></svg>
+<i></i><i class="shut"></i><i class="shut"></i><i class="shut"></i><i></i>
+<div class="boat"><div class="roof">6:00</div></div>
+</div>
+
+<ol>
+<li class="y"><svg viewBox="0 0 60 76" fill="currentColor" aria-hidden="true"><use href="#who" width="60" height="76"/><use href="#arm"/></svg><p><span>Ada</span>Yes!</p></li>
+<li><svg viewBox="0 0 60 76" fill="currentColor" aria-hidden="true"><use href="#who" width="60" height="76"/></svg><p><span>Oona</span>I’d prefer 8:00.</p></li>
+<li class="x"><svg viewBox="0 0 60 76" fill="currentColor" aria-hidden="true"><use href="#who" width="60" height="76"/><path d="M43 59L53 42" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M53 40V20m0 2h6m-6 6h5" fill="none" stroke="#12292e" stroke-width="3"/><circle cx="53" cy="13" r="6" fill="none" stroke="#12292e" stroke-width="3"/></svg><p><span>Ines</span>First bus is 6:40, and I hold the key.</p></li>
+<li><svg viewBox="0 0 60 76" fill="currentColor" aria-hidden="true"><use href="#who" width="60" height="76"/></svg><p><span>Theo</span>Not keen. Not against.</p></li>
+<li class="y"><svg viewBox="0 0 60 76" fill="currentColor" aria-hidden="true"><use href="#who" width="60" height="76"/><use href="#arm"/></svg><p><span>Mai</span>Yes!</p></li>
+</ol>
+
+<div class="canal b" role="img" aria-label="Every gate stands open except the one Ines shuts with a reason. The plan changes from 6:00 to 7:00, her gate opens and the boat arrives.">
+<svg class="w"><rect width="100%" height="100%" fill="url(#rip)"/></svg>
+<i></i><i></i><i class="g3"></i><i></i><i></i>
+<div class="boat"><div class="roof"><span class="old">6:00</span><span class="new">7:00</span></div></div>
+</div>
+
+<h2 class="tb">Go unless someone shows it does harm</h2>
+<p class="v vb">Decided: 7:00<small>Ines’s reason changed the plan</small></p>
+</body>
+</html>

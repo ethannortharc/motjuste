@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The orchard timer and the cistern</title>
+<style id="scene">
+:root{--pear:#c8d56b;--olive:#38430d;--navy:#0f3557;--water:#4fa3d9;--paper:#fdfdfb;--ink:#17202b;--red:#cf2a22;--amber:#ffc53d;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--hand:"Snell Roundhand","Segoe Script","Bradley Hand",cursive;
+--A:translateX(-372px);--B:translateX(-138px);--C:translateX(458px);--D:translateX(620px);
+--arrow:polygon(0 calc(50% - 1.5px),calc(100% - 12px) calc(50% - 1.5px),calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,calc(100% - 12px) calc(50% + 1.5px),0 calc(50% + 1.5px))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{color:var(--ink);font-family:var(--serif);background:var(--navy)}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:max(100vh,760px);display:grid;grid-template-columns:1fr 440px 1fr;align-items:center;background:linear-gradient(90deg,var(--pear) 50%,var(--navy) 50%)}
+
+/* the two parties */
+.name{position:absolute;left:0;bottom:calc(100% + 14px);white-space:nowrap;font-size:20px;font-style:italic;line-height:24px}
+.name b{display:block;font-size:42px;line-height:46px;font-style:normal;font-weight:600;letter-spacing:-.01em}
+.caller{position:relative;top:-26px;justify-self:end;margin-right:240px;width:140px;height:360px;background:var(--olive);color:#f4f7dc;border-radius:10px 10px 4px 4px;display:flex;flex-direction:column;align-items:center}
+.caller .name{color:#2b340a}
+.caller ol{list-style:none;padding-top:9px;font:600 17px/52px var(--mono)}
+.caller svg{width:112px;height:112px;margin:auto}
+.cistern{position:relative;margin-left:160px;width:180px;height:400px;background:#0a2540;border:solid var(--amber);border-width:5px 0;color:#eaf3fa}
+.cistern::after{content:"";position:absolute;inset:0;border:solid #dce9f2;border-width:0 3px}
+.water{position:absolute;inset:0;background:var(--water);transform-origin:bottom;transform:scaleY(.44)}
+.mark{position:absolute;left:calc(100% + 9px);bottom:var(--l);transform:translateY(50%);font:500 16px/18px var(--mono)}
+.mark.lim{color:var(--amber);font-weight:700}
+
+/* the signed sheet */
+.paper{position:relative;background:var(--paper);padding:26px 30px 16px;box-shadow:0 2px 0 #0003,0 14px 34px #0003}
+.fn{height:44px;display:flex;justify-content:space-between;align-items:baseline;font:700 21px/30px var(--mono)}
+.fn i{font:italic 400 17px/30px var(--serif)}
+section{border-top:2px solid var(--ink);padding:14px 0 10px;--c:#1b5c94}
+.s1{--c:#4b5a10}
+h2{font-size:46px;line-height:48px;font-weight:600;letter-spacing:-.015em;color:var(--c)}
+.rule{height:34px;margin-bottom:10px;font:500 21px/34px var(--mono);white-space:nowrap}
+mark{background:var(--amber);color:inherit;padding:1px 5px}
+.sig{height:54px;display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;line-height:22px;white-space:nowrap}
+.sig i{font:400 24px/32px var(--hand);color:var(--c);border-bottom:1.5px solid var(--c);padding-right:14px}
+
+/* one worked call per row; its lane runs out of the sheet on both sides */
+.row{position:relative;height:44px;margin:0 -30px;padding:0 30px;display:flex;justify-content:space-between;align-items:center;font:600 20px/1 var(--mono);background:#e9f0c4}
+.row>b{font-size:26px;color:#4b5a10}
+.back{background:#d6e7f4}.back>b{color:#1b5c94}
+.bad{background:#fbdedb;margin-top:8px}.bad>b{color:var(--red)}
+.row::before,.row::after{content:"";position:absolute;z-index:-1;top:15px;height:14px;clip-path:var(--arrow)}
+.row::before{right:100%;width:240px;background:var(--olive)}
+.row::after{left:100%;width:160px;background:#a9c6dc}
+.back::before,.back::after{transform:scaleX(-1)}
+.bad::before{background:var(--red)}
+.bad::after{z-index:auto;left:0;top:0;width:9px;height:100%;background:var(--red);clip-path:none}
+.ticket{position:absolute;z-index:-1;left:0;top:3px;width:124px;height:38px;display:grid;place-items:center;background:#fff;border:2px solid var(--olive);border-radius:4px;font:700 18px/1 var(--mono);transform:var(--B)}
+.back .ticket{border-color:var(--water);transform:var(--C)}
+.bad .ticket{--B:translateX(-126px);--N:translateX(-142px);border-color:var(--red);color:var(--red)}
+.stamp{position:absolute;z-index:-1;right:calc(100% + 12px);top:56px;padding:8px 12px;background:var(--red);color:#fff;font:700 28px/32px var(--serif);white-space:nowrap;transform:rotate(-4deg)}
+
+@media (max-width:1199px){
+:root{--h:410px;--A:translateY(-150px);--B:translateY(-42px);--C:translateY(calc(var(--h) + 10px));--D:translateY(calc(var(--h) + 100px));
+--arrow:polygon(calc(50% - 1.5px) 0,calc(50% + 1.5px) 0,calc(50% + 1.5px) calc(100% - 12px),100% calc(100% - 12px),50% 100%,0 calc(100% - 12px),calc(50% - 1.5px) calc(100% - 12px))}
+main{min-height:max(100vh,784px);padding:12px 16px;grid-template-columns:minmax(0,520px);justify-content:center;align-content:center;background:linear-gradient(var(--pear) 50%,var(--navy) 50%)}
+.name{font-size:15px;line-height:18px}.name b{font-size:26px;line-height:30px}
+.caller{top:0;margin:0 0 98px;width:100%;height:68px;flex-direction:row;padding:0 14px;border-radius:8px}
+.caller .name{position:static;color:inherit}
+.caller ol{display:none}
+.caller svg{width:54px;height:54px;margin:0 0 0 auto}
+.cistern{margin:66px 0 0;width:66%;height:118px}
+.cistern .name{left:calc(100% + 12px);bottom:auto;top:-62px}
+.mark{font-size:14px}
+.paper{height:var(--h);padding:10px 16px 8px}
+.fn{height:28px;font-size:16px;line-height:24px}.fn i{font-size:14px;line-height:24px}
+section{padding:8px 0 6px}
+.head{display:flex;justify-content:space-between;align-items:baseline;height:34px}
+h2{font-size:27px;line-height:32px}
+.rule{height:auto;margin:0;font-size:13px;line-height:20px}
+.sig{height:36px;font-size:13px;line-height:18px}.sig i{font-size:19px;line-height:25px}
+.row{position:static;height:32px;margin:0 -16px;padding:0 16px;font-size:15px;--x:3%}
+.row>b{font-size:20px}
+.back{--x:36%}.bad{--x:69%;margin-top:5px}
+.row::before,.row::after{left:calc(var(--x) + 14% - 7px);right:auto;width:14px}
+.row::before{top:-98px;height:98px}
+.row::after{top:100%;height:66px}
+.back::before,.back::after{transform:scaleY(-1)}
+.bad::after{left:var(--x);top:0;width:28%;height:6px}
+.ticket{left:var(--x);top:0;width:28%;height:34px;font-size:15px}
+.bad .ticket{--B:translateY(-36px);--N:translateY(-46px)}
+.stamp{right:auto;left:67%;width:32%;top:-89px;padding:4px 0;text-align:center;font-size:16px;line-height:22px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.go .ticket{animation:go 13s ease-in-out infinite}
+.back .ticket{animation:back 13s ease-in-out infinite}
+.bad .ticket{animation:nudge 3.25s ease-in-out infinite}
+.water{animation:level 13s ease-in-out infinite}
+}
+@keyframes go{0%{transform:var(--A)}8%,15%{transform:var(--B)}33%,40%{transform:var(--C)}46%,100%{transform:var(--D)}}
+@keyframes back{0%,51%{transform:var(--D)}57%,64%{transform:var(--C)}82%,89%{transform:var(--B)}96%,100%{transform:var(--A)}}
+@keyframes nudge{0%,55%,100%{transform:var(--B)}78%{transform:var(--N)}}
+@keyframes level{0%,43%{transform:scaleY(.6)}53%,91%{transform:scaleY(.44)}99%,100%{transform:scaleY(.6)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="caller">
+    <p class="name"><b>Orchard timer</b>caller</p>
+    <ol><li>80 L</li><li>700 L</li></ol>
+    <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#38430d">
+      <circle cx="50" cy="50" r="48" fill="#f4f7dc" stroke="none"/>
+      <circle cx="50" cy="50" r="40" stroke-width="8" pathLength="120" stroke-dasharray="1.6 8.4" stroke-dashoffset=".8"/>
+      <path d="M50 50V74M50 50V20" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="5" fill="#cf2a22" stroke="none"/>
+    </svg>
+  </div>
+
+  <article class="paper">
+    <p class="fn">draw(litres) <i>signed by both sides</i></p>
+    <section class="s1">
+      <div class="head"><h2>Requires</h2><p class="rule">0 &lt; litres ≤ level</p></div>
+      <div class="row go">0 &lt; 80 ≤ 300 <b>✓</b><span class="ticket">draw(80)</span></div>
+      <div class="row bad">0 &lt; 700 ≤ 220 <b>✕</b><span class="ticket">draw(700)</span><span class="stamp">Caller’s bug</span></div>
+      <p class="sig"><i>Orchard timer</i> If broken: caller’s bug</p>
+    </section>
+    <section>
+      <div class="head"><h2>Ensures</h2><p class="rule">level = old level − litres</p></div>
+      <div class="row back">220 = 300 − 80 <b>✓</b><span class="ticket">220 left</span></div>
+      <p class="sig"><i>Cistern</i> If broken: supplier’s bug</p>
+    </section>
+    <section>
+      <div class="head"><h2>Always</h2><p class="rule"><mark>0</mark> ≤ level ≤ <mark>500</mark></p></div>
+      <p class="sig"><i>Cistern</i> If broken: supplier’s bug</p>
+    </section>
+  </article>
+
+  <div class="cistern">
+    <p class="name"><b>Cistern</b>supplier</p>
+    <div class="water"></div>
+    <span class="mark lim" style="--l:100%">500</span>
+    <span class="mark" style="--l:60%">300</span>
+    <span class="mark" style="--l:44%">220</span>
+    <span class="mark lim" style="--l:0%">0</span>
+  </div>
+</main>
+</body>
+</html>

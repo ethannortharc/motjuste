@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamp, said slowly</title>
+<style id="core">
+.alphabet {
+  --alphabet-size: min(26cqi, 300px);             /* size of the big letters */
+  --alphabet-sound: clamp(52px, 8cqi, 92px);      /* diameter of a sound */
+  --alphabet-line: 64px;                          /* distance from sound to letter */
+  --alphabet-cell: 52px;                          /* height of a letter in the full set */
+  --alphabet-beat: 2s;                            /* how long each sound is held */
+  --alphabet-ink: #3f1233;                        /* letters and lines */
+  --alphabet-soft: #7d4c66;                       /* letters not in use */
+  --alphabet-ground: #f8d9de;                     /* background */
+  --alphabet-tile: #fff3f1;                       /* letter tiles */
+  --alphabet-accent: #cf3826;                     /* the letter being sounded */
+  container-type: inline-size;
+  display: grid;
+  gap: 48px;
+  margin: 0;
+  padding: clamp(20px, 5%, 64px);
+  background: var(--alphabet-ground);
+  color: var(--alphabet-ink);
+  font-family: Georgia, Gelasio, "Noto Serif", "Times New Roman", serif;
+}
+.alphabet ol { list-style: none; margin: 0; padding: 0; }
+
+/* the word: one tile per letter, one sound per tile */
+.alphabet__word { display: flex; gap: clamp(5px, 1cqi, 12px); }
+.alphabet__word li { flex: 1 1 auto; display: grid; }
+.alphabet__sound, .alphabet__letter, .alphabet__used {
+  position: relative;
+  background: var(--rest);
+  color: var(--text);
+}
+.alphabet__sound {
+  --rest: var(--alphabet-ground); --text: var(--alphabet-ink);
+  box-sizing: border-box;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--alphabet-sound);
+  height: var(--alphabet-sound);
+  margin-bottom: var(--alphabet-line);
+  border: 2px solid var(--alphabet-ink);
+  border-radius: 50%;
+  font-size: calc(var(--alphabet-sound) * .37);
+  line-height: 1;
+}
+.alphabet__sound::after {
+  content: ""; position: absolute; top: 100%; left: calc(50% - 1px);
+  width: 2px; height: calc(var(--alphabet-line) + 2px);
+  background: var(--alphabet-ink);
+}
+.alphabet__letter {
+  --rest: var(--alphabet-tile); --text: var(--alphabet-ink);
+  padding: 0 .1em .1em;
+  border-radius: 5px;
+  font-size: var(--alphabet-size);
+  line-height: 1.2;
+  text-align: center;
+}
+.alphabet__letter::before {
+  content: ""; position: absolute; top: -6px; left: calc(50% - 6px);
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--alphabet-ink);
+}
+
+/* the full set the word is drawn from */
+.alphabet__set {
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  gap: 4px;
+  color: var(--alphabet-soft);
+  font-size: 26px;
+  line-height: 1;
+}
+.alphabet__set li { display: grid; place-items: center; height: var(--alphabet-cell); border-radius: 5px; }
+.alphabet__used { --rest: var(--alphabet-ink); --text: var(--alphabet-tile); }
+@container (max-width: 700px) {
+  .alphabet__set { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+/* letter, sound and set light up together; --i is the place in the word (timed for 4 letters) */
+@media (prefers-reduced-motion: no-preference) {
+  .alphabet__sound, .alphabet__letter, .alphabet__used {
+    animation: alphabet-say calc(var(--alphabet-beat) * 4) calc((var(--i) - 4) * var(--alphabet-beat)) infinite;
+  }
+}
+@keyframes alphabet-say {
+  0%, 20%, 100% { background: var(--alphabet-accent); color: var(--alphabet-tile); }
+  25%, 95% { background: var(--rest); color: var(--text); }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px clamp(20px, 5vw, 96px) 40px;
+  background: #f8d9de;
+  color: #3f1233;
+  font-family: Georgia, Gelasio, "Noto Serif", "Times New Roman", serif;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+h1, header p { margin: 0; font-size: inherit; font-weight: 400; }
+header p { color: #7d4c66; }
+.alphabet {
+  --alphabet-size: min(27cqi, 37vh);
+  flex: 1;
+  align-content: space-between;
+  gap: 32px;
+  padding: 0;
+}
+@media (max-width: 740px) {
+  body { padding-block: 24px; }
+  header { font-size: 18px; }
+  .alphabet { --alphabet-line: 18vh; --alphabet-cell: 54px; }
+  .alphabet__letter { padding-block: .28em .4em; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Say it slowly, then say it fast.</h1>
+  <p>Four letters of twenty-six</p>
+</header>
+<!-- use:start -->
+<figure class="alphabet">
+  <ol class="alphabet__word" aria-label="lamp, letter by letter">
+    <li style="--i:0"><span class="alphabet__sound">/l/</span><span class="alphabet__letter">l</span></li>
+    <li style="--i:1"><span class="alphabet__sound">/æ/</span><span class="alphabet__letter">a</span></li>
+    <li style="--i:2"><span class="alphabet__sound">/m/</span><span class="alphabet__letter">m</span></li>
+    <li style="--i:3"><span class="alphabet__sound">/p/</span><span class="alphabet__letter">p</span></li>
+  </ol>
+  <ol class="alphabet__set" aria-label="All 26 letters">
+    <li class="alphabet__used" style="--i:1">a</li><li>b</li><li>c</li><li>d</li><li>e</li><li>f</li><li>g</li>
+    <li>h</li><li>i</li><li>j</li><li>k</li><li class="alphabet__used" style="--i:0">l</li>
+    <li class="alphabet__used" style="--i:2">m</li><li>n</li><li>o</li>
+    <li class="alphabet__used" style="--i:3">p</li><li>q</li><li>r</li><li>s</li><li>t</li><li>u</li>
+    <li>v</li><li>w</li><li>x</li><li>y</li><li>z</li>
+  </ol>
+</figure>
+<!-- use:end -->
+</body>
+</html>

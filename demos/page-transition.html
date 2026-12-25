@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hollin Kiln: shelf to teapot</title>
+<style id="core">
+/* Real navigations: put this on both pages of a site. Give the tile and the
+   large picture the same view-transition-name and the browser joins them. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root){animation-duration:200ms;animation-timing-function:ease-in-out}
+::view-transition-new(root){animation-duration:300ms;animation-timing-function:ease-in-out}
+
+/* The same move as a self-running preview */
+@property --pt-clock{syntax:"<number>";inherits:true;initial-value:0}
+.page-transition{
+  --pt-width:640px;         /* preview width, shrinks to fit its parent */
+  --pt-exit:200;            /* ms the old page takes to leave, 250 at most */
+  --pt-enter:300;           /* ms the new page takes to arrive, longer than the exit */
+  --pt-shift:8%;            /* sideways drift of both pages */
+  --pt-tile:.465;           /* shared picture: size in the grid / full size */
+  --pt-corner:100% 100%;    /* the point where tile and full picture meet */
+  --pt-loop:10s;            /* preview loop, 10x slower than real time */
+  --pt-paper:#f7f1e5;       /* old page */
+  --pt-deep:#2f4236;        /* new page */
+  --pt-ink:#2c2a26;         /* text */
+  --pt-clock:.4;            /* 0 = old page, 1 = new page, 2 = back again */
+  /* a size container has no width of its own, so it is set here */
+  container-type:inline-size;box-sizing:border-box;width:min(var(--pt-width),92vw);max-width:100%;
+  position:relative;overflow:hidden;border-radius:10px;
+  background:#fffdf8;color:var(--pt-ink);font-family:system-ui,sans-serif;line-height:1.25;
+  box-shadow:0 14px 30px -12px #2a213880;
+  animation:page-transition-clock var(--pt-loop) linear calc(var(--pt-loop)*-.22) infinite;
+}
+@keyframes page-transition-clock{0%,10%{--pt-clock:0}40%,60%{--pt-clock:1}90%,100%{--pt-clock:2}}
+.page-transition>*{
+  --pt-ratio:calc(var(--pt-enter)/var(--pt-exit));
+  --a:clamp(0,var(--pt-clock)*var(--pt-ratio),1);         /* old page out */
+  --b:clamp(0,var(--pt-clock),1);                         /* new page in */
+  --c:clamp(0,(var(--pt-clock) - 1)*var(--pt-ratio),1);   /* and back: out */
+  --d:clamp(0,var(--pt-clock) - 1,1);                     /* and back: in */
+  /* x*x*(3 - 2x) is an ease-in-out curve */
+  --pt-from:calc(1 - var(--a)*var(--a)*(3 - 2*var(--a)) + var(--d)*var(--d)*(3 - 2*var(--d)));
+  --pt-to:calc(var(--b)*var(--b)*(3 - 2*var(--b)) - var(--c)*var(--c)*(3 - 2*var(--c)));
+  --pt-grow:calc(var(--b)*var(--b)*(3 - 2*var(--b)) - var(--d)*var(--d)*(3 - 2*var(--d)));
+  /* the address changes at once, it never waits for the motion */
+  --pt-url:calc(clamp(0,var(--pt-clock)*999,1) - clamp(0,(var(--pt-clock) - 1)*999,1));
+  font-size:max(12px,3cqw);
+}
+.page-transition__bar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;height:max(28px,8cqw);padding:0 10px}
+.page-transition__bar::before{content:"";width:34px;height:8px;background:radial-gradient(circle at 4px,#c3b8d1 3.6px,#0000 4.2px) 0/13px}
+.page-transition__url{grid-area:1/2;padding:.15em .8em;border-radius:99px;background:#efeaf3;opacity:calc(1 - var(--pt-url))}
+.page-transition__url--to{opacity:var(--pt-url)}
+.page-transition__view{position:relative;aspect-ratio:4/3;overflow:hidden;background:#c9c1d8}
+.page-transition__page{position:absolute;inset:0;padding:11.67cqw 6cqw 0}
+.page-transition__page--from{background:var(--pt-paper);opacity:var(--pt-from);transform:translateX(calc((var(--pt-from) - 1)*var(--pt-shift)))}
+.page-transition__page--to{display:flex;flex-direction:column;align-items:start;gap:2cqw;padding:11.67cqw 4cqw 0 68cqw;background:var(--pt-deep);color:var(--pt-paper);opacity:var(--pt-to);transform:translateX(calc((1 - var(--pt-to))*var(--pt-shift)))}
+.page-transition__page svg{display:block;width:100%}
+.page-transition__keep{position:absolute;inset:0 6cqw auto;height:11.67cqw;display:flex;align-items:center;justify-content:space-between;color:color-mix(in srgb,var(--pt-paper) clamp(0%,(var(--pt-to) - .5)*1000%,100%),var(--pt-ink))}
+.page-transition__title{font:600 max(12px,5.6cqw)/1.05 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.page-transition__button{margin-top:1cqw;padding:.5em .75em;border-radius:99px;background:var(--pt-paper);color:var(--pt-deep);white-space:nowrap}
+.page-transition__shared{position:absolute;left:6cqw;top:11.67cqw;width:57.33cqw;aspect-ratio:1;transform-origin:var(--pt-corner);transform:scale(calc(var(--pt-tile) + (1 - var(--pt-tile))*var(--pt-grow)))}
+.page-transition__defs{position:absolute;width:0;height:0}
+@container (max-width:240px){.page-transition__button{display:none}}
+@media (prefers-reduced-motion:reduce){.page-transition{animation:none}}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(#beb5d1,#a69bbf);color:#2a2138;font:14px/1.3 system-ui,sans-serif}
+main{width:min(100% - 40px,146vh,1500px);display:grid;gap:26px;padding:20px 0}
+header{display:flex;justify-content:space-between;align-items:baseline}
+h1{margin:0;font:500 30px/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em}
+header p{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.film{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:28px;align-items:end}
+figure{margin:0;min-width:0}
+figcaption{display:flex;align-items:center;justify-content:center;gap:4px;height:28px;margin-top:12px}
+.film .page-transition{width:100%}
+.was .page-transition{--pt-clock:.267;animation:none}
+.done .page-transition{--pt-clock:1;animation:none}
+.now .page-transition{box-shadow:0 30px 50px -18px #2a2138b0}
+.film .page-transition__view::after{content:"";position:absolute;left:45.5cqw;top:51.2cqw;width:9cqw;aspect-ratio:1;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#fff6;opacity:var(--pt-from);transform:scale(calc(2 - var(--pt-from)))}
+label{position:relative;padding:5px 13px;border-radius:99px;cursor:pointer}
+label:hover{background:#2a21381f}
+label:has(:checked){background:#2a2138;color:#f7f1e5}
+label:has(:focus-visible){outline:2px solid #2a2138;outline-offset:2px}
+input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+
+.time{--row:52px;position:relative;display:grid;gap:8px;padding-bottom:24px}
+.time p{display:grid;grid-template-columns:1fr 2fr;align-items:center;margin:0;height:var(--row);position:relative}
+.time p.load{height:20px}
+.load i{height:10px;margin:0 6% 0 22%;border-radius:9px;background:#8d4a35}
+.load span{padding-left:10px}
+.time p>b{padding-right:14px;text-align:right;font-weight:600}
+.time small{display:block;font-size:12px;font-weight:400}
+.time svg{width:100%;height:var(--row);border-radius:5px;background:#cdc5dc;fill:#2f4236}
+.time .out svg{width:66.667%;fill:#f7f1e5;transform:scaleX(-1)}
+.axis{position:absolute;inset:26px 0 0 33.333%;display:grid;grid-template-columns:repeat(3,1fr);font-size:12px}
+.axis span{display:flex;align-items:end;justify-content:space-between;padding:0 6px;border-left:1px solid #2a213866}
+.axis span:last-child{border-right:1px solid #2a213866}
+.axis em{font-style:normal}
+.head{position:absolute;top:24px;bottom:22px;left:60%;width:2px;margin-left:-1px;background:#c2452a}
+.head::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;background:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .head{animation:head 10s linear -2.2s infinite}
+  :root:has(#real:checked) .now .page-transition{--pt-loop:3s;animation-name:clock-real}
+  :root:has(#real:checked) .head{animation:head-real 3s linear -.66s infinite}
+}
+@media (prefers-reduced-motion:reduce){.now figcaption label{display:none}}
+@keyframes head{0%,10%{left:33.333%}40%,60%{left:100%}60.01%{left:33.333%}90%,100%{left:100%}}
+@keyframes clock-real{0%,40%{--pt-clock:0}50%,90%{--pt-clock:1}100%{--pt-clock:2}}
+@keyframes head-real{0%,40%{left:33.333%}50%,90%{left:100%}90.01%{left:33.333%}100%{left:100%}}
+@media (max-width:720px){
+  main{width:calc(100% - 32px);gap:14px;padding:12px 0}
+  header p{display:none}
+  h1{font-size:23px}
+  .film{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .now{order:-1;grid-column:1/-1}
+  figcaption{margin-top:8px}
+  .was figcaption,.done figcaption{height:18px;margin-top:6px}
+  .time{--row:36px;gap:6px}
+  .load span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>From shelf to teapot in 300 ms</h1><p>/shop → /shop/moss-teapot</p></header>
+<div class="film">
+<figure class="was">
+<div class="page-transition" aria-hidden="true">
+  <div class="page-transition__bar"><span class="page-transition__url">/shop</span><span class="page-transition__url page-transition__url--to">/shop/moss-teapot</span></div>
+  <div class="page-transition__view">
+    <div class="page-transition__page page-transition__page--from"><svg viewBox="0 0 198 129"><use href="#pt-shelf"/></svg></div>
+    <div class="page-transition__page page-transition__page--to"><b class="page-transition__title">Moss teapot</b><span>Holds 900 ml</span><span>$84</span><span class="page-transition__button">Add to bag</span></div>
+    <div class="page-transition__keep"><b>Hollin Kiln</b><span>Bag 0</span></div>
+    <svg class="page-transition__shared" viewBox="0 0 60 60"><use href="#pt-teapot"/></svg>
+  </div>
+</div>
+<figcaption>80 ms</figcaption>
+</figure>
+<figure class="now">
+<!-- use:start -->
+<div class="page-transition">
+  <div class="page-transition__bar"><span class="page-transition__url">/shop</span><span class="page-transition__url page-transition__url--to">/shop/moss-teapot</span></div>
+  <div class="page-transition__view">
+    <div class="page-transition__page page-transition__page--from"><svg viewBox="0 0 198 129" aria-hidden="true"><use href="#pt-shelf"/></svg></div>
+    <div class="page-transition__page page-transition__page--to"><b class="page-transition__title">Moss teapot</b><span>Holds 900 ml</span><span>$84</span><span class="page-transition__button">Add to bag</span></div>
+    <div class="page-transition__keep"><b>Hollin Kiln</b><span>Bag 0</span></div>
+    <svg class="page-transition__shared" viewBox="0 0 60 60" aria-hidden="true"><use href="#pt-teapot"/></svg>
+  </div>
+  <svg class="page-transition__defs" aria-hidden="true"><defs>
+    <g id="pt-teapot">
+      <rect width="60" height="60" rx="3" fill="#d3d8b6"/><ellipse cx="30" cy="48.6" rx="18" ry="2" fill="#b0b78f"/>
+      <path d="M18 29C17 5 43 5 42 29" fill="none" stroke="#8a5a3a" stroke-width="2"/>
+      <path d="M42 39C49 38 48 30 53.5 26.5L50 24.3C45 26 44 30 40 31Z" fill="#4b6340"/>
+      <path d="M13 36C13 27 21 23.5 30 23.5S47 27 47 36C47 44 40 48.5 30 48.5S13 44 13 36Z" fill="#b98a63"/>
+      <path d="M13 36C13 27 21 23.5 30 23.5S47 27 47 36C47 38.5 46.3 40.5 45 42C42 40 40 44 36 43S29 41 25 43.5S18 41 15.2 42.2C13.8 40.4 13 38.4 13 36Z" fill="#5f7a50"/>
+      <ellipse cx="30" cy="24" rx="9" ry="2.2" fill="#4b6340"/><circle cx="30" cy="20.6" r="2.3" fill="#4b6340"/>
+      <path d="M18 33C19 29.5 22 27.8 25 27.4" fill="none" stroke="#9bb084" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <g id="pt-shelf" fill="none" stroke-linecap="round">
+      <rect width="60" height="60" rx="3" fill="#e9cfba"/><path d="M26 12h8v10c0 5 10 8 10 18 0 6-5 9-14 9s-14-3-14-9c0-10 10-13 10-18z" fill="#b4593c"/>
+      <g transform="translate(69)"><rect width="60" height="60" rx="3" fill="#dcd5e8"/><path d="M11 27h38c0 12-8 18-14 19v3H25v-3c-6-1-14-7-14-19z" fill="#6f6488"/></g>
+      <g transform="translate(138)"><rect width="60" height="60" rx="3" fill="#eedfb2"/><path d="M40 26c10-2 10 14 0 13" stroke="#c08c32" stroke-width="3"/><path d="M17 19h24v21c0 6-4 9-12 9s-12-3-12-9z" fill="#c08c32"/></g>
+      <g transform="translate(0 69)"><rect width="60" height="60" rx="3" fill="#cddcdc"/><path d="M39 21c12-3 12 15 4 17" stroke="#4f7580" stroke-width="3"/><path d="M18 13h20l-2 10c6 4 8 8 8 14 0 8-5 12-14 12s-14-4-14-12c0-7 3-10 7-14z" fill="#4f7580"/></g>
+      <g transform="translate(138 69)"><rect width="60" height="60" rx="3" fill="#ead4ce"/><path d="M13 46h34M13 38.5h34M13 31h34" stroke="#a2554b" stroke-width="5"/></g>
+    </g>
+  </defs></svg>
+</div>
+<!-- use:end -->
+<figcaption><label><input type="radio" name="pace" checked>10× slower</label><label><input type="radio" name="pace" id="real">Real time</label></figcaption>
+</figure>
+<figure class="done">
+<div class="page-transition" aria-hidden="true">
+  <div class="page-transition__bar"><span class="page-transition__url">/shop</span><span class="page-transition__url page-transition__url--to">/shop/moss-teapot</span></div>
+  <div class="page-transition__view">
+    <div class="page-transition__page page-transition__page--to"><b class="page-transition__title">Moss teapot</b><span>Holds 900 ml</span><span>$84</span><span class="page-transition__button">Add to bag</span></div>
+    <div class="page-transition__keep"><b>Hollin Kiln</b><span>Bag 0</span></div>
+    <svg class="page-transition__shared" viewBox="0 0 60 60"><use href="#pt-teapot"/></svg>
+  </div>
+</div>
+<figcaption>300 ms</figcaption>
+</figure>
+</div>
+<section class="time" aria-label="Timing">
+  <div class="axis"><span>0 tap</span><span>100</span><span>200<em>300 ms</em></span></div>
+  <p class="load"><i></i><span>Teapot photo, ready before the tap</span></p>
+  <p class="out"><b>Exit 200 ms<small>ease-in-out</small></b><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="ease" d="M0 100C42 100 58 0 100 0V100Z"/></svg></p>
+  <p><b>Enter 300 ms<small>ease-in-out</small></b><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><use href="#ease"/></svg></p>
+  <div class="head"></div>
+</section>
+</main>
+</body>
+</html>

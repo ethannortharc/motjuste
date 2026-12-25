@@ -1,0 +1,68 @@
+---
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "../styles/site.css";
+import Finder from "./Finder.astro";
+import { GROUPS } from "../lib/groups";
+import { GUIDE, LANGS, REPO, href, say, type Lang } from "../lib/i18n";
+interface Props { lang: Lang; path: string; title?: string; description: string; group?: string; noindex?: boolean; count?: string; over?: string }
+const { lang, path, title, description, group, noindex, count, over } = Astro.props;
+const t = say(lang);
+const full = title ? `${title} | ${t("准词", "MotJuste")}` : t("准词：每个词，直接看效果", "MotJuste: see what each word looks like");
+const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"} data-lang={lang} data-page={count} data-over={over}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={url(lang)} />
+        <link rel="alternate" hreflang="en" href={url("en")} />
+        <link rel="alternate" hreflang="zh-CN" href={url("zh")} />
+        <link rel="alternate" hreflang="x-default" href={url("en")} />
+      </Fragment>
+    )}
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url(lang)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)" />
+    {path === "/" && lang === "en" && <meta name="google-site-verification" content="qCsThC-colOow5-l5igbKZsBSOM4bpyS_mFjeIWK1L8" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t("跳到正文", "Skip to content")}</a>
+    <header class="bar">
+      <a class="bar__home" href={href(lang)}>{t("准词", "MotJuste")}</a>
+      <nav class="bar__nav" aria-label={t("分类", "Groups")}>
+        {GROUPS.map((g) => <a href={href(lang, `/${g.id}/`)} aria-current={group === g.id ? "true" : undefined}>{g.name[lang]}</a>)}
+      </nav>
+      <button class="bar__find" type="button" data-find>{t("找一个词", "Find a word")}<kbd>/</kbd></button>
+      <div class="bar__more">
+        <a class="gh" href={REPO}>GitHub</a>
+        <nav class="lang" aria-label={t("语言", "Language")}>
+          {LANGS.map((l) => <a href={href(l, noindex ? "/" : path)} hreflang={l === "zh" ? "zh-CN" : "en"} lang={l === "zh" ? "zh-CN" : "en"} aria-label={l === "zh" ? "中文" : "English"} aria-current={l === lang ? "true" : undefined}>{l === "zh" ? "中" : "EN"}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <span>© 2026 Ethan H.B. Zhou</span>
+      <a href={href(lang, "/about/")}>{t("关于和来源", "About and sources")}</a>
+      <a href={GUIDE(lang)}>{t("到 GitHub 补词、改词", "Add or correct a word on GitHub")}</a>
+      <a href="https://ethanhbzhou.com">ethanhbzhou.com</a>
+    </footer>
+    <Finder lang={lang} />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

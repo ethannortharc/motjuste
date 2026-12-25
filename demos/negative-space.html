@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Quiet Between Oaks</title>
+<style id="core">
+.negative-space {
+  --ground: #f7dcd4;      /* the empty colour: page and hidden picture */
+  --figure: #4d0f26;      /* the printed colour: the shapes you draw */
+  --soften: 3px;          /* rounds the tips of the hidden picture */
+  --grain: 4px;           /* weight of the fine cuts in the figure */
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--ground);
+}
+
+/* Swap the two colours */
+.negative-space--invert {
+  --ground: #4d0f26;
+  --figure: #f7dcd4;
+}
+
+/* Everything printed. One flat fill, never an outline. */
+.negative-space__figure {
+  fill: var(--figure);
+  stroke: none;
+}
+
+/* Inside the mask: white keeps the figure, black removes it.
+   The hidden picture is a real hole, so the ground shows through. */
+.negative-space__keep { fill: #fff; }
+
+.negative-space__void {
+  fill: #000;
+  stroke: #000;
+  stroke-width: var(--soften);
+  stroke-linejoin: round;
+}
+
+.negative-space__grain {
+  fill: none;
+  stroke: #000;
+  stroke-width: var(--grain);
+  stroke-linecap: round;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.board {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: #f7dcd4;
+}
+.drift {
+  position: absolute;
+  inset: 0;
+  fill: #4d0f26;
+}
+.drift__fallen { fill: #f7dcd4; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="negative-space" viewBox="0 0 1280 800" role="img" aria-label="Two old trees; the gap between them is a standing stag">
+  <defs>
+    <path id="ns-leaf" d="M0 0Q15-15 36 0Q15 15 0 0z"/>
+    <g id="ns-antler">
+      <path d="M-14 4C-26-34-96-44-106-156C-82-60-10-56 6 2z"/>
+      <path d="M-44-44Q-28-66-32-108Q-14-70-18-34z"/>
+      <path d="M-74-80Q-58-106-66-152Q-44-110-50-60z"/>
+      <path d="M-84-82Q-112-88-130-116Q-108-106-96-110z"/>
+    </g>
+    <mask id="ns-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800">
+      <rect class="negative-space__keep" width="1280" height="800"/>
+      <!-- the hidden picture -->
+      <g class="negative-space__void" transform="translate(40 20)">
+        <path d="M418 306C417 298 422 293 430 290C450 284 468 274 482 262C494 251 514 246 530 256C546 248 570 242 592 248C582 266 564 280 546 282C556 320 574 380 618 398C650 410 700 402 745 404C785 406 808 424 812 446C826 454 830 470 826 490C818 486 813 480 811 474C812 505 796 528 792 550C792 565 806 572 806 590C804 615 797 640 796 660C795 680 800 690 800 700H768C768 690 777 682 777 664C777 640 782 620 780 602C778 588 768 576 760 562C756 574 754 584 752 598C748 620 740 640 738 662C737 680 741 690 741 700H709C709 690 718 682 718 664C719 640 727 620 726 600C724 575 704 545 692 512C660 526 620 532 590 530C588 560 578 590 577 612C576 640 573 655 574 672C574 684 579 692 579 700H547C547 692 553 684 553 672C554 650 551 635 551 612C551 595 548 575 543 560C534 575 524 592 523 612C522 640 517 655 517 672C517 684 522 692 522 700H490C490 692 496 684 496 672C498 650 497 635 498 612C498 590 498 570 496 550C492 520 480 495 482 455C484 410 502 375 498 330C480 326 455 332 436 328C424 326 418 316 418 306z"/>
+        <g transform="translate(510 256) rotate(6)">
+          <use href="#ns-antler" transform="scale(1.15 1)"/>
+          <use href="#ns-antler" transform="scale(-1.15 1)"/>
+          <path d="M-10 0Q-48 0-88-28Q-48-20-20-26z"/>
+        </g>
+      </g>
+      <!-- bark and leaves -->
+      <path class="negative-space__grain" d="M372 700C392 600 368 510 382 425M424 690C444 610 428 540 436 470S430 400 416 376M480 700C488 660 478 610 484 572M940 705C905 620 940 520 915 440C895 385 840 350 790 330C745 312 722 280 714 240M985 690C950 610 985 520 960 430C940 370 890 330 840 305M676 326C690 351 720 368 752 376"/>
+      <g class="negative-space__void">
+        <use href="#ns-leaf" transform="translate(180 200) rotate(-50)"/>
+        <use href="#ns-leaf" transform="translate(262 128) rotate(-20)"/>
+        <use href="#ns-leaf" transform="translate(196 300) rotate(-100)"/>
+        <use href="#ns-leaf" transform="translate(290 236) rotate(-65)"/>
+        <use href="#ns-leaf" transform="translate(290 350) rotate(-130)"/>
+        <use href="#ns-leaf" transform="translate(820 104) rotate(20)"/>
+        <use href="#ns-leaf" transform="translate(934 164) rotate(-140)"/>
+        <use href="#ns-leaf" transform="translate(1020 212) rotate(50)"/>
+        <use href="#ns-leaf" transform="translate(920 270) rotate(-70)"/>
+        <use href="#ns-leaf" transform="translate(1040 340) rotate(-55)"/>
+      </g>
+    </mask>
+  </defs>
+  <!-- the printed picture -->
+  <g class="negative-space__figure" mask="url(#ns-cut)">
+    <path d="M250 770C310 745 338 700 340 620C342 540 345 480 330 400A60 60 0 0 1 236 392A70 70 0 0 1 150 310A68 68 0 0 1 128 196A78 78 0 0 1 214 98A84 84 0 0 1 352 56A110 110 0 0 1 500 54A60 60 0 0 1 565 122L620 200V770z"/>
+    <path d="M565 122A60 60 0 0 1 634 54A110 110 0 0 1 786 54A84 84 0 0 1 924 92A78 78 0 0 1 1040 158A78 78 0 0 1 1120 262A68 68 0 0 1 1092 372A60 60 0 0 1 992 408C985 500 1010 560 1005 630C1008 700 1040 745 1100 770H520V200z"/>
+    <path d="M348 610C290 560 200 520 168 350H196C222 480 290 520 348 535z"/>
+    <path d="M222 482C190 478 162 458 138 424C166 446 192 448 208 444z"/>
+    <path d="M1000 580C1062 536 1124 480 1114 340H1088C1092 450 1050 490 990 508z"/>
+    <path d="M1078 506C1112 506 1142 486 1160 450C1138 472 1112 478 1094 474z"/>
+    <path d="M0 756Q640 700 1280 756V800H0z"/>
+  </g>
+</svg>
+<!-- use:end -->
+<svg class="drift" viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+  <use href="#ns-leaf" transform="translate(138 424) rotate(-125)"/>
+  <use href="#ns-leaf" transform="translate(1160 450) rotate(-60)"/>
+  <use href="#ns-leaf" transform="translate(74 548) rotate(35)"/>
+  <use href="#ns-leaf" transform="translate(176 640) rotate(-28)"/>
+  <use href="#ns-leaf" transform="translate(1190 566) rotate(118)"/>
+  <use href="#ns-leaf" transform="translate(1104 664) rotate(16)"/>
+  <g class="drift__fallen">
+    <use href="#ns-leaf" transform="translate(120 776) rotate(-8)"/>
+    <use href="#ns-leaf" transform="translate(1150 778) rotate(-172)"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>

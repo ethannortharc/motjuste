@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is the cheese ready?</title>
+<style id="scene">
+:root{
+  --ink:#1c2a33;--stone:#cfdade;--sheet:#f3f6f6;--wax:#8c231f;--cream:#ffeadb;--cheese:#f7c632;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--ink);background:var(--wax)}
+main{display:grid;grid-template-columns:27fr 37fr 36fr;min-height:100vh}
+section{position:relative;display:flex;flex-direction:column;padding:36px 0 0 34px;min-width:0}
+section::after{content:"";position:absolute;top:42px;right:-17px;width:18px;height:36px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+.ask{background:var(--stone);z-index:3;padding-right:24px}
+.write{background:var(--sheet);z-index:2}
+.run{background:var(--wax);color:var(--cream);padding-left:44px}
+.run::after{display:none}
+h2{font-size:34px;line-height:44px;height:54px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+code{font-family:var(--mono);white-space:pre}
+
+/* prompt */
+.eg{list-style:none;border-top:1px solid #8fa2aa}
+.eg li{padding:9px 0 10px;border-bottom:1px solid #8fa2aa;font-size:16px;line-height:22px}
+.eg code{display:block;font-size:13px;line-height:19px;color:#3d505a}
+.q{font-size:25px;line-height:1.26;font-weight:600;padding-top:18px}
+
+/* code and its values share one row rhythm */
+.band{height:44px;font:14px/22px var(--mono);color:#566770;white-space:nowrap}
+.run .band{color:#f0bba6}
+.r{height:78px}
+.r small{display:block;font:14px/20px var(--mono);color:#5a6b74}
+.r div{display:flex;align-items:center;height:30px}
+.r code{font-size:20px;line-height:30px;font-weight:600;padding:0 6px;margin-left:-6px;border-radius:3px;animation:line 10s linear infinite}
+.r i{flex:1;position:relative;height:2px;margin-left:8px;background:#a9b7bd}
+.r i::after{content:"";position:absolute;top:-5px;left:0;width:12px;height:12px;border-radius:50%;background:var(--wax);opacity:0;animation:pass 10s linear infinite}
+.v{position:relative;height:78px;padding-top:20px;font:600 27px/30px var(--mono);white-space:nowrap;animation:value 10s linear infinite}
+.v::before{content:"";position:absolute;left:-44px;top:34px;width:34px;height:2px;background:#d98a72}
+.v small{display:inline-block;width:72px;font-size:16px;font-weight:400;color:#f0bba6}
+.r:nth-of-type(2) code,.r:nth-of-type(2) i::after,.v:nth-of-type(2){animation-delay:2s}
+.r:nth-of-type(3) code,.r:nth-of-type(3) i::after,.v:nth-of-type(3){animation-delay:4s}
+.r:nth-of-type(4) code,.r:nth-of-type(4) i::after{animation-delay:6s}
+
+/* three wheels: asked, not guessed, computed */
+.out{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px 0}
+.write .out{margin-left:-34px}
+.run .out{margin:78px 0 0 -44px}
+.run .out::before{content:"";position:absolute;left:0;top:-44px;width:50%;height:calc(50% + 44px);border:solid var(--cheese);border-width:3px 3px 0 0}
+.wheel{position:relative;display:block;border-radius:50%;height:auto}
+.wheel text{font-family:var(--mono);font-weight:700;text-anchor:middle;fill:var(--ink)}
+.raw{--w:#eef1ea;--e:#aebcc0;--h:#d3dcd9;width:176px}
+.ripe{--w:var(--cheese);--e:#ffe594;--h:#dca11c;width:300px;animation:ring 10s ease-out infinite}
+.none{width:210px;height:210px;border:3px dashed #93a4ac;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;line-height:1.25;color:#4c5e68}
+
+@keyframes line{0%{background:transparent}2%,17%{background:#fbdf86}20%,100%{background:transparent}}
+@keyframes pass{0%,3%{left:0;opacity:0}5%{left:0;opacity:1}15%{left:calc(100% - 12px);opacity:1}17%,100%{left:calc(100% - 12px);opacity:0}}
+@keyframes value{0%,13%{color:var(--cream)}16%,26%{color:var(--cheese)}31%,100%{color:var(--cream)}}
+@keyframes ring{0%,76%{box-shadow:0 0 0 0 rgba(247,198,50,.75)}92%,100%{box-shadow:0 0 0 24px rgba(247,198,50,0)}}
+
+@media (max-width:1179px){
+  main{display:block}
+  section{padding:22px 20px 20px}
+  section::after{top:auto;right:auto;bottom:-13px;left:26px;width:30px;height:14px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  h2{font-size:26px;line-height:32px;height:40px}
+  .ask{display:grid;grid-template-columns:1fr 92px;column-gap:14px}
+  .ask h2,.eg{grid-column:1/3}
+  .q{font-size:20px;padding-top:14px}
+  .ask .out{padding:14px 0 0}
+  .raw{width:92px}
+  .band{height:32px;font-size:13px}
+  .r{height:54px}
+  .r small{font-size:13px;line-height:18px}
+  .r div{height:26px}
+  .r code{font-size:16px;line-height:26px}
+  .r i,.v::before,.run .out::before{display:none}
+  .write .out{margin:0;padding:6px 0 0;justify-content:flex-start}
+  .none{width:auto;height:auto;border-width:2px;border-radius:40px;padding:6px 18px;font-size:17px}
+  .none br{display:none}
+  .v{height:36px;padding:0;font-size:21px}
+  .run .out{margin:0;padding:18px 0 12px}
+  .ripe{width:230px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="w" viewBox="0 0 300 300">
+    <circle cx="150" cy="150" r="144" fill="var(--w)" stroke="var(--e)" stroke-width="10"/>
+    <g fill="var(--h)">
+      <circle cx="58" cy="112" r="15"/><circle cx="245" cy="122" r="18"/><circle cx="112" cy="42" r="11"/>
+      <circle cx="196" cy="40" r="7"/><circle cx="150" cy="262" r="15"/><circle cx="92" cy="248" r="8"/><circle cx="212" cy="248" r="11"/>
+    </g>
+  </symbol>
+</svg>
+<main>
+  <section class="ask">
+    <h2>Prompt</h2>
+    <ul class="eg">
+      <li>One week before 3 May 2021?
+        <code>day = date(2021, 5, 3)
+print(day - timedelta(days=7))</code></li>
+      <li>Nine days after 1 June 2022?
+        <code>day = date(2022, 6, 1)
+print(day + timedelta(days=9))</code></li>
+    </ul>
+    <p class="q">A cheese enters the cellar on 20 January 2024 and ripens for 45 days. When is it ready?</p>
+    <div class="out">
+      <svg class="wheel raw" viewBox="0 0 300 300" aria-hidden="true"><use href="#w"/><text x="150" y="204" font-size="150">?</text></svg>
+    </div>
+  </section>
+
+  <section class="write">
+    <h2>The model writes code</h2>
+    <p class="band">from datetime import date, timedelta</p>
+    <article class="r"><small># enters the cellar</small><div><code>start = date(2024, 1, 20)</code><i></i></div></article>
+    <article class="r"><small># ripens for 45 days</small><div><code>wait = timedelta(days=45)</code><i></i></div></article>
+    <article class="r"><small># ready when the wait ends</small><div><code>ready = start + wait</code><i></i></div></article>
+    <article class="r"><small># say it as day and month</small><div><code>print(ready.strftime("%d %B"))</code><i></i></div></article>
+    <div class="out"><p class="none">The model<br> names no date</p></div>
+  </section>
+
+  <section class="run">
+    <h2>Python runs it</h2>
+    <p class="band">exec(model_code)</p>
+    <article class="v"><small>start</small>2024-01-20</article>
+    <article class="v"><small>wait</small>45 days</article>
+    <article class="v"><small>ready</small>2024-03-05</article>
+    <div class="out">
+      <svg class="wheel ripe" viewBox="0 0 300 300" role="img" aria-label="Printed answer: 05 March"><use href="#w"/><text x="150" y="136" font-size="92">05</text><text x="150" y="222" font-size="50">March</text></svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

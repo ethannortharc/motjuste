@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight pears, one jug</title>
+<style id="scene">
+:root{--ink:#17303a;--bg:#bfd6dd;--tray:#dce9eb;--ripe:#f8cb3c;--green:#5f9348;--juice:#f3a20c;--glass:#f1f7f6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh}
+.tall{display:none;width:100%;max-width:520px;height:auto;margin:0 auto}
+text{fill:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:600}
+.mid{text-anchor:middle}
+.code text{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:700}
+.code tspan{font-weight:400}
+.wide .code{font-size:30px}
+.wide .count{font-size:27px}
+.tall .code,.tall .count{font-size:14px}
+.tray{fill:var(--tray)}
+.lane{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:3}
+.flow{fill:none;stroke:var(--juice);stroke-width:7}
+.gate{fill:var(--ink)}
+.wall{fill:none;stroke:var(--ink)}
+.ripe{fill:var(--ripe)}
+.green{fill:var(--green)}
+.drop{fill:var(--juice)}
+.line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bead{fill:none;stroke:#fff6cf;stroke-width:11;stroke-linecap:round;stroke-dasharray:.1 200;opacity:0}
+.tall .lane{stroke-width:2}
+.tall .flow{stroke-width:5}
+.tall .bead{stroke-width:7}
+
+/* a = where the group starts, b = where it arrives, base transform = resting picture */
+.wide .m1{--a:translate(110px,0px);--b:translate(590px,0px);transform:translate(360px,0px)}
+.wide .m2{--a:translate(110px,0px);--b:translate(275px,0px);transform:translate(275px,0px)}
+.wide .m3{--a:translate(590px,0px);--b:translate(725px,0px);transform:translate(645px,0px)}
+.tall .m1{--a:translate(0px,70px);--b:translate(0px,340px);transform:translate(0px,195px)}
+.tall .m2{--a:translate(0px,70px);--b:translate(0px,143px);transform:translate(0px,143px)}
+.tall .m3{--a:translate(0px,340px);--b:translate(0px,430px);transform:translate(0px,378px)}
+.m1{animation:pass 12s linear infinite}
+.m2{animation:stop 12s linear infinite}
+.m3{animation:pressed 12s linear infinite}
+.b1{animation:gather 12s linear infinite}
+.b2{animation:pour 12s linear infinite}
+@keyframes pass{0%{transform:var(--a)}50%,100%{transform:var(--b)}}
+@keyframes stop{0%{transform:var(--a);opacity:1}17%,90%{transform:var(--b);opacity:1}98%,100%{transform:var(--b);opacity:0}}
+@keyframes pressed{0%,50%{transform:var(--a)}65%,100%{transform:var(--b)}}
+@keyframes gather{0%,65%{stroke-dashoffset:0;opacity:0}66%{opacity:1}84%{stroke-dashoffset:-100;opacity:1}85%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes pour{0%,83%{stroke-dashoffset:0;opacity:0}84%{stroke-dashoffset:0;opacity:1}93%{stroke-dashoffset:-96;opacity:1}94%,100%{stroke-dashoffset:-96;opacity:0}}
+@media (max-width:700px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.m1,.m2,.m3,.b1,.b2{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="p">
+<path stroke="#17303a" stroke-width="2.6" d="M0-24C7-24 9-17 10-9C12-1 20 3 20 13C20 23 11 28 0 28C-11 28-20 23-20 13C-20 3-12-1-10-9C-9-17-7-24 0-24Z"/>
+<path class="line" d="M0-24Q0-30 5-32"/>
+<path d="M-12 14Q-12 7-7 3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<path id="d" d="M0-14C5-6 9-1 9 5A9 9 0 0 1-9 5C-9-1-5-6 0-14Z"/>
+<path id="gi" d="M-18-28V26H18V-28" fill="#f1f7f6"/>
+<path id="go" class="line" d="M-18-28V26H18V-28"/>
+<g id="g1"><use href="#gi"/><path d="M0 26v-35" stroke="#f3a20c" stroke-width="36"/><use href="#go"/><text class="mid" y="20" font-size="18">80</text></g>
+<g id="g2"><use href="#gi"/><path d="M0 26v-26" stroke="#f3a20c" stroke-width="36"/><use href="#go"/><text class="mid" y="20" font-size="18">60</text></g>
+<g id="g3"><use href="#gi"/><path d="M0 26v-40" stroke="#f3a20c" stroke-width="36"/><use href="#go"/><text class="mid" y="20" font-size="18">90</text></g>
+<g id="g4"><use href="#gi"/><path d="M0 26v-31" stroke="#f3a20c" stroke-width="36"/><use href="#go"/><text class="mid" y="20" font-size="18">70</text></g>
+<g id="g5"><use href="#gi"/><path d="M0 26v-44" stroke="#f3a20c" stroke-width="36"/><use href="#go"/><text class="mid" y="20" font-size="18">100</text></g>
+<path id="jb" d="M-114-4L-92 24C-92 120-112 150-112 220V290Q-112 320-82 320H82Q112 320 112 290V220C112 150 92 120 92-4"/>
+<clipPath id="jc"><use href="#jb"/></clipPath>
+<g id="jug">
+<path d="M95 44H122Q150 44 150 78V166Q150 204 113 208" fill="none" stroke="#17303a" stroke-width="15" stroke-linecap="round"/>
+<use href="#jb" fill="#f1f7f6"/>
+<rect x="-120" y="105" width="240" height="220" fill="#f3a20c" clip-path="url(#jc)"/>
+<use href="#jb" fill="none" stroke="#17303a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="mid" y="232" font-size="84" style="font-weight:700">400</text>
+<text class="mid" y="276" font-size="34">ml</text>
+</g>
+
+<g id="R"><use href="#p" transform="translate(0 152)"/><use href="#p" transform="translate(0 296)scale(.86)"/><use href="#p" transform="translate(0 368)scale(1.06)"/><use href="#p" transform="translate(0 512)scale(.93)"/><use href="#p" transform="translate(0 656)scale(1.12)"/></g>
+<g id="U"><use href="#p" transform="translate(0 224)scale(.9)"/><use href="#p" transform="translate(0 440)"/><use href="#p" transform="translate(0 584)scale(.86)"/></g>
+<g id="r"><use href="#p" transform="translate(0 152)scale(.45)"/><use href="#p" transform="translate(0 296)scale(.4)"/><use href="#p" transform="translate(0 368)scale(.47)"/><use href="#p" transform="translate(0 512)scale(.42)"/><use href="#p" transform="translate(0 656)scale(.5)"/></g>
+<g id="u"><use href="#p" transform="translate(0 224)scale(.42)"/><use href="#p" transform="translate(0 440)scale(.45)"/><use href="#p" transform="translate(0 584)scale(.4)"/></g>
+<g id="D"><use href="#d" y="152"/><use href="#d" y="296"/><use href="#d" y="368"/><use href="#d" y="512"/><use href="#d" y="656"/></g>
+<g id="C"><path pathLength="100" d="M725 152H836C895 152 880 320 946 320"/><path pathLength="100" d="M725 296H836C895 296 880 320 946 320"/><path pathLength="100" d="M725 368H836C895 368 880 320 946 320"/><path pathLength="100" d="M725 512H836C895 512 880 320 946 320"/><path pathLength="100" d="M725 656H836C895 656 880 320 946 320"/></g>
+
+<g id="R2"><use href="#p" transform="translate(140)scale(.62)"/><use href="#p" transform="translate(204)scale(.54)"/><use href="#p" transform="translate(236)scale(.65)"/><use href="#p" transform="translate(300)scale(.58)"/><use href="#p" transform="translate(364)scale(.68)"/></g>
+<g id="U2"><use href="#p" transform="translate(172)scale(.56)"/><use href="#p" transform="translate(268)scale(.62)"/><use href="#p" transform="translate(332)scale(.54)"/></g>
+<g id="r2"><use href="#p" transform="translate(140)scale(.32)"/><use href="#p" transform="translate(204)scale(.3)"/><use href="#p" transform="translate(236)scale(.33)"/><use href="#p" transform="translate(300)scale(.31)"/><use href="#p" transform="translate(364)scale(.34)"/></g>
+<g id="u2"><use href="#p" transform="translate(172)scale(.31)"/><use href="#p" transform="translate(268)scale(.33)"/><use href="#p" transform="translate(332)scale(.3)"/></g>
+<g id="D2"><use href="#d" transform="translate(140)scale(.7)"/><use href="#d" transform="translate(204)scale(.7)"/><use href="#d" transform="translate(236)scale(.7)"/><use href="#d" transform="translate(300)scale(.7)"/><use href="#d" transform="translate(364)scale(.7)"/></g>
+<g id="C2"><path pathLength="100" d="M140 430V488C140 528 252 515 252 562"/><path pathLength="100" d="M204 430V488C204 528 252 515 252 562"/><path pathLength="100" d="M236 430V488C236 528 252 515 252 562"/><path pathLength="100" d="M300 430V488C300 528 252 515 252 562"/><path pathLength="100" d="M364 430V488C364 528 252 515 252 562"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Eight pears: filter keeps the five ripe ones, map presses each into a glass of juice, reduce adds the glasses into one jug of 400 ml">
+<g class="code mid"><text x="110" y="72">pears</text><text x="300" y="72">.filter<tspan>(ripe)</tspan></text><text x="590" y="72">.map<tspan>(press)</tspan></text><text x="880" y="72">.reduce<tspan>(add)</tspan></text></g>
+<g class="tray"><rect x="64" y="112" width="92" height="588" rx="6"/><rect x="399" y="112" width="92" height="588" rx="6"/><rect x="679" y="112" width="92" height="588" rx="6"/></g>
+<path class="lane" d="M110 152H590M110 224H292M110 296H590M110 368H590M110 440H292M110 512H590M110 584H292M110 656H590"/>
+<path class="flow" d="M590 152H725M590 296H725M590 368H725M590 512H725M590 656H725"/>
+<g class="ripe m1"><use href="#r"/></g>
+<g class="green m2"><use href="#u"/></g>
+<g class="drop m3"><use href="#D"/></g>
+<path class="wall" stroke-width="18" d="M300 112v14M300 178v92M300 322v20M300 394v92M300 538v92M300 682v18"/>
+<rect class="gate" x="568" y="112" width="44" height="588" rx="4"/>
+<use class="drop" href="#D" x="590"/>
+<path class="gate" d="M836 112C895 112 880 294 946 294V346C880 346 895 700 836 700Z"/>
+<use class="flow" href="#C"/>
+<use class="bead b1" href="#C"/>
+<g class="ripe"><use href="#R" x="110"/><use href="#R" x="445"/></g>
+<use class="green" href="#U" x="110"/>
+<use href="#g1" transform="translate(725 152)scale(1.15)"/><use href="#g2" transform="translate(725 296)scale(1.15)"/><use href="#g3" transform="translate(725 368)scale(1.15)"/><use href="#g4" transform="translate(725 512)scale(1.15)"/><use href="#g5" transform="translate(725 656)scale(1.15)"/>
+<use href="#jug" x="1085" y="376"/>
+<path class="flow" style="stroke-width:16" d="M945 320H1050Q1085 320 1085 355V484"/>
+<path class="bead b2" pathLength="100" d="M945 320H1050Q1085 320 1085 355V484"/>
+<g class="count mid"><text x="110" y="747">8 pears</text><text x="445" y="747">5 ripe pears</text><text x="725" y="747">5 glasses</text><text x="1085" y="747">1 jug</text></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Eight pears: filter keeps the five ripe ones, map presses each into a glass of juice, reduce adds the glasses into one jug of 400 ml">
+<g class="code"><text x="10" y="64">pears</text><text x="10" y="165">.filter<tspan>(ripe)</tspan></text><text x="10" y="345">.map<tspan>(press)</tspan></text><text x="10" y="514">.reduce<tspan>(add)</tspan></text></g>
+<g class="count"><text x="10" y="86">8 pears</text><text x="10" y="255">5 ripe pears</text><text x="10" y="435">5 glasses</text><text x="10" y="700">1 jug</text></g>
+<g class="tray"><rect x="122" y="38" width="260" height="62" rx="5"/><rect x="122" y="219" width="260" height="62" rx="5"/><rect x="122" y="399" width="260" height="62" rx="5"/></g>
+<path class="lane" d="M140 70V340M172 70V155M204 70V340M236 70V340M268 70V155M300 70V340M332 70V155M364 70V340"/>
+<path class="flow" d="M140 340V430M204 340V430M236 340V430M300 340V430M364 340V430"/>
+<g class="ripe m1"><use href="#r2"/></g>
+<g class="green m2"><use href="#u2"/></g>
+<g class="drop m3"><use href="#D2"/></g>
+<path class="wall" stroke-width="12" d="M122 160h6M152 160h40M216 160h8M248 160h40M312 160h40M376 160h6"/>
+<rect class="gate" x="122" y="325" width="260" height="30" rx="3"/>
+<use class="drop" href="#D2" y="340"/>
+<path class="gate" d="M122 488C122 532 234 515 234 562H270C270 515 382 532 382 488Z"/>
+<use class="flow" href="#C2"/>
+<use class="bead b1" href="#C2"/>
+<g class="ripe"><use href="#R2" y="70"/><use href="#R2" y="250"/></g>
+<use class="green" href="#U2" y="70"/>
+<use href="#g1" transform="translate(140 431)scale(.75)"/><use href="#g2" transform="translate(204 431)scale(.75)"/><use href="#g3" transform="translate(236 431)scale(.75)"/><use href="#g4" transform="translate(300 431)scale(.75)"/><use href="#g5" transform="translate(364 431)scale(.75)"/>
+<use href="#jug" transform="translate(252 588)scale(.6)"/>
+<path class="flow" style="stroke-width:11" d="M252 561V653"/>
+<path class="bead b2" pathLength="100" d="M252 561V653"/>
+</svg>
+</body>
+</html>

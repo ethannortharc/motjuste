@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbour tide in 42 bytes</title>
+<style id="scene">
+:root{--ink:#10243a;--mo:#93cdec;--su:#f6c83f;--pl:#f07ba6;--sea:#2a6f8d;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1.25vw,2vh);background:#d3e6e8;color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{height:100vh;display:grid;place-content:center;overflow:hidden;font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,sans-serif}
+main{position:relative;width:80rem;height:50rem}
+section,.w,.slab,.cap,.go{position:absolute}
+svg{display:block}
+h2{font-size:1.25rem;line-height:2rem;font-weight:700}
+.mo{background:var(--mo)}.su{background:var(--su)}.pl{background:var(--pl)}
+
+/* source */
+.src{z-index:2;left:3rem;width:18.25rem}
+.r{top:8.625rem}.c{top:25.875rem}
+pre{background:#fff;padding:1rem 1.1rem;font:1.05rem/1.625rem var(--mono);color:#4a5f70}
+pre b{color:var(--ink);padding:.1em .2em;border-radius:.2em}
+pre u{color:var(--ink);font-weight:700;text-decoration:none}
+.go{left:21.3rem;width:5.3rem;top:26.8rem;text-align:center;font-size:1.05rem;line-height:1.5rem;font-weight:600}
+
+/* wires */
+.w{z-index:1;border:0 solid var(--ink);border-top-width:.15rem}
+.in{left:18.75rem;width:7.8rem;--x:8.2rem;--y:0}
+.out{left:50.375rem;width:10rem;--x:8rem;--y:0}
+.w1{top:20.5rem}.w2{top:34.5rem}
+.w3{top:13.2rem}.w4{top:28.55rem}.w5{top:37.7rem}
+.in::after{content:"";position:absolute;right:.15rem;top:-.45rem;width:.75rem;height:.75rem;border:solid var(--ink);border-width:.15rem .15rem 0 0;transform:rotate(45deg)}
+.t{position:absolute;animation:go 6s ease-in-out infinite}
+.in .t{display:flex;gap:.15rem;top:-.42rem;left:0}
+.in .t i{width:.7rem;height:.7rem}
+.out .t{top:-1.6rem;left:0}
+.w2 .t{animation-delay:-3s}
+.w4 .t{animation-delay:-4s}
+.w5 .t{animation-delay:-2s}
+@keyframes go{0%,12%{transform:none}70%,100%{transform:translate(var(--x),var(--y))}}
+.m{width:2.6rem;height:3.03rem}
+
+/* the module */
+.slab{z-index:2;left:26.625rem;top:7.875rem;width:26.75rem;padding:3.125rem 1.75rem .5rem;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(7,3.875rem) 1.9rem;background:radial-gradient(circle at 50% 0,transparent 2rem,var(--ink) 2.07rem);font:1.75rem/1 var(--mono);color:#7f9bb1}
+.slab i{font-style:normal;display:grid;place-items:center}
+.slab i:nth-child(n+26):nth-child(-n+29){color:#fff}
+.slab i:nth-child(n+37){margin:.3rem 0;color:var(--ink);font-weight:700}
+.slab i:nth-child(37),.slab i:nth-child(39){border-radius:.3rem 0 0 .3rem;margin-left:.15rem}
+.slab i:nth-child(38),.slab i:nth-child(40){border-radius:0 .3rem .3rem 0;margin-right:.15rem}
+.slab i:nth-child(41){border-radius:.3rem;margin-inline:.15rem}
+.slab i:nth-child(42){color:#7f9bb1;font-weight:400}
+.slab span{grid-column:span 2;text-align:center;font:600 1.05rem/1.7rem "Avenir Next",Avenir,"Segoe UI",Ubuntu,sans-serif;color:var(--mo)}
+.slab span+span{color:var(--su)}
+.slab span+span+span{grid-column:auto;color:var(--pl)}
+.slab i[class],.sum b{animation:lift 6s ease-in-out infinite}
+.slab .su,.sum .su{animation-delay:2s}
+.slab .pl,.sum .pl{animation-delay:4s}
+@keyframes lift{0%,33%,100%{transform:none}8%,25%{transform:translateY(-.32rem)}}
+.cap{left:26.625rem;top:41rem;width:26.75rem;display:flex;align-items:baseline;justify-content:space-between;font-size:3.1rem;line-height:3.5rem;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cap small{font-size:1.15rem;font-weight:600;letter-spacing:0}
+
+/* hosts */
+.host{z-index:3;left:60.375rem;width:17.125rem}
+.h1{top:1.875rem}.h2{top:23.5rem}.h3{top:32.75rem}
+.host>.m{position:absolute;left:-2rem;top:9.85rem}
+.h2>.m{top:3.6rem}.h3>.m{top:3.47rem}
+.box{border:.15rem solid var(--ink);border-radius:.5rem;overflow:hidden;background:#fff;position:relative}
+.h1 .box{height:18.75rem;display:flex;flex-direction:column}
+.bar{height:1.9rem;flex:none;display:flex;align-items:center;gap:.6rem;padding:0 .7rem;border-bottom:.15rem solid var(--ink);font-size:.95rem}
+.bar::before{content:"";width:3rem;height:1rem;background:radial-gradient(circle,var(--ink) 28%,transparent 34%) 0/1rem 1rem}
+.box svg{width:100%;height:100%}
+.view{flex:1;min-height:0}
+.sum{font:700 1.2rem/1 var(--mono);display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.8rem 0 .5rem;white-space:nowrap}
+.sum b{padding:.25em .3em;border-radius:.2em}
+.race{padding:.2rem 1.1rem .7rem;font-size:.95rem;line-height:1.5rem;display:grid;grid-template-columns:auto 1fr auto;column-gap:.6rem;align-items:center}
+.race p{grid-column:1/-1;font-weight:600}
+.race i{height:.75rem;background:#9db4c0;width:90%}
+.race i.me{background:var(--ink);width:100%}
+.h2 .box{height:6.25rem;background:var(--ink);color:#fff;display:flex;align-items:center;gap:1.1rem;padding:0 1.2rem 0 1.8rem}
+.vent{flex:1;height:3.4rem;background:repeating-linear-gradient(90deg,#4d6980 0 .2rem,transparent .2rem .6rem)}
+.led{width:.8rem;height:.8rem;border-radius:50%;background:var(--su);animation:led 3s ease-in-out infinite}
+@keyframes led{50%{opacity:.35}}
+.out2{font:700 1.4rem/1 var(--mono);white-space:nowrap;color:#fff}
+.h3 .box{height:11.25rem}
+.h3 .out2{position:absolute;left:0;right:0;bottom:.9rem;text-align:center}
+.wave{animation:wave 7s linear infinite}
+@keyframes wave{to{transform:translateX(-60px)}}
+.rock{transform-origin:135px 112px;animation:rock 7s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+@media (max-aspect-ratio:1/1){
+html{font-size:min(4.1026vw,2vh)}
+main{width:24.375rem}
+h2{font-size:1rem;line-height:1.75rem}
+.src{top:.375rem}
+.r{left:1.25rem;width:8.75rem}
+.c{left:10.5rem;width:12.625rem}
+pre{font-size:.82rem;line-height:1.125rem;padding:.6rem;height:9.1rem}
+.go{top:11.7rem;left:5.8rem;width:10.8rem;font-size:1rem}
+.w{border-width:0 0 0 .15rem;width:0}
+.in{top:9.4rem;height:4.4rem;--x:0;--y:5rem}
+.out{top:29.375rem;height:7.5rem;--x:0;--y:5.94rem}
+.w1{left:5.6rem}.w2{left:16.8rem}
+.w3{left:3.05rem}.w4{left:15.4rem}.w5{left:20.7rem}
+.in::after{right:auto;left:-.45rem;top:auto;bottom:.15rem;transform:rotate(135deg)}
+.in .t{top:0;left:-1.25rem}
+.out .t{top:0;left:-1rem}
+.m{width:1.875rem;height:2.1875rem}
+.slab{left:1.25rem;top:13.875rem;width:21.875rem;padding:1.9rem 1.5rem .3rem;grid-template-rows:repeat(7,2.1rem) 1.5rem;font-size:1.2rem;background:radial-gradient(circle at 50% 0,transparent 1.3rem,var(--ink) 1.36rem)}
+.slab i:nth-child(n+37){margin-block:.1rem}
+.slab span{font-size:.95rem;line-height:1.4rem}
+.cap{top:32.6rem;left:4.9rem;width:9.4rem;font-size:1.9rem;line-height:2.6rem}
+.cap small,.bar span{display:none}
+.host{top:36.875rem;display:flex;flex-direction:column;width:4.7rem}
+.host h2{order:2;text-align:center}
+.h1{left:1.25rem;width:11.25rem}.h2{left:13.1rem}.h3{left:18.45rem}
+.host>.m{top:-1.56rem;left:1.42rem}
+.h1>.m{left:.94rem}
+.host .box{height:10.6rem}
+.bar{height:1.25rem;justify-content:flex-end;padding:0 .3rem}
+.sum{font-size:.9rem;gap:.25rem;padding:.45rem 0 .2rem}
+.race{font-size:.82rem;line-height:1.05rem;padding:.1rem .6rem .35rem;column-gap:.4rem}
+.race i{height:.55rem}
+.h2 .box{flex-direction:column;padding:1.3rem .6rem .9rem;gap:.8rem}
+.vent{width:100%;background:repeating-linear-gradient(#4d6980 0 .2rem,transparent .2rem .6rem)}
+.out2{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="d" x="3" y="9" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M.8 1h3.2v2.6H.8z" fill="#7f9bb1"/></pattern>
+<path id="wv" d="M0 0q15-10 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V140H0z" fill="#2a6f8d"/>
+</defs>
+<symbol id="m" viewBox="0 0 36 42">
+<path d="M0 0H13a5 5 0 0 0 10 0H36V42H0z" fill="#10243a"/>
+<path d="M3 9h30v22H3z" fill="url(#d)"/>
+<path d="M3 32h9.6v7H3z" fill="#93cdec"/><path d="M13.6 32h9.4v7h-9.4z" fill="#f6c83f"/><path d="M24 32h5v7h-5z" fill="#f07ba6"/>
+</symbol>
+</svg>
+
+<main aria-label="One tide function, written in Rust or C, is compiled to 42 bytes. The same bytes run in a browser, on a server and in a buoy, and give the same answer.">
+
+<section class="src r"><h2>Rust</h2>
+<pre>#[no_mangle]
+pub fn <u>tide</u>(
+  moon: f32,
+  sun: f32
+) -&gt; f32 {
+  <b class="mo">moon</b> <b class="pl">+</b> <b class="su">sun</b>
+}</pre></section>
+
+<section class="src c"><h2>or C</h2>
+<pre>float <u>tide</u>(
+  float moon,
+  float sun) {
+  return <b class="mo">moon</b> <b class="pl">+</b> <b class="su">sun</b>;
+}</pre></section>
+
+<div class="w in w1"><div class="t"><i class="mo"></i><i class="su"></i><i class="pl"></i></div></div>
+<div class="w in w2"><div class="t"><i class="mo"></i><i class="su"></i><i class="pl"></i></div></div>
+<p class="go">compile</p>
+
+<div class="slab">
+<i>00</i><i>61</i><i>73</i><i>6d</i><i>01</i><i>00</i>
+<i>00</i><i>00</i><i>01</i><i>07</i><i>01</i><i>60</i>
+<i>02</i><i>7d</i><i>7d</i><i>01</i><i>7d</i><i>03</i>
+<i>02</i><i>01</i><i>00</i><i>07</i><i>08</i><i>01</i>
+<i>04</i><i>74</i><i>69</i><i>64</i><i>65</i><i>00</i>
+<i>00</i><i>0a</i><i>09</i><i>01</i><i>07</i><i>00</i>
+<i class="mo">20</i><i class="mo">00</i><i class="su">20</i><i class="su">01</i><i class="pl">92</i><i>0b</i>
+<span>moon</span><span>sun</span><span>add</span>
+</div>
+<p class="cap">42 bytes <small>one binary file</small></p>
+
+<div class="w out w3"><svg class="m t"><use href="#m"/></svg></div>
+<div class="w out w4"><svg class="m t"><use href="#m"/></svg></div>
+<div class="w out w5"><svg class="m t"><use href="#m"/></svg></div>
+
+<section class="host h1"><h2>browser</h2>
+<div class="box">
+<div class="bar"><span>harbour.example</span></div>
+<div class="view"><svg viewBox="0 0 270 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 0h270v112H0z" fill="#e6f2f3"/>
+<circle cx="72" cy="36" r="17" fill="#93cdec"/><circle cx="122" cy="36" r="17" fill="#f6c83f"/>
+<path d="M208 12V112" stroke="#10243a" stroke-width="12"/><path d="M208 14V112" stroke="#fff" stroke-width="8" stroke-dasharray="9 9"/>
+<g class="wave"><use href="#wv" y="74"/></g>
+</svg></div>
+<p class="sum"><b class="mo">1.4</b><b class="pl">+</b><b class="su">0.6</b><span>= 2.0 m</span></p>
+<div class="race"><p>10 million tides</p>
+<span>native</span><i></i><span>9 ms</span>
+<span>here</span><i class="me"></i><span>10 ms</span></div>
+</div>
+<svg class="m"><use href="#m"/></svg></section>
+
+<section class="host h2"><h2>server</h2>
+<div class="box"><div class="vent"></div><div class="led"></div><span class="out2">2.0 m</span></div>
+<svg class="m"><use href="#m"/></svg></section>
+
+<section class="host h3"><h2>buoy</h2>
+<div class="box"><svg viewBox="0 0 270 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M0 0h270v176H0z" fill="#e6f2f3"/>
+<g class="rock" stroke="#10243a" stroke-width="3" stroke-linejoin="round">
+<path d="M118 94l10-42h14l10 42M123 74h24" fill="none"/>
+<circle cx="135" cy="43" r="8" fill="#f07ba6"/>
+<path d="M104 92h62l-8 34h-46z" fill="#f6c83f"/>
+</g>
+<g class="wave"><use href="#wv" y="112"/></g>
+</svg><span class="out2">2.0 m</span></div>
+<svg class="m"><use href="#m"/></svg></section>
+
+</main>
+</body>
+</html>

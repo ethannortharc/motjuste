@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines and the soup flask</title>
+<style id="scene">
+:root{--ink:#12303a;--red:#d8391f;--sun:#ffcb3d;--mist:#d9ebe7;--sea:#80bbb2;--w:600px;--r:22%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+main{position:relative;height:100vh;height:100dvh;min-height:700px;overflow:hidden;
+ background:linear-gradient(var(--sun) var(--r),var(--mist) var(--r) 66%,var(--sea) 66%)}
+main::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:var(--ink)}
+
+/* the ladder */
+.rails,.track{position:absolute;left:calc(50% - var(--w)/2);width:var(--w);bottom:0}
+.rails{top:26px;border:solid var(--ink);border-width:0 14px;border-radius:7px 7px 0 0}
+.track{top:0;z-index:3;pointer-events:none}
+.track i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--red);border:4px solid #fff;top:var(--r);left:7px}
+.row{position:relative;height:var(--r);display:grid;grid-template-columns:1fr var(--w) 1fr}
+.row::after{content:"";position:absolute;left:calc(50% - var(--w)/2);width:var(--w);height:10px;bottom:-5px;background:var(--ink)}
+
+/* answers stand on the rungs */
+.say{grid-area:1/2;align-self:end;text-align:center;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:-.01em;padding-bottom:17px;white-space:nowrap}
+.top .say{font-size:41px}
+.k{grid-area:1/1;align-self:end;justify-self:start;margin-left:44px;padding-bottom:18px;font-size:21px;line-height:1.2;font-weight:700}
+
+/* questions between them */
+.q{grid-row:1;align-self:center;display:flex;align-items:center;font-size:22px;line-height:1.25;font-weight:500}
+.q span{padding:7px 10px;border-radius:5px;position:relative;top:-12px}
+.q svg{width:56px;height:140px;flex:none;color:var(--ink)}
+.up{grid-column:1;justify-self:end;margin-right:6px;text-align:right}
+.dn{grid-column:3;justify-self:start;margin-left:6px}
+.dn svg{transform:rotate(180deg)}
+.up.last span{background:#fff}
+
+.who{position:absolute;left:calc(50% + var(--w)/2 + 72px);bottom:42px;font-size:17px;line-height:1.3;font-weight:500}
+.flask{position:absolute;right:14px;bottom:20px;width:110px;height:200px}
+
+@media (max-width:1179px){
+ :root{--w:min(600px,calc(100% - 28px))}
+ main::after{height:12px}
+ .rails{top:22px;border-width:0 10px}
+ .track i{left:5px;width:24px;height:24px;margin:-12px}
+ .row{grid-template-columns:1fr 1fr;width:var(--w);margin:0 auto;padding:0 10px}
+ .row::after{left:0;width:100%;height:8px;bottom:-4px}
+ .say{grid-area:1/1/2/3;font-size:22px;padding-bottom:14px}
+ .top .say{font-size:24px}
+ .k{grid-area:1/1/2/3;justify-self:center;margin:0;padding-bottom:43px;font-size:13px}
+ .top .k{padding-bottom:47px}
+ .q{align-self:start;margin-top:12px;font-size:15px}
+ .q span{top:0;padding:5px 6px}
+ .q svg{width:32px;height:80px}
+ .up{justify-self:start;flex-direction:row-reverse;text-align:left;margin:12px 0 0 3px}
+ .dn{grid-column:2;justify-self:end;flex-direction:row-reverse;text-align:right;margin:12px 3px 0 0}
+ .up svg{transform:scaleX(-1)}
+ .dn svg{transform:scaleY(-1)}
+ .who{left:calc(50% - 100px);bottom:22px;font-size:14px}
+ .flask{right:calc(50% - 90px);bottom:12px;width:41px;height:75px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .track i{animation:talk 20s ease-in-out infinite}
+ .q span{animation:ask 20s linear var(--d) infinite}
+ .q svg{animation:point 20s linear var(--d) infinite}
+}
+/* up the left rail, across the value, down the right rail */
+@keyframes talk{
+ 0%,4%{top:88%;left:var(--a,7px)}
+ 14%,18%{top:66%;left:7px}
+ 28%,32%{top:44%;left:7px}
+ 42%,46%{top:22%;left:7px}
+ 54%{top:22%;left:calc(100% - 7px)}
+ 64%,68%{top:44%;left:calc(100% - 7px)}
+ 78%,82%{top:66%;left:calc(100% - 7px)}
+ 92%{top:88%;left:calc(100% - 7px)}
+ 100%{top:88%;left:7px}
+}
+@keyframes ask{0%,12%,100%{background:rgba(255,255,255,0)}2%,10%{background:#fff}}
+@keyframes point{0%,12%,100%{color:var(--ink)}2%,10%{color:var(--red)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="a" viewBox="0 0 56 140"><path d="M52 134C4 118 4 34 45 11.5M26 9l20 2-9 18" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main>
+ <div class="rails"></div>
+
+ <section class="row top">
+  <p class="k">Value</p>
+  <p class="say">My pupils can rely on me</p>
+ </section>
+
+ <section class="row">
+  <p class="q up last" style="--d:-13.6s"><span>Why does that<br>matter to you?</span><svg aria-hidden="true"><use href="#a"/></svg></p>
+  <p class="q dn" style="--d:-9.2s"><svg aria-hidden="true"><use href="#a"/></svg><span>How do you<br>show that?</span></p>
+  <p class="k">Consequence</p>
+  <p class="say">I hand essays back clean</p>
+ </section>
+
+ <section class="row">
+  <p class="q up" style="--d:-16.4s"><span>Why does that<br>matter to you?</span><svg aria-hidden="true"><use href="#a"/></svg></p>
+  <p class="q dn" style="--d:-6.4s"><svg aria-hidden="true"><use href="#a"/></svg><span>How do they<br>stay clean?</span></p>
+  <p class="k">Consequence</p>
+  <p class="say">My bag stays dry</p>
+ </section>
+
+ <section class="row">
+  <p class="q up" style="--d:-19.2s"><span>Why does that<br>matter to you?</span><svg aria-hidden="true"><use href="#a"/></svg></p>
+  <p class="q dn" style="--d:-3.6s"><svg aria-hidden="true"><use href="#a"/></svg><span>What keeps<br>it dry?</span></p>
+  <p class="k">Attribute</p>
+  <p class="say">The lid clicks shut</p>
+ </section>
+
+ <p class="who">Ines, teacher,<br>on her<br>soup flask</p>
+ <svg class="flask" viewBox="0 0 110 200" role="img" aria-label="A red soup flask with its lid clicked shut">
+  <rect x="25" y="60" width="60" height="140" rx="8" fill="#d8391f"/>
+  <path d="M71 60h6a8 8 0 0 1 8 8v124a8 8 0 0 1-8 8h-6z" fill="#ad2912"/>
+  <path d="M25 112h60v14H25z" fill="#fff"/>
+  <rect x="23" y="50" width="64" height="13" rx="3" fill="#f3f8f7"/>
+  <rect x="28" y="16" width="54" height="34" rx="7" fill="#ffcb3d"/>
+  <rect x="48" y="38" width="14" height="32" rx="4" fill="#12303a"/>
+  <path d="M17 27L8 21M16 40H5M93 27l9-6M94 40h11" stroke="#12303a" stroke-width="4.5" stroke-linecap="round"/>
+ </svg>
+
+ <div class="track" aria-hidden="true"><i></i></div>
+</main>
+</body>
+</html>

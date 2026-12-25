@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plaza After Hours</title>
+<style id="core">
+.vaporwave{
+  --vaporwave-pink:#ff4fb8;
+  --vaporwave-cyan:#6df3ff;
+  --vaporwave-violet:#2c1278;          /* floor, ink */
+  --vaporwave-height:92vh;
+  --vaporwave-horizon:62%;             /* where the sky meets the grid */
+  --vaporwave-sun:min(76%,60vh);       /* sun diameter */
+  --vaporwave-cell:60px;               /* grid square, up to 75px */
+  --vaporwave-speed:5s;                /* time to drift one square */
+  --vaporwave-split:4px;               /* pink / cyan edge offset */
+  --vaporwave-trail:12px;              /* step between ghost windows */
+  --vaporwave-scan:.15;                /* scan line strength */
+  --vaporwave-play:running;
+  position:relative;isolation:isolate;overflow:hidden;display:grid;min-height:var(--vaporwave-height);
+  color:var(--vaporwave-violet);font:16px/1.35 Tahoma,Geneva,Verdana,sans-serif;
+  background:radial-gradient(circle at 50% var(--vaporwave-horizon),#ffd9b0cc,#ffd9b000 46%),
+    linear-gradient(#2d1b8c,#8148d6 26%,#ff7fd0 50%,#ffc6e0 var(--vaporwave-horizon));
+}
+.vaporwave:has([value="no"]:checked){--vaporwave-play:paused}
+.vaporwave::before,.vaporwave::after{content:"";position:absolute;z-index:4;pointer-events:none}
+/* slow tracking band, then scan lines */
+.vaporwave::before{inset:0 0 auto;height:14%;transform:translateY(260%);
+  background:linear-gradient(#fff0,#ffffff30 60%,#6df3ff50 97%,#ff4fb8 97% 98.5%,#fff0 0);
+  animation:vaporwave-track 13s linear infinite var(--vaporwave-play)}
+.vaporwave::after{inset:0;background:repeating-linear-gradient(rgb(20 0 60/var(--vaporwave-scan)) 0 1px,#0000 1px 3px)}
+.vaporwave__sun{position:absolute;z-index:0;top:var(--vaporwave-horizon);left:50%;width:var(--vaporwave-sun);aspect-ratio:1;transform:translate(-50%,-80%);
+  filter:drop-shadow(calc(var(--vaporwave-split)*-1) 0 var(--vaporwave-pink)) drop-shadow(var(--vaporwave-split) 0 var(--vaporwave-cyan))}
+.vaporwave__sun::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(#fff3a6,#ffa06e 42%,#ff2f9e 76%);
+  mask:linear-gradient(#000 43%,#0000 0 44.5%,#000 0 51%,#0000 0 53%,#000 0 58.5%,#0000 0 61.5%,#000 0 66%,#0000 0 70%,#000 0 73.5%,#0000 0 78%,#000 0)}
+.vaporwave__floor{position:absolute;z-index:1;inset:var(--vaporwave-horizon) 0 0;overflow:hidden;perspective:300px;perspective-origin:50% 0;
+  background:radial-gradient(46% 80% at 50% 0,#ff5fc0,#ff5fc000),linear-gradient(#a545d2,#5423a8 40%,var(--vaporwave-violet))}
+.vaporwave__floor::before{content:"";position:absolute;top:40%;left:-100%;width:300%;height:1200px;margin-top:-980px;
+  transform-origin:50% 980px;transform:rotateX(90deg);
+  background:linear-gradient(90deg,var(--vaporwave-cyan) 2px,#0000 0) 50% 0/var(--vaporwave-cell) var(--vaporwave-cell),
+    linear-gradient(var(--vaporwave-cyan) 2px,#0000 0) 0 0/var(--vaporwave-cell) var(--vaporwave-cell);
+  animation:vaporwave-drift var(--vaporwave-speed) linear infinite var(--vaporwave-play)}
+.vaporwave__floor::after{content:"";position:absolute;inset:0;background:linear-gradient(#ffc6e0,#ff86d2 9%,#ff6fcb00 34%)}
+.vaporwave__window{position:relative;z-index:3;place-self:end center;box-sizing:border-box;width:min(360px,86%);margin:0 0 9vh;padding:4px;background:#dccff5;
+  box-shadow:inset 2px 2px #fff,inset -2px -2px #8467bd,0 0 0 2px var(--vaporwave-violet),
+    calc(var(--vaporwave-trail)*-1) calc(var(--vaporwave-trail)*-1) 0 0 #a8f3f7,
+    calc(var(--vaporwave-trail)*-1) calc(var(--vaporwave-trail)*-1) 0 2px var(--vaporwave-violet),
+    calc(var(--vaporwave-trail)*-2) calc(var(--vaporwave-trail)*-2) 0 0 #ff9ddb,
+    calc(var(--vaporwave-trail)*-2) calc(var(--vaporwave-trail)*-2) 0 2px var(--vaporwave-violet);
+  animation:vaporwave-float 7s ease-in-out infinite alternate var(--vaporwave-play)}
+.vaporwave__bar{display:flex;justify-content:space-between;align-items:center;padding:5px 6px 5px 10px;font-weight:700;list-style:none;cursor:pointer;
+  background:linear-gradient(90deg,#ff74c8,#c9a2ff 55%,var(--vaporwave-cyan))}
+.vaporwave__bar::-webkit-details-marker{display:none}
+.vaporwave__bar::after{content:"";width:20px;height:20px;box-shadow:inset 1px 1px #fff,inset -1px -1px #8467bd,0 0 0 1px var(--vaporwave-violet);
+  background:linear-gradient(currentColor,currentColor) 50% 72%/10px 3px no-repeat #dccff5}
+.vaporwave__window:not([open]) .vaporwave__bar::after{background-size:10px 10px;background-position:50%}
+.vaporwave__text{display:flex;align-items:center;gap:14px;margin:20px 16px 18px;font-size:21px;
+  text-shadow:1.5px 0 #6df3ffcc,-1.5px 0 #ff4fb888}
+.vaporwave__text::before{content:"?";flex:none;width:42px;border-radius:50%;text-align:center;font:700 28px/42px Georgia,serif;
+  background:#fff;box-shadow:0 0 0 2px,4px 4px #8467bd}
+.vaporwave__answers{display:flex;justify-content:center;gap:12px;padding-bottom:16px}
+.vaporwave__answers label{position:relative;min-width:88px;padding:6px 0;text-align:center;cursor:pointer;background:#e9e0fb;
+  box-shadow:inset 2px 2px #fff,inset -2px -2px #8467bd,0 0 0 1px var(--vaporwave-violet)}
+.vaporwave__answers label:hover{background:#fff}
+.vaporwave__answers label:has(:checked){background:#ffb5e2;box-shadow:inset 2px 2px #8467bd,inset -2px -2px #fff,0 0 0 1px var(--vaporwave-violet)}
+.vaporwave__answers input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.vaporwave__answers label:has(:focus-visible),.vaporwave__bar:focus-visible{outline:2px dashed var(--vaporwave-violet);outline-offset:-6px}
+@keyframes vaporwave-drift{to{transform:rotateX(90deg) translateY(var(--vaporwave-cell))}}
+@keyframes vaporwave-track{from{transform:translateY(-100%)}to{transform:translateY(730%)}}
+@keyframes vaporwave-float{to{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){
+  .vaporwave::before,.vaporwave__floor::before,.vaporwave__window{animation:none}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#2c1278}
+.scene{position:relative;isolation:isolate;overflow:hidden;height:100vh;height:100svh;min-height:600px}
+/* let the statue and palms sit between the sun and the scan lines */
+.scene .vaporwave{--vaporwave-height:max(100svh,600px);isolation:auto}
+.scene .vaporwave__window{justify-self:start;margin:0 0 21vh 13vw}
+.palm,.bust{position:absolute;z-index:2;bottom:0;pointer-events:none;filter:drop-shadow(-3px 0 #ff4fb8) drop-shadow(3px 0 #6df3ff)}
+.palm{height:86%;left:-70px;fill:#2a0f62}
+.palm--far{height:96%;left:auto;right:-110px;transform:scaleX(-1)}
+.bust{height:84%;right:18%}
+.slip{animation:slip 9s steps(1) infinite}
+.scene:has([value="no"]:checked) .slip{animation-play-state:paused}
+@keyframes slip{0%{transform:none}86%{transform:translateX(7px)}89%{transform:translateX(-14px)}92%{transform:translateX(3px)}95%{transform:none}}
+.title,.osd{position:absolute;z-index:3;margin:0;color:#fff;pointer-events:none;text-shadow:2px 0 #ff4fb8,-2px 0 #28c9e0}
+.title{left:13vw;bottom:36px;font:400 clamp(20px,2.7vw,40px)/1.2 "Times New Roman",Times,serif;letter-spacing:.28em;text-transform:uppercase}
+.osd{inset:32px 40px auto;display:flex;justify-content:space-between;font:700 22px/1.3 "Lucida Console",Monaco,"Courier New",monospace}
+.osd i{display:inline-block;width:.7em;height:.8em;margin-left:.4em;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.osd .off,.scene:has([value="no"]:checked) .on{display:none}
+.scene:has([value="no"]:checked) .off{display:inline}
+.osd .off i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+@media (max-width:760px){
+  .scene .vaporwave{--vaporwave-horizon:58%;--vaporwave-sun:min(86%,48vh);--vaporwave-cell:46px;--vaporwave-trail:8px}
+  .scene .vaporwave__window{justify-self:center;margin:0 0 5vh}
+  .palm{height:40%;bottom:40%;left:-20px}
+  .palm--far{height:52%;bottom:38%;left:auto;right:-60px}
+  .bust{height:70%;right:-20px}
+  .osd{inset:20px 20px auto;font-size:15px}
+  .title{inset:58px 12px auto;text-align:center;font-size:clamp(17px,5.1vw,34px);letter-spacing:.2em}
+}
+@media (prefers-reduced-motion:reduce){.slip{animation:none;transform:translateX(7px)}}
+</style>
+</head>
+<body>
+<main class="scene">
+<!-- use:start -->
+<section class="vaporwave">
+  <div class="vaporwave__sun"></div>
+  <div class="vaporwave__floor"></div>
+  <details class="vaporwave__window" open>
+    <summary class="vaporwave__bar">dream.exe</summary>
+    <p class="vaporwave__text">are you still dreaming?</p>
+    <div class="vaporwave__answers" role="radiogroup" aria-label="Are you still dreaming?">
+      <label><input type="radio" name="dream" value="yes" checked>Yes</label>
+      <label><input type="radio" name="dream" value="no">No</label>
+    </div>
+  </details>
+</section>
+<!-- use:end -->
+
+<svg class="palm" viewBox="-170 -130 340 630" aria-hidden="true">
+  <defs>
+    <path id="frond" d="M0 0C30-42 92-50 150 22L128 8 134 42 112-6 113 38 96-14 91 33 78-20 69 27 60-22 48 19 42-18 30 10 24-8Z"/>
+    <g id="half"><use href="#frond" transform="rotate(-64) scale(.8)"/><use href="#frond" transform="rotate(-30)"/><use href="#frond" transform="rotate(5)"/><use href="#frond" transform="rotate(40) scale(.88)"/></g>
+  </defs>
+  <g id="palm">
+    <path d="M-7 0C-2 160 0 330-14 500H26C14 330 12 160 8 0Z"/>
+    <use href="#half"/><use href="#half" transform="scale(-1 1) rotate(7)"/>
+    <circle cx="-8" cy="9" r="9"/><circle cx="9" cy="11" r="9"/>
+  </g>
+</svg>
+<svg class="palm palm--far" viewBox="-170 -130 340 630" aria-hidden="true"><use href="#palm"/></svg>
+
+<svg class="bust" viewBox="40 0 260 560" aria-hidden="true">
+  <defs>
+    <linearGradient id="marble" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="280" y2="330"><stop stop-color="#fff6fb"/><stop offset=".42" stop-color="#fac9e8"/><stop offset=".74" stop-color="#bb9ff2"/><stop offset="1" stop-color="#6f86e6"/></linearGradient>
+    <pattern id="flute" x="114" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#f3c6ea" d="M0 0h16v16H0z"/><path fill="#8f6fd8" d="M0 0h5v16H0z"/><path fill="#c49ce8" d="M5 0h4v16H5z"/></pattern>
+    <clipPath id="bands"><path d="M0 62h340v13H0zM0 264h340v9H0zM0 350h340v6H0z"/></clipPath>
+    <path id="curl" d="M-9 4A9 9 0 1 1 1 10A5.500 5.500 0 1 1 3 0"/>
+  </defs>
+  <g id="bust" fill="url(#marble)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="url(#flute)" d="M114 450h112v120H114z"/>
+    <path stroke="#7a58c4" stroke-width="2" d="M142 398h56c-4 14 0 24 14 34h-84c14-10 18-20 14-34zM102 432h136v12H102zM110 444h120l-6 10H116z"/>
+    <path d="M98 66C86 82 80 98 80 116C79 124 76 130 72 139L55 166C52 172 56 176 63 177L72 179C73 183 66 187 66 192C66 196 71 197 77 198C71 200 68 203 69 208C70 213 77 213 77 218C77 223 70 226 71 235C73 246 84 251 96 249C108 247 118 243 128 240C134 258 132 276 122 292C108 310 84 316 70 334C62 346 66 362 78 372C110 398 140 404 168 404C210 404 250 392 274 366C284 352 280 336 268 326C244 310 218 304 212 276C208 256 210 236 214 214L200 60Z"/>
+    <g fill="#7c56cf"><path opacity=".5" d="M100 248C128 240 150 222 160 192C174 214 178 250 158 288C146 270 138 256 128 241Z"/><path opacity=".16" d="M122 150C114 176 120 200 100 218C126 214 148 198 152 166Z"/></g>
+    <g fill="none" stroke="#7a52c6" stroke-width="2.500">
+      <path d="M82 121C92 114 106 115 118 123M87 135C94 127 105 128 113 135C105 141 95 141 88 137M65 176C67 168 76 168 79 176M77 198C84 199 90 198 95 194M178 218C176 252 162 284 142 308M92 332C114 322 132 322 146 332"/>
+      <path opacity=".75" d="M222 300C204 340 160 372 118 392M241 309C228 346 198 380 160 402M259 321C252 352 232 380 204 398"/>
+    </g>
+    <path stroke="#7a52c6" stroke-width="2" d="M88 96a17 17 0 0 1 2-28a17 17 0 0 1 16-24a17 17 0 0 1 26-17a17 17 0 0 1 30-7a17 17 0 0 1 31 5a17 17 0 0 1 27 17a17 17 0 0 1 18 26a17 17 0 0 1 8 30a17 17 0 0 1-3 32a17 17 0 0 1-8 30a17 17 0 0 1-9 28a17 17 0 0 1-14 26a17 17 0 0 1-24 2a17 17 0 0 1-8-24a17 17 0 0 1-8-20a17 17 0 0 1-26-4a17 17 0 0 1-14-28a17 17 0 0 1-8-26a17 17 0 0 1-20-10a17 17 0 0 1-16-8Z"/>
+    <g fill="none" stroke="#8a62d2" stroke-width="2.500">
+      <use href="#curl" x="101" y="66"/><use href="#curl" x="119" y="46"/><use href="#curl" x="147" y="35"/><use href="#curl" x="178" y="36"/><use href="#curl" x="206" y="50"/><use href="#curl" x="226" y="76"/><use href="#curl" x="150" y="60"/><use href="#curl" x="184" y="66"/><use href="#curl" x="118" y="98"/><use href="#curl" x="144" y="112"/><use href="#curl" x="172" y="116"/><use href="#curl" x="202" y="130"/><use href="#curl" x="228" y="156"/><use href="#curl" x="194" y="160"/><use href="#curl" x="216" y="184"/><use href="#curl" x="198" y="204"/>
+      <path stroke="#5a35ad" stroke-width="12" d="M85 86C128 68 192 84 243 130"/><path stroke="#7ef0f4" stroke-width="8" d="M85 86C128 68 192 84 243 130"/>
+    </g>
+    <path stroke="#7a52c6" stroke-width="2.500" d="M151 150C158 136 176 141 174 157C172 169 165 172 161 183C154 184 151 172 151 150ZM158 153C163 147 169 152 166 159C164 163 160 164 160 169"/>
+  </g>
+  <g class="slip"><g clip-path="url(#bands)"><use href="#bust" x="8"/></g></g>
+</svg>
+
+<h1 class="title">Plaza After Hours</h1>
+<p class="osd"><span><span class="on">PLAY<i></i></span><span class="off">PAUSE<i></i></span></span><span>AUG 14 1993</span></p>
+</main>
+</body>
+</html>

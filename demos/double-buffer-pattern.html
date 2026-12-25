@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Harbour, one whole picture at a time</title>
+<style id="scene">
+:root{--ink:#14213a;--red:#b42a14;--page:#d3e5e1;--sun:#ffdf6b}
+html,body{margin:0;height:100%;background:var(--page)}
+body{height:100svh;overflow:hidden}
+.view{display:block;width:100%;height:100%;font-family:"Avenir Next","Segoe UI",Candara,"Trebuchet MS",sans-serif;font-weight:700;fill:var(--ink)}
+.wide{--sw:-56.36deg}
+.tall{--sw:-73.74deg;display:none}
+.defs{position:absolute;width:0;height:0}
+.r{text-anchor:end}
+.m{text-anchor:middle}
+.w{fill:var(--red)}
+.fi{stroke:var(--ink)}
+.fw{stroke:var(--red)}
+.ln{stroke:var(--red);stroke-width:.45}
+.cv{fill:#f1f7f5}
+.idle,.live,.dots{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.idle{stroke:#9dbab5;stroke-width:var(--t)}
+.live{stroke:var(--ink);stroke-width:var(--t)}
+.dots{stroke:var(--sun);stroke-width:var(--d);stroke-dasharray:0 24}
+.wide{--t:14px;--d:7px}
+.tall{--t:10px;--d:5px}
+.pin{fill:var(--page);stroke:var(--ink);stroke-width:5}
+
+/* resting state: A is shown, B is a bit over half drawn */
+.b{visibility:hidden}
+.cv,.pen{transform:translateY(12px)}
+.cv.o{transform:translateY(20px)}
+.dr{transform:translateX(14px)}
+
+@media (prefers-reduced-motion:no-preference){
+.a,.b{animation:shown 12s -3s infinite}
+.cv{animation:draw 12s -3s infinite}
+.pen{animation:pen 12s -3s infinite}
+.arm{animation:swap 12s -3s infinite}
+.b,.cv.o,.pen.o{animation-delay:-9s}
+.dr{animation:drift 2.1s ease-in-out infinite alternate}
+.dots{animation:flow 2.4s linear infinite}
+}
+@keyframes shown{0%,47.99%{visibility:visible}48%,97.99%{visibility:hidden}98%,100%{visibility:visible}}
+@keyframes draw{0%{transform:translateY(0);animation-timing-function:steps(20,end)}42%,100%{transform:translateY(20px)}}
+@keyframes pen{0%{transform:translateY(0);animation-timing-function:steps(20,end)}42%,97.99%{transform:translateY(20px)}98%,100%{transform:translateY(0)}}
+@keyframes swap{0%,45%{transform:rotate(0deg)}48%,95%{transform:rotate(var(--sw))}98%,100%{transform:rotate(0deg)}}
+@keyframes drift{from{transform:translateX(2px)}to{transform:translateX(24px)}}
+@keyframes flow{to{stroke-dashoffset:-48}}
+
+@media (max-aspect-ratio:1/1){
+.wide{display:none}
+.tall{display:block}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="cell" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1M0 0V1" fill="none" stroke="#14213a" stroke-opacity=".3" stroke-width=".1"/></pattern>
+<rect id="grid" width="32" height="20" fill="url(#cell)"/>
+<rect id="edge" x="-.3" y="-.3" width="32.6" height="20.6" fill="none" stroke-width=".6"/>
+<g id="base" shape-rendering="crispEdges">
+<path fill="#1c2452" d="M0 0h32v20H0z"/>
+<path fill="#cfd8f0" d="M2 10h1v1H2zM8 12h1v1H8zM29 10h1v1h-1zM10 1h1v1h-1zM22 10h1v1h-1zM4 3h1v1H4zM27 4h1v1h-1z"/>
+<path fill="#2f679f" d="M0 15h32v5H0z"/>
+<path fill="#74aad0" d="M1 17h4v1H1zM26 18h4v1h-4zM7 18h3v1H7zM15 18h4v1h-4z"/>
+<path fill="#5d6188" d="M11 14h10v1h1v1h1v1H9v-1h1v-1h1z"/>
+<path fill="#f7f2e6" d="M14 6h4v4h1v4h-6v-4h1z"/>
+<path fill="#3c9a86" d="M14 8h4v2h-4zM13 12h6v2h-6zM13 5h6v1h-6zM15 1h2v1h1v1h-4v-1h1z"/>
+<path fill="#fff3b8" d="M14 3h4v2h-4z"/>
+</g>
+<path id="beam" shape-rendering="crispEdges" fill="#ffdf6b" d="M18 3h3v-1h4v-1h4v-1h3v8h-3v-1h-4v-1h-4v-1h-3z"/>
+<path id="boat" shape-rendering="crispEdges" fill="#f7f2e6" d="M2 0h1v1h1v1h1v1h1v1H5v1H1v-1H0v-1h2z"/>
+<g id="fa"><use href="#base"/><use href="#beam" transform="matrix(-1 0 0 1 32 0)"/><use href="#boat" x="23" y="11"/></g>
+<g id="fb"><use href="#base"/><use href="#beam"/><use href="#boat" x="25" y="11"/></g>
+<g id="pencil" transform="rotate(45)">
+<path fill="#b42a14" d="M2-.95h4.4v1.9H2z"/>
+<path fill="#f3d3a0" d="M0 0L2-.95v1.9z"/>
+<path fill="#14213a" d="M0 0L.8-.38v.76zM6.4-.95h.9v1.9h-.9z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="view wide" viewBox="0 0 1280 800" role="img" aria-label="Two memories hold a lighthouse picture. A pencil fills one row by row while a switch connects the finished one to the screen. When the drawing is done, the switch flips.">
+<text x="56" y="88" font-size="34">Memory A</text>
+<text class="r a" x="408" y="88" font-size="34">showing</text>
+<text class="r b w" x="408" y="88" font-size="34">drawing</text>
+<text x="56" y="468" font-size="34">Memory B</text>
+<text class="r a w" x="408" y="468" font-size="34">drawing</text>
+<text class="r b" x="408" y="468" font-size="34">showing</text>
+
+<path class="idle" d="M418 220H448V350M418 600H448V470"/>
+<g class="a"><path class="live" d="M418 220H448V350"/><path class="dots" d="M418 220H448V350"/></g>
+<g class="b"><path class="live" d="M418 600H448V470"/><path class="dots" d="M418 600H448V470"/></g>
+<path class="live" d="M560 410H620"/>
+<circle class="pin" cx="448" cy="350" r="12"/><circle class="pin" cx="448" cy="470" r="12"/>
+<g transform="translate(560 410)"><g class="arm"><path class="live" d="M-112-60L0 0"/><path class="dots" d="M-112-60L0 0"/></g><circle class="pin" r="14"/></g>
+<text font-size="26"><tspan x="464" y="522">swap only</tspan><tspan x="464" y="554">when done</tspan></text>
+
+<g transform="translate(56 110) scale(11)">
+<svg width="32" height="20"><use href="#fa"/><rect class="cv o" width="32" height="20"/><use href="#grid"/></svg>
+<use class="a fi" href="#edge"/><use class="b fw" href="#edge"/>
+<g class="b"><g class="pen o"><path class="ln" d="M0 0H32"/><g class="dr"><use href="#pencil"/></g></g></g>
+</g>
+<g transform="translate(56 490) scale(11)">
+<svg width="32" height="20"><use href="#fb"/><rect class="cv" width="32" height="20"/><use href="#grid"/></svg>
+<use class="b fi" href="#edge"/><use class="a fw" href="#edge"/>
+<g class="a"><g class="pen"><path class="ln" d="M0 0H32"/><g class="dr"><use href="#pencil"/></g></g></g>
+</g>
+
+<text x="634" y="178" font-size="44">Always a whole picture</text>
+<path d="M896 600h52v52h54v14H842v-14h54z"/>
+<rect x="616" y="212" width="612" height="396" rx="14"/>
+<g transform="translate(634 230) scale(18)"><use class="a" href="#fa"/><use class="b" href="#fb"/></g>
+</svg>
+
+<svg class="view tall" viewBox="0 -12 390 800" role="img" aria-label="A screen always shows a whole lighthouse picture from one memory while a pencil fills the other. When the drawing is done, the switch flips.">
+<text class="m" x="195" y="66" font-size="26">Always a whole picture</text>
+<path class="live" d="M195 300V372"/>
+<rect x="25" y="90" width="340" height="220" rx="9"/>
+<g transform="translate(35 100) scale(10)"><use class="a" href="#fa"/><use class="b" href="#fb"/></g>
+
+<path class="idle" d="M105 532V492H135V452M285 532V492H255V452"/>
+<g class="a"><path class="live" d="M105 532V492H135V452"/><path class="dots" d="M105 532V492H135V452"/></g>
+<g class="b"><path class="live" d="M285 532V492H255V452"/><path class="dots" d="M285 532V492H255V452"/></g>
+<circle class="pin" cx="135" cy="452" r="9"/><circle class="pin" cx="255" cy="452" r="9"/>
+<g transform="translate(195 372)"><g class="arm"><path class="live" d="M-60 80L0 0"/><path class="dots" d="M-60 80L0 0"/></g><circle class="pin" r="10"/></g>
+<text font-size="17"><tspan x="270" y="368">swap only</tspan><tspan x="270" y="390">when done</tspan></text>
+
+<g transform="translate(25 540) scale(5)">
+<svg width="32" height="20"><use href="#fa"/><rect class="cv o" width="32" height="20"/><use href="#grid"/></svg>
+<use class="a fi" href="#edge"/><use class="b fw" href="#edge"/>
+<g class="b"><g class="pen o"><path class="ln" d="M0 0H32"/><g class="dr"><use href="#pencil"/></g></g></g>
+</g>
+<g transform="translate(205 540) scale(5)">
+<svg width="32" height="20"><use href="#fb"/><rect class="cv" width="32" height="20"/><use href="#grid"/></svg>
+<use class="b fi" href="#edge"/><use class="a fw" href="#edge"/>
+<g class="a"><g class="pen"><path class="ln" d="M0 0H32"/><g class="dr"><use href="#pencil"/></g></g></g>
+</g>
+<g class="m" font-size="20">
+<text x="105" y="694">Memory A</text>
+<text class="a" x="105" y="720">showing</text>
+<text class="b w" x="105" y="720">drawing</text>
+<text x="285" y="694">Memory B</text>
+<text class="a w" x="285" y="720">drawing</text>
+<text class="b" x="285" y="720">showing</text>
+</g>
+</svg>
+</body>
+</html>

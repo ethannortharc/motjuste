@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rye loaf, old oven</title>
+<style id="scene">
+:root{--wall:#f4d2ca;--ink:#1e1a3c;--blue:#2a46c8;--deep:#1b3092;--pale:#c9d3ff;--yolk:#ffd23f;--paper:#fffaf4;--enamel:#a9cab8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wall)}
+svg{display:block;width:100%;font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:600;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide{height:100vh;min-height:500px}
+.tall{display:none;height:max(100vh,min(205vw,800px))}
+text{text-anchor:middle}
+.l{text-anchor:start}
+.b{font-weight:800}
+.call{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+.w{fill:#fff}
+.p{fill:var(--pale)}
+.sleeve{fill:var(--blue)}
+.cavity{fill:var(--deep)}
+.notch{fill:var(--wall)}
+.paper{fill:var(--paper);stroke:var(--ink)}
+.plug{fill:#fff;stroke:var(--ink)}
+.out{stroke:var(--ink)}
+.in{stroke:#fff}
+.cell{fill:none;stroke:#8496f0;stroke-width:2.5}
+.arr{fill:none;stroke:#8496f0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hot{fill:var(--yolk);animation:hit 6s linear infinite}
+.bead{fill:var(--yolk);stroke:var(--ink);transform:translate(var(--mx),var(--my))}
+.ask{animation:ask 6s ease-in-out infinite}
+.tell{animation:tell 6s ease-in-out infinite}
+.hand{transform:rotate(25deg);transform-origin:0 0;animation:click 6s ease-out infinite}
+.fire{animation:fire 6s ease-in-out infinite}
+@keyframes ask{0%{transform:translate(var(--x0),var(--y0))}38%,100%{transform:translate(var(--x1),var(--y1))}}
+@keyframes tell{0%,46%{transform:translate(var(--x0),var(--y0))}84%,100%{transform:translate(var(--x1),var(--y1))}}
+@keyframes hit{0%,35%,54%,100%{fill:#ffd23f}43%{fill:#fff6cf}}
+@keyframes click{0%,82%,94%,100%{transform:rotate(25deg)}87%{transform:rotate(12deg)}}
+@keyframes fire{0%,82%,100%{opacity:.8}91%{opacity:1}}
+@media (max-width:859px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.hot,.bead,.hand,.fire{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="fl" width="23" height="34" patternUnits="userSpaceOnUse" patternTransform="translate(40 384)">
+<path fill="#ff8a2b" d="M11.5 3q9 13 7 21-2 8-7 8t-7-8q-2-8 7-21z"/>
+<path fill="#ffd23f" d="M11.5 17q5 6 3.500 10-1 4-3.500 4t-3.500-4q-1.500-4 3.500-10z"/>
+</pattern>
+<g id="loaf">
+<path fill="#b5652f" d="M8 56C-4 30 24 8 60 8s64 22 52 48q-2 8-10 8H18q-8 0-10-8z"/>
+<path fill="none" stroke="#f3cf9b" stroke-width="6" stroke-linecap="round" d="M32 24l10 18M56 19l10 18M80 21l10 18"/>
+</g>
+<g id="row">
+<rect class="cell" x="-52" y="-27" width="104" height="54" rx="27"/>
+<path class="arr" d="M62 -6l6 6-6 6"/>
+<rect class="cell" x="81" y="-27" width="54" height="54"/>
+</g>
+<g id="col">
+<rect class="cell" x="-37" y="-21" width="74" height="42" rx="21"/>
+<path class="arr" d="M-5 27l5 5 5-5"/>
+<rect class="cell" x="-21" y="39" width="42" height="42"/>
+</g>
+<g id="oven">
+<rect width="310" height="460" rx="20" fill="#a9cab8" stroke="#1e1a3c" stroke-width="6"/>
+<rect x="172" y="24" width="38" height="40" fill="#ffd23f"/>
+<g font-size="24">
+<text x="86" y="177">1</text><text x="74" y="107">2</text><text x="119" y="53">3</text>
+<text class="b" x="191" y="54" font-size="30">4</text>
+<text x="236" y="107">5</text><text x="224" y="177">6</text>
+</g>
+<g transform="translate(155 120)">
+<circle r="54" fill="#fffaf4" stroke="#1e1a3c" stroke-width="6"/>
+<g class="hand"><rect x="-10" y="-46" width="20" height="84" rx="10" fill="#1e1a3c"/><rect x="-3" y="-41" width="6" height="24" rx="3" fill="#ffd23f"/></g>
+</g>
+<rect x="55" y="212" width="200" height="14" rx="7" fill="#1e1a3c"/>
+<rect x="40" y="248" width="230" height="174" rx="12" fill="#45172a"/>
+<use href="#loaf" transform="translate(86 292) scale(1.150)"/>
+<path d="M52 370H258" stroke="#d99a8a" stroke-width="4"/>
+<rect class="fire" x="40" y="384" width="230" height="34" fill="url(#fl)"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A recipe app calls heatTo 180. A blue sleeve around an old gas oven turns that into turnDial 4. App and oven are unchanged.">
+<rect class="sleeve" x="470" y="80" width="770" height="640" rx="36"/>
+<circle class="notch" cx="470" cy="400" r="30"/>
+<rect class="cavity" x="883" y="178" width="334" height="484" rx="28"/>
+
+<path class="out" d="M270 400H470" stroke-width="8"/>
+<path class="in" d="M690 400H895" stroke-width="8"/>
+<circle class="bead ask" r="13" stroke-width="4" style="--x0:250px;--y0:400px;--x1:470px;--y1:400px;--mx:360px;--my:400px"/>
+<rect class="bead tell" x="-13" y="-13" width="26" height="26" stroke-width="4" style="--x0:667px;--y0:400px;--x1:895px;--y1:400px;--mx:786px;--my:400px"/>
+
+<rect class="paper" x="40" y="190" width="230" height="460" rx="20" stroke-width="8"/>
+<use href="#loaf" x="95" y="220"/>
+<text x="155" y="334" font-size="30">Rye loaf</text>
+<text class="b" x="155" y="421" font-size="58">180 °C</text>
+<text x="155" y="478" font-size="26">40 min</text>
+<rect x="70" y="548" width="170" height="66" rx="33"/>
+<text class="w" x="155" y="591" font-size="28">Bake</text>
+<text x="155" y="695" font-size="21">Recipe app, unchanged</text>
+<circle class="plug" cx="470" cy="400" r="21" stroke-width="6"/>
+<text class="call" x="360" y="362" font-size="24">heatTo(180)</text>
+
+<text class="b w l" x="508" y="143" font-size="36">°C outside, gas marks inside</text>
+<g class="p" font-size="20"><text x="559" y="201">°C</text><text x="667" y="201">gas</text></g>
+<use href="#row" x="559" y="244"/><use href="#row" x="559" y="322"/><use href="#row" x="559" y="478"/><use href="#row" x="559" y="556"/><use href="#row" x="559" y="634"/>
+<g class="p" font-size="26">
+<text x="562" y="253">150°</text><text x="667" y="253">2</text>
+<text x="562" y="331">160°</text><text x="667" y="331">3</text>
+<text x="562" y="487">190°</text><text x="667" y="487">5</text>
+<text x="562" y="565">200°</text><text x="667" y="565">6</text>
+<text x="562" y="643">220°</text><text x="667" y="643">7</text>
+</g>
+<path d="M600 400H640" stroke="#ffd23f" stroke-width="8"/>
+<rect class="hot" x="504" y="366" width="112" height="68" rx="34"/>
+<rect class="hot" x="633" y="366" width="68" height="68"/>
+<g class="b"><text x="563" y="413" font-size="37">180°</text><text x="667" y="417" font-size="48">4</text></g>
+<text class="call w" x="786" y="362" font-size="24">turnDial(4)</text>
+
+<use href="#oven" x="895" y="190"/>
+<rect x="895" y="371" width="32" height="58"/>
+<rect class="plug" x="874" y="379" width="42" height="42" stroke-width="6"/>
+<text class="w" x="1050" y="697" font-size="21">Gas oven, unchanged</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A recipe app calls heatTo 180. A blue sleeve around an old gas oven turns that into turnDial 4. App and oven are unchanged.">
+<rect class="sleeve" x="12" y="222" width="366" height="564" rx="24"/>
+<circle class="notch" cx="152" cy="222" r="23"/>
+<rect class="cavity" x="43" y="462" width="218" height="315" rx="18"/>
+
+<path class="out" d="M152 150V222" stroke-width="6"/>
+<path class="in" d="M152 238V300M152 390V470" stroke-width="6"/>
+<circle class="bead ask" r="9" stroke-width="3" style="--x0:152px;--y0:134px;--x1:152px;--y1:222px;--mx:152px;--my:180px"/>
+<rect class="bead tell" x="-9" y="-9" width="18" height="18" stroke-width="3" style="--x0:152px;--y0:374px;--x1:152px;--y1:470px;--mx:152px;--my:428px"/>
+
+<rect class="paper" x="20" y="16" width="350" height="134" rx="16" stroke-width="6"/>
+<use href="#loaf" transform="translate(36 30) scale(.9)"/>
+<text x="90" y="125" font-size="18">Rye loaf</text>
+<text class="b l" x="162" y="82" font-size="46">180 °C</text>
+<text class="l" x="164" y="125" font-size="15">Recipe app, unchanged</text>
+<circle class="plug" cx="152" cy="222" r="16" stroke-width="5"/>
+<text class="call l" x="180" y="192" font-size="18">heatTo(180)</text>
+
+<g class="b w" font-size="18"><text class="l" x="190" y="249">°C outside,</text><text class="l" x="190" y="276">gas marks inside</text></g>
+<use href="#col" x="62" y="314"/><use href="#col" x="242" y="314"/><use href="#col" x="328" y="314"/>
+<g class="p" font-size="19">
+<text x="64" y="321">160°</text><text x="62" y="381">3</text>
+<text x="244" y="321">190°</text><text x="242" y="381">5</text>
+<text x="330" y="321">200°</text><text x="328" y="381">6</text>
+</g>
+<path d="M152 330V360" stroke="#ffd23f" stroke-width="6"/>
+<rect class="hot" x="108" y="290" width="88" height="48" rx="24"/>
+<rect class="hot" x="128" y="350" width="48" height="48"/>
+<g class="b"><text x="154" y="324" font-size="28">180°</text><text x="152" y="386" font-size="34">4</text></g>
+<text class="call w l" x="180" y="434" font-size="18">turnDial(4)</text>
+
+<use href="#oven" transform="translate(51 470) scale(.65)"/>
+<rect class="plug" x="138" y="453" width="28" height="28" stroke-width="5"/>
+<g class="w" font-size="16"><text class="l" x="274" y="618">Gas oven,</text><text class="l" x="274" y="643">unchanged</text></g>
+</svg>
+</body>
+</html>

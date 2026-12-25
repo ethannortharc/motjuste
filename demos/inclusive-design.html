@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fennel Street tram tickets</title>
+<style id="core">
+.inclusive-design {
+  --ink: #000;                          /* text and background */
+  --paper: #fff;                        /* cards, 21:1 on ink */
+  --signal: #ffd500;                    /* chosen or on, 14:1 on ink */
+  --line-a: #0a4fd0;                    /* colour of each line; */
+  --line-b: #d63a10;                    /* pattern, shape and letter */
+  --line-c: #00754a;                    /* always go with it */
+  --row: clamp(88px, 22vw, 120px);      /* height of one choice */
+  --ring: clamp(5px, 1vw, 6px);         /* thickness of the focus ring */
+  container-type: inline-size;
+  padding: clamp(16px, 2.2vw, 28px);
+  background: var(--ink);
+  color: var(--paper);
+  font: 800 20px/1.1 "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.inclusive-design__set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.inclusive-design__title { padding: 0; margin-bottom: clamp(12px, 1.5cqi, 18px); font-size: clamp(44px, 7.2cqi, 88px); line-height: 1; letter-spacing: -.03em; }
+.inclusive-design__list { display: grid; gap: clamp(20px, 2.1cqi, 26px); }
+
+.inclusive-design__option, .inclusive-design__mode {
+  position: relative; display: flex; align-items: center; cursor: pointer;
+  border: 4px solid var(--paper);
+}
+.inclusive-design__option { gap: clamp(12px, 2cqi, 26px); padding-right: clamp(10px, 2cqi, 26px); background: var(--paper); color: var(--ink); }
+.inclusive-design__option--a { --line: var(--line-a); }
+.inclusive-design__option--b { --line: var(--line-b); }
+.inclusive-design__option--c { --line: var(--line-c); }
+.inclusive-design__sign { flex: none; width: var(--row); height: var(--row); background: var(--line); border-right: 4px solid var(--ink); box-sizing: border-box; forced-color-adjust: none; }
+.inclusive-design__name { flex: 1; min-width: 0; font-size: clamp(29px, 4.9cqi, 60px); line-height: 1; letter-spacing: -.02em; }
+.inclusive-design__name small { display: block; margin-top: .3em; font-size: clamp(17px, 2.1cqi, 26px); font-weight: 600; letter-spacing: 0; }
+.inclusive-design__option:hover .inclusive-design__name { text-decoration: underline; text-decoration-thickness: 4px; }
+
+/* chosen: a tick and a word as well as the yellow */
+.inclusive-design__option input { appearance: none; order: 2; flex: none; display: grid; place-content: center; width: clamp(34px, 4.6cqi, 56px); aspect-ratio: 1; margin: 0; border: 5px solid; border-radius: 50%; color: inherit; outline: 0; font-size: clamp(34px, 4.6cqi, 56px); }
+.inclusive-design__option input:checked { background: var(--ink); }
+.inclusive-design__option input:checked::before { content: ""; width: .4em; height: .18em; border: solid var(--signal); border-width: 0 0 .12em .12em; transform: translateY(-.06em) rotate(-45deg); }
+.inclusive-design__option:has(:checked)::after { content: "Chosen"; order: 1; font-size: 24px; }
+.inclusive-design :is(.inclusive-design__option, .inclusive-design__mode):has(:checked) { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+
+/* focus: two rings on ink, so they show on any background; they rest on the current choice */
+.inclusive-design:not(:focus-within) .inclusive-design__option:has(:checked),
+.inclusive-design :is(.inclusive-design__option, .inclusive-design__mode):has(:focus) {
+  z-index: 1; outline: 3px solid transparent; /* appears in forced-colours mode */
+  box-shadow: 0 0 0 calc(var(--ring) * .7) var(--ink), 0 0 0 calc(var(--ring) * 1.5) var(--paper),
+    0 0 0 calc(var(--ring) * 2) var(--ink), 0 0 0 calc(var(--ring) * 3) var(--signal);
+}
+
+.inclusive-design__modes { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: clamp(18px, 2.1cqi, 26px); margin-top: clamp(24px, 2.6cqi, 32px); }
+.inclusive-design__mode { gap: 16px; min-height: 80px; padding: 0 20px; font-size: clamp(16px, 2.6cqi, 32px); }
+.inclusive-design__mode::after { content: "Off"; margin-left: auto; }
+.inclusive-design__mode:has(:checked)::after { content: "On"; }
+.inclusive-design__mode input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.inclusive-design__mode svg { flex: none; width: clamp(30px, 3.7cqi, 46px); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@container (max-width: 640px) {
+  .inclusive-design__option:has(:checked)::after { display: none; }
+  .inclusive-design__modes { grid-template-columns: repeat(3, 1fr); }
+  .inclusive-design__mode { flex-direction: column; gap: 4px; padding: 8px 2px; text-align: center; }
+  .inclusive-design__mode::after { margin: auto 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inclusive-design__mode:has(:checked) .inclusive-design__wave { animation: inclusive-design-wave 2.4s ease-in-out infinite; }
+}
+.inclusive-design:has([value=still]:checked) * { animation: none; }
+@keyframes inclusive-design-wave { 50% { opacity: .2; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #000; color: #fff; font: 800 20px/1.2 "Atkinson Hyperlegible", "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.strip { display: flex; align-items: center; gap: 28px; height: 52px; padding: 0 16px; background: #ffd500; color: #000; font-size: 18px; }
+.strip h1 { margin: 0 auto 0 0; font-size: 22px; letter-spacing: -.01em; }
+.kiosk { position: relative; }
+.kiosk .inclusive-design { --row: 78px; }
+.side { display: grid; gap: 14px; padding: 0 16px 16px; }
+
+.say { display: flex; align-items: center; gap: 16px; margin: 0; font-size: 18px; }
+.say span { display: none; }
+.bars { display: none; flex: none; width: 46px; stroke: #ffd500; stroke-width: 6; stroke-linecap: round; }
+body:has([value=listen]:checked) .bars,
+body:has([value=listen]:checked):has([value=a]:checked) .say-a,
+body:has([value=listen]:checked):has([value=b]:checked) .say-b,
+body:has([value=listen]:checked):has([value=c]:checked) .say-c,
+body:has([value=speak]:checked) .say-you,
+body:not(:has([value=listen]:checked, [value=speak]:checked)) .say-off { display: block; }
+.bars path { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .bars path { animation: bar 1.8s ease-in-out infinite; }
+  .bars path:nth-child(2n) { animation-delay: -.7s; }
+  .bars path:nth-child(3n) { animation-delay: -1.2s; }
+}
+body:has([value=still]:checked) .bars path { animation: none; }
+@keyframes bar { 50% { transform: scaleY(.45); } }
+
+.slip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 18px; background: #ececec; color: #000; filter: grayscale(1); }
+.slip h2 { margin: 0; font-size: 22px; line-height: 1.1; }
+.slip p { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
+.slip svg { height: 122px; min-height: 0; }
+.track { fill: none; stroke-width: 24; stroke-linejoin: round; }
+.track use:first-child { stroke: #000; stroke-width: 32; }
+
+@media (min-width: 1000px) {
+  .strip { height: 70px; padding: 0 28px; font-size: 28px; }
+  .strip h1 { font-size: 36px; }
+  .kiosk { --r: clamp(104px, 15vh, 150px); }
+  .kiosk .inclusive-design { --row: var(--r); padding-top: 24px; }
+  .kiosk .inclusive-design__set { margin-right: 386px; }
+  .side { position: absolute; top: 24px; right: 28px; width: 350px; padding: 0; gap: 18px; }
+  .say { height: 88px; font-size: 24px; }
+  .slip { flex-direction: column; align-items: stretch; height: calc(var(--r) * 3 + 76px); padding: 20px; }
+  .slip h2 { font-size: 30px; }
+  .slip p { font-size: 22px; }
+  .slip svg { flex: 1; width: 100%; height: auto; }
+}
+</style>
+</head>
+<body>
+<header class="strip"><h1>Fennel Street</h1><span>Stop 14</span><time datetime="09:42">09:42</time></header>
+<main class="kiosk">
+<!-- use:start -->
+<form class="inclusive-design">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="inclusive-design-stripes" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#fff" d="M0 0h8v18H0z"/></pattern>
+      <pattern id="inclusive-design-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5.5" fill="#fff"/></pattern>
+      <pattern id="inclusive-design-peaks" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M-5 19 10 7l15 12" fill="none" stroke="#fff" stroke-width="5.5"/></pattern>
+      <g id="inclusive-design-a" text-anchor="middle" font-size="42"><circle cx="50" cy="50" r="32" fill="#fff" stroke="#000" stroke-width="6"/><text x="50" y="65">A</text></g>
+      <g id="inclusive-design-b" text-anchor="middle" font-size="42"><path d="M21 21h58v58H21z" fill="#fff" stroke="#000" stroke-width="6"/><text x="50" y="65">B</text></g>
+      <g id="inclusive-design-c" text-anchor="middle" font-size="37"><path d="M50 12 90 82H10z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round"/><text x="50" y="74">C</text></g>
+    </defs>
+  </svg>
+  <fieldset class="inclusive-design__set">
+    <legend class="inclusive-design__title">Which line?</legend>
+    <div class="inclusive-design__list">
+      <label class="inclusive-design__option inclusive-design__option--a">
+        <svg class="inclusive-design__sign" viewBox="0 0 100 100" role="img" aria-label="Line A"><path fill="url(#inclusive-design-stripes)" d="M0 0h100v100H0z"/><use href="#inclusive-design-a"/></svg>
+        <span class="inclusive-design__name">Harbour <small>Leaves in 2 min</small></span>
+        <input type="radio" name="line" value="a">
+      </label>
+      <label class="inclusive-design__option inclusive-design__option--b">
+        <svg class="inclusive-design__sign" viewBox="0 0 100 100" role="img" aria-label="Line B"><path fill="url(#inclusive-design-dots)" d="M0 0h100v100H0z"/><use href="#inclusive-design-b"/></svg>
+        <span class="inclusive-design__name">Market Hall <small>Leaves in 4 min</small></span>
+        <input type="radio" name="line" value="b" checked>
+      </label>
+      <label class="inclusive-design__option inclusive-design__option--c">
+        <svg class="inclusive-design__sign" viewBox="0 0 100 100" role="img" aria-label="Line C"><path fill="url(#inclusive-design-peaks)" d="M0 0h100v100H0z"/><use href="#inclusive-design-c"/></svg>
+        <span class="inclusive-design__name">Hill Park <small>Leaves in 9 min</small></span>
+        <input type="radio" name="line" value="c">
+      </label>
+    </div>
+  </fieldset>
+  <div class="inclusive-design__modes" role="group" aria-label="Sound, voice and motion">
+    <label class="inclusive-design__mode"><input type="checkbox" value="listen" checked>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/><path class="inclusive-design__wave" d="M16 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>Listen</label>
+    <label class="inclusive-design__mode"><input type="checkbox" value="speak">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>Speak</label>
+    <label class="inclusive-design__mode"><input type="checkbox" value="still">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 8.5v7M14.5 8.5v7"/></svg>Reduce motion</label>
+  </div>
+</form>
+<!-- use:end -->
+<aside class="side" aria-label="Spoken text and paper map">
+  <div class="say" role="status">
+    <svg class="bars" viewBox="0 0 46 44" aria-hidden="true"><path d="M5 16v12"/><path d="M17 5v34"/><path d="M29 11v22"/><path d="M41 17v10"/></svg>
+    <div>
+      <span class="say-a">“Line A, Harbour, leaves in 2 minutes.”</span>
+      <span class="say-b">“Line B, Market Hall, leaves in 4 minutes.”</span>
+      <span class="say-c">“Line C, Hill Park, leaves in 9 minutes.”</span>
+      <span class="say-you">Say “A”, “B” or “C”.</span>
+      <span class="say-off">Sound is off.</span>
+    </div>
+  </div>
+  <section class="slip">
+    <div><h2>Paper map</h2><p>Printed in one ink</p></div>
+    <svg viewBox="0 0 320 300" role="img" aria-label="Map: lines A, B and C all cross at Fennel Street">
+      <defs>
+        <path id="way-a" d="M44 48H150L210 108V268"/>
+        <path id="way-b" d="M44 150H300"/>
+        <path id="way-c" d="M44 252H108L250 110V32"/>
+      </defs>
+      <g class="track"><use href="#way-a"/><use href="#way-a" stroke="#0a4fd0"/><use href="#way-a" stroke="url(#inclusive-design-stripes)"/></g>
+      <g class="track"><use href="#way-c"/><use href="#way-c" stroke="#00754a"/><use href="#way-c" stroke="url(#inclusive-design-peaks)"/></g>
+      <g class="track"><use href="#way-b"/><use href="#way-b" stroke="#d63a10"/><use href="#way-b" stroke="url(#inclusive-design-dots)"/></g>
+      <g fill="#fff" stroke="#000" stroke-width="7"><circle cx="210" cy="150" r="25"/><path d="M190 268h40M300 130v40M230 32h40" stroke-width="10"/></g>
+      <circle cx="210" cy="150" r="11"/>
+      <use href="#inclusive-design-a" x="-6" y="-2"/><use href="#inclusive-design-b" x="-6" y="100"/><use href="#inclusive-design-c" x="-6" y="202"/>
+    </svg>
+  </section>
+</aside>
+</main>
+</body>
+</html>

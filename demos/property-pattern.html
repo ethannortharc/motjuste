@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three finds at the Wrenbury lost and found desk</title>
+<style id="scene">
+:root{
+  --wall:#256064;--low:#17494d;--beam:#0c3033;--buff:#f3e8cb;--ink:#1d2b2c;--amber:#ffb52e;--cord:#f48a6b;
+  --h:2.6rem;--g:.45rem;--c:.9rem;--x:1.7rem;--o:.95rem;--slide:1.2rem;--top:.75rem;
+  font-size:clamp(14.8px,4.1vw,18px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:var(--low);color:#f2f6ee;
+  font-family:"American Typewriter",Rockwell,"Roboto Slab","DejaVu Serif",Georgia,serif;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;height:2.9rem;padding:0 1rem;background:var(--beam);font-size:.88rem}
+h1{font-size:1em;font-weight:700}
+header p{color:#bfe0d6}
+main{display:grid;align-content:space-evenly;width:100%;max-width:30rem;margin:auto;height:100%;padding:0 1rem}
+article{display:grid;grid-template:2.8rem 1fr/8rem minmax(0,1fr);grid-template-areas:"plate tags" "thing tags"}
+svg{grid-area:thing;display:block;width:100%;height:7.4rem;margin-top:.7rem;border-bottom:.35rem solid var(--beam)}
+
+/* the class: an identical plate, screwed down */
+h2{grid-area:plate;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.25rem;color:#10344a;
+  font:700 1rem/1.15 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(circle at .6rem 50%,#7d9197 .2rem,transparent .23rem),
+    radial-gradient(circle at calc(100% - .6rem) 50%,#7d9197 .2rem,transparent .23rem),#f8faf5}
+h2 span{font-weight:500;font-size:.84rem}
+
+/* the tags: loose, on a cord */
+ul{grid-area:tags;list-style:none;padding-top:var(--top);align-self:start}
+li{position:relative;padding-left:var(--x);margin-bottom:var(--g)}
+li::before,li::after{content:"";position:absolute;background:var(--cord)}
+li::before{z-index:2;left:var(--c);width:calc(var(--x) - var(--c) + var(--o));height:.18rem;top:calc(var(--h)/2 - .09rem);border-radius:1rem}
+li::after{left:var(--c);width:.18rem;top:calc(var(--h)/-2 - var(--g));height:calc(var(--h) + var(--g))}
+li:first-child::after{left:0;width:calc(var(--c) + .18rem);top:.65rem;height:calc(var(--h)/2 - .6rem);background:none;
+  border:solid var(--cord);border-width:.18rem .18rem 0 0;border-top-right-radius:.5rem}
+li p,.off em{display:flex;align-items:center;width:calc(100% - var(--slide));height:var(--h);padding-left:calc(var(--o)*2.1)}
+li p{--paper:var(--buff);position:relative;z-index:1;color:var(--ink);font-weight:700;font-size:1.1rem;white-space:nowrap;
+  clip-path:polygon(calc(var(--o)*.8) 0,100% 0,100% 100%,calc(var(--o)*.8) 100%,0 74%,0 26%);
+  background:radial-gradient(circle at var(--o) 50%,var(--low) calc(var(--o)*.27),var(--paper) calc(var(--o)*.3))}
+li i{font-style:normal;font-weight:400;width:4.1rem;color:#4d4b38}
+em{display:block;font-style:normal;font-size:.86rem;line-height:1.5rem;height:1.4rem;white-space:nowrap}
+
+.on p{--paper:var(--amber)}
+.on em{color:var(--amber)}
+.chg em{color:#ffc0ad}
+s{position:relative;text-decoration:none;color:#6b6650}
+s::after{content:"";position:absolute;left:-8%;top:50%;width:116%;height:.16em;background:#c22f1c;transform:rotate(-7deg)}
+li b{color:#c22f1c;margin-left:.6em;font-size:1.12em}
+.off em{height:var(--h);border:.12rem dashed #9cc7bd;border-radius:var(--o) .2rem .2rem var(--o);color:#cfe8e0}
+.off p{position:absolute;top:0;left:var(--x);width:calc(100% - var(--x) - var(--slide));
+  transform:translate(calc(var(--slide)*.5),calc(var(--h) + 1.1rem)) rotate(5deg)}
+
+/* one calm loop, three events four seconds apart */
+.on p{animation:tie 12s -2s infinite ease-in-out}
+.off p{animation:drop 12s -10s infinite ease-in}
+.chg s::after{animation:strike 12s -6s infinite ease-in-out}
+.chg b{animation:note 12s -6s infinite}
+.on em{animation:note 12s -2s infinite}
+.chg em{animation:note 12s -6s infinite}
+.off em{animation:note 12s -10s infinite}
+@keyframes tie{0%{transform:translateX(var(--slide));opacity:0}5%,14%{transform:translateX(var(--slide));opacity:1}24%,96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes drop{0%{transform:none;opacity:0}5%,15%{transform:none;opacity:1}
+  26%,96%{transform:translate(calc(var(--slide)*.5),calc(var(--h) + 1.1rem)) rotate(5deg);opacity:1}
+  100%{transform:translate(calc(var(--slide)*.5),calc(var(--h) + 1.1rem)) rotate(5deg);opacity:0}}
+@keyframes strike{0%,14%{clip-path:inset(0 100% 0 0)}22%,97%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@keyframes note{0%,26%{opacity:0}31%,96%{opacity:1}100%{opacity:0}}
+
+@media (min-width:760px){
+  :root{font-size:clamp(9.6px,min(1.25vw,2vh),22px);--h:3.6rem;--g:.75rem;--c:1.4rem;--x:2.75rem;--o:1.4rem;--slide:2.5rem;--top:1.6rem}
+  body{background:var(--wall)}
+  header{height:4.8rem;background:none;font-size:2rem;padding:.8rem 4.5rem 0}
+  main{max-width:none;margin:0;align-content:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;
+    padding:0 max(2rem,calc(50% - 38rem)) 0 max(4.5rem,calc(50% - 35.5rem));
+    background:linear-gradient(to top,var(--low) 22.2rem,var(--beam) 22.2rem 27.6rem,transparent 27.6rem)}
+  article{grid-template:1fr 5.4rem 22.2rem/minmax(0,1fr);grid-template-areas:"thing" "plate" "tags"}
+  svg{height:16.4rem;width:calc(100% - var(--slide));margin:0;border:0;align-self:end}
+  h2{flex-direction:row;justify-content:space-between;width:calc(100% - var(--slide));height:3.7rem;align-self:center;padding:0 2.3rem;font-size:1.7rem;
+    background:radial-gradient(circle at 1.1rem 50%,#7d9197 .36rem,transparent .4rem),
+      radial-gradient(circle at calc(100% - 1.1rem) 50%,#7d9197 .36rem,transparent .4rem),#f8faf5}
+  h2 span{font-size:1.45rem}
+  li:first-child::after{left:var(--c);width:.18rem;top:-2.5rem;height:calc(var(--h)/2 + 2.5rem);border:0;border-radius:0;background:var(--cord)}
+  li p{font-size:1.65rem}
+  li i{width:6.5rem}
+  em{font-size:1.35rem;line-height:2.1rem;height:2rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Lost &amp; found desk</h1><p>Same class, different tags</p></header>
+<main>
+<article>
+  <svg viewBox="0 0 240 196" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M120 4V166" stroke="#dfe9e2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M18 104A102 92 0 0 1 222 104Q196 86 171 104Q145 86 120 104Q95 86 69 104Q44 86 18 104Z" fill="#ec6550"/>
+    <path d="M120 12Q78 44 69 104Q95 86 120 104ZM120 12Q206 34 222 104Q196 86 171 104Q162 44 120 12Z" fill="#c94735"/>
+    <path d="M130 176h25q8 0 6 7q-3 6-14 6h-17z" fill="#f08a3c"/>
+    <circle cx="121" cy="176" r="19" fill="#ffd95e"/><circle cx="127" cy="171" r="3.4" fill="#1d2b2c"/>
+  </svg>
+  <h2>FoundItem <span>No. 41</span></h2>
+  <ul>
+    <li><p><i>colour</i>red</p></li>
+    <li><p><i>handle</i>duck</p></li>
+    <li class="chg"><p><i>wet</i><s>yes</s><b>no</b></p><em>changed 14:20</em></li>
+  </ul>
+</article>
+<article>
+  <svg viewBox="0 0 240 196" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M92 72V56q0-10 10-10h36q10 0 10 10v16" fill="none" stroke="#6b3f2a" stroke-width="10"/>
+    <rect x="24" y="68" width="192" height="128" rx="13" fill="#c98f5c"/>
+    <path d="M24 112H216" stroke="#a87043" stroke-width="4"/>
+    <path d="M56 68h17v128H56zM167 68h17v128h-17z" fill="#6b3f2a"/>
+    <path d="M53 103h23v18H53zM164 103h23v18h-23z" fill="#e6d9b4"/>
+    <circle cx="120" cy="154" r="20" fill="#f8faf5"/><path d="M106 162l14-22 14 22z" fill="#256064"/>
+    <path d="M178 56q-9-10 0-20t0-20M198 56q-9-10 0-20t0-20" fill="none" stroke="#b9d987" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <h2>FoundItem <span>No. 42</span></h2>
+  <ul>
+    <li><p><i>colour</i>tan</p></li>
+    <li><p><i>locked</i>yes</p></li>
+    <li><p><i>weight</i>19 kg</p></li>
+    <li class="on"><p><i>smell</i>cheese</p><em>added 14:05</em></li>
+  </ul>
+</article>
+<article>
+  <svg viewBox="0 0 240 196" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <path d="M62 146H178" stroke="#8a5a3a" stroke-width="7"/>
+    <path d="M104 128l-14 50 20-6 16-34z" fill="#2f8f5b"/>
+    <path d="M98 92a25 25 0 0 1 50 0v28a25 27 0 0 1-50 0z" fill="#57c27a"/>
+    <path d="M100 100q22 6 17 44q-19-6-17-44z" fill="#2f8f5b"/>
+    <path d="M143 80q19 2 13 23q-5-7-15-7z" fill="#ffd95e"/>
+    <circle cx="131" cy="86" r="7" fill="#fff"/><circle cx="133" cy="86" r="3.4" fill="#1d2b2c"/>
+    <g fill="none" stroke="#e3c06a" stroke-width="3.5">
+      <circle cx="120" cy="13" r="9"/>
+      <path d="M58 184V86A62 62 0 0 1 182 86V184M120 24V184M88 184V86Q90 44 120 24Q150 44 152 86V184M58 86H182"/>
+    </g>
+    <rect x="48" y="181" width="144" height="15" rx="4" fill="#e3c06a"/>
+  </svg>
+  <h2>FoundItem <span>No. 43</span></h2>
+  <ul>
+    <li><p><i>says</i>ahoy</p></li>
+    <li><p><i>eats</i>figs</p></li>
+    <li class="off"><p><i>hungry</i>yes</p><em>removed 14:32</em></li>
+  </ul>
+</article>
+</main>
+</body>
+</html>

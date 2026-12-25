@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aldermoor range, oven panel</title>
+<style id="core">
+@property --turn{syntax:"<angle>";inherits:true;initial-value:0deg}
+.\33 d-and-hyperrealism{
+  --unit:clamp(11px,1.5vw,18px); /* scale of the whole panel */
+  --tilt:26deg;                  /* how low the camera sits */
+  --sway:6deg;                   /* how far the camera drifts sideways */
+  --amber:#ff9a1f;               /* lamp light */
+  --enamel:#f2491d;              /* pointer inlay */
+  --wood:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'><filter id='w' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.0016 .02' numOctaves='3' seed='11'/><feComponentTransfer><feFuncR type='table' tableValues='.3 .42 .33 .5 .36 .46 .3 .52 .38 .45 .28 .48 .34 .4'/></feComponentTransfer><feColorMatrix values='1 0 0 0 .03 .58 0 0 0 .01 .34 0 0 0 .01 0 0 0 0 1' result='g'/><feTurbulence type='fractalNoise' baseFrequency='.02 .7' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .02 0 0 0 0 0 2.8 0 0 0 -1.2'/><feComposite in2='g'/></filter><rect width='1600' height='900' filter='url(%23w)'/></svg>");
+  --n:4; --on:1; --turn:calc(-140deg + var(--n)*42deg);
+  font-size:var(--unit);box-sizing:border-box;width:92%;max-width:64em;min-height:28em;margin:2em auto;padding:2em;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:1em 5em;
+  border-radius:1em;background:radial-gradient(90% 130% at 14% 0,#ffe2b85c,#0000 46%,#0a0300b8),var(--wood) 50%/cover #4a2d1b;
+  box-shadow:inset 0 .12em 0 #ffdcae66,inset 0 -.2em .4em #0009,0 .7em 0 -.05em #26130a,1.5em 3em 3em #0007;
+  transform-style:preserve-3d;transform:perspective(90em) rotateX(var(--tilt)) rotateY(calc(var(--sway)*-1));
+  animation:hyper-camera 9s ease-in-out infinite alternate;transition:--turn .9s cubic-bezier(.3,1.5,.5,1);
+  &:has([value="90"]:checked){--n:0}
+  &:has([value="120"]:checked){--n:1}
+  &:has([value="150"]:checked){--n:2}
+  &:has([value="180"]:checked){--n:3}
+  &:has([value="240"]:checked){--n:5}
+  &:has([type=checkbox]:not(:checked)){--on:0}
+  & input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+  & label{cursor:pointer;-webkit-user-select:none;user-select:none}
+  & label:has(:focus-visible){outline:.15em solid var(--amber);outline-offset:.2em;border-radius:.4em}
+  /* every object stands on the panel and throws its shadow the same way */
+  &>*{position:relative;flex:none;width:var(--d);height:var(--d);transform-style:preserve-3d}
+  &>*::before,&>*::after{content:"";position:absolute;pointer-events:none}
+  &>*::before{top:0;left:0;width:calc(var(--d) + var(--fall));height:100%;border-radius:9em;transform-origin:calc(var(--d)/2) 50%;transform:translateZ(1px) rotate(42deg);background:linear-gradient(90deg,#080301 35%,#080301c0 65%,#08030100);filter:blur(.35em);opacity:.88}
+  /* nested slices stack into a knurled cylinder; the light stays put while the teeth turn */
+  & i{position:absolute;inset:0;border-radius:50%;transform:translateZ(.3em);transform-style:preserve-3d;background:repeating-conic-gradient(from var(--turn),#000b 0 1.2deg,#fff7 1.9deg 2.3deg,#0000 2.9deg 4deg),conic-gradient(from -45deg,#f6f6f4,#a9abab 45deg,#4a4c4d 100deg,#1c1d1e 165deg,#85888a 215deg,#46484a 245deg,#aeb0b0 295deg,#f6f6f4)}
+  & i>b{position:absolute;inset:.12em;border-radius:50%;transform:translateZ(.3em);background:radial-gradient(closest-side,#0000 90%,#0007 91%,#fffc 93%,#0000 96%),repeating-radial-gradient(circle,#0000 0 .07em,#0002 .1em .13em,#fff3 .17em .2em),conic-gradient(from -45deg,#fff,#c4c6c6 18deg,#7d7f80 50deg,#5d5f60 90deg,#8f9192 140deg,#e6e7e7 180deg,#8c8e8f 215deg,#565859 265deg,#8a8c8d 315deg,#fff);box-shadow:inset .1em .1em .1em #fff,inset -.12em -.12em .25em #0009;animation:hyper-glint 9s ease-in-out infinite alternate}
+}
+.\33 d-and-hyperrealism__dial{--d:15em;--fall:5.4em;margin:5em 5em 2.5em}
+.\33 d-and-hyperrealism__dial::after{inset:-2.6em;border-radius:50%;transform:translateZ(2px);background:repeating-conic-gradient(from -140.4deg,#f0dcb8 0 .8deg,#0000 .9deg 7deg);-webkit-mask:radial-gradient(closest-side,#0000 94.5%,#000 95%),conic-gradient(from -142deg,#000 214deg,#0000 0);-webkit-mask-composite:source-in;mask:radial-gradient(closest-side,#0000 94.5%,#000 95%) intersect,conic-gradient(from -142deg,#000 214deg,#0000 0)}
+.\33 d-and-hyperrealism__dial label{--a:calc(-140deg + var(--i)*42deg);position:absolute;top:50%;left:50%;padding:.4em;font:600 1.25em/1 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:#f3e0bd;text-shadow:0 -.06em .04em #000c,0 .05em 0 #ffdca044;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-9.3em) rotate(calc(var(--a)*-1)) translateZ(3px)}
+.\33 d-and-hyperrealism__dial label:is(:hover,:has(:checked)){color:#ffc05c;text-shadow:0 -.06em .04em #000c,0 0 .7em var(--amber)}
+.\33 d-and-hyperrealism__dial b:first-child::before{content:"";position:absolute;inset:27%;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 .08em,#0002 .12em .16em),conic-gradient(from 135deg,#fff,#9a9c9d 30deg,#55585a 90deg,#2f3132 180deg,#606264 270deg,#a7a9a9 330deg,#fff);box-shadow:inset .35em .35em .7em #000a,.07em .07em .08em #fff,-.05em -.05em .1em #0008}
+.\33 d-and-hyperrealism__dial b+b{background:none;box-shadow:none;animation:none;rotate:var(--turn)}
+.\33 d-and-hyperrealism__dial b+b::after{content:"";position:absolute;left:calc(50% - .24em);top:.85em;width:.48em;height:2.7em;border-radius:1em;background:linear-gradient(90deg,#0006,#0000 50%,#fff4),var(--enamel);box-shadow:inset .05em .05em .12em #000b,0 0 .06em .05em #fffb}
+.\33 d-and-hyperrealism__lamp{--d:6.5em;--fall:4em}
+.\33 d-and-hyperrealism__lamp::after{inset:-3.4em -5em -5em -3.4em;transform:translateZ(2px);background:radial-gradient(closest-side,color-mix(in srgb,var(--amber) 75%,transparent) 30%,color-mix(in srgb,var(--amber) 22%,transparent) 62%,transparent);opacity:var(--on);animation:hyper-breathe 4.5s ease-in-out infinite alternate}
+.\33 d-and-hyperrealism__lamp b+b{inset:.85em;transform:translateZ(.9em);animation:none;background:radial-gradient(circle at 73% 77%,#fff3c4,#ffc23c 14%,#0000 40%),radial-gradient(circle at 45% 42%,#ffd76a,var(--amber) 28%,#c24a04 62%,#4a1200 92%);box-shadow:inset .08em .08em .15em #ffeac8,inset -.2em -.25em .7em #3a0c00b0,inset .5em .6em 1em #5a190088,0 0 .3em .12em #1a0a04;filter:brightness(calc(.38 + .62*var(--on))) saturate(calc(.6 + .4*var(--on)));transition:filter .5s}
+.\33 d-and-hyperrealism__lamp b+b::after{content:"";position:absolute;left:17%;top:14%;width:34%;height:20%;border-radius:50% 50% 45% 45%/80% 80% 30% 30%;rotate:-40deg;background:linear-gradient(#fff,#fffb 55%,#fff2);filter:blur(.03em)}
+.\33 d-and-hyperrealism__tab{--d:7em;height:13em}
+.\33 d-and-hyperrealism__tab::before{width:100%;border-radius:.6em .6em 2.2em 2.2em;transform-origin:0 0;transform:translate(.7em,calc(.6em + var(--on)*1em)) translateZ(1px) skewX(12deg) scaleY(1.19);background:linear-gradient(#080301,#080301a8);filter:blur(.45em);transition:transform .45s}
+.\33 d-and-hyperrealism__tab::after{inset:-1em -.7em auto;height:2.2em;border-radius:.4em;transform:translateZ(1.4em);background:radial-gradient(circle at 1.1em 50%,#2b2c2d .13em,#a5a7a8 .17em .38em,#222a .45em,#0000 .52em),radial-gradient(circle at calc(100% - 1.1em) 50%,#2b2c2d .13em,#a5a7a8 .17em .38em,#222a .45em,#0000 .52em),repeating-linear-gradient(#0000 0 .08em,#0001 .1em .14em),linear-gradient(100deg,#fff,#b9bbbb 22%,#7e8081 55%,#d5d6d6 76%,#85878a);box-shadow:inset .08em .08em .05em #fff,0 .32em 0 -.02em #3f4143,.9em 1.2em .7em #000a}
+.\33 d-and-hyperrealism__tab b{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:2.3em;border-radius:.6em .6em 2.2em 2.2em;font:800 1em/1 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-indent:.18em;color:#4d230b;text-shadow:0 .07em 0 #ffdcaacc;transform-origin:50% 0;transform:translateY(calc(var(--on)*1em)) translateZ(.5em) rotateX(var(--lift,9deg));transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:inset .1em .06em .1em #ffe0b0cc,inset -.12em -.15em .25em #3a1804,.04em .2em 0 #6b3816,.07em .32em .05em #3d1d0a;background:linear-gradient(172deg,#0008 8%,#0000 26%,#fff3 46%,#0000 64%,#2a0e0070),url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 260'><filter id='l' color-interpolation-filters='sRGB'><feTurbulence type='turbulence' baseFrequency='.11' numOctaves='3' seed='4'/><feDiffuseLighting surfaceScale='3.2' lighting-color='%23e39a58'><feDistantLight azimuth='225' elevation='56'/></feDiffuseLighting></filter><rect width='140' height='260' filter='url(%23l)'/><g fill='none' stroke-linecap='round'><rect x='13' y='13' width='114' height='234' rx='31' stroke='%23391703' stroke-opacity='.45' stroke-width='6'/><g stroke-width='3.6' stroke-dasharray='9 7'><rect x='14' y='15' width='114' height='234' rx='31' stroke='%23391703'/><rect x='13' y='13' width='114' height='234' rx='31' stroke='%23fbecc8'/></g></g></svg>") 0 0/100% 100% #c4803f}
+.\33 d-and-hyperrealism__tab:hover b{--lift:14deg}
+@keyframes hyper-camera{from{transform:perspective(90em) rotateX(calc(var(--tilt) + 3deg)) rotateY(calc(var(--sway)*-1))}to{transform:perspective(90em) rotateX(calc(var(--tilt) - 5deg)) rotateY(var(--sway)) scale(1.02)}}
+@keyframes hyper-glint{from{rotate:-10deg}to{rotate:10deg}}
+@keyframes hyper-breathe{from{opacity:calc(var(--on)*.6)}}
+@media (prefers-reduced-motion:reduce){.\33 d-and-hyperrealism,.\33 d-and-hyperrealism :is(*,*::before,*::after),.\33 d-and-hyperrealism>*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#0b0807}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden}
+main::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(100% 110% at 22% 8%,#fff0cc1c,#0000 45%,#0008)}
+/* panel and door print share one box, so they move as one plane */
+.\33 d-and-hyperrealism,.print{--unit:min(1.5vw,2.4vh);--tilt:26deg;--sway:6deg;position:absolute;top:-12vh;left:-12vw;width:124vw;max-width:none;height:80vh;min-height:0;margin:0;padding:6vh 10vw 0;border-radius:0;box-sizing:border-box;column-gap:6.5em}
+/* oven door: steel trim, black glass, warm cavity */
+.\33 d-and-hyperrealism::after{content:"";position:absolute;top:100%;left:0;right:0;height:60vh;background:linear-gradient(#fff,#a3a5a5 30%,#4a4c4d 80%,#000) 0 0/100% .7em no-repeat,linear-gradient(#000,#0000) 0 .7em/100% 1.4em no-repeat,linear-gradient(116deg,#0000 24%,#ffffff17 24.3%,#ffffff08 37%,#0000 37.3% 41%,#ffffff0f 41.3%,#ffffff05 46%,#0000 46.3%),radial-gradient(46% 62% at 50% 44%,rgb(255 128 36/calc(var(--on)*.5)),rgb(190 60 10/calc(var(--on)*.2)) 55%,#0000),linear-gradient(#17120f,#060505)}
+.\33 d-and-hyperrealism::before{content:"";position:absolute;z-index:1;top:calc(100% + 2.7em);left:15%;right:15%;height:1.9em;border-radius:1em;transform:translateZ(4em);background:linear-gradient(90deg,#0009,#0000 6% 60%,#0007),linear-gradient(#6a6c6d,#fff 16%,#d3d5d5 28%,#7d7f80 52%,#242526 78%,#a07c5c 92%,#3a3836);box-shadow:2.4em 3.4em 1.2em #000b}
+.print{pointer-events:none;font-size:var(--unit);transform:perspective(90em) rotateX(var(--tilt)) rotateY(calc(var(--sway)*-1));animation:hyper-camera 9s ease-in-out infinite alternate}
+.print div{position:absolute;top:calc(100% + 6.5em);left:0;right:0;display:flex;justify-content:center;align-items:baseline;gap:.3em 2em;color:#ecdfcb}
+.print h1{margin:0;font:400 1.6em/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.06em}
+.print p{margin:0;font:500 .95em/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;color:#d3c2aa}
+@media (max-width:640px){
+  .\33 d-and-hyperrealism,.print{--unit:min(3.5vw,1.72vh);column-gap:5em}
+  .print div{flex-direction:column;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){.print{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="3d-and-hyperrealism">
+  <div class="3d-and-hyperrealism__dial" role="radiogroup" aria-label="Oven temperature, °C">
+    <label style="--i:0"><input type="radio" name="heat" value="90">90</label>
+    <label style="--i:1"><input type="radio" name="heat" value="120">120</label>
+    <label style="--i:2"><input type="radio" name="heat" value="150">150</label>
+    <label style="--i:3"><input type="radio" name="heat" value="180">180</label>
+    <label style="--i:4"><input type="radio" name="heat" value="210" checked>210</label>
+    <label style="--i:5"><input type="radio" name="heat" value="240">240</label>
+    <i><i><i><i><i><i><i><i><b></b><b></b></i></i></i></i></i></i></i></i>
+  </div>
+  <div class="3d-and-hyperrealism__lamp" role="img" aria-label="Heating lamp"><i><i><i><b></b><b></b></i></i></i></div>
+  <label class="3d-and-hyperrealism__tab"><input type="checkbox" aria-label="Oven on" checked><b>PULL</b></label>
+</div>
+<!-- use:end -->
+<header class="print"><div><h1>Aldermoor</h1><p>150 for slow afternoons, 210 for a proper crust</p></div></header>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ferry story, six checks</title>
+<style id="scene">
+:root{--ink:#10283c;--soft:#3b5366;--sea:#d3e3e6;--sun:#ffc52e;--ok:#0a7257;--no:#c2371b;--line:#8fa9b3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.2}
+main{min-height:100vh;max-width:1360px;margin:auto;padding:36px 60px;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);grid-template-rows:auto auto;column-gap:72px;row-gap:34px;align-content:center}
+.defs{position:absolute;width:0;height:0}
+
+.story{background:var(--sun);padding:26px 32px 28px;transform:rotate(-1.4deg);box-shadow:0 2px 0 #d99f0d,0 18px 30px -16px #10283c88;align-self:start}
+.tag{font-size:16px;font-weight:600;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.story p+p{font-size:32px;font-weight:400;line-height:1.18;margin-top:14px;letter-spacing:-.01em}
+.story b{font-weight:700}
+.stamp{display:inline-block;margin-top:20px;padding:6px 16px;border:3px solid #07513b;border-radius:4px;color:#07513b;font-size:25px;font-weight:700;transform:rotate(-2.5deg)}
+
+.back{background:#f5f8f8;padding:18px 26px 20px;transform:rotate(.9deg);box-shadow:0 10px 20px -14px #10283c88;align-self:end}
+.back .top{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;color:var(--soft)}
+.back strong{color:var(--no);font-weight:700}
+.back h2{font-size:23px;font-weight:600;margin:10px 0 12px}
+.back ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px;font-weight:600;color:var(--no)}
+.back li{display:flex;align-items:center;gap:6px}
+.back svg{width:20px;height:20px}
+
+.check{grid-column:2;grid-row:1/3;align-self:center}
+h1{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+ol{list-style:none}
+.check li{position:relative;isolation:isolate;display:grid;grid-template-columns:48px minmax(0,1fr) 164px;column-gap:22px;align-items:center;min-height:106px}
+.check li::before{content:"";position:absolute;z-index:-2;inset:4px -18px;background:#fff;border-radius:6px;opacity:0;animation:look 21s linear infinite;animation-delay:calc((var(--i) - 6)*3.5s)}
+.check li::after{content:"";position:absolute;z-index:-1;left:22px;width:4px;top:0;bottom:0;background:var(--ok)}
+.check li:first-child::after{top:50%}
+.check li:last-child::after{bottom:50%}
+.check li:nth-child(1){--i:0}
+.check li:nth-child(2){--i:1}
+.check li:nth-child(3){--i:2}
+.check li:nth-child(4){--i:3}
+.check li:nth-child(5){--i:4}
+.check li:nth-child(6){--i:5}
+.tick{width:48px;height:48px;display:block}
+.check h2{font-size:33px;font-weight:700;line-height:1.1;letter-spacing:-.015em}
+.check h2::first-letter{color:var(--ok)}
+.check p{font-size:18px;color:var(--soft);margin-top:4px}
+.pic{width:164px;height:auto;display:block;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pic text{fill:var(--ink);stroke:none;font-weight:700;font-size:21px;text-anchor:middle}
+.pic .w{fill:#fff}
+.pic .y{fill:var(--sun)}
+.pic .g{fill:#bccfd5;stroke:var(--line)}
+@keyframes look{0%{opacity:0}3%,14%{opacity:1}18%,100%{opacity:0}}
+
+@media (max-width:960px){
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:18px 18px 22px;row-gap:18px;max-width:620px}
+.check{grid-column:1;grid-row:auto}
+.story{padding:14px 18px 16px;transform:rotate(-.8deg)}
+.tag{font-size:14px;padding-bottom:7px}
+.story p+p{font-size:21px;margin-top:8px}
+.stamp{font-size:17px;padding:3px 10px;margin-top:10px;border-width:2px}
+h1{font-size:22px;margin-bottom:4px}
+.check li{grid-template-columns:32px minmax(0,1fr) 96px;column-gap:12px;min-height:69px}
+.check li::before{inset:2px -8px}
+.check li::after{left:14.5px;width:3px}
+.tick{width:32px;height:32px}
+.check h2{font-size:20px}
+.check p{font-size:14px;line-height:1.2;margin-top:2px}
+.pic{width:96px}
+.back{padding:12px 16px 14px;transform:none}
+.back .top{font-size:14px}
+.back h2{font-size:18px;margin:6px 0 8px}
+.back ul{font-size:15px;gap:4px 14px}
+}
+@media (prefers-reduced-motion:reduce){.check li::before{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#0a7257"/><path d="M13 25l8 8 14-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="no" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="#c2371b" stroke-width="3.6" stroke-linecap="round"/></symbol>
+<g id="day"><rect width="26" height="24" rx="2"/></g>
+</svg>
+<main>
+<section class="story" aria-label="The story being checked">
+<p class="tag">Story 14, harbour ferry app</p>
+<p>As a <b>bike commuter</b>,</p>
+<p>I want to see <b>if the next ferry has room for my bike</b>,</p>
+<p>so I <b>don’t ride to the pier for nothing</b>.</p>
+<span class="stamp">Ready to build</span>
+</section>
+
+<section class="check">
+<h1>Is this story ready?</h1>
+<ol>
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Independent</h2><p>Ships before or after any other story</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><rect class="g" x="5" y="33" width="40" height="24" rx="2"/><rect class="g" x="105" y="33" width="40" height="24" rx="2"/><rect x="55" y="33" width="40" height="24" rx="2" stroke-dasharray="4 5"/><rect class="y" x="55" y="3" width="40" height="24" rx="2" transform="rotate(-6 75 15)"/></svg></li>
+
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Negotiable</h2><p>A number or a colour? Still open to talk</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><path class="w" d="M4 4h68v34H28L16 50V38H4z"/><text x="38" y="28">4 left</text><path class="y" d="M82 12h64v34h-12v12l-12-12H82z"/><circle cx="103" cy="29" r="8" fill="#0a7257" stroke="none"/><text x="127" y="36">?</text></svg></li>
+
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Valuable</h2><p>Riders stop making wasted trips</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><circle class="w" cx="18" cy="42" r="14"/><circle class="w" cx="62" cy="42" r="14"/><path d="M18 42l13-20h22L39 42zM39 42L29 14M23 14h12M62 42L51 12h8"/><path class="y" d="M86 36h60l-9 20H96z"/><path class="w" d="M102 20h28v16h-28z"/><path d="M110 28h12M122 20V8"/></svg></li>
+
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Estimable</h2><p>The team can size it: 3 points</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><g transform="rotate(-5 26 30)"><rect class="w" x="9" y="6" width="34" height="48" rx="4"/><text x="26" y="38">3</text></g><rect class="y" x="58" y="6" width="34" height="48" rx="4"/><text x="75" y="38">3</text><g transform="rotate(5 124 30)"><rect class="w" x="107" y="6" width="34" height="48" rx="4"/><text x="124" y="38">3</text></g></svg></li>
+
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Small</h2><p>Three days of a ten-day sprint</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><g class="y"><use href="#day" x="2" y="3"/><use href="#day" x="32" y="3"/><use href="#day" x="62" y="3"/></g><g class="g"><use href="#day" x="92" y="3"/><use href="#day" x="122" y="3"/><use href="#day" x="2" y="32"/><use href="#day" x="32" y="32"/><use href="#day" x="62" y="32"/><use href="#day" x="92" y="32"/><use href="#day" x="122" y="32"/></g></svg></li>
+
+<li><svg class="tick" role="img" aria-label="Pass"><use href="#ok"/></svg>
+<div><h2>Testable</h2><p>No bike space left? It must say “Full”</p></div>
+<svg class="pic" viewBox="0 0 150 60" aria-hidden="true"><path d="M40 50v8M110 50v8"/><rect x="10" y="4" width="130" height="46" rx="4" fill="#10283c"/><text x="75" y="37" style="fill:#ffc52e;font-size:28px">Full</text></svg></li>
+</ol>
+</section>
+
+<section class="back" aria-label="A story that fails the checks">
+<p class="top"><span>Story 9</span><strong>Not ready: split it</strong></p>
+<h2>“Make the ferry app great for bikes”</h2>
+<ul>
+<li><svg role="img" aria-label="Fails"><use href="#no"/></svg>Estimable</li>
+<li><svg role="img" aria-label="Fails"><use href="#no"/></svg>Small</li>
+<li><svg role="img" aria-label="Fails"><use href="#no"/></svg>Testable</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

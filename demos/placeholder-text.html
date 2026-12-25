@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skep &amp; Smoker: winter pages</title>
+<style id="core">
+.placeholder-text {
+  --ph-ink: #88827a;      /* stand-in words: paler than final copy */
+  --ph-bar: #bfb9ae;      /* bars that replace small print */
+  --ph-line: 16px;        /* distance from one bar to the next */
+  --ph-thick: 9px;        /* height of a bar */
+  --ph-pencil: #c23a26;   /* handwriting on the tag */
+  --ph-slip: #fffbea;     /* paper of the tag */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr);
+  gap: 20px;
+  max-width: 560px;
+  font: 14px/20px "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  color: var(--ph-ink);
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.placeholder-text > * { margin: 0; }
+.placeholder-text__head {
+  grid-column: 1 / -1;
+  font-size: clamp(38px, 9vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.placeholder-text__copy { columns: 2; column-gap: 20px; hyphens: auto; }
+
+/* Each <i> is one block of bars; set --lines on it */
+.placeholder-text__bars { display: grid; gap: var(--ph-line); align-content: start; }
+.placeholder-text__bars i::before,
+.placeholder-text__bars i::after { content: ""; display: block; }
+.placeholder-text__bars i::before {
+  --row: linear-gradient(var(--ph-bar) var(--ph-thick), transparent 0);
+  height: calc((var(--lines, 4) - 1) * var(--ph-line));
+  background:
+    var(--row) 0 0 / 100% calc(2 * var(--ph-line)) repeat-y,
+    var(--row) 0 var(--ph-line) / 86% calc(2 * var(--ph-line)) repeat-y;
+}
+.placeholder-text__bars i::after { width: 56%; height: var(--ph-thick); background: var(--ph-bar); }
+
+.placeholder-text__tag {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 12px 24px 24px 20px;
+  font: 700 32px/1.05 "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
+  color: var(--ph-pencil);
+  background: var(--ph-slip);
+  box-shadow: 0 1px 1px #0003, 0 8px 16px -6px #0005;
+  transform: rotate(-4deg);
+}
+.placeholder-text__tag::after {
+  --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 5Q60 1 196 3Q90 4 30 8Q100 6 170 8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  inset: auto 22px 9px 18px;
+  height: 10px;
+  background: currentColor;
+  -webkit-mask: var(--scribble) 0 0 / 100% 100% no-repeat;
+  mask: var(--scribble) 0 0 / 100% 100% no-repeat;
+}
+@media (max-width: 480px) {
+  .placeholder-text { grid-template-columns: minmax(0, 1fr); }
+  .placeholder-text__bars { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 560px));
+  gap: 48px;
+  place-content: center;
+  background: #efb02e;
+}
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 728px;
+  background: #fffdf8;
+  color: #1e1912;
+  box-shadow: 0 1px 2px #6b430055, 0 22px 40px -18px #6b4300aa;
+}
+.pic { display: block; width: 100%; height: 256px; }
+
+/* one set of layout rules drives both pages */
+.page section {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 20px;
+  max-width: none;
+  padding: 26px 32px 0;
+  font: 14px/20px "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+}
+.page h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.page section > div {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding-top: 3px;
+  font: 12px/16px "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.page section > div p { margin: 0; }
+.page section > p:last-child { margin: 0; columns: 2; column-gap: 20px; hyphens: auto; }
+.page section > p:last-child::first-letter {
+  float: left;
+  padding: 5px 7px 0 0;
+  font-size: 50px;
+  line-height: 35px;
+  font-weight: 700;
+}
+.final > p:last-child::first-letter { color: #b8452b; }
+.final > div { color: #5d5344; }
+.page .placeholder-text__tag { position: absolute; left: -22px; top: 24px; font-size: 37px; }
+.page footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 16px 32px 18px;
+  font: 600 12px/16px "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.blank { color: #88827a; }
+
+@media (max-width: 1040px) {
+  body { grid-template-columns: minmax(0, 560px); gap: 32px; }
+}
+@media (max-width: 480px) {
+  body { padding: 20px 16px 28px; gap: 24px; }
+  .page { min-height: 0; }
+  .pic { height: 164px; }
+  .page section { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px 20px 0; }
+  .page h2 { font-size: 40px; }
+  .page section > div { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+  .page .placeholder-text__tag { left: -8px; top: 14px; font-size: 27px; }
+  .page footer { padding: 18px 20px 16px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="hive">
+      <path d="M16 158v22M104 158v22" stroke="#3a2c22" stroke-width="7"/>
+      <path d="M6 20h108v142H6z" fill="currentColor"/>
+      <path d="M88 20h26v142H88z" fill="#000" opacity=".13"/>
+      <path d="M6 67h108M6 114h108" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
+      <path d="M48 46h24M48 92h24" stroke="#000" stroke-opacity=".38" stroke-width="7" stroke-linecap="round"/>
+      <path d="M28 153h64" stroke="#2a1c12" stroke-width="8"/>
+      <path d="M0 10h120v15H0z" fill="#5c5a55"/>
+      <path d="M-3 13Q0 1 18 2Q40-7 62-1Q88-7 102 2Q121 1 123 13z" fill="#fffef9"/>
+    </g>
+    <symbol id="yard" viewBox="0 0 560 256" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 0h560v256H0z" fill="#93bac3"/>
+      <circle cx="258" cy="68" r="42" fill="#fdf0cd"/>
+      <path d="M0 168q140-58 290-20t270-20v128H0z" fill="#c4d8d8"/>
+      <path d="M84 216q6-60-2-118M83 160q-26-14-34-52M84 146q24-14 32-54M56 130q-16-4-24-20M108 116q14-4 24-20M82 100q-10-16-10-38M83 112q10-18 10-40" fill="none" stroke="#4b3d34" stroke-width="5" stroke-linecap="round"/>
+      <path d="M0 206q160-26 330-8t230-10v68H0z" fill="#f7f5ee"/>
+      <path d="M190 226q90-12 200-4t150 0q30 8-20 10H220q-50 0-30-6z" fill="#b9cccf"/>
+      <use href="#hive" transform="translate(194 88) scale(.76)" color="#b8452b"/>
+      <use href="#hive" transform="translate(308 52) scale(.97)" color="#efb02e"/>
+      <use href="#hive" transform="translate(446 94) scale(.73)" color="#2f6259"/>
+      <path d="M498 40c42-14 46 26 24 26s-10-34 36-42" fill="none" stroke="#2a1c12" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <g transform="translate(474 44) rotate(-8)">
+        <ellipse cx="6" cy="-14" rx="8" ry="14" fill="#fff" opacity=".85" transform="rotate(24 6 -14)"/>
+        <ellipse cx="-5" cy="-13" rx="7" ry="13" fill="#fff" opacity=".85" transform="rotate(-10 -5 -13)"/>
+        <ellipse rx="19" ry="11" fill="#efa51c"/>
+        <path d="M-5-10v20M4-10v20M12-8v16" stroke="#2a1c12" stroke-width="4.5"/>
+        <circle cx="-18" cy="0" r="8" fill="#2a1c12"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<article class="page">
+  <svg class="pic" role="img" aria-label="Three painted hives in snow"><use href="#yard"/></svg>
+<!-- use:start -->
+<section class="placeholder-text" lang="la">
+  <p class="placeholder-text__tag" lang="en">not final,<br>do not read</p>
+  <h2 class="placeholder-text__head">Lorem ipsum dolor sit amet</h2>
+  <div class="placeholder-text__bars" aria-hidden="true">
+    <i></i><i></i><i style="--lines:2"></i>
+  </div>
+  <p class="placeholder-text__copy">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</p>
+</section>
+<!-- use:end -->
+  <footer><span>Skep &amp; Smoker</span><span class="blank">00</span></footer>
+</article>
+
+<article class="page">
+  <svg class="pic" role="img" aria-label="Three painted hives in snow"><use href="#yard"/></svg>
+  <section class="final">
+    <h2>What the bees keep for winter</h2>
+    <div>
+      <p>The home yard at noon on the first mild day of the new year.</p>
+      <p>Every box is strapped down in October, before the gales arrive.</p>
+      <p>Words and pictures by Ilse Tarnholm</p>
+    </div>
+    <p>By the first week of November the hives have gone quiet. Inside, ten thousand bees press into a ball the size of a melon and shiver to stay warm, taking turns at the cold outer edge. They eat as they go, climbing through the comb one sealed cell at a time. My job is mostly to leave them alone. I lift each box by a corner, feel its weight, and set it down again. If it is heavy, I walk home. If it is light, I bring sugar.</p>
+  </section>
+  <footer><span>Skep &amp; Smoker</span><span>46</span></footer>
+</article>
+</body>
+</html>

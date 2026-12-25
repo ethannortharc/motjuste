@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pier 4, next ferry to Lindholm</title>
+<style id="scene">
+:root{--mist:#d3e2e3;--ink:#102f38;--sun:#ffb81c;--red:#b3230f;--fog:#8dadb3;--mute:#48656c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--mist)}
+body{font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.w,.p{display:block;width:100%;height:100%}
+.w{min-height:500px}
+.p{display:none;min-height:640px}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.lt{fill:#eef6f6}
+.mu{fill:var(--mute)}
+.r{fill:var(--red);font-weight:700}
+.board{fill:var(--ink)}
+.sun{fill:var(--sun)}
+.ask,.alt,.gone,.dot,.ring,.track{fill:none}
+.ask{stroke:var(--ink);stroke-width:9}
+.alt{stroke:var(--sun);stroke-width:16}
+.gone{stroke:var(--fog);stroke-width:6;stroke-dasharray:9 9}
+.track{fill:#fff;stroke:#e3b9b1;stroke-width:9}
+.ring{stroke:var(--red);stroke-width:9;stroke-dasharray:100 100}
+.x{stroke:var(--red);stroke-width:10;stroke-linecap:round}
+.dot{stroke:var(--ink);stroke-width:26;stroke-linecap:round;stroke-dasharray:.1 300}
+.p .alt{stroke-width:13}
+.p .ask{stroke-width:7}
+.p .dot{stroke-width:20}
+.p .ring,.p .track{stroke-width:7}
+
+.d1{animation:d1 9s ease-in-out infinite}
+.d2{animation:d2 9s ease-in-out infinite}
+.d3{animation:d3 9s ease-in-out infinite}
+.ring{animation:wait 9s linear infinite}
+.plate{fill:var(--sun);animation:plate 9s ease-out infinite}
+@keyframes d1{0%{stroke-dashoffset:0;opacity:1}15%{stroke-dashoffset:-100;opacity:1}17%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes wait{0%,16%{stroke-dashoffset:100}38%,97%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+@keyframes d2{0%,37%{stroke-dashoffset:0;opacity:0}39%{stroke-dashoffset:0;opacity:1}54%{stroke-dashoffset:-100;opacity:1}56%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes d3{0%,56%{stroke-dashoffset:0;opacity:0}58%{stroke-dashoffset:0;opacity:1}76%{stroke-dashoffset:-100;opacity:1}78%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes plate{0%,76%{fill:#ffb81c}79%{fill:#fff}90%,100%{fill:#ffb81c}}
+
+@media (max-width:767px),(orientation:portrait){
+  .w{display:none}
+  .p{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .d1,.d2,.d3,.ring,.plate{animation:none}
+  .d1,.d2{opacity:0}
+  .d3{stroke-dashoffset:-50}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <rect id="tile" width="88" height="150" rx="8" fill="#1f4853"/>
+    <g id="time">
+      <use href="#tile"/><use href="#tile" x="98"/><use href="#tile" x="232"/><use href="#tile" x="330"/>
+      <g class="b m" font-size="120">
+        <text class="lt" x="44" y="118">0</text><text class="lt" x="142" y="118">9</text>
+        <text class="lt" x="276" y="118">4</text><text class="lt" x="374" y="118">0</text>
+      </g>
+      <circle class="lt" cx="209" cy="50" r="9"/><circle class="lt" cx="209" cy="100" r="9"/>
+      <path d="M0 75H186M232 75H418" stroke="#102f38" stroke-width="3"/>
+    </g>
+    <g id="ferry">
+      <path fill="#8dadb3" d="M10 95H290L262 135H40ZM45 95V62H240L256 95ZM85 62V36H200L212 62ZM110 36V12H136V36ZM178 36V4H183V36Z"/>
+      <path d="M62 79H235" stroke="#d3e2e3" stroke-width="9" stroke-dasharray="14 10"/>
+      <path d="M120 51H310M-10 105H170M140 121H310" stroke="#d3e2e3" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <path id="cross" class="x" d="M-13 -13L13 13M13 -13L-13 13"/>
+    <g id="sheet">
+      <rect width="340" height="300" rx="4" fill="#fbfdfd"/>
+      <rect class="sun" y="135" width="340" height="50"/>
+      <path d="M24 235H316" stroke="#c3d4d6" stroke-width="2"/>
+      <text class="b" x="24" y="46" font-size="27">Saved timetable</text>
+      <text class="mu" x="24" y="76" font-size="20">Stored at 06:00</text>
+      <g font-size="23">
+        <text class="mu" x="24" y="118">09:10</text><text class="mu" x="130" y="118">Lindholm</text>
+        <text class="b" x="24" y="168">09:40</text><text class="b" x="130" y="168">Lindholm</text>
+        <text class="mu" x="24" y="218">10:10</text><text class="mu" x="130" y="218">Lindholm</text>
+        <text class="mu" x="24" y="268">10:40</text><text class="mu" x="130" y="268">Lindholm</text>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<svg class="w" viewBox="0 30 1280 800" role="img" aria-label="A pier board asks the live ship tracker for the next ferry. The tracker does not answer within 800 milliseconds, so the board takes 09:40 from a saved timetable and shows it, marked as not live.">
+  <path d="M130 610H154V742H130ZM446 610H470V742H446ZM40 740H560V752H40Z" fill="#7f9fa5"/>
+  <rect class="board" x="60" y="110" width="480" height="510" rx="10"/>
+  <text class="lt" x="90" y="168" font-size="32">Next ferry to Lindholm</text>
+  <use href="#time" transform="translate(90 205)"/>
+  <text class="lt" x="90" y="452" font-size="28">Boarding at gate B</text>
+
+  <path class="ask" d="M540 230H779"/>
+  <path class="gone" d="M858 230H955"/>
+  <use href="#ferry" transform="translate(920 150)"/>
+  <text class="mu m" x="1070" y="328" font-size="27">Live ship tracker</text>
+
+  <path class="alt" d="M815 262V402Q815 440 853 440H856"/>
+  <path class="sun" d="M880 440L851 420V460Z"/>
+  <path class="alt" d="M882 560H566"/>
+  <path class="sun" d="M539 560L571 538V582Z"/>
+  <use href="#sheet" transform="translate(880 400)"/>
+
+  <rect class="plate" x="90" y="530" width="451" height="60"/>
+  <text class="b" x="112" y="570" font-size="29">Timetable, not live</text>
+
+  <circle class="track" cx="815" cy="230" r="36"/>
+  <circle class="ring" cx="815" cy="230" r="36" pathLength="100" transform="rotate(-90 815 230)"/>
+  <use href="#cross" transform="translate(815 230)"/>
+
+  <path class="dot d1" pathLength="100" d="M556 230H764"/>
+  <path class="dot d2" pathLength="100" d="M815 284V402Q815 440 853 440H858"/>
+  <path class="dot d3" pathLength="100" d="M862 560H584"/>
+
+  <g font-size="22">
+    <text x="564" y="272">Where is the ferry?</text>
+    <text class="r m" x="815" y="170">800 ms, no answer</text>
+    <text class="e" x="788" y="365">Use the saved copy</text>
+    <text x="592" y="532">09:40, as planned</text>
+  </g>
+</svg>
+
+<svg class="p" viewBox="0 0 390 800" role="img" aria-label="A pier board asks the live ship tracker for the next ferry, gets no answer, and shows 09:40 from a saved timetable instead.">
+  <rect class="board" x="20" y="20" width="350" height="298" rx="8"/>
+  <text class="lt" x="41" y="60" font-size="23">Next ferry to Lindholm</text>
+  <use href="#time" transform="translate(41 80) scale(.74)"/>
+  <text class="lt" x="41" y="233" font-size="19">Boarding at gate B</text>
+
+  <path class="ask" d="M225 318V380"/>
+  <path class="gone" d="M255 405H282"/>
+  <use href="#ferry" transform="translate(272 378) scale(.34)"/>
+  <g class="m" font-size="16">
+    <text class="mu" x="322" y="449">Live ship</text><text class="mu" x="322" y="468">tracker</text>
+  </g>
+
+  <path class="alt" d="M225 428V508M92 661H79Q55 661 55 637V340"/>
+  <path class="sun" d="M225 531L207 505H243ZM55 317L37 343H73Z"/>
+  <use href="#sheet" transform="translate(90 530) scale(.82)"/>
+
+  <rect class="plate" x="41" y="268" width="158" height="51"/>
+  <text class="b m" x="120" y="299" font-size="16">Timetable, not live</text>
+
+  <circle class="track" cx="225" cy="405" r="26"/>
+  <circle class="ring" cx="225" cy="405" r="26" pathLength="100" transform="rotate(-90 225 405)"/>
+  <use href="#cross" transform="translate(225 405) scale(.72)"/>
+
+  <path class="dot d1" pathLength="100" d="M225 330V368"/>
+  <path class="dot d2" pathLength="100" d="M225 444V512"/>
+  <path class="dot d3" pathLength="100" d="M80 661H79Q55 661 55 637V352"/>
+
+  <g font-size="15">
+    <text x="239" y="352">Where is the ferry?</text>
+    <text x="76" y="352">09:40, as planned</text>
+    <text class="r e" x="188" y="402">800 ms,</text><text class="r e" x="188" y="421">no answer</text>
+    <text class="e" x="204" y="486">Use the saved copy</text>
+  </g>
+</svg>
+</body>
+</html>

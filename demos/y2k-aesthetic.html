@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixiePod: home of the pocket pixies</title>
+<style id="core">
+.y2k-aesthetic{
+  --y2k-pink:#ff45ab;   /* main candy colour */
+  --y2k-cyan:#2fd3ff;   /* second candy colour */
+  --y2k-ink:#2b1460;    /* text */
+  --y2k-scale:1;        /* size of everything that floats */
+  --y2k-speed:6s;       /* one float, up or down */
+  --y2k-sky:radial-gradient(60% 50% at 72% 42%,#fffc,#fff0),radial-gradient(50% 55% at 0 100%,#7fe9ff,#7fe9ff00),linear-gradient(155deg,#6fcfff,#bfe6ff 30%,#dcc8ff 55%,#ff9fdc 82%,#ffd3ee);
+  --y2k-metal:linear-gradient(#fff,#dde6f5 20%,#a5b3d3 46%,#6673a3 50%,#b4bfdd 58%,#f3f5ff 84%,#ffd3ee);
+  position:relative;isolation:isolate;overflow:hidden;min-height:460px;padding:72px 24px;
+  display:grid;grid-template-columns:minmax(0,600px);place-content:center;justify-items:center;gap:24px;
+  background:var(--y2k-sky);color:var(--y2k-ink);font-synthesis:none;
+  font:700 clamp(17px,1.6vw,21px)/1.35 "Arial Rounded MT Bold","Varela Round",ui-rounded,Nunito,"Trebuchet MS",system-ui,sans-serif;
+}
+.y2k-aesthetic,.y2k-aesthetic *{box-sizing:border-box}
+.y2k-aesthetic p{margin:0}
+/* liquid-chrome lettering: one path, stroked four times */
+.y2k-aesthetic__logo{display:block;width:100%;overflow:visible;filter:drop-shadow(0 8px 9px #50329a59)}
+.y2k-aesthetic__logo use{fill:none;stroke:#46359a;stroke-width:32;stroke-linecap:round;stroke-linejoin:round}
+.y2k-aesthetic__logo use:nth-of-type(2){stroke:#f4f7ff;stroke-width:26}
+.y2k-aesthetic__logo use:nth-of-type(3){stroke:url(#y2k-chrome);stroke-width:20}
+.y2k-aesthetic__logo use:nth-of-type(4){stroke:#fff;stroke-width:3.5}
+/* brushed-to-mirror metal surface, here a dock for buttons */
+.y2k-aesthetic__chrome{display:flex;gap:10px;padding:10px;border-radius:99px;background:var(--y2k-metal);
+  box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px #7480ad,0 14px 24px -8px #4a329a80}
+/* gel button: works on button, a, or a label around a radio */
+.y2k-aesthetic__gel{--gel:var(--y2k-pink);position:relative;isolation:isolate;display:inline-grid;place-items:center;
+  min-height:54px;padding:0 1.5em;border:0;border-radius:99px;font:inherit;cursor:pointer;
+  color:color-mix(in srgb,var(--gel) 12%,#22084d);text-shadow:0 1px #fff9;
+  background:radial-gradient(75% 60% at 50% 104%,#ffffffd9,#fff0),linear-gradient(color-mix(in srgb,var(--gel) 82%,#3a1a90),var(--gel) 60%);
+  box-shadow:inset 0 0 0 1px #0002,inset 0 -3px 8px #fff8,0 5px 10px -2px color-mix(in srgb,var(--gel) 60%,#3a1a90);transition:.2s}
+.y2k-aesthetic__gel::before{content:"";position:absolute;z-index:-1;inset:3px 9px 50%;border-radius:99px;background:linear-gradient(#fff,#ffffff40)}
+.y2k-aesthetic__gel--cyan{--gel:var(--y2k-cyan)}
+.y2k-aesthetic__gel:hover{filter:brightness(1.07) saturate(1.15)}
+.y2k-aesthetic__gel:active{transform:translateY(2px)}
+.y2k-aesthetic__gel:has(:checked){box-shadow:inset 0 -3px 8px #fff8,0 0 0 3px #fff,0 0 0 6px var(--gel),0 0 24px 6px var(--gel)}
+.y2k-aesthetic__gel:focus-visible,.y2k-aesthetic__gel:has(:focus-visible){outline:3px solid var(--y2k-ink);outline-offset:7px}
+.y2k-aesthetic__gel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+/* floating things: place each with --x, --y, --size */
+.y2k-aesthetic__bubble,.y2k-aesthetic__orb,.y2k-aesthetic__star{--d:calc(var(--size)*var(--y2k-scale));position:absolute;z-index:-1;
+  left:var(--x);top:var(--y);width:var(--d);height:var(--d);border-radius:50%;animation:y2k-float var(--y2k-speed) ease-in-out var(--delay,0s) infinite alternate}
+.y2k-aesthetic__bubble{background:radial-gradient(circle at 74% 78%,#7ff0ffb3,#7ff0ff00 42%),radial-gradient(circle at 22% 72%,#ff7fd299,#ff7fd200 45%),radial-gradient(closest-side,#fff0 58%,#d9b8ff73 84%,#fff);
+  box-shadow:inset 0 0 0 1px #fffc,0 10px 20px -8px #6a4ac366}
+.y2k-aesthetic__bubble::before,.y2k-aesthetic__orb::before{content:"";position:absolute;left:15%;top:14%;width:34%;height:18%;border-radius:50%;background:#fff;transform:rotate(-34deg)}
+.y2k-aesthetic__bubble::after{content:"";position:absolute;right:19%;bottom:17%;width:11%;height:11%;border-radius:50%;background:#fff}
+.y2k-aesthetic__orb{--ring-y:50%;background:radial-gradient(110% 120% at 50% -20%,#fff 18%,#c4d9f2 36%,#8a9dc6 48%,#353c69 55%,#7983b0 59%,#d3d8ef 69%,#ffc4e9 81%,#fff 93%);
+  box-shadow:inset 0 0 calc(var(--d)*.07) #fff,0 calc(var(--d)*.1) calc(var(--d)*.18) calc(var(--d)*-.04) #4a329a80}
+.y2k-aesthetic__orb::after{content:"";position:absolute;inset:-35%;transform:rotate(-14deg);pointer-events:none;
+  background:radial-gradient(47% 14% at 50% var(--ring-y),#fff0 74%,#5f6aa0 75%,#fff 79%,#ff86cf 85%,#eef3ff 89%,#4fd6ff 94%,#fff 97%,#5f6aa0 99%,#fff0);
+  mask:linear-gradient(#0000 var(--ring-y),#000 0),radial-gradient(circle,#0000 calc(var(--d)*.5),#000 0)}
+.y2k-aesthetic__star{border-radius:0;background:radial-gradient(closest-side,#fff0 97%,#fff) calc(var(--d)/2) calc(var(--d)/2)/100% 100%;
+  filter:drop-shadow(0 0 1px #8a4fe0) drop-shadow(0 0 7px #ff5fbd);animation-name:y2k-twinkle;animation-duration:calc(var(--y2k-speed)/2)}
+@keyframes y2k-float{to{transform:translateY(-12px)}}
+@keyframes y2k-twinkle{to{transform:scale(.7) rotate(12deg)}}
+@media (max-width:600px){.y2k-aesthetic{--y2k-scale:.55}}
+@media (prefers-reduced-motion:reduce){.y2k-aesthetic *{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#bfe6ff}
+.stage{--tummy:62%;--giggles:95%;--dreams:46%;min-height:100vh;min-height:100svh;padding:0 5vw;gap:40px;place-content:stretch;justify-items:stretch;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.stage>.y2k-aesthetic{background:none;overflow:visible;padding:0;grid-template-columns:100%;justify-items:start;gap:28px}
+.home{align-self:center;display:grid;justify-items:center;gap:44px}
+.pod{--d:clamp(240px,min(32vw,51vh),540px);--ring-y:60%;position:relative;left:auto;top:auto;z-index:0}
+.porthole{position:absolute;left:20%;top:10%;width:60%;height:60%;padding:calc(var(--d)*.026);border-radius:50%}
+.porthole svg{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 88%,#d8fbff,#59d2ff 45%,#3f7fee);box-shadow:inset 0 0 0 2px #2d3a78}
+.porthole::after{content:"";position:absolute;left:15%;top:10%;width:36%;height:15%;border-radius:50%;background:linear-gradient(#fff,#fff6);transform:rotate(-32deg)}
+.pod .y2k-aesthetic__star{z-index:1}
+.pet,.ball{animation:hop 1.6s ease-in-out infinite alternate}
+.ball{animation-duration:.8s}
+@keyframes hop{to{transform:translateY(-7px)}}
+.card{width:min(450px,100%);padding:16px 22px 18px;border-radius:30px;background:linear-gradient(#ffffffd9,#ffffff73 48%,#ffffff40 50%,#ffffff8c);box-shadow:inset 0 0 0 2px #fff,0 14px 26px -10px #4a329a80}
+.card b{color:#b8086f}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px;font-size:14px}
+.meters i{display:block;height:15px;margin-top:4px;padding:2px;border-radius:9px;background:#fff;box-shadow:inset 0 1px 3px #3a2a8099}
+.meters i::before{content:"";display:block;width:var(--v);height:100%;border-radius:9px;background:linear-gradient(#fffc,#fff3 48%,#fff0 50%,#fff8),var(--c);transition:width .5s}
+.on-feed,.on-play,.on-nap{display:none}
+.stage:has([value=feed]:checked){--tummy:98%;--giggles:70%;--dreams:52%}
+.stage:has([value=nap]:checked){--tummy:55%;--giggles:64%;--dreams:97%}
+.stage:has([value=feed]:checked) .on-feed,.stage:has([value=play]:checked) .on-play,.stage:has([value=nap]:checked) .on-nap{display:inline}
+.stage:has([value=nap]:checked) .awake{display:none}
+@media (max-width:860px){
+  .stage{grid-template-columns:100%;padding:0 24px 20px;gap:24px;align-content:space-evenly}
+  .stage>.y2k-aesthetic{min-height:0;padding-top:70px;justify-items:center;gap:14px;text-align:center}
+  .home{gap:24px}
+  .pod{--d:250px}
+  .card{padding:12px 18px 14px;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main class="y2k-aesthetic stage">
+<!-- use:start -->
+<section class="y2k-aesthetic">
+  <svg class="y2k-aesthetic__logo" viewBox="-12 20 594 172" role="img" aria-label="PixiePod">
+    <defs>
+      <linearGradient id="y2k-chrome" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="150">
+        <stop stop-color="#e6eefb"/><stop offset=".22" stop-color="#a3b6da"/><stop offset=".45" stop-color="#fafcff"/><stop offset=".59" stop-color="#d5e1f5"/><stop offset=".63" stop-color="#363e72"/><stop offset=".73" stop-color="#8a90c4"/><stop offset=".87" stop-color="#ffc0e8"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <radialGradient id="y2k-gem" cx=".36" cy=".28" r=".75">
+        <stop stop-color="#fff"/><stop offset=".22" stop-color="#ffb5de"/><stop offset=".62" stop-color="#ff45ab"/><stop offset="1" stop-color="#c00c7c"/>
+      </radialGradient>
+      <path id="y2k-word" d="M30 140V40H62a28 28 0 0 1 0 56H30M122 84V140M154 84L194 140M194 84L154 140M226 84V140M258 112H314A28 28 0 1 0 305 133M346 140V40H378a28 28 0 0 1 0 56H346M420 112a28 28 0 1 0 56 0a28 28 0 1 0-56 0M564 40V140M564 112a28 28 0 1 0-56 0a28 28 0 1 0 56 0"/>
+    </defs>
+    <path d="M-4 186C180 164 400 166 574 184C400 177 180 177-4 186Z" fill="#ff45ab"/>
+    <g transform="skewX(-8)">
+      <use href="#y2k-word" y="3"/><use href="#y2k-word"/><use href="#y2k-word"/><use href="#y2k-word" x="-3" y="-5"/>
+      <g fill="url(#y2k-gem)" stroke="#fff" stroke-width="3"><circle cx="122" cy="48" r="14"/><circle cx="226" cy="48" r="14"/></g>
+    </g>
+  </svg>
+  <p>Hatch a pocket-sized pixie and keep it sparkling.</p>
+  <div class="y2k-aesthetic__chrome" role="radiogroup" aria-label="Look after your pixie">
+    <label class="y2k-aesthetic__gel"><input type="radio" name="care" value="feed">Feed</label>
+    <label class="y2k-aesthetic__gel y2k-aesthetic__gel--cyan"><input type="radio" name="care" value="play" checked>Play</label>
+    <label class="y2k-aesthetic__gel" style="--gel:#b594ff"><input type="radio" name="care" value="nap">Nap</label>
+  </div>
+  <span class="y2k-aesthetic__orb" style="--x:75%;--y:6%;--size:112px"></span>
+  <span class="y2k-aesthetic__bubble" style="--x:3%;--y:7%;--size:118px;--delay:-2s"></span>
+  <span class="y2k-aesthetic__bubble" style="--x:84%;--y:78%;--size:124px;--delay:-4s"></span>
+  <span class="y2k-aesthetic__bubble" style="--x:8%;--y:81%;--size:78px;--delay:-5s"></span>
+  <span class="y2k-aesthetic__bubble" style="--x:23%;--y:90%;--size:36px;--delay:-1s"></span>
+  <span class="y2k-aesthetic__star" style="--x:52%;--y:8%;--size:62px"></span>
+  <span class="y2k-aesthetic__star" style="--x:29%;--y:5%;--size:30px;--delay:-2s"></span>
+  <span class="y2k-aesthetic__star" style="--x:92%;--y:64%;--size:46px;--delay:-1s"></span>
+</section>
+<!-- use:end -->
+<section class="home" aria-label="Your pixie">
+  <div class="y2k-aesthetic__orb pod">
+    <div class="y2k-aesthetic__chrome porthole">
+      <svg viewBox="0 0 200 200" role="img" aria-label="Bloop, a round pink pixie with two antennae">
+        <defs><radialGradient id="ball" cx=".35" cy=".28" r=".75"><stop stop-color="#fff"/><stop offset=".3" stop-color="#e8ff8a"/><stop offset="1" stop-color="#7fc400"/></radialGradient></defs>
+        <ellipse cx="100" cy="174" rx="50" ry="8" fill="#2456b8" opacity=".35"/>
+        <g class="pet">
+          <path d="M82 66Q74 40 56 38M118 66Q126 40 144 38" fill="none" stroke="#c00c7c" stroke-width="6"/>
+          <g fill="url(#y2k-gem)"><circle cx="54" cy="38" r="11"/><circle cx="146" cy="38" r="11"/><ellipse cx="78" cy="166" rx="16" ry="9"/><ellipse cx="122" cy="166" rx="16" ry="9"/>
+          <path d="M100 54C146 54 160 96 160 126C160 158 134 168 100 168C66 168 40 158 40 126C40 96 54 54 100 54Z"/></g>
+          <ellipse cx="77" cy="76" rx="19" ry="9" fill="#fff" transform="rotate(-32 77 76)"/>
+          <g fill="#ffd0ec" opacity=".8"><ellipse cx="58" cy="134" rx="9" ry="6"/><ellipse cx="142" cy="134" rx="9" ry="6"/></g>
+          <g class="awake"><g id="eye"><ellipse cx="80" cy="114" rx="10" ry="14" fill="#2b1152"/><circle cx="84" cy="108" r="4.5" fill="#fff"/></g><use href="#eye" x="40"/></g>
+          <path class="on-play" d="M87 132H113Q110 150 100 150T87 132Z" fill="#7a0850"/>
+          <g class="on-feed"><circle cx="100" cy="140" r="9" fill="#7a0850"/><path d="M126 124Q128 138 142 140Q128 142 126 156Q124 142 110 140Q124 138 126 124Z" fill="#fff27a" stroke="#e08a00" stroke-width="2"/></g>
+          <path class="on-nap" d="M70 114Q80 124 90 114M110 114Q120 124 130 114M94 138Q100 143 106 138" fill="none" stroke="#2b1152" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <path class="on-nap" d="M152 80h13l-13 15h13M169 62h9l-9 11h9" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="on-play"><circle class="ball" cx="154" cy="152" r="15" fill="url(#ball)"/></g>
+      </svg>
+    </div>
+    <span class="y2k-aesthetic__star" style="--x:78%;--y:3%;--size:88px;--delay:-1s"></span>
+  </div>
+  <div class="card">
+    <p role="status"><b>Bloop</b> <span class="on-feed">ate a whole star biscuit.</span><span class="on-play">is winning at bounce.</span><span class="on-nap">is dreaming of comets.</span></p>
+    <div class="meters">
+      <div style="--v:var(--tummy);--c:var(--y2k-pink)">Tummy<i></i></div>
+      <div style="--v:var(--giggles);--c:var(--y2k-cyan)">Giggles<i></i></div>
+      <div style="--v:var(--dreams);--c:#a57dff">Dreams<i></i></div>
+    </div>
+  </div>
+</section>
+<span class="y2k-aesthetic__bubble" style="--x:91%;--y:7%;--size:84px;--delay:-3s"></span>
+<span class="y2k-aesthetic__bubble" style="--x:56%;--y:9%;--size:52px;--delay:-1s"></span>
+<span class="y2k-aesthetic__bubble" style="--x:93%;--y:86%;--size:66px;--delay:-5s"></span>
+<span class="y2k-aesthetic__star" style="--x:94%;--y:68%;--size:44px;--delay:-2s"></span>
+</main>
+</body>
+</html>

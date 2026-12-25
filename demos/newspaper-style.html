@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Gullhaven Lantern, Thursday, October 17, 1957</title>
+<style id="core">
+.newspaper-style{
+  --paper:#dad6ca;                     /* newsprint */
+  --ink:#1b1916;                       /* printing ink */
+  --columns:5;                         /* columns across the sheet */
+  --gutter:1.5em;                      /* column gap, the rule runs down its middle */
+  --masthead:10cqi;                    /* raise for a shorter name, lower for a longer one */
+  --body:clamp(12.5px,1.03cqi,20px);   /* text size */
+  --screen:4px;                        /* picture dot size */
+  container-type:inline-size;
+  box-sizing:border-box;
+  padding:12px clamp(14px,2.2vw,48px);
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;
+}
+:where(.newspaper-style *){box-sizing:border-box;margin:0}
+.newspaper-style__masthead{font-size:var(--masthead);font-weight:700;line-height:.8;letter-spacing:-.02em;text-align:center;padding-bottom:.04em}
+.newspaper-style__dateline{display:flex;justify-content:space-between;gap:.8em;font-size:var(--body);font-weight:700;line-height:1.24;padding:.32em 0;margin-bottom:calc(var(--gutter)/2);border-top:1px solid;border-bottom:3px double}
+
+/* Every story draws the rule on its left and above it; the page clips the outer ones. */
+.newspaper-style__page{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:var(--gutter);padding-bottom:calc(var(--gutter)/2);overflow:hidden;font-size:var(--body);line-height:1.24}
+.newspaper-style__story{position:relative}
+.newspaper-style__story::before{content:"";position:absolute;inset:calc(var(--gutter)/-2);border:solid;border-width:1px 0 0 1px;pointer-events:none}
+.newspaper-style__story--wide{grid-column:span 2}
+.newspaper-style__story--lead{grid-column:1/-2;grid-row:span 2;display:grid;grid-template-columns:subgrid;grid-template-rows:auto 1fr;row-gap:0}
+.newspaper-style__story--lead>*{grid-column:span 2}
+
+.newspaper-style__headline{font-size:1.75em;font-weight:700;line-height:1.03;letter-spacing:-.01em;margin-bottom:.25em;text-wrap:balance}
+.newspaper-style__headline--small{font-size:1.3em;font-style:italic}
+.newspaper-style__story--wide .newspaper-style__headline{font-size:2.4cqi}
+.newspaper-style__story--lead .newspaper-style__headline{grid-column:1/-1;font-size:4.3cqi;margin-bottom:.15em}
+
+.newspaper-style__text{align-self:start;text-align:justify;-webkit-hyphens:auto;hyphens:auto;column-gap:var(--gutter);column-rule:1px solid}
+.newspaper-style__text p+p{text-indent:1em}
+:is(.newspaper-style__story--lead,.newspaper-style__story--wide) .newspaper-style__text{column-count:2}
+.newspaper-style__text .newspaper-style__deck{column-span:all;font-size:1.35em;font-style:italic;line-height:1.15;text-align:left;margin-bottom:.35em}
+.newspaper-style__text .newspaper-style__deck+p{text-indent:0}
+.newspaper-style__deck+p::first-letter{float:left;font-size:2.95em;font-weight:700;line-height:.76;padding:.03em .06em 0 0}
+
+/* Grey art + a 50% dot grid + hard contrast = a real halftone. */
+.newspaper-style__screen{position:relative;overflow:hidden;background:#fff;border:1px solid #000;filter:contrast(12);mix-blend-mode:multiply;opacity:.9}
+.newspaper-style__screen::after{content:"";position:absolute;inset:-75%;background:radial-gradient(#222,#fff) 0 0/var(--screen) var(--screen);opacity:.5;transform:rotate(45deg)}
+.newspaper-style__screen>*{display:block;width:100%}
+.newspaper-style__picture figcaption{font-style:italic;margin-top:.35em}
+
+@container (max-width:860px){
+  .newspaper-style__masthead{font-size:calc(var(--masthead)*1.5)}
+  .newspaper-style__page{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .newspaper-style__story--lead{grid-column:1/-1;grid-row:auto;row-gap:.7em}
+  .newspaper-style__story--lead .newspaper-style__headline{font-size:9.6cqi;margin:0}
+  .newspaper-style__story--wide .newspaper-style__headline{font-size:6.4cqi}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#dad6ca}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E")}
+/* the lead picture takes up whatever height is left in the window */
+body>:first-child{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0}
+body>:first-child .newspaper-style__page{flex:1 0 auto}
+.newspaper-style__picture{display:flex;flex-direction:column}
+.newspaper-style__screen{flex:1 0 17em}
+.newspaper-style__screen svg{position:absolute;inset:0;height:100%}
+.inside{padding-top:0}
+.inside .newspaper-style__page{padding-top:calc(var(--gutter)/2);padding-bottom:0}
+.label{font-size:1.2em;line-height:1.1;text-align:center;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35em}
+.weather{border:3px double;padding:.6em .7em;height:100%}
+.sky{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:1em}
+.sky svg{width:5.4em}
+.sky b{font-size:3em;line-height:1}
+.weather dl{display:grid;grid-template-columns:auto auto;border-top:1px solid;margin-top:.4em;padding-top:.3em}
+.weather dd{text-align:right;font-weight:700}
+.tides table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tides th,.tides td{padding:.08em 0;text-align:right;border-bottom:1px dotted}
+.tides thead th{border-block:1px solid;font-style:italic}
+.tides :is(th,td):first-child{text-align:left}
+.tides p{margin-top:.4em;font-style:italic}
+.ads p{break-inside:avoid;padding-bottom:.3em;margin-bottom:.3em;border-bottom:1px solid}
+.ads p:last-child{border:0;margin:0;padding:0}
+@container (max-width:860px){
+  .ads{grid-column:1/-1}
+  .ads div{columns:2;column-gap:var(--gutter)}
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="newspaper-style">
+  <h1 class="newspaper-style__masthead">The Gullhaven Lantern</h1>
+  <div class="newspaper-style__dateline"><span>No. 22,418</span><span>Thursday, October 17, 1957</span><span>Price 4 pence</span></div>
+  <div class="newspaper-style__page">
+    <article class="newspaper-style__story newspaper-style__story--lead">
+      <h2 class="newspaper-style__headline">Keeper’s Pumpkin Outweighs the Lifeboat</h2>
+      <figure class="newspaper-style__picture">
+        <div class="newspaper-style__screen">
+          <svg viewBox="0 0 480 290" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A keeper beside a giant pumpkin, with a lighthouse behind">
+            <defs>
+              <linearGradient id="ns-sky" x2="0" y2="1"><stop stop-color="#444"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+              <radialGradient id="ns-rind" cx=".4" cy=".3" r=".75"><stop stop-color="#fff"/><stop offset=".5" stop-color="#aaa"/><stop offset="1" stop-color="#222"/></radialGradient>
+              <pattern id="ns-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0H4" stroke="#000" stroke-width="2"/></pattern>
+              <pattern id="ns-cross" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0H4M0 0V4" stroke="#000" stroke-width="2.4"/></pattern>
+              <pattern id="ns-sea" width="24" height="9" patternUnits="userSpaceOnUse"><path d="M0 5q6-5 12 0t12 0" fill="none" stroke="#000" stroke-width="1.4"/></pattern>
+              <ellipse id="ns-lobe" rx="40" ry="62" stroke="#000" stroke-width="2"/>
+            </defs>
+            <path fill="url(#ns-sky)" d="M0 0h480v192H0z"/>
+            <path fill="#fff" d="M136 52 480 4v92L136 62zM114 52 0 26v62l114-26z"/>
+            <path fill="#bbb" d="M0 190h480v64H0z"/><path fill="url(#ns-sea)" d="M0 190h480v64H0z"/>
+            <path d="M166 200h38l-7 9h-24z"/><path fill="#fff" stroke="#000" d="M184 198v-34l16 31z"/>
+            <path fill="#eee" stroke="#000" stroke-width="2" d="m30 256 34-38 34-10h58l30 16 22 32z"/><path fill="url(#ns-cross)" d="m30 256 34-38 34-10 10 24 48-24 30 16 22 32z"/>
+            <path fill="#fff" stroke="#000" stroke-width="2" d="m99 214 9-140h34l9 140z"/>
+            <path d="m106.500 98 1-18h35l1 18zM104 136l1.200-19h39.600l1.200 19zM101.600 174l1.200-19h44.400l1.200 19z"/>
+            <path fill="url(#ns-hatch)" d="M124 75h18l9 139h-27z"/><path fill="url(#ns-cross)" d="M135 75h7l9 139h-13z"/>
+            <path fill="#fff" stroke="#000" stroke-width="2" d="M111 44h28v24h-28zM120 44v24M130 44v24"/>
+            <path d="M100 67h50v8h-50zM105 45q20-28 40 0zM124 14h2v18h-2zM120 200h10v14h-10z"/>
+            <path fill="#999" stroke="#000" stroke-width="2" d="M-2 254h484v40H-2z"/><path stroke="#000" stroke-width="1.500" d="M0 264h480M0 277h480M60 254l-20 40M160 254l-12 40M260 254v40M360 254l12 40M440 254l20 40"/>
+            <ellipse cx="350" cy="256" rx="108" ry="9"/>
+            <g fill="url(#ns-rind)"><use href="#ns-lobe" x="289" y="196"/><use href="#ns-lobe" x="401" y="196"/><use href="#ns-lobe" x="315" y="194"/><use href="#ns-lobe" x="375" y="194"/><use href="#ns-lobe" x="345" y="195"/></g>
+            <path fill="url(#ns-hatch)" d="M401 134c52 0 52 124 0 124 24-30 24-94 0-124z"/>
+            <path d="M336 140q4-20-10-32l14-6q16 16 14 38z"/>
+            <path stroke="#000" stroke-width="6" d="M216 230v25M228 230v25M229 205l23-15"/>
+            <path d="M212 201q10-6 20 0l4 34h-28z"/><circle cx="222" cy="190" r="7" fill="#fff" stroke="#000" stroke-width="1.500"/>
+            <path fill="#fff" stroke="#000" d="M215 192q7 18 14 0z"/><path d="M212 188h20l-4-9h-12z"/>
+            <path fill="none" stroke="#000" stroke-width="2" d="M52 120q6-7 10 0 5-7 11 0M190 120q6-7 10 0 5-7 11 0M222 134q5-5 8 0 4-5 8 0"/>
+          </svg>
+        </div>
+        <figcaption>Mr. Pell and the fruit below North Head light on Wednesday evening.</figcaption>
+      </figure>
+      <div class="newspaper-style__text">
+        <p class="newspaper-style__deck">Giant of North Head tips the harbour crane at 1,312 pounds; keeper credits kelp, herring and lamplight</p>
+        <p>The harbour crane was called out of retirement on Wednesday to settle a question that has divided this island since June: whether the pumpkin behind North Head light is heavier than the lifeboat. It is, by forty-one pounds.</p>
+        <p>Mr. Orrin Pell, keeper of the light for twenty-six years, grew the fruit in the lee of the tower on a diet of kelp, herring heads and what he calls “regular company.” It beats a record that had stood since 1911.</p>
+        <p>“I turned the lamp on it a quarter hour each night,” said Mr. Pell. “The ships did not seem to mind.” Two captains have since written to say that they did.</p>
+        <p>Eleven men, a hay sledge and the school rowing crew moved the giant down the cliff road in just under four hours. A gate was lost at Tolley’s farm, and Mrs. Tolley has asked for it back.</p>
+        <p>The harbourmaster has refused it a berth. The lifeboat crew, asked to comment, said that they had been meaning to paint her anyway.</p>
+        <p>The pumpkin goes on show at the Net Loft from noon on Saturday, admission twopence. Soup will follow.</p>
+      </div>
+    </article>
+    <article class="newspaper-style__story">
+      <h2 class="newspaper-style__headline">Goat Returned Unopposed to Harbour Board</h2>
+      <div class="newspaper-style__text">
+        <p>Captain, a goat of about nine, keeps her seat for a third term after no other candidate could be persuaded to stand near her. Turnout was described as brisk, then sudden.</p>
+        <p>The board meets on Tuesday. Members are asked to bring their papers in a tin, as her first act last year was to eat the minutes.</p>
+      </div>
+    </article>
+    <article class="newspaper-style__story">
+      <h2 class="newspaper-style__headline newspaper-style__headline--small">Ferry Late; Island Also Late</h2>
+      <div class="newspaper-style__text">
+        <p>The noon boat came in at twenty past one on Wednesday. As the town clock takes its time from the ferry, officials say that nothing was late at all, and that lunch should be considered to have been early.</p>
+        <p>Passengers for the four o’clock are advised to ask a gull.</p>
+      </div>
+    </article>
+  </div>
+</main>
+<!-- use:end -->
+<section class="newspaper-style inside" aria-label="More from the front page">
+  <div class="newspaper-style__page">
+    <article class="newspaper-style__story newspaper-style__story--wide">
+      <h2 class="newspaper-style__headline">Foghorn Is Flat, Choir Complains</h2>
+      <div class="newspaper-style__text">
+        <p>The Gullhaven Choral Union has petitioned the Lights Office to retune the North Head foghorn, which it says has sounded a quarter-tone under B flat since the spring gales and is dragging the altos down with it.</p>
+        <p>“We can sing against weather,” said the choirmaster, Miss Ada Quill. “We cannot sing against weather that is out of tune.” She proposes a new reed, at a cost of nine pounds, or a new hymn.</p>
+        <p>An engineer will row out on Monday with a tuning fork and a ladder. Until then the Union will rehearse on clear nights only, and masters of vessels are asked to hum.</p>
+        <p>The Office replied by telegram that the horn is a warning and not an instrument. The altos have asked for that in writing, and may have it framed.</p>
+      </div>
+    </article>
+    <section class="newspaper-style__story">
+      <div class="weather">
+        <h2 class="label">Weather</h2>
+        <div class="sky">
+          <svg viewBox="0 0 80 58" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M32 2v8M10 10l6 6M54 10l-6 6M2 30h8"/><circle cx="32" cy="30" r="15" fill="none"/><path id="cloud" fill="#dad6ca" d="M26 54a10 10 0 0 1 1-20 15 15 0 0 1 28-4 12 12 0 1 1 9 24z"/><use href="#cloud" style="fill:none"/><path fill="url(#ns-hatch)" stroke="none" d="M26 54q22-2 38-22a12 12 0 0 1 0 22z"/></svg>
+          <b>54°</b>
+        </div>
+        <p>Fresh north-west winds. Showers by supper, clearing for the lamp.</p>
+        <dl><dt>Glass</dt><dd>29.41, falling</dd><dt>Visibility</dt><dd>9 miles</dd><dt>Sea</dt><dd>Lumpy</dd></dl>
+      </div>
+    </section>
+    <section class="newspaper-style__story tides">
+      <h2 class="label">Tides at the Bar</h2>
+      <table>
+        <thead><tr><th>Day</th><th>High</th><th>Feet</th><th>Low</th></tr></thead>
+        <tbody>
+          <tr><th>Thu</th><td>4.12</td><td>11.4</td><td>10.24</td></tr>
+          <tr><th>Fri</th><td>5.01</td><td>11.9</td><td>11.13</td></tr>
+          <tr><th>Sat</th><td>5.50</td><td>12.3</td><td>12.02</td></tr>
+          <tr><th>Sun</th><td>6.41</td><td>12.4</td><td>12.53</td></tr>
+          <tr><th>Mon</th><td>7.35</td><td>12.1</td><td>1.47</td></tr>
+          <tr><th>Tue</th><td>8.32</td><td>11.5</td><td>2.44</td></tr>
+          <tr><th>Wed</th><td>9.30</td><td>10.8</td><td>3.42</td></tr>
+        </tbody>
+      </table>
+      <p>Lamp lit tonight at 5.38.</p>
+    </section>
+    <section class="newspaper-style__story ads">
+      <h2 class="label">Small Ads</h2>
+      <div>
+        <p><b>FOR SALE.</b> Rowing boat, one careful owner, one hole. Slipway 4.</p>
+        <p><b>LOST.</b> Left glove, Pier Road. Finder may as well have the right.</p>
+        <p><b>WANTED.</b> Steady person to wind town clock. Must own a watch.</p>
+        <p><b>TO LET.</b> Dry room over smokehouse. Suit bachelor fond of kippers.</p>
+        <p><b>LESSONS.</b> Concertina taught by post. Neighbours grateful.</p>
+      </div>
+    </section>
+  </div>
+</section>
+</body>
+</html>

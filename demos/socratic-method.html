@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two stones, one string</title>
+<style id="scene">
+:root{--ink:#14232d;--ask:#b81f45;--sky:#a3c0cb;--sun:#f3bd42;--page:#f4f7f6;
+--ruda:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--pim:"Avenir Next","Segoe UI","Trebuchet MS",Helvetica,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{color:var(--ink);background:var(--page);font:500 20px/1.3 var(--pim)}
+main{display:grid;grid-template-columns:310px minmax(0,1fr) 310px;height:100vh;min-height:740px}
+.side{display:flex;flex-direction:column;padding:36px 0 28px;min-height:0}
+.side>div{padding:0 26px 18px 30px}
+.before{background:var(--sky)}
+.after{background:var(--sun)}
+.who{font-size:17px;line-height:24px;font-weight:600}
+h2{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.why{margin-top:8px;font-size:19px}
+.fall{flex:1;min-height:0;width:100%;display:block}
+.talk{display:flex;flex-direction:column;justify-content:space-between;padding:36px 0 34px}
+.talk>*{padding-left:44px;padding-right:40px}
+.who b{color:var(--ask);font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:12px;row-gap:26px}
+.tied{grid-column:2;grid-row:1/3;width:100%;height:100%;min-height:0;display:block}
+.pair section{grid-column:1}
+.q{display:flex;align-items:center;gap:12px;color:var(--ask);font:500 32px/1.14 var(--ruda)}
+.q b{font-size:112px;line-height:74px;height:74px;font-weight:700;transform-origin:0 80%;animation:ask 12s ease-in-out infinite}
+section:nth-of-type(2) .q b{animation-delay:4s}
+.last .q b{animation-delay:8s}
+.a{margin-top:8px}
+.a strong{display:block;font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.stuck{background:var(--ink);color:#fff;font-size:40px;line-height:1.16;font-weight:700;letter-spacing:-.02em;padding-top:20px;padding-bottom:22px}
+.stuck i{font-style:normal;color:var(--sun)}
+.big{color:#14232d}
+.small{color:#466070}
+.trail{stroke:var(--ink);stroke-width:4;stroke-dasharray:30 12;fill:none;animation:rush 1.8s linear infinite}
+.ledge{stroke:var(--ink);stroke-width:6;fill:none}
+.string{stroke:var(--ask);stroke-width:4;fill:none;stroke-linecap:round}
+.sway{transform-origin:55px 250px;animation:sway 6s ease-in-out infinite alternate}
+.defs{position:absolute;width:0;height:0}
+@keyframes rush{to{stroke-dashoffset:42}}
+@keyframes ask{0%,26%,100%{transform:none}8%,16%{transform:scale(1.12)}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (max-width:1100px){
+main{display:block;height:auto;min-height:100vh}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 124px;align-items:center;padding:14px 16px 14px 0}
+.side>div{padding:0 8px 0 20px}
+.fall{height:188px}
+.who{font-size:14px;line-height:20px}
+h2{font-size:28px;margin-top:6px}
+.why{font-size:16px}
+.talk{gap:18px;padding:18px 0 20px}
+.talk>*{padding-left:20px;padding-right:16px}
+.pair{grid-template-columns:minmax(0,1fr) 62px;column-gap:10px;row-gap:18px}
+.q{font-size:20px;gap:8px}
+.q b{font-size:72px;line-height:48px;height:48px}
+.a{font-size:16px;margin-top:5px}
+.a strong{font-size:25px}
+.stuck{font-size:27px;padding-top:14px;padding-bottom:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="stone"><path fill="currentColor" d="M-74 8-54-46-8-66 46-52 74-6 58 46 10 64-46 52Z"/><path fill="#fff" opacity=".17" d="M-54-46-8-66 46-52 14-22-34-14Z"/><path fill="#fff" opacity=".07" d="M-34-14 14-22 30 26 10 64-46 52Z"/></g>
+</defs></svg>
+<main>
+<div class="side before">
+<div><p class="who">Pim is sure</p><h2>Heavy stones fall faster.</h2></div>
+<svg class="fall" viewBox="0 0 300 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Two stones dropped together: the big one is far ahead of the small one">
+<path class="ledge" d="M30 20H275"/>
+<path class="trail" d="M62 30V160M86 30V160M150 30V345M190 30V335M230 30V345"/>
+<use class="small" href="#stone" transform="translate(74 190)scale(.48)"/>
+<use class="big" href="#stone" transform="translate(190 420)scale(1.15)"/>
+</svg>
+</div>
+<div class="talk">
+<p class="who"><b>Ruda only asks.</b> Pim answers.</p>
+<div class="pair">
+<section><p class="q"><span>What if we tie the small<br>stone to the big one</span><b>?</b></p>
+<p class="a">The small one holds it back. <strong>So it falls slower.</strong></p></section>
+<section><p class="q"><span>How heavy are<br>the two together</span><b>?</b></p>
+<p class="a">Heavier than the big one alone. <strong>So it falls faster.</strong></p></section>
+<svg class="tied" viewBox="0 0 110 320" role="img" aria-label="The small stone tied to the big stone with a string">
+<g class="sway"><path class="string" d="M55 62C30 100 82 130 55 205M30 62Q55 74 80 58"/>
+<use class="small" href="#stone" transform="translate(55 54)scale(.36)"/>
+<path class="string" d="M43 32Q62 54 55 80"/></g>
+<use class="big" href="#stone" transform="translate(55 250)scale(.7)"/>
+<path class="string" d="M55 203Q44 250 60 295"/>
+</svg>
+</div>
+<p class="stuck"><i>Slower</i> and <i>faster</i>?<br>It can’t be both.</p>
+<section class="last"><p class="q"><span>So which of your<br>ideas has to go</span><b>?</b></p>
+<p class="a"><strong>My first one.</strong></p></section>
+</div>
+<div class="side after">
+<div><p class="who">Pim works it out</p><h2>They fall side by side.</h2><p class="why">Weight changes nothing.</p></div>
+<svg class="fall" viewBox="0 0 300 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Two stones dropped together: big and small are level">
+<path class="ledge" d="M30 20H275"/>
+<path class="trail" d="M52 30V432M76 30V432M150 30V345M190 30V335M230 30V345"/>
+<use class="small" href="#stone" transform="translate(64 463)scale(.48)"/>
+<use class="big" href="#stone" transform="translate(190 420)scale(1.15)"/>
+<path d="M20 504H280" stroke="#b81f45" stroke-width="5"/>
+</svg>
+</div>
+</main>
+</body>
+</html>

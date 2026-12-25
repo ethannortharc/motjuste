@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hushlark: sleep through till seven</title>
+<style id="core">
+.funnel-3-step-conversion {
+  --problem: #ff5a47;   /* step 1 band */
+  --solution: #ffa533;  /* step 2 band */
+  --action: #45c486;    /* step 3 band */
+  --ink: #1f1638;       /* text, rail, main button */
+  --paper: #fff;        /* small buttons */
+  --ground: #e7e1fb;    /* page behind the bands */
+  --taper: 9%;          /* how much each band narrows, per side */
+  --gap: 6px;           /* space between bands */
+  --pace: 9s;           /* one full run of the progress rail */
+  --disc: clamp(48px, 6.4cqi, 96px); /* number size */
+  --rail: 50%;          /* horizontal position of the rail */
+  --track: color-mix(in srgb, var(--ink) 26%, transparent);
+  container-type: inline-size;
+  display: flex; flex-direction: column;
+  color: var(--ink); background: var(--ground);
+  font: 500 17px/1.4 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+.funnel-3-step-conversion :is(h1, h2, p, ol) { margin: 0; padding: 0; }
+.funnel-3-step-conversion__hero { padding: 8px 24px 28px; text-align: center; }
+.funnel-3-step-conversion__hero h1 { font-size: clamp(36px, 5.2cqi, 76px); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+.funnel-3-step-conversion__hero p { margin-top: 8px; font-size: clamp(16px, 1.5cqi, 21px); }
+.funnel-3-step-conversion__steps { flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--gap); list-style: none; }
+.funnel-3-step-conversion__step {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 28px;
+  padding: 18px calc((var(--i) + .6) * var(--taper) + 8px);
+}
+.funnel-3-step-conversion__step--problem { --i: 0; --tone: var(--problem); }
+.funnel-3-step-conversion__step--solution { --i: 1; --tone: var(--solution); }
+.funnel-3-step-conversion__step--action { --i: 2; --tone: var(--action); }
+.funnel-3-step-conversion__step::before { /* the band: one slice of the funnel */
+  content: ""; position: absolute; inset: 0; z-index: -2; background-color: var(--tone);
+  clip-path: polygon(calc(var(--i) * var(--taper)) 0, calc(100% - var(--i) * var(--taper)) 0,
+    calc(100% - (var(--i) + 1) * var(--taper)) 100%, calc((var(--i) + 1) * var(--taper)) 100%);
+}
+.funnel-3-step-conversion__step > * { grid-row: 1; }
+.funnel-3-step-conversion__text { grid-column: 1; text-align: right; }
+.funnel-3-step-conversion__text h2 { font-size: clamp(23px, 2.6cqi, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.funnel-3-step-conversion__num {
+  grid-column: 2; display: grid; place-items: center; box-sizing: border-box;
+  width: var(--disc); height: var(--disc); border: 4px solid var(--ink); border-radius: 50%;
+  background: var(--ink); color: var(--tone); font-size: calc(var(--disc) * .52); font-weight: 800; line-height: 1;
+}
+.funnel-3-step-conversion__step:target .funnel-3-step-conversion__num { outline: 4px solid var(--paper); outline-offset: 2px; }
+/* rail: pale track (::after) and the ink that runs down it (::before) */
+.funnel-3-step-conversion__step::after, .funnel-3-step-conversion__num::before,
+.funnel-3-step-conversion__final::after, .funnel-3-step-conversion__final::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: calc(var(--gap) * -1);
+  left: calc(var(--rail) - 2px); width: 4px; background: var(--track);
+}
+.funnel-3-step-conversion__num::before, .funnel-3-step-conversion__final::before { background: var(--ink); }
+.funnel-3-step-conversion__mini, .funnel-3-step-conversion__cta { border-radius: 99px; font-weight: 700; text-align: center; text-decoration: none; transition: background .2s, color .2s; }
+.funnel-3-step-conversion__mini { grid-column: 3; justify-self: start; padding: 9px 18px; background: var(--paper); color: var(--ink); font-size: 15px; }
+.funnel-3-step-conversion__mini:hover { background: var(--ink); color: var(--paper); }
+.funnel-3-step-conversion__final { --i: 3; position: relative; isolation: isolate; padding: 30px 0 20px; text-align: center; }
+.funnel-3-step-conversion__final::before, .funnel-3-step-conversion__final::after { top: var(--gap); bottom: auto; height: 28px; }
+.funnel-3-step-conversion__cta { display: block; width: calc(100% - 6 * var(--taper)); margin: 0 auto 10px; padding: .75em 0; background: var(--ink); color: var(--paper); font-size: clamp(21px, 2.2cqi, 32px); line-height: 1.25; }
+.funnel-3-step-conversion__cta:hover { background: color-mix(in srgb, var(--ink) 82%, var(--action)); }
+.funnel-3-step-conversion a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@container (max-width: 960px) { /* rail moves left, text and button stack beside it */
+  .funnel-3-step-conversion__step, .funnel-3-step-conversion__final { --taper: 4%; --rail: calc(15cqi + var(--disc) / 2); }
+  .funnel-3-step-conversion__step { grid-template-columns: auto 1fr; align-content: center; gap: 9px 14px; padding: 13px calc((var(--i) + 1) * var(--taper) + 8px) 13px 15cqi; }
+  .funnel-3-step-conversion__num { grid-area: 1 / 1 / 3 / 2; }
+  .funnel-3-step-conversion__text { grid-area: 1 / 2; text-align: left; font-size: 15px; }
+  .funnel-3-step-conversion__mini { grid-area: 2 / 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .funnel-3-step-conversion :is(.funnel-3-step-conversion__num, .funnel-3-step-conversion__cta),
+  .funnel-3-step-conversion__num::before, .funnel-3-step-conversion__final::before {
+    animation: funnel-3-step-conversion-run var(--pace) linear calc((var(--i) * .12 - .3) * var(--pace)) infinite both;
+  }
+  .funnel-3-step-conversion .funnel-3-step-conversion__num { animation-name: funnel-3-step-conversion-count; }
+  .funnel-3-step-conversion .funnel-3-step-conversion__cta { animation-name: funnel-3-step-conversion-arrive; }
+}
+@keyframes funnel-3-step-conversion-run {
+  0% { clip-path: inset(0 0 100%); }
+  12%, 80% { clip-path: inset(0); }
+  92%, 100% { clip-path: inset(100% 0 0); }
+}
+@keyframes funnel-3-step-conversion-count {
+  0%, 4% { background: var(--tone); color: var(--ink); box-shadow: 0 0 0 0 var(--track); }
+  7% { background: var(--ink); color: var(--tone); box-shadow: 0 0 0 9px var(--track); }
+  15%, 85% { background: var(--ink); color: var(--tone); box-shadow: 0 0 0 16px transparent; }
+  90%, 100% { background: var(--tone); color: var(--ink); box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes funnel-3-step-conversion-arrive {
+  0%, 9% { box-shadow: 0 0 0 0 var(--track); }
+  14% { box-shadow: 0 0 0 7px var(--track); }
+  24%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+</style>
+<style id="scene">
+html { scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #e7e1fb; color: #1f1638; font: 500 16px/1.4 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+body > main { flex: 1; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px 6px; }
+.bar b { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
+.bar span { font-size: 15px; }
+/* an eye that closes, band by band */
+.funnel-3-step-conversion__step::before { background-repeat: no-repeat; background-position: right 17% bottom 12px; background-size: 56px 40px; }
+@media (max-width: 960px), (min-width: 1200px) {
+  .funnel-3-step-conversion__step--problem::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 60' stroke='%231f1638' stroke-width='5' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M5 30Q42-10 79 30Q42 70 5 30Z'/%3E%3Ccircle cx='42' cy='30' r='10' fill='%231f1638'/%3E%3C/svg%3E"); }
+  .funnel-3-step-conversion__step--solution::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 60' stroke='%231f1638' stroke-width='5' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M5 28Q42 70 79 28Z'/%3E%3Cpath fill='%231f1638' d='M32 28a10 10 0 0 0 20 0Z'/%3E%3C/svg%3E"); }
+  .funnel-3-step-conversion__step--action::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 60' fill='none' stroke='%231f1638' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M5 22Q42 60 79 22M21 37l-6 9M42 42v11M63 37l6 9'/%3E%3C/svg%3E"); }
+}
+@media (min-width: 1200px) {
+  .funnel-3-step-conversion__step::before { background-position: calc(50% + 270px) 50%; background-size: 84px 60px; }
+}
+@media (max-width: 960px) {
+  .bar { padding: 14px 20px 6px; }
+}
+@media (max-width: 520px) {
+  .bar { justify-content: center; }
+  .bar span { display: none; }
+}
+.done { display: none; position: fixed; inset: 0; z-index: 5; place-items: center; padding: 24px; background: rgb(31 22 56 / .72); }
+.done:target { display: grid; }
+.done div { max-width: 340px; padding: 32px; border-radius: 24px; background: #fff; text-align: center; }
+.done h2 { margin: 0 0 6px; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+.done p { margin: 0 0 20px; }
+.done a { display: inline-block; padding: 10px 22px; border-radius: 99px; background: #45c486; color: #1f1638; font-weight: 700; text-decoration: none; }
+.done a:focus-visible { outline: 3px solid #1f1638; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="bar">
+  <b><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1f1638" d="M14 1.5a10.5 10.5 0 1 0 8.500 15.500A9 9 0 0 1 14 1.500Z"/></svg>Hushlark</b>
+  <span>Sleep coaching, one night at a time</span>
+</header>
+<!-- use:start -->
+<main class="funnel-3-step-conversion">
+  <header class="funnel-3-step-conversion__hero">
+    <h1>Sleep through till seven.</h1>
+    <p>Three small moves between you and a full night.</p>
+  </header>
+  <ol class="funnel-3-step-conversion__steps">
+    <li class="funnel-3-step-conversion__step funnel-3-step-conversion__step--problem" id="step-1">
+      <span class="funnel-3-step-conversion__num">1</span>
+      <div class="funnel-3-step-conversion__text"><h2>Awake at 3am</h2><p>Your mind clocks in too early.</p></div>
+      <a class="funnel-3-step-conversion__mini" href="#step-2">That’s me</a>
+    </li>
+    <li class="funnel-3-step-conversion__step funnel-3-step-conversion__step--solution" id="step-2">
+      <span class="funnel-3-step-conversion__num">2</span>
+      <div class="funnel-3-step-conversion__text"><h2>Wind-down plan</h2><p>One calm hour, planned for you.</p></div>
+      <a class="funnel-3-step-conversion__mini" href="#step-3">Plan my hour</a>
+    </li>
+    <li class="funnel-3-step-conversion__step funnel-3-step-conversion__step--action" id="step-3">
+      <span class="funnel-3-step-conversion__num">3</span>
+      <div class="funnel-3-step-conversion__text"><h2>Start tonight</h2><p>Lights out at 10:30.</p></div>
+      <a class="funnel-3-step-conversion__mini" href="#start">Set bedtime</a>
+    </li>
+  </ol>
+  <section class="funnel-3-step-conversion__final">
+    <a class="funnel-3-step-conversion__cta" href="#start">Start my first night</a>
+    <p>Free for 14 nights. No card needed.</p>
+  </section>
+</main>
+<!-- use:end -->
+<aside class="done" id="start" aria-label="Bedtime set">
+  <div>
+    <h2>Tonight is set.</h2>
+    <p>We’ll nudge you at 9:30. Lights out at 10:30.</p>
+    <a href="#top">Good night</a>
+  </div>
+</aside>
+</body>
+</html>

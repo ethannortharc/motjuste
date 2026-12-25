@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostrel No. 8, assembly sheet</title>
+<style id="core">
+.exploded-view{
+  --exploded-view-spread:1;        /* 1 = pulled apart, .6 = tighter, 0 = assembled */
+  --exploded-view-paper:#d6e0d0;   /* ground */
+  --exploded-view-ink:#2a352f;     /* outlines, axes, numbers */
+  --exploded-view-brass:#cda657;
+  --exploded-view-red:#b94e40;
+  --exploded-view-steel:#a9b6ad;
+  --exploded-view-cream:#f8f1df;   /* dial and number balloons */
+  display:block;width:100%;height:auto;
+  background:var(--exploded-view-paper);
+  fill:none;stroke:var(--exploded-view-ink);stroke-width:1.7;stroke-linejoin:round;
+  font:600 21px/1 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;
+}
+/* Projection: inside __axes, x runs along the shared axis and circles stay circles */
+.exploded-view__axes{transform:matrix(.686,-.258,.412,1.012,0,0)}
+/* Undo the projection: upright numbers, vertical parts */
+.exploded-view__flat,.exploded-view__note{transform:matrix(1.264,.322,-.515,.857,0,0)}
+/* Each part sits at --x (or --y) on its axis; write parts from back to front */
+.exploded-view__part{transform:translate(calc(var(--x,0)*var(--exploded-view-spread)*1px),calc(var(--y,0)*var(--exploded-view-spread)*1px))}
+.exploded-view__line{stroke-dasharray:11 7;transform:scaleX(var(--exploded-view-spread))}
+/* Materials */
+.exploded-view__sheen stop{stop-color:var(--c)}
+.exploded-view__sheen stop:first-child{stop-color:color-mix(in srgb,var(--c),#fff 42%)}
+.exploded-view__sheen stop:last-child{stop-color:color-mix(in srgb,var(--c),#1d2a24 42%)}
+.exploded-view__brass{fill:url(#ev-brass);fill-rule:evenodd}
+.exploded-view__red{fill:url(#ev-red)}
+.exploded-view__steel{fill:url(#ev-steel)}
+.exploded-view__cream{fill:var(--exploded-view-cream)}
+.exploded-view__deep{fill:color-mix(in srgb,var(--exploded-view-brass),#3a2c12 42%)}
+.exploded-view__ink{fill:var(--exploded-view-ink)}
+.exploded-view__shade{fill:var(--exploded-view-ink);opacity:.28;stroke:none}
+.exploded-view__glass{fill:#fff;fill-opacity:.34}
+.exploded-view__glint{stroke:#fff;stroke-width:7;stroke-linecap:round;opacity:.75}
+/* Gears: dashed circles, pathLength = 2 x number of teeth */
+.exploded-view__teeth{stroke:var(--exploded-view-brass);stroke-width:10;stroke-dasharray:1 1}
+.exploded-view__teeth--edge{stroke:var(--exploded-view-ink);stroke-width:13;stroke-dasharray:1.36 .64;stroke-dashoffset:.18}
+.exploded-view__spokes{stroke:color-mix(in srgb,var(--exploded-view-brass),#3a2c12 62%);stroke-width:11;stroke-dasharray:.72 .28}
+.exploded-view__coil{stroke:color-mix(in srgb,var(--exploded-view-steel),#fff 55%);stroke-width:4.4}
+.exploded-view__ticks{stroke-width:7;stroke-dasharray:.2 .8;stroke-dashoffset:.1}
+.exploded-view__ticks--hour{stroke-width:15;stroke-dasharray:.09 .91;stroke-dashoffset:.045}
+/* Numbered callouts */
+.exploded-view text{fill:var(--exploded-view-ink);stroke:none;text-anchor:middle}
+.exploded-view__note path{marker-start:url(#ev-dot)}
+.exploded-view__note circle{fill:var(--exploded-view-cream)}
+.exploded-view__note text{dominant-baseline:central}
+</style>
+<style id="scene">
+body{margin:0}
+.board{position:relative;width:1280px;height:800px;overflow:hidden;color:#2a352f;font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif}
+.board h1{position:absolute;left:64px;top:54px;margin:0;font-size:66px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.board p{position:absolute;left:67px;top:138px;width:360px;margin:0;font-size:20px;line-height:1.45}
+.board ol{position:absolute;left:690px;top:604px;width:530px;margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template:repeat(4,36px)/1fr 1fr;grid-auto-flow:column;column-gap:36px;font-size:18px}
+.board li{counter-increment:n;display:flex;align-items:center;border-top:1px solid #2a352f55}
+.board li::before{content:counter(n);width:34px;font-weight:700;color:#963a2f}
+</style>
+</head>
+<body>
+<main class="board">
+<!-- use:start -->
+<svg class="exploded-view" viewBox="-160 -620 1280 800" role="img" aria-label="Wind-up alarm clock with its eight parts pulled apart from front to back">
+<defs>
+<linearGradient id="ev-brass" class="exploded-view__sheen" style="--c:var(--exploded-view-brass)" x2="0" y2="1"><stop/><stop offset=".45"/><stop offset="1"/></linearGradient>
+<linearGradient id="ev-red" class="exploded-view__sheen" style="--c:var(--exploded-view-red)" x2="0" y2="1"><stop/><stop offset=".4"/><stop offset="1"/></linearGradient>
+<linearGradient id="ev-steel" class="exploded-view__sheen" style="--c:var(--exploded-view-steel)" x2="0" y2="1"><stop/><stop offset=".5"/><stop offset="1"/></linearGradient>
+<marker id="ev-dot" viewBox="-3 -3 6 6" markerWidth="4" markerHeight="4"><circle class="exploded-view__ink" r="3" stroke="none"/></marker>
+<g id="ev-gear">
+<circle class="exploded-view__shade" cx="9" r="44"/>
+<circle class="exploded-view__teeth exploded-view__teeth--edge" r="40" pathLength="32"/>
+<circle class="exploded-view__brass" r="36.5"/>
+<circle class="exploded-view__teeth" r="40" pathLength="32"/>
+<circle class="exploded-view__spokes" r="21" pathLength="4"/>
+<circle class="exploded-view__steel" r="6"/>
+</g>
+<g id="ev-pinion">
+<circle class="exploded-view__shade" cx="9" r="29"/>
+<circle class="exploded-view__teeth exploded-view__teeth--edge" r="25" pathLength="20"/>
+<circle class="exploded-view__brass" r="21.5"/>
+<circle class="exploded-view__teeth" r="25" pathLength="20"/>
+<circle class="exploded-view__steel" r="6"/>
+</g>
+<g id="ev-bell">
+<path class="exploded-view__brass" d="M-5 3v-14h10v14a5 2 0 0 1-10 0z"/>
+<g transform="translate(0 -12) rotate(-90)"><path class="exploded-view__line" d="M0 0H85"/></g>
+<g class="exploded-view__part" style="--y:-85">
+<path class="exploded-view__brass" d="M-38 0a38 38 0 0 1 76 0a38 14 0 0 1-76 0z"/>
+<path d="M-37-7a38 14 0 0 0 74 0"/>
+<path class="exploded-view__glint" stroke-width="5" d="M-24-13a28 28 0 0 1 11-12"/>
+<path class="exploded-view__red" d="M-6-36v-7a6 6 0 0 1 12 0v7a6 2.5 0 0 1-12 0z"/>
+</g>
+</g>
+</defs>
+<g class="exploded-view__axes">
+
+<g class="exploded-view__part" style="--x:1429">
+<path class="exploded-view__line" d="M-60 0H-379"/>
+<path class="exploded-view__brass" d="M24-49a24 24 0 0 1 0 48 24 24 0 0 1 0-48zm0 12a12 12 0 0 0 0 24 12 12 0 0 0 0-24zM24 1a24 24 0 0 1 0 48 24 24 0 0 1 0-48zm0 12a12 12 0 0 0 0 24 12 12 0 0 0 0-24z"/>
+<path class="exploded-view__brass" d="M-60-7H28a7 7 0 0 1 0 14H-60a4 7 0 0 1 0-14z"/>
+<g class="exploded-view__note"><path d="M30 38L38 100"/><circle cx="41" cy="119" r="20"/><text x="41" y="119">8</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:1050">
+<path class="exploded-view__brass" transform="translate(15) rotate(59)" d="M-10 118L-6 165a6 6 0 0 0 12 0L10 118z"/>
+<path class="exploded-view__brass" transform="translate(15) rotate(3)" d="M-10 118L-6 165a6 6 0 0 0 12 0L10 118z"/>
+<path class="exploded-view__red" d="M0-130h100a130 130 0 0 1 0 260H0a130 130 0 0 0 0-260z"/>
+<path d="M86-130a130 130 0 0 1 0 260"/>
+<circle class="exploded-view__red" r="130"/>
+<circle class="exploded-view__steel" r="118" transform="rotate(180)"/>
+<path class="exploded-view__shade" d="M45-109a118 118 0 0 1 0 218 118 118 0 0 1 0-218z"/>
+<path d="M45-109a118 118 0 0 0 0 218"/>
+<circle class="exploded-view__ink" cx="90" r="7"/>
+<circle class="exploded-view__cream" cx="60" cy="-88" r="5"/><circle class="exploded-view__cream" cx="60" cy="74" r="5"/>
+<path class="exploded-view__line" d="M90 0H-197M60-88H-394M60 74H-346"/>
+<g class="exploded-view__flat">
+<use href="#ev-bell" x="-22" y="-143"/>
+<path stroke-width="4" d="M34-141V-178"/><rect class="exploded-view__red" x="19" y="-191" width="30" height="15" rx="5"/>
+<use href="#ev-bell" x="90" y="-101"/>
+</g>
+<g class="exploded-view__note"><path d="M130 60L162 131"/><circle cx="170" cy="149" r="20"/><text x="170" y="149">6</text></g>
+<g class="exploded-view__note"><path d="M114-200L167-223"/><circle cx="185" cy="-231" r="20"/><text x="185" y="-231">7</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:853">
+<path class="exploded-view__steel" d="M0-57h22a57 57 0 0 1 0 114H0a57 57 0 0 0 0-114z"/>
+<circle class="exploded-view__ink" r="57"/>
+<path class="exploded-view__coil" d="M-6 0a8 8 0 0 1 16 0 12 12 0 0 1-24 0 16 16 0 0 1 32 0 20 20 0 0 1-40 0 24 24 0 0 1 48 0 28 28 0 0 1-56 0 32 32 0 0 1 64 0 36 36 0 0 1-72 0 40 40 0 0 1 80 0 44 44 0 0 1-88 0 48 48 0 0 1 96 0 52 52 0 0 1-104 0"/>
+<path class="exploded-view__line" d="M-57 0H-197"/>
+<g class="exploded-view__note"><path d="M0-56V-130"/><circle cy="-150" r="20"/><text y="-150">5</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:656">
+<path class="exploded-view__brass" d="M0-100h10a100 100 0 0 1 0 200H0a100 100 0 0 0 0-200z"/>
+<circle class="exploded-view__deep" r="100"/>
+<circle class="exploded-view__cream" cy="-88" r="5"/><circle class="exploded-view__cream" cx="48" cy="74" r="5"/><circle class="exploded-view__cream" cx="-76" cy="-44" r="5"/>
+<circle class="exploded-view__red" cx="8" cy="69" r="22"/><circle class="exploded-view__deep" cx="8" cy="69" r="15"/>
+<path stroke-width="3" d="M-7 69h30M8 54v30"/>
+<use href="#ev-pinion" transform="translate(-57.3 30.6) rotate(-1.1)"/>
+<use href="#ev-gear"/>
+<use href="#ev-pinion" transform="translate(41.2 -50.2) rotate(12.4)"/>
+<path class="exploded-view__line" d="M0 0H-248M0-88H-248M48 74H-248"/>
+<g class="exploded-view__note"><path d="M0-98V-150"/><circle cy="-170" r="20"/><text y="-170">4</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:408">
+<path class="exploded-view__brass" d="M0-118h7a118 118 0 0 1 0 236H0a118 118 0 0 0 0-236z"/>
+<circle class="exploded-view__cream" r="118"/>
+<g transform="rotate(31)">
+<circle class="exploded-view__ticks" r="108" pathLength="60"/>
+<circle class="exploded-view__ticks exploded-view__ticks--hour" r="104" pathLength="12"/>
+<text font-size="30"><tspan x="0" y="-65">12</tspan><tspan x="80" y="10">3</tspan><tspan x="0" y="90">6</tspan><tspan x="-80" y="10">9</tspan></text>
+<circle cy="40" r="17"/><path stroke-width="3" d="M0 40l8-9"/>
+</g>
+<circle class="exploded-view__ink" r="6"/>
+<path class="exploded-view__line" d="M0 0H-197"/>
+<g class="exploded-view__note"><path d="M0-114V-162"/><circle cy="-182" r="20"/><text y="-182">3</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:211">
+<path d="M26 0H-26"/>
+<g class="exploded-view__red" transform="translate(26) rotate(236)"><path d="M-3 0L0-50 3 0z"/><circle r="8"/></g>
+<g class="exploded-view__ink" transform="rotate(-24)"><path d="M-3 0V-30Q-13-40 0-64 13-40 3-30V0z"/><circle r="9"/></g>
+<g class="exploded-view__ink" transform="translate(-26) rotate(91)"><path d="M-3 14V-52Q-10-62 0-94 10-62 3-52V14z"/><circle class="exploded-view__brass" r="9"/></g>
+<path class="exploded-view__line" d="M-28 0H-211"/>
+<g class="exploded-view__note"><path d="M0-14V-130"/><circle cy="-150" r="20"/><text y="-150">2</text></g>
+</g>
+
+<g class="exploded-view__part" style="--x:0">
+<path class="exploded-view__brass" d="M0-130h18a130 130 0 0 1 0 260H0a130 130 0 0 0 0-260z"/>
+<path class="exploded-view__deep" d="M0-114a114 114 0 0 0 0 228h18a114 114 0 0 1 0-228z"/>
+<circle class="exploded-view__glass" r="114"/>
+<path class="exploded-view__brass" d="M0-130a130 130 0 0 1 0 260 130 130 0 0 1 0-260zm0 16a114 114 0 0 0 0 228 114 114 0 0 0 0-228z"/>
+<path class="exploded-view__glint" d="M-34-86a92 92 0 0 1 58-3M46-80a92 92 0 0 1 12 9"/>
+<path class="exploded-view__line" d="M0 0H-150"/>
+<g class="exploded-view__note"><path d="M0-122V-170"/><circle cy="-190" r="20"/><text y="-190">1</text></g>
+</g>
+
+</g>
+</svg>
+<!-- use:end -->
+<h1>Ostrel No. 8</h1>
+<p>Wind-up alarm clock with two bells. Eight parts, laid out from front to back.</p>
+<ol><li>Glass and bezel</li><li>Hands</li><li>Dial</li><li>Gear train</li><li>Mainspring</li><li>Case</li><li>Bells</li><li>Winding key</li></ol>
+</main>
+</body>
+</html>

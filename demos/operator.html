@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03:12, heron-keeper refills db-0</title>
+<style id="scene">
+:root{--ink:#0b2c2d;--field:#0e4142;--panel:#17595a;--core:#062425;--mint:#bfe8d5;--pale:#e6f7ee;--sun:#ffc933;--coral:#ff7a59;
+--u:max(.78px,min(calc(100vw/1280),calc(100vh/800)))}
+*{box-sizing:border-box}
+html{overflow-x:hidden;background:#dfe8e0}
+body{margin:0;min-height:100vh;display:grid;place-items:center}
+.stage{width:calc(1280*var(--u));height:calc(800*var(--u));overflow:hidden}
+svg{display:block;width:calc(1280*var(--u));height:calc(800*var(--u))}
+text{font:500 17px "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif;fill:var(--ink)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:19px}
+.b{font-weight:700;font-size:20px}
+.c{text-anchor:middle}
+.lt{fill:var(--pale)}
+.num{font-size:84px;font-weight:700;text-anchor:middle}
+.step{font-size:19px}
+.m{display:none}
+#field{x:170px;y:40px;width:1070px;height:720px;fill:var(--field)}
+#heart{x:170px;y:640px;width:1070px;height:120px;fill:var(--core)}
+#panel{x:868px;y:66px;width:348px;height:574px;fill:var(--panel)}
+#paper{x:36px;y:110px;width:260px;height:252px;fill:#fff}
+.wire{fill:none;stroke-width:3;stroke:var(--mint)}
+.act{stroke:var(--coral);stroke-width:12}
+.dots{fill:none;stroke:var(--sun);stroke-width:9;stroke-linecap:round;stroke-dasharray:0 28;stroke-dashoffset:14}
+.dots.run{stroke:var(--pale)}
+.dots.do{stroke:#fff6d8;stroke-width:6}
+.flow{stroke:var(--mint);stroke-width:7}
+.thin{stroke-width:2.5;opacity:.6}
+.flow+.dots{stroke:var(--field);stroke-width:4;stroke-dasharray:0 14}
+#c1{transform:translate(1045px,140px)}
+#c0{transform:translate(945px,420px)}
+#c2{transform:translate(1155px,420px)}
+#l1{transform:translate(1122px,214px)}
+#l0{transform:translate(945px,607px)}
+#l2{transform:translate(1155px,607px)}
+#l0 text,#l2 text{text-anchor:middle}
+.fill{transform:translateY(76px)}
+@media (prefers-reduced-motion:no-preference){
+.dots{animation:go 2.4s linear infinite}
+.flow+.dots{animation-duration:1.6s}
+.fill{animation:rise 11s ease-in-out infinite}
+}
+@keyframes go{from{stroke-dashoffset:28}to{stroke-dashoffset:0}}
+@keyframes rise{0%{transform:translateY(118px);opacity:0}6%{transform:translateY(116px);opacity:1}88%{transform:translateY(34px);opacity:1}95%{transform:translateY(32px);opacity:1}100%{transform:translateY(32px);opacity:0}}
+@media (max-width:999px){
+:root{--u:min(calc(100vw/390),1.7px)}
+.stage{width:calc(390*var(--u));height:calc(796*var(--u))}
+.d{display:none}
+.m{display:inline}
+#field{x:8px;y:56px;width:374px;height:732px}
+#heart{x:8px;y:752px;width:374px;height:36px}
+#panel{x:18px;y:602px;width:354px;height:144px}
+#paper{height:137px}
+#sheet{transform:translate(-9.4px,-73.6px) scale(.76)}
+#where{transform:translate(76.8px,29.6px) scale(.8)}
+#book{transform:translate(-302.7px,66.2px) scale(.82)}
+#base{transform:translate(-241.4px,307.7px) scale(.66)}
+#c1{transform:translate(193px,634px) scale(.46)}
+#c0{transform:translate(316px,634px) scale(.46)}
+#c2{transform:translate(70px,634px) scale(.46)}
+#l1{transform:translate(193px,723px) scale(.77)}
+#l0{transform:translate(316px,723px) scale(.77)}
+#l2{transform:translate(70px,723px) scale(.77)}
+#l1 text{text-anchor:middle}
+.act{stroke-width:9}
+.dots{stroke-width:7}
+.dots.do{stroke-width:5}
+.flow{stroke-width:6}
+.flow+.dots{stroke-width:3}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 1280 800" role="img" aria-label="Inside a cluster, a program called heron-keeper sees that three database copies are wanted but only two are running. It follows step three of its failover runbook and refills the crashed db-0 from the new leader, db-1.">
+<defs>
+<path id="body" d="M-62 18V142A62 18 0 0 0 62 142V18A62 18 0 0 0-62 18Z"/>
+<clipPath id="in"><use href="#body"/></clipPath>
+<g id="cyl"><use href="#body" fill="#bfe8d5"/><ellipse cy="18" rx="62" ry="18" fill="#f1fbf5"/><path d="M-62 60A62 18 0 0 0 62 60M-62 100A62 18 0 0 0 62 100" fill="none" stroke="#17595a" stroke-width="4"/></g>
+<path id="tick" d="M0 0l6 7 11-15" fill="none" stroke="#17595a" stroke-width="3.5"/>
+<pattern id="stud" width="38" height="8" patternUnits="userSpaceOnUse" x="180" y="632"><path d="M0 0h20v8H0z" fill="#062425"/></pattern>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="18" refX="14" refY="9" orient="auto"><path d="M0 0L15 9 0 18z" fill="#bfe8d5"/></marker>
+<marker id="h" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="30" refX="4" refY="15" orient="auto"><path d="M0 0L20 15 0 30z" fill="#ff7a59"/></marker>
+</defs>
+
+<rect id="field"/>
+<rect id="heart"/>
+<rect class="d" x="170" y="632" width="1070" height="8" fill="url(#stud)"/>
+<g id="where"><text class="lt" x="194" y="78">inside the cluster</text></g>
+<g id="base"><text class="b lt" x="396" y="708" style="font-size:22px">Cluster core, not modified</text></g>
+<text class="mono d" x="1216" y="708" text-anchor="end" style="font-size:17px;fill:#9cc4bd">api · scheduler · storage</text>
+
+<g class="d">
+<text class="lt" x="192" y="556" style="font-size:56px;font-weight:300">03:12</text>
+<text class="lt" x="194" y="606">the admin sleeps on</text>
+</g>
+
+<rect id="panel"/>
+<text class="b lt d" x="886" y="100">ferry-ledger</text>
+
+<g class="d">
+<path class="wire thin" d="M1065 296V340Q1065 356 1081 356H1139Q1155 356 1155 372V418"/>
+<path class="wire flow" d="M1025 290V340Q1025 356 1009 356H961Q945 356 945 372V416"/>
+<path class="dots" d="M1025 290V340Q1025 356 1009 356H961Q945 356 945 372V416"/>
+</g>
+<g class="m">
+<path class="wire thin" d="M164 676H100"/>
+<path class="wire flow" d="M222 676H286"/>
+<path class="dots" d="M222 676H286"/>
+</g>
+
+<g id="c1">
+<path d="M0 20V-54" stroke="#ffc933" stroke-width="6"/><path d="M0-56L56-38 0-20z" fill="#ffc933"/>
+<use href="#cyl"/>
+</g>
+<g id="c2"><use href="#cyl"/></g>
+<g id="c0">
+<use href="#body" fill="#0b2c2d"/>
+<g clip-path="url(#in)"><g class="fill"><path d="M-62 0h124v180h-124z" fill="#bfe8d5"/><ellipse rx="62" ry="18" fill="#f1fbf5"/></g></g>
+<use href="#body" fill="none" stroke="#ff7a59" stroke-width="6" stroke-dasharray="15 9"/>
+<path d="M-62 18A62 18 0 0 0 62 18" fill="none" stroke="#ff7a59" stroke-width="5" stroke-dasharray="15 9"/>
+</g>
+<g id="l1"><text class="b lt">db-1</text><text class="lt" y="21">new leader</text></g>
+<g id="l0"><text class="b lt">db-0</text><text y="21" style="fill:#ffc0ae">crashed, refilling</text></g>
+<g id="l2"><text class="b lt">db-2</text><text class="lt" y="21">copy</text></g>
+
+<g id="sheet">
+<rect id="paper"/>
+<text class="b" x="56" y="146">What you ask for</text>
+<text class="mono" x="56" y="181">kind: HeronDB</text>
+<path d="M36 197h260v40H36z" fill="#ffc933"/>
+<text class="mono" x="56" y="225" style="font-size:23px;font-weight:700">copies: 3</text>
+<g class="d">
+<text class="mono" x="56" y="270">version: 8.2</text>
+<text class="mono" x="56" y="304">disk: 40Gi</text>
+<text class="mono" x="56" y="338">backup: nightly</text>
+</g>
+</g>
+
+<g id="book">
+<path d="M396 90h340v550H396z" fill="#ffc933"/>
+<text x="416" y="126" style="font-size:25px;font-weight:700">heron-keeper</text>
+<text x="416" y="151">a program with the runbook inside</text>
+<path d="M416 172h100v90H416zM616 172h100v90H616z" fill="#fffdf4"/>
+<text class="num" x="466" y="247">3</text>
+<text class="num" x="666" y="247">2</text>
+<circle cx="566" cy="217" r="25" fill="#0b2c2d"/>
+<path d="M554 211h24M554 223h24M573 202l-14 30" stroke="#ffc933" stroke-width="4"/>
+<text class="c" x="466" y="284">wanted</text>
+<text class="c" x="666" y="284">running</text>
+<path d="M412 306h75v32h-75zM489 306h75v32h-75zM566 306h75v32h-75z" fill="#e5aa14"/>
+<path d="M643 302h77v304H412V338h231z" fill="#fffdf4"/>
+<text class="c" x="450" y="328">install</text>
+<text class="c" x="527" y="328">scale</text>
+<text class="c" x="604" y="328">update</text>
+<text class="c" x="681" y="328" style="font-weight:700">failover</text>
+<text class="b" x="428" y="373">When the leader dies</text>
+<use href="#tick" x="428" y="409"/>
+<text class="step" x="456" y="414">Cut off the dead leader</text>
+<use href="#tick" x="428" y="455"/>
+<text class="step" x="456" y="460">Promote freshest copy</text>
+<path d="M412 488h325v44H412z" fill="#ff7a59"/>
+<path d="M430 501l14 9-14 9z" fill="#0b2c2d"/>
+<text class="step" x="456" y="517" style="font-weight:700">Refill db-0 from leader</text>
+<circle cx="437" cy="562" r="7" fill="none" stroke="#17595a" stroke-width="2.5"/>
+<text class="step" x="456" y="568">Let it rejoin as a copy</text>
+</g>
+
+<g class="d">
+<path class="wire" d="M296 217H395" marker-end="url(#a)"/>
+<path class="dots" d="M298 217H380"/>
+<path class="wire" d="M868 217H738" marker-end="url(#a)"/>
+<path class="dots run" d="M866 217H754"/>
+<path class="wire act" d="M736 510H862" marker-end="url(#h)"/>
+<path class="dots do" d="M740 510H862"/>
+</g>
+<g class="m">
+<path class="wire" d="M79 114V139" marker-end="url(#a)"/>
+<path class="wire" d="M352 602V256Q352 244 340 244H302" marker-end="url(#a)"/>
+<path class="dots run" d="M352 600V256Q352 244 340 244H318"/>
+<path class="wire act" d="M300 484H304Q316 484 316 496V612" marker-end="url(#h)"/>
+<path class="dots do" d="M302 484H304Q316 484 316 496V612"/>
+</g>
+</svg>
+</div>
+</body>
+</html>

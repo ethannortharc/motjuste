@@ -1,0 +1,143 @@
+---
+// The opening's one interface. Its markup never changes: only data-look does
+// (styles/worlds.css), and with it everything a style can decide.
+import { say, type Lang } from "../lib/i18n";
+interface Props { lang: Lang; look: string }
+const { lang, look } = Astro.props;
+const t = say(lang);
+---
+<div class="world" data-look={look} data-world>
+  <div class="world__bg" aria-hidden="true">
+    <svg class="art art--liquid-glass" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="w-sky" x2="0" y2="1"><stop stop-color="#2a1a6e"/><stop offset=".34" stop-color="#8a2f9e"/><stop offset=".62" stop-color="#ff5a6e"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>
+        <linearGradient id="w-a" x2="1"><stop stop-color="#ff8f5a"/><stop offset="1" stop-color="#ff3f7f"/></linearGradient>
+        <linearGradient id="w-b" x2="1"><stop stop-color="#e0357f"/><stop offset="1" stop-color="#8b2bd0"/></linearGradient>
+        <linearGradient id="w-c" x2="1"><stop stop-color="#7a2bc4"/><stop offset="1" stop-color="#3a2bd0"/></linearGradient>
+        <linearGradient id="w-d" x2="1"><stop stop-color="#3a24a8"/><stop offset="1" stop-color="#0f55c9"/></linearGradient>
+        <linearGradient id="w-e" x2="1"><stop stop-color="#1b1670"/><stop offset="1" stop-color="#062e86"/></linearGradient>
+        <g id="w-dusk">
+          <path fill="url(#w-sky)" d="M-200-200H1800V1200H-200Z"/>
+          <circle cx="1130" cy="392" r="236" fill="#ffd98a"/>
+          <path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" d="M-200 250q90-34 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0M-200 292q90-34 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0"/>
+          <path fill="url(#w-a)" d="M-200 520C80 420 260 600 560 520S1040 380 1300 470 1640 560 1800 480V1200H-200Z"/>
+          <path fill="url(#w-b)" d="M-200 640C60 560 300 700 620 630S1100 520 1340 590 1660 660 1800 600V1200H-200Z"/>
+          <path fill="none" stroke="#ffd0b0" stroke-opacity=".8" stroke-width="4" d="M-200 640C60 560 300 700 620 630S1100 520 1340 590 1660 660 1800 600"/>
+          <path fill="url(#w-c)" d="M-200 742C100 676 340 806 660 738S1160 640 1380 706 1680 760 1800 710V1200H-200Z"/>
+          <path fill="none" stroke="#ff9fd0" stroke-opacity=".75" stroke-width="4" d="M-200 742C100 676 340 806 660 738S1160 640 1380 706 1680 760 1800 710"/>
+          <path fill="url(#w-d)" d="M-200 838C120 780 380 900 700 836S1180 750 1420 806 1690 850 1800 812V1200H-200Z"/>
+          <path fill="none" stroke="#a9b4ff" stroke-opacity=".75" stroke-width="4" d="M-200 838C120 780 380 900 700 836S1180 750 1420 806 1690 850 1800 812"/>
+          <path fill="url(#w-e)" d="M-200 926C140 880 420 980 740 924S1220 850 1460 896 1700 930 1800 900V1200H-200Z"/>
+        </g>
+        <!-- the bend of the glass: the slope of its own outline pushes the picture along -->
+        <filter id="w-bend" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="a"/>
+          <feColorMatrix values="0 0 0 1 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 0 1" result="p"/>
+          <feColorMatrix in="a" values="0 0 0 -1 1 0 0 0 0 0 0 0 0 0 .5 0 0 0 0 1" result="n"/>
+          <feOffset in="p" dx="-6" result="p1"/><feOffset in="n" dx="6"/>
+          <feComposite in2="p1" operator="arithmetic" k2="1.4" k3="1.4" k4="-.9" result="mx"/>
+          <feOffset in="p" dy="-6" result="p2"/><feOffset in="n" dy="6"/>
+          <feComposite in2="p2" operator="arithmetic" k2="1.4" k3="1.4" k4="-.9" result="my"/>
+          <feDisplacementMap in="SourceGraphic" in2="mx" scale="120" xChannelSelector="R" yChannelSelector="B"/>
+          <feDisplacementMap in2="my" scale="120" xChannelSelector="B" yChannelSelector="R"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+      <use href="#w-dusk"/>
+    </svg>
+    <svg class="art art--neubrutalism" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#000" stroke-width="7">
+        <path fill="#ff6bb5" d="M930-60h760v560H930z"/>
+        <circle cx="1500" cy="800" r="250" fill="#3f6bff"/>
+        <path fill="#19c37d" d="m690 1040 210-300 210 300z"/>
+        <path fill="none" stroke-width="16" stroke-linejoin="miter" d="m-20 262 60-50 60 50 60-50 60 50 60-50 60 50 60-50 60 50"/>
+      </g>
+    </svg>
+    <svg class="art art--risograph" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+      <defs>
+        <pattern id="w-dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6.5" cy="6.5" r="4.4" fill="#ff4a74"/></pattern>
+        <pattern id="w-fine" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><circle cx="4.5" cy="4.5" r="2.2" fill="#2746c8"/></pattern>
+      </defs>
+      <circle cx="1180" cy="500" r="390" fill="url(#w-dots)"/>
+      <path class="art__over" fill="url(#w-fine)" d="M720 110h900v340H720z"/>
+    </svg>
+    <svg class="art art--risograph" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <path fill="#ff4a74" d="M-20 860q100-70 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0v200H-20z"/>
+      <path class="art__over" fill="#2746c8" d="M-20 912q90-64 180 0t180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0 180 0v120H-20z"/>
+    </svg>
+    <svg class="art art--new-chinese" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="w-m1" x2="0" y2="1"><stop stop-color="#7f9186" stop-opacity=".55"/><stop offset=".8" stop-color="#7f9186" stop-opacity="0"/></linearGradient>
+        <linearGradient id="w-m2" x2="0" y2="1"><stop stop-color="#4b5f58" stop-opacity=".72"/><stop offset=".85" stop-color="#4b5f58" stop-opacity="0"/></linearGradient>
+        <linearGradient id="w-m3" x2="0" y2="1"><stop stop-color="#23302d" stop-opacity=".9"/><stop offset=".9" stop-color="#23302d" stop-opacity=".04"/></linearGradient>
+      </defs>
+      <circle cx="905" cy="205" r="74" fill="#b8432f"/>
+      <path fill="url(#w-m1)" d="M-20 620C120 560 190 520 270 470c50-30 80 10 130 26 70 20 110-60 190-100 60-30 100 30 160 60 80 40 140 30 210-40 70-70 120-150 200-160 90-10 130 90 210 130 90 40 160 0 270-60v560H-20z"/>
+      <path fill="url(#w-m2)" d="M-20 780c100-30 170-90 260-110 80-18 140 44 230 40 100-4 150-90 250-130 90-36 150 40 240 60 100 22 160-60 250-90 110-36 220 60 430 30v340H-20z"/>
+      <path fill="url(#w-m3)" d="M-20 900c140-20 220-66 330-70 120-4 190 60 320 54 130-6 200-80 330-90 150-12 230 60 370 56 110-4 190-40 310-60v230H-20z"/>
+      <path fill="none" stroke="#23302d" stroke-width="3" stroke-linecap="round" d="M700 236q16-14 30 0 14-14 30 0M772 280q12-10 22 0 10-10 22 0M650 292q10-9 19 0 9-9 19 0"/>
+    </svg>
+    <svg class="art art--retro" viewBox="0 0 1600 1000" preserveAspectRatio="xMinYMin slice" shape-rendering="crispEdges">
+      <g transform="translate(58 128)" stroke="#000" stroke-width="3">
+        <path fill="#ffe27a" d="M2 12h24l6 8h32v40H2z"/><path fill="#fff3b8" d="M2 26h62v34H2z"/>
+        <g transform="translate(124)"><path fill="#c3c3c3" d="M4 4h58v40H4zM16 50h34v10H16z"/><path fill="#0c8283" d="M12 11h42v26H12z"/></g>
+        <g transform="translate(252)"><path fill="#fff" d="M10 2h34l14 14v46H10z"/><path fill="none" d="M20 26h28M20 36h28M20 46h18"/></g>
+      </g>
+    </svg>
+    <svg class="art art--art-deco" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="w-gold" x2="1" y2="1"><stop stop-color="#f4e0a8"/><stop offset=".5" stop-color="#c79a4b"/><stop offset="1" stop-color="#8d6529"/></linearGradient>
+        <path id="w-ray" d="M0 0-15-1500H15z"/>
+        <g id="w-fan"><circle r="100"/><circle r="78"/><circle r="56"/><circle r="34"/></g>
+      </defs>
+      <g transform="translate(1150 1010)" fill="url(#w-gold)" opacity=".22">
+        {[-84, -72, -60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60, 72, 84].map((a) => <use href="#w-ray" transform={`rotate(${a})`} />)}
+      </g>
+      <g fill="#10201e" stroke="url(#w-gold)" stroke-width="3">
+        {[...Array(9)].map((_, i) => <use href="#w-fan" x={i * 200} y="1000" />)}
+      </g>
+    </svg>
+    <svg class="art art--blueprint" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#fff" stroke-width="1.5" opacity=".5">
+        <circle cx="1160" cy="470" r="440"/><circle cx="1160" cy="470" r="330" stroke-dasharray="10 8"/>
+        <path stroke-dasharray="26 6 4 6" d="M620 470h1000M1160-20v1040"/>
+        <path d="M849 159l622 622M1471 159 849 781" stroke-dasharray="4 8"/>
+      </g>
+    </svg>
+  </div>
+
+  <slot name="say" />
+
+  <div class="player" role="group" aria-label={t("示例播放器，没有声音", "Sample player, without sound")} data-player>
+    <div class="player__lens" aria-hidden="true"><div><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#w-dusk"/></svg></div></div>
+    <div class="player__bar" aria-hidden="true"><b>{t("播放器", "Player")}</b><i></i><i></i><i></i></div>
+    <div class="player__cover">
+      <svg viewBox="0 0 460 288" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="c-sky" d="M0 0h460v288H0z"/><path class="c-dots" fill="url(#w-fine)" d="M0 0h460v288H0z"/>
+        <g class="c-rays">{[...Array(12)].map((_, i) => <path d="M300 150 286-190h28z" transform={`rotate(${i * 30} 300 150)`} />)}</g>
+        <circle class="c-sun" cx="300" cy="150" r="74"/>
+        <path class="c-far" d="M0 196c50-22 86-60 128-58 40 2 58 46 104 48 60 2 90-34 134-34 40 0 60 22 94 26v110H0z"/><path class="c-dots" fill="url(#w-dots)" d="M0 196c50-22 86-60 128-58 40 2 58 46 104 48 60 2 90-34 134-34 40 0 60 22 94 26v110H0z"/>
+        <path class="c-near" d="M0 214c30-26 52-60 92-62 44-2 58 44 98 62v74H0z"/>
+        <path class="c-tower" d="M84 86h22l8 82H76z"/><path class="c-lamp" d="M82 66h26v20H82zM78 66l17-14 17 14z"/><path class="c-band" d="M81.500 112h27l1.800 18h-30.600z"/>
+        <path class="c-sea" d="M0 210h460v78H0z"/>
+        <path class="c-wave" d="M-10 226q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0M-30 246q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0M-10 266q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+      </svg>
+    </div>
+    <div class="player__head">
+      <p><strong>{t("退潮以后", "After the Tide")}</strong><span>{t("南风电台", "South Wind Radio")}</span></p>
+      <button class="key key--like" type="button" aria-pressed="true" aria-label={t("喜欢", "Like")} data-like><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300 4.300 12.700a4.900 4.900 0 0 1 7-6.900l.7.8.7-.8a4.900 4.900 0 0 1 7 6.900z"/></svg></button>
+    </div>
+    <div class="player__time">
+      <input type="range" min="0" max="228" value="87" aria-label={t("播放位置", "Position")} data-at />
+      <span data-now>1:27</span><span>3:48</span>
+    </div>
+    <div class="player__keys">
+      <button class="key" type="button" aria-label={t("回到开头", "Back to the start")} data-to="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.500v13L9 12zM5 5.500h2.600v13H5z"/></svg></button>
+      <button class="key key--play" type="button" aria-pressed="false" aria-label={t("播放", "Play")} data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-play" d="M7.500 4.500v15l12-7.500z"/><path class="is-pause" d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg></button>
+      <button class="key" type="button" aria-label={t("跳到结尾", "Skip to the end")} data-to="228"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500v13L15 12zM16.400 5.500H19v13h-2.600z"/></svg></button>
+    </div>
+    <label class="player__row"><span>{t("循环播放", "Repeat")}</span><input type="checkbox" role="switch" checked data-again /></label>
+  </div>
+
+  <slot name="rail" />
+</div>

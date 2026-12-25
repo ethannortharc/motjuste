@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Island ferry page: where each part comes from</title>
+<style id="scene">
+:root{--ink:#12324a;--sea:#1c6a86;--hot:#c8420f;--fog:#d7e5e4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fog)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;min-height:640px;--h:180px}
+.tall{display:none;--h:80px}
+text{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.b{font-weight:700}
+.w{fill:#fff}
+.mid{text-anchor:middle}
+.seaT{fill:#14566e}
+.hotT{fill:#a93408}
+.lane{fill:none;stroke:var(--sea);stroke-width:4}
+.tip{fill:var(--sea)}
+.lane.one{stroke:var(--hot)}
+.tip.one{fill:var(--hot)}
+.ink{fill:var(--ink)}
+.sea{fill:var(--sea)}
+.hot{fill:var(--hot)}
+.white{fill:#fff}
+.shelf{stroke:#6fa9bb;stroke-width:4}
+.rule{stroke:#c4d6d8;stroke-width:2}
+.link{stroke:var(--sea);stroke-width:2}
+.chip{fill:#e3eeee}
+.server{fill:#fff4ea;stroke:var(--hot);stroke-width:4}
+.idle rect{fill:none;stroke:#c58f74;stroke-width:2;stroke-dasharray:4 4}
+
+.k use{transform:translateX(calc(var(--h)*var(--f)))}
+.k g:nth-child(1){--f:.3;--t:-1.6s}
+.k g:nth-child(2){--f:-.25;--t:-4.4s}
+.k g:nth-child(3){--f:.1;--t:-3s}
+.k g:nth-child(4){--f:-.3;--t:-5.1s}
+.k g:nth-child(5){--f:.2;--t:-2.2s}
+.k .ask{--f:-.3}
+.k .ans{--f:.3}
+
+@media (prefers-reduced-motion:no-preference){
+  .k use{animation:deliver 7s linear infinite;animation-delay:var(--t)}
+  .k .ask use{animation:ask 9s ease-in-out infinite;animation-delay:-2s}
+  .k .ans use{animation:answer 9s ease-in-out infinite;animation-delay:-2s}
+  .busy{animation:busy 9s ease-in-out infinite;animation-delay:-2s}
+}
+@keyframes deliver{from{transform:translateX(var(--h))}to{transform:translateX(calc(var(--h)*-1))}}
+@keyframes ask{0%{transform:translateX(calc(var(--h)*-1))}45%,100%{transform:translateX(var(--h))}}
+@keyframes answer{0%,52%{transform:translateX(var(--h))}97%,100%{transform:translateX(calc(var(--h)*-1))}}
+@keyframes busy{0%,36%,62%,100%{opacity:.7}44%,54%{opacity:1}}
+
+@media (max-width:999px){
+  .wide{display:none}
+  .tall{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <symbol id="photo" viewBox="0 0 440 186" preserveAspectRatio="xMidYMid slice">
+      <path fill="#f7dfa6" d="M0 0h440v186H0z"/>
+      <circle cx="168" cy="62" r="24" fill="#fff6dc"/>
+      <path fill="#8fb7b4" d="M0 122q70-34 150-14t290-8v40H0z"/>
+      <path fill="#2f5d50" d="M150 130q30-46 78-44 50-2 92 44z"/>
+      <path fill="#fff" d="M224 88l5-56h14l5 56z"/>
+      <path fill="#12324a" d="M227 58h18l1.500 14h-21zM227 22h18v10h-18zM225 22l11-10 11 10z"/>
+      <path fill="#1c6a86" d="M0 126h440v60H0z"/>
+      <path fill="#fff" d="M186 142h50v10h-50zM196 132h28v10h-28z"/>
+      <path fill="#12324a" d="M174 152h76l-9 14h-58z"/>
+      <path fill="none" stroke="#8cc3cf" stroke-width="3" d="M20 150h70M52 168h84M290 146h90M270 170h120"/>
+    </symbol>
+    <g id="a1">
+      <path class="white" d="M0 0h88v84H0z"/>
+      <path class="sea" d="M0 0h88v12H0z"/>
+      <path class="ink" d="M10 24h52v12H10z"/>
+      <path fill="#a9c6cb" d="M10 46h68v6H10zM10 58h68v6H10zM10 70h40v6H10z"/>
+    </g>
+    <g id="a2">
+      <path fill="#fff" d="M0 0h28v28H0z"/>
+      <path fill="#f7dfa6" d="M34 0h28v28H34z"/>
+      <path fill="#8fb7b4" d="M68 0h28v28H68z"/>
+      <path fill="#3a93ae" d="M102 0h28v28h-28z"/>
+    </g>
+    <g id="a4">
+      <path class="white" d="M0 0h42l14 14v42H0z"/>
+      <path fill="#8fb7b4" d="M42 0v14h14z"/>
+      <path stroke="#12324a" stroke-width="4" stroke-dasharray="10 5" d="M8 22h40M8 32h40M8 42h40"/>
+    </g>
+    <path id="doc" d="M-26-17h42l10 10v24h-52z" fill="#fff" stroke="#1c6a86" stroke-width="3" stroke-linejoin="round"/>
+    <g id="t1"><use href="#doc"/><text class="mono b mid" y="6" font-size="16">html</text></g>
+    <g id="t2"><use href="#doc"/><text class="mono b mid" y="6" font-size="16">css</text></g>
+    <g id="t3"><use href="#doc"/><text class="mono b mid" y="6" font-size="16">jpg</text></g>
+    <g id="t4"><use href="#doc"/><text class="mono b mid" y="6" font-size="16">pdf</text></g>
+    <g id="t5"><use href="#doc"/><text class="mono b mid" y="6" font-size="16">js</text></g>
+    <g id="q"><circle class="hot" r="18"/><text class="b w mid" y="7.500" font-size="22">?</text></g>
+    <g id="s"><circle class="hot" r="18"/><text class="b w mid" y="7.500" font-size="22">6</text></g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry page in a browser. Five files, html, css, jpg, pdf and js, travel straight from cloud storage to the page. Only the count of seats left is asked of the app server, where five of six slots are idle.">
+  <path class="lane" d="M800 156H510M800 218H510M800 333H510M800 461H510M800 541H510"/>
+  <path class="tip" d="M500 156l16-9v18zM500 218l16-9v18zM500 333l16-9v18zM500 461l16-9v18zM500 541l16-9v18z"/>
+  <path class="lane one" d="M788 670H512"/>
+  <path class="tip one" d="M500 670l16-9v18zM798 670l-16-9v18z"/>
+  <g class="k">
+    <g transform="translate(650 156)"><use href="#t1"/></g>
+    <g transform="translate(650 218)"><use href="#t2"/></g>
+    <g transform="translate(650 333)"><use href="#t3"/></g>
+    <g transform="translate(650 461)"><use href="#t4"/></g>
+    <g transform="translate(650 541)"><use href="#t5"/></g>
+    <g class="ask" transform="translate(650 670)"><use href="#q"/></g>
+    <g class="ans" transform="translate(650 670)"><use href="#s"/></g>
+  </g>
+  <g class="mid">
+    <text class="b seaT" x="650" y="393" font-size="38">5 files</text>
+    <text class="seaT" x="650" y="430" font-size="20">skip the server</text>
+    <text class="b hotT" x="650" y="731" font-size="38">1 question</text>
+    <text class="hotT" x="650" y="768" font-size="20">needs the server</text>
+  </g>
+
+  <text class="b" x="60" y="62" font-size="30">Visitor’s browser</text>
+  <path class="white" d="M60 84h440v662H60z"/>
+  <path class="ink" d="M60 84h440v32H60z"/>
+  <text class="w" x="80" y="106" font-size="17">www.ternisland.example</text>
+  <text class="serif" x="82" y="176" font-size="56">Tern Island</text>
+  <path class="sea" d="M60 196h440v44H60z"/>
+  <g class="b" font-size="19"><text class="w" x="84" y="225">Sail</text><text class="w" x="154" y="225">Stay</text><text class="w" x="228" y="225">Walk</text></g>
+  <use href="#photo" x="60" y="240" width="440" height="186"/>
+  <text class="seaT" x="84" y="468" font-size="24">Winter timetable</text>
+  <path class="link" d="M84 478h180"/>
+  <path class="rule" d="M84 496h392"/>
+  <path class="chip" d="M84 516h56v50H84zM150 516h56v50h-56zM282 516h56v50h-56zM348 516h56v50h-56zM414 516h56v50h-56z"/>
+  <path class="ink" d="M216 516h56v50h-56z"/>
+  <g class="mid" font-size="22"><text x="112" y="549">12</text><text x="178" y="549">13</text><text class="w b" x="244" y="549">14</text><text x="310" y="549">15</text><text x="376" y="549">16</text><text x="442" y="549">17</text></g>
+  <path class="hot" d="M60 606h440v140H60z"/>
+  <text class="serif w" x="82" y="676" font-size="56">6 seats left</text>
+  <text class="w" x="84" y="719" font-size="22">on the 14:10 sailing</text>
+
+  <text class="b" x="800" y="62" font-size="30">Cloud storage</text>
+  <path class="ink" d="M800 84h420v502H800z"/>
+  <path class="shelf" d="M800 194h420M800 242h420M800 418h420M800 500h420M800 584h420"/>
+  <use href="#a1" x="824" y="97"/>
+  <use href="#a2" x="824" y="204"/>
+  <use href="#photo" x="824" y="262" width="156" height="140"/>
+  <use href="#a4" x="824" y="432"/>
+  <text class="mono w" x="820" y="556" font-size="44">{ }</text>
+  <g class="mono" font-size="22"><text class="w" x="1004" y="163">index.html</text><text class="w" x="1004" y="225">ferry.css</text><text class="w" x="1004" y="340">island.jpg</text><text class="w" x="1004" y="468">timetable.pdf</text><text class="w" x="1004" y="548">booking.js</text></g>
+
+  <path class="server" d="M802 612h416v132H802z"/>
+  <text class="b" x="824" y="662" font-size="30">App server</text>
+  <text class="mono hotT" x="824" y="702" font-size="18">/seats?sail=14:10</text>
+  <rect class="hot busy" x="1028" y="630" width="22" height="74"/>
+  <g class="idle"><rect x="1058" y="630" width="22" height="74"/><rect x="1088" y="630" width="22" height="74"/><rect x="1118" y="630" width="22" height="74"/><rect x="1148" y="630" width="22" height="74"/><rect x="1178" y="630" width="22" height="74"/></g>
+  <text class="mid" x="1129" y="729" font-size="18">5 slots idle</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ferry page in a browser. Five files travel straight from cloud storage to the page. Only the count of seats left is asked of the app server.">
+  <path class="lane" d="M248 104H172M248 163H172M248 276H172M248 406H172M248 493H172"/>
+  <path class="tip" d="M164 104l11-7v14zM164 163l11-7v14zM164 276l11-7v14zM164 406l11-7v14zM164 493l11-7v14z"/>
+  <path class="lane one" d="M240 640H172"/>
+  <path class="tip one" d="M164 640l11-7v14zM247 640l-11-7v14z"/>
+  <g class="k">
+    <g transform="translate(206 104)scale(.8)"><use href="#t1"/></g>
+    <g transform="translate(206 163)scale(.8)"><use href="#t2"/></g>
+    <g transform="translate(206 276)scale(.8)"><use href="#t3"/></g>
+    <g transform="translate(206 406)scale(.8)"><use href="#t4"/></g>
+    <g transform="translate(206 493)scale(.8)"><use href="#t5"/></g>
+    <g class="ask" transform="translate(206 640)scale(.8)"><use href="#q"/></g>
+    <g class="ans" transform="translate(206 640)scale(.8)"><use href="#s"/></g>
+  </g>
+  <g class="mid" font-size="14">
+    <text class="b seaT" x="206" y="319" font-size="22">5 files</text>
+    <text class="seaT" x="206" y="345">skip the</text>
+    <text class="seaT" x="206" y="366">server</text>
+    <text class="b hotT" x="206" y="688" font-size="28">1</text>
+    <text class="b hotT" x="206" y="717" font-size="16">question</text>
+    <text class="hotT" x="206" y="740">needs the</text>
+    <text class="hotT" x="206" y="761">server</text>
+  </g>
+
+  <text class="b" x="12" y="31" font-size="17">Visitor’s browser</text>
+  <path class="white" d="M12 44h152v736H12z"/>
+  <path class="ink" d="M12 44h152v24H12z"/>
+  <text class="w" x="22" y="61" font-size="13">ternisland.example</text>
+  <text class="serif" x="21" y="113" font-size="25">Tern Island</text>
+  <path class="sea" d="M12 140h152v46H12z"/>
+  <g class="b" font-size="14"><text class="w" x="22" y="168">Sail</text><text class="w" x="66" y="168">Stay</text><text class="w" x="114" y="168">Walk</text></g>
+  <use href="#photo" x="12" y="186" width="152" height="180"/>
+  <text class="seaT" x="22" y="410" font-size="16">Winter timetable</text>
+  <path class="link" d="M22 418h120"/>
+  <path class="rule" d="M22 446h132"/>
+  <path class="chip" d="M22 472h38v42H22zM114 472h38v42h-38z"/>
+  <path class="ink" d="M68 472h38v42H68z"/>
+  <g class="mid" font-size="17"><text x="41" y="499">13</text><text class="w b" x="87" y="499">14</text><text x="133" y="499">15</text></g>
+  <path class="hot" d="M12 572h152v208H12z"/>
+  <text class="serif w" x="21" y="660" font-size="84">6</text>
+  <text class="serif w" x="22" y="711" font-size="26">seats left</text>
+  <text class="w" x="22" y="741" font-size="15">14:10 sailing</text>
+
+  <text class="b" x="248" y="31" font-size="17">Cloud storage</text>
+  <path class="ink" d="M248 44h130v496H248z"/>
+  <path class="shelf" d="M248 138h130M248 186h130M248 364h130M248 446h130M248 538h130"/>
+  <use href="#a1" transform="translate(258 58)scale(.5)"/>
+  <use href="#a2" transform="translate(258 147)scale(.45)"/>
+  <use href="#photo" x="258" y="200" width="110" height="122"/>
+  <use href="#a4" transform="translate(258 375)scale(.7)"/>
+  <text class="mono w" x="256" y="488" font-size="30">{ }</text>
+  <g class="mono" font-size="14"><text class="w" x="258" y="124">index.html</text><text class="w" x="258" y="177">ferry.css</text><text class="w" x="258" y="347">island.jpg</text><text class="w" x="258" y="434">timetable.pdf</text><text class="w" x="258" y="521">booking.js</text></g>
+
+  <path class="server" d="M250 574h126v204H250z"/>
+  <text class="b" x="260" y="604" font-size="17">App server</text>
+  <text class="mono hotT" x="260" y="631" font-size="14">/seats</text>
+  <rect class="hot busy" x="260" y="650" width="12" height="84"/>
+  <g class="idle"><rect x="279" y="650" width="12" height="84"/><rect x="298" y="650" width="12" height="84"/><rect x="317" y="650" width="12" height="84"/><rect x="336" y="650" width="12" height="84"/><rect x="355" y="650" width="12" height="84"/></g>
+  <text x="260" y="760" font-size="14">5 slots idle</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting new glasses, on one sheet</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10332d;--deep:#0e3d36;--paper:#e2ece8;--amber:#f2a93b;--shell:#b04f0c;--lens:#93cdc1}
+body{background:var(--paper);color:var(--ink);font-family:Optima,Candara,"Noto Sans","Segoe UI",sans-serif;line-height:1.2}
+ul,ol{list-style:none}
+.defs{position:absolute;width:0;height:0}
+main{display:grid;grid-template:104px minmax(0,1fr) 84px/minmax(0,1fr) 340px minmax(0,1fr);height:100vh;min-height:660px;overflow:hidden}
+header{display:contents}
+h1{grid-area:1/1;padding:30px 0 0 40px;font-size:34px;line-height:1.1}
+header p{grid-area:1/3;padding:30px 40px 0 0;text-align:right;font-size:17px;line-height:1.35}
+h2{font-size:30px;line-height:1}
+.side{grid-row:2;display:flex;flex-direction:column;min-height:0}
+.in{grid-column:1;padding-left:40px}
+.out{grid-column:3;padding-right:40px}
+.heads{display:grid;grid-template-columns:1fr 1fr;height:52px;flex:none;align-items:center}
+.out .heads>:first-child,.out li>span{padding-left:26px}
+.side ul{flex:1;display:flex;flex-direction:column;position:relative}
+.side li{flex:1;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:22px}
+li:nth-child(1){--i:1}li:nth-child(2){--i:2}li:nth-child(3){--i:3}li:nth-child(4){--i:4}li:nth-child(5){--i:5}
+.side li b{font-weight:400}
+.side li span{font-weight:700}
+.side li small{display:block;font-size:16px;color:#3c5f57}
+.side svg{display:block;width:100px;height:56px;margin:0 0 6px -4px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side li::before{content:"";position:absolute;right:0;bottom:-9px;width:15px;height:16px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.side li::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--shell);animation:go 10s linear infinite}
+.in li::after{animation-delay:calc(var(--i)*-.35s - 1.4s)}
+.out li::after{animation-delay:calc(var(--i)*-.35s - .8s)}
+@keyframes go{0%{left:0;opacity:1}52%{left:100%;opacity:1}55%,100%{left:100%;opacity:0}}
+
+.proc{grid-area:1/2/-1/3;position:relative;z-index:1;display:grid;grid-template-rows:104px 52px minmax(0,1fr) 84px;background:var(--deep);color:#f1f8f5;border:solid var(--amber);border-width:0 8px}
+.proc h2{align-self:center;padding-left:34px;font-size:36px}
+.tab{background:var(--amber);color:#1d2a14;font-size:18px;padding:12px 20px 12px 26px;align-self:start;justify-self:start}
+.tab b{display:block;font-size:28px;line-height:1.05}
+.stop{align-self:end;justify-self:end;text-align:right;padding:12px 26px 12px 20px}
+ol{display:flex;flex-direction:column;padding:0 20px 0 34px}
+ol li{flex:1;position:relative;display:flex;align-items:center;gap:18px;font-size:27px}
+ol li::before{content:var(--n);counter-increment:s;content:counter(s);position:relative;z-index:1;flex:none;width:50px;height:50px;border:2px solid var(--amber);border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--deep);color:#f1f8f5;animation:step 10s linear infinite;animation-delay:calc(var(--i)*1.2s - 8.2s)}
+ol li:not(:last-child)::after{content:"";position:absolute;left:24px;top:50%;width:2px;height:100%;background:var(--amber)}
+@keyframes step{0%,12%{background:var(--amber);color:#1d2a14}16%,96%{background:var(--deep);color:#f1f8f5}100%{background:var(--amber);color:#1d2a14}}
+
+.no{grid-area:3/1;align-self:center;text-align:right;padding-right:26px;font-size:18px;color:#3c5f57}
+.no+.no{grid-column:3;text-align:left;padding:0 0 0 26px}
+.no b{color:var(--shell)}
+
+@media(max-width:1079px){
+main{grid-template:none/1fr 1fr;height:auto;min-height:100vh;align-content:start}
+header{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px 6px}
+h1{padding:0;font-size:24px}
+header p{padding:0;font-size:13px;line-height:1.25;flex:none}
+h2{font-size:20px}
+.side,.proc{grid-area:auto/1/auto/-1}
+.in,.out{padding:0 18px}
+.heads{height:32px}
+.in .heads,.in li{grid-template-columns:1fr 1.4fr!important}
+.out .heads,.out li{grid-template-columns:1.4fr 1fr!important}
+.out .heads>:first-child,.out li>span{padding-left:14px}
+.in ul{padding-bottom:16px}
+.side li{flex:none;height:44px;padding-bottom:5px;font-size:17px;line-height:1.1}
+.side li small{font-size:13px}
+.side li span{display:flex;align-items:center;gap:8px}
+.side svg{width:46px;height:27px;margin:0;flex:none;stroke-width:2.4}
+.side li::before{height:12px;width:11px;bottom:-7px}
+.side li::after{width:12px;height:12px;margin-left:-6px;bottom:-7px}
+.in li::before{display:none}
+.side ul::before{content:"";position:absolute;width:2px;background:var(--ink)}
+.in ul::before{right:0;top:42px;bottom:0}
+.in ul::after{content:"";position:absolute;right:-5px;bottom:0;width:12px;height:11px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.out ul::before{left:0;top:-32px;height:208px}
+.in li::after{animation-name:down}
+.out li::after{animation-name:fan}
+.proc{grid-template:auto auto auto/1fr auto;border-width:6px 0}
+.proc h2{grid-area:1/2;padding:0 18px 0 0;font-size:24px}
+.tab{grid-area:1/1;font-size:15px;padding:5px 14px 7px 18px}
+.tab b{display:inline;font-size:17px;margin-right:4px}
+.stop{grid-area:3/1/auto/-1;padding:7px 18px 5px 14px}
+ol{grid-area:2/1/auto/-1;padding:6px 18px 0}
+ol li{flex:none;height:31px;font-size:18px;gap:12px}
+ol li::before{width:25px;height:25px;font-size:14px;border-width:1.5px}
+ol li:not(:last-child)::after{left:12px}
+.no,.no+.no{grid-area:auto;text-align:left;padding:14px 0 12px 18px;font-size:14px}
+.no+.no{text-align:right;padding:14px 18px 12px 0}
+.no b{display:block}
+}
+@keyframes down{0%{left:0;opacity:1;transform:none}34%{left:100%;transform:none}52%{left:100%;opacity:1;transform:translateY(calc((4 - var(--i))*44px + 16px))}55%,100%{left:100%;opacity:0;transform:translateY(calc((4 - var(--i))*44px + 16px))}}
+@keyframes fan{0%{left:0;opacity:1;transform:translateY(calc(var(--i)*-44px - 32px))}20%{left:0;transform:none}52%{left:100%;opacity:1;transform:none}55%,100%{left:100%;opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.side li::after,ol li::before{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="sh" d="M18 2h22l7 7v25H18zM40 2v7h7" fill="#f8fcfa"/>
+<g id="fr" stroke="#b04f0c" stroke-width="3"><circle cx="18" cy="20" r="11"/><circle cx="46" cy="20" r="11"/><path d="M29 18q3-4 6 0M7 17l-4-5M57 17l4-5"/></g>
+<g id="ln" fill="#93cdc1"><circle cx="18" cy="20" r="11"/><circle cx="46" cy="20" r="11"/></g>
+</defs></svg>
+<main>
+<header><h1>Getting new glasses</h1><p>Fennmoor Opticians<br>Page 1 of 1</p></header>
+
+<section class="side in">
+<div class="heads"><h2>Suppliers</h2><h2>Inputs</h2></div>
+<ul>
+<li><b>Eye clinic</b><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#sh"/><path d="M23 13h19M25 19h15M28 24h9M30 29h5"/></svg>Prescription</span></li>
+<li><b>Wearer</b><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#sh"/><path d="M23 13h12M23 18h18"/><path stroke="#b04f0c" d="M23 28c3-7 5-5 4-1s3 2 5-1 2 3 4 1 3-1 6-1"/></svg>Signed order</span></li>
+<li><b>Frame maker</b><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#fr"/></svg>Empty frame</span></li>
+<li><b>Lens maker</b><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#ln"/></svg>Blank lenses</span></li>
+</ul>
+</section>
+
+<section class="proc">
+<p class="tab"><b>Start</b> order is signed</p>
+<h2>Process</h2>
+<ol><li>Check order</li><li>Grind lenses</li><li>Set in frame</li><li>Inspect</li><li>Hand over</li></ol>
+<p class="tab stop"><b>Stop</b> glasses are collected</p>
+</section>
+
+<section class="side out">
+<div class="heads"><h2>Outputs</h2><h2>Customers</h2></div>
+<ul>
+<li><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#ln"/><use href="#fr"/></svg>New glasses</span><b>Wearer<small>at the counter</small></b></li>
+<li><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#sh"/><circle cx="27" cy="17" r="4"/><circle cx="38" cy="17" r="4"/><path d="M23 27h19"/></svg>Fitting record</span><b>Eye clinic<small>records office</small></b></li>
+<li><span><svg viewBox="0 0 64 36" aria-hidden="true"><use href="#sh"/><path d="M23 13h12M32 21h9M32 28h9"/><path stroke="#b04f0c" d="M22 21l2 2 4-5M22 28l2 2 4-5"/></svg>Claim form</span><b>Insurer<small>claims desk</small></b></li>
+<li><span><svg viewBox="0 0 64 36" aria-hidden="true"><path fill="#f8fcfa" d="M9 6h46v25H9z"/><circle cx="21" cy="18.500" r="7" fill="#93cdc1"/><path d="M34 14h15M34 19h15M34 24h9"/></svg>Lens card</span><b>Repair bench<small>our own team</small></b></li>
+</ul>
+</section>
+
+<p class="no"><b>Out of scope</b> the eye test</p>
+<p class="no"><b>Out of scope</b> later repairs</p>
+</main>
+</body>
+</html>

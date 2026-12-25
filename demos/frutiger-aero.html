@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Larkwater Bay, live outlook</title>
+<style id="core">
+.frutiger-aero{
+  --fa-aqua:#12b5f3;      /* gloss colour of the orbs */
+  --fa-aqua-deep:#0260b2; /* its shaded middle */
+  --fa-lime:#8ee01c;      /* selected orb, hills */
+  --fa-lime-deep:#37900a; /* its shaded middle */
+  --fa-ink:#043a6b;       /* text on light glass */
+  --fa-orb:clamp(66px,19vw,116px); /* orb size */
+  --fa-radius:30px;       /* glass panel corners */
+  --fa-drift:9s;          /* bubble float time */
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:680px;padding:40px 20px;
+  display:grid;align-content:center;justify-items:center;gap:48px;color:#fff;
+  font-family:Frutiger,"Segoe UI","Myriad Pro","Lucida Grande",Candara,"Noto Sans","Open Sans",sans-serif;
+  background:
+    radial-gradient(circle at 90% 9%,#fff 0 24px,rgb(255 255 255/.7) 60px,rgb(255 255 255/.25) 170px,transparent 380px),
+    radial-gradient(24% 6% at 10% 50%,rgb(255 255 255/.85),transparent),
+    radial-gradient(30% 7% at 92% 56%,rgb(255 255 255/.9),transparent),
+    radial-gradient(20% 4% at 24% 7%,rgb(255 255 255/.6),transparent),
+    linear-gradient(#0562c6,#1b9bec 32%,#83dafb 58%,#e6fcff 76%);
+}
+.frutiger-aero :is(h2,h3,p){margin:0}
+/* rolling hills */
+.frutiger-aero::before,.frutiger-aero::after{
+  content:"";position:absolute;z-index:-2;inset:auto 20% -6% -25%;height:38%;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:radial-gradient(60% 50% at 55% 0,#ecff86,transparent),linear-gradient(var(--fa-lime),#4db312 55%,#24820d);
+  box-shadow:inset 0 5px 16px rgb(255 255 225/.85);
+}
+.frutiger-aero::after{z-index:-1;inset:auto -30% -8% 25%;height:34%}
+/* glass panel */
+.frutiger-aero__glass{
+  position:relative;isolation:isolate;box-sizing:border-box;width:min(720px,100%);padding:30px clamp(22px,4vw,44px);
+  display:grid;gap:16px;border:1px solid rgb(255 255 255/.8);border-radius:var(--fa-radius);text-shadow:0 1px 3px rgb(0 30 80/.6);
+  background:radial-gradient(70% 36% at 50% 108%,rgb(90 232 255/.75),transparent),linear-gradient(rgb(0 84 168/.74),rgb(0 50 116/.8));
+  -webkit-backdrop-filter:blur(9px) saturate(1.5);backdrop-filter:blur(9px) saturate(1.5);
+  box-shadow:inset 0 2px 1px rgb(255 255 255/.75),inset 0 0 26px rgb(120 220 255/.45),0 26px 46px -14px rgb(0 40 100/.65);
+}
+.frutiger-aero__glass::before{
+  content:"";position:absolute;z-index:-1;inset:3px 3px 50%;border-radius:calc(var(--fa-radius) - 3px) calc(var(--fa-radius) - 3px) 50% 50%/calc(var(--fa-radius) - 3px) calc(var(--fa-radius) - 3px) 26px 26px;
+  background:linear-gradient(rgb(255 255 255/.3),rgb(255 255 255/.09));
+}
+.frutiger-aero__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;font-size:15px}
+.frutiger-aero__head h2{font-size:21px}
+.frutiger-aero__view{grid-area:2/1;display:grid;grid-template-columns:auto 1fr;gap:12px clamp(14px,2vw,26px);align-items:center;font-size:15px;line-height:1.4;visibility:hidden;opacity:0;transition:opacity .35s}
+.frutiger-aero__view h3{font-size:clamp(19px,2.2vw,27px);line-height:1.15;margin-bottom:6px}
+.frutiger-aero__value{font-size:clamp(80px,21vw,128px);line-height:1;letter-spacing:-.05em}
+.frutiger-aero__value small{font-size:.22em;letter-spacing:0;margin-left:.3em}
+.frutiger-aero__bar{grid-column:1/-1;height:22px;border-radius:22px;padding:2px;background:rgb(0 28 74/.6);box-shadow:inset 0 2px 5px rgb(0 15 50/.7),0 1px 0 rgb(255 255 255/.5)}
+.frutiger-aero__bar::before{content:"";display:block;width:var(--v,50%);height:100%;border-radius:inherit;background:linear-gradient(#f7ffd6,#c3f35a 46%,#74cf0e 50%,#c2f75c);box-shadow:0 0 14px rgb(180 255 70/.7)}
+.frutiger-aero__range{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px}
+/* the nth orb shows the nth view */
+.frutiger-aero:has(.frutiger-aero__orb:nth-child(1) :checked) .frutiger-aero__view:nth-of-type(1),
+.frutiger-aero:has(.frutiger-aero__orb:nth-child(2) :checked) .frutiger-aero__view:nth-of-type(2),
+.frutiger-aero:has(.frutiger-aero__orb:nth-child(3) :checked) .frutiger-aero__view:nth-of-type(3),
+.frutiger-aero:has(.frutiger-aero__orb:nth-child(4) :checked) .frutiger-aero__view:nth-of-type(4){visibility:visible;opacity:1}
+/* glossy orbs on a mirrored shelf */
+.frutiger-aero__orbs{position:relative;isolation:isolate;display:flex;gap:clamp(12px,3vw,38px);padding-bottom:74px}
+.frutiger-aero__orbs::before{
+  content:"";position:absolute;z-index:-1;inset:calc(var(--fa-orb)*.7) -4% 0;border-radius:16px;border:1px solid #fff;
+  background:linear-gradient(rgb(255 255 255/.35),rgb(255 255 255/.82));box-shadow:0 5px 0 rgb(190 240 255/.75),0 18px 24px rgb(0 60 40/.4);
+  transform:perspective(500px) rotateX(38deg);transform-origin:bottom;
+}
+.frutiger-aero__orb{
+  --tint:var(--fa-aqua);--deep:var(--fa-aqua-deep);--glow:#a8fcff;
+  position:relative;display:grid;place-items:center;width:var(--fa-orb);height:var(--fa-orb);border-radius:50%;
+  background:radial-gradient(80% 52% at 50% 100%,var(--glow),transparent),linear-gradient(var(--tint),var(--deep) 55%,var(--tint));
+  box-shadow:inset 0 0 0 2px rgb(255 255 255/.6),inset 0 0 14px rgb(0 40 90/.45),0 0 0 1px var(--deep),0 0 24px var(--tint);
+  transition:filter .2s;
+}
+.frutiger-aero__orb:has(:checked){--tint:var(--fa-lime);--deep:var(--fa-lime-deep);--glow:#f6ffa6}
+.frutiger-aero__orb:hover{filter:brightness(1.12)}
+.frutiger-aero__orb:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.frutiger-aero__orb::before{content:"";position:absolute;inset:4% 12% 50%;border-radius:50%/62% 62% 38% 38%;background:linear-gradient(rgb(255 255 255/.95),rgb(255 255 255/.12))}
+.frutiger-aero__orb::after{
+  content:"";position:absolute;inset:102% 0 -102%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(80% 52% at 50% 0,var(--glow),transparent),linear-gradient(var(--tint),var(--deep) 45%);
+  -webkit-mask:linear-gradient(rgb(0 0 0/.7),transparent 36%);mask:linear-gradient(rgb(0 0 0/.7),transparent 36%);
+}
+.frutiger-aero__orb input{position:absolute;z-index:2;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.frutiger-aero__orb svg{position:relative;width:50%;height:50%;margin-top:8%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 1px 2px var(--deep))}
+.frutiger-aero__orb span{position:absolute;z-index:1;top:calc(100% + 40px);font-size:16px;font-weight:700;color:var(--fa-ink)}
+/* bubbles */
+.frutiger-aero__bubble{
+  position:absolute;left:var(--x);top:var(--y);width:min(var(--size),23vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(26% 15% at 34% 20%,#fff 30%,transparent),radial-gradient(18% 10% at 68% 84%,rgb(255 255 255/.9),transparent),
+    radial-gradient(closest-side,transparent 62%,rgb(255 255 255/.22) 82%,rgb(205 250 255/.85) 98%);
+  box-shadow:inset 0 0 16px rgb(255 255 255/.5),0 6px 18px rgb(0 80 160/.18);
+  animation:frutiger-aero-float var(--fa-drift) ease-in-out infinite alternate;
+}
+.frutiger-aero__bubble:nth-of-type(even){animation-duration:calc(var(--fa-drift)*1.4);animation-direction:alternate-reverse}
+@keyframes frutiger-aero-float{to{transform:translate(16px,-30px)}}
+@media (prefers-reduced-motion:reduce){.frutiger-aero__bubble{animation:none}}
+</style>
+<style id="scene">
+body{margin:0;background:#1b9bec}
+.scene{position:relative;overflow:hidden}
+.scene .frutiger-aero{min-height:max(100vh,680px);min-height:max(100svh,680px)}
+.scene .frutiger-aero__glass{width:min(880px,100%);padding-left:300px}
+.scene .frutiger-aero__glass::after{
+  content:"";position:absolute;left:-36px;top:-42px;width:340px;height:295px;animation:bob 7s ease-in-out infinite alternate;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 260'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='.6' stop-color='%23fff3a0' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23fff3a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='s' cy='.95' r='.95'%3E%3Cstop stop-color='%23fffbb8'/%3E%3Cstop offset='.45' stop-color='%23ffd01a'/%3E%3Cstop offset='1' stop-color='%23ff8a00'/%3E%3C/radialGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop offset='.2' stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23dff3ff'/%3E%3Cstop offset='.82' stop-color='%2389cdf3'/%3E%3Cstop offset='1' stop-color='%23dcf6ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='130' cy='108' r='106' fill='url(%23h)'/%3E%3Ccircle cx='130' cy='108' r='78' fill='url(%23s)' stroke='%23fff6b8' stroke-width='3'/%3E%3Cellipse cx='130' cy='72' rx='58' ry='38' fill='url(%23g)'/%3E%3Cpath d='M96 236a44 44 0 0 1 0-88a62 62 0 0 1 116-18a50 50 0 0 1 36 106z' fill='url(%23c)' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E");
+}
+.flare,.grass,.turbine{position:absolute;pointer-events:none}
+.flare{left:90%;top:9%;width:1240px;height:240px;margin-top:-120px;transform-origin:0 50%;transform:rotate(149deg);mix-blend-mode:screen;animation:glint 8s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 210px 50%,rgb(190 255 120/.16) 26px,transparent 28px),
+    radial-gradient(circle at 330px 50%,rgb(255 255 255/.12) 52px,transparent 55px),
+    radial-gradient(circle at 985px 50%,rgb(255 250 170/.4) 20px,transparent 23px),
+    radial-gradient(circle at 1080px 50%,rgb(150 255 240/.12) 50px,rgb(190 255 250/.5) 58px,transparent 62px),
+    radial-gradient(circle at 1185px 50%,rgb(220 255 130/.45) 26px,transparent 30px)}
+.flare::before{content:"";position:absolute;left:-190px;top:-70px;width:380px;height:380px;
+  background:radial-gradient(50% 3px,#fff,transparent),radial-gradient(3px 50%,#fff,transparent),
+    radial-gradient(closest-side,transparent 64%,rgb(255 225 150/.35) 69%,rgb(150 255 215/.35) 75%,transparent 81%)}
+.turbine{width:120px;height:240px;bottom:27%;left:calc(9% - 60px);fill:#fff;filter:drop-shadow(2px 3px 3px rgb(0 60 90/.35))}
+.turbine + .turbine{width:90px;height:180px;bottom:23%;left:89%}
+.rotor{transform-origin:60px 60px;animation:spin 12s linear infinite}
+.grass{inset:auto 0 0;height:66px;
+  --blades:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 66'%3E%3Cpath fill='%231f7d0c' d='M2 66Q8 32 0 14Q18 34 14 66M34 66Q34 30 52 8Q44 36 46 66M78 66Q80 36 70 16Q92 38 90 66M112 66Q112 30 126 12Q122 38 124 66M142 66Q146 36 140 22Q156 40 154 66'/%3E%3Cpath fill='%2368c916' d='M16 66Q18 34 32 20Q26 40 28 66M56 66Q60 28 54 2Q72 32 68 66M94 66Q94 36 108 22Q104 42 106 66M126 66Q132 30 128 6Q144 34 138 66'/%3E%3Cg fill='%23e9ffff' stroke='%23fff' fill-opacity='.8'%3E%3Ccircle cx='62' cy='30' r='4'/%3E%3Ccircle cx='101' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background:var(--blades) 0 100%/160px 66px repeat-x,var(--blades) 50px 100%/118px 48px repeat-x}
+@keyframes bob{to{transform:translateY(-9px)}}
+@keyframes glint{from{opacity:.7}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (max-width:1179px){.turbine{display:none}}
+@media (max-width:860px){
+  .scene .frutiger-aero__glass{padding-left:clamp(22px,4vw,44px)}
+  .scene .frutiger-aero__glass::after{left:auto;right:-8px;top:-72px;width:170px;height:147px}
+  .frutiger-aero__head{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.scene .frutiger-aero__glass::after,.flare,.rotor{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene">
+<!-- use:start -->
+<section class="frutiger-aero">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="fa-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol>
+    <symbol id="fa-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></symbol>
+    <symbol id="fa-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></symbol>
+    <symbol id="fa-sea" viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></symbol>
+  </svg>
+  <i class="frutiger-aero__bubble" style="--x:5%;--y:15%;--size:150px"></i>
+  <i class="frutiger-aero__bubble" style="--x:87%;--y:27%;--size:124px"></i>
+  <i class="frutiger-aero__bubble" style="--x:31%;--y:5%;--size:58px"></i>
+  <i class="frutiger-aero__bubble" style="--x:17%;--y:61%;--size:84px"></i>
+  <i class="frutiger-aero__bubble" style="--x:77%;--y:80%;--size:70px"></i>
+
+  <div class="frutiger-aero__glass">
+    <header class="frutiger-aero__head"><h2>Larkwater Bay</h2><span>Tuesday, 2:40 pm</span></header>
+    <article class="frutiger-aero__view">
+      <p class="frutiger-aero__value">24°</p>
+      <div><h3>Clear and bright</h3><p>Feels like 26° in the sun</p></div>
+      <div class="frutiger-aero__bar" style="--v:62%"></div>
+      <p class="frutiger-aero__range"><span>Sunrise 5:52</span><span>Sunset 8:47</span></p>
+    </article>
+    <article class="frutiger-aero__view">
+      <p class="frutiger-aero__value">5%</p>
+      <div><h3>Hardly a drop</h3><p>Next shower on Friday</p></div>
+      <div class="frutiger-aero__bar" style="--v:8%"></div>
+      <p class="frutiger-aero__range"><span>Dry</span><span>Downpour</span></p>
+    </article>
+    <article class="frutiger-aero__view">
+      <p class="frutiger-aero__value">14<small>km/h</small></p>
+      <div><h3>Light westerly</h3><p>Good for kites until six</p></div>
+      <div class="frutiger-aero__bar" style="--v:34%"></div>
+      <p class="frutiger-aero__range"><span>Still</span><span>Gale</span></p>
+    </article>
+    <article class="frutiger-aero__view">
+      <p class="frutiger-aero__value">19°</p>
+      <div><h3>Calm water</h3><p>Warm enough for a swim</p></div>
+      <div class="frutiger-aero__bar" style="--v:78%"></div>
+      <p class="frutiger-aero__range"><span>Low 10:05</span><span>High 4:15</span></p>
+    </article>
+  </div>
+
+  <div class="frutiger-aero__orbs" role="radiogroup" aria-label="Reading">
+    <label class="frutiger-aero__orb"><input type="radio" name="fa" checked><svg aria-hidden="true"><use href="#fa-sun"/></svg><span>Sky</span></label>
+    <label class="frutiger-aero__orb"><input type="radio" name="fa"><svg aria-hidden="true"><use href="#fa-drop"/></svg><span>Rain</span></label>
+    <label class="frutiger-aero__orb"><input type="radio" name="fa"><svg aria-hidden="true"><use href="#fa-wind"/></svg><span>Wind</span></label>
+    <label class="frutiger-aero__orb"><input type="radio" name="fa"><svg aria-hidden="true"><use href="#fa-sea"/></svg><span>Sea</span></label>
+  </div>
+</section>
+<!-- use:end -->
+<svg class="turbine" viewBox="0 0 120 240" aria-hidden="true"><defs><path id="blade" d="M58 60C52 42 54 22 60 4C65 24 66 44 62 60z"/></defs><path d="M58 62h4l4 178H54z"/><g class="rotor"><use href="#blade"/><use href="#blade" transform="rotate(120 60 60)"/><use href="#blade" transform="rotate(240 60 60)"/><circle cx="60" cy="60" r="6"/></g></svg>
+<svg class="turbine" viewBox="0 0 120 240" aria-hidden="true"><path d="M58 62h4l4 178H54z"/><g class="rotor"><use href="#blade"/><use href="#blade" transform="rotate(120 60 60)"/><use href="#blade" transform="rotate(240 60 60)"/><circle cx="60" cy="60" r="6"/></g></svg>
+<div class="grass"></div>
+<div class="flare"></div>
+</main>
+</body>
+</html>

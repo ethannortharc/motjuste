@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swell in Nine Steps</title>
+<style id="core">
+.op-art {
+  --op-art-ink: #000;      /* dark squares */
+  --op-art-paper: #fff;    /* light squares */
+  display: block;
+  overflow: hidden;
+  background: var(--op-art-paper);
+  forced-color-adjust: none;
+}
+
+/* One path holds every column and every row as a band.
+   Even-odd filling flips the colour wherever two bands cross,
+   so the checks stay exact however far the bands bend. */
+.op-art__checks {
+  fill: var(--op-art-ink);
+  fill-rule: evenodd;
+  stroke: none;
+  shape-rendering: geometricPrecision;
+}
+
+/* Swap dark and light */
+.op-art--invert {
+  background: var(--op-art-ink);
+}
+.op-art--invert .op-art__checks {
+  fill: var(--op-art-paper);
+}
+</style>
+<style id="scene">
+html, body { margin: 0; background: #fff; }
+body { width: 1280px; height: 800px; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- use:start -->
+<svg class="op-art" viewBox="0 0 1280 800" width="1280" height="800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A black and white checkerboard swelling outward into a large sphere">
+  <!-- 40px grid; 0,0 is the centre of the sphere, radius 360 -->
+  <path class="op-art__checks" transform="translate(840 400)" d="
+    M-840-400h40v800h-40z
+    M-760-400h40v800h-40z
+    M-680-400h40v800h-40z
+    M-600-400h40v800h-40z
+    M-520-400h40v800h-40z
+    M-440-400h40v800h-40z
+    M-360-400V400H-320V164.9C-369.4 69.1-369.4-69.1-320-164.9V-400z
+    M-280-400V-226.3C-369.6-115.4-369.6 115.4-280 226.3V400H-240V268.3C-358.5 162.3-358.5-162.3-240-268.3V-400z
+    M-200-400V-299.3C-334.4-209.6-334.4 209.6-200 299.3V400H-160V322.5C-295.8 255.1-295.8-255.1-160-322.5V-400z
+    M-120-400V-339.4C-242.1-296.2-242.1 296.2-120 339.4V400H-80V351C-173.7 329.7-173.7-329.7-80-351V-400z
+    M-40-400V-357.8C-91.9-352-91.9 352-40 357.8V400H0V-400z
+    M40-400V-357.8C91.9-352 91.9 352 40 357.8V400H80V351C173.7 329.7 173.7-329.7 80-351V-400z
+    M120-400V-339.4C242.1-296.2 242.1 296.2 120 339.4V400H160V322.5C295.8 255.1 295.8-255.1 160-322.5V-400z
+    M200-400V-299.3C334.4-209.6 334.4 209.6 200 299.3V400H240V268.3C358.5 162.3 358.5-162.3 240-268.3V-400z
+    M280-400V-226.3C369.6-115.4 369.6 115.4 280 226.3V400H320V164.9C369.4 69.1 369.4-69.1 320-164.9V-400z
+    M360-400h40v800h-40z
+    M-840-400H440V-360H-840z
+    M-840-320H-164.9C-69.1-369.4 69.1-369.4 164.9-320H440V-280H226.3C115.4-369.6-115.4-369.6-226.3-280H-840z
+    M-840-240H-268.3C-162.3-358.5 162.3-358.5 268.3-240H440V-200H299.3C209.6-334.4-209.6-334.4-299.3-200H-840z
+    M-840-160H-322.5C-255.1-295.8 255.1-295.8 322.5-160H440V-120H339.4C296.2-242.1-296.2-242.1-339.4-120H-840z
+    M-840-80H-351C-329.7-173.7 329.7-173.7 351-80H440V-40H357.8C352-91.9-352-91.9-357.8-40H-840z
+    M-840 0H440V40H357.8C352 91.9-352 91.9-357.8 40H-840z
+    M-840 80H-351C-329.7 173.7 329.7 173.7 351 80H440V120H339.4C296.2 242.1-296.2 242.1-339.4 120H-840z
+    M-840 160H-322.5C-255.1 295.8 255.1 295.8 322.5 160H440V200H299.3C209.6 334.4-209.6 334.4-299.3 200H-840z
+    M-840 240H-268.3C-162.3 358.5 162.3 358.5 268.3 240H440V280H226.3C115.4 369.6-115.4 369.6-226.3 280H-840z
+    M-840 320H-164.9C-69.1 369.4 69.1 369.4 164.9 320H440V360H-840z"/>
+</svg>
+<!-- use:end -->
+</body>
+</html>

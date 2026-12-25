@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wobblette No. 3</title>
+<style id="core">
+@property --squish{syntax:"<number>";inherits:true;initial-value:0}
+@property --jiggle{syntax:"<number>";inherits:true;initial-value:0}
+.tactile-digital-deformable-ui{
+  --size:200px;     /* width at rest, everything scales from it */
+  --jelly:#f5204e;  /* material colour */
+  --ink:#fff;       /* label colour */
+  --squish:0;       /* 1 = pressed flat, 0 = at rest, -1 = stretched tall */
+  --wobble:.1;      /* idle sway, 0 = perfectly still */
+  --spring:linear(0,.4 5%,1 12%,1.42 20%,1.5 24%,1.36 31%,1 41%,.76 50%,.74 53%,.84 61%,1 70%,1.11 78%,1.07 87%,1); /* release bounce */
+  --deep:color-mix(in oklab,var(--jelly) 62%,#4b0040);
+  --glow:color-mix(in oklab,var(--jelly) 48%,#ffe9b0);
+  --q:clamp(-1.2,var(--squish) + var(--jiggle),1.2);
+  --w:calc(1 + .28*var(--q));
+  --h:calc(1 - .44*var(--q));
+  appearance:none;border:0;padding:0;background:none;cursor:pointer;
+  position:relative;isolation:isolate;display:inline-block;vertical-align:bottom;
+  width:var(--size);height:calc(var(--size)*.8);
+  margin:calc(var(--size)*.35) calc(var(--size)*.16) calc(var(--size)*.2); /* room to bulge */
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:--squish .95s var(--spring);
+  animation:tactile-digital-deformable-ui-sway 1.5s ease-in-out infinite alternate;
+}
+.tactile-digital-deformable-ui--pressed{--squish:.8;--wobble:.25}
+.tactile-digital-deformable-ui--stretched{--squish:-.85;--wobble:.25}
+.tactile-digital-deformable-ui:active,
+label:active>.tactile-digital-deformable-ui{--squish:1.1;transition:--squish .09s ease-out}
+@keyframes tactile-digital-deformable-ui-sway{to{--jiggle:var(--wobble)}}
+
+/* coloured shadow with light leaking through the jelly */
+.tactile-digital-deformable-ui::before{
+  content:"";position:absolute;left:53%;bottom:calc(var(--size)*(-.12 + .02*var(--q)));translate:-50%;
+  width:calc(var(--size)*1.06*var(--w));height:calc(var(--size)*.32);
+  background:radial-gradient(26% 24% at 54% 74%,var(--glow),transparent),radial-gradient(closest-side,var(--deep),var(--jelly) 52%,transparent);
+  opacity:calc(.6 + .2*var(--q));filter:blur(calc(var(--size)*.03));
+}
+.tactile-digital-deformable-ui__body{
+  position:absolute;left:50%;bottom:0;translate:-50%;display:grid;place-items:center;
+  width:calc(var(--size)*var(--w));height:calc(var(--size)*.8*var(--h));
+  border-radius:44%/calc(48% + 14%*var(--q)) calc(48% + 14%*var(--q)) calc(44% - 8%*var(--q)) calc(44% - 8%*var(--q));
+  background:
+    radial-gradient(5% 6% at calc(80% + 7%*var(--q)) calc(23% + 13%*var(--q)),#fff 55%,#fff0),
+    radial-gradient(34% 60% at 50% calc(-75% + 70%*var(--q)),var(--deep) 20%,transparent),
+    radial-gradient(72% 58% at 52% calc(106% - 6%*var(--q)),var(--glow),transparent),
+    linear-gradient(var(--deep) -35%,var(--jelly) 58%);
+  box-shadow:inset 0 calc(var(--size)*.01) calc(var(--size)*.015) #fff9,
+    inset 0 calc(var(--size)*-.02) calc(var(--size)*.05) var(--glow),
+    inset 0 0 calc(var(--size)*.13) var(--deep);
+}
+/* two reflections that follow the outline as it bends */
+.tactile-digital-deformable-ui__body::before,
+.tactile-digital-deformable-ui__body::after{content:"";position:absolute;inset:7%;border:0 solid #fffffff0;border-radius:inherit;filter:blur(calc(var(--size)*.004))}
+.tactile-digital-deformable-ui__body::before{border-top-width:calc(var(--size)*(.07 - .03*var(--q)));border-left-width:calc(var(--size)*(.03 - .02*var(--q)))}
+.tactile-digital-deformable-ui__body::after{inset:5%;border-color:var(--glow);opacity:.8;border-bottom-width:calc(var(--size)*(.03 + .01*var(--q)));border-right-width:calc(var(--size)*.014)}
+.tactile-digital-deformable-ui__label{
+  font:800 calc(var(--size)*.2)/1 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;
+  color:var(--ink);text-shadow:0 calc(var(--size)*.012) calc(var(--size)*.01) var(--deep);
+  transform:translateY(calc(var(--size)*.05*var(--q))) scale(var(--w),var(--h));
+}
+.tactile-digital-deformable-ui--chrome{--jelly:#8e95b8;--deep:#2b2750;--glow:#f6ecff}
+.tactile-digital-deformable-ui--chrome .tactile-digital-deformable-ui__body{
+  background:radial-gradient(125% 72% at 50% calc(112% + 14%*var(--q)),#fff 8%,#dccdf0 40%,#8d86b5 72%,#2b2750 98%,transparent),linear-gradient(#fff,#bcc6de 40%,#8390b3);
+}
+.tactile-digital-deformable-ui:focus-visible{outline:0}
+:focus-visible>.tactile-digital-deformable-ui__body,
+:focus-visible+.tactile-digital-deformable-ui>.tactile-digital-deformable-ui__body{outline:3px solid var(--deep);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.tactile-digital-deformable-ui{animation:none;transition-duration:0s!important}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;color:#4a1a52;
+  background:radial-gradient(70% 60% at 32% 12%,#f8f2ff,transparent),#dfd0f8;
+  font:700 18px/1.3 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif}
+.synth{--pad:clamp(120px,min(17.2vw,27.5vh),270px);--k:96px;
+  width:calc(var(--pad)*4.8);padding:28px 44px 30px;margin-bottom:16px;border-radius:68px;
+  background:linear-gradient(#ffe27a,#ffc833);
+  box-shadow:inset 0 4px 3px #fffbe2,inset 0 -8px 14px #f09a1e70,0 16px 0 #e8980f,0 54px 60px -8px #7244bb80}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 14px;margin-bottom:20px}
+h1{margin:0;font-size:42px;line-height:1.2;letter-spacing:-.03em}
+.grille{width:176px;height:48px;background:radial-gradient(circle,#7d3b1c 4px,#fff6 4.8px 5.4px,#fff0 6px) 0 0/16px 16px}
+.pads{position:relative;display:grid;grid-template:calc(var(--pad)*1.22) auto/repeat(3,1fr);justify-items:center;
+  padding-bottom:18px;border-radius:46px;background:#fff6dc;
+  box-shadow:inset 0 7px 16px #c9851f73,inset 0 0 0 1px #d9a03a59,0 3px 0 #fff3bd}
+.pads .tactile-digital-deformable-ui{--size:var(--pad);margin:0;align-self:end}
+.pads p{margin:calc(var(--pad)*.2) 0 0;grid-row:2}
+.finger{--size:var(--pad);--squish:.8;--wobble:.25;
+  position:absolute;grid-area:1/2;left:50%;width:calc(var(--size)*.8);translate:-38.3%;rotate:5deg;transform-origin:38.3% 96%;
+  bottom:calc(var(--size)*(.8*(1 - .44*min(1.2,var(--squish) + var(--jiggle))) - .11));
+  pointer-events:none;overflow:visible;filter:drop-shadow(0 8px 8px #7a103a4d);
+  transition:--squish .12s;animation:tactile-digital-deformable-ui-sway 1.5s ease-in-out infinite alternate}
+.tactile-digital-deformable-ui--pressed:active~.finger{--squish:1.1}
+.controls{display:grid;grid-template-columns:auto 1fr;gap:0 60px;padding:24px 14px 0}
+.controls p{display:flex;justify-content:space-between;margin:8px 4px 0}
+.switch{position:relative;display:block;width:calc(var(--k)*1.9);height:var(--k);cursor:pointer}
+.switch input{appearance:none;-webkit-appearance:none;outline:0;margin:0;width:100%;height:100%;border-radius:99px;cursor:pointer;
+  background:#6b4a78;box-shadow:inset 0 8px 14px #2a0a3a99,0 3px 0 #fff0b0;transition:background .3s}
+.switch input:checked{background:#8a4bff}
+.switch .tactile-digital-deformable-ui{--size:var(--k);--wobble:.14;position:absolute;margin:0;left:8%;left:calc(var(--k)*.08);bottom:calc(var(--k)*.11);
+  transition:--squish .95s var(--spring),translate .5s cubic-bezier(.3,1.5,.5,1)}
+.switch input:checked+.tactile-digital-deformable-ui{translate:calc(var(--k)*.74)}
+.slider{--squish:0;--wobble:.16;--q:calc(var(--squish) + var(--jiggle));
+  --blob:radial-gradient(6% 7% at 80% 25%,#fff 55%,#fff0),radial-gradient(30% 11% at 43% 17%,#fff 60%,#fff0),
+    radial-gradient(70% 55% at 52% 104%,#f0ff9c,#f0ff9c00),linear-gradient(#4f9a00 -30%,#8ade12 60%);
+  --rim:inset 0 2px 3px #fffb,inset 0 -4px 9px #f0ff9c,inset 0 0 14px #4f9400,0 14px 16px -5px #5b9000b3;
+  --bend:scale(calc(1 + .28*var(--q)),calc(1 - .44*var(--q)));
+  --groove:linear-gradient(90deg,#fbffe4,#b4ec3c);--cut:inset 0 5px 9px #5d7d0080,0 3px 0 #fff0b0;
+  appearance:none;-webkit-appearance:none;display:block;width:100%;height:var(--k);margin:0;background:none;cursor:grab;
+  transition:--squish .6s cubic-bezier(.3,2.6,.5,1);animation:tactile-digital-deformable-ui-sway 1.5s ease-in-out infinite alternate}
+.slider:active{--squish:.95;cursor:grabbing;transition:--squish .09s ease-out}
+.slider:focus-visible{outline:3px solid #4a1a52;outline-offset:2px;border-radius:40px}
+.slider::-webkit-slider-runnable-track{height:calc(var(--k)*.36);border-radius:99px;background:var(--groove);box-shadow:var(--cut)}
+.slider::-moz-range-track{height:calc(var(--k)*.36);border-radius:99px;background:var(--groove);box-shadow:var(--cut)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--k)*1.15);height:calc(var(--k)*.86);margin-top:calc(var(--k)*-.25);
+  border-radius:44%/48% 48% 44% 44%;background:var(--blob);box-shadow:var(--rim);transform:var(--bend);transform-origin:50% 85%}
+.slider::-moz-range-thumb{border:0;width:calc(var(--k)*1.15);height:calc(var(--k)*.86);
+  border-radius:44%/48% 48% 44% 44%;background:var(--blob);box-shadow:var(--rim);transform:var(--bend);transform-origin:50% 85%}
+@media (max-width:640px){
+  .synth{--pad:clamp(96px,min(33vw,16vh),150px);--k:66px;width:calc(100vw - 24px);padding:16px 16px 18px;border-radius:46px}
+  header{padding:0 10px;margin-bottom:14px}
+  h1{font-size:30px}
+  .grille{width:96px;height:32px}
+  .pads{grid-template:calc(var(--pad)*1.5) auto calc(var(--pad)*1.3) auto/1fr 1fr;border-radius:34px;padding-bottom:12px}
+  .pads button{grid-area:3/2}
+  .pads .tactile-digital-deformable-ui--pressed{grid-area:1/1/2/3}
+  .pads .tactile-digital-deformable-ui--stretched{grid-area:3/1}
+  .finger{grid-area:1/1/2/3}
+  .pads p{grid-area:4/2}
+  .pads p:nth-of-type(2){grid-area:2/1/3/3}
+  .pads p:nth-of-type(3){grid-area:4/1}
+  .controls{gap:0 22px;padding:16px 6px 0}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.finger,.slider{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<main class="synth">
+  <header><h1>Wobblette</h1><div class="grille"></div></header>
+  <section class="pads" aria-label="Pads">
+<!-- use:start -->
+<button type="button" class="tactile-digital-deformable-ui"><span class="tactile-digital-deformable-ui__body"><span class="tactile-digital-deformable-ui__label">bop</span></span></button>
+<button type="button" class="tactile-digital-deformable-ui tactile-digital-deformable-ui--pressed"><span class="tactile-digital-deformable-ui__body"><span class="tactile-digital-deformable-ui__label">bop</span></span></button>
+<button type="button" class="tactile-digital-deformable-ui tactile-digital-deformable-ui--stretched"><span class="tactile-digital-deformable-ui__body"><span class="tactile-digital-deformable-ui__label">bop</span></span></button>
+<!-- use:end -->
+    <svg class="finger" viewBox="-4 -4 128 172" aria-hidden="true">
+      <defs>
+        <linearGradient id="glove" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="110" y2="110"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#d9c6f5"/></linearGradient>
+        <g id="hand"><rect x="30" y="14" width="88" height="64" rx="24"/><rect x="30" y="40" width="30" height="122" rx="15"/><rect x="56" y="50" width="26" height="62" rx="13"/><rect x="78" y="48" width="24" height="54" rx="12"/><rect x="98" y="42" width="20" height="48" rx="10"/><rect x="22" y="30" width="24" height="58" rx="12" transform="rotate(30 34 42)"/></g>
+      </defs>
+      <g stroke="#4a1a52" stroke-width="7"><use href="#hand"/><rect x="38" y="0" width="72" height="24" rx="10"/></g>
+      <use href="#hand" fill="url(#glove)"/>
+      <rect x="38" y="0" width="72" height="24" rx="10" fill="#8a4bff"/>
+      <path d="M58 80v24M80 78v17M100 76v10" stroke="#4a1a52" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 7h34" stroke="#d3b8ff" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p>still</p><p>squish</p><p>boing</p>
+  </section>
+  <section class="controls" aria-label="Controls">
+    <div>
+      <label class="switch"><input type="checkbox" role="switch" aria-label="Echo" checked><span class="tactile-digital-deformable-ui tactile-digital-deformable-ui--chrome"><span class="tactile-digital-deformable-ui__body"></span></span></label>
+      <p><span>dry</span><span>echo</span></p>
+    </div>
+    <div>
+      <input class="slider" type="range" min="0" max="100" value="64" aria-label="Wobble amount">
+      <p><span>firm</span><span>wibbly</span></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

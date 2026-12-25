@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line 4, the wet jars</title>
+<style id="scene">
+:root{--wall:#c9d8dc;--floor:#2b596c;--ink:#13222e;--plum:#8a1f4d;--water:#1390cf;--coat:#f0b323}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--wall)}
+svg{display:block;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100vw;height:100vh;height:100dvh}
+.tall{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{font-family:"Franklin Gothic Medium","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:600;fill:var(--ink)}
+.mono{font-family:"Courier New",Courier,monospace;font-weight:700;fill:#43535b}
+.cap{font-weight:500;fill:#2c4c5a}
+.chalk{fill:#f4f8f6;font-weight:500}
+.ring{fill:#ffffff14;stroke:#fbfdfb;stroke-linecap:round}
+.cone{fill:#fff;opacity:.72}
+.w{fill:var(--water)}
+/* resting state: drop in mid-air, jar wet, label sliding */
+.fall{transform:translateY(42px)}
+.slip{transform:rotate(22deg)}
+@media (prefers-reduced-motion:no-preference){
+.row,.fall,.slip,.soak,.spl{animation:row 7s -.7s infinite}
+.fall{animation-name:fall}
+.slip{animation-name:slip}
+.soak{animation-name:soak}
+.spl{animation-name:spl}
+}
+@keyframes row{0%,64%{transform:translateX(0);animation-timing-function:ease-in-out}98%,100%{transform:translateX(160px)}}
+@keyframes fall{
+0%{transform:translateY(0);opacity:1;animation-timing-function:ease-in}
+18%{transform:translateY(90px);opacity:1}
+19%{transform:translateY(90px);opacity:0}
+30%{transform:translateY(0);opacity:0}
+32%{transform:translateY(0);opacity:1;animation-timing-function:ease-in}
+50%{transform:translateY(90px);opacity:1}
+51%{transform:translateY(90px);opacity:0}
+90%{transform:translateY(0);opacity:0}
+100%{transform:translateY(0);opacity:1}}
+@keyframes slip{0%,22%{transform:rotate(0);animation-timing-function:ease-in-out}48%,100%{transform:rotate(22deg)}}
+@keyframes soak{0%,17%{opacity:0}23%,100%{opacity:1}}
+@keyframes spl{0%,17%{opacity:0}19%,24%{opacity:1}30%,49%{opacity:0}51%,56%{opacity:1}62%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="jar">
+<path d="M-36-86q-8 4-8 15V-10q0 10 10 10H34q10 0 10-10V-71q0-11-8-15z" fill="#8a1f4d"/>
+<path d="M-37-66V-14" stroke="#c4588a" stroke-width="5" stroke-linecap="round"/>
+<rect x="-35" y="-102" width="70" height="18" rx="4" fill="#13222e"/>
+</g>
+<g id="lab">
+<path d="M0 0H64V46H0z" fill="#fff6df"/>
+<circle cx="32" cy="18" r="10" fill="#8a1f4d"/>
+<path d="M32 9q2-6 9-6M14 37H50" fill="none" stroke="#13222e" stroke-width="4"/>
+</g>
+<path id="wet" fill="#1390cf" d="M-38-102q0-6 6-6H32q6 0 6 6v4q6 2 6 9v36q0 4-4 4t-4-4V-88q0-4-5-4H18v16q0 4-4 4t-4-4V-92H-30q-6 0-6 5v20q0 4-4 4t-4-4V-90q0-6 6-8z"/>
+<path id="drop" d="M0 0C8 14 15 22 15 32A15 15 0 0 1-15 32C-15 22-8 14 0 0z"/>
+<g id="d"><use href="#jar"/><use href="#lab" x="-32" y="-66"/></g>
+<g id="s"><use href="#jar"/><use href="#lab" transform="translate(-32 -66) rotate(22)"/><use href="#wet"/></g>
+<g id="row">
+<use href="#d" x="-480"/><use href="#d" x="-320"/><use href="#d" x="-160"/><use href="#d"/><use href="#d" x="160"/><use href="#d" x="320"/><use href="#d" x="480"/><use href="#d" x="640"/>
+<use href="#s" x="960"/><use href="#s" x="1120"/><use href="#s" x="1280"/><use href="#s" x="1440"/><use href="#s" x="1600"/>
+<use href="#jar" x="800"/>
+</g>
+<g id="belt">
+<path d="M-3000 560H6000V4000H-3000z" fill="#2b596c"/>
+<path d="M-3000 554H6000" stroke="#9db4bb" stroke-width="12"/>
+<ellipse cx="800" cy="614" rx="72" ry="13" fill="#1390cf"/>
+<path d="M-2000 571H4000" stroke="#13222e" stroke-width="92" stroke-dasharray="14 306"/>
+<path d="M-3000 514H6000" stroke="#13222e" stroke-width="28"/>
+<path d="M-3000 514H6000" stroke="#6f929f" stroke-width="13" stroke-linecap="round" stroke-dasharray="0 40"/>
+</g>
+<g id="pipe">
+<path d="M800-1500V246M800 221H5000" fill="none" stroke="#557d8a" stroke-width="32"/>
+<path d="M792-1500V240M816 213H5000" fill="none" stroke="#86a9b4" stroke-width="5"/>
+<path d="M774 240h52v18h-52zM774 158h52v15h-52zM850 197h15v48h-15z" fill="#13222e"/>
+<use href="#drop" transform="translate(800 256) scale(.6)" fill="#1390cf"/>
+</g>
+<g id="rep">
+<path d="M6 8H336V170H6z" fill="#13222e" opacity=".16"/>
+<path d="M0 0H330V162H0z" fill="#f3f1e6"/>
+<circle cx="165" cy="13" r="7" fill="#8a1f4d"/>
+<text class="mono" x="24" y="44" font-size="22">Report on line 4</text>
+<text class="mono" x="24" y="93" font-size="38">Labels peel:</text>
+<text class="mono" x="24" y="139" font-size="38">bad glue.</text>
+</g>
+<g id="her">
+<ellipse cx="318" cy="696" rx="92" ry="15" fill="#13222e" opacity=".45"/>
+<path d="M294 520L298 684H328L338 520zM326 520L342 688H372L368 520z" fill="#13222e"/>
+<path d="M296 680h32q18 4 20 16H296zM340 684h32q18 4 20 16H340z" fill="#0a141c"/>
+<path d="M320 290h28v44h-28z" fill="#8f553b"/>
+<circle cx="300" cy="296" r="15" fill="#13222e"/>
+<path d="M308 262H372V270L382 285 373 289Q374 311 354 311 322 312 312 290z" fill="#a8674a"/>
+<path d="M306 258H332Q334 284 318 304 304 292 306 258z" fill="#13222e"/>
+<circle cx="362" cy="273" r="4" fill="#0a141c"/>
+<path d="M302 264A37 39 0 0 1 376 256L396 260V266H302z" fill="#f0b323"/>
+<path d="M306 332Q334 316 358 330 378 346 380 420L384 548H284L286 420Q286 350 306 332z" fill="#f0b323"/>
+<path d="M326 352L300 426 274 478" fill="none" stroke="#c98a14" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="269" cy="488" r="14" fill="#a8674a"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A manager stands in a chalk circle on the factory floor, her back to a report blaming bad glue, and sees water dripping from a pipe onto every jar.">
+<path class="cone" d="M362 272L788 235.500A140 140 0 1 1 727 494.600z"/>
+<use href="#pipe"/>
+<use href="#rep" transform="translate(36 36) rotate(-2.500)"/>
+<text class="cap" x="851" y="33" font-size="24">Seen at line 4</text>
+<text x="850" y="97" font-size="52">Water drips</text>
+<text x="850" y="170" font-size="52">on every jar.</text>
+<use href="#belt"/>
+<g class="row">
+<use href="#row" y="500"/>
+<g transform="translate(768 434)"><g class="slip"><use href="#lab"/></g></g>
+<g class="soak"><use href="#wet" x="800" y="500"/></g>
+</g>
+<g class="fall"><use class="w" href="#drop" x="800" y="260"/></g>
+<path class="spl" d="M752 384l-14-12M770 374l-7-17M848 384l14-12M830 374l7-17" stroke="#1390cf" stroke-width="6" stroke-linecap="round"/>
+<use href="#lab" transform="translate(1110 632) rotate(14) skewX(-24)"/>
+<use href="#lab" transform="translate(1196 706) rotate(-12) skewX(-20)"/>
+<ellipse class="ring" cx="335" cy="692" rx="228" ry="70" stroke-width="10" stroke-dasharray="150 3 90 2 210 4"/>
+<ellipse class="ring" cx="338" cy="691" rx="222" ry="73" stroke-width="3" stroke-dasharray="70 26 130 40" opacity=".7"/>
+<use href="#her"/>
+<text class="chalk" x="606" y="686" font-size="35">The manager herself,</text>
+<text class="chalk" x="606" y="736" font-size="35">third hour in this circle</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A manager stands in a chalk circle on the factory floor and sees water dripping from a pipe onto every jar, while the report blames bad glue.">
+<path class="cone" d="M122 343L290.400 333.600A82 82 0 1 1 233.400 469.700z"/>
+<use href="#rep" transform="translate(16 34) scale(.72) rotate(-2.500)"/>
+<text class="cap" x="266" y="179" font-size="17" text-anchor="end">Seen at line 4</text>
+<text x="266" y="224" font-size="34" text-anchor="end">Water drips</text>
+<text x="266" y="273" font-size="34" text-anchor="end">on every jar.</text>
+<g transform="translate(-265 153) scale(.7)">
+<use href="#pipe"/>
+<use href="#belt"/>
+<g class="row">
+<use href="#row" y="500"/>
+<g transform="translate(768 434)"><g class="slip"><use href="#lab"/></g></g>
+<g class="soak"><use href="#wet" x="800" y="500"/></g>
+</g>
+<g class="fall"><use class="w" href="#drop" x="800" y="260"/></g>
+<path class="spl" d="M752 384l-14-12M770 374l-7-17M848 384l14-12M830 374l7-17" stroke="#1390cf" stroke-width="6" stroke-linecap="round"/>
+<use href="#lab" transform="translate(826 676) rotate(12) skewX(-24)"/>
+</g>
+<ellipse class="ring" cx="120" cy="638" rx="106" ry="40" stroke-width="7" stroke-dasharray="90 3 60 2 130 3"/>
+<use href="#her" transform="translate(-131 153) scale(.7)"/>
+<text class="chalk" x="20" y="722" font-size="23">The manager herself,</text>
+<text class="chalk" x="20" y="756" font-size="23">third hour in this circle</text>
+</svg>
+</body>
+</html>

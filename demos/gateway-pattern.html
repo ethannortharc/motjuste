@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pottery shop and its parcel carrier</title>
+<style id="scene">
+:root{--ink:#2a1a35;--pale:#dfe9e3;--hot:#ff6b3d;--lilac:#d3bce4;--slab:#48325b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(90deg,var(--pale) 50%,var(--ink) 50%);overflow:hidden;
+font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh;height:100dvh}
+.tall{display:none}
+text{fill:var(--ink);font-size:20px;font-weight:500}
+.m,.m text{font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.b{font-weight:700}
+.e{text-anchor:end}
+.c text{text-anchor:middle}
+.out text,text.out{fill:var(--lilac)}
+.out .hi,.hi{fill:#fff}
+.line{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.dash{stroke-width:4;stroke-dasharray:1 10}
+.odd{fill:none;stroke:var(--lilac);stroke-width:4;stroke-linejoin:bevel}
+.gate{fill:var(--hot)}
+.fake{fill:#fff;stroke:var(--hot);stroke-width:4}
+.slab{fill:var(--slab)}
+.rule{stroke:var(--ink);stroke-width:2;opacity:.45}
+.out .rule{stroke:var(--lilac)}
+.ar{fill:none;stroke:var(--ink);stroke-width:2.5}
+
+/* smooth calls on our side: a round dash sliding along each line */
+.d{fill:none;stroke:var(--hot);stroke-width:24;stroke-linecap:round;stroke-dasharray:.1 300;opacity:0;
+animation:call 27s ease-in-out -1.2s infinite}
+.d:nth-child(1){opacity:1;stroke-dashoffset:-52}
+.d:nth-child(2){animation-delay:-19.2s}
+.d:nth-child(3){animation-delay:-10.2s}
+@keyframes call{
+0%{stroke-dashoffset:0;opacity:0}
+.8%{opacity:1}
+8%{stroke-dashoffset:-100;opacity:1}
+8.1%,24.4%{stroke-dashoffset:-100;opacity:0}
+24.5%{opacity:1}
+32%{stroke-dashoffset:0;opacity:1}
+33%,100%{stroke-dashoffset:0;opacity:0}}
+
+/* the same call in the carrier's awkward shape */
+.t{fill:var(--hot);animation:odd 9s linear -1.2s infinite}
+.tw{transform:translate(850px,330px)}
+.tp{transform:translate(170px,546px);animation-name:oddp}
+@keyframes odd{
+0%,25%,73%,100%{transform:translate(778px,370px)}
+28%,70%{transform:translate(828px,370px)}
+33%,65%{transform:translate(850px,330px)}
+38%,60%{transform:translate(884px,410px)}
+41%,57%{transform:translate(904px,370px)}
+45%,53%{transform:translate(954px,370px)}}
+@keyframes oddp{
+0%,25%,73%,100%{transform:translate(195px,500px)}
+28%,70%{transform:translate(195px,532px)}
+33%,65%{transform:translate(170px,546px)}
+38%,60%{transform:translate(218px,564px)}
+41%,57%{transform:translate(195px,578px)}
+45%,53%{transform:translate(195px,606px)}}
+
+.wide .h{font-size:42px;letter-spacing:-.5px}
+.wide .who text{font-size:28px;font-weight:600}
+.wide .raw text{font-size:18px}
+.tall text{font-size:15px}
+.tall .h{font-size:25px}
+.tall .who text{font-size:17px;font-weight:600}
+.tall .d{stroke-width:18}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+body{background:linear-gradient(180deg,var(--pale) 50%,var(--ink) 50%)}
+.wide{display:none}
+.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.d,.t{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="ar" d="M0 0H26M18-6l8 6-8 6"/>
+<path id="tk" d="M0-17 5-6 16-10 8 1 17 9 4 7 1 17-5 7-16 11-8 0-15-10-4-6Z"/>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Checkout, gift orders and returns in a pottery shop all make one simple call, ship(order), to one Shipping object. It alone translates the call into the awkward format of the carrier Tarnpost. In tests a fake with the same socket takes its place.">
+<text class="h b" x="64" y="92">Pottery shop</text>
+<text x="64" y="124">our code</text>
+<text class="h b hi" x="968" y="92">Tarnpost</text>
+<text class="out" x="968" y="124">someone else’s API</text>
+
+<g class="line">
+<path d="M64 240H200C260 240 240 370 300 370"/>
+<path d="M64 500H200C260 500 240 370 300 370"/>
+<path d="M64 370H484"/>
+<path class="dash" d="M300 384V648Q300 672 324 672H352"/>
+</g>
+<circle cx="482" cy="370" r="13"/>
+<g class="who">
+<text x="64" y="222">Checkout</text>
+<text x="64" y="352">Gift orders</text>
+<text x="64" y="482">Returns</text>
+</g>
+<g>
+<path class="d" pathLength="100" d="M200 240C260 240 240 370 300 370H530"/>
+<path class="d" pathLength="100" d="M200 370H530"/>
+<path class="d" pathLength="100" d="M200 500C260 500 240 370 300 370H530"/>
+</g>
+<g class="m">
+<text class="b" x="320" y="342" style="font-size:22px">ship(order)</text>
+<text x="320" y="412" style="font-size:22px">label</text>
+</g>
+
+<path class="odd" d="M796 370H828L850 330 884 410 904 370H934"/>
+<g class="t tw"><use href="#tk"/></g>
+
+<path class="gate" d="M480 200H800v34h14v22h-14v46h22v14h-22v94h10v40h-10v30h18v16h-18V540H480V392A22 22 0 0 0 480 348Z"/>
+<text class="b" x="518" y="256" style="font-size:36px">Shipping</text>
+<path class="rule" d="M520 280H770M520 454H770"/>
+<text x="520" y="326">2.4 kg</text>
+<text x="520" y="376">to the door</text>
+<text x="520" y="426">label</text>
+<g class="ar">
+<use href="#ar" x="630" y="320"/><use href="#ar" x="630" y="370"/>
+<use href="#ar" transform="translate(656 420) scale(-1 1)"/>
+</g>
+<g class="m raw">
+<text class="e" x="770" y="326">2400 G</text>
+<text class="e" x="770" y="376">D2D_07</text>
+<text class="e" x="770" y="426">TP7731</text>
+</g>
+<text x="520" y="486">Only this knows</text>
+<text x="520" y="512">how Tarnpost talks</text>
+
+<path class="fake" d="M352 612H610V732H352V694A22 22 0 0 0 352 650Z"/>
+<circle cx="354" cy="672" r="9"/>
+<text class="e" x="282" y="640">in tests</text>
+<text class="m b" x="390" y="666" style="font-size:22px">FakeShipping</text>
+<text x="390" y="696">same call, no carrier</text>
+
+<g class="out">
+<path class="slab" d="M930 200H1230V540H930V496h18v-16h-18v-30h10v-40h-10V316h22v-14h-22v-46h14v-22h-14Z"/>
+<g class="m raw">
+<text class="hi" x="968" y="248">POST /v3/CNSGMT.do</text>
+<text x="968" y="286">X-SESS: 9f2c71</text>
+<text x="968" y="324">&lt;WT U="G"&gt;2400&lt;/WT&gt;</text>
+<text x="968" y="362">&lt;SVC&gt;D2D_07&lt;/SVC&gt;</text>
+<text x="968" y="400">&lt;PCD&gt;0412&lt;/PCD&gt;</text>
+<text class="hi" x="968" y="494">RC=00;TRK=TP7731</text>
+</g>
+<path class="rule" d="M968 442H1200"/>
+<text x="680" y="664" style="font-size:22px">Tarnpost moves to v4?</text>
+<text class="hi b" x="680" y="696" style="font-size:22px">One class changes.</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three parts of a pottery shop make one simple call to one Shipping object, which alone translates it for the carrier Tarnpost. A fake can stand in for tests.">
+<text class="h b" x="24" y="44">Pottery shop</text>
+<text class="e" x="366" y="44">our code</text>
+<g class="who c">
+<text x="66" y="88">Checkout</text>
+<text x="195" y="88">Gift orders</text>
+<text x="326" y="88">Returns</text>
+</g>
+<g class="line" style="stroke-width:5">
+<path d="M66 106C66 156 195 126 195 180"/>
+<path d="M326 106C326 156 195 126 195 180"/>
+<path d="M195 106V286"/>
+<path class="dash" d="M184 229H156"/>
+</g>
+<circle cx="195" cy="285" r="8"/>
+<g>
+<path class="d" pathLength="100" d="M66 110C66 156 195 126 195 180V315"/>
+<path class="d" pathLength="100" d="M195 110V315"/>
+<path class="d" pathLength="100" d="M326 110C326 156 195 126 195 180V315"/>
+</g>
+<g class="m">
+<text class="b" x="218" y="224" style="font-size:17px">ship(order)</text>
+<text x="218" y="250" style="font-size:17px">label</text>
+</g>
+<path class="fake" style="stroke-width:3" d="M20 198H156V219A10 10 0 0 0 156 239V260H20Z"/>
+<text class="m b" x="31" y="224" style="font-size:14px">FakeShipping</text>
+<text x="31" y="246">in tests</text>
+
+<path class="odd" d="M195 512V532L170 546 218 564 195 578V594"/>
+<g class="t tp"><use href="#tk" transform="scale(.65)"/></g>
+
+<path class="gate" d="M24 284H181A14 14 0 0 0 209 284H366V516h-40v8h-20v-8h-60v12h-12v-12H110v7h-34v-7H24Z"/>
+<text class="b" x="44" y="330" style="font-size:27px">Shipping</text>
+<path class="rule" d="M44 346H346M44 456H346"/>
+<text x="44" y="376">2.4 kg</text>
+<text x="44" y="408">to the door</text>
+<text x="44" y="440">label</text>
+<g class="ar">
+<use href="#ar" x="196" y="371"/><use href="#ar" x="196" y="403"/>
+<use href="#ar" transform="translate(222 435) scale(-1 1)"/>
+</g>
+<g class="m">
+<text class="e" x="346" y="376">2400 G</text>
+<text class="e" x="346" y="408">D2D_07</text>
+<text class="e" x="346" y="440">TP7731</text>
+</g>
+<text x="44" y="486">Only this knows how Tarnpost talks</text>
+
+<g class="out">
+<text class="h b hi" x="24" y="570">Tarnpost</text>
+<text class="e" x="366" y="570" style="font-size:14px">someone else’s API</text>
+<path class="slab" d="M24 590H76v7h34v-7H234v12h12v-12h60v8h20v-8H366V776H24Z"/>
+<g class="m">
+<text class="hi" x="44" y="626">POST /v3/CNSGMT.do</text>
+<text x="44" y="649">X-SESS: 9f2c71</text>
+<text x="44" y="672">&lt;WT U="G"&gt;2400&lt;/WT&gt;</text>
+<text x="44" y="695">&lt;SVC&gt;D2D_07&lt;/SVC&gt;</text>
+<text x="44" y="718">&lt;PCD&gt;0412&lt;/PCD&gt;</text>
+<text class="hi" x="44" y="757">RC=00;TRK=TP7731</text>
+</g>
+<path class="rule" d="M44 733H346"/>
+</g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarn Hollow Museum, fossil drawer 2</title>
+<style id="core">
+.master-detail-layout{
+  --height:100dvh;      /* height of the whole layout */
+  --list-width:19rem;   /* narrow pane, side by side */
+  --list-height:14rem;  /* list pane when stacked on a phone */
+  --row-height:4.5rem;  /* one list row */
+  --list-bg:#d8c39b;    /* list pane */
+  --list-ink:#20343b;
+  --detail-bg:#20343b;  /* content pane, and the selected row */
+  --detail-ink:#f1e7d3;
+  --ground:var(--detail-bg); /* line colour inside drawings */
+  position:relative;height:var(--height);overflow:hidden;
+  background:var(--detail-bg);color:var(--detail-ink);
+  font:1rem/1.4 Optima,Candara,"Noto Sans",sans-serif;
+}
+.master-detail-layout__list{
+  box-sizing:border-box;width:var(--list-width);height:100%;margin:0;padding:0;
+  overflow-y:auto;list-style:none;background:var(--list-bg);
+}
+/* a row: the radio fills it and is its background, the label lies on top */
+.master-detail-layout__list>li{
+  display:grid;box-sizing:border-box;min-height:var(--row-height);
+  border-bottom:1px solid rgb(0 0 0/.13);
+}
+.master-detail-layout__list input{
+  grid-area:1/1;appearance:none;width:100%;height:100%;margin:0;border-radius:0;
+}
+.master-detail-layout__list label{
+  --ground:var(--list-bg);
+  grid-area:1/1;display:grid;grid-template-columns:auto 1fr;align-content:center;
+  column-gap:.9rem;padding:0 1rem;line-height:1.2;color:var(--list-ink);cursor:pointer;
+}
+.master-detail-layout__list label b{font-size:1.125em}
+.master-detail-layout__list label svg{grid-row:1/3;width:2.75em;height:2.75em;stroke-width:2.2}
+.master-detail-layout__list li:hover input{background:rgb(0 0 0/.08)}
+.master-detail-layout__list li input:checked{background:var(--detail-bg)}
+.master-detail-layout__list input:checked+label{--ground:var(--detail-bg);color:var(--detail-ink)}
+.master-detail-layout__list input:focus-visible{outline:2px solid var(--detail-ink);outline-offset:-5px}
+/* each record sits in its own row, but is placed against the root */
+.master-detail-layout__detail{
+  display:none;position:absolute;inset:0 0 0 var(--list-width);box-sizing:border-box;
+  grid-template:auto minmax(11rem,1fr) auto/minmax(0,1fr);gap:1rem 2.5rem;
+  padding:clamp(1.25rem,4vw,3rem);overflow:auto;
+}
+.master-detail-layout__list input:checked~.master-detail-layout__detail{display:grid}
+.master-detail-layout__detail h2{margin:0;font-size:clamp(2rem,5vw,4.25rem);font-weight:400;line-height:1}
+.master-detail-layout__detail svg{width:100%;height:100%}
+.master-detail-layout__detail dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.25rem;margin:0}
+.master-detail-layout__detail dt{opacity:.72}
+.master-detail-layout__detail dd{margin:0}
+.master-detail-layout svg{fill:currentColor;stroke:var(--ground);stroke-width:1.2;stroke-linejoin:round}
+@media (min-width:64rem){
+  .master-detail-layout__detail{grid-template:auto minmax(0,1fr)/1.7fr 1fr}
+  .master-detail-layout__detail h2{grid-column:1/-1}
+  .master-detail-layout__detail dl{display:block;align-self:end}
+  .master-detail-layout__detail dd{font-size:1.1875rem}
+  .master-detail-layout__detail dd+dt{margin-top:1.25rem}
+}
+@media (max-width:45rem){
+  .master-detail-layout{--row-height:3.5rem}
+  .master-detail-layout__list{
+    display:grid;grid-template-columns:1fr 1fr;align-content:start;width:100%;height:var(--list-height);
+  }
+  .master-detail-layout__list label{column-gap:.6rem;padding:0 .75rem;font-size:.9rem}
+  .master-detail-layout__detail{inset:var(--list-height) 0 0}
+}
+</style>
+<style id="scene">
+body{--bar:4rem;margin:0;background:#d8c39b;color:#20343b;font:1rem/1.2 Optima,Candara,"Noto Sans",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;height:var(--bar);padding:0 3rem 0 1.25rem;border-bottom:1px solid rgb(0 0 0/.13)}
+h1{margin:0;font-size:1.375rem;font-weight:400}
+header p{margin:0}
+.master-detail-layout{--height:calc(100dvh - var(--bar))}
+@media (min-width:45.01rem){
+  .master-detail-layout{--row-height:clamp(4rem,(100dvh - var(--bar))/8,6.5rem)}
+}
+@media (max-width:45rem){
+  body{--bar:3.5rem}
+  header{padding:0 1rem .1rem .75rem}
+  h1{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<header><h1>Tarn Hollow Museum</h1><p>Fossil drawer 2</p></header>
+<main>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<linearGradient id="f-shade"><stop stop-opacity=".6"/><stop offset=".5" stop-opacity="0"/><stop offset="1" stop-opacity=".4"/></linearGradient>
+<symbol id="f-trilobite" viewBox="0 0 100 100"><path id="tb" d="M22 40C20 70 36 94 50 94S80 70 78 40z"/><use href="#tb" fill="url(#f-shade)"/><path fill="none" d="M18 50q32 9 64 0m-64 7q32 9 64 0m-64 7q32 9 64 0m-64 7q32 9 64 0m-64 7q32 9 64 0m-64 7q32 9 64 0M40 46Q40 76 50 90Q60 76 60 46"/><path d="M14 44C12 18 32 6 50 6S88 18 86 44L84 58Q78 44 66 42H34Q22 44 16 58z"/><path fill="none" d="M40 42C34 24 40 14 50 14S66 24 60 42M25 34q0-10 8-11M75 34q0-10-8-11"/></symbol>
+<symbol id="f-orthocone" viewBox="0 0 100 100"><g transform="rotate(24 50 50)"><path id="oc" d="M34 4Q50 10 66 4L53 96Q50 99 47 96z"/><use href="#oc" fill="url(#f-shade)"/><path fill="none" d="M30 15q20 8 40 0m-40 11q20 8 40 0m-40 10q20 8 40 0m-40 10q20 8 40 0m-40 9q20 8 40 0m-40 8q20 8 40 0m-40 7q20 8 40 0m-40 6q20 8 40 0"/></g></symbol>
+<symbol id="f-brachiopod" viewBox="0 0 100 100"><path id="bp" d="M50 16C60 14 74 20 84 30C100 48 92 76 70 84Q60 82 50 88Q40 82 30 84C8 76 0 48 16 30C26 20 40 14 50 16z"/><use href="#bp" fill="url(#f-shade)"/><circle cx="50" cy="16" r="40" fill="none" stroke-width="80" pathLength="60" stroke-dasharray=".16 .84"/><path fill="none" d="M12 40Q50 84 88 40M7 54Q50 104 93 54"/><path d="M38 21q12-20 24 0q-12 5-24 0z"/></symbol>
+<symbol id="f-lily" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-dasharray="2.4 .8"><path d="M50 60Q45 80 56 99M43 48C34 36 26 24 30 6M47 48C42 32 40 20 42 3M53 48C58 32 60 20 58 3M57 48C66 36 74 24 70 6M41 50C26 42 14 32 14 15M59 50C74 42 86 32 86 15"/></g><path d="M37 46h26l-8 17H45z"/></symbol>
+<symbol id="f-fern" viewBox="-66 -120 138 138"><g id="p4"><g id="p3"><g id="p2"><g id="p1"><path stroke="currentColor" stroke-width="2.4" d="M0 16V-12"/><path d="M0 2C10-12 34-20 48-14C40 0 18 6 0 2C-18 6-40 0-48-14C-34-20-10-12 0 2z"/><path fill="none" d="M42-12Q24-4 0 1Q-24-4-42-12"/></g><use href="#p1" transform="translate(0 -13)scale(.9)"/></g><use href="#p2" transform="translate(0 -24.7)scale(.81)"/></g><use href="#p3" transform="translate(0 -44.7)scale(.656)"/></g><use href="#p4" transform="translate(0 -74)scale(.43)"/></symbol>
+<symbol id="f-ammonite" viewBox="-78 -81 186 186"><g id="w7"><g id="w6"><g id="w5"><g id="w4"><g id="w3"><g id="w2"><g id="w1"><path id="w0" d="M48 0Q75-9 100 0Q103 11 95.6 20.3Q73.5 6.6 45.9 9.8z"/><use href="#w0" fill="url(#f-shade)"/><path fill="none" d="M76 5Q90 5 99 10.5"/></g><use href="#w1" transform="rotate(12)scale(.97716)"/></g><use href="#w2" transform="rotate(24)scale(.95484)"/></g><use href="#w3" transform="rotate(48)scale(.91172)"/></g><use href="#w4" transform="rotate(96)scale(.83124)"/></g><use href="#w5" transform="rotate(192)scale(.69096)"/></g><use href="#w6" transform="rotate(24)scale(.47742)"/></g><use href="#w7" transform="rotate(48)scale(.22793)"/></symbol>
+<symbol id="f-urchin" viewBox="-50 -50 100 100"><circle id="ur" r="45"/><use href="#ur" fill="url(#f-shade)"/><g fill="none" stroke-linecap="round" stroke-width="2.6" stroke-dasharray="0 .3 0 .7" transform="rotate(-100.8)"><circle r="12" pathLength="5"/><circle r="17" pathLength="5"/><circle r="22" pathLength="5"/><circle r="27" pathLength="5"/><circle r="32" pathLength="5"/><circle r="37" pathLength="5"/><g stroke-width="5" stroke-dasharray="0 1" stroke-dashoffset="-.65"><circle r="22" pathLength="5"/><circle r="34" pathLength="5"/></g></g><circle r="5"/></symbol>
+<symbol id="f-tooth" viewBox="0 0 100 100"><path id="to" d="M22 44Q50 32 78 44C70 58 60 76 52 94Q50 98 48 94C40 76 30 58 22 44z"/><use href="#to" fill="url(#f-shade)"/><path fill="none" d="M36 44Q46 66 49 84M64 44Q54 66 51 84"/><path d="M12 30C18 8 36 14 50 20C64 14 82 8 88 30Q90 42 78 44Q50 32 22 44Q10 42 12 30z"/><path d="M28 27h7M62 25h9M46 28h6"/></symbol>
+</svg>
+<div class="master-detail-layout">
+<ul class="master-detail-layout__list" aria-label="Specimens">
+<li><input type="radio" name="specimen" id="s07"><label for="s07"><svg aria-hidden="true"><use href="#f-trilobite"/></svg><b>Trilobite 07</b><span>Cambrian</span></label>
+<article class="master-detail-layout__detail"><h2>Trilobite 07</h2><svg aria-hidden="true"><use href="#f-trilobite"/></svg><dl><dt>Age</dt><dd>505 million years</dd><dt>Origin</dt><dd>Skerrow Quarry</dd><dt>Notes</dt><dd>A moulted shell, not a body. The cheeks have stayed in place, which is rare once the animal has crawled out.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s08"><label for="s08"><svg aria-hidden="true"><use href="#f-orthocone"/></svg><b>Orthocone 08</b><span>Ordovician</span></label>
+<article class="master-detail-layout__detail"><h2>Orthocone 08</h2><svg aria-hidden="true"><use href="#f-orthocone"/></svg><dl><dt>Age</dt><dd>450 million years</dd><dt>Origin</dt><dd>Lower Fenn Beck</dd><dt>Notes</dt><dd>Eight chambers survive. The living end is missing, so the full shell was perhaps twice this length.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s09"><label for="s09"><svg aria-hidden="true"><use href="#f-brachiopod"/></svg><b>Brachiopod 09</b><span>Devonian</span></label>
+<article class="master-detail-layout__detail"><h2>Brachiopod 09</h2><svg aria-hidden="true"><use href="#f-brachiopod"/></svg><dl><dt>Age</dt><dd>385 million years</dd><dt>Origin</dt><dd>Oxmoor Cutting</dd><dt>Notes</dt><dd>Both valves are closed tight. Two strong growth lines mark seasons when the shell all but stopped growing.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s10"><label for="s10"><svg aria-hidden="true"><use href="#f-lily"/></svg><b>Sea lily 10</b><span>Carboniferous</span></label>
+<article class="master-detail-layout__detail"><h2>Sea lily 10</h2><svg aria-hidden="true"><use href="#f-lily"/></svg><dl><dt>Age</dt><dd>340 million years</dd><dt>Origin</dt><dd>Harrow Scar</dd><dt>Notes</dt><dd>An animal, despite the name. Six arms are visible on this face, with a short run of stem still attached.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s11"><label for="s11"><svg aria-hidden="true"><use href="#f-fern"/></svg><b>Seed fern 11</b><span>Carboniferous</span></label>
+<article class="master-detail-layout__detail"><h2>Seed fern 11</h2><svg aria-hidden="true"><use href="#f-fern"/></svg><dl><dt>Age</dt><dd>310 million years</dd><dt>Origin</dt><dd>Coldwell Pit</dd><dt>Notes</dt><dd>Pressed flat in roof shale above a coal seam. Keep out of direct light, as the carbon film is lifting.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s12" checked><label for="s12"><svg aria-hidden="true"><use href="#f-ammonite"/></svg><b>Ammonite 12</b><span>Jurassic</span></label>
+<article class="master-detail-layout__detail"><h2>Ammonite 12</h2><svg aria-hidden="true"><use href="#f-ammonite"/></svg><dl><dt>Age</dt><dd>165 million years</dd><dt>Origin</dt><dd>Ravel Cliffs, north face</dd><dt>Notes</dt><dd>Four full whorls, with ribs crisp to the centre. Found loose on the beach after the March storms, split from its nodule in one blow.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s13"><label for="s13"><svg aria-hidden="true"><use href="#f-urchin"/></svg><b>Sea urchin 13</b><span>Cretaceous</span></label>
+<article class="master-detail-layout__detail"><h2>Sea urchin 13</h2><svg aria-hidden="true"><use href="#f-urchin"/></svg><dl><dt>Age</dt><dd>80 million years</dd><dt>Origin</dt><dd>Whitlow Down</dd><dt>Notes</dt><dd>A flint cast from the chalk. The paired pores of all five rays can be counted with a hand lens.</dd></dl></article></li>
+<li><input type="radio" name="specimen" id="s14"><label for="s14"><svg aria-hidden="true"><use href="#f-tooth"/></svg><b>Shark tooth 14</b><span>Miocene</span></label>
+<article class="master-detail-layout__detail"><h2>Shark tooth 14</h2><svg aria-hidden="true"><use href="#f-tooth"/></svg><dl><dt>Age</dt><dd>15 million years</dd><dt>Origin</dt><dd>Marl Bay</dd><dt>Notes</dt><dd>An upper front tooth, root complete. The tip is unworn, so it was probably shed before it saw much use.</dd></dl></article></li>
+</ul>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

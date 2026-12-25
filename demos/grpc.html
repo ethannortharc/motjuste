@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How deep is berth 7?</title>
+<style id="scene">
+:root{--sky:#c3dbe3;--sea:#0f6674;--ink:#0a2a35;--ask:#ffcb3d;--ans:#ff8163;--pale:#a9c6cc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky)}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg.defs{width:0;height:0}
+.tall{display:none}
+text{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m,.m text{font-family:Menlo,"Lucida Console","DejaVu Sans Mono","Liberation Mono","Roboto Mono",monospace}
+.c19 text{font-size:19px}
+.c17 text{font-size:17px}
+.name{font-size:28px;font-weight:700}
+.lang{font-size:20px;font-weight:500}
+.note{font-size:18px;fill:#456069}
+.lite text,text.lite{fill:#e8f2f3}
+.lite text.k{fill:var(--ink)}
+.ask{fill:var(--ask)}
+.ans{fill:var(--ans)}
+.ink{fill:var(--ink)}
+.white{fill:#fff}
+.sea{fill:var(--sea)}
+.rope{fill:none;stroke:var(--ink);stroke-width:2.5}
+.wire{fill:none;stroke-width:3}
+.wq{stroke:var(--ask)}
+.wa{stroke:var(--ans)}
+.cell{fill:none;stroke-width:38;stroke-dasharray:32.3 2}
+.v{stroke-width:30;stroke-dasharray:22 2}
+.s{stroke-width:17;stroke-dasharray:13.5 1.5}
+.wt{stroke:var(--pale)}
+.mid{text-anchor:middle}
+.say{font-size:27px;font-weight:700}
+.tall .say{font-size:17px}
+.go{--x:300px;--y:0px;animation:ask 10s ease-in-out infinite}
+.back{--x:300px;--y:0px;animation:answer 10s ease-in-out infinite}
+.tall .go,.tall .back{--x:0px;--y:130px}
+@keyframes ask{
+0%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}
+12%{transform:translate(calc(var(--x)*-.2),calc(var(--y)*-.2))}
+40%{transform:translate(calc(var(--x)*.2),calc(var(--y)*.2))}
+53%,100%{transform:translate(var(--x),var(--y))}
+}
+@keyframes answer{
+0%,45%{transform:translate(var(--x),var(--y))}
+58%{transform:translate(calc(var(--x)*.2),calc(var(--y)*.2))}
+88%{transform:translate(calc(var(--x)*-.2),calc(var(--y)*-.2))}
+100%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}
+}
+@media (max-width:820px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.go,.back{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="wave" width="40" height="12" patternUnits="userSpaceOnUse"><path class="sea" d="M0 7Q10-1 20 7T40 7V12H0Z"/></pattern>
+
+<g id="sheet">
+<rect class="white" x="385" y="40" width="520" height="178"/>
+<path class="ink" d="M385 40h520v5H385z"/>
+<text x="410" y="77" style="font-size:21px;font-weight:700">Agreed first, shared by both</text>
+<rect class="ask" x="468" y="117" width="88" height="23" rx="3"/>
+<rect class="ans" x="734" y="117" width="57" height="23" rx="3"/>
+<g class="m c17">
+<text x="410" y="109">service Tide {</text>
+<text x="430" y="134">rpc GetDepth (Berth) returns (Depth);</text>
+<text x="410" y="157">}</text>
+<text x="410" y="180">message Berth { int32 number = 1; }</text>
+<text x="410" y="203">message Depth { int32 cm = 1; bool safe = 2; }</text>
+</g>
+</g>
+
+<g id="ferry">
+<path class="white" d="M92 215H345V290H92Z"/>
+<path d="M112 248H330" stroke="#0a2a35" stroke-width="22" stroke-dasharray="26 12"/>
+<path class="white" d="M20 285H478L436 540Q433 556 414 556H60Q40 556 38 538Z"/>
+<path class="ink" d="M20 280H479L478 288H21Z"/>
+<text class="name" x="56" y="322">Ferry<tspan class="lang" dx="12">written in Python</tspan></text>
+<rect class="ask" x="201" y="367" width="99" height="26" rx="3"/>
+<rect class="ans" x="87" y="475" width="121" height="26" rx="3"/>
+<g class="m c19">
+<text x="56" y="355">berth = Berth(number=7)</text>
+<text x="56" y="386">depth = tide.GetDepth(berth)</text>
+<text x="56" y="494">if depth.safe: dock()</text>
+</g>
+<path d="M63 404V466" stroke="#456069" stroke-width="3" stroke-dasharray="3 7"/>
+<text class="note" x="80" y="441">waits for the answer</text>
+</g>
+
+<g id="quay">
+<text class="name lite" x="880" y="322">Harbour<tspan class="lang" dx="12">written in Go</tspan></text>
+<rect class="ask" x="1048" y="367" width="99" height="26" rx="3"/>
+<rect class="ans" x="980" y="475" width="121" height="26" rx="3"/>
+<g class="m c19 lite">
+<text x="880" y="386">func (q *Quay)</text>
+<text class="k" x="1051.5" y="386">GetDepth</text>
+<text x="1146" y="386">(</text>
+<text x="903" y="413">ctx context.Context,</text>
+<text x="903" y="440">b *pb.Berth,</text>
+<text x="880" y="467">) (*pb.Depth, error) {</text>
+<text x="903" y="494">return</text>
+<text class="k" x="983" y="494">q.sound(b)</text>
+<text x="1102" y="494">, nil</text>
+<text x="880" y="521">}</text>
+</g>
+</g>
+
+<g id="reply" class="m c19">
+<path class="cell wa" d="M-85.7 0H85.7"/>
+<text class="mid" x="-1" y="7">08 a4 03 10 01</text>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry program in Python calls GetDepth on a harbour program in Go. Two bytes go out, five bytes come back, and both sides follow one shared sheet.">
+<path class="rope" d="M255 68Q320 92 388 50M1060 84Q985 98 902 50"/>
+<path class="rope" d="M255 60V170" style="stroke-width:5"/>
+<path class="white" d="M200 165H312V218H200Z"/>
+<path d="M212 187H304" stroke="#0a2a35" stroke-width="18" stroke-dasharray="25 8"/>
+<path class="ink" d="M116 160h42l6 56h-48z"/>
+<path class="white" d="M1040 128H1080L1092 272H1028Z"/>
+<path class="ink" d="M1036.500 170h47l3.300 40h-53.600zM1036 102L1060 76L1084 102ZM1034 126h52v7h-52z"/>
+<path class="ask" d="M1045 102h30v24h-30z"/>
+<rect x="-2000" y="288" width="5000" height="12" fill="url(#wave)"/>
+<rect class="sea" x="-2000" y="299" width="5000" height="300"/>
+
+<path class="wire wq" d="M400 380H840"/>
+<path class="wire wa" d="M446 488H880"/>
+<g class="go"><g class="m c19" transform="translate(645 380)"><path class="cell wq" d="M-34.300 0H34.300"/><text class="mid" x="-1" y="7">08 07</text></g></g>
+<g class="back"><use href="#reply" x="645" y="488"/></g>
+<text class="say lite mid" x="647" y="344">How deep is berth 7?</text>
+<text class="say lite mid" x="645" y="546">4.20 m, safe to dock</text>
+
+<use href="#ferry"/>
+<path class="ink" d="M850 270H4000V600H850Z"/>
+<path class="ink" d="M-2000 585H4000V3000H-2000Z"/>
+<path d="M850 270H4000" stroke="#a9c6cc" stroke-width="6"/>
+<path class="ask" d="M832 369L850 380L832 391Z"/>
+<path class="ans" d="M463 477L445 488L463 499Z"/>
+<use href="#quay"/>
+<use href="#sheet"/>
+
+<g class="lite">
+<text class="lang" x="56" y="650">The answer, packed</text>
+<text class="lang" x="56" y="726">The same, as text</text>
+<text class="say" x="490" y="652">5 bytes</text>
+<text class="say" x="1072" y="728">22 bytes</text>
+</g>
+<use href="#reply" x="385.700" y="643"/>
+<path class="cell wt" d="M300 719H1054.600"/>
+<text class="m" x="310.500" y="726" style="font-size:19px;letter-spacing:22.870px">{"cm":420,"safe":true}</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ferry program in Python calls GetDepth on a harbour program in Go. Two bytes go down, five bytes come back up, and both sides follow one shared sheet.">
+<path class="rope" d="M374 130V524M160 130V150"/>
+<rect x="-1000" y="204" width="2400" height="12" fill="url(#wave)"/>
+<rect class="sea" x="-1000" y="215" width="2400" height="320"/>
+<path class="rope" d="M374 200V524" style="stroke:#a9c6cc"/>
+
+<path class="wire wq" d="M76 380V514"/>
+<path class="wire wa" d="M285 400V530"/>
+<g class="go"><g class="m" transform="translate(76 456)" style="font-size:14px"><path class="cell v wq" d="M0-24V24"/><text class="mid" y="-8">08<tspan x="0" dy="24">07</tspan></text></g></g>
+<g class="back"><g class="m" transform="translate(285 456)" style="font-size:14px"><path class="cell v wa" d="M0-60V60"/><text class="mid" y="-44">08<tspan x="0" dy="24">a4</tspan><tspan x="0" dy="24">03</tspan><tspan x="0" dy="24">10</tspan><tspan x="0" dy="24">01</tspan></text></g></g>
+<text class="say lite" x="100" y="452">How deep is<tspan x="100" dy="22">berth 7?</tspan></text>
+<text class="say lite" x="308" y="452">4.20 m,<tspan x="308" dy="22">safe</tspan></text>
+
+<use href="#ferry" transform="translate(6 -9) scale(.72)"/>
+<path class="ink" d="M-1000 522H1400V3000H-1000Z"/>
+<path d="M-1000 522H1400" stroke="#a9c6cc" stroke-width="4"/>
+<path class="ask" d="M67 507L76 521L85 507Z"/>
+<path class="ans" d="M276 406L285 392L294 406Z"/>
+<use href="#quay" transform="translate(-609 315) scale(.72)"/>
+<use href="#sheet" transform="translate(-269 -21) scale(.72)"/>
+
+<path d="M24 703H366" stroke="#2c5561" stroke-width="1.500"/>
+<path class="cell s wa" d="M30 725H105"/>
+<text class="lite" x="114" y="730" style="font-size:15px;font-weight:700">5 bytes, packed</text>
+<path class="cell s wt" d="M30 753H360"/>
+<text class="m" x="32.900" y="757.500" style="font-size:13px;letter-spacing:7.180px">{"cm":420,"safe":true}</text>
+<text class="lite" x="30" y="781" style="font-size:15px;font-weight:700">22 bytes, the same answer as text</text>
+</svg>
+</body>
+</html>

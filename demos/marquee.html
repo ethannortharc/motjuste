@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Ladle, ramen counter</title>
+<style id="core">
+.marquee {
+  --marquee-duration: 30s;                    /* time for one full loop; higher is calmer */
+  --marquee-size: clamp(2.5rem, 5.3vw, 6rem); /* type size; the band scales with it */
+  --marquee-gap: .36em;                       /* space either side of each separator */
+  --marquee-bg: #3b0d0c;                      /* band */
+  --marquee-ink: #fff1dc;                     /* words */
+  --marquee-accent: #ffb62e;                  /* separators */
+
+  display: flex;
+  overflow: hidden;
+  padding-block: .3em;
+  background: var(--marquee-bg);
+  color: var(--marquee-ink);
+  font: 800 var(--marquee-size)/1 "Avenir Next Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Two identical groups sit end to end. Each slides by exactly its own
+   width, so the second lands where the first began and the loop is seamless. */
+.marquee__group {
+  display: flex;
+  flex: none;
+  min-width: 100%;
+  animation: marquee-glide var(--marquee-duration) linear -3s infinite;
+}
+.marquee__item {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  padding-inline: calc(var(--marquee-gap) / 2);
+}
+.marquee__item::after {
+  content: "";
+  flex: none;
+  width: .62em;
+  height: .62em;
+  background: var(--marquee-accent);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.marquee--reverse .marquee__group { animation-direction: reverse; }
+.marquee:hover .marquee__group { animation-play-state: paused; }
+
+@keyframes marquee-glide { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__group { animation-play-state: paused; }
+}
+</style>
+<style id="scene">
+:root { --tomato: #cf2e17; --cream: #fff1dc; --ox: #3b0d0c; --yolk: #ffb62e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--cream); font: 500 18px/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+.shop {
+  --type: clamp(40px, 5.3vw, 96px);
+  --pad: clamp(20px, 4.4vw, 88px);
+  --narrow: "Avenir Next Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow", "Roboto Condensed", sans-serif-condensed, sans-serif;
+  display: grid;
+  grid-template: auto 1fr auto auto / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--tomato);
+}
+a { color: inherit; text-underline-offset: .3em; text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--yolk); outline-offset: 5px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px var(--pad); position: relative; z-index: 1; }
+.name { display: flex; align-items: center; gap: 10px; font: 800 25px/1.2 var(--narrow); }
+.name svg { width: 28px; fill: var(--yolk); stroke: var(--yolk); stroke-width: 2.4; stroke-linecap: round; }
+.top nav { display: flex; gap: clamp(18px, 2.6vw, 40px); font-size: 16px; font-weight: 600; }
+
+.hero { position: relative; display: flex; align-items: center; padding: 0 var(--pad) 12px; }
+h1 { margin: 0; font: 800 clamp(52px, 7.2vw, 132px)/.94 var(--narrow); letter-spacing: -.015em; text-transform: uppercase; }
+.hero p { max-width: 25em; margin: 18px 0 0; }
+.bowl { position: absolute; right: var(--pad); top: 0; width: min(42vw, 680px); height: calc(100% + 64px); }
+
+.bands { position: relative; z-index: 1; }
+.band { margin-inline: -3vw; transform: rotate(-3deg); }
+.band + .band { margin-top: clamp(38px, 5vw, 92px); transform: rotate(1.5deg); }
+.band .marquee { --marquee-size: var(--type); }
+.band .marquee--reverse { --marquee-bg: var(--cream); --marquee-ink: var(--tomato); --marquee-accent: var(--ox); }
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  gap: 8px clamp(20px, 3vw, 56px);
+  margin: calc(var(--type) * -.8) 0 0;
+  padding: calc(var(--type) * .8 + 42px) var(--pad) 28px;
+  background: var(--cream);
+  color: var(--ox);
+  list-style: none;
+  font-size: 15px;
+}
+.menu b { font: 800 23px/1.25 var(--narrow); }
+.menu em { margin-left: 8px; color: var(--tomato); font: 800 23px/1.25 var(--narrow); }
+.menu span { display: block; }
+
+@media (max-width: 760px) {
+  .top { padding-block: 16px 14px; }
+  .name { font-size: 21px; }
+  .hero { flex-direction: column; align-items: stretch; padding-top: 6px; }
+  .hero p { margin-top: 12px; font-size: 16px; }
+  .bowl { position: static; flex: 1 0 200px; width: 100%; height: auto; margin-bottom: -52px; }
+  .band { transform: rotate(-5deg); }
+  .band + .band { transform: rotate(3deg); }
+  .menu { grid-template-columns: 1fr; gap: 2px; padding-top: calc(var(--type) * .8 + 28px); padding-bottom: 18px; }
+  .menu li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .menu li:not(:last-child) span { display: none; }
+  .menu b, .menu em { font-size: 20px; }
+  .menu li:last-child { margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+<div class="shop">
+  <header class="top">
+    <a class="name" href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h14a7 7 0 0 1-14 0Z"/><path d="M16 12 21 2"/></svg>Midnight Ladle</a>
+    <nav><a href="#menu">Menu</a><a href="#visit">Find us</a></nav>
+  </header>
+
+  <main class="hero">
+    <div>
+      <h1>Slurp first.<br>Talk later.</h1>
+      <p>Eighteen-hour broth, noodles cut to order and twelve stools at the counter. No bookings, just pull one up.</p>
+    </div>
+    <svg class="bowl" viewBox="0 -40 560 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A bowl of ramen with egg, seaweed and chopsticks">
+      <defs>
+        <clipPath id="soup"><ellipse cx="270" cy="150" rx="224" ry="58"/></clipPath>
+        <path id="noodle" d="M40 168C90 112 150 118 196 150S290 200 340 160 440 118 520 160"/>
+      </defs>
+      <g fill="none" stroke="#fff1dc" stroke-width="9" stroke-linecap="round" opacity=".45">
+        <path id="steam" d="M120 62c-24-26 22-40 0-68"/>
+        <use href="#steam" x="48" y="-14"/><use href="#steam" x="236" y="-16"/>
+      </g>
+      <path d="M28 150C28 290 130 382 200 392H340C410 382 512 290 512 150Z" fill="#3b0d0c"/>
+      <path d="M44 226C130 300 410 300 496 226" fill="none" stroke="#ffb62e" stroke-width="7"/>
+      <ellipse cx="270" cy="150" rx="242" ry="71" fill="#fff1dc"/>
+      <ellipse cx="270" cy="150" rx="224" ry="58" fill="#e8871e"/>
+      <g clip-path="url(#soup)" fill="none" stroke="#ffdf9b" stroke-width="7">
+        <use href="#noodle" y="-38"/><use href="#noodle" y="-25"/><use href="#noodle" y="-12"/>
+        <use href="#noodle" y="1"/><use href="#noodle" y="14"/><use href="#noodle" y="27"/>
+      </g>
+      <path d="M214 122 200 10 290-4 306 118Q262 136 214 122Z" fill="#1f2b22"/>
+      <path d="M228 108 219 26M252 110 243 22M277 108 267 18" stroke="#35463a" stroke-width="4"/>
+      <g transform="rotate(-10 165 146)">
+        <ellipse cx="165" cy="146" rx="56" ry="34" fill="#fffaf0"/>
+        <ellipse cx="168" cy="147" rx="30" ry="19" fill="#ff9417"/>
+        <ellipse cx="160" cy="141" rx="10" ry="5" fill="#ffc766"/>
+      </g>
+      <ellipse cx="296" cy="164" rx="45" ry="28" fill="#fffaf0"/>
+      <path d="M296 164c6-7 17 0 11 8-8 10-32 5-30-9 3-17 42-17 47 1" fill="none" stroke="#e2503c" stroke-width="6" stroke-linecap="round"/>
+      <g fill="none" stroke="#5f8f3a" stroke-width="5">
+        <ellipse id="leek" cx="376" cy="134" rx="11" ry="7"/>
+        <use href="#leek" x="32" y="16"/><use href="#leek" x="-4" y="36"/><use href="#leek" x="-144" y="48"/>
+      </g>
+      <path d="M352 158 536 8M376 166 556 34" stroke="#ffb62e" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+  </main>
+
+  <section class="bands" aria-label="Tonight">
+    <div class="band">
+      <div class="marquee marquee--reverse">
+        <div class="marquee__group">
+          <span class="marquee__item">Hot broth</span>
+          <span class="marquee__item">Open late</span>
+          <span class="marquee__item">Hot broth</span>
+          <span class="marquee__item">Open late</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Hot broth</span>
+          <span class="marquee__item">Open late</span>
+          <span class="marquee__item">Hot broth</span>
+          <span class="marquee__item">Open late</span>
+        </div>
+      </div>
+    </div>
+    <div class="band">
+      <!-- use:start -->
+      <div class="marquee">
+        <div class="marquee__group">
+          <span class="marquee__item">Fresh noodles</span>
+          <span class="marquee__item">Extra egg</span>
+          <span class="marquee__item">Fresh noodles</span>
+          <span class="marquee__item">Extra egg</span>
+        </div>
+        <!-- exact copy of the first group; it closes the loop -->
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Fresh noodles</span>
+          <span class="marquee__item">Extra egg</span>
+          <span class="marquee__item">Fresh noodles</span>
+          <span class="marquee__item">Extra egg</span>
+        </div>
+      </div>
+      <!-- use:end -->
+    </div>
+  </section>
+
+  <ul class="menu" id="menu">
+    <li><b>Shoyu</b><em>$13</em><span>Dark soy, soft egg, leek</span></li>
+    <li><b>Red miso</b><em>$14</em><span>Sweetcorn, butter, seaweed</span></li>
+    <li><b>Chilli sesame</b><em>$15</em><span>Minced pork, greens, peanut</span></li>
+    <li id="visit"><b>9 Lantern Row</b><span>5 pm to 2 am, not Mondays</span></li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Tide Keeps a Room Here</title>
+<style id="core">
+.surrealism {
+  --sky-high: #1b3c60;   /* top of the empty sky */
+  --sky-mid: #5f8c9d;
+  --sky-low: #f6c486;    /* sky where it meets the plain */
+  --sand-far: #f2bd7b;   /* plain at the horizon */
+  --sand-near: #a4532c;  /* plain at the viewer's feet */
+  --sun: #ffe6ad;        /* low light, comes from the right */
+  --shadow: #2a1838;     /* every long cast shadow */
+  --fruit-lit: #f7e58d;  /* giant object: lit, own and dark tone */
+  --fruit: #b3ad43;
+  --fruit-dark: #24391f;
+  --door: #c8452f;       /* the way out */
+  --frame: #dcc6a2;
+  --deep: #0a1f5c;       /* the other world behind the door */
+  --water: #2c86b8;
+  --foam: #dff3f2;
+  --swell: 16s;          /* time for one wave to pass */
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* stage */
+.surrealism__sky    { fill: url(#surrealism-sky); }
+.surrealism__plain  { fill: url(#surrealism-plain); }
+.surrealism__glow   { fill: url(#surrealism-glow); }
+/* hard-edged shadow, densest at its right end, where the object stands */
+.surrealism__shadow { fill: url(#surrealism-shadow); }
+/* smooth volume: stack body, shade and bounce on one outline */
+.surrealism__body   { fill: url(#surrealism-body); }
+.surrealism__shade  { fill: url(#surrealism-shade); }
+.surrealism__bounce { fill: url(#surrealism-bounce); }
+.surrealism__stem   { fill: #4a2c1f; }
+.surrealism__leaf   { fill: var(--fruit-dark); stroke: var(--fruit); stroke-width: 2; }
+/* door and the space it opens into */
+.surrealism__frame  { fill: var(--frame); }
+.surrealism__edge   { fill: var(--sun); }
+.surrealism__door   { fill: var(--door); }
+.surrealism__panel  { fill: #0002; stroke: #5a1713; stroke-width: 3; stroke-linejoin: round; }
+.surrealism__night  { fill: url(#surrealism-night); }
+.surrealism__sea    { fill: url(#surrealism-sea); }
+.surrealism__spill  { fill: url(#surrealism-sea); stroke: var(--foam); stroke-width: 3; }
+.surrealism__swell  { fill: url(#surrealism-wave); animation: surrealism-swell var(--swell) linear infinite; }
+@keyframes surrealism-swell { to { transform: translateX(80px); } }
+@media (prefers-reduced-motion: reduce) { .surrealism__swell { animation: none; } }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #1b3c60; }
+.board > svg { position: absolute; inset: 0; width: 1280px; height: 800px; }
+.mesa { fill: #a9746f; opacity: .7; }
+.cloud circle, .cloud ellipse { fill: url(#cloud); }
+.rail { stroke: #4b2a22; stroke-width: 5; }
+.rung { stroke: #4b2a22; stroke-width: 30; stroke-dasharray: 4 17; }
+.key { fill: none; stroke: url(#brass); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.key--light { stroke: #fff0b8; stroke-width: 2.5; }
+.climber { fill: #2a1838; opacity: .8; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="surrealism" viewBox="0 0 1280 800" role="img" aria-label="A door on an empty desert opens onto a night sea; a giant pear casts the shadow of a staircase">
+  <defs>
+    <linearGradient id="surrealism-sky" x2="0" y2="1">
+      <stop style="stop-color:var(--sky-high)"/><stop offset=".52" style="stop-color:var(--sky-mid)"/><stop offset="1" style="stop-color:var(--sky-low)"/>
+    </linearGradient>
+    <linearGradient id="surrealism-plain" x2="0" y2="1">
+      <stop style="stop-color:var(--sand-far)"/><stop offset="1" style="stop-color:var(--sand-near)"/>
+    </linearGradient>
+    <radialGradient id="surrealism-glow" gradientUnits="userSpaceOnUse" cx="1240" cy="430" r="640">
+      <stop style="stop-color:var(--sun)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surrealism-shadow" x1="1" x2="0">
+      <stop style="stop-color:var(--shadow)" stop-opacity=".92"/><stop offset="1" style="stop-color:var(--shadow)" stop-opacity=".62"/>
+    </linearGradient>
+    <radialGradient id="surrealism-body" cx=".76" cy=".58" r=".8">
+      <stop style="stop-color:var(--fruit-lit)"/><stop offset=".42" style="stop-color:var(--fruit)"/><stop offset="1" style="stop-color:var(--fruit-dark)"/>
+    </radialGradient>
+    <linearGradient id="surrealism-shade">
+      <stop style="stop-color:var(--fruit-dark)" stop-opacity=".85"/><stop offset=".62" style="stop-color:var(--fruit-dark)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="surrealism-bounce" x2="0" y2="1">
+      <stop offset=".78" style="stop-color:var(--door)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--door)" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="surrealism-night" x2="0" y2="1">
+      <stop style="stop-color:var(--deep)"/><stop offset="1" style="stop-color:var(--water)"/>
+    </linearGradient>
+    <linearGradient id="surrealism-sea" x2="0" y2="1">
+      <stop style="stop-color:var(--water)"/><stop offset=".7" style="stop-color:var(--deep)"/>
+    </linearGradient>
+    <pattern id="surrealism-wave" width="80" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 12q20-9 40 0t40 0M-20 34q20-7 40 0t40 0 40 0" fill="none" stroke-width="2.5" style="stroke:var(--foam)" opacity=".5"/>
+    </pattern>
+    <clipPath id="surrealism-opening"><path d="M250 290h160v302H250z"/></clipPath>
+    <path id="surrealism-pear" d="M905 206C945 204 962 236 966 282C971 345 1052 392 1054 486C1056 570 994 622 930 620C915 619 908 614 898 614C886 614 876 621 858 620C790 616 742 566 744 484C746 396 832 350 842 286C848 240 866 208 905 206Z"/>
+  </defs>
+
+  <rect class="surrealism__sky" width="1280" height="431"/>
+  <rect class="surrealism__plain" y="430" width="1280" height="370"/>
+  <rect class="surrealism__glow" width="1280" height="800"/>
+
+  <!-- the door, its shadow and the sea inside it -->
+  <path class="surrealism__shadow" d="M428 592L0 677V620L236 590Z"/>
+  <path class="surrealism__frame" d="M232 270h196v322H232z"/>
+  <path class="surrealism__edge" d="M428 270l8 2v317l-8 3z"/>
+  <g clip-path="url(#surrealism-opening)">
+    <path class="surrealism__night" d="M250 290h160v112H250z"/>
+    <circle cx="358" cy="340" r="19" style="fill:var(--foam)"/>
+    <path class="surrealism__sea" d="M250 400h160v230H250z"/>
+    <path d="M350 404h16M340 413h34M348 422h26M336 432h38M346 443h20M340 455h32" stroke-width="3" stroke-linecap="round" style="stroke:var(--foam)" opacity=".85"/>
+    <path class="surrealism__swell" d="M160 462h260v140H160z"/>
+  </g>
+  <path class="surrealism__spill" d="M250 591C252 614 272 622 300 628C332 636 316 656 350 660C380 664 396 646 420 652C450 660 500 652 486 634C470 616 416 612 410 591Z"/>
+  <path d="M248 586h164v8H248z" style="fill:var(--deep)"/>
+  <path class="surrealism__door" d="M250 290L150 259V626L250 592Z"/>
+  <path class="surrealism__panel" d="M232 309L168 293V442L232 441ZM232 466L168 471V591L232 573Z"/>
+  <path d="M150 259l-7 2v363l7 2z" fill="#5a1713"/>
+  <circle class="surrealism__edge" cx="160" cy="457" r="6"/>
+
+  <!-- the pear and the shadow that is not its own -->
+  <path class="surrealism__shadow" d="M985 604H860L790 614H751L761 630H704L710 649H648L649 672H577L569 701H489L469 737H374L333 784H225L206 800H722Z"/>
+  <use href="#surrealism-pear" class="surrealism__body"/>
+  <use href="#surrealism-pear" class="surrealism__shade"/>
+  <use href="#surrealism-pear" class="surrealism__bounce"/>
+  <ellipse cx="905" cy="214" rx="27" ry="6" style="fill:var(--fruit-dark)" opacity=".6"/>
+  <path class="surrealism__leaf" d="M910 186C938 148 990 146 1034 174C992 202 944 208 910 186Z"/>
+  <path class="surrealism__stem" d="M896 213C898 186 904 164 922 140L937 147C920 170 914 190 913 213Q904 218 896 213Z"/>
+</svg>
+<!-- use:end -->
+
+<svg viewBox="0 0 1280 800" aria-hidden="true">
+  <defs>
+    <radialGradient id="cloud" cx=".72" cy=".3" r=".8">
+      <stop stop-color="#fff3d6"/><stop offset=".5" stop-color="#e9cfb8"/><stop offset="1" stop-color="#7d92a6"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" x2="1">
+      <stop stop-color="#8a5a1c"/><stop offset="1" stop-color="#e9b445"/>
+    </linearGradient>
+  </defs>
+
+  <path class="mesa" d="M478 431l22-13h38l10 6h34l12 7zM1092 431l16-20h52l9 11h40l14-15h57v24zM0 431v-17h44l14 11h30l10 6z"/>
+
+  <!-- a ladder that leans on a cloud -->
+  <path class="surrealism__shadow" d="M585 530h30L436 562v-9z"/>
+  <path class="rail" d="M585 160V531M615 160V531"/>
+  <path class="rung" d="M600 172V528"/>
+  <g class="cloud">
+    <circle cx="528" cy="148" r="30"/><circle cx="672" cy="146" r="32"/>
+    <circle cx="566" cy="122" r="42"/><circle cx="626" cy="112" r="50"/>
+    <ellipse cx="598" cy="160" rx="112" ry="25"/>
+  </g>
+
+  <!-- someone on the stairs, though no one is there -->
+  <g class="climber">
+    <circle cx="532" cy="645" r="6.5"/>
+    <path d="M526 654q6-3 12 0l5 22-4 1-2-8 1 10 4 22h-6l-4-18-4 18h-6l3-24-1-10-3 9-4-1z"/>
+  </g>
+
+  <!-- a key gone soft over the edge of a block -->
+  <path class="surrealism__shadow" d="M1027 722L970 800H1229L1230 770Z"/>
+  <path fill="#f8dcab" d="M1027 628h120l83 32h-140z"/>
+  <path fill="#5f3846" d="M1027 628l63 32v110l-63-48z"/>
+  <path fill="#a9674b" d="M1090 660h140v110h-140z"/>
+  <path fill="#5f3846" opacity=".55" d="M1154 660h18v32q-24 6-24 32 2 32 24 32-34 0-32-34 2-20 14-30z"/>
+  <path id="k" class="key" d="M1086 643H1160Q1180 643 1180 666V696C1158 700 1156 742 1180 746C1204 742 1202 700 1180 696M1180 746V759M1092 642V622M1108 642V627M1124 642V620"/>
+  <path class="key key--light" d="M1088 641H1160Q1183 642 1183 668V692M1200 716q0 16-8 24"/>
+</svg>
+</div>
+</body>
+</html>

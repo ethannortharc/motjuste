@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cold Creek tote, run of forty</title>
+<style id="core">
+.screen-printing {
+  --cloth: #18171b;    /* the dark material */
+  --ink-1: #f7e9c8;    /* first pull: light, opaque */
+  --ink-2: #27b7ae;    /* second pull */
+  --ink-3: #e33b2b;    /* last pull */
+  --trap: 3.5;         /* how far one ink laps over the next */
+  --slip: 1px, .5px;   /* last pull, slightly out of register */
+}
+.screen-printing__cloth { fill: var(--cloth); }
+.screen-printing__weave { fill: url(#sp-weave); }
+
+/* Inks sit solid on the cloth and only darken where they meet each other */
+.screen-printing__print { isolation: isolate; }
+.screen-printing__pull {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: var(--trap);
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;
+}
+.screen-printing__pull--1 { --ink: var(--ink-1); }
+.screen-printing__pull--2 { --ink: var(--ink-2); }
+.screen-printing__pull--3 { --ink: var(--ink-3); transform: translate(var(--slip)); }
+
+/* Stencil work, used inside masks */
+.screen-printing__choke {   /* hole a little smaller than the shape in it */
+  fill: #000;
+  stroke: #fff;
+  stroke-width: calc(var(--trap) * 2);
+}
+.screen-printing__cut {     /* bare lines and spots */
+  fill: none;
+  stroke: #000;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Tone made of shapes: put these on any path */
+.screen-printing__hatch { fill: none; stroke-width: 32; stroke-dasharray: 2 7; }
+.screen-printing__hatch--deep { stroke-width: 15; stroke-dasharray: 5 4; stroke-dashoffset: 1.5; }
+.screen-printing__dots { fill: none; stroke-linecap: round; stroke-dasharray: 0 1; }
+
+.screen-printing__type {
+  font: 62px Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+  stroke: none;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { display: block; background: #f27d1e; }
+.shade { fill: #c9590b; }
+.shade-line { fill: none; stroke: #c9590b; }
+.strap { fill: none; stroke: #18171b; stroke-width: 36; }
+.strap--back { stroke: #34313a; }
+.stitch { fill: none; stroke: #a89d8a; stroke-width: 2; stroke-dasharray: 7 5; }
+.wood { fill: #f8d197; }
+.grain { fill: none; stroke: #dca35c; stroke-width: 3; }
+.emulsion { fill: #b1450d; }
+.stencil { --ink-2: #fbbd72; }
+.mesh { fill: url(#mesh); }
+.pot { fill: #2b2930; }
+.swirl { fill: none; stroke: #18171b; stroke-opacity: .16; stroke-width: 9; stroke-linecap: round; }
+.strip { fill: #fcf1da; }
+.num { font: 46px Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; fill: #18171b; }
+.name { font: 700 19px "Avenir Next", "Helvetica Neue", Arial, sans-serif; fill: #18171b; }
+.note { font: 500 14px "Avenir Next", "Helvetica Neue", Arial, sans-serif; fill: #6b4a2c; }
+</style>
+</head>
+<body>
+<svg class="board" viewBox="0 0 1280 800" width="1280" height="800">
+<defs>
+  <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0,.5H5M.5,0V5" stroke="#6b2404" stroke-opacity=".38"/></pattern>
+  <g id="pot"><circle class="shade" cx="8" cy="10" r="68"/><circle class="pot" r="68"/><circle r="55"/><path class="swirl" d="M-34,8A35,35 0 0 1 26,-24M34,-6A35,35 0 0 1 -12,33M-14,6A15,15 0 0 1 12,-9"/></g>
+</defs>
+
+<!-- the screen, second stencil -->
+<g transform="rotate(3 150 310)">
+  <path class="shade" d="M-60,42H314V610H-60Z"/>
+  <path class="wood" d="M-60,30H302V596H-60Z"/>
+  <path class="grain" d="M-60,48H284V578H-60M266,66L302,30M266,560L302,596"/>
+  <path class="emulsion" d="M-60,66H266V560H-60Z"/>
+  <g class="screen-printing screen-printing__print stencil"><use href="#sp-2" transform="translate(-286 62)"/></g>
+  <path class="mesh" d="M-60,66H266V560H-60Z"/>
+</g>
+
+<!-- squeegee and inks -->
+<g class="screen-printing">
+  <g transform="rotate(7 1040 310)">
+    <rect class="shade" x="1002" y="102" width="98" height="440" rx="10"/>
+    <rect x="976" y="98" width="40" height="424" fill="#4a4650"/>
+    <path fill="var(--ink-3)" d="M972,132c10,-10 24,-4 28,10c4,40 -6,66 2,104c6,34 -8,58 0,98c4,40 6,70 -2,112c-2,22 -18,30 -28,20c-8,-60 -4,-90 -6,-150s2,-130 6,-194Z"/>
+    <rect class="wood" x="1008" y="90" width="82" height="440" rx="10"/>
+    <path class="grain" d="M1030,92V528M1066,130V400"/>
+  </g>
+  <use href="#pot" x="1190" y="118" fill="var(--ink-1)"/>
+  <use href="#pot" x="1190" y="312" fill="var(--ink-2)"/>
+  <use href="#pot" x="1190" y="506" fill="var(--ink-3)"/>
+</g>
+
+<!-- the bag -->
+<g transform="translate(360 108) rotate(-2 280 250)">
+  <path class="shade" d="M10,8H572V514H14Z"/>
+  <path class="shade-line" stroke-width="36" d="M152,10C152,-50 172,-100 202,-160M432,10C432,-50 412,-100 382,-160"/>
+  <path class="strap strap--back" d="M176,10C176,-50 200,-90 236,-160M384,10C384,-50 360,-90 324,-160"/>
+<!-- use:start -->
+<svg class="screen-printing" viewBox="0 0 560 500" width="560" height="500" role="img" aria-label="A trout leaping over waves in front of a red sun">
+  <defs>
+    <pattern id="sp-weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0,1H2M2,3H4" stroke="#fff" stroke-opacity=".09"/></pattern>
+    <path id="sp-fish" d="M103,303C120,250 148,192 190,150C238,102 312,86 381,88C436,90 484,130 508,178Q512,188 502,191L458,184L490,204Q494,213 484,215C455,217 425,204 379,204C330,203 290,212 250,232C200,257 160,290 132,321C126,346 130,376 126,404C108,394 96,378 88,366C70,368 52,360 40,344C66,338 92,322 103,303ZM252,114C256,84 280,58 316,52C312,66 318,80 340,90L330,104L255,124ZM152,198C140,184 138,172 144,158C152,166 164,168 178,164L172,182ZM396,196C392,222 372,246 340,256C344,240 344,222 352,200ZM282,212C276,244 256,262 232,268C238,254 238,242 244,226ZM206,250C204,280 190,298 170,304C174,292 172,284 172,274Z"/>
+    <path id="sp-belly" d="M470,214C440,212 425,204 379,204C330,203 290,212 250,232C200,257 160,290 132,321"/>
+    <path id="sp-wave" d="M150,400C158,372 174,352 200,350c-8,12 -4,22 10,24c20,2 34,-24 60,-24c-8,12 -4,22 10,24c20,2 34,-24 60,-24c-8,12 -4,22 10,24c20,2 34,-24 60,-24c-8,12 -4,22 10,24c20,2 34,-24 60,-24c-8,12 -4,22 10,24c8,1 16,-3 22,-9c0,16 -4,26 -12,35Z"/>
+    <clipPath id="sp-clip"><use href="#sp-fish"/></clipPath>
+    <mask id="sp-behind">
+      <path fill="#fff" d="M0,0H560V392H0Z"/>
+      <use href="#sp-wave" x="-6" y="-12" class="screen-printing__choke"/>
+      <use href="#sp-wave"/>
+      <use href="#sp-fish" class="screen-printing__choke"/>
+    </mask>
+    <mask id="sp-cut">
+      <path fill="#fff" d="M0,0H560V500H0Z"/>
+      <circle cx="458" cy="146" r="14"/>
+      <g class="screen-printing__cut">
+        <path stroke-width="5" d="M418,102C396,130 394,172 412,206"/>
+        <path d="M398,189C376,187 356,192 348,206M386,204C380,222 366,238 352,246M371,204C368,218 360,230 351,236M270,224C264,242 254,254 242,260M194,262C192,278 184,290 176,296M276,102C280,84 292,70 306,62M298,98C300,86 306,76 313,70M112,326C100,340 80,350 58,350M116,332C108,346 100,354 92,359M122,336C116,356 116,376 120,390M226,384c10,-3 20,-12 28,-22m42,22c10,-3 20,-12 28,-22m42,22c10,-3 20,-12 28,-22m42,22c10,-3 20,-12 28,-22"/>
+        <path style="stroke-width:10" d="M152,234h.01M186,177h.01M214,147h.01M236,156h.01M262,140h.01M288,122h.01M318,129h.01M338,107h.01M370,122h.01"/>
+        <path style="stroke-width:6.5" d="M168,208h.01M208,172h.01M240,132h.01M264,120h.01M312,112h.01M345,127h.01M366,101h.01M391,108h.01M392,126h.01M430,112h.01M432,130h.01"/>
+      </g>
+    </mask>
+  </defs>
+  <path class="screen-printing__cloth" d="M0,0H560V500H0Z"/>
+  <path class="screen-printing__weave" d="M0,0H560V500H0Z"/>
+  <g id="sp-print" class="screen-printing__print">
+    <g id="sp-1" class="screen-printing__pull screen-printing__pull--1">
+      <use href="#sp-wave" x="-6" y="-12"/>
+      <g mask="url(#sp-cut)"><path clip-path="url(#sp-clip)" d="M134,318C160,285 200,240 236,208C272,176 340,162 400,166V140C440,142 480,160 515,190L540,320H150Z"/></g>
+      <circle cx="458" cy="146" r="8.5" fill="none" stroke-width="5"/>
+      <path stroke-width="9" stroke-linecap="round" d="M141,346h.01M62,312h.01M524,334h.01M506,318h.01"/>
+      <text class="screen-printing__type" x="60" y="462" textLength="440" lengthAdjust="spacingAndGlyphs">COLD CREEK</text>
+    </g>
+    <g id="sp-2" class="screen-printing__pull screen-printing__pull--2">
+      <g mask="url(#sp-cut)">
+        <path clip-path="url(#sp-clip)" d="M20,420H140L132,321C150,285 178,225 218,188C262,148 340,138 400,140C440,142 480,160 515,190L540,20H20Z"/>
+        <g clip-path="url(#sp-clip)">
+          <use href="#sp-belly" class="screen-printing__hatch"/>
+          <use href="#sp-belly" class="screen-printing__hatch screen-printing__hatch--deep"/>
+        </g>
+        <use href="#sp-wave"/>
+      </g>
+    </g>
+    <g id="sp-3" class="screen-printing__pull screen-printing__pull--3">
+      <g mask="url(#sp-behind)">
+        <circle cx="300" cy="232" r="149"/>
+        <g class="screen-printing__dots">
+          <circle cx="300" cy="232" r="160" pathLength="72" stroke-width="10"/>
+          <circle cx="300" cy="232" r="173" pathLength="72" stroke-width="7.5"/>
+          <circle cx="300" cy="232" r="185" pathLength="72" stroke-width="4.5"/>
+        </g>
+      </g>
+      <path d="M138,312C152,285 178,225 218,188C262,148 340,138 394,140V166C340,162 272,176 236,208C200,240 160,285 138,312ZM415,152C430,150 441,158 440,168C438,182 426,187 416,181Z"/>
+    </g>
+  </g>
+</svg>
+<!-- use:end -->
+  <path class="strap" d="M140,40V0C140,-60 160,-110 190,-170M420,40V0C420,-60 400,-110 370,-170"/>
+  <path class="stitch" d="M4,22H118M162,22H398M442,22H556M127,-6V34H153V-6ZL153,34M153,-6L127,34M407,-6V34H433V-6ZL433,34M433,-6L407,34"/>
+</g>
+
+<!-- the pulls, one by one, then together -->
+<path class="shade" d="M0,626H1280V640H0Z"/>
+<path class="strip" d="M0,632H1280V800H0Z"/>
+<g class="screen-printing">
+  <g transform="translate(44 646)">
+    <rect class="screen-printing__cloth" width="176" height="140" rx="3"/>
+    <g class="screen-printing__print"><use href="#sp-1" transform="translate(1 -7) scale(.305)"/></g>
+    <text class="num" x="192" y="58">1</text><text class="name" x="192" y="90">Cream</text><text class="note" x="192" y="112">Base pull</text>
+  </g>
+  <g transform="translate(348 646)">
+    <rect class="screen-printing__cloth" width="176" height="140" rx="3"/>
+    <g class="screen-printing__print"><use href="#sp-2" transform="translate(1 -7) scale(.305)"/></g>
+    <text class="num" x="192" y="58">2</text><text class="name" x="192" y="90">Turquoise</text><text class="note" x="192" y="112">Second pull</text>
+  </g>
+  <g transform="translate(652 646)">
+    <rect class="screen-printing__cloth" width="176" height="140" rx="3"/>
+    <g class="screen-printing__print"><use href="#sp-3" transform="translate(1 -7) scale(.305)"/></g>
+    <text class="num" x="192" y="58">3</text><text class="name" x="192" y="90">Red</text><text class="note" x="192" y="112">Last pull</text>
+  </g>
+  <g transform="translate(956 646)">
+    <rect class="screen-printing__cloth" width="176" height="140" rx="3"/>
+    <use href="#sp-print" transform="translate(1 -7) scale(.305)"/>
+    <text class="num" x="192" y="58" textLength="100" lengthAdjust="spacingAndGlyphs">1+2+3</text><text class="name" x="192" y="90">In register</text><text class="note" x="192" y="112">Run of forty</text>
+  </g>
+</g>
+</svg>
+</body>
+</html>

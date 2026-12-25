@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One crossing to Tarn Skerry</title>
+<style id="scene">
+:root{--ink:#0a2833;--sea:#0f4152;--quay:#e3ecea;--foam:#eef6f4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.scene{display:block;width:100%;height:100vh;height:100dvh}
+.tall{display:none}
+.defs{position:absolute;width:0;height:0}
+text{fill:var(--ink);font-size:18px}
+.on{fill:var(--foam)}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
+
+/* the four answers, one colour each */
+.k>*{fill:var(--c)}
+.k>:nth-child(1){--c:#f0704a;--n:-1.5}
+.k>:nth-child(2){--c:#f2b02e;--n:-.5}
+.k>:nth-child(3){--c:#4db38e;--n:.5}
+.k>:nth-child(4){--c:#6aa6e8;--n:1.5}
+.ln>*{stroke:var(--c);stroke-width:6;fill:none}
+.lane{stroke:var(--foam);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gate{fill:#fff;stroke:var(--ink);stroke-width:4}
+.body{fill:#051b23}
+.glass{fill:#fff}
+.bay{opacity:.25}
+
+/* distances: wide runs left to right, tall runs top to bottom */
+.wide{--ax:440px;--ay:0px;--px:-580px;--py:0px}
+.tall{--ax:0px;--ay:225px;--px:0px;--py:-301px}
+.wide .go>*{--x:260px;--y:calc(var(--n)*87px)}
+.tall .go>*{--x:calc(var(--n)*72.2px);--y:147px}
+
+/* resting state, also used when motion is reduced */
+.ask{transform:translate(calc(var(--ax)*.5),calc(var(--ay)*.5))}
+.pack{transform:translate(calc(var(--px)*.5),calc(var(--py)*.5))}
+.piece>*{transform:translate(calc(var(--x)*.72),calc(var(--y)*.72))}
+.dot>*{fill:#fff;stroke:var(--ink);stroke-width:3;opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+.ask,.pack,.dot>*,.piece>*,.rows>*{animation:11s ease-in-out -7.3s infinite}
+.ask{animation-name:ask}
+.pack{animation-name:pack}
+.dot>*{animation-name:dot}
+.piece>*{animation-name:piece;animation-delay:calc(-7.3s + var(--n)*.25s)}
+.rows>*{animation-name:rows}
+}
+@keyframes ask{0%{transform:none}18%,100%{transform:translate(var(--ax),var(--ay))}}
+@keyframes dot{
+0%,18%{transform:none;opacity:0}19%{opacity:1}
+30%{transform:translate(var(--x),var(--y));opacity:1}
+31%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes piece{
+0%,34%{transform:translate(var(--x),var(--y));opacity:0}36%{opacity:1}
+46%,60%{transform:none;opacity:1}
+60.1%,100%{transform:none;opacity:0}}
+@keyframes pack{
+0%,55%{transform:none;opacity:0}56%{opacity:1}
+64%{transform:none;opacity:1}
+86%{transform:translate(var(--px),var(--py));opacity:1}
+87%,100%{transform:translate(var(--px),var(--py));opacity:0}}
+@keyframes rows{0%{fill-opacity:1}4%,83%{fill-opacity:.3}88%,100%{fill-opacity:1}}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+.wide{display:none}
+.tall{display:block}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="pk">
+<rect x="-58" y="-77" width="116" height="154" rx="6" fill="#fff" stroke="#0a2833" stroke-width="3"/>
+<g class="k">
+<rect x="-50" y="-64.5" width="100" height="30"/>
+<rect x="-50" y="-31.5" width="100" height="30"/>
+<rect x="-50" y="1.5" width="100" height="30"/>
+<rect x="-50" y="34.5" width="100" height="30"/>
+</g>
+</g>
+<g id="env" stroke="#0a2833" stroke-width="3" stroke-linejoin="round">
+<rect x="-23" y="-15" width="46" height="30" rx="3" fill="#fff"/>
+<path d="M-22-14 0 4 22-14" fill="none"/>
+</g>
+<path id="fl" d="M0-50H210L186 0 210 50H0Z"/>
+<path id="fs" d="M-42 0H42V86L0 72-42 86Z"/>
+<pattern id="wv" width="96" height="36" patternUnits="userSpaceOnUse">
+<path d="M8 12q10-9 20 0t20 0M56 30q10-9 20 0t20 0" fill="none" stroke="#eef6f4" stroke-opacity=".2" stroke-width="2.5"/>
+</pattern>
+</defs>
+</svg>
+
+<svg class="scene wide" viewBox="0 0 1280 800" role="img" aria-label="A phone sends one request over a slow mobile network. A gateway calls four services, joins their four answers and sends back one reply.">
+<rect x="-3000" y="720" width="3760" height="3000" fill="url(#wv)"/>
+<rect x="760" y="-3000" width="5000" height="7000" fill="#e3ecea"/>
+
+<text class="on b" x="318" y="160" font-size="120" style="font-size:120px">1</text>
+<text class="on b" x="392" y="124" style="font-size:28px">slow crossing</text>
+<text class="on" x="392" y="154">mobile network, 300 ms</text>
+<text class="b" x="882" y="160" style="font-size:120px">4</text>
+<text class="b" x="968" y="124" style="font-size:28px">quick calls</text>
+<text x="968" y="154">same data centre, 5 ms</text>
+
+<path class="lane" d="M280 340H662M650 330l12 10-12 10"/>
+<text class="on code m" x="480" y="310">GET /trip/tarn-skerry</text>
+<g class="k ln">
+<path d="M280 438H680"/><path d="M280 446H680"/><path d="M280 454H680"/><path d="M280 462H680"/>
+</g>
+<text class="on m" x="480" y="564">one reply, four answers</text>
+<g class="k ln">
+<path d="M760 400.5 1024 270"/><path d="M760 433.5 1024 390"/><path d="M760 466.5 1024 510"/><path d="M760 499.5 1024 630"/>
+</g>
+
+<g class="ask"><use href="#env" x="260" y="340"/></g>
+<g class="k go dot">
+<circle cx="760" cy="400.5" r="10"/><circle cx="760" cy="433.5" r="10"/><circle cx="760" cy="466.5" r="10"/><circle cx="760" cy="499.5" r="10"/>
+</g>
+
+<rect class="gate" x="670" y="230" width="180" height="440" rx="4"/>
+<text class="b m" x="760" y="282" style="font-size:28px">Gateway</text>
+<text class="m" x="760" y="622">joins 4 into 1</text>
+<use class="bay" href="#pk" x="760" y="450"/>
+<g class="k go piece">
+<rect x="710" y="385.5" width="100" height="30"/><rect x="710" y="418.5" width="100" height="30"/><rect x="710" y="451.5" width="100" height="30"/><rect x="710" y="484.5" width="100" height="30"/>
+</g>
+<g class="pack"><use href="#pk" x="760" y="450"/></g>
+
+<g class="k">
+<use href="#fl" x="1020" y="270"/><use href="#fl" x="1020" y="390"/><use href="#fl" x="1020" y="510"/><use href="#fl" x="1020" y="630"/>
+</g>
+<text x="1044" y="257">Timetable</text><text class="b" x="1044" y="295" style="font-size:32px">09:40</text>
+<text x="1044" y="377">Seats</text><text class="b" x="1044" y="415" style="font-size:32px">12 left</text>
+<text x="1044" y="497">Weather</text><text class="b" x="1044" y="535" style="font-size:32px">Calm</text>
+<text x="1044" y="617">Fares</text><text class="b" x="1044" y="655" style="font-size:32px">€18</text>
+
+<rect class="body" x="70" y="230" width="220" height="440" rx="28"/>
+<rect class="glass" x="81" y="241" width="198" height="418" rx="18"/>
+<text class="b" x="96" y="290" style="font-size:25px">Tarn Skerry</text>
+<g class="k rows">
+<rect x="94" y="316" width="172" height="74" rx="4"/><rect x="94" y="396" width="172" height="74" rx="4"/><rect x="94" y="476" width="172" height="74" rx="4"/><rect x="94" y="556" width="172" height="74" rx="4"/>
+</g>
+<text x="108" y="342">Departs</text><text class="b" x="108" y="374" style="font-size:27px">09:40</text>
+<text x="108" y="422">Seats</text><text class="b" x="108" y="454" style="font-size:27px">12 left</text>
+<text x="108" y="502">Sea</text><text class="b" x="108" y="534" style="font-size:27px">Calm</text>
+<text x="108" y="582">Fare</text><text class="b" x="108" y="614" style="font-size:27px">€18</text>
+</svg>
+
+<svg class="scene tall" viewBox="0 0 390 800" role="img" aria-label="A phone sends one request over a slow mobile network. A gateway calls four services, joins their four answers and sends back one reply.">
+<rect x="-3000" y="501" width="7000" height="5000" fill="#e3ecea"/>
+
+<path class="lane" d="M125 245V430M116 420l9 10 9-10"/>
+<text class="on code e" x="108" y="348" style="font-size:15px">GET /trip</text>
+<g class="k ln">
+<path d="M183 245V440"/><path d="M191 245V440"/><path d="M199 245V440"/><path d="M207 245V440"/>
+</g>
+<text class="on b" x="254" y="352" style="font-size:104px">1</text>
+<text class="on b" x="258" y="380">slow crossing</text>
+<text class="on" x="258" y="403" style="font-size:15px">mobile, 300 ms</text>
+<g class="k ln">
+<path d="M164.3 501 56 652"/><path d="M184.8 501 148.7 652"/><path d="M205.2 501 241.3 652"/><path d="M225.7 501 334 652"/>
+</g>
+
+<g class="ask"><use href="#env" transform="translate(125 235) scale(.62)"/></g>
+<g class="k go dot">
+<circle cx="164.3" cy="501" r="7"/><circle cx="184.8" cy="501" r="7"/><circle cx="205.2" cy="501" r="7"/><circle cx="225.7" cy="501" r="7"/>
+</g>
+
+<rect class="gate" x="20" y="436" width="350" height="130" rx="4"/>
+<text class="b m" x="83" y="507">Gateway</text>
+<text class="m" x="308" y="506" style="font-size:15px">joins 4 into 1</text>
+<use class="bay" href="#pk" transform="translate(195 501) rotate(-90) scale(.62)"/>
+<g class="k go piece">
+<rect x="155" y="470" width="18.6" height="62"/><rect x="175.5" y="470" width="18.6" height="62"/><rect x="195.9" y="470" width="18.6" height="62"/><rect x="216.4" y="470" width="18.6" height="62"/>
+</g>
+<g class="pack"><use href="#pk" transform="translate(195 501) rotate(-90) scale(.62)"/></g>
+
+<g class="k">
+<use href="#fs" x="56" y="648"/><use href="#fs" x="148.7" y="648"/><use href="#fs" x="241.3" y="648"/><use href="#fs" x="334" y="648"/>
+</g>
+<g class="m" style="--s:15px">
+<text x="56" y="673" style="font-size:15px">Timetable</text><text class="b" x="56" y="700" style="font-size:20px">09:40</text>
+<text x="148.7" y="673" style="font-size:15px">Seats</text><text class="b" x="148.7" y="700" style="font-size:20px">12 left</text>
+<text x="241.3" y="673" style="font-size:15px">Weather</text><text class="b" x="241.3" y="700" style="font-size:20px">Calm</text>
+<text x="334" y="673" style="font-size:15px">Fares</text><text class="b" x="334" y="700" style="font-size:20px">€18</text>
+</g>
+<text class="b" x="84" y="784" style="font-size:46px">4</text>
+<text x="120" y="778"><tspan class="b">quick calls</tspan>, 5 ms each</text>
+
+<rect class="body" x="107" y="18" width="176" height="232" rx="20"/>
+<rect class="glass" x="115" y="26" width="160" height="216" rx="13"/>
+<text class="b" x="125" y="53">Tarn Skerry</text>
+<g class="k rows">
+<rect x="123" y="64" width="144" height="38" rx="3"/><rect x="123" y="107" width="144" height="38" rx="3"/><rect x="123" y="150" width="144" height="38" rx="3"/><rect x="123" y="193" width="144" height="38" rx="3"/>
+</g>
+<text x="131" y="88" style="font-size:15px">Departs</text><text class="b e" x="259" y="89" style="font-size:17px">09:40</text>
+<text x="131" y="131" style="font-size:15px">Seats</text><text class="b e" x="259" y="132" style="font-size:17px">12 left</text>
+<text x="131" y="174" style="font-size:15px">Sea</text><text class="b e" x="259" y="175" style="font-size:17px">Calm</text>
+<text x="131" y="217" style="font-size:15px">Fare</text><text class="b e" x="259" y="218" style="font-size:17px">€18</text>
+</svg>
+</body>
+</html>

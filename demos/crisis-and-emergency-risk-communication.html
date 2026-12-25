@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eastbank Water: the morning the taps ran brown</title>
+<style id="scene">
+:root{--ink:#0b2f3a;--teal:#0d5063;--rust:#b0461b;--rust2:#a03d15;--bg:#bfd8dd;--paper:#fbfdfd;--gap:14px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font:500 15px/1.3 "Avenir Next",Avenir,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) 100px minmax(0,2.75fr) repeat(3,minmax(0,1fr));gap:var(--gap);min-height:100vh;padding:22px 32px 26px}
+.c{position:relative;display:flex;flex-direction:column}
+.h{height:72px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.2;margin-bottom:38px}
+.h time{font-size:25px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* the line of time: dashed before, rust while the cause is unknown, teal after */
+.c::before{content:"";position:absolute;top:84px;left:0;width:calc(100% + var(--gap));height:10px;
+background:linear-gradient(135deg,var(--rust) 25%,#dc8a5f 25% 50%,var(--rust) 50% 75%,#dc8a5f 75%) 0 0/14px 14px;animation:drift 2.4s linear infinite}
+.c::after{content:"";position:absolute;top:78px;left:0;width:22px;height:22px;border-radius:50%;background:var(--paper);border:5px solid var(--ink)}
+.plan::before{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 15px);height:4px;top:87px;animation:none}
+.end::before{background:var(--teal);width:calc(100% + 32px);animation:none}
+.tap::after{background:var(--rust)}
+.end::after{background:var(--teal);border-color:var(--paper)}
+
+/* sheets */
+.s{flex:1;display:flex;flex-direction:column;background:var(--paper);box-shadow:0 2px 0 #0b2f3a40}
+.s>*{padding:10px 11px}
+.s b{display:block;font-size:13px;font-weight:700;line-height:1.25;margin-bottom:3px}
+.s h2{font-size:18px;line-height:1.1;font-weight:700;letter-spacing:-.01em;min-height:40px}
+.k{background:var(--teal);color:#fff;flex:var(--k,1) 0 auto}
+.u{background:repeating-linear-gradient(135deg,var(--rust) 0 9px,var(--rust2) 9px 18px);color:#fff;flex:var(--u,1) 0 auto}
+.k p+p,.u p+p{margin-top:8px}
+.f{font-size:14px;min-height:78px}
+.s .n{font-weight:700;font-size:14px;padding-top:0}
+.x2 .k{flex:0 0 212px}.x2 .u{flex:1 0 auto}
+.x3 .k{flex:0 0 288px}.x3 .u{flex:1 0 auto}
+.end .k{flex:1 0 auto}.end .u{flex:0 0 auto}
+
+/* the first notice */
+.one .h time{font-size:46px;line-height:.95;letter-spacing:-.03em}
+.one .h{font-size:16px;font-weight:600}
+.one .s{box-shadow:0 14px 34px -12px #0b2f3a99,0 2px 0 #0b2f3a40}
+.one .s>*{padding:13px 22px}
+.one .s .top{padding-top:18px}
+.top small{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:9px}
+h1{font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:700;margin-bottom:10px}
+.one .s b{font-size:16px}
+.one .k{flex:0 0 auto;font-size:20px;line-height:1.2}
+.one .u{flex:1 0 auto;font-size:18px;display:flex;flex-direction:column;justify-content:center}
+.one .u strong{font-size:37px;line-height:1.02;letter-spacing:-.025em;font-weight:700;margin:2px 0 7px}
+.one .f{font-size:16px;min-height:0}
+.one .s .n{font-size:15px;padding-top:0;padding-bottom:16px}
+
+/* the plan, written in March */
+.plan .s{background:#dcebee;border:2px solid var(--ink);box-shadow:5px 5px 0 -1px #dcebee,5px 5px 0 1px var(--ink);margin-right:8px}
+.plan h2{min-height:0;padding-bottom:4px}
+.plan .d{padding-top:5px;padding-bottom:5px}
+.g{flex:1;margin:8px 11px 0;border:2px dashed var(--teal);color:var(--teal);min-height:64px}
+.g:nth-last-child(2){border-color:var(--rust2);color:var(--rust2)}
+.g:last-child{border-color:var(--ink);color:var(--ink);margin-bottom:12px}
+
+/* the incident */
+.tap svg{display:block;width:100px;flex:none}
+.w{flex:1;width:18px;margin-left:54px;background:repeating-linear-gradient(180deg,var(--rust) 0 34px,#c76536 34px 48px) 0 0/18px 48px;animation:fall 1.8s linear infinite}
+
+/* each notice goes out in turn */
+.one .s,.x .s{animation:lift 14s ease-in-out infinite}
+.one::after,.x::after{animation:ring 14s ease-out infinite}
+.x2 .s,.x2::after{animation-delay:3.5s}
+.x3 .s,.x3::after{animation-delay:7s}
+.end .s,.end::after{animation-delay:10.5s}
+@keyframes drift{to{background-position:14px 0}}
+@keyframes fall{to{background-position:0 48px}}
+@keyframes lift{0%,17%,to{transform:none}5%,11%{transform:translateY(-7px)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #0b2f3a99}14%,to{box-shadow:0 0 0 15px #0b2f3a00}}
+
+@media(max-width:1099px){
+main{display:block;max-width:620px;margin:auto;padding:20px 16px 28px;min-height:0}
+.c{padding:0 0 28px 36px}
+.h,.one .h{height:auto;margin-bottom:10px;font-size:15px}
+.c::before,.end::before{top:8px;left:6px;width:10px;height:100%}
+.c::after{top:3px}
+.plan::before{left:9px;width:4px;height:100%;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 15px)}
+.end::before{height:calc(100% - 8px)}
+.one::after{top:12px}
+.plan .s{flex-flow:row wrap}
+.plan h2{width:100%}
+.plan .d{flex:1 0 42%;padding-right:4px}
+.g{flex:1 0 26%;min-height:50px;margin:6px 0 12px 8px;padding:6px 7px!important}
+.g:last-child{margin-right:8px}
+.w,.glass{display:none!important}
+.tap{min-height:112px}
+.tap svg{position:absolute;right:4px;top:0}
+.s h2{min-height:0;font-size:21px}
+.x2 .k{flex-basis:104px}.x2 .u{flex-basis:104px}
+.x3 .k{flex-basis:136px}.x3 .u{flex-basis:72px}
+.end .k{flex-basis:152px}
+.x .s>*{padding-left:16px;padding-right:16px}
+.f{min-height:0}
+.one .s>*{padding-left:17px;padding-right:17px}
+h1{font-size:36px}.one .u strong{font-size:33px}
+.one .u{padding-top:20px;padding-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="c plan">
+<div class="h"><time>March</time>Plan agreed</div>
+<div class="s">
+<h2>If the water goes wrong</h2>
+<div class="d"><b>Who speaks</b>Ines Marrow</div>
+<div class="d"><b>First notice</b>In 30 minutes</div>
+<div class="d"><b>Where</b>Texts, radio, door cards</div>
+<div class="g"><b>Known</b></div>
+<div class="g"><b>Not known</b></div>
+<div class="g"><b>Finding out</b></div>
+</div>
+</section>
+
+<section class="c tap">
+<div class="h"><time>06:15</time>Taps run brown</div>
+<svg viewBox="0 0 100 90" height="90" role="img" aria-label="A tap running brown water">
+<path fill="#b0461b" d="M54 80h18v10H54z"/>
+<path fill="#0b2f3a" d="M0 36H50Q76 36 76 62V78H50V62H0ZM26 16h10v22H26z"/>
+<rect x="10" y="7" width="42" height="11" rx="5.5" fill="#0b2f3a"/>
+<rect x="46" y="75" width="34" height="9" rx="2" fill="#0b2f3a"/>
+</svg>
+<div class="w"></div>
+<svg class="glass" viewBox="0 0 100 84" height="84" aria-hidden="true">
+<path fill="#fbfdfd" opacity=".6" d="M32 4h62l-6 76H38z"/>
+<path fill="#b0461b" d="M54 0h18v34H54zM34.200 32h57.600L88 80H38z"/>
+<path fill="none" stroke="#0b2f3a" stroke-width="4" stroke-linejoin="round" d="M32 4l6 76h50l6-76"/>
+</svg>
+</section>
+
+<section class="c one">
+<div class="h"><time>06:40</time>First notice, 8 hours before the cause</div>
+<div class="s">
+<div class="top"><small><span>Eastbank Water</span><span>Notice 1</span></small>
+<h1>Don’t drink the tap water.</h1>
+<p>No tea, no baby formula: a hard start to the day. Free bottles at Mill Street School from 07:00.</p></div>
+<div class="k"><b>Known</b><p>Brown water in 340 homes since 06:15.</p></div>
+<div class="u"><b>Not known</b><strong>We don’t know the cause yet.</strong><p>Or whether it is harmful.</p></div>
+<div class="f"><b>Finding out</b>The lab is testing six streets. Crews are opening the Mill Street main.</div>
+<div class="n">Next notice 09:00, even with nothing new.</div>
+</div>
+</section>
+
+<section class="c x x2">
+<div class="h"><time>09:00</time>Update</div>
+<div class="s">
+<h2>Still don’t drink it.</h2>
+<div class="k"><b>Known</b><p>No bacteria in the first samples.</p><p>410 homes now.</p></div>
+<div class="u"><b>Not known</b><p>The cause.</p><p>When it will clear.</p></div>
+<div class="f"><b>Finding out</b>Flushing the main.</div>
+<div class="n">Next: 12:00</div>
+</div>
+</section>
+
+<section class="c x x3">
+<div class="h"><time>12:00</time>Update</div>
+<div class="s">
+<h2>Don’t drink it yet.</h2>
+<div class="k"><b>Known</b><p>The brown is rust.</p><p>No bacteria in any sample.</p><p>No new homes.</p></div>
+<div class="u"><b>Not known</b><p>Where the rust gets in.</p></div>
+<div class="f"><b>Finding out</b>Camera inside the main.</div>
+<div class="n">Next: 15:00</div>
+</div>
+</section>
+
+<section class="c x end">
+<div class="h"><time>15:00</time>Cause found</div>
+<div class="s">
+<h2>Safe to drink again.</h2>
+<div class="k"><b>Known</b><p>A valve cracked on Mill Street.</p><p>Replaced at 13:20.</p><p>All six streets test clean.</p></div>
+<div class="u"><b>Not known</b><p>Why it cracked.</p></div>
+<div class="f"><b>Finding out</b>Valve is at the lab.</div>
+<div class="n">Next: Friday</div>
+</div>
+</section>
+</main>
+</body>
+</html>

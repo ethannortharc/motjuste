@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern Point Ferries: who may sell tickets right now</title>
+<style id="scene">
+:root{--sea:#cfe1dc;--ink:#12303a;--sun:#f4bc35;--paper:#fbfdf8;--red:#bf331b;--ok:#0b6e5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sea);overflow-x:hidden}
+svg{display:block;width:100%;height:100vh;overflow:visible;fill:none;font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif}
+.d{display:none;min-height:560px;font-size:21px}
+.m{min-height:720px;font-size:15px}
+text{fill:var(--ink);font-weight:500}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.d .b{font-size:26px;font-weight:700}
+.m .b{font-size:17px;font-weight:700}
+.d .n{font-size:40px}
+.m .n{font-size:25px}
+.d .x{font-size:60px}
+.m .x{font-size:28px}
+.n,.x,.k{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.n,.x{font-weight:700}
+.n{fill:var(--ok)}
+.x,.r{fill:var(--red)}
+.d .k{font-size:18px}
+.w,.w text{fill:#fff}
+.ink{fill:var(--ink)}
+.paper{fill:var(--paper)}
+.road{stroke:var(--sun)}
+.go{stroke:var(--ink);stroke-dasharray:18 26;stroke-dashoffset:44;animation:go 1.8s linear infinite}
+.m .go{stroke-dasharray:12 18;stroke-dashoffset:30;animation-name:go2}
+.ghost{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 7;opacity:.6}
+.bars{stroke:var(--ok);stroke-width:36;stroke-dasharray:16 8}
+.mbars{stroke:var(--ok);stroke-width:30;stroke-dasharray:8 6}
+.pale{stroke:#fff;opacity:.6}
+.miss{stroke:#fff;stroke-width:5}
+.m .miss{stroke-width:3}
+.wire{stroke:var(--ink);stroke-width:2.5}
+.dot{stroke:var(--c);stroke-width:20;stroke-linecap:round;stroke-dasharray:0 200;stroke-dashoffset:150;animation:ask 5s ease-in-out infinite}
+.m .dot{stroke-width:15}
+.verdict{stroke:var(--ink);stroke-width:4;stroke-dasharray:12 8;animation:tell 1.4s linear infinite}
+.m .verdict{stroke-width:3}
+.tip{stroke:var(--ink);stroke-width:4}
+.ring{stroke:var(--ink);stroke-width:12;stroke-dasharray:100 100;stroke-dashoffset:35;animation:ring 5s linear infinite}
+.track{stroke:#a9c4bd;stroke-width:12;fill:var(--paper)}
+.m .ring,.m .track{stroke-width:9}
+@keyframes go{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+@keyframes go2{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes tell{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes ask{
+0%{stroke-dashoffset:200;stroke:var(--ink);opacity:1}
+36%{stroke-dashoffset:100;stroke:var(--ink)}
+44%{stroke-dashoffset:100;stroke:var(--c)}
+84%{stroke-dashoffset:200;stroke:var(--c);opacity:1}
+90%,100%{stroke-dashoffset:200;stroke:var(--c);opacity:0}}
+@media(min-width:900px){.d{display:block}.m{display:none}}
+@media(prefers-reduced-motion:reduce){.go,.dot,.verdict,.ring{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A checker asks three ticket servers for their status every five seconds. Servers 1 and 3 answer 200 and receive passengers. Server 2 answers 503 for the third time, so the load balancer sends it no traffic.">
+<defs>
+<path id="t" d="M0 0H300V62a18 18 0 0 0 0 36V160H0V98a18 18 0 0 0 0-36Z"/>
+<g id="h"><use href="#t" class="paper"/><path class="bars" d="M34 84h232"/><text x="34" y="137">in rotation</text></g>
+<path id="a1" d="M334 325C450 325 440 150 560 150h20"/>
+<path id="a3" d="M334 425C450 425 440 600 560 600h20"/>
+<path id="p1" pathLength="100" d="M1110 268C1110 180 1050 150 860 150"/>
+<path id="p2" pathLength="100" d="M1003 375H860"/>
+<path id="p3" pathLength="100" d="M1110 482C1110 570 1050 600 860 600"/>
+</defs>
+<path class="road" stroke-width="80" d="M-2000 375H292"/>
+<g class="road" stroke-width="40"><use href="#a1"/><use href="#a3"/></g>
+<g class="go" stroke-width="11"><path d="M-2000 356H290M-2000 394H290"/><use href="#a1"/><use href="#a3"/></g>
+<path class="ghost" d="M352 357H560M352 393H560"/>
+<text class="c" x="456" y="382">no traffic</text>
+<path class="ink" d="M290 285h44v180h-44z"/>
+<path fill="#bf331b" d="M334 351h13v48h-13z"/>
+<text class="b e" x="334" y="264">Load balancer</text>
+<text x="40" y="452">Passengers buying</text>
+<text x="40" y="480">ferry tickets</text>
+
+<g class="wire"><use href="#p1"/><use href="#p2"/><use href="#p3"/></g>
+<g transform="translate(560 70)"><use href="#h"/><text class="b" x="34" y="46">tickets-1</text></g>
+<g transform="translate(560 520)"><use href="#h"/><text class="b" x="34" y="46">tickets-3</text></g>
+<g transform="translate(560 295)" class="w"><use href="#t" class="r"/><path class="bars pale" d="M34 84h160"/><path class="miss" d="M202 76l16 16m0-16l-16 16M226 76l16 16m0-16l-16 16M250 76l16 16m0-16l-16 16"/><text class="b" x="34" y="46">tickets-2</text><text x="34" y="137">out after 3 misses</text></g>
+
+<text class="n" x="884" y="130">200 OK</text>
+<text class="x" x="882" y="353">503</text>
+<text class="n" x="884" y="580">200 OK</text>
+<text class="k c" x="936" y="409">GET /healthz</text>
+
+<circle class="track" cx="1110" cy="375" r="94"/>
+<circle class="ring" pathLength="100" cx="1110" cy="375" r="94" transform="rotate(-90 1110 375)"/>
+<text class="b c" x="1110" y="372">Checker</text>
+<text class="c" x="1110" y="402">every 5 s</text>
+<use href="#p1" class="dot" style="--c:#0b6e5b"/>
+<use href="#p2" class="dot" style="--c:#bf331b"/>
+<use href="#p3" class="dot" style="--c:#0b6e5b"/>
+
+<path class="verdict" d="M1212 375h14a20 20 0 0 1 20 20V720a20 20 0 0 1-20 20H332a20 20 0 0 1-20-20V478"/>
+<path class="tip" d="M300 490l12-14 12 14"/>
+<text class="b c r" x="710" y="724">skip tickets-2, use 1 and 3</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="A checker asks three ticket servers for their status every five seconds. Servers 1 and 3 answer 200 and receive passengers. Server 2 answers 503, so the load balancer skips it.">
+<defs>
+<path id="mt" d="M0 0H39a14 14 0 0 0 28 0H106V190H67a14 14 0 0 0-28 0H0Z"/>
+<g id="mh"><use href="#mt" class="paper"/><path class="mbars" d="M14 80h78"/><text class="c" x="53" y="124">in</text><text class="c" x="53" y="143">rotation</text></g>
+<path id="b1" d="M128 146C128 215 66 200 66 280v16"/>
+<path id="b3" d="M238 146C238 215 300 200 300 280v16"/>
+<path id="q1" pathLength="100" d="M103 640C72 640 66 610 66 470"/>
+<path id="q2" pathLength="100" d="M183 560V470"/>
+<path id="q3" pathLength="100" d="M263 640C294 640 300 610 300 470"/>
+</defs>
+<path class="road" stroke-width="56" d="M183-2000V114"/>
+<g class="road" stroke-width="28"><use href="#b1"/><use href="#b3"/></g>
+<g class="go" stroke-width="8"><path d="M170-2000V112M196-2000V112"/><use href="#b1"/><use href="#b3"/></g>
+<path class="ghost" d="M171 160V202M195 160V202M171 234V278M195 234V278"/>
+<text class="c" x="183" y="223">no traffic</text>
+<path class="ink" d="M93 112h180v34H93z"/>
+<path fill="#bf331b" d="M167 146h32v9h-32z"/>
+<text class="b c w" x="183" y="135">Load balancer</text>
+<text x="14" y="36">Passengers</text>
+<text x="14" y="56">buying ferry</text>
+<text x="14" y="76">tickets</text>
+
+<g class="wire"><use href="#q1"/><use href="#q2"/><use href="#q3"/></g>
+<g transform="translate(13 280)"><use href="#mh"/><text class="b c" x="53" y="46">tickets-1</text></g>
+<g transform="translate(247 280)"><use href="#mh"/><text class="b c" x="53" y="46">tickets-3</text></g>
+<g transform="translate(130 280)" class="w"><use href="#mt" class="r"/><path class="mbars pale" d="M14 80h36"/><path class="miss" d="M56 76l8 8m0-8l-8 8M70 76l8 8m0-8l-8 8M84 76l8 8m0-8l-8 8"/><text class="b c" x="53" y="46">tickets-2</text><text class="c" x="53" y="124">out after</text><text class="c" x="53" y="143">3 misses</text></g>
+
+<text class="n" x="77" y="506">200</text>
+<text class="x" x="194" y="506">503</text>
+<text class="n" x="311" y="506">200</text>
+<text class="k" x="195" y="530">GET</text>
+<text class="k" x="195" y="548">/healthz</text>
+
+<circle class="track" cx="183" cy="640" r="70"/>
+<circle class="ring" pathLength="100" cx="183" cy="640" r="70" transform="rotate(-90 183 640)"/>
+<text class="b c" x="183" y="638">Checker</text>
+<text class="c" x="183" y="660">every 5 s</text>
+<use href="#q1" class="dot" style="--c:#0b6e5b"/>
+<use href="#q2" class="dot" style="--c:#bf331b"/>
+<use href="#q3" class="dot" style="--c:#0b6e5b"/>
+
+<path class="verdict" d="M183 718V758a16 16 0 0 0 16 16H356a16 16 0 0 0 16-16V145a16 16 0 0 0-16-16H282"/>
+<path class="tip" d="M290 120l-10 9 10 9"/>
+<text class="b c r" x="284" y="739">skip tickets-2,</text>
+<text class="b c r" x="284" y="760">use 1 and 3</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Keeper of Varn Saddle</title>
+<style id="core">
+.e-ink-paper {
+  --paper: #e8e6dd;      /* matte off-white, never #fff */
+  --ink: #1a1a18;        /* near-black for text, lines and art */
+  --size: 1.25rem;       /* reading size */
+  --leading: 1.6;        /* line height */
+  --measure: 38rem;      /* longest line of text */
+  --pages: 3;            /* number of pages in the progress line */
+  --dot: 2px;            /* size of one dither dot, keep it whole */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); /* paper tooth */
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto 1fr auto / repeat(var(--pages), minmax(0, 1fr));
+  row-gap: 24px;
+  padding: 32px 64px 24px;
+  color: var(--ink);
+  background: var(--paper);
+  font: var(--size)/var(--leading) Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+}
+.e-ink-paper::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
+/* the panel redraws at once: nothing fades, slides, glows or lifts */
+.e-ink-paper, .e-ink-paper * { transition: none; animation: none; box-shadow: none; text-shadow: none; }
+.e-ink-paper ::selection { color: var(--paper); background: var(--ink); }
+.e-ink-paper :is(h2, p, figure) { margin: 0; }
+.e-ink-paper__title { grid-column: 1 / -1; font-size: 1rem; line-height: 24px; font-style: italic; text-align: center; }
+
+/* a page shows only while the radio in front of it is checked */
+.e-ink-paper__page { display: none; grid-area: 2 / 1 / 3 / -1; grid-template: 1fr auto / minmax(0, var(--measure)); justify-content: center; gap: 24px 72px; }
+.e-ink-paper__turn:checked + .e-ink-paper__page { display: grid; }
+.e-ink-paper__page--plate { grid-template-columns: auto minmax(0, var(--measure)); }
+.e-ink-paper__text { text-wrap: pretty; }
+.e-ink-paper__text h2 { margin-bottom: 24px; font-size: 2.4em; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
+.e-ink-paper__text p + p { text-indent: 1.4em; }
+.e-ink-paper__text h2 + p::first-letter { float: left; padding: .05em .08em 0 0; font-size: 5.4em; line-height: .74; }
+.e-ink-paper__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 1rem; line-height: 28px; }
+.e-ink-paper__foot label { padding: 0 6px; margin-right: -6px; text-decoration: underline 1px; text-underline-offset: 4px; cursor: pointer; }
+.e-ink-paper__foot label:hover { color: var(--paper); background: var(--ink); }
+
+/* the radios themselves are the progress line */
+.e-ink-paper__turn { appearance: none; -webkit-appearance: none; box-sizing: border-box; grid-row: 3; width: 100%; height: 24px; margin: 0; border: 0 solid var(--ink); border-top-width: 1px; border-radius: 0; background: none; cursor: pointer; }
+.e-ink-paper__turn:hover { border-top-width: 3px; }
+.e-ink-paper__turn:checked { border-top-width: 5px; }
+.e-ink-paper__turn:has(~ .e-ink-paper__turn:checked) { border-top-width: 5px; }
+.e-ink-paper__turn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* one-bit picture, 240 x 280 dots: ink is the fill, paper is currentColor */
+.e-ink-paper__plate { display: grid; justify-content: center; width: calc(240 * var(--dot)); max-width: 100%; height: calc(280 * var(--dot)); overflow: hidden; outline: 2px solid var(--ink); }
+.e-ink-paper__plate svg { display: block; width: calc(240 * var(--dot)); height: calc(280 * var(--dot)); fill: var(--ink); color: var(--paper); shape-rendering: crispEdges; }
+
+@media (max-width: 1080px) {
+  .e-ink-paper { --size: 1.0625rem; --leading: 1.55; row-gap: 16px; padding: 20px 24px 8px; }
+  .e-ink-paper__title, .e-ink-paper__foot { font-size: .875rem; }
+  .e-ink-paper__page { row-gap: 16px; }
+  .e-ink-paper__page--plate { grid-template: auto 1fr auto / minmax(0, var(--measure)); }
+  .e-ink-paper__plate { width: 100%; height: calc(86 * var(--dot)); }
+  .e-ink-paper__plate svg { margin-top: calc(-168 * var(--dot)); }
+  .e-ink-paper__text h2 { margin-bottom: 12px; font-size: 1.9em; }
+}
+</style>
+<style id="scene">
+html { background: #e8e6dd; }
+body { margin: 0; }
+.e-ink-paper { min-height: 100vh; min-height: 100dvh; }
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="e-ink-paper">
+  <header class="e-ink-paper__title">Chapter four of The Keeper of Varn Saddle</header>
+
+  <input class="e-ink-paper__turn" type="radio" name="page" id="page-41" aria-label="Page 41" checked>
+  <article class="e-ink-paper__page e-ink-paper__page--plate">
+    <figure class="e-ink-paper__plate">
+      <svg viewBox="0 0 240 280" role="img" aria-label="Woodcut of a snowbound mountain hut with a letter on its signpost">
+        <defs>
+          <pattern id="ink-1" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 0h4v4H0z"/><path d="M0 0h1v1H0zM2 2h1v1H2z"/></pattern>
+          <pattern id="ink-2" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 0h2v2H0z"/><path d="M0 0h1v1H0z"/></pattern>
+          <pattern id="ink-3" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 0h2v2H0z"/><path d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern>
+          <pattern id="ink-4" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M0 0h2v2H0z"/><path d="M0 0h2v2H1V1H0z"/></pattern>
+          <pattern id="ink-5" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v4H0z"/><path fill="currentColor" d="M2 1h1v1H2zM0 3h1v1H0z"/></pattern>
+          <pattern id="ink-logs" width="6" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h6v5H0z"/><path fill="currentColor" d="M0 4h6v1H0z"/></pattern>
+          <g id="ink-pine"><path d="M0-40 5-28H3L9-17H5L12-4H2V0H-2V-4H-12L-5-17H-9L-3-28H-5z"/><path fill="currentColor" d="M-1-37-4-29-1-31zM-3-27-8-18-2-21zM-5-16-11-5-2-9z"/></g>
+        </defs>
+        <path fill="currentColor" d="M0 0h240v280H0z"/>
+        <path fill="url(#ink-5)" d="M0 0h240v34H0z"/>
+        <path fill="url(#ink-4)" d="M0 34h240v30H0z"/>
+        <path fill="url(#ink-3)" d="M0 64h240v30H0z"/>
+        <path fill="url(#ink-2)" d="M0 94h240v30H0z"/>
+        <path fill="url(#ink-1)" d="M0 124h240v40H0z"/>
+        <path fill="currentColor" d="M18 14h3v3h-3zM94 22h3v3h-3zM150 12h3v3h-3zM186 34h3v3h-3zM216 18h3v3h-3zM168 56h3v3h-3zM22 72h3v3h-3zM214 62h3v3h-3z"/>
+        <circle cx="58" cy="50" r="18" fill="currentColor"/>
+        <path fill="url(#ink-3)" stroke="var(--ink)" d="M-2 160 18 136 34 146 58 122 90 160 160 170 196 118 212 134 226 124 242 144V220H-2z"/>
+        <path fill="currentColor" stroke="var(--ink)" stroke-width="1.5" d="M-4 214 30 176 52 160 78 118 96 96 118 58 126 66 134 62 152 92 170 108 186 138 210 160 244 190V220H-4z"/>
+        <path fill="url(#ink-2)" d="M78 118 88 126 80 146 94 160 70 186 40 200 30 176 52 160z"/>
+        <path fill="url(#ink-4)" d="M118 58 126 66 134 62 152 92 170 108 186 138 210 160 244 190V220H150L160 196 140 176 150 152 128 130 136 108 120 86z"/>
+        <path d="M120 86 136 108 128 130 141 126 146 108zM150 152 140 176 160 196 157 174zM96 96 103 110 95 124 98 109zM104 128 112 144 103 158 106 143zM66 138 74 150 62 164 67 151zM170 108 172 134 186 138z"/>
+        <use href="#ink-pine" x="6" y="216"/><use href="#ink-pine" x="50" y="211"/><use href="#ink-pine" x="72" y="214"/><use href="#ink-pine" x="176" y="212"/><use href="#ink-pine" x="194" y="216"/><use href="#ink-pine" x="232" y="214"/>
+        <path fill="currentColor" stroke="var(--ink)" d="M-2 214C40 204 80 211 120 208S200 203 242 210V282H-2z"/>
+        <path fill="url(#ink-1)" d="M0 226C30 216 60 232 84 230V244C50 250 30 236 0 246zM166 220C190 214 220 222 240 218V240C210 232 190 244 166 240z"/>
+        <path fill="url(#ink-3)" d="M118 244H166L198 255H138z"/>
+        <path fill="none" stroke="currentColor" stroke-width="5" d="M143 180c-7-8 6-14 0-23s8-14 2-25"/>
+        <path d="M138 178h9v18h-9z"/>
+        <path fill="url(#ink-logs)" d="M84 214 103 192 122 214V245H84z"/>
+        <path fill="url(#ink-4)" d="M122 212H166V245H122z"/>
+        <path fill="currentColor" stroke="var(--ink)" stroke-width="1.5" d="M103 189H152L171 216H125z"/>
+        <path fill="none" stroke="var(--ink)" stroke-width="4" d="M79 218 103 190 126 218"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M78 214 103 185 107 189"/>
+        <path stroke="currentColor" d="M96 226h13v19H96z"/>
+        <circle cx="103" cy="209" r="4" fill="currentColor"/>
+        <path fill="currentColor" stroke="var(--ink)" d="M130 222h11v11h-11zM148 222h11v11h-11z"/>
+        <path fill="none" stroke="var(--ink)" d="M135.500 222v11M130 227.500h11M153.500 222v11M148 227.500h11"/>
+        <path d="M60 206h4v48h-4z"/>
+        <path fill="currentColor" stroke="var(--ink)" stroke-width="2" d="M48 206H76V224H48zL62 217 76 206"/>
+        <path fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 5" d="M101 249C98 260 122 264 112 282M106 251C104 260 128 264 119 282"/>
+        <path fill="url(#ink-2)" d="M0 264C40 252 70 268 98 266V280H0zM126 270C160 262 210 254 240 260V280H126z"/>
+        <use href="#ink-pine" transform="translate(22 266) scale(2.100)"/>
+        <use href="#ink-pine" transform="translate(212 262) scale(1.900)"/>
+      </svg>
+    </figure>
+    <div class="e-ink-paper__text">
+      <h2>The Last Sack Down</h2>
+      <p>The last sack of the season came down the mountain on a Tuesday, and Ilse Marrand weighed it twice because she did not believe the scale. Eleven kilos. In August it had taken two mules to carry what the upper farms wanted said.</p>
+      <p>She hung the sack on its hook by the stove and listened to the snow settle on the roof. There were rules about this. Mail that arrived after the pass had closed was to be logged, sealed and kept dry until the road opened, and in forty years nobody had asked what the keeper was to do with the evenings.</p>
+      <p>So she lit the second lamp, which was against the rules, and undid the cord.</p>
+    </div>
+    <footer class="e-ink-paper__foot"><span>41</span><label for="page-42">Next page</label></footer>
+  </article>
+
+  <input class="e-ink-paper__turn" type="radio" name="page" id="page-42" aria-label="Page 42">
+  <article class="e-ink-paper__page">
+    <div class="e-ink-paper__text">
+      <p>Nothing in the sack was addressed to anyone she knew. That was the first odd thing, because she knew everyone. She laid the envelopes across the counter in rows, the way her father had laid out cards on winter nights, and read the names aloud to the stove.</p>
+      <p>Tobin Achterly, at the Low Mill. There was no Low Mill. There had been one when she was a girl, before the river moved.</p>
+      <p>“You are late,” she told the letter, and turned it over. The flap was sealed with plain brown wax, still soft at the edges, as though somebody had pressed it down that morning.</p>
+      <p>Outside, the wind found the gap under the door and pushed a little snow across the boards. It stopped at the edge of the lamplight. Ilse put the kettle on and fetched the old ledger from the shelf.</p>
+    </div>
+    <footer class="e-ink-paper__foot"><span>42</span><label for="page-43">Next page</label></footer>
+  </article>
+
+  <input class="e-ink-paper__turn" type="radio" name="page" id="page-43" aria-label="Page 43">
+  <article class="e-ink-paper__page">
+    <div class="e-ink-paper__text">
+      <p>The ledger went back to the year the hut was built. Her father’s hand, then his aunt’s, then a narrow script that leaned like a man walking uphill. She ran her finger down the column for the Low Mill and found the last delivery, signed for in pencil, forty-six years ago to the day.</p>
+      <p>Below it was an empty line. It had been ruled, dated and left.</p>
+      <p>She thought about that for as long as the kettle took to boil. Then she dipped the pen, wrote the name Achterly in the space, and set the letter on the windowsill where the post was left for collection.</p>
+      <p>In the morning the snow lay smooth to the door. The sill was bare, and in the ledger someone had signed.</p>
+    </div>
+    <footer class="e-ink-paper__foot"><span>43</span><label for="page-41">Back to chapter start</label></footer>
+  </article>
+</main>
+<!-- use:end -->
+</body>
+</html>

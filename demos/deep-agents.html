@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pell Island bees, hour six</title>
+<style id="scene">
+:root{--ground:#dce5c9;--ink:#17362b;--pollen:#f6bd27;--clover:#b3205f;--paper:#fefef8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ground);overflow:hidden}
+.view{display:block;width:100%;height:100%}
+.phone{display:none}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink);font-size:21px;font-weight:500}
+.q{font-size:44px;font-weight:700;letter-spacing:-.8px}
+.h{font-size:34px;font-weight:700;letter-spacing:-.4px}
+.s{font-size:17px}
+.b{font-size:18px;font-weight:700}
+.phone text{font-size:16px}
+.phone .q{font-size:24px;letter-spacing:-.3px}
+.phone .h{font-size:23px}
+.phone .s{font-size:13.5px}
+.phone .b{font-size:13px}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+text.lt{fill:var(--ground);font-weight:600}
+text.hot{fill:var(--clover);font-weight:700}
+text.off{fill:#66756a;text-decoration:line-through}
+.dark{fill:var(--ink)}
+.paper{fill:var(--paper)}
+.strip{fill:var(--ground)}
+.gold{fill:var(--pollen)}
+.l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.phone .l{stroke-width:2}
+.phone .coil{stroke-width:3.4}
+.a{marker-end:url(#tip)}
+.faint{stroke:#a3b48d}
+.part{stroke-dasharray:58 200}
+.wait{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 6}
+.wl{stroke-dasharray:2 8}
+.fresh{fill:var(--paper);stroke:var(--clover);stroke-width:4}
+.dot{fill:none;stroke:var(--clover);stroke-width:16;stroke-linecap:round;stroke-dasharray:.1 200;stroke-dashoffset:-50}
+.phone .dot{stroke-width:11}
+.phone .dot.k,.phone .dot.end3{stroke-width:18}
+.dot.end3{stroke-dashoffset:-58}
+.out{animation:out 10s linear infinite}
+.k{animation:work 10s linear infinite}
+.save{animation:save 10s linear infinite}
+.read{animation:read 10s linear infinite}
+.pulse{animation:pulse 2.5s ease-in-out infinite}
+@keyframes out{0%{stroke-dashoffset:0;opacity:1}16%{stroke-dashoffset:-100;opacity:1}17%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes work{0%,16%{stroke-dashoffset:0;opacity:0}17%{stroke-dashoffset:0;opacity:1}60%{stroke-dashoffset:-100;opacity:1}61%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes save{0%,62%{stroke-dashoffset:0;opacity:0}63%{stroke-dashoffset:0;opacity:1}80%{stroke-dashoffset:-100;opacity:1}81%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes read{0%,82%{stroke-dashoffset:0;opacity:0}83%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:-100;opacity:1}99%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes pulse{50%{opacity:.35}}
+@media (max-width:979px){.wide{display:none}.phone{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.pulse{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17362b" stroke="none"/></marker>
+<pattern id="ticks" width="8" height="20" patternUnits="userSpaceOnUse"><rect width="3" height="20" fill="#17362b"/></pattern>
+<path id="coil" pathLength="100" d="M0 0c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28c30 0 50-14 50-28s-12-20-22-20-22 8-22 20 14 28 31 28"/>
+<path id="slip" d="M0 28L16 0H189L205 28L189 56H16z"/>
+<path id="cell" d="M0 28L16 0H259L275 28L259 56H16z"/>
+<path id="tick" d="M-7 0l5 6 9-13"/>
+<g id="marks" fill="none" stroke="#17362b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<use href="#tick"/>
+<path d="M-5 36l10 10m0-10l-10 10" stroke="#66756a"/>
+<use href="#tick" y="82"/>
+<g class="pulse" fill="#b3205f" stroke="none"><circle cy="123" r="8"/><circle cy="164" r="8"/></g>
+<path d="M-7 205h14m-7-7v14" stroke="#b3205f"/>
+<circle cy="246" r="7" stroke-width="2.5"/>
+</g>
+</defs>
+</svg>
+
+<svg class="view wide" viewBox="0 0 1280 800" role="img" aria-label="A lead agent works through a long plan, sends three steps to helpers, saves each one-line finding to memory and reads it back">
+<text class="q" x="48" y="76">Why are Pell Island’s bees dying?</text>
+<text class="mid" x="1000" y="82" font-weight="600">Hour 6, step 148</text>
+<rect x="48" y="96" width="952" height="12" fill="url(#ticks)"/>
+<rect x="1000" y="96" width="232" height="12" fill="url(#ticks)" opacity=".28"/>
+<rect x="997" y="91" width="6" height="22" fill="#b3205f"/>
+
+<rect class="dark" x="48" y="132" width="500" height="438"/>
+<text class="lt" x="72" y="167">Lead agent</text>
+<rect class="paper" x="72" y="182" width="452" height="364"/>
+<text class="h" x="94" y="226">Plan</text>
+<text class="s end" x="502" y="224">revised 3 times</text>
+<rect class="strip" x="84" y="327" width="465" height="36"/>
+<rect class="strip" x="84" y="368" width="465" height="36"/>
+<rect class="strip" x="84" y="409" width="465" height="36"/>
+<use href="#marks" x="106" y="263"/>
+<text x="128" y="270">Map the dead hives</text>
+<text class="off" x="128" y="311">Suspect the cold</text>
+<text class="s end" x="502" y="311">ruled out</text>
+<text x="128" y="352">Check for mites</text>
+<text x="128" y="393">Check crop spray</text>
+<text x="128" y="434">Check wild flowers</text>
+<text x="128" y="475">Map wind on spray days</text>
+<text class="s hot end" x="502" y="475">just added</text>
+<text x="128" y="516">Write the report</text>
+
+<text class="h" x="690" y="164">Helpers</text>
+<text class="s" x="836" y="163">one small job each</text>
+<g class="l">
+<path d="M549 345C620 345 620 250 690 250"/>
+<path id="w2" pathLength="100" d="M549 386C620 386 620 385 690 385"/>
+<path id="w3" pathLength="100" d="M549 427C620 427 620 520 690 520"/>
+<path d="M949 250H985M949 385H985"/>
+<use href="#coil" x="690" y="250"/>
+<use href="#coil" x="690" y="385"/>
+<use href="#coil" x="690" y="520" class="faint"/>
+<use href="#coil" x="690" y="520" class="part"/>
+<path class="wl" d="M1190 520H1208q12 0 12 12"/>
+<path d="M1190 250H1208q12 0 12 12V400"/>
+</g>
+<g class="l a">
+<path id="wS" pathLength="100" d="M1190 385H1208q12 0 12 12V619"/>
+<path id="wR" pathLength="100" d="M298 620V571"/>
+</g>
+<text class="s" x="690" y="279">62 hive logs read</text>
+<text class="s" x="690" y="414">38 farm records read</text>
+<text class="s" x="690" y="549">21 field surveys so far</text>
+<g class="gold"><use href="#slip" x="985" y="222"/><use href="#slip" x="985" y="357"/></g>
+<use href="#slip" x="985" y="492" class="wait"/>
+<text class="b mid" x="1087" y="256">Mites normal</text>
+<text class="b mid" x="1087" y="391">Spray in 11 hives</text>
+<text class="s mid" x="1087" y="526">still looking</text>
+
+<text class="s" x="318" y="602">reads back before each step</text>
+<text class="s end" x="1200" y="602">saves one line</text>
+<rect class="gold" x="48" y="620" width="1184" height="146"/>
+<text class="h" x="72" y="664">Memory</text>
+<g class="paper"><use href="#cell" x="72" y="688"/><use href="#cell" x="359" y="688"/><use href="#cell" x="646" y="688"/></g>
+<use href="#cell" x="933" y="688" class="fresh"/>
+<text class="b mid" x="209" y="722">14 hives mapped</text>
+<text class="b mid" x="496" y="722">Not the cold</text>
+<text class="b mid" x="783" y="722">Mites normal</text>
+<text class="b mid" x="1070" y="722">Spray in 11 hives</text>
+
+<use href="#w2" class="dot out"/>
+<use href="#w3" class="dot out"/>
+<use href="#coil" x="690" y="385" class="dot k"/>
+<use href="#coil" x="690" y="520" class="dot end3 pulse"/>
+<use href="#wS" class="dot save"/>
+<use href="#wR" class="dot read"/>
+</svg>
+
+<svg class="view phone" viewBox="0 0 390 800" role="img" aria-label="A lead agent works through a long plan, sends three steps to helpers, saves each one-line finding to memory and reads it back">
+<text class="q" x="24" y="30">Why are Pell Island’s</text>
+<text class="q" x="24" y="66">bees dying?</text>
+<text class="s mid" x="304" y="67">Hour 6, step 148</text>
+<rect x="24" y="80" width="280" height="8" fill="url(#ticks)"/>
+<rect x="304" y="80" width="62" height="8" fill="url(#ticks)" opacity=".28"/>
+<rect x="302" y="77" width="4" height="14" fill="#b3205f"/>
+
+<rect class="dark" x="24" y="102" width="322" height="254"/>
+<text class="s lt" x="36" y="121">Lead agent</text>
+<rect class="paper" x="36" y="129" width="298" height="217"/>
+<text class="h" x="45" y="154">Plan</text>
+<text class="s end" x="326" y="153">revised 3 times</text>
+<rect class="strip" x="41" y="213" width="306" height="23"/>
+<rect class="strip" x="41" y="239" width="306" height="23"/>
+<rect class="strip" x="41" y="265" width="306" height="23"/>
+<use href="#marks" transform="translate(53 173) scale(.634)"/>
+<text x="68" y="178">Map the dead hives</text>
+<text class="off" x="68" y="204">Suspect the cold</text>
+<text class="s end" x="326" y="204">ruled out</text>
+<text x="68" y="230">Check for mites</text>
+<text x="68" y="256">Check crop spray</text>
+<text x="68" y="282">Check wild flowers</text>
+<text x="68" y="308">Map wind on spray days</text>
+<text class="s hot end" x="326" y="308">just added</text>
+<text x="68" y="334">Write the report</text>
+
+<text class="h" x="44" y="391">Helpers</text>
+<text class="s" x="142" y="390">one small job each</text>
+<g class="l">
+<path id="m3" pathLength="100" d="M347 277h5q6 0 6 6V428q0 6-6 6h-6"/>
+<path id="m2" pathLength="100" d="M347 251h15q6 0 6 6V494q0 6-6 6h-16"/>
+<path d="M347 225h25q6 0 6 6V560q0 6-6 6h-26"/>
+<path d="M196 500H184M196 566H184"/>
+<path class="wl" d="M44 434h-8q-6 0-6 6V494"/>
+<path d="M44 566h-8q-6 0-6 6"/>
+</g>
+<g class="l coil">
+<use href="#coil" transform="translate(346 434) scale(-.58 .58)" class="faint"/>
+<use href="#coil" transform="translate(346 434) scale(-.58 .58)" class="part"/>
+<use href="#coil" transform="translate(346 500) scale(-.58 .58)"/>
+<use href="#coil" transform="translate(346 566) scale(-.58 .58)"/>
+</g>
+<g class="l a">
+<path id="mS" pathLength="100" d="M44 500h-8q-6 0-6 6V619"/>
+<path id="mR" pathLength="100" d="M24 650h-8q-6 0-6-6V236q0-6 6-6h7"/>
+</g>
+<text class="s end" x="346" y="453">21 field surveys so far</text>
+<text class="s end" x="346" y="519">38 farm records read</text>
+<text class="s end" x="346" y="585">62 hive logs read</text>
+<use href="#slip" transform="translate(44 415) scale(.683)" class="wait"/>
+<g class="gold"><use href="#slip" transform="translate(44 481) scale(.683)"/><use href="#slip" transform="translate(44 547) scale(.683)"/></g>
+<text class="s mid" x="114" y="439">still looking</text>
+<text class="b mid" x="114" y="505">Spray in 11 hives</text>
+<text class="b mid" x="114" y="571">Mites normal</text>
+<text class="s" x="44" y="609">saves one line</text>
+
+<rect class="gold" x="24" y="620" width="342" height="150"/>
+<text class="h" x="36" y="649">Memory</text>
+<text class="s end" x="356" y="648">read back each step</text>
+<g class="paper"><use href="#slip" transform="translate(36 662) scale(.76)"/><use href="#slip" transform="translate(200 662) scale(.76)"/><use href="#slip" transform="translate(36 714) scale(.76)"/></g>
+<use href="#slip" transform="translate(200 714) scale(.76)" class="fresh"/>
+<text class="b mid" x="114" y="688">14 hives mapped</text>
+<text class="b mid" x="278" y="688">Not the cold</text>
+<text class="b mid" x="114" y="740">Mites normal</text>
+<text class="b mid" x="278" y="740">Spray in 11 hives</text>
+
+<use href="#m2" class="dot out"/>
+<use href="#m3" class="dot out"/>
+<use href="#coil" transform="translate(346 500) scale(-.58 .58)" class="dot k"/>
+<use href="#coil" transform="translate(346 434) scale(-.58 .58)" class="dot end3 pulse"/>
+<use href="#mS" class="dot save"/>
+<use href="#mR" class="dot read"/>
+</svg>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noonhound: lunchtime dog walks</title>
+<style id="core">
+.hero-testimonials-cta{
+  --bg:#ffd0a3;      /* page and closing button */
+  --band:#ffab6e;    /* behind the quotes */
+  --card:#fff8ef;    /* speech bubbles */
+  --ink:#2a1a3a;     /* text */
+  --accent:#2b2f94;  /* call to action */
+  --show:3;          /* quotes visible at once */
+  --gap:20px;        /* space between quotes */
+  --peek:22px;       /* how much of the next quote shows */
+  --edge:clamp(20px,3.75vw,48px); /* page margin */
+  display:grid;grid-template:auto auto 1fr auto/minmax(0,1fr);
+  background:var(--bg);color:var(--ink);
+  font:500 16px/1.45 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+}
+.hero-testimonials-cta *{box-sizing:border-box;margin:0}
+.hero-testimonials-cta :is(h1,h2){font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.hero-testimonials-cta__hero{position:relative;padding:4px var(--edge) 22px}
+.hero-testimonials-cta h1{font-size:clamp(40px,4.7vw,68px);line-height:1;letter-spacing:-.035em}
+.hero-testimonials-cta__offer{display:flex;align-items:center;gap:14px 26px;margin-top:18px}
+.hero-testimonials-cta__offer p{max-width:310px;font-size:17px}
+.hero-testimonials-cta__art{position:absolute;right:0;bottom:0;width:clamp(170px,34vw,440px)}
+.hero-testimonials-cta__button{flex:none;padding:12px 28px;border-radius:99px;background:var(--accent);color:var(--card);font-size:18px;font-weight:700;text-decoration:none;transition:transform .2s}
+.hero-testimonials-cta__button:hover{transform:translateY(-2px)}
+.hero-testimonials-cta :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hero-testimonials-cta__why{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;padding:12px var(--edge) 13px;border-top:3px solid}
+.hero-testimonials-cta__why h2{font-size:22px}
+.hero-testimonials-cta__why div+div h2{color:var(--accent)}
+.hero-testimonials-cta__proof{position:relative;display:flex;flex-direction:column;padding:16px 0 20px;background:var(--band)}
+.hero-testimonials-cta__proof h2{padding:0 var(--edge) 12px;font-size:24px}
+.hero-testimonials-cta__track{flex:1;display:flex;gap:var(--gap);padding:0 var(--edge);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--edge);scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.hero-testimonials-cta__track:focus-visible{outline-offset:-3px}
+.hero-testimonials-cta figure{flex:0 0 calc((100% + var(--edge) - var(--peek) - var(--show)*var(--gap))/var(--show));display:flex;flex-direction:column;scroll-snap-align:start}
+.hero-testimonials-cta blockquote{position:relative;flex:1;display:grid;align-content:center;padding:22px 28px;border-radius:26px;background:var(--card);font-size:23px;font-weight:600;line-height:1.32;letter-spacing:-.01em}
+.hero-testimonials-cta blockquote::after{content:"";position:absolute;left:58px;top:calc(100% - 1px);border:solid transparent;border-width:15px 18px 0 0;border-top-color:var(--card)}
+.hero-testimonials-cta blockquote b{color:var(--accent);font-weight:800}
+.hero-testimonials-cta figcaption{display:flex;align-items:center;gap:14px;margin-top:16px;padding:0 28px;font-size:15px;line-height:1.35}
+.hero-testimonials-cta figcaption strong{display:block;font-size:18px}
+.hero-testimonials-cta figcaption svg{flex:none;width:80px;height:80px;border-radius:50%}
+.hero-testimonials-cta__final{display:flex;align-items:center;justify-content:center;gap:16px 32px;padding:20px var(--edge);background:var(--accent);color:var(--card)}
+.hero-testimonials-cta__final h2{font-size:clamp(19px,2.2vw,28px)}
+.hero-testimonials-cta__final a{padding:14px 40px;background:var(--bg);color:var(--ink);font-size:20px}
+/* previous / next buttons where the browser can make them; swipe, keys and scrollbar elsewhere */
+@supports selector(::scroll-button(right)){
+  .hero-testimonials-cta__track{scrollbar-width:none}
+  .hero-testimonials-cta__track::scroll-button(*){position:absolute;top:12px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--accent);color:var(--card);font:700 18px/1 system-ui;cursor:pointer}
+  .hero-testimonials-cta__track::scroll-button(left){content:"←" / "Previous quotes";right:calc(var(--edge) + 44px)}
+  .hero-testimonials-cta__track::scroll-button(right){content:"→" / "More quotes";right:var(--edge)}
+  .hero-testimonials-cta__track::scroll-button(*):disabled{opacity:.35;cursor:default}
+}
+@media (max-width:1000px){
+  .hero-testimonials-cta{--show:2}
+  .hero-testimonials-cta__offer{flex-direction:column;align-items:flex-start;margin-top:12px}
+}
+@media (max-width:640px){
+  .hero-testimonials-cta{--show:1;--gap:10px;--peek:12px}
+  .hero-testimonials-cta__offer p{max-width:290px;font-size:16px}
+  .hero-testimonials-cta__why{grid-template-columns:1fr}
+  .hero-testimonials-cta__why h2{font-size:18px}
+  .hero-testimonials-cta__why p{font-size:14px}
+  .hero-testimonials-cta__proof h2{font-size:20px}
+  .hero-testimonials-cta blockquote{padding:18px 24px;font-size:20px}
+  .hero-testimonials-cta figcaption{padding:0 24px}
+  .hero-testimonials-cta__track::scroll-button(*){display:none}
+  .hero-testimonials-cta__final{justify-content:space-between;padding-block:16px}
+  .hero-testimonials-cta__final a{padding:12px 26px;font-size:18px}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#ffd0a3}
+main{flex:1}
+.brand{display:flex;align-items:center;gap:9px;padding:14px clamp(20px,3.75vw,48px) 6px;color:#2a1a3a;font:800 18px/24px "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}
+.brand::before{content:"";width:22px;height:11px;border-radius:22px 22px 0 0;background:#2b2f94;box-shadow:0 4px 0 -1px #ffd0a3,0 6px 0 -1px #2b2f94}
+@media (prefers-reduced-motion:no-preference){
+  .hero-testimonials-cta__art g{transform-origin:366px 116px;animation:wag .9s ease-in-out infinite alternate}
+}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+</style>
+</head>
+<body>
+<header class="brand">Noonhound</header>
+<!-- use:start -->
+<main class="hero-testimonials-cta">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="htc-face" viewBox="0 0 100 100">
+      <path d="M12 104C14 80 32 74 50 74s36 6 38 30z" style="fill:var(--top)"/>
+      <path d="M41 60h18v15a9 9 0 0 1-18 0z" style="fill:var(--skin)"/>
+      <path d="M41 65q9 7 18 0v4q-9 6-18 0z" opacity=".18"/>
+      <ellipse cx="50" cy="46" rx="19" ry="22" style="fill:var(--skin)"/>
+      <path d="M43 46h.01M57 46h.01" stroke="#2a1a3a" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M43 55q7 7 14 0" fill="none" stroke="#2a1a3a" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="htc-fringe" viewBox="0 0 100 100"><path d="M30 46C28 26 40 19 52 20c14 0 20 12 18 26-5-9-12-13-21-13-8 0-15 5-19 13z" style="fill:var(--hair)"/></symbol>
+  </svg>
+
+  <section class="hero-testimonials-cta__hero">
+    <h1>Stuck at work?<br>Biscuit isn’t.</h1>
+    <div class="hero-testimonials-cta__offer">
+      <p>Lunchtime walks for dogs whose people can’t leave their desk.</p>
+      <a class="hero-testimonials-cta__button" href="mailto:walks@noonhound.example">Book a walk</a>
+    </div>
+    <svg class="hero-testimonials-cta__art" viewBox="0 0 460 219" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A dachshund out on its lead">
+      <path d="M180 156l10 51h-9M318 156l-12 51h-9" stroke="#5a2818" stroke-width="23"/>
+      <g><path d="M364 118c28-8 44-28 48-54" stroke="#7a3b22" stroke-width="13"/></g>
+      <path d="M150 156l-8 51h-9M346 146l10 61h-9" stroke="#7a3b22" stroke-width="23"/>
+      <path d="M98 90c6 28 12 50 26 68 8 14 26 18 46 18h160c32 0 42-20 42-42s-16-38-42-38H200c-24 0-40-12-54-36z" fill="#7a3b22"/>
+      <path d="M164 85c76 6 176-25 296-81" stroke="#2b2f94" stroke-width="5"/>
+      <path d="M108 122l57-37" stroke="#2b2f94" stroke-width="11"/>
+      <path d="M30 78c0-12 14-14 32-18 8-24 34-34 56-26 24 8 30 32 24 54-6 16-32 18-50 14-18-2-36-4-50-6-8-1-12-8-12-18z" fill="#7a3b22"/>
+      <path d="M112 46c20-6 38 10 38 38 0 24-14 36-26 32-14-6-18-26-16-44 0-12-2-22 4-26z" fill="#5a2818"/>
+      <path d="M46 87q13 6 26 0" stroke="#2a1a3a" stroke-width="3"/>
+      <path d="M84 62h.01" stroke="#2a1a3a" stroke-width="10"/>
+      <ellipse cx="35" cy="73" rx="10" ry="8" fill="#2a1a3a"/>
+    </svg>
+  </section>
+
+  <section class="hero-testimonials-cta__why">
+    <div><h2>Nine hours is a long wait by the door.</h2><p>Shoes get chewed. Neighbours hear the howling.</p></div>
+    <div><h2>So we knock at noon.</h2><p>Same walker, 45 minutes out, a photo by one.</p></div>
+  </section>
+
+  <section class="hero-testimonials-cta__proof">
+    <h2>From the other end of the lead</h2>
+    <div class="hero-testimonials-cta__track" tabindex="0" role="region" aria-label="Customer quotes">
+      <figure>
+        <blockquote><p>“I used to spend every shift picturing the puddle. Now I get <b>a photo of Pickle jumping in one.</b>”</p></blockquote>
+        <figcaption>
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="--skin:#9a5a3a;--hair:#2f1a1c;--top:#fff8ef;background:#f2647a"><circle cx="50" cy="38" r="31" style="fill:var(--hair)"/><use href="#htc-face"/><use href="#htc-fringe"/></svg>
+          <span><strong>Ines Okaro</strong>Ward nurse, Alderbrook Clinic</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>“The neighbours stopped leaving notes about the howling. <b>One of them left a cake.</b>”</p></blockquote>
+        <figcaption>
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="--skin:#f3bd98;--hair:#a8431f;--top:#2b2f94;background:#8fd0c4"><use href="#htc-face"/><use href="#htc-fringe"/><path d="M31 46c-1 20 8 26 19 26s20-6 19-26c-3 9-9 6-19 6s-16 3-19-6z" style="fill:var(--hair)"/><path d="M44 59q6 5 12 0" fill="none" stroke="#fff8ef" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <span><strong>Tomas Wrenfield</strong>Site manager, Hollin Build</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>“Two years, one walker, <b>zero chewed chair legs.</b> Mabel hears the gate and forgets I exist.”</p></blockquote>
+        <figcaption>
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="--skin:#c98a5e;--hair:#1f1626;--top:#d9402f;background:#ffe08a"><path d="M25 86C20 40 28 17 50 17s30 23 25 69z" style="fill:var(--hair)"/><use href="#htc-face"/><path d="M50 22c-12 1-19 12-19 29 9-6 17-15 19-29 2 14 10 23 19 29 0-17-7-28-19-29z" style="fill:var(--hair)"/></svg>
+          <span><strong>Priya Dellow</strong>Tax adviser, Dellow &amp; Finch</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>“My train was cancelled and <b>I didn’t panic.</b> Otto had already been round the lake twice.”</p></blockquote>
+        <figcaption>
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="--skin:#efb593;--hair:#e9e4ea;--top:#2f6b5c;background:#7f8be0"><use href="#htc-face"/><use href="#htc-fringe"/><g fill="none" stroke="#2a1a3a" stroke-width="2"><circle cx="42" cy="46" r="7"/><circle cx="58" cy="46" r="7"/></g></svg>
+          <span><strong>Hugh Marrable</strong>Teacher, Eastmere School</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>“He’s eleven and slow. <b>They walk slow.</b> That’s the whole review.”</p></blockquote>
+        <figcaption>
+          <svg viewBox="0 0 100 100" aria-hidden="true" style="--skin:#f7cbaa;--hair:#e0a02c;--top:#5a2818;background:#bfe0f2"><g style="fill:var(--hair)"><circle cx="50" cy="15" r="10"/><circle cx="50" cy="42" r="22"/></g><use href="#htc-face"/><use href="#htc-fringe"/></svg>
+          <span><strong>Bea Lindmoor</strong>Potter, Kiln Lane Studio</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="hero-testimonials-cta__final">
+    <h2>Tomorrow at noon is still free.</h2>
+    <a class="hero-testimonials-cta__button" href="mailto:walks@noonhound.example">Book a walk</a>
+  </section>
+</main>
+<!-- use:end -->
+</body>
+</html>

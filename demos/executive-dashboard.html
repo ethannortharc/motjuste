@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fennmark Libraries, third quarter</title>
+<style id="core">
+.executive-dashboard {
+  --bg: #e4ebdd;      /* page colour */
+  --ink: #262b2a;     /* figures and text */
+  --muted: #535d57;   /* supporting text */
+  --good: #21774a;    /* status: ahead of target */
+  --watch: #c07600;   /* status: slightly off */
+  --concern: #bd3222; /* status: needs a decision */
+  --figure: clamp(4rem, 11cqi, 11rem); /* size of the headline numbers */
+  --page: 100svh;     /* height of the single page */
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-height: var(--page);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  padding-block: clamp(1.25rem, 3vw, 3rem);
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  gap: clamp(1rem, 2.6vw, 2.5rem);
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.35 "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.executive-dashboard :is(h1, h2, p) { margin: 0; }
+.executive-dashboard__meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.executive-dashboard__meta b { color: var(--ink); font-weight: 600; }
+.executive-dashboard__headline {
+  padding-top: .3em;
+  font-size: clamp(1.5rem, 3.3cqi, 3.25rem);
+  font-weight: 500; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance;
+}
+.executive-dashboard__kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.75rem 4rem;
+}
+.executive-dashboard__kpi {
+  --tone: var(--good);
+  display: grid;
+  grid-template: "label status" auto "value trend" 1fr "delta trend" auto / minmax(0, 1fr) 34%;
+  column-gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.executive-dashboard__kpi--watch { --tone: var(--watch); }
+.executive-dashboard__kpi--concern { --tone: var(--concern); }
+.executive-dashboard__label { grid-area: label; font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.executive-dashboard__status { grid-area: status; display: flex; align-items: center; gap: .5em; font-size: 1.125rem; font-weight: 600; }
+.executive-dashboard__status::before { content: ""; width: 1em; height: 1em; border-radius: 50%; background: var(--tone); }
+.executive-dashboard__value {
+  grid-area: value; align-self: end;
+  font-size: var(--figure); font-weight: 500; line-height: 1.05; letter-spacing: -.045em; white-space: nowrap;
+}
+.executive-dashboard__value small { margin-left: .08em; font-size: .5em; letter-spacing: 0; }
+.executive-dashboard__delta { grid-area: delta; color: var(--muted); }
+.executive-dashboard__delta strong { margin-right: .2em; color: var(--ink); font-size: 1.5em; font-weight: 600; line-height: 1.2; }
+.executive-dashboard__trend { grid-area: trend; align-self: end; width: 100%; height: calc(var(--figure) * 1.2); overflow: visible; }
+.executive-dashboard__trend * { fill: none; stroke: var(--tone); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.executive-dashboard__trend polygon { fill: var(--tone); fill-opacity: .13; stroke: none; }
+.executive-dashboard__trend line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; }
+.executive-dashboard__trend path { stroke-width: 14; }
+.executive-dashboard__note { color: var(--muted); font-size: .875rem; }
+@container (max-width: 46rem) {
+  .executive-dashboard__meta { font-size: .9375rem; }
+  .executive-dashboard__kpis { --figure: clamp(3.5rem, 18cqi, 7rem); grid-template-columns: minmax(0, 1fr); gap: .875rem; }
+  .executive-dashboard__kpi { grid-template-columns: minmax(0, 1fr) 38%; column-gap: 1rem; padding-top: .625rem; }
+  .executive-dashboard__label, .executive-dashboard__status { font-size: 1rem; }
+  .executive-dashboard__delta { font-size: .875rem; }
+  .executive-dashboard__delta strong { font-size: 1.25em; }
+}
+</style>
+<style id="scene">
+html { background: #e4ebdd; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="executive-dashboard">
+  <header>
+    <p class="executive-dashboard__meta"><b>Fennmark Libraries</b> <span>Third quarter 2026</span></p>
+    <h1 class="executive-dashboard__headline">Visits and membership are ahead. Loans need a decision.</h1>
+  </header>
+  <div class="executive-dashboard__kpis">
+    <article class="executive-dashboard__kpi executive-dashboard__kpi--good">
+      <h2 class="executive-dashboard__label">Visits</h2>
+      <p class="executive-dashboard__status">Ahead</p>
+      <p class="executive-dashboard__value">1.28<small>M</small></p>
+      <p class="executive-dashboard__delta"><strong>↑ 6.7%</strong> vs 1.20M target</p>
+      <svg class="executive-dashboard__trend" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Rising for eight quarters, now above target">
+        <polygon points="0,84 14,76 28,79 41,64 55,58 69,44 82,34 96,16 96,100 0,100"/>
+        <line x1="0" y1="38" x2="100" y2="38"/>
+        <polyline points="0,84 14,76 28,79 41,64 55,58 69,44 82,34 96,16"/>
+        <path d="M96 16h.01"/>
+      </svg>
+    </article>
+    <article class="executive-dashboard__kpi executive-dashboard__kpi--concern">
+      <h2 class="executive-dashboard__label">Loans</h2>
+      <p class="executive-dashboard__status">Behind</p>
+      <p class="executive-dashboard__value">842<small>K</small></p>
+      <p class="executive-dashboard__delta"><strong>↓ 10.4%</strong> vs 940K target</p>
+      <svg class="executive-dashboard__trend" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Falling for eight quarters, now well below target">
+        <polygon points="0,18 14,16 28,25 41,31 55,44 69,50 82,65 96,78 96,100 0,100"/>
+        <line x1="0" y1="28" x2="100" y2="28"/>
+        <polyline points="0,18 14,16 28,25 41,31 55,44 69,50 82,65 96,78"/>
+        <path d="M96 78h.01"/>
+      </svg>
+    </article>
+    <article class="executive-dashboard__kpi executive-dashboard__kpi--good">
+      <h2 class="executive-dashboard__label">New members</h2>
+      <p class="executive-dashboard__status">Ahead</p>
+      <p class="executive-dashboard__value">18.4<small>K</small></p>
+      <p class="executive-dashboard__delta"><strong>↑ 5.1%</strong> vs 17.5K target</p>
+      <svg class="executive-dashboard__trend" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Rising unevenly over eight quarters, now above target">
+        <polygon points="0,72 14,77 28,61 41,66 55,52 69,55 82,40 96,24 96,100 0,100"/>
+        <line x1="0" y1="42" x2="100" y2="42"/>
+        <polyline points="0,72 14,77 28,61 41,66 55,52 69,55 82,40 96,24"/>
+        <path d="M96 24h.01"/>
+      </svg>
+    </article>
+    <article class="executive-dashboard__kpi executive-dashboard__kpi--watch">
+      <h2 class="executive-dashboard__label">Satisfaction</h2>
+      <p class="executive-dashboard__status">Watch</p>
+      <p class="executive-dashboard__value">86<small>%</small></p>
+      <p class="executive-dashboard__delta"><strong>↓ 2 pts</strong> vs 88% target</p>
+      <svg class="executive-dashboard__trend" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Steady, then slipping slightly below target">
+        <polygon points="0,42 14,33 28,37 41,30 55,34 69,42 82,46 96,54 96,100 0,100"/>
+        <line x1="0" y1="38" x2="100" y2="38"/>
+        <polyline points="0,42 14,33 28,37 41,30 55,34 69,42 82,46 96,54"/>
+        <path d="M96 54h.01"/>
+      </svg>
+    </article>
+  </div>
+  <p class="executive-dashboard__note">Solid line: last eight quarters. Dotted line: target.</p>
+</main>
+<!-- use:end -->
+</body>
+</html>

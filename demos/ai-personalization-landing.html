@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quillwheel, Tuesday 7:42</title>
+<style id="core">
+.ai-personalization-landing{
+  /* Default look: used for new visitors and any segment without its own rule */
+  --hero:#f6c343;      /* hero and visitor tag */
+  --on-hero:#1d2126;   /* text on the hero */
+  --ground:#dd9f22;    /* strip under the picture */
+  --cta:#1d2126;       /* button */
+  --on-cta:#fff;       /* button text */
+  --tint:#fdf4db;      /* testimonial background */
+  --headline:32px;     /* headline size */
+  --gap:24px;          /* space between windows */
+  position:relative;display:grid;gap:0 var(--gap);
+  grid-template:auto auto 1fr auto auto/repeat(3,minmax(0,1fr));
+  font:400 15px/1.4 "Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif;color:#1d2126;
+}
+/* One rule per known segment: set data-segment from your visitor data */
+.ai-personalization-landing [data-segment=commuter]{--hero:#1f3d5a;--on-hero:#fff;--ground:#12273b;--cta:#ffc53d;--on-cta:#1d2126;--tint:#e6eef5}
+.ai-personalization-landing [data-segment=parent]{--hero:#a8dcc0;--ground:#58a07a;--cta:#c23714;--tint:#e8f5ed}
+
+.ai-personalization-landing *{box-sizing:border-box;margin:0}
+/* Subgrid keeps every slot on the same line in all windows */
+.ai-personalization-landing__view,.ai-personalization-landing__page{display:grid;grid-template:subgrid/minmax(0,1fr);gap:0}
+.ai-personalization-landing__view{grid-row:1/-1}
+.ai-personalization-landing__page{grid-row:2/-1;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #1d212618,0 22px 40px -22px #1d212670}
+.ai-personalization-landing__signal{position:relative;justify-self:start;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-bottom:14px;padding:7px 16px;border-radius:10px;background:var(--hero);color:var(--on-hero);font-size:13px}
+.ai-personalization-landing__signal b{font-size:19px;line-height:1.3}
+.ai-personalization-landing__signal::after{content:"";position:absolute;left:22px;bottom:-5px;width:12px;height:12px;background:inherit;rotate:45deg}
+.ai-personalization-landing__bar{display:flex;align-items:center;gap:12px;padding:6px 12px;background:#eceff2;font-size:13px}
+.ai-personalization-landing__bar::before{content:"";width:42px;height:10px;background:radial-gradient(circle,#b4bcc5 4.5px,#0000 5px) 0 0/14px 10px}
+.ai-personalization-landing__bar span{flex:1;padding:3px 12px;border-radius:7px;background:#fff}
+.ai-personalization-landing__hero{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:396px;padding:18px 20px 0;overflow:hidden;color:var(--on-hero);background:linear-gradient(#0000 calc(100% - 22px),var(--ground) 0) var(--hero)}
+.ai-personalization-landing__hero>:not(svg,[popover]){position:relative;z-index:1}
+.ai-personalization-landing__brand{display:flex;align-items:center;gap:7px;font-weight:600}
+.ai-personalization-landing__hero h2{margin:12px 0 16px;font-size:var(--headline);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.ai-personalization-landing__cta{padding:11px 17px;border:0;border-radius:9px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:700;cursor:pointer;transition:translate .2s}
+.ai-personalization-landing__cta:hover{translate:0 -2px}
+.ai-personalization-landing__cta:focus-visible{outline:3px solid var(--on-hero);outline-offset:3px}
+.ai-personalization-landing__note{max-width:300px;margin:auto;padding:24px 28px;border:0;border-radius:14px;background:#fff;color:#1d2126;font-size:18px;box-shadow:0 20px 60px #1d212680}
+.ai-personalization-landing__art{flex:1 1 150px;align-self:stretch;width:calc(100% + 40px);min-height:0;margin:10px -20px 0;overflow:visible}
+.ai-personalization-landing__rain{animation:ai-personalization-landing-rain 1.6s linear infinite}
+@keyframes ai-personalization-landing-rain{to{transform:translate(-30px,60px)}}
+.ai-personalization-landing__features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:11px 20px;list-style:none;font-size:13px;line-height:1.3}
+.ai-personalization-landing__features b{display:block;font-size:20px}
+.ai-personalization-landing__quote{padding:13px 20px 15px;background:var(--tint);font-size:16px}
+.ai-personalization-landing__quote footer{margin-top:3px;font-size:13px}
+@media (max-width:1040px){
+  .ai-personalization-landing{--headline:24px;display:block}
+  .ai-personalization-landing__view,.ai-personalization-landing__page{display:block}
+  .ai-personalization-landing__view+.ai-personalization-landing__view{margin-top:var(--gap)}
+  .ai-personalization-landing__signal{width:fit-content}
+  .ai-personalization-landing__hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);justify-items:start;min-height:0;padding:14px 0 0 18px}
+  .ai-personalization-landing__hero>:not(svg){grid-column:1}
+  .ai-personalization-landing__cta{margin-bottom:36px}
+  .ai-personalization-landing__art{grid-area:1/2/span 3;align-self:end;width:calc(100% + 14px);margin:0 0 0 -14px}
+}
+@media (prefers-reduced-motion:reduce){.ai-personalization-landing__rain{animation:none}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{display:grid;grid-template:auto 1fr/minmax(0,1fr);gap:18px;max-width:1480px;min-height:100vh;margin:0 auto;padding:22px 36px 28px}
+html{background:#e2e5ec}
+h1{margin:0;color:#1d2126;font:600 27px/1.3 "Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif;letter-spacing:-.015em}
+h1 span{color:#5a6472}
+@media (max-width:1040px){body{gap:14px;padding:16px 16px 28px}h1{font-size:20px}h1 span{display:block}}
+</style>
+</head>
+<body>
+<h1><span>Tuesday, 7:42.</span> Three people open the same link.</h1>
+<!-- use:start -->
+<div class="ai-personalization-landing">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="apl-wheel" viewBox="-40 -40 80 80"><g fill="none" stroke="currentColor"><circle r="17" stroke-width="34" pathLength="120" stroke-dasharray="1.2 8.8" opacity=".5"/><circle r="37" stroke-width="6"/></g></symbol>
+    <symbol id="apl-bike" viewBox="0 8 200 122"><use href="#apl-wheel" x="2" y="48" width="80" height="80"/><use href="#apl-wheel" x="118" y="48" width="80" height="80"/><g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M42 88L90 90L78 48ZM90 90L143 52M78 50L141 42M78 48L74 32M137 28L146 56Q149 72 158 88"/><path stroke="currentColor" d="M60 30H88M137 28L134 18H150q10 0 8 10M90 90l7 15h9"/></g><circle cx="90" cy="90" r="9" fill="currentColor"/></symbol>
+    <g id="apl-kid"><path d="M-17 34v-4q0-18 17-18t17 18v4z"/><circle r="12" fill="#f1c39c"/><path d="M-14-1a14 14 0 0 1 28 0z"/><circle cx="6" cy="4" r="1.6" fill="#1d2126"/></g>
+  </svg>
+
+  <section class="ai-personalization-landing__view" data-segment="default">
+    <p class="ai-personalization-landing__signal"><b>New visitor</b> First visit, nothing known</p>
+    <article class="ai-personalization-landing__page">
+      <div class="ai-personalization-landing__bar"><span>quillwheel.example/ride</span></div>
+      <div class="ai-personalization-landing__hero">
+        <p class="ai-personalization-landing__brand"><svg width="22" height="22" aria-hidden="true"><use href="#apl-wheel"/></svg>Quillwheel</p>
+        <h2>Find the bike that fits your days.</h2>
+        <button class="ai-personalization-landing__cta" popovertarget="apl-new">Browse all bikes</button>
+        <p class="ai-personalization-landing__note" id="apl-new" popover>All 48 bikes are out in the yard today, 9 to 6.</p>
+        <svg class="ai-personalization-landing__art" viewBox="0 40 360 138" preserveAspectRatio="xMidYMax" role="img" aria-label="Three bikes in three sizes">
+          <circle cx="262" cy="104" r="84" fill="#fbdc86"/>
+          <use href="#apl-bike" y="116.3" width="88" height="53.7" stroke="#fff"/>
+          <use href="#apl-bike" x="88" y="95.6" width="122" height="74.4" stroke="#1c62a5"/>
+          <use href="#apl-bike" x="208" y="78.5" width="150" height="91.5" stroke="#d23c26"/>
+        </svg>
+      </div>
+      <ul class="ai-personalization-landing__features"><li><b>48</b>models to ride</li><li><b>3–99</b>years of age</li><li><b>Free</b>test rides</li></ul>
+      <blockquote class="ai-personalization-landing__quote"><p>“Walked in just curious. Rode home the long way round.”</p><footer>Ines K., first bike in ten years</footer></blockquote>
+    </article>
+  </section>
+
+  <section class="ai-personalization-landing__view" data-segment="commuter">
+    <p class="ai-personalization-landing__signal"><b>Commuter</b> Searched “folding bike train”</p>
+    <article class="ai-personalization-landing__page">
+      <div class="ai-personalization-landing__bar"><span>quillwheel.example/ride</span></div>
+      <div class="ai-personalization-landing__hero">
+        <p class="ai-personalization-landing__brand"><svg width="22" height="22" aria-hidden="true"><use href="#apl-wheel"/></svg>Quillwheel</p>
+        <h2>Dry, folded and on the 8:04.</h2>
+        <button class="ai-personalization-landing__cta" popovertarget="apl-commuter">Book a rainy ride</button>
+        <p class="ai-personalization-landing__note" id="apl-commuter" popover>Thursday, 7:15, platform side. Rain is forecast.</p>
+        <svg class="ai-personalization-landing__art" viewBox="48 30 260 148" preserveAspectRatio="xMidYMax" role="img" aria-label="A folding bike with its lamp on in the rain">
+          <pattern id="apl-rain" width="30" height="60" patternUnits="userSpaceOnUse"><path d="M20 5l-6 12M8 36l-5 10M27 44l-4 8" stroke="#a9cbe6" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></pattern>
+          <path fill="#2b4f71" d="M-60 172V110h50V84h44v40h30V70h52v54h36V96h40v30h44V60h56v50h40V90h60v82z"/>
+          <rect class="ai-personalization-landing__rain" x="-500" y="-560" width="1300" height="726" fill="url(#apl-rain)"/>
+          <path fill="#ffe08a" opacity=".4" d="M232 88L400 62V166z"/>
+          <g color="#e6eff6"><use href="#apl-wheel" x="92" y="118" width="52" height="52"/><use href="#apl-wheel" x="212" y="118" width="52" height="52"/></g>
+          <g fill="none" stroke="#ffc53d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M118 144L160 146L150 112ZM160 146L140 56M214 46L228 104L238 144"/><path stroke-width="10" d="M153 125L226 102"/><path stroke="#e6eff6" stroke-width="7" d="M126 54H154M202 44H224M160 146l8 11h8"/></g>
+          <rect x="183" y="105" width="10" height="18" rx="3" fill="#e6eff6" transform="rotate(-17 188 114)"/>
+          <circle cx="231" cy="88" r="6" fill="#fff3c9"/>
+        </svg>
+      </div>
+      <ul class="ai-personalization-landing__features"><li><b>9 sec</b>to fold</li><li><b>11 kg</b>to carry</li><li><b>Full</b>mudguards</li></ul>
+      <blockquote class="ai-personalization-landing__quote"><p>“It slides under my desk, and my shoes are still dry.”</p><footer>Tomas R., 9 km and one train each way</footer></blockquote>
+    </article>
+  </section>
+
+  <section class="ai-personalization-landing__view" data-segment="parent">
+    <p class="ai-personalization-landing__signal"><b>Parent</b> Came from a school-run guide</p>
+    <article class="ai-personalization-landing__page">
+      <div class="ai-personalization-landing__bar"><span>quillwheel.example/ride</span></div>
+      <div class="ai-personalization-landing__hero">
+        <p class="ai-personalization-landing__brand"><svg width="22" height="22" aria-hidden="true"><use href="#apl-wheel"/></svg>Quillwheel</p>
+        <h2>Two kids, one school run, no car.</h2>
+        <button class="ai-personalization-landing__cta" popovertarget="apl-parent">Try with the kids</button>
+        <p class="ai-personalization-landing__note" id="apl-parent" popover>Saturday, 10:00. We have small helmets ready.</p>
+        <svg class="ai-personalization-landing__art" viewBox="30 26 326 152" preserveAspectRatio="xMidYMax" role="img" aria-label="A cargo bike with one child in the box and one in a rear seat">
+          <path fill="#84c7a2" d="M-60 172V130Q50 70 180 128T440 100V172z"/>
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="7">
+            <use href="#apl-wheel" x="44" y="102" width="68" height="68"/><use href="#apl-wheel" x="294" y="122" width="48" height="48"/>
+            <path stroke="#1d2126" stroke-width="5" d="M58 100H116M66 100L78 136"/>
+            <path stroke="#d9482a" d="M78 136L128 138L115 86ZM118 98L176 150H286L302 116L318 146M176 150L160 66"/>
+            <path stroke="#1d2126" d="M102 82H130M161 70L158 60H142M128 138l8 12h8"/>
+          </g>
+          <use href="#apl-kid" x="80" y="56" fill="#1c62a5"/>
+          <path fill="none" stroke="#1c62a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M82 89H95V108"/>
+          <path fill="#fff" d="M50 50q0-4 4-4h6l6 38h30v12H62q-6 0-7-6z"/>
+          <use href="#apl-kid" x="234" y="66" fill="#d9482a"/>
+          <path fill="#ffd257" stroke="#ffd257" stroke-width="6" stroke-linejoin="round" d="M181 94H291L278 142H192z"/>
+          <path stroke="#e0a92b" stroke-width="3" d="M185 110H287M189 126H282"/>
+        </svg>
+      </div>
+      <ul class="ai-personalization-landing__features"><li><b>2 seats</b>with harness</li><li><b>80 kg</b>in the box</li><li><b>Low</b>easy step-in</li></ul>
+      <blockquote class="ai-personalization-landing__quote"><p>“Mornings used to be a fight. Now they race me to the bike.”</p><footer>Leila M., mother of two</footer></blockquote>
+    </article>
+  </section>
+</div>
+<!-- use:end -->
+</body>
+</html>

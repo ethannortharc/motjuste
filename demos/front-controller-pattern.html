@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarn Library: one way in</title>
+<style id="scene">
+:root{--ink:#16213a;--out:#d6e1e5;--in:#f4f7f5;--lit:#ffcb3d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--out)}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.scene{display:block;width:100%;height:100%;overflow:visible}
+.m{display:none}
+.c1{--k:#74399a}.c2{--k:#0d639e}.c3{--k:#37732a}.c4{--k:#d0351d}
+.wall{fill:var(--ink)}.inside{fill:var(--in)}.lit{fill:var(--lit)}
+.line{fill:none;stroke:var(--k);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
+.m .line{stroke-width:5}
+.thread{stroke:var(--ink);stroke-width:3}
+.stop{fill:#fff;stroke:var(--ink);stroke-width:4}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.k{fill:var(--k)}
+.req{font-size:24px;font-weight:600}
+.small{font-size:20px;font-weight:500}
+.code{font-size:44px;font-weight:700}
+.big{font-size:54px;font-weight:700;fill:var(--lit);letter-spacing:-1px}
+.sub{font-size:22px;fill:#e3e8f2}
+.step{font-size:26px;font-weight:700;fill:#fff;text-anchor:middle}
+.tape{fill:#fff}
+.log{font-size:17px;font-weight:600}
+.name{font-size:36px;font-weight:700;fill:#fff}
+.does{font-size:20px;font-weight:500;fill:#fff}
+.m .req{font-size:16px}.m .small{font-size:15px}.m .code{font-size:23px}
+.m .big{font-size:29px;letter-spacing:-.5px}.m .sub{font-size:15px}
+.m .step{font-size:20px;text-anchor:end}
+.m .log{font-size:15px}.m .name{font-size:25px}.m .does{font-size:15px}
+
+/* resting state: one delivered, one at Route, one at Log, one sent back */
+.t{fill:var(--k)}
+.t.c3 .mark{opacity:0}
+.d .t.c1{--a:190px;--b:190px;transform:translate(950px,295px)}
+.d .t.c2{--a:330px;--b:400px;transform:translate(840px,400px)}
+.d .t.c3{--a:470px;--b:610px;transform:translate(530px,400px)}
+.d .t.c4{--a:610px;transform:translate(690px,570px)}
+.m .t.c1{--a:40px;--c:324px;--b:65px;transform:translate(182px,598px)}
+.m .t.c2{--a:84px;--c:308px;--b:195px;transform:translate(300px,510px)}
+.m .t.c3{--a:128px;--c:292px;--b:325px;transform:translate(300px,275px)}
+.m .t.c4{--a:172px;--c:276px;transform:translate(364px,330px)}
+
+@media (max-width:899px),(orientation:portrait){.d{display:none}.m{display:block}}
+
+@media (prefers-reduced-motion:no-preference){
+.t{animation:pass 14s linear infinite}
+.t.c4{animation-name:refuse}
+.m .t{animation-name:pass-m}
+.m .t.c4{animation-name:refuse-m}
+.t .mark{animation:mark 14s linear infinite}
+.t.c1,.t.c1 .mark{animation-delay:-4.34s}
+.t.c2,.t.c2 .mark{animation-delay:-.84s}
+.t.c3,.t.c3 .mark{animation-delay:-11.34s}
+.t.c4,.t.c4 .mark{animation-delay:-7.84s}
+}
+@keyframes mark{0%,39%{opacity:0}41%,100%{opacity:1}}
+@keyframes pass{
+0%{transform:translate(48px,var(--a));opacity:0}
+3%{opacity:1}
+14%{transform:translate(290px,var(--a))}
+23%{transform:translate(410px,400px)}
+27%,31%{transform:translate(530px,400px)}
+37%,43%{transform:translate(690px,400px)}
+49%,53%{transform:translate(840px,400px)}
+56%{transform:translate(900px,400px)}
+63%{transform:translate(1000px,var(--b))}
+67%{transform:translate(1050px,var(--b))}
+92%{transform:translate(1050px,var(--b));opacity:1}
+96%,100%{transform:translate(1050px,var(--b));opacity:0}}
+@keyframes refuse{
+0%{transform:translate(48px,var(--a));opacity:0}
+3%{opacity:1}
+14%{transform:translate(290px,var(--a))}
+23%{transform:translate(410px,400px)}
+27%,31%{transform:translate(530px,400px)}
+37%,43%{transform:translate(690px,400px)}
+54%{transform:translate(690px,700px)}
+68%{transform:translate(330px,700px)}
+92%{transform:translate(330px,700px);opacity:1}
+96%,100%{transform:translate(330px,700px);opacity:0}}
+@keyframes pass-m{
+0%{transform:translate(196px,var(--a));opacity:0}
+3%{opacity:1}
+12%{transform:translate(var(--c),var(--a))}
+23%{transform:translate(300px,215px)}
+27%,31%{transform:translate(300px,275px)}
+37%,43%{transform:translate(300px,430px)}
+49%,53%{transform:translate(300px,510px)}
+56%{transform:translate(300px,556px)}
+64%{transform:translate(var(--b),640px)}
+67%{transform:translate(var(--b),680px)}
+92%{transform:translate(var(--b),680px);opacity:1}
+96%,100%{transform:translate(var(--b),680px);opacity:0}}
+@keyframes refuse-m{
+0%{transform:translate(196px,var(--a));opacity:0}
+3%{opacity:1}
+12%{transform:translate(var(--c),var(--a))}
+23%{transform:translate(300px,215px)}
+27%,31%{transform:translate(300px,275px)}
+37%,43%{transform:translate(300px,430px)}
+47%{transform:translate(364px,430px)}
+64%{transform:translate(364px,185px)}
+92%{transform:translate(364px,185px);opacity:1}
+96%,100%{transform:translate(364px,185px);opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<circle id="disc" r="18" stroke="#fff" stroke-width="4"/>
+<path id="yes" d="M-8 0l5.500 6L8-6" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="no" d="M-6-6L6 6M6-6L-6 6" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/>
+</defs></svg>
+
+<svg class="scene d" viewBox="0 0 1280 800" role="img" aria-label="Four library requests enter through one doorway, are logged, checked for a session and routed. Three reach Books, Loans and Rooms; one without a session is sent back with 401.">
+<rect class="inside" x="900" y="-2000" width="4000" height="5000"/>
+<rect class="wall" x="410" y="-2000" width="490" height="5000"/>
+<rect class="lit" x="410" y="358" width="490" height="84"/>
+
+<g class="c4"><path class="line" d="M48 610H290L410 400"/><path class="line" d="M690 400V700H280M296 686L280 700L296 714"/></g>
+<g class="c1"><path class="line" d="M48 190H290L410 400M900 400L1000 190H1060"/></g>
+<g class="c3"><path class="line" d="M48 470H290L410 400M900 400L1000 610H1060"/></g>
+<g class="c2"><path class="line" d="M48 330H290L410 400M900 400H1060"/></g>
+<path class="thread" d="M410 400H900"/>
+
+<g class="mono req">
+<text class="c1 k" x="48" y="158">GET /books/tides</text>
+<text class="c2 k" x="48" y="298">POST /loans</text>
+<text class="c3 k" x="48" y="438">GET /rooms/2</text>
+<text class="c4 k" x="48" y="578">DELETE /loans/88</text>
+</g>
+<text class="small" x="48" y="652" fill="#16213a">no session</text>
+<text class="mono code c4 k" x="48" y="716">401</text>
+<text class="small" x="140" y="714" fill="#16213a">sent back</text>
+
+<text class="big" x="438" y="130">One way in</text>
+<text class="sub" x="440" y="168">for every request to Tarn Library</text>
+
+<path class="tape" d="M426 442H634V620l-13 10-13-10-13 10-13-10-13 10-13-10-13 10-13-10-13 10-13-10-13 10-13-10-13 10-13-10-13 10-13-10z"/>
+<g class="mono log">
+<text class="c1 k" x="438" y="486">09:41 /books/tides</text>
+<text class="c2 k" x="438" y="521">09:42 /loans</text>
+<text class="c3 k" x="438" y="556">09:42 /rooms/2</text>
+<text class="c4 k" x="438" y="591">09:43 /loans/88</text>
+</g>
+
+<circle class="stop" cx="530" cy="400" r="27"/><circle class="stop" cx="690" cy="400" r="27"/><circle class="stop" cx="840" cy="400" r="27"/>
+<text class="step" x="530" y="336">Log</text><text class="step" x="690" y="336">Session</text><text class="step" x="840" y="336">Route</text>
+
+<g class="c1"><rect class="k" x="1050" y="126" width="3000" height="128"/><text class="name" x="1086" y="187">Books</text><text class="does" x="1087" y="219">find a title</text></g>
+<g class="c2"><rect class="k" x="1050" y="336" width="3000" height="128"/><text class="name" x="1086" y="397">Loans</text><text class="does" x="1087" y="429">lend a copy</text></g>
+<g class="c3"><rect class="k" x="1050" y="546" width="3000" height="128"/><text class="name" x="1086" y="607">Rooms</text><text class="does" x="1087" y="639">hold a room</text></g>
+
+<g class="t c1"><use href="#disc"/><use class="mark" href="#yes"/></g>
+<g class="t c2"><use href="#disc"/><use class="mark" href="#yes"/></g>
+<g class="t c3"><use href="#disc"/><use class="mark" href="#yes"/></g>
+<g class="t c4"><use href="#disc"/><use class="mark" href="#no"/></g>
+</svg>
+
+<svg class="scene m" viewBox="0 0 390 800" role="img" aria-label="Four library requests enter through one doorway, are logged, checked for a session and routed. Three reach Books, Loans and Rooms; one without a session is sent back with 401.">
+<rect class="inside" x="-2000" y="556" width="5000" height="3000"/>
+<rect class="wall" x="-2000" y="215" width="5000" height="341"/>
+<rect class="lit" x="262" y="215" width="76" height="341"/>
+
+<g class="c4"><path class="line" d="M196 172H276L300 215"/><path class="line" d="M300 430H364V152M354 163L364 152L374 163"/></g>
+<g class="c3"><path class="line" d="M196 128H292L300 215M300 556L325 640V690"/></g>
+<g class="c2"><path class="line" d="M196 84H308L300 215M300 556L195 640V690"/></g>
+<g class="c1"><path class="line" d="M196 40H324L300 215M300 556L65 640V690"/></g>
+<path class="thread" d="M300 215V556"/>
+
+<g class="mono req">
+<text class="c1 k" x="18" y="45">GET /books/tides</text>
+<text class="c2 k" x="18" y="89">POST /loans</text>
+<text class="c3 k" x="18" y="133">GET /rooms/2</text>
+<text class="c4 k" x="18" y="177">DELETE /loans/88</text>
+</g>
+<text class="small" x="18" y="199" fill="#16213a">no session</text>
+<text class="mono code c4 k" x="361" y="138" text-anchor="middle">401</text>
+
+<text class="big" x="18" y="253">One way in</text>
+<text class="sub" x="18" y="277">to Tarn Library</text>
+
+<path class="tape" d="M78 296H262V390l-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8-11.500 8-11.500-8z"/>
+<g class="mono log">
+<text class="c1 k" x="86" y="318">09:41 /books/tides</text>
+<text class="c2 k" x="86" y="339">09:42 /loans</text>
+<text class="c3 k" x="86" y="360">09:42 /rooms/2</text>
+<text class="c4 k" x="86" y="381">09:43 /loans/88</text>
+</g>
+
+<circle class="stop" cx="300" cy="275" r="19"/><circle class="stop" cx="300" cy="430" r="19"/><circle class="stop" cx="300" cy="510" r="19"/>
+<text class="step" x="248" y="282">Log</text><text class="step" x="248" y="437">Session</text><text class="step" x="248" y="517">Route</text>
+
+<g class="c1"><rect class="k" x="-2000" y="680" width="2129" height="2000"/><text class="name" x="16" y="736">Books</text><text class="does" x="16" y="760">find a title</text></g>
+<g class="c2"><rect class="k" x="131" y="680" width="128" height="2000"/><text class="name" x="145" y="736">Loans</text><text class="does" x="145" y="760">lend a copy</text></g>
+<g class="c3"><rect class="k" x="261" y="680" width="2129" height="2000"/><text class="name" x="275" y="736">Rooms</text><text class="does" x="275" y="760">hold a room</text></g>
+
+<g class="t c1"><g transform="scale(.64)"><use href="#disc"/><use class="mark" href="#yes"/></g></g>
+<g class="t c2"><g transform="scale(.64)"><use href="#disc"/><use class="mark" href="#yes"/></g></g>
+<g class="t c3"><g transform="scale(.64)"><use href="#disc"/><use class="mark" href="#yes"/></g></g>
+<g class="t c4"><g transform="scale(.64)"><use href="#disc"/><use class="mark" href="#no"/></g></g>
+</svg>
+</body>
+</html>

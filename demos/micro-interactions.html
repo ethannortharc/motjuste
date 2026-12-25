@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thimblestring Puppet House</title>
+<style id="core">
+@property --mi-y { syntax: "<length>"; inherits: true; initial-value: 0px }
+@property --mi-fill { syntax: "<color>"; inherits: true; initial-value: #f6b545 }
+.micro-interactions {
+  --mi-size: 1.75rem;   /* text size, everything scales with it */
+  --mi-idle: #f6b545;   /* colour at rest */
+  --mi-wait: #d9b58c;   /* colour while loading */
+  --mi-ok: #62d28d;     /* colour on success */
+  --mi-ink: #2a0f26;    /* text, ring and tick */
+  --mi-x: 50%;          /* where the ripple starts */
+  --mi-time: 7s;        /* full run, rest to success; 1% = 70ms */
+  --mi-spin: .8s;       /* one turn of the ring */
+  --mi-loops: infinite; /* runs of the --auto variant */
+  --mi-run: initial;    /* unset = no animation, set by the states below */
+  position: relative; display: inline-block; color: var(--mi-ink);
+  font: 700 var(--mi-size)/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+/* plays by itself until someone points at it or tabs to it */
+.micro-interactions--auto:not(:hover, :has(:focus-visible)) { --mi-run: var(--mi-time) var(--mi-loops) both }
+/* a real click joins the same timeline at the press and stays on success */
+.micro-interactions:has(:checked) { --mi-run: var(--mi-time) calc(var(--mi-time) * -.33) both }
+
+/* the "switch" attribute adds a haptic tap on iPhones */
+.micro-interactions__input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.micro-interactions__face {
+  --mi-fill: var(--mi-idle);
+  position: relative; display: grid; place-items: center; box-sizing: border-box; width: 11em;
+  margin-bottom: .32em; padding: .75em 0; border-radius: .6em; overflow: hidden; white-space: nowrap;
+  background: var(--mi-fill); translate: 0 var(--mi-y);
+  box-shadow: 0 calc(.32em - var(--mi-y)) 0 color-mix(in oklab, var(--mi-fill), var(--mi-ink) 50%);
+  transition: --mi-y .16s ease-out, --mi-fill .16s, scale .09s;
+  animation: mi-face var(--mi-run) ease-out;
+}
+.micro-interactions:hover .micro-interactions__face { --mi-y: -.2em; --mi-fill: color-mix(in oklab, var(--mi-idle), #fff 28%) }
+.micro-interactions:active .micro-interactions__face { --mi-y: .24em; scale: .985; transition-duration: .09s }
+.micro-interactions :focus-visible + .micro-interactions__face { outline: .09em solid var(--mi-fill); outline-offset: .18em }
+.micro-interactions__face > * { grid-area: 1 / 1 }
+.micro-interactions__ripple { position: absolute; left: var(--mi-x); top: 50%; width: 9em; height: 9em; margin: -4.5em; border-radius: 50%; background: #fff; opacity: 0; animation: mi-ripple var(--mi-run) ease-out }
+.micro-interactions__ask { position: relative; animation: mi-ask var(--mi-run) ease-out }
+.micro-interactions__ring { box-sizing: border-box; width: 1.25em; height: 1.25em; border: .18em solid color-mix(in srgb, currentColor 24%, transparent); border-top-color: currentColor; border-radius: 50%; opacity: 0; animation: mi-ring var(--mi-run) ease-out, mi-spin var(--mi-spin) linear infinite }
+.micro-interactions__done { display: flex; align-items: center; gap: .35em; opacity: 0; animation: mi-done var(--mi-run) ease-out }
+.micro-interactions__done svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: mi-tick var(--mi-run) ease-out }
+
+@keyframes mi-face {
+  0% { --mi-y: 0px; --mi-fill: var(--mi-ok) }
+  4%, 16% { --mi-y: 0px; --mi-fill: var(--mi-idle) }
+  18.3%, 32% { --mi-y: -.2em; --mi-fill: color-mix(in oklab, var(--mi-idle), #fff 28%) }
+  33.3%, 34.5% { --mi-y: .24em; --mi-fill: var(--mi-idle) }
+  37%, 66% { --mi-y: 0px; --mi-fill: var(--mi-wait) }
+  70.6%, 100% { --mi-y: 0px; --mi-fill: var(--mi-ok) }
+}
+@keyframes mi-ripple { 0%, 32.8% { scale: 0; opacity: .75 } 38.8%, 100% { scale: 1; opacity: 0 } }
+@keyframes mi-ask { 0% { opacity: 0; translate: 0 .5em } 4%, 36% { opacity: 1; translate: 0 0 } 38%, 100% { opacity: 0; translate: 0 -.5em } }
+@keyframes mi-ring { 0%, 37% { opacity: 0; scale: .5 } 39.5%, 65% { opacity: 1; scale: 1 } 67%, 100% { opacity: 0; scale: .5 } }
+@keyframes mi-done { 0% { opacity: 1; translate: 0 0 } 3%, 66% { opacity: 0; translate: 0 .5em } 70.6%, 100% { opacity: 1; translate: 0 0 } }
+@keyframes mi-tick { 0%, 3% { stroke-dashoffset: 0 } 4%, 67% { stroke-dashoffset: 1 } 70.6%, 100% { stroke-dashoffset: 0 } }
+@keyframes mi-spin { to { rotate: 1turn } }
+@media (prefers-reduced-motion: reduce) {
+  .micro-interactions { --mi-time: 1ms; --mi-loops: 1; --mi-spin: 0s }
+  .micro-interactions__face { transition: none }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box }
+body { margin: 0; overflow-x: clip; color: #f8ebdc; background: radial-gradient(56% 62% at 66% 38%, #4a2345, transparent) #260f24; font: 15px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif }
+p, h1, ol { margin: 0; padding: 0 }
+main {
+  --u: clamp(46px, 4.6875vw, 60px);
+  --mi-run: 7s infinite both;
+  display: grid; grid-template-rows: auto 1fr auto; gap: 28px;
+  width: min(1120px, 87.5vw); min-height: 100vh; min-height: 100dvh; margin: auto; padding: 42px 0 44px;
+}
+/* the hand, the little page and the marker follow whoever is in charge */
+main:has(.live label:hover, .live :focus-visible) { --mi-run: initial }
+main:has(.live :checked) { --mi-run: 7s -2.31s both }
+.house { font-weight: 600; color: #d9b9d2 }
+
+.stage { display: grid; grid-template-columns: auto 1fr auto; align-self: center }
+.page { display: block; width: calc(var(--u) * 4.5); border-radius: 10px; background: #f8ebdc }
+.tiny { --mi-idle: #f6b545; --mi-wait: #d9b58c; --mi-ok: #62d28d; --mi-fill: var(--mi-idle); font-size: 14px; fill: var(--mi-fill); stroke: #2a0f26; stroke-width: 1.5; translate: 0 var(--mi-y); animation: mi-face var(--mi-run) ease-out }
+.beam { margin-left: calc(var(--u) * -.36); background: linear-gradient(90deg, #f6b54570, #f6b54512); clip-path: polygon(0 72.6%, 100% 25.3%, 100% 69.8%, 0 80.7%) }
+.hero { display: grid; grid-template-rows: 1fr auto 1fr }
+.bill { align-self: end; padding-bottom: 24px; color: #d9b9d2 }
+h1 { font: 500 28px/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: #f8ebdc; text-wrap: balance }
+.live { position: relative; width: max-content; font-size: var(--u) }
+.live .micro-interactions { --mi-size: var(--u); --mi-x: 80%; display: block }
+
+.hand { position: absolute; left: 80%; top: 50%; width: 1.25em; margin-left: -.47em; pointer-events: none; transform-origin: 37.5% 6%; translate: 1em 1.9em; animation: hand var(--mi-run) ease-in-out }
+.hand svg { display: block; width: 100%; overflow: visible }
+.hand::before, .hand::after { content: ""; position: absolute; left: 37%; bottom: 95%; width: 1px; height: var(--string, 100vh); background: linear-gradient(#f8ebdc00, #f8ebdc99 30%) }
+.hand::after { left: 86%; bottom: 58% }
+main:has(.live label:hover, .live :focus-visible, .live :checked) .hand { opacity: 0 }
+@keyframes hand {
+  0%, 5% { translate: 1em 1.9em }
+  14%, 32% { translate: 0 0; scale: 1 }
+  33.3%, 34.5% { translate: 0 .1em; scale: .9 }
+  37%, 41% { translate: 0 0; scale: 1 }
+  52%, 100% { translate: 1em 1.9em }
+}
+
+.strip { --dx: 100%; --dy: 0%; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none }
+.strip::before { content: ""; position: absolute; top: -1px; left: 0; width: 20%; height: 3px; padding-right: 26px; background: #f6b545 content-box; translate: var(--dx) var(--dy); animation: mark var(--mi-run) ease-in-out }
+@keyframes mark {
+  0%, 14% { translate: 0 0 }
+  16%, 31.5% { translate: var(--dx) var(--dy) }
+  33%, 36% { translate: calc(var(--dx) * 2) calc(var(--dy) * 2) }
+  38%, 65% { translate: calc(var(--dx) * 3) calc(var(--dy) * 3) }
+  67%, 100% { translate: calc(var(--dx) * 4) calc(var(--dy) * 4) }
+}
+.strip p { display: flex; justify-content: space-between; margin: 0 26px 22px 0; padding-top: 12px; border-top: 1px solid #f8ebdc33 }
+.strip span span, .strip p span { font-variant-numeric: tabular-nums }
+.strip p span { font-size: 14px; color: #d0adc9 }
+.spot { position: relative; width: max-content }
+.strip .micro-interactions { --mi-size: clamp(14px, 1.4vw, 18px); --mi-x: 84%; --mi-run: 7s var(--at) paused both; display: block; pointer-events: none }
+.tip { position: absolute; left: var(--hx, 106%); top: var(--hy, 66%); width: 26px; height: 33px; margin-left: -10px; scale: var(--hs, 1); transform-origin: 37.5% 6% }
+
+@media (max-width: 1000px) {
+  main { --u: min(44px, 7.8vw); --string: 24px; width: min(500px, 100vw - 40px); gap: 16px; padding: 20px 0 }
+  .stage { grid-template-columns: 92px 1fr; gap: 22px 18px }
+  .page { width: 92px }
+  .beam { display: none }
+  .hero { display: contents }
+  .bill { align-self: center; padding: 0 }
+  h1 { font-size: 24px; margin-bottom: 6px }
+  .live { grid-column: 1 / -1; margin-bottom: 40px }
+  .strip { --dx: 0%; --dy: 100%; grid-template-columns: 1fr }
+  .strip::before { top: 0; width: 3px; height: 20%; padding: 9px 0 }
+  .strip li { display: flex; align-items: center; justify-content: space-between; padding: 10px 28px 10px 16px }
+  .strip li + li { border-top: 1px solid #f8ebdc22 }
+  .strip p { display: block; margin: 0; padding: 0; border: 0 }
+  .strip p span { display: block }
+  .strip .micro-interactions { --mi-size: 17px }
+}
+@media (prefers-reduced-motion: reduce) {
+  main, main:has(.live :checked) { --mi-run: 1ms both }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hand" viewBox="0 0 32 40">
+    <path d="M12 31h13v7.2H12z" fill="#d5506a" stroke="#2a0f26" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M9 5a3 3 0 0 1 6 0v8.5a2.8 2.8 0 0 1 5.4 1 2.7 2.7 0 0 1 5 1.3 2.5 2.5 0 0 1 4.1 2V25c0 5.5-3.5 9-9 9H18c-3.4 0-5.6-1.4-7.6-4.2L3 21.4c-1-1.5-.6-3 .7-3.8 1.2-.8 2.7-.5 3.7.7L9 20z" fill="#fff6ea" stroke="#2a0f26" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M15 13.5V20m5.4-5.5V20m5-4.2V20" stroke="#2a0f26" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<main>
+  <p class="house">Thimblestring Puppet House</p>
+
+  <section class="stage">
+    <svg class="page" viewBox="0 0 200 270" role="img" aria-label="The booking page in miniature">
+      <defs>
+        <pattern id="seats" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4.5" fill="#cdb2c4"/></pattern>
+        <path id="drape" d="M0 0h30q6 54-14 104H0z" fill="#d5506a"/>
+      </defs>
+      <path d="M0 0h200v104H0z" fill="#4d1f47"/>
+      <circle cx="130" cy="44" r="20" fill="#f9dfa3"/>
+      <path d="M78 0v56" stroke="#f8ebdc" stroke-width=".8"/>
+      <path d="M78 57q-22-21-27 0 4 15 27 5 23 10 27-5-5-21-27 0z" fill="#f2a27c"/>
+      <use href="#drape"/><use href="#drape" transform="matrix(-1 0 0 1 200 0)"/>
+      <path d="M16 118h112v10H16zm0 17h72v6H16z" fill="#4d1f47"/>
+      <path d="M14 154h168v28H14z" fill="url(#seats)"/><circle cx="105" cy="161" r="5.5" fill="#d5506a"/>
+      <path d="M16 200h50v6H16zm0 11h34v5H16zm0 26h168v1.5H16zm0 10h92v5H16z" fill="#b795ae"/>
+      <rect class="tiny" x="96" y="196" width="88" height="22" rx="5"/>
+    </svg>
+    <div class="beam"></div>
+    <div class="hero">
+      <div class="bill"><h1>The Moth Who Kept the Moon</h1><p>Row C, seat 4. Saturday, 7.30 pm</p></div>
+      <div class="live">
+<!-- use:start -->
+<label class="micro-interactions micro-interactions--auto">
+  <input class="micro-interactions__input" type="checkbox" switch aria-label="Save seat">
+  <span class="micro-interactions__face">
+    <span class="micro-interactions__ripple"></span>
+    <span class="micro-interactions__ask">Save seat</span>
+    <span class="micro-interactions__ring"></span>
+    <span class="micro-interactions__done"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.8l5 5L19.5 7"/></svg>Seat saved</span>
+  </span>
+</label>
+<!-- use:end -->
+        <span class="hand" aria-hidden="true"><svg viewBox="0 0 32 40"><use href="#hand"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <ol class="strip">
+    <li style="--at:-.7s"><p><b>Rest</b><span>0 ms</span></p>
+      <div class="spot" aria-hidden="true"><span class="micro-interactions"><span class="micro-interactions__face"><span class="micro-interactions__ask">Save seat</span></span></span><svg class="tip"><use href="#hand"/></svg></div></li>
+    <li style="--at:-1.75s;--hx:84%;--hy:46%"><p><b>Hover</b><span>160 ms</span></p>
+      <div class="spot" aria-hidden="true"><span class="micro-interactions"><span class="micro-interactions__face"><span class="micro-interactions__ask">Save seat</span></span></span><svg class="tip"><use href="#hand"/></svg></div></li>
+    <li style="--at:-2.4s;--hx:84%;--hy:52%;--hs:.88"><p><b>Press</b><span>90 ms</span></p>
+      <div class="spot" aria-hidden="true"><span class="micro-interactions"><span class="micro-interactions__face"><span class="micro-interactions__ripple"></span><span class="micro-interactions__ask">Save seat</span></span></span><svg class="tip"><use href="#hand"/></svg></div></li>
+    <li style="--at:-3.5s;--hx:98%;--hy:72%"><p><b>Waiting</b><span>800 ms a turn</span></p>
+      <div class="spot" aria-hidden="true"><span class="micro-interactions"><span class="micro-interactions__face"><span class="micro-interactions__ask">Save seat</span><span class="micro-interactions__ring"></span></span></span><svg class="tip"><use href="#hand"/></svg></div></li>
+    <li style="--at:-6.3s"><p><b>Saved</b><span>320 ms</span></p>
+      <div class="spot" aria-hidden="true"><span class="micro-interactions"><span class="micro-interactions__face"><span class="micro-interactions__done"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.8l5 5L19.5 7"/></svg>Seat saved</span></span></span><svg class="tip"><use href="#hand"/></svg></div></li>
+  </ol>
+</main>
+</body>
+</html>

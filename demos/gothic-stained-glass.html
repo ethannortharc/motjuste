@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rose of the Twelve Months</title>
+<style id="core">
+.gothic-stained-glass{
+  --ruby:#d5122e;        /* the four jewel colors */
+  --cobalt:#1a4be0;
+  --emerald:#0b9a58;
+  --amber:#ffae1c;
+  --pale:#ffedc2;        /* faces, linen, blades */
+  --lead:#08070b;        /* came between the pieces */
+  --lead-width:2.2;      /* main lead lines */
+  --detail-width:1.3;    /* lead inside the story panels */
+  --stone:#1d1a23;       /* window surround */
+  --stone-lit:#4d4658;   /* moulding that catches light */
+  --field:var(--cobalt); /* panel background */
+  --rim:var(--ruby);     /* panel border */
+  --robe:var(--ruby);    /* figure's tunic */
+  overflow:visible;
+}
+.gothic-stained-glass--ruby{--field:var(--ruby);--rim:var(--cobalt);--robe:var(--emerald)}
+
+/* backlight: streaky glass plus a bloom that bleeds over the lead */
+.gothic-stained-glass__light{filter:url(#gsg-light);stroke:var(--lead);stroke-width:var(--lead-width);stroke-linejoin:round}
+
+.gothic-stained-glass__ruby{fill:var(--ruby)}
+.gothic-stained-glass__cobalt{fill:var(--cobalt)}
+.gothic-stained-glass__emerald{fill:var(--emerald)}
+.gothic-stained-glass__amber{fill:var(--amber)}
+.gothic-stained-glass__pale{fill:var(--pale)}
+.gothic-stained-glass__field{fill:var(--field)}
+.gothic-stained-glass__rim{fill:var(--rim)}
+.gothic-stained-glass__robe{fill:var(--robe)}
+
+/* line work painted on the glass */
+.gothic-stained-glass__stain{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linecap:round}
+.gothic-stained-glass__stain--thick{stroke-width:4.4}
+.gothic-stained-glass__seed{fill:none;stroke:var(--pale);stroke-width:3;stroke-linecap:round}
+
+/* beaded borders: one path, stroked several times */
+.gothic-stained-glass__medallion{stroke-width:var(--lead-width)}
+.gothic-stained-glass__story{stroke-width:var(--detail-width)}
+.gothic-stained-glass__ticks{fill:none;stroke-width:8;stroke-dasharray:1.8 10.45}
+.gothic-stained-glass__pearls{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round;stroke-dasharray:.01 12.24;stroke-dashoffset:-7}
+.gothic-stained-glass__border{fill:none;stroke-width:32}
+.gothic-stained-glass__border--glass{stroke:var(--ruby);stroke-width:27}
+.gothic-stained-glass__border--amber{stroke:var(--amber);stroke-width:27;stroke-dasharray:17.5 22.5;stroke-dashoffset:-2.5}
+.gothic-stained-glass__border--ticks{stroke-width:27;stroke-dasharray:2.5 17.5}
+
+/* stone moulding */
+.gothic-stained-glass__stone{fill:var(--lead);stroke:var(--stone);stroke-width:44}
+.gothic-stained-glass__stone--lit{stroke:var(--stone-lit);stroke-width:26}
+.gothic-stained-glass__stone--deep{stroke:var(--lead);stroke-width:19}
+</style>
+<style id="scene">
+body{margin:0;background:#08070b}
+.nave{display:block}
+.r{fill:var(--ruby)}.c{fill:var(--cobalt)}.e{fill:var(--emerald)}.a{fill:var(--amber)}.p{fill:var(--pale)}
+.f{fill:var(--field)}.m{fill:var(--rim)}
+.t{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linecap:round}
+.d{fill:none;stroke:var(--pale);stroke-width:3;stroke-linecap:round}
+.months{stroke-width:var(--detail-width)}
+.months>:nth-child(even),.alt{--field:var(--ruby);--rim:var(--cobalt);--robe:var(--emerald)}
+.tracery{fill:#08070b;stroke:#5a5166;stroke-width:3}
+.rib{fill:none;stroke:#131118;stroke-width:46}
+.rib2{stroke:#2b2733;stroke-width:32}
+.rib3{stroke:#453e50;stroke-width:9}
+.rib4{stroke:#0d0b11;stroke-width:3}
+.spill{mix-blend-mode:screen}
+.wood{fill:#1d120f;stroke:#6b4334;stroke-width:1.5}
+</style>
+</head>
+<body>
+<svg class="nave" viewBox="0 0 1280 800" width="1280" height="800">
+<defs>
+  <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="640" cy="306" r="780"><stop stop-color="#453b57"/><stop offset=".5" stop-color="#221d2b"/><stop offset="1" stop-color="#09080c"/></radialGradient>
+  <radialGradient id="halo"><stop offset=".6" stop-color="#5a56e0" stop-opacity=".42"/><stop offset=".8" stop-color="#8a2458" stop-opacity=".13"/><stop offset="1" stop-color="#8a2458" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#0c0a10"/><stop offset=".5" stop-color="#1c1822"/><stop offset="1" stop-color="#0b090e"/></linearGradient>
+  <linearGradient id="fadeg" x2="0" y2="1"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#fff" stop-opacity=".26"/><stop offset=".97" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cast"><stop stop-color="#e0304a"/><stop offset=".16" stop-color="#ffb84a"/><stop offset=".3" stop-color="#3b5fe8"/><stop offset=".5" stop-color="#7a2b52"/><stop offset=".68" stop-color="#2c4a9c"/><stop offset="1" stop-color="#33211f"/></linearGradient>
+  <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800"><rect width="1280" height="800" fill="url(#fadeg)"/></mask>
+  <filter id="soft"><feGaussianBlur stdDeviation="4 2.5"/></filter>
+  <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
+  <pattern id="blocks" width="104" height="60" patternUnits="userSpaceOnUse"><path d="M0 1H104M0 31H104M30 1V31M82 31V60" stroke="#07060a" stroke-width="2" opacity=".6"/><path d="M0 3H104M0 33H104" stroke="#8b80a0" opacity=".16"/></pattern>
+  <pattern id="arcade" x="862" y="650" width="33" height="54" patternUnits="userSpaceOnUse"><path d="M5 54V24Q6 12 16.500 5Q27 12 28 24V54" fill="#0d0807" stroke="#5b392d" stroke-width="1.500"/></pattern>
+  <path id="petal" d="M-12-55Q0-59 12-55L21-94Q18-112 0-125Q-18-112-21-94Z"/>
+  <g id="wedge">
+    <path class="a" d="M0-43L-8-27L0-17L8-27Z"/>
+    <use href="#petal" class="f"/><path class="e" d="M-12-55Q0-59 12-55L16-73Q0-81-16-73Z"/><path d="M0-77V-125M-21-94H21"/><circle class="m" cy="-95" r="11"/><circle class="a" cy="-95" r="4.500"/>
+    <circle class="a" cx="35.500" cy="-132.300" r="8"/>
+    <circle class="f" cy="-246" r="21"/><path d="M-21-246H21M0-267V-225"/><circle class="e" cy="-246" r="13"/><circle class="a" cy="-246" r="6"/>
+    <use href="#gsg-foil" transform="rotate(15) translate(0 -237) scale(1.150)"/>
+  </g>
+  <g id="pair"><use href="#wedge"/><use href="#wedge" class="alt" transform="rotate(30)"/></g>
+  <g id="half"><use href="#pair"/><use href="#pair" transform="rotate(60)"/><use href="#pair" transform="rotate(120)"/></g>
+  <g id="s1"><use href="#petal" stroke-width="8"/><circle cy="-176" r="45"/><circle cy="-246" r="23.500"/><circle cy="-237" r="32" transform="rotate(15)"/><circle cx="35.500" cy="-132.300" r="10"/></g>
+  <g id="s3"><use href="#s1"/><use href="#s1" transform="rotate(30)"/><use href="#s1" transform="rotate(60)"/></g>
+  <g id="ribs"><path id="rib" class="rib" d="M318 640V230A640 640 0 0 1 404-90M318 230A330 330 0 0 0 160-54"/><use href="#rib" class="rib2"/></g>
+  <path id="shaft" d="M318 640V230A640 640 0 0 1 404-90M318 230A330 330 0 0 0 160-54"/>
+  <path id="flags" d="M640 620v180M560 620l-45 180M480 620l-90 180M400 620l-135 180M320 620l-180 180M240 620l-225 180M160 620l-270 180M80 620l-315 180"/>
+  <path id="end" class="wood" d="M826 782V664q0-14 8-21q-11-8-1-17l7-13l7 13q10 9-1 17q8 7 8 21V782Z"/>
+  <g id="column"><use href="#ribs"/><use href="#shaft" fill="none" stroke="#2b2733" stroke-width="32"/><use href="#shaft" fill="none" stroke="#4a4256" stroke-width="10"/><use href="#shaft" fill="none" stroke="#0d0b11" stroke-width="2.500"/><path d="M290 238H346L340 222H296ZM288 640V606H348V640Z" fill="#3a3345" stroke="#0d0b11" stroke-width="2"/></g>
+</defs>
+
+<rect width="1280" height="800" fill="url(#wall)"/>
+<rect width="1280" height="620" fill="url(#blocks)"/>
+<use href="#column"/><use href="#column" transform="translate(1280) scale(-1 1)"/>
+<circle cx="640" cy="306" r="450" fill="url(#halo)" class="spill"/>
+
+<rect y="620" width="1280" height="180" fill="url(#ground)"/>
+
+<!-- use:start -->
+<svg class="gothic-stained-glass" x="65" y="90" width="200" height="492" viewBox="0 -12 200 492" role="img" aria-label="Arched window with a reaper above and a sower below">
+<defs>
+  <filter id="gsg-light" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".04 .014" numOctaves="3" seed="4"/>
+    <feColorMatrix values="1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1" result="n"/>
+    <feComposite in="SourceGraphic" in2="n" operator="arithmetic" k1=".9" k2=".6" result="g"/>
+    <feGaussianBlur stdDeviation="7" result="b"/>
+    <feComposite in="g" in2="b" operator="arithmetic" k2="1" k3=".38"/>
+  </filter>
+  <pattern id="gsg-diaper" x="2" width="28" height="28" patternUnits="userSpaceOnUse" stroke="#08070b" stroke-width="1.6">
+    <path class="gothic-stained-glass__cobalt" d="M0 0H28V28H0Z" stroke="none"/>
+    <path d="M14 0L28 14L14 28L0 14Z" fill="#0f2fa0"/>
+    <path class="gothic-stained-glass__ruby" d="M0 0H6L0 6ZM28 0V6L22 0ZM28 28H22L28 22ZM0 28V22L6 28Z"/>
+  </pattern>
+  <path id="gsg-arch" d="M24 456V150A152 152 0 0 1 100 18.400A152 152 0 0 1 176 150V456Z"/>
+  <clipPath id="gsg-clip"><use href="#gsg-arch"/></clipPath>
+  <g id="gsg-foil">
+    <path class="gothic-stained-glass__rim" d="M-13-13a13 13 0 0 1 26 0a13 13 0 0 1 0 26a13 13 0 0 1-26 0a13 13 0 0 1 0-26z"/>
+    <path d="M-13-13L13 13M13-13L-13 13"/><circle class="gothic-stained-glass__emerald" r="11"/><circle class="gothic-stained-glass__amber" r="6"/>
+  </g>
+  <g id="gsg-medallion" class="gothic-stained-glass__medallion">
+    <circle class="gothic-stained-glass__rim" r="43"/><circle class="gothic-stained-glass__ticks" r="39"/><circle class="gothic-stained-glass__pearls" r="39"/>
+    <circle class="gothic-stained-glass__field" r="35"/><path d="M-34-8L-10-5M34-9L8-14M-5-35L-2-24M-24-25L-8-14" stroke-width="1.3"/>
+    <path class="gothic-stained-glass__emerald" d="M-31 16Q0 11 31 16A35 35 0 0 1-31 16Z"/>
+  </g>
+  <g id="gsg-figure">
+    <path class="gothic-stained-glass__pale" d="M-7 6L-9 20H-4L-1 8L5 20H10L6 6Z"/>
+    <path class="gothic-stained-glass__robe" d="M-4-13H5L9 7H-10ZM1-12L16-7L15-2L1-5Z"/>
+    <path class="gothic-stained-glass__amber" d="M-8-1H7L8 2H-9Z"/>
+    <circle class="gothic-stained-glass__pale" cx="17" cy="-4" r="2.500"/><circle class="gothic-stained-glass__pale" cx=".5" cy="-18.500" r="5.500"/>
+    <path class="gothic-stained-glass__amber" d="M-7-19Q-4-29 8-21Z"/>
+  </g>
+  <g id="gsg-reaper" class="gothic-stained-glass__story">
+    <use href="#gsg-medallion"/><use href="#gsg-figure" x="-10"/>
+    <path class="gothic-stained-glass__stain" d="M14 18V-2M19 18V-6M24 17V-3"/><path class="gothic-stained-glass__stain gothic-stained-glass__stain--thick" d="M14-3v-5M19-7v-6M24-4v-5"/>
+    <path class="gothic-stained-glass__pale" d="M6-4Q3-17 14-19Q8-14 9-4Z"/>
+  </g>
+  <g id="gsg-sower" class="gothic-stained-glass__story">
+    <use href="#gsg-medallion"/><use href="#gsg-figure" x="-7"/>
+    <path class="gothic-stained-glass__pale" d="M-13-4Q-17 9-7 9Q1 7-3-4Z"/>
+    <path class="gothic-stained-glass__seed" d="M14 1h.1M19-3h.1M17 7h.1M24 4h.1M12 12h.1M22 12h.1"/>
+  </g>
+</defs>
+<g id="gsg-window">
+  <use href="#gsg-arch" class="gothic-stained-glass__stone"/>
+  <use href="#gsg-arch" class="gothic-stained-glass__stone gothic-stained-glass__stone--lit"/>
+  <use href="#gsg-arch" class="gothic-stained-glass__stone gothic-stained-glass__stone--deep"/>
+  <g class="gothic-stained-glass__light"><g id="gsg-panes" clip-path="url(#gsg-clip)">
+    <use href="#gsg-arch" fill="url(#gsg-diaper)"/>
+    <use href="#gsg-arch" class="gothic-stained-glass__border"/>
+    <use href="#gsg-arch" class="gothic-stained-glass__border gothic-stained-glass__border--glass"/>
+    <use href="#gsg-arch" class="gothic-stained-glass__border gothic-stained-glass__border--amber"/>
+    <use href="#gsg-arch" class="gothic-stained-glass__border gothic-stained-glass__border--ticks"/>
+    <use href="#gsg-foil" transform="translate(100 94) scale(1.150)"/>
+    <use href="#gsg-reaper" transform="translate(100 186) scale(1.300)"/>
+    <use href="#gsg-foil" transform="translate(100 279) scale(1.250)"/>
+    <use href="#gsg-sower" class="gothic-stained-glass--ruby" transform="translate(100 372) scale(1.300)"/>
+  </g></g>
+</g>
+</svg>
+<!-- use:end -->
+
+<svg class="gothic-stained-glass" x="1015" y="90" width="200" height="492" viewBox="0 -12 200 492"><use href="#gsg-window"/></svg>
+
+<g class="gothic-stained-glass" transform="translate(640 306)">
+  <circle r="290" fill="#17141c" stroke="#08070b" stroke-width="5"/>
+  <circle r="281" fill="none" stroke="#3d3648" stroke-width="15"/><circle r="281" fill="none" stroke="#0d0b11" stroke-width="15" stroke-dasharray="2 34.780"/>
+  <circle r="272" fill="none" stroke="#6a6078" stroke-width="2"/>
+  <g class="tracery"><circle r="48"/><use href="#s3"/><use href="#s3" transform="rotate(90)"/><use href="#s3" transform="rotate(180)"/><use href="#s3" transform="rotate(270)"/></g>
+  <g class="gothic-stained-glass__light"><g id="rose">
+    <circle class="c" r="45"/><use href="#half"/><use href="#half" transform="rotate(180)"/><circle class="r" r="16"/><circle class="a" r="8"/>
+    <g class="months">
+      <g transform="translate(0 -176)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-4"/><path class="p" d="M-29 4H29L26 15H-26Z"/><path class="a" d="M9-9h9l-2 6h-1v6h3v2h-9v-2h3v-6h-1z"/><circle class="a" cx="-17" cy="2" r="5"/></g>
+      <g transform="translate(88 -152)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-13"/><path class="a" d="M6 19Q2 7 11 0Q12 5 17-10Q28 6 23 19Z"/><path class="r" d="M11 19Q9 11 15 6Q21 12 19 19Z"/></g>
+      <g transform="translate(152 -88)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-12"/><path class="t" d="M14 19V0M14 6L24-8M14 2L7-14M14 0L17-20"/><path class="d" d="M24-9h.1M7-15h.1M17-21h.1"/><path class="p" d="M5-5l7-6 1 5z"/></g>
+      <g transform="translate(176 0)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-13"/><path class="t" d="M14 19V2"/><circle class="e" cx="14" cy="-9" r="12"/><path class="d" d="M9-13h.1M18-15h.1M14-7h.1M20-6h.1M8-5h.1"/></g>
+      <g transform="translate(152 88)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-15"/><path class="t" d="M3 18V-15q1-7 7-4M12 11v7M21 11v7"/><path class="p" d="M8 10q-2-9 7-9h6q2-5 7-2l-2 5q1 8-5 8h-9q-3 0-4-2z"/></g>
+      <g transform="translate(88 152)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-8"/><path class="t" d="M2-9L20 10"/><path class="p" d="M21 9Q14 20-3 18Q12 14 18 6Z"/></g>
+      <use href="#gsg-reaper" transform="translate(0 176)"/>
+      <g transform="translate(-88 152)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-13"/><path class="a" d="M9 19L13 9L8-1H26L21 9L25 19Z"/><path d="M12 9H22"/><path class="t" d="M3-1L12-20L25-8"/></g>
+      <g transform="translate(-152 88)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-2"/><path class="a" d="M-20 6H20L17 23H-17Z"/><path d="M-19 12H19M-6 6V23M6 6V23"/><g class="r"><circle cx="19" cy="-12" r="3.500"/><circle cx="25" cy="-10" r="3.500"/><circle cx="21" cy="-6" r="3.500"/></g></g>
+      <use href="#gsg-sower" transform="translate(-176 0)"/>
+      <g transform="translate(-152 -88)"><use href="#gsg-medallion"/><path class="e" d="M2-35Q5-17 14-19Q22-12 30-18A35 35 0 0 0 2-35Z"/><use href="#gsg-figure" x="-15"/><path class="t" d="M1-2L13-18M11 12v6M22 12v6"/><path class="p" d="M6 9q0-8 8-8h7q3-3 5-1l-1 3q3 1 4 5l-5 2q-1 3-4 3h-11q-3-1-3-4z"/><path class="d" d="M18-8h.1M24-6h.1"/></g>
+      <g transform="translate(-88 -152)"><use href="#gsg-medallion"/><use href="#gsg-figure" x="-16"/><path class="c" d="M4 19V5a11 11 0 0 1 22 0V19Z"/><path class="a" d="M9 19V9a6 6 0 0 1 12 0V19Z"/><path class="t" d="M-7-7L14 13"/></g>
+    </g>
+  </g></g>
+</g>
+
+<g class="gothic-stained-glass spill" filter="url(#soft)" opacity=".8">
+  <use href="#rose" transform="translate(550 713) skewX(-25) scale(1.200 .29)"/>
+  <use href="#gsg-panes" transform="translate(95 632) skewX(-30) scale(1 .3)" opacity=".7"/>
+</g>
+<g fill="none" stroke="#050407" stroke-width="2" opacity=".75"><use href="#flags"/><use href="#flags" transform="translate(1280) scale(-1 1)"/><path d="M0 621H1280M0 634H1280M0 653H1280M0 680H1280M0 716H1280M0 764H1280"/></g>
+<g class="spill" mask="url(#fade)"><g filter="url(#haze)"><path fill="#e8304c" d="M400 380H480L390 800H200Z"/><path fill="#4a74ff" d="M510 380H610L590 800H410Z"/><path fill="#ffb840" d="M640 380H690L720 800H620Z"/><path fill="#4a74ff" d="M730 380H850L940 800H750Z"/></g></g>
+
+<path d="M822 782H1232L1262 800H790Z" fill="#040305" opacity=".8" filter="url(#soft)"/>
+<path d="M850 706H1200V772H850Z" fill="#070405"/>
+<path class="wood" d="M850 646H1200V706H850Z"/><path d="M862 650H1192V704H862Z" fill="url(#arcade)"/>
+<path d="M848 640H1202V648H848Z" fill="url(#cast)"/>
+<path d="M852 704H1198L1206 724H844Z" fill="url(#cast)" opacity=".85"/>
+<path class="wood" d="M844 724H1206V735H844Z"/>
+<use href="#end"/><use href="#end" x="370"/>
+<path d="M833 766V680Q834 668 840 662Q846 668 847 680V766ZM1203 766V680Q1204 668 1210 662Q1216 668 1217 680V766Z" fill="#0d0807" stroke="#5b392d"/>
+</svg>
+</body>
+</html>

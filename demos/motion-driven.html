@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gustling Kite Workshop</title>
+<style id="core">
+/* One number, --md-p (0 to 1), moves everything: layers, words, kite and rail. */
+@property --md-p{syntax:"<number>";inherits:true;initial-value:.5}
+@property --md-clock{syntax:"<number>";inherits:true;initial-value:.5}
+@property --md-on{syntax:"<number>";inherits:true;initial-value:1}
+@property --md-to{syntax:"<number>";inherits:true;initial-value:.5}
+.motion-driven{
+  --md-time:24s;        /* one full pass, down and back up */
+  --md-glide:1.6s;      /* travel time when a stop is picked */
+  --md-rise:.8em;       /* how far below its line a word starts */
+  --md-gap:.07;         /* spacing of the ghost copies along the path */
+  --md-size:210px;      /* kite length, tail included */
+  --md-scale:1;         /* size of the whole flight */
+  --md-ground:#d3f1e2;  /* page colour */
+  --md-ink:#0f3b3a;     /* text and controls */
+  --md-kite:#ff5f49;    /* kite, trace and progress */
+  /* flight path in px; keep it equal to #md-line in the markup */
+  --md-path:path("M-60 40C160-40 420 20 520 150S560 420 400 430S200 280 330 210S400 520 560 440");
+  --md-on:1; --md-to:.5; --md-clock:.5;
+  --md-p:calc(var(--md-on)*var(--md-clock) + (1 - var(--md-on))*var(--md-to));
+  position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:100svh;
+  background:var(--md-ground);color:var(--md-ink);
+  font:500 clamp(17px,1.5vw,20px)/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
+  animation:md-clock var(--md-time) calc(var(--md-time)*-.21) cubic-bezier(.35,.1,.65,.9) infinite;
+  transition:--md-on var(--md-glide) cubic-bezier(.6,0,.2,1),--md-to var(--md-glide) cubic-bezier(.6,0,.2,1);
+}
+.motion-driven:has(.motion-driven__stop :checked){--md-on:0}
+.motion-driven:has([value="0"]:checked){--md-to:0}
+.motion-driven:has([value="1"]:checked){--md-to:1}
+@keyframes md-clock{0%,100%{--md-clock:0}4%{--md-clock:.04}34%{--md-clock:.5}44%{--md-clock:.55}74%{--md-clock:.98}84%{--md-clock:1}}
+
+/* parallax: a larger --depth travels further */
+.motion-driven__layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;translate:0 calc((1 - var(--md-p))*var(--depth)*100%)}
+
+/* chapters share one place; --at is where on the scroll each one settles */
+.motion-driven__copy{position:relative;padding:0 clamp(22px,5vw,84px)}
+.motion-driven__chapters{display:grid}
+.motion-driven__chapter{grid-area:1/1;--d:calc(var(--md-p) - var(--at));--out:clamp(0,(var(--d) - .1)/.06,1)}
+/* the line height gives every line its own full band, so moving words never touch */
+.motion-driven__title{margin:0;font-size:clamp(50px,min(7.8vw,12.5vh),140px);font-weight:800;line-height:1.2;letter-spacing:-.045em}
+.motion-driven__word{display:inline-block;--in:clamp(0,(var(--d) + .32 - var(--i,0)*.035)/.11,1);
+  opacity:calc(var(--in) - var(--out));
+  translate:0 calc((1 - var(--in))*(1 - var(--in))*var(--md-rise) - var(--out)*.3em)}
+.motion-driven__word:nth-of-type(2){--i:1}
+.motion-driven__word:nth-of-type(3){--i:2}
+.motion-driven__word:nth-of-type(4){--i:3}
+.motion-driven__word:nth-of-type(5){--i:4}
+/* the paragraph waits until the last headline word has cleared its space */
+p.motion-driven__word{--i:6;margin:20px 0 0;max-width:32ch}
+
+/* the kite and its ghosts ride the same path, each a little behind */
+.motion-driven__flight{--go:calc(.3 + var(--md-p)*.7);position:absolute;right:60px;top:50%;width:680px;height:600px;margin-top:-300px;scale:var(--md-scale);transform-origin:100% 50%;color:var(--md-kite)}
+.motion-driven__path{width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.motion-driven__dash{stroke:var(--md-ink);stroke-width:2.5;stroke-dasharray:.5 .8;opacity:.55}
+.motion-driven__trace{stroke:currentColor;stroke-width:3;stroke-dasharray:calc(var(--go)*100px) 200px}
+.motion-driven__kite{position:absolute;left:0;top:0;width:var(--md-size);overflow:visible;opacity:calc(.62 - var(--n)*.125);
+  offset-path:var(--md-path);offset-distance:calc((var(--go) - var(--n)*var(--md-gap))*100%)}
+.motion-driven__kite:last-child{--n:0;opacity:1;animation:md-flutter 2.6s ease-in-out infinite alternate}
+@keyframes md-flutter{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* progress rail with stops, and the two buttons */
+.motion-driven__rail{position:absolute;right:28px;top:15%;bottom:15%;width:4px;border-radius:4px;background:rgb(15 59 58/.2)}
+.motion-driven__rail::before{content:"";position:absolute;inset:0;border-radius:4px;background:var(--md-kite);transform-origin:top;scale:1 var(--md-p)}
+.motion-driven__stop{position:absolute;right:-6px;top:calc(var(--at)*100%);translate:0 -50%;display:flex;align-items:center;gap:10px;padding:14px 0 14px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.motion-driven input{appearance:none;flex:none;width:16px;height:16px;margin:0;border:2px solid var(--md-ink);border-radius:50%;background:var(--md-ground);cursor:pointer;transition:background .3s,scale .3s}
+.motion-driven input:checked{background:var(--md-kite);scale:1.25}
+.motion-driven input:focus-visible{outline:3px solid var(--md-ink);outline-offset:3px}
+.motion-driven__actions{display:flex;gap:10px;margin-top:28px;font-size:16px;font-weight:600}
+.motion-driven__go{display:flex;align-items:center;gap:10px;padding:10px 20px;border:2px solid var(--md-ink);border-radius:99px;white-space:nowrap;cursor:pointer;transition:translate .3s}
+.motion-driven__go:first-child{background:var(--md-ink);color:#fff}
+.motion-driven__go:hover{translate:0 -3px}
+
+@media (min-width:1600px){.motion-driven{--md-scale:1.3}}
+@media (max-width:1100px){.motion-driven{--md-scale:.72}}
+@media (max-width:760px){
+  .motion-driven{--md-scale:.5;align-items:start}
+  .motion-driven__copy{padding-top:76px}
+  .motion-driven__flight{top:auto;bottom:40px;right:38px;transform-origin:100% 100%}
+  .motion-driven__rail{right:16px}
+  .motion-driven__stop span{position:absolute;clip-path:inset(50%)}
+  .motion-driven__go{padding:9px 15px}
+}
+/* optional: put this in a tall wrapper and the page's own scroll drives it */
+@supports (animation-timeline:scroll()){
+  .motion-driven--scroll{position:sticky;top:0;animation:md-scrub 1ms linear both;animation-timeline:scroll(root)}
+  @keyframes md-scrub{from{--md-clock:0}to{--md-clock:1}}
+}
+@media (prefers-reduced-motion:reduce){.motion-driven,.motion-driven *{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#d3f1e2}
+.bar{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(22px,5vw,84px);color:#0f3b3a;font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.bar i{font-style:normal}
+@media (max-width:760px){.bar{padding-block:22px}.bar i{display:none}}
+</style>
+</head>
+<body>
+<header class="bar"><b>Gustling</b><span>Kite workshop<i> on Fennel Hill</i></span></header>
+<main>
+<!-- use:start -->
+<div class="motion-driven">
+  <svg class="motion-driven__layer" style="--depth:.1" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><g id="md-cloud" fill="#fff"><rect y="36" width="240" height="44" rx="22"/><rect x="52" width="126" height="70" rx="35"/></g></defs>
+    <circle cx="900" cy="330" r="270" fill="#e9faf0"/>
+  </svg>
+  <svg class="motion-driven__layer" style="--depth:.25" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#md-cloud" transform="translate(500 10)scale(.6)" opacity=".75"/></svg>
+  <svg class="motion-driven__layer" style="--depth:.06" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#b4e3cd" d="M0 560C200 480 420 500 640 560S1080 620 1280 500V800H0z"/></svg>
+  <svg class="motion-driven__layer" style="--depth:.5" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#md-cloud" x="650" y="40"/></svg>
+  <svg class="motion-driven__layer" style="--depth:.14" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#7ccaaf" d="M0 690C240 610 520 640 760 690S1120 650 1280 590V800H0z"/></svg>
+  <svg class="motion-driven__layer" style="--depth:.3" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#fff" d="M735 780v-70h70v70z"/><path fill="#ff5f49" d="M725 714l45-36 45 36z"/><path fill="#0f3b3a" d="M760 780v-46h20v46z"/>
+    <path fill="#1d6b5f" d="M0 745C300 770 620 790 860 740S1160 630 1280 660V800H0z"/>
+  </svg>
+
+  <div class="motion-driven__flight" aria-hidden="true">
+    <svg class="motion-driven__path" viewBox="0 0 680 600">
+      <defs>
+        <path id="md-line" pathLength="100" d="M-60 40C160-40 420 20 520 150S560 420 400 430S200 280 330 210S400 520 560 440"/>
+        <g id="md-kite">
+          <path d="M72 50C56 28 46 72 30 50S10 42 2 56" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M50 50l-9-11v22zl9-11v22zM22 46l-8-10v20zl8-10v20z" fill="#ffc94d"/>
+          <path d="M206 50L150 4 70 50l80 46z" fill="currentColor"/>
+          <path d="M206 50L150 4v46z" fill="#fff" opacity=".32"/>
+          <path d="M70 50l80 46V50z" opacity=".16"/>
+          <path d="M70 50h136M150 4v92" stroke="#fff" stroke-width="2" opacity=".7"/>
+        </g>
+      </defs>
+      <use class="motion-driven__dash" href="#md-line"/><use class="motion-driven__trace" href="#md-line"/>
+    </svg>
+    <svg class="motion-driven__kite" style="--n:4" viewBox="0 0 210 100"><use href="#md-kite"/></svg>
+    <svg class="motion-driven__kite" style="--n:3" viewBox="0 0 210 100"><use href="#md-kite"/></svg>
+    <svg class="motion-driven__kite" style="--n:2" viewBox="0 0 210 100"><use href="#md-kite"/></svg>
+    <svg class="motion-driven__kite" style="--n:1" viewBox="0 0 210 100"><use href="#md-kite"/></svg>
+    <svg class="motion-driven__kite" viewBox="0 0 210 100"><use href="#md-kite"/></svg>
+  </div>
+  <svg class="motion-driven__layer" style="--depth:1.1" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#md-cloud" x="985" y="-40"/></svg>
+
+  <div class="motion-driven__copy">
+    <div class="motion-driven__chapters">
+      <section class="motion-driven__chapter" style="--at:0">
+        <h1 class="motion-driven__title"><span class="motion-driven__word">Paper</span><br><span class="motion-driven__word">learns</span><br><span class="motion-driven__word">to</span> <span class="motion-driven__word">fly.</span></h1>
+        <p class="motion-driven__word">One day, one flat sheet, two spars and forty metres of line.</p>
+      </section>
+      <section class="motion-driven__chapter" style="--at:.5">
+        <h2 class="motion-driven__title"><span class="motion-driven__word">Catch</span><br><span class="motion-driven__word">the</span> <span class="motion-driven__word">first</span><br><span class="motion-driven__word">long</span> <span class="motion-driven__word">gust.</span></h2>
+        <p class="motion-driven__word">Tie the bridle by hand, then tune it outside until the nose lifts.</p>
+      </section>
+      <section class="motion-driven__chapter" style="--at:1">
+        <h2 class="motion-driven__title"><span class="motion-driven__word">Build</span><br><span class="motion-driven__word">yours</span> <span class="motion-driven__word">on</span><br><span class="motion-driven__word">Saturday.</span></h2>
+        <p class="motion-driven__word">Eight benches, all materials, and a very good hill behind the shed.</p>
+      </section>
+    </div>
+    <div class="motion-driven__actions">
+      <label class="motion-driven__go" for="md-last">Book a bench</label>
+      <label class="motion-driven__go"><input type="radio" name="md" value="auto" checked>Play through</label>
+    </div>
+  </div>
+
+  <div class="motion-driven__rail" role="group" aria-label="Chapters">
+    <label class="motion-driven__stop" style="--at:0"><span>Fold</span><input type="radio" name="md" value="0"></label>
+    <label class="motion-driven__stop" style="--at:.5"><span>Fly</span><input type="radio" name="md" value="0.5"></label>
+    <label class="motion-driven__stop" style="--at:1"><span>Join</span><input type="radio" name="md" value="1" id="md-last"></label>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

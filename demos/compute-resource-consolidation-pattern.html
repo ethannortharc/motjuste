@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cedar Sound Ferries: one day on the servers</title>
+<style id="scene">
+:root{
+  --bg:#d3e2e4;--ink:#10303f;--hollow:#f1f7f6;--slot:#dbe7e7;
+  --h:max(10.4vh,54px);--g:max(1.8vh,8px);--j:max(8vh,40px);--p:9px;
+  --to:to top;--along:to right;--cell:calc(100%/24) 100%;
+  --size:calc(5*var(--h) + 3*var(--g) + var(--j));
+}
+*{box-sizing:border-box;margin:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:500 16px/1.25 "Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif;
+}
+main{
+  min-height:100vh;max-width:1500px;margin:auto;padding:28px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.case{font-size:15px;opacity:.8}
+.line{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:40px;font-weight:700;line-height:1.2;letter-spacing:-.015em;
+}
+.line span{white-space:nowrap}
+.line small{font-size:17px;font-weight:500;letter-spacing:0}
+.stage{
+  position:relative;isolation:isolate;height:var(--size);
+  margin:20px 96px 44px 176px;
+}
+
+/* machines: 24 bays, one for each hour */
+.m{
+  position:absolute;z-index:1;left:0;right:0;
+  top:calc(var(--r)*(var(--h) + var(--g)));height:var(--h);
+  padding:var(--p);border-radius:5px;box-shadow:0 0 0 2px var(--ink);
+  background:linear-gradient(var(--along),var(--slot) calc(100% - 3px),transparent 0) 0 0/var(--cell) content-box,var(--hollow);
+}
+.one{
+  --slot:#26485a;--hollow:var(--ink);
+  z-index:auto;top:auto;bottom:0;box-shadow:0 0 0 5px var(--ink);
+}
+.m b,.m em{
+  position:absolute;top:0;height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.m b{right:100%;width:176px;font-size:18px;font-weight:600}
+.m b small{font-size:15px;font-weight:500;opacity:.8}
+.m em{left:100%;width:96px;text-align:right;font-style:normal;font-size:20px}
+.one b,.one em{font-weight:700}
+
+/* tasks */
+.a{--r:0;--c:#3f8edb}
+.b{--r:1;--c:#23a088}
+.c{--r:2;--c:#ee5b38}
+.d{--r:3;--c:#f6b92f}
+
+/* a burst of work: its old place, its trail, its new place */
+i{
+  --len:calc(4*var(--h) + 3*var(--g) + var(--j) - var(--r)*(var(--h) + var(--g)));
+  --x:0px;--y:var(--len);
+  position:absolute;
+  left:calc(var(--p) + (100% - 2*var(--p))*var(--s)/24);
+  width:calc((100% - 2*var(--p))*var(--n)/24 - 3px);
+  top:calc(var(--r)*(var(--h) + var(--g)) + var(--p));
+  height:calc(var(--len) + var(--h) - 2*var(--p));
+  background:linear-gradient(var(--to),
+    var(--c) calc(var(--h) - 2*var(--p)),
+    transparent 0 calc(var(--h) - var(--p) + 5px),
+    color-mix(in srgb,var(--c) 42%,var(--bg)) 0);
+}
+i::before,i::after{
+  content:"";position:absolute;z-index:2;left:0;top:0;
+  width:100%;height:calc(var(--h) - 2*var(--p));background:var(--c);
+}
+i::after{
+  z-index:3;
+  animation:move 14s cubic-bezier(.5,0,.3,1) calc((var(--s)/24 - 1)*14s) infinite;
+}
+@keyframes move{
+  0%{transform:translate(0,0)}
+  17%,100%{transform:translate(var(--x),var(--y))}
+}
+
+.t{
+  position:absolute;top:calc(100% + 11px);
+  left:calc(var(--p) + (100% - 2*var(--p))*var(--s)/24);
+  transform:translateX(-50%);font-size:14px;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+
+/* phone: the day runs down, the work slides across */
+@media (max-width:720px){
+  :root{
+    --h:13vw;--g:2vw;--j:8vw;--p:6px;
+    --to:to left;--along:to bottom;--cell:100% calc(100%/24);
+  }
+  main{min-height:100vh;min-height:100svh;padding:16px}
+  .case{font-size:13px;margin-bottom:4px}
+  .line{font-size:20px}
+  .line small{font-size:13px}
+  .stage{flex:1;height:auto;min-height:400px;width:var(--size);margin:46px 0 40px 4px}
+  .m{
+    top:0;bottom:0;right:auto;height:auto;width:var(--h);
+    left:calc(var(--r)*(var(--h) + var(--g)));
+  }
+  .one{left:auto;right:0}
+  .m b{
+    right:auto;left:0;top:auto;bottom:100%;width:100%;height:auto;
+    padding-bottom:8px;font-size:12px;line-height:1.15;
+  }
+  .m b small{display:none}
+  .m em{left:0;top:100%;width:100%;height:auto;padding-top:9px;text-align:center;font-size:14px}
+  i{
+    --x:var(--len);--y:0px;
+    top:calc(var(--p) + (100% - 2*var(--p))*var(--s)/24);
+    height:calc((100% - 2*var(--p))*var(--n)/24 - 3px);
+    left:calc(var(--r)*(var(--h) + var(--g)) + var(--p));
+    width:calc(var(--len) + var(--h) - 2*var(--p));
+  }
+  i::before,i::after{height:100%;width:calc(var(--h) - 2*var(--p))}
+  .t{
+    left:calc(100% + 8px);font-size:12px;transform:translateY(-50%);
+    top:calc(var(--p) + (100% - 2*var(--p))*var(--s)/24);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  i::after{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="case">Cedar Sound Ferries, one day on the servers</p>
+  <p class="line"><span>4 machines, mostly idle</span><span>€120 <small>a month</small></span></p>
+
+  <div class="stage">
+    <div class="m one"><b>All four <small>21 h busy</small></b><em>€30</em></div>
+    <div class="m a"><b>Nightly backup <small>4 h busy</small></b><em>€30</em></div>
+    <div class="m b"><b>Tide import <small>4 h busy</small></b><em>€30</em></div>
+    <div class="m c"><b>Ticket emails <small>7 h busy</small></b><em>€30</em></div>
+    <div class="m d"><b>Photo resizing <small>6 h busy</small></b><em>€30</em></div>
+
+    <i class="a" style="--s:0;--n:4"></i>
+    <i class="b" style="--s:4;--n:1"></i>
+    <i class="c" style="--s:6;--n:4"></i>
+    <i class="b" style="--s:10;--n:1"></i>
+    <i class="d" style="--s:11;--n:2"></i>
+    <i class="c" style="--s:13;--n:3"></i>
+    <i class="b" style="--s:16;--n:1"></i>
+    <i class="d" style="--s:17;--n:4"></i>
+    <i class="b" style="--s:22;--n:1"></i>
+
+    <span class="t" style="--s:0">00:00</span>
+    <span class="t" style="--s:6">06:00</span>
+    <span class="t" style="--s:12">12:00</span>
+    <span class="t" style="--s:18">18:00</span>
+    <span class="t" style="--s:24">24:00</span>
+  </div>
+
+  <p class="line"><span>1 machine, mostly busy</span><span>€30 <small>a month</small></span></p>
+</main>
+</body>
+</html>

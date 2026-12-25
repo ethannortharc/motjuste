@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Rudmoor family drawer</title>
+<style id="core">
+.font {
+  --font-stack: Superclarendon, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif; /* the family; needs a true light */
+  --font-columns: 4;        /* compartments per row */
+  --font-depth: 340px;      /* height of a compartment */
+  --font-pull: 96px;        /* how far the chosen one slides out */
+  --font-spread: 14px;      /* how much wider it gets */
+  --font-gap: 18px;         /* wood between compartments */
+  --font-wood: #6f432a;     /* walnut */
+  --font-well: #28150c;     /* unlit compartment */
+  --font-brass: #d3a75f;    /* fittings and unlit letters */
+  --font-ink: #1f0f06;      /* letters in the light */
+  --font-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='350'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .15' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .02 0 0 0 0 .006 0 0 0 0 0 1.9 0 0 0 -.65'/%3E%3C/filter%3E%3Crect width='700' height='350' filter='url(%23g)'/%3E%3C/svg%3E");
+  position: relative; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(var(--font-columns), minmax(0, 1fr)); gap: var(--font-gap);
+  padding: 18px 28px 30px; border-radius: 10px;
+  font-family: var(--font-stack);
+  background: var(--font-grain), linear-gradient(#ffffff1f, #0000 30%, #0004), var(--font-wood);
+  box-shadow: inset 0 2px #ffffff38, inset 0 -3px #0006, 0 26px 50px -12px #000a;
+}
+/* brass bracket that holds the whole family */
+.font__family { grid-column: 1 / -1; display: flex; align-items: center; margin: 0 0 -4px; }
+.font__family::before, .font__family::after {
+  content: ""; flex: 1; height: 26px; margin-top: 26px;
+  border: solid var(--font-brass); border-width: 3px 0 0 3px; border-radius: 7px 0 0;
+}
+.font__family::after { border-width: 3px 3px 0 0; border-radius: 0 7px 0 0; }
+.font__family span {
+  padding: 7px 26px 9px; border-radius: 4px; color: var(--font-ink); font-size: 24px; line-height: 1.3;
+  background: linear-gradient(170deg, #f6dfa6, var(--font-brass) 55%, #b58439);
+  box-shadow: inset 0 1px #fff9, 0 3px 6px #0008;
+}
+/* one compartment = one weight in one style */
+.font__cut { position: relative; height: var(--font-depth); container-type: inline-size; cursor: pointer; }
+.font__cut:has(:checked) { z-index: 1; }
+.font__cut input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.font__tray {
+  position: absolute; inset: 0; box-sizing: border-box; overflow: hidden; text-align: center;
+  border: 8px solid #573220; border-radius: 6px; color: var(--font-brass); background: var(--font-well);
+  font-weight: var(--weight, 400); font-style: var(--slant, normal);
+  box-shadow: inset 0 14px 26px #000b, 0 1px #ffffff2e;
+  transition: inset .5s cubic-bezier(.3, 1.25, .5, 1), background-color .3s, color .3s;
+}
+.font__tray > * { display: block; }
+.font__glyph { display: grid; place-items: center; height: calc(var(--font-depth) - 76px); font-size: 74cqi; line-height: 1; transition: font-size .4s, height .4s; }
+.font__name { font-size: 24px; line-height: 1.3; }
+.font__note { visibility: hidden; font-size: 15px; line-height: 1.5; }
+.font__cut:hover .font__tray { color: #f3cf8e; }
+.font__cut :focus-visible + .font__tray { outline: 3px solid #fff3d2; outline-offset: 3px; }
+/* pulled forward into the light */
+.font__cut :checked + .font__tray {
+  inset: calc(var(--font-spread) * -1) calc(var(--font-spread) * -1) calc(var(--font-pull) * -1);
+  border-width: calc(var(--font-spread) * .7); border-color: #a86d40; color: var(--font-ink);
+  background: radial-gradient(circle at 50% 30%, #fff6dc, #f6d28a 62%, #dfa74d);
+  box-shadow: inset 0 0 14px #6b3a1455, 0 0 90px #ffc96a66, 0 34px 44px -8px #000c;
+}
+.font__cut :checked + .font__tray .font__glyph { height: calc(var(--font-depth) - 32px); font-size: 96cqi; }
+.font__cut :checked + .font__tray .font__name { font-size: clamp(28px, 15cqi, 40px); }
+.font__cut :checked + .font__tray .font__note { visibility: visible; }
+@media (max-width: 720px) {
+  .font { --font-columns: 2; --font-depth: 190px; --font-pull: 54px; --font-spread: 8px; --font-gap: 30px 12px; padding: 12px 14px 20px; }
+  .font__family { margin-bottom: -18px; }
+  .font__family span { padding-inline: 16px; font-size: 19px; }
+  .font__glyph { font-size: 70cqi; }
+  .font__name { font-size: 20px; }
+  .font__note { font-size: 12px; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) { .font * { transition: none; } }
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 36px 56px;
+  display: grid; align-content: center;
+  color: #f3e6c8; background: radial-gradient(circle at 80% 62%, #456354, #263e34 45%, #182a23) fixed;
+}
+main { width: 100%; max-width: 1240px; margin: auto; }
+/* brass corner caps on the drawer */
+main .font::after {
+  content: ""; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+  background:
+    linear-gradient(135deg, #e9c681 20px, #0005 20px 22px, #0000 22px),
+    linear-gradient(225deg, #d3a75f 20px, #0005 20px 22px, #0000 22px),
+    linear-gradient(45deg, #b98a42 20px, #0005 20px 22px, #0000 22px),
+    linear-gradient(315deg, #b98a42 20px, #0005 20px 22px, #0000 22px);
+}
+.proof { margin-top: 102px; font-family: Superclarendon, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif; }
+.proof p { margin: 0; }
+.proof__line { font-size: clamp(29px, 4.1vw, 54px); line-height: 1.2; font-weight: 700; text-wrap: balance; }
+.proof .proof__hint { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #b9cbbd; }
+main:has([value=light]:checked) .proof__line { font-weight: 300; }
+main:has([value=regular]:checked) .proof__line { font-weight: 400; }
+main:has([value=italic]:checked) .proof__line { font-weight: 400; font-style: italic; }
+@media (max-width: 720px) {
+  body { padding: 16px; }
+  .proof { margin-top: 60px; }
+  .proof .proof__hint { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="font" role="radiogroup" aria-label="The Rudmoor family">
+  <p class="font__family"><span>The Rudmoor family</span></p>
+  <label class="font__cut" style="--weight:300">
+    <input type="radio" name="font-cut" value="light">
+    <span class="font__tray"><span class="font__glyph" aria-hidden="true">R</span><span class="font__name">Light</span><span class="font__note">Rudmoor-Light.otf<br>96 sorts, 48 pt</span></span>
+  </label>
+  <label class="font__cut" style="--weight:400">
+    <input type="radio" name="font-cut" value="regular">
+    <span class="font__tray"><span class="font__glyph" aria-hidden="true">R</span><span class="font__name">Regular</span><span class="font__note">Rudmoor-Regular.otf<br>96 sorts, 48 pt</span></span>
+  </label>
+  <label class="font__cut" style="--slant:italic">
+    <input type="radio" name="font-cut" value="italic">
+    <span class="font__tray"><span class="font__glyph" aria-hidden="true">R</span><span class="font__name">Italic</span><span class="font__note">Rudmoor-Italic.otf<br>96 sorts, 48 pt</span></span>
+  </label>
+  <label class="font__cut" style="--weight:700">
+    <input type="radio" name="font-cut" value="bold" checked>
+    <span class="font__tray"><span class="font__glyph" aria-hidden="true">R</span><span class="font__name">Bold</span><span class="font__note">Rudmoor-Bold.otf<br>96 sorts, 48 pt</span></span>
+  </label>
+</div>
+<!-- use:end -->
+<section class="proof">
+  <p class="proof__line">Rain all night on Rudmoor Row</p>
+  <p class="proof__hint">Pull another tray and the line is set again.</p>
+</section>
+</main>
+</body>
+</html>

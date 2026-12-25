@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sporefall, 19–21 March, Ghent</title>
+<style id="core">
+@property --n{syntax:"<integer>";inherits:false;initial-value:0}
+.event-conference-landing{
+  --ink:#2e1231;      /* hero ground and text */
+  --paper:#f4e8d0;    /* page ground and number blocks */
+  --accent:#f39227;   /* register buttons, city, closing band */
+  --days:86; --hours:14; --minutes:27; --seconds:38; /* time left on page load: print these from your server */
+  --display:Rockwell,"Rockwell Nova","Roboto Slab","Bookman Old Style",Georgia,serif;
+  --gutter:max(clamp(20px,3.2vw,40px),50% - 700px); /* side margin, caps content at 1400px */
+  display:grid;grid-template:1fr auto auto/minmax(0,1fr);min-height:100vh;min-height:100svh;
+  background:var(--paper);color:var(--ink);font:16px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.event-conference-landing *{box-sizing:border-box}
+.event-conference-landing :where(h1,h2,p,ol,ul){margin:0;padding:0;list-style:none}
+.event-conference-landing h2{font:700 22px/1.3 var(--display)}
+.event-conference-landing a{color:inherit;text-decoration:none}
+.event-conference-landing a:hover{text-decoration:underline;text-underline-offset:5px}
+.event-conference-landing :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.event-conference-landing__btn{padding:9px 20px;border:0;border-radius:4px;background:var(--accent);color:var(--ink);font:700 16px/1.25 var(--display);cursor:pointer;transition:filter .2s}
+.event-conference-landing__btn:hover{filter:brightness(1.14)}
+/* hero: date, city, countdown, register */
+.event-conference-landing__hero{display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:18px;padding:0 var(--gutter) 26px;background-color:var(--ink);color:var(--paper)}
+.event-conference-landing__hero :focus-visible{outline-color:var(--paper)}
+.event-conference-landing__hero nav{display:flex;align-items:center;gap:28px;padding:14px 0}
+.event-conference-landing__hero nav a:first-child{display:flex;align-items:center;gap:9px;margin-right:auto;font:700 21px var(--display)}
+.event-conference-landing__hero h1{align-self:end;font:700 clamp(68px,8.4vw,132px)/.92 var(--display);letter-spacing:-.03em}
+.event-conference-landing__hero h1 time{display:block}
+.event-conference-landing__hero h1 span{color:var(--accent)}
+.event-conference-landing__hero h1 small{display:inline-block;margin-left:16px;font:500 17px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.event-conference-landing__count{display:flex;gap:10px}
+.event-conference-landing__count .event-conference-landing__btn{flex:0 0 236px;font-size:34px}
+.event-conference-landing__count small{display:block;font:600 14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.event-conference-landing__clock{flex:0 1 610px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.event-conference-landing__clock span{--n:var(--days);counter-reset:n var(--n);padding:10px 0 12px;border-radius:4px;background:var(--paper);color:var(--ink);text-align:center;font-weight:600;font-size:14px;
+  --in-min:calc(59 - var(--seconds));--in-hour:calc((59 - var(--minutes))*60 + var(--in-min));--in-day:calc((23 - var(--hours))*3600 + var(--in-hour))}
+.event-conference-landing__clock span::before{content:counter(n,decimal-leading-zero);display:block;font:700 clamp(48px,5.5vw,70px)/1 var(--display);font-variant-numeric:tabular-nums}
+.event-conference-landing__clock span:nth-child(2){--n:var(--hours);animation:ecl-24 86400s steps(24) calc(var(--in-day)*-1s) infinite}
+.event-conference-landing__clock span:nth-child(3){--n:var(--minutes);animation:ecl-60 3600s steps(60) calc(var(--in-hour)*-1s) infinite}
+.event-conference-landing__clock span:nth-child(4){--n:var(--seconds);animation:ecl-60 60s steps(60) calc(var(--in-min)*-1s) infinite}
+@keyframes ecl-24{from{--n:23}to{--n:-1}}
+@keyframes ecl-60{from{--n:59}to{--n:-1}}
+/* speakers and agenda */
+.event-conference-landing__main{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 48px;padding:22px var(--gutter) 20px}
+.event-conference-landing__speakers ul{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px;margin-top:12px}
+.event-conference-landing__speakers li{font-size:13px}
+.event-conference-landing__speakers svg{display:block;width:100%;margin-bottom:8px;border-radius:4px}
+.event-conference-landing__speakers b{display:block;font-size:15px;line-height:1.3}
+.event-conference-landing__agenda{display:grid;grid-template-columns:1fr auto;align-content:start;align-items:center;gap:8px}
+.event-conference-landing__days{display:flex;gap:4px;font-size:14px;font-weight:600}
+.event-conference-landing__days label{position:relative;padding:5px 12px;border-radius:4px;cursor:pointer}
+.event-conference-landing__days input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.event-conference-landing__days label:has(:checked){background:var(--ink);color:var(--paper)}
+.event-conference-landing__days label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.event-conference-landing__agenda ol{display:none;grid-column:1/-1}
+.event-conference-landing__agenda:has(label:nth-child(1) :checked) ol:nth-of-type(1),
+.event-conference-landing__agenda:has(label:nth-child(2) :checked) ol:nth-of-type(2),
+.event-conference-landing__agenda:has(label:nth-child(3) :checked) ol:nth-of-type(3){display:block}
+.event-conference-landing__agenda li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:15px}
+.event-conference-landing__agenda li time{font:700 16px var(--display)}
+.event-conference-landing__agenda li span{font-size:13px}
+/* partners and closing call */
+.event-conference-landing__partners{display:flex;align-items:center;gap:16px 28px;padding:16px var(--gutter);background:var(--accent)}
+.event-conference-landing__partners h2{font-size:16px}
+.event-conference-landing__partners ul{flex:1;display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:700}
+.event-conference-landing__partners li{display:flex;align-items:center;gap:7px}
+.event-conference-landing__partners p{font-size:14px;font-weight:600}
+.event-conference-landing__partners .event-conference-landing__btn{background:var(--ink);color:var(--paper);outline-color:var(--ink)}
+/* pass picker, opened by every register button */
+.event-conference-landing__pass{width:min(360px,100vw - 40px);margin:auto;padding:26px;border:0;border-radius:6px;background:var(--paper);color:var(--ink);accent-color:var(--ink)}
+.event-conference-landing__pass::backdrop{background:#1a081ccc}
+.event-conference-landing__pass label{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid;cursor:pointer}
+.event-conference-landing__pass b{margin-left:auto}
+.event-conference-landing__pass .event-conference-landing__btn{width:100%;margin-top:20px}
+@media (max-width:900px){
+  .event-conference-landing__hero nav a:not(:first-child){display:none}
+  .event-conference-landing__hero h1{font-size:clamp(64px,21.5vw,120px)}
+  .event-conference-landing__hero h1 small{display:block;margin:14px 0 0;font-size:16px}
+  .event-conference-landing__count,.event-conference-landing__partners{flex-direction:column;align-items:stretch}
+  .event-conference-landing__clock,.event-conference-landing__count .event-conference-landing__btn{flex:none}
+  .event-conference-landing__main{grid-template-columns:minmax(0,1fr)}
+  .event-conference-landing__speakers ul{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.event-conference-landing__clock span:nth-child(n){animation:none}}
+</style>
+<style id="scene">
+body{margin:0;background:#f4e8d0}
+/* a spore print, dropped on the dark ground */
+.event-conference-landing__hero{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 440'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='220' cy='220' r='212'%3E%3Cstop offset='.28' stop-color='%23f39227'/%3E%3Cstop offset='.62' stop-color='%23f4e8d0'/%3E%3Cstop offset='1' stop-color='%23f4e8d0' stop-opacity='.25'/%3E%3C/radialGradient%3E%3Cg fill='none' stroke='url(%23g)'%3E%3Ccircle cx='220' cy='220' r='132' stroke-width='146' pathLength='360' stroke-dasharray='1.7 3.3'/%3E%3Ccircle cx='220' cy='220' r='160' stroke-width='90' pathLength='360' stroke-dasharray='1 4' stroke-dashoffset='-2.85'/%3E%3Ccircle cx='220' cy='220' r='182' stroke-width='46' pathLength='360' stroke-dasharray='.6 1.9' stroke-dashoffset='-1.8'/%3E%3Ccircle cx='220' cy='220' r='211' stroke-width='7' pathLength='360' stroke-dasharray='.3 1.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-size:min(36.7vw,640px);background-position:right -44px bottom -64px}
+/* each partner keeps its own lettering */
+.event-conference-landing__partners li:nth-child(2){font-family:Georgia,serif;font-style:italic}
+.event-conference-landing__partners li:nth-child(3){font-weight:500;letter-spacing:.06em}
+.event-conference-landing__partners li:nth-child(4){font-family:Rockwell,Georgia,serif}
+.event-conference-landing__partners li:nth-child(5){font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+@media (max-width:900px){.event-conference-landing__hero{background-size:300px;background-position:right -170px top 72px}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="event-conference-landing">
+  <header class="event-conference-landing__hero">
+    <nav aria-label="Main">
+      <a href="#"><svg width="26" height="24" viewBox="0 0 26 24" fill="#f39227" aria-hidden="true"><path d="M1 13C2-3 24-3 25 13zM10 15h6l1 9H9z"/></svg>Sporefall</a>
+      <a href="#speakers">Speakers</a><a href="#agenda">Agenda</a><a href="#partners">Partners</a>
+      <button class="event-conference-landing__btn" popovertarget="ecl-pass">Register</button>
+    </nav>
+    <h1><time datetime="2027-03-19">19–21 March</time> <span>Ghent</span> <small>Sporefall, the spring congress on fungi.<br>Old Botanical Hall, three days, 42 talks.</small></h1>
+    <div class="event-conference-landing__count">
+      <div class="event-conference-landing__clock" role="timer" aria-label="Time left until doors open"><span>days</span><span>hours</span><span>minutes</span><span>seconds</span></div>
+      <button class="event-conference-landing__btn" popovertarget="ecl-pass">Register<small>€240 until 31 January</small></button>
+    </div>
+  </header>
+  <main class="event-conference-landing__main">
+    <section class="event-conference-landing__speakers" id="speakers">
+      <h2>Speakers</h2>
+      <ul>
+        <li><svg viewBox="0 0 150 128" aria-hidden="true"><path fill="#f39227" d="M0 0h150v128H0z"/><g fill="#f4e8d0" color="#7c3f73"><g id="ecl-bust"><path fill="currentColor" d="M18 128c0-30 26-36 57-36s57 6 57 36z"/><path d="M64 74h22v20a11 9 0 0 1-22 0z"/><ellipse cx="75" cy="58" rx="22" ry="27"/><path fill="#2e1231" opacity=".17" d="M75 31a22 27 0 0 1 11 50v13a11 9 0 0 1-11 9z"/></g></g><path fill="#2e1231" d="M25 54C28 8 122 8 125 54 108 44 42 44 25 54z"/><g fill="#f4e8d0"><circle cx="58" cy="31" r="5"/><circle cx="84" cy="27" r="3.5"/><circle cx="101" cy="38" r="4.5"/></g></svg><b>Ilse Vandermoor</b>Wood-decay ecology</li>
+        <li><svg viewBox="0 0 150 128" aria-hidden="true"><path fill="#7c3f73" d="M0 0h150v128H0z"/><use href="#ecl-bust" fill="#f4e8d0" color="#2e1231"/><path fill="#f39227" d="M44 62C42 22 62 6 75 6s33 16 31 56C94 44 56 44 44 62z"/></svg><b>Tobi Akinrask</b>Spore dispersal</li>
+        <li><svg viewBox="0 0 150 128" aria-hidden="true"><path fill="#2e1231" d="M0 0h150v128H0z"/><use href="#ecl-bust" fill="#e0b78f" color="#f4e8d0"/><path fill="#f39227" d="M30 14c10 8 20 0 30 4s20-6 30 0 20-2 30-4c-6 26-22 28-24 40-10-8-32-8-42 0-2-12-18-14-24-40z"/></svg><b>Mirela Dostan</b>Forest networks</li>
+        <li><svg viewBox="0 0 150 128" aria-hidden="true"><path fill="#dcc093" d="M0 0h150v128H0z"/><circle cx="75" cy="48" r="39" fill="#7c3f73"/><use href="#ecl-bust" fill="#f39227" color="#2e1231"/></svg><b>Jun Okazuki</b>Lichen genomics</li>
+      </ul>
+    </section>
+    <section class="event-conference-landing__agenda" id="agenda">
+      <h2>Agenda</h2>
+      <div class="event-conference-landing__days" role="radiogroup" aria-label="Day">
+        <label><input type="radio" name="ecl-day" checked>Fri 19</label><label><input type="radio" name="ecl-day">Sat 20</label><label><input type="radio" name="ecl-day">Sun 21</label>
+      </div>
+      <ol>
+        <li><time>09:30</time>Doors, coffee, spore prints<span>Foyer</span></li>
+        <li><time>10:15</time>What rot remembers<span>I. Vandermoor</span></li>
+        <li><time>13:30</time>Ten thousand spores a second<span>T. Akinrask</span></li>
+        <li><time>17:00</time>Microscope hour<span>Lab 2</span></li>
+      </ol>
+      <ol>
+        <li><time>09:00</time>Field walk in the beech wood<span>North gate</span></li>
+        <li><time>11:30</time>Who feeds the seedlings?<span>M. Dostan</span></li>
+        <li><time>14:00</time>Two genomes, one crust<span>J. Okazuki</span></li>
+        <li><time>19:30</time>Long-table supper<span>Palm house</span></li>
+      </ol>
+      <ol>
+        <li><time>09:30</time>Growing on coffee waste<span>Workshop</span></li>
+        <li><time>11:00</time>Poster session<span>Gallery</span></li>
+        <li><time>13:00</time>Open questions, all speakers<span>Main hall</span></li>
+        <li><time>15:30</time>Culture swap and goodbye<span>Foyer</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="event-conference-landing__partners" id="partners">
+    <h2>Partners</h2>
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M0 4h22v4H0zm0 6h22v4H0zm0 6h22v4H0z"/></svg>Loambank</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0c5 7 8 10 8 14a8 8 0 0 1-16 0c0-4 3-7 8-14z"/></svg>Damp Press</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M11 3v16M6 5v12M16 5v12" stroke-width="2"/></svg>LAMELLA</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 0l11 20H0z"/></svg>Northlog</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M0 0h10v10H0zM12 12h10v10H12z"/><circle cx="17" cy="5" r="5"/><circle cx="5" cy="17" r="5"/></svg>veldrot</li>
+    </ul>
+    <p>Early rate ends 31 January</p>
+    <button class="event-conference-landing__btn" popovertarget="ecl-pass">Register</button>
+  </footer>
+  <div class="event-conference-landing__pass" id="ecl-pass" popover role="dialog" aria-label="Choose your pass">
+    <h2>Choose your pass</h2>
+    <label><input type="radio" name="ecl-pass" checked>All three days<b>€240</b></label>
+    <label><input type="radio" name="ecl-pass">One day<b>€95</b></label>
+    <label><input type="radio" name="ecl-pass">Student, three days<b>€60</b></label>
+    <button class="event-conference-landing__btn" popovertarget="ecl-pass" popovertargetaction="hide">Hold this pass</button>
+  </div>
+</div>
+<!-- use:end -->
+</body>
+</html>

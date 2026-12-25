@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three thermostats, one target</title>
+<style id="scene">
+:root{--air:#c9dde1;--glass:#edf6f6;--ink:#10292f;--red:#c22f1b;--deep:#8f1d0e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--air);color:var(--ink);font-family:"Avenir Next","Century Gothic","Segoe UI",Roboto,sans-serif}
+main{height:100vh;height:100svh;min-height:560px;max-width:1140px;margin:auto;padding:34px 24px 36px;display:flex;flex-direction:column;gap:12px}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.room{display:flex;flex-direction:column;align-items:center}
+h2{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+code{font:16px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.room code{margin:4px 0 12px}
+.say,.num{display:grid}
+.say>*,.num>*{grid-area:1/1}
+.say>*{font-size:27px;line-height:1.2;font-weight:600;padding:5px 18px 6px;border-radius:6px;white-space:nowrap;font-style:normal}
+.say .set{background:var(--red);color:#fff}
+.stage{position:relative;flex:1;min-height:0}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wall{fill:var(--ink);stroke:var(--ink);stroke-width:9;stroke-linejoin:round}
+.in{fill:var(--glass)}
+.dots{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-dasharray:.1 20}
+.even{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 7}
+.tank{position:absolute;left:3%;right:3%;bottom:1.5%;height:28%;display:flex;align-items:center;justify-content:center;gap:34px;color:#fff}
+.tank code{font-size:24px;line-height:1.35}
+.tank b{font-weight:700}
+.num>*{font-size:118px;line-height:1;font-weight:700;letter-spacing:-.03em;font-style:normal;font-variant-numeric:tabular-nums}
+.q{opacity:0}
+.p{animation:p 12s linear infinite}
+.q{animation:q 12s linear infinite}
+.level{animation:level 12s ease-in-out infinite}
+.down{animation:p 12s linear infinite,down 1.3s linear infinite}
+.up{animation:q 12s linear infinite,up 1.3s linear infinite}
+@keyframes p{0%,42%{opacity:1}43%,93%{opacity:0}94%,100%{opacity:1}}
+@keyframes q{0%,43%{opacity:0}44%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes level{0%,43%{transform:translateY(0)}54%,93%{transform:translateY(140px)}100%{transform:translateY(0)}}
+@keyframes down{from{stroke-dashoffset:20.1}to{stroke-dashoffset:0}}
+@keyframes up{from{stroke-dashoffset:0}to{stroke-dashoffset:20.1}}
+@media (max-width:760px){
+main{padding:22px 10px 20px;gap:10px}
+h2{font-size:23px}
+.room code{font-size:12.5px;width:min-content;margin:4px 0 10px}
+.say>*{font-size:18px;padding:4px 9px 5px}
+.wall{stroke-width:7}
+.dots{stroke-width:7}
+.tank{gap:16px}
+.tank code{font-size:15px}
+.num>*{font-size:84px}
+}
+@media (prefers-reduced-motion:reduce){
+.p,.q,.level,.down,.up{animation:none}
+}
+</style>
+</head>
+<body>
+<main role="img" aria-label="Three separate thermostats, hall, attic and studio, drawn as differently shaped glass vessels standing on one shared tank. The hall sets 21 degrees and the liquid stands at the same height in all three.">
+<div class="rooms">
+<div class="room"><h2>hall</h2><code>new Thermostat()</code><div class="say"><i class="p set">sets 21°</i><i class="q">reads 18°</i></div></div>
+<div class="room"><h2>attic</h2><code>new Thermostat()</code><div class="say"><i class="p">reads 21°</i><i class="q">reads 18°</i></div></div>
+<div class="room"><h2>studio</h2><code>new Thermostat()</code><div class="say"><i class="p">reads 21°</i><i class="q set">sets 18°</i></div></div>
+</div>
+<div class="stage">
+<svg viewBox="0 0 1050 600" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<path id="a" vector-effect="non-scaling-stroke" d="M103-20V325Q103 368 147 382V440H203V382Q247 368 247 325V-20Z"/>
+<path id="b" vector-effect="non-scaling-stroke" d="M485-20V95C485 150 395 180 395 268C395 335 445 368 497 384V440H553V384C605 368 655 335 655 268C655 180 565 150 565 95V-20Z"/>
+<path id="c" vector-effect="non-scaling-stroke" d="M743-20C752 170 836 250 847 384V440H903V384C914 250 998 170 1007-20Z"/>
+<rect id="t" vector-effect="non-scaling-stroke" x="16" y="420" width="1018" height="170" rx="46" ry="24"/>
+<clipPath id="k"><use href="#a"/><use href="#b"/><use href="#c"/><use href="#t"/></clipPath>
+</defs>
+<path class="even level" vector-effect="non-scaling-stroke" d="M16 151H1034"/>
+<g class="wall"><use href="#a"/><use href="#b"/><use href="#c"/><use href="#t"/></g>
+<g class="in"><use href="#a"/><use href="#b"/><use href="#c"/><use href="#t"/></g>
+<path class="dots p down" vector-effect="non-scaling-stroke" d="M175 6V330"/>
+<path class="dots q up" vector-effect="non-scaling-stroke" d="M875 6V330"/>
+<g clip-path="url(#k)">
+<g class="level"><rect y="150" width="1050" height="600" fill="#c22f1b"/><rect y="148" width="1050" height="6" fill="#8f1d0e"/></g>
+</g>
+</svg>
+<div class="tank"><code>Thermostat<br><b>static target</b></code><div class="num"><i class="p">21°</i><i class="q">18°</i></div></div>
+</div>
+</main>
+</body>
+</html>

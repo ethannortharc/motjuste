@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry 208 is sold, and nobody heard a thing</title>
+<style id="scene">
+:root{--sea:#cfe4e6;--ink:#0b2433;--felt:#17405a;--pale:#e6f4f4;--loud:#ff5a36;--sun:#ffd043}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+svg{display:block;width:100vw;height:100vh}
+.defs{position:absolute;width:0;height:0}
+.phone{display:none}
+text{fill:var(--ink);font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:600}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-weight:700}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.f{fill:var(--pale)}
+.lane,.stem{stroke:var(--ink);fill:none;stroke-linecap:round}
+.end{fill:var(--sea);stroke:var(--ink)}
+.felt{fill:var(--felt)}
+.nap{fill:url(#nap)}
+.stitch{fill:none;stroke:#7fb0c0;stroke-width:2;stroke-dasharray:9 7}
+.loud{fill:var(--loud)}
+.ticket{fill:var(--sun)}
+.perf{stroke:var(--ink);stroke-width:2;stroke-dasharray:3 5}
+
+.wave path{fill:none;stroke:var(--loud);stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:rise 6s linear infinite}
+.wave path:nth-child(1){transform:scale(1.18)}
+.wave path:nth-child(2){transform:scale(1.5);animation-delay:-1.5s}
+.wave path:nth-child(3){transform:scale(1.8);animation-delay:-3s}
+.wave path:nth-child(4){transform:scale(2.1);opacity:.5;animation-delay:-4.5s}
+@keyframes rise{
+  0%{transform:scale(.85);opacity:1}
+  75%{opacity:1}
+  100%{transform:scale(2.2);opacity:0}
+}
+.go{fill:var(--sun);stroke:var(--ink);transform:translateX(var(--rest));animation:go 9s linear infinite}
+@keyframes go{
+  0%{transform:translateX(0);opacity:0}
+  5%,95%{opacity:1}
+  100%{transform:translateX(var(--to));opacity:0}
+}
+.wide .go{--to:1000px;--rest:910px}
+.phone .go{--to:278px;--rest:248px}
+
+@media (max-width:800px),(orientation:portrait){
+  .wide{display:none}
+  .phone{display:block}
+  .phone .wave path{stroke-width:6}
+}
+@media (prefers-reduced-motion:reduce){
+  .wave path,.go{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <pattern id="nap" width="22" height="18" patternUnits="userSpaceOnUse">
+      <path d="M3 4l5 2M14 3l3 4M8 13l4-3M18 14l3 1" fill="none" stroke="#255672" stroke-width="1.6" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset=".11" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="mw" maskUnits="userSpaceOnUse" x="500" y="372" width="780" height="428">
+      <rect x="500" y="372" width="780" height="428" fill="url(#fade)"/>
+    </mask>
+    <mask id="mp" maskUnits="userSpaceOnUse" x="110" y="356" width="280" height="444">
+      <rect x="110" y="356" width="280" height="444" fill="url(#fade)"/>
+    </mask>
+    <path id="burst" d="M100 0L71 14 81 34 60 40 69 69 40 60 33 79 14 71 0 100-14 71-34 83-40 60-68 68-60 40-81 34-71 14-100 0-71-14-79-33-60-40-69-69-40-60-34-83-14-71 0-100 14-71 34-81 40-60 69-69 60-40 79-33 71-14Z"/>
+    <g id="stop">
+      <circle r="21" fill="#0b2433"/>
+      <path d="M-9 0l6 7L9-7" fill="none" stroke="#e6f4f4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Selling a ferry ticket: deleting a temp file throws an exception, a layer of felt absorbs it, and the caller carries on to a sold ticket.">
+  <text class="m" x="66" y="82" font-size="38">sellTicket()</text>
+
+  <path class="stem" stroke-width="4" d="M150 190V552M380 190V552M875 190V300"/>
+  <circle class="end" stroke-width="4" cx="150" cy="560" r="10"/>
+  <circle class="end" stroke-width="4" cx="380" cy="560" r="10"/>
+
+  <path class="lane" stroke-width="12" d="M70 190H1080"/>
+  <circle class="go" cx="70" cy="190" r="12" stroke-width="5"/>
+  <use href="#stop" x="150" y="190"/><use href="#stop" x="380" y="190"/><use href="#stop" x="875" y="190"/>
+
+  <g class="c" font-size="26">
+    <text x="150" y="150">charge card</text>
+    <text x="380" y="150">email ticket</text>
+    <text x="875" y="150">delete temp file</text>
+  </g>
+  <text x="897" y="272" font-size="26">hears nothing</text>
+
+  <path class="ticket" d="M1070 135H1214V176a14 14 0 0 0 0 28V245H1070V204a14 14 0 0 0 0-28Z"/>
+  <path class="perf" d="M1090 190H1196"/>
+  <text class="c" x="1142" y="173" font-size="24">Ferry 208</text>
+  <text class="c" x="1142" y="228" font-size="28">sold</text>
+
+  <rect class="felt" x="540" y="300" width="670" height="120" rx="16"/>
+  <rect class="nap" x="540" y="300" width="670" height="120" rx="16"/>
+  <rect class="stitch" x="550" y="310" width="650" height="100" rx="9"/>
+  <text class="m f" x="580" y="360" font-size="38">quietly(…)</text>
+  <text class="m f e" x="1170" y="360" font-size="38">catch { }</text>
+
+  <g mask="url(#mw)"><g transform="translate(875 650)"><g class="wave">
+    <path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/>
+  </g></g></g>
+  <use class="loud" href="#burst" transform="translate(875 650) scale(3.2 1.25)"/>
+  <text class="m c" x="875" y="650" font-size="34">NoSuchFileException</text>
+  <text class="c" x="875" y="687" font-size="22">T-208.pdf is already gone</text>
+
+  <g font-size="24">
+    <text x="68" y="620">No felt under these:</text>
+    <text x="68" y="655">if they fail, you hear it.</text>
+  </g>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="Selling a ferry ticket: deleting a temp file throws an exception, a layer of felt absorbs it, and the caller carries on to a sold ticket.">
+  <text class="m" x="14" y="66" font-size="28">sellTicket()</text>
+
+  <path class="stem" stroke-width="3" d="M40 190V454M100 190V454M230 190V290"/>
+  <circle class="end" stroke-width="3" cx="40" cy="460" r="7"/>
+  <circle class="end" stroke-width="3" cx="100" cy="460" r="7"/>
+
+  <path class="lane" stroke-width="8" d="M16 190H300"/>
+  <circle class="go" cx="16" cy="190" r="8" stroke-width="3.5"/>
+  <use href="#stop" transform="translate(40 190) scale(.7)"/>
+  <use href="#stop" transform="translate(100 190) scale(.7)"/>
+  <use href="#stop" transform="translate(230 190) scale(.7)"/>
+
+  <g class="c" font-size="16">
+    <text x="40" y="138">charge</text><text x="40" y="161">card</text>
+    <text x="100" y="138">email</text><text x="100" y="161">ticket</text>
+    <text x="230" y="138">delete</text><text x="230" y="161">temp file</text>
+  </g>
+  <text x="244" y="258" font-size="16">hears nothing</text>
+
+  <path class="ticket" d="M292 156H376V181a9 9 0 0 0 0 18V224H292V199a9 9 0 0 0 0-18Z"/>
+  <path class="perf" d="M306 190H364"/>
+  <text class="c" x="334" y="179" font-size="15">Ferry 208</text>
+  <text class="c" x="334" y="213" font-size="17">sold</text>
+
+  <rect class="felt" x="130" y="290" width="246" height="110" rx="12"/>
+  <rect class="nap" x="130" y="290" width="246" height="110" rx="12"/>
+  <rect class="stitch" x="137" y="297" width="232" height="96" rx="7"/>
+  <text class="m f c" x="253" y="321" font-size="22">quietly(…)</text>
+  <text class="m f c" x="253" y="350" font-size="22">catch { }</text>
+
+  <g mask="url(#mp)"><g transform="translate(253 640) scale(.38 1.03)"><g class="wave">
+    <path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/><path d="M-140-95Q0-155 140-95"/>
+  </g></g></g>
+  <use class="loud" href="#burst" transform="translate(253 640) scale(1.23 1.32)"/>
+  <text class="m c" x="253" y="610" font-size="21">NoSuchFile</text>
+  <text class="m c" x="253" y="640" font-size="21">Exception</text>
+  <text class="c" x="253" y="667" font-size="15">T-208.pdf is</text>
+  <text class="c" x="253" y="689" font-size="15">already gone</text>
+
+  <g font-size="15">
+    <text x="14" y="496">No felt</text><text x="14" y="518">under these:</text>
+    <text x="14" y="548">if they fail,</text><text x="14" y="570">you hear it.</text>
+  </g>
+</svg>
+</body>
+</html>

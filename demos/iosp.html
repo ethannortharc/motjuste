@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selling one ferry ticket: wires and weights</title>
+<style id="scene">
+:root{--wall:#d7e4e5;--shade:#b7ccd1;--ink:#10293b;--red:#c5331b;--pale:#f1f6f5;--bead:#f6ba22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wall)}
+main{overflow:hidden;min-height:100vh}
+.defs{position:absolute;width:0;height:0}
+.pic{display:block;width:100%;height:100vh;overflow:visible;fill:var(--ink)}
+.wide{min-height:680px}
+.tall{display:none;min-height:790px}
+text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;white-space:pre}
+.big,.kick{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif}
+.big{font-size:44px;font-weight:300;letter-spacing:-.5px}
+.heavy{font-weight:800}
+.kick{font-size:18px;font-weight:500}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.shade{fill:var(--shade)}
+
+/* wires: integrations */
+.wire{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fn{font-weight:700;font-size:18px}
+.top{font-size:20px}
+.call{font-size:15px}
+.val{font-size:16px;font-weight:700;fill:#9c2410}
+
+/* weights: operations */
+.leaf circle:first-child{fill:var(--red)}
+.leaf text{fill:#fff;text-anchor:middle;font-size:15px}
+.leaf .nm{font-size:17px;font-weight:700}
+.leaf .key{font-size:54px;font-weight:700}
+.leaf .ring{fill:none;stroke:var(--ink);stroke-width:4;opacity:0}
+.leaf:nth-of-type(2) .ring{opacity:1}
+
+/* the striped one: a weight with wires */
+.mix text{text-anchor:middle;font-size:17px}
+.mix text:nth-of-type(odd){fill:#fff}
+.stub{fill:var(--shade);stroke:var(--ink);stroke-width:3}
+
+/* the call travelling along the wires */
+.b1,.b2{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.01 1000;stroke-dashoffset:-300}
+.b1{stroke:var(--ink);stroke-width:21}
+.b2{stroke:var(--bead);stroke-width:14}
+
+@media (max-width:1079px){
+  .wide{display:none}
+  .tall{display:block}
+  .tall .big{font-size:29px}
+  .tall .kick{font-size:14px}
+  .tall .fn{font-size:15px}
+  .tall .call,.tall .val,.tall .leaf text,.tall .mix text{font-size:13px}
+  .tall .leaf .key{font-size:28px}
+  .tall .leaf .ring{stroke-width:3}
+  .tall .b1{stroke-width:15}
+  .tall .b2{stroke-width:9}
+  .tall .b1,.tall .b2{stroke-dashoffset:-240}
+}
+@media (prefers-reduced-motion:no-preference){
+  .b1,.b2{animation:tour 18s linear infinite}
+  .leaf .ring,.leaf:nth-of-type(2) .ring{opacity:0;animation:hit 18s linear infinite}
+  .wide .leaf:nth-of-type(1) .ring{animation-delay:-14.5s}
+  .wide .leaf:nth-of-type(2) .ring{animation-delay:-12.1s}
+  .wide .leaf:nth-of-type(3) .ring{animation-delay:-5.8s}
+  .wide .leaf:nth-of-type(4) .ring{animation-delay:-3.5s}
+  .tall .leaf:nth-of-type(1) .ring{animation-delay:-14.4s}
+  .tall .leaf:nth-of-type(2) .ring{animation-delay:-13s}
+  .tall .leaf:nth-of-type(3) .ring{animation-delay:-6.8s}
+  .tall .leaf:nth-of-type(4) .ring{animation-delay:-5.5s}
+}
+@keyframes tour{from{stroke-dashoffset:0}to{stroke-dashoffset:-1000}}
+@keyframes hit{0%,3%{opacity:1}9%,98%{opacity:0}100%{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+  <path id="tw" pathLength="1000" d="M465,-12V110Q350,110 235,150V310Q177.5,310 120,340V450V340Q177.5,310 235,310Q292.5,310 350,340V500V340Q292.5,310 235,310V150Q350,110 465,110Q580,110 695,150V335Q637.5,335 580,365V510V365Q637.5,335 695,335Q752.5,335 810,365V460V365Q752.5,335 695,335V150Q580,110 465,110V-12"/>
+  <path id="tt" pathLength="1000" d="M18,-12V186Q18,206 38,206H214Q214,174 236,142H260H236Q214,174 214,206Q214,238 236,270H260H236Q214,238 214,206H38Q18,206 18,186V442Q18,462 38,462H214Q214,430 236,398H260H236Q214,430 214,462Q214,494 236,526H260H236Q214,494 214,462H38Q18,462 18,442V-12"/>
+  <g id="ball">
+    <circle r="100" fill="#f1f6f5"/>
+    <path fill="#c5331b" d="M-86.6,-50A100,100 0 0 1 86.6,-50ZM-100,0H100A100,100 0 0 1 86.6,50H-86.6A100,100 0 0 1 -100,0Z"/>
+    <circle r="100" fill="none" stroke="#10293b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  </g>
+</defs></svg>
+<main>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A hanging mobile. The wires are functions that only call others: sellTicket, quoteFare, issuePass. The solid weights are functions that only hold logic: zoneFare, childFare, pickSeat, formatPass. Apart from it hangs a striped weight that mixes both.">
+  <path class="shade" d="M945-2000H5000V3000H945Z"/>
+
+  <path class="wire" d="M465,0V-2000"/>
+  <use href="#tw" class="wire"/>
+  <use href="#tw" class="b1"/>
+  <use href="#tw" class="b2"/>
+
+  <text class="kick" x="42" y="32">integration</text>
+  <text class="big" x="40" y="90">only calls</text>
+
+  <text class="val" x="484" y="48">↓ zone 3, age 9</text>
+  <text class="fn top mid" x="465" y="163">sellTicket(rider, seats)</text>
+  <text class="call mid" x="465" y="193">fare = quoteFare(rider)</text>
+  <text class="call mid" x="465" y="216">issuePass(seats, fare)</text>
+
+  <text class="fn mid" x="235" y="362">quoteFare</text>
+  <text class="call mid" x="235" y="388">base = zoneFare(zone)</text>
+  <text class="call mid" x="235" y="410">childFare(base, age)</text>
+
+  <text class="fn mid" x="695" y="387">issuePass</text>
+  <text class="call mid" x="695" y="413">seat = pickSeat(seats)</text>
+  <text class="call mid" x="695" y="435">formatPass(seat, fare)</text>
+
+  <text class="val end" x="104" y="410">↑ 7.20</text>
+  <text class="val" x="366" y="440">↑ 3.60</text>
+  <text class="val end" x="564" y="465">↑ 14</text>
+  <text class="val" x="826" y="425">↑ 14 · 3.60</text>
+
+  <g class="leaf" transform="translate(120 550)"><circle r="100"/><circle class="ring" r="106"/>
+    <text class="nm" y="-50">zoneFare</text><text class="key" y="14">×</text><text y="44">zone * 2.40</text></g>
+  <g class="leaf" transform="translate(350 600)"><circle r="100"/><circle class="ring" r="106"/>
+    <text class="nm" y="-50">childFare</text><text class="key" y="10">if</text><text y="38">age &lt; 12</text><text y="60">base / 2</text></g>
+  <g class="leaf" transform="translate(580 610)"><circle r="100"/><circle class="ring" r="106"/>
+    <text class="nm" y="-50">pickSeat</text><text class="key" y="10">for</text><text y="38">s of seats</text><text y="60">if s.free</text></g>
+  <g class="leaf" transform="translate(810 560)"><circle r="100"/><circle class="ring" r="106"/>
+    <text class="nm" y="-50">formatPass</text><text class="key" y="12">+</text><text y="38">seat + " · "</text><text y="60">+ fare</text></g>
+
+  <text class="kick" x="42" y="700">operation</text>
+  <text class="big heavy" x="40" y="758">only logic</text>
+
+  <path class="wire" d="M1115,250V-2000M989,348Q965,348 965,380V572M1115,510V572"/>
+  <circle class="stub" cx="965" cy="580" r="8"/><circle class="stub" cx="1115" cy="580" r="8"/>
+  <text class="fn" x="1131" y="160">sellTicket</text>
+  <use href="#ball" transform="translate(1115 380) scale(1.3)"/>
+  <g class="mix" transform="translate(1115 380)">
+    <text y="-88">zone * 2.40</text><text y="-27">pickSeat()</text><text y="38">if (age &lt; 12)</text><text y="99">childFare()</text></g>
+  <text class="kick" x="982" y="700">hybrid</text>
+  <text class="big" x="980" y="758">never <tspan class="heavy">both</tspan></text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A call tree. On the left, wires: functions that only call others. On the right, solid weights: functions that only hold logic. Below, a striped weight that mixes both.">
+  <path class="shade" d="M-2000,602H3000V4000H-2000Z"/>
+
+  <path class="wire" d="M18,0V-2000"/>
+  <use href="#tt" class="wire"/>
+  <use href="#tt" class="b1"/>
+  <use href="#tt" class="b2"/>
+
+  <text class="kick" x="35" y="19">integration</text>
+  <text class="big" x="34" y="58">only calls</text>
+  <text class="kick end" x="381" y="19">operation</text>
+  <text class="big heavy end" x="382" y="58">only logic</text>
+
+  <text class="fn" x="34" y="92">sellTicket(rider, seats)</text>
+  <text class="call" x="34" y="113">fare = quoteFare(rider)</text>
+  <text class="call" x="34" y="131">issuePass(seats, fare)</text>
+  <text class="val" x="34" y="159">↓ zone 3, age 9</text>
+
+  <text class="fn" x="34" y="192">quoteFare</text>
+  <text class="call" x="34" y="229">base = zoneFare(zone)</text>
+  <text class="call" x="34" y="247">childFare(base, age)</text>
+
+  <text class="fn" x="34" y="448">issuePass</text>
+  <text class="call" x="34" y="485">seat = pickSeat(seats)</text>
+  <text class="call" x="34" y="503">formatPass(seat, fare)</text>
+
+  <text class="val end" x="222" y="151">← 7.20</text>
+  <text class="val end" x="222" y="277">← 3.60</text>
+  <text class="val end" x="222" y="403">← 14</text>
+  <text class="val end" x="222" y="533">← 14 · 3.60</text>
+
+  <g class="leaf" transform="translate(320 142)"><circle r="59"/><circle class="ring" r="62"/>
+    <text class="nm" y="-29">zoneFare</text><text class="key" y="4">×</text><text y="25">zone * 2.40</text></g>
+  <g class="leaf" transform="translate(320 270)"><circle r="59"/><circle class="ring" r="62"/>
+    <text class="nm" y="-29">childFare</text><text class="key" y="0">if</text><text y="19">age &lt; 12</text><text y="36">base / 2</text></g>
+  <g class="leaf" transform="translate(320 398)"><circle r="59"/><circle class="ring" r="62"/>
+    <text class="nm" y="-29">pickSeat</text><text class="key" y="0">for</text><text y="19">s of seats</text><text y="36">if s.free</text></g>
+  <g class="leaf" transform="translate(320 526)"><circle r="59"/><circle class="ring" r="62"/>
+    <text class="nm" y="-29">formatPass</text><text class="key" y="0">+</text><text y="19">seat + " · "</text><text y="36">+ fare</text></g>
+
+  <path class="wire" d="M294,602V618M213,681Q194,681 194,700V750M240,765Q218,765 218,782"/>
+  <circle class="stub" cx="194" cy="754" r="5"/><circle class="stub" cx="218" cy="786" r="5"/>
+  <use href="#ball" transform="translate(294 702) scale(.84)"/>
+  <g class="mix" transform="translate(294 702)">
+    <text y="-57">zone * 2.40</text><text y="-17">pickSeat()</text><text y="26">if (age &lt; 12)</text><text y="66">childFare()</text></g>
+  <text class="kick" x="19" y="659">hybrid</text>
+  <text class="big" x="18" y="698">never <tspan class="heavy">both</tspan></text>
+  <text class="fn" x="18" y="729">sellTicket</text>
+</svg>
+
+</main>
+</body>
+</html>

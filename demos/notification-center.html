@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pawprint Ward: Wednesday</title>
+<style id="core">
+.notification-center {
+  --nc-width: 420px;       /* panel width */
+  --nc-surface: #ffffff;   /* panel background */
+  --nc-ink: #12372f;       /* titles and labels */
+  --nc-muted: #54716a;     /* text, times, headings */
+  --nc-unread: #ff5a43;    /* unread dot */
+  --nc-tint: #ffeee9;      /* unread row */
+  --nc-action: #0f5a49;    /* main button */
+  --nc-radius: 18px;       /* row corners */
+  position: fixed; inset: 0 0 0 auto; z-index: 10; box-sizing: border-box;
+  width: min(100%, var(--nc-width));
+  display: grid; grid-template: auto auto minmax(0, 1fr) / 1fr auto;
+  border-radius: 28px 0 0 28px; background: var(--nc-surface); color: var(--nc-ink);
+  box-shadow: -18px 0 50px rgb(10 60 48 / .2);
+  font: 15px/21px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  counter-reset: nc-unread;
+}
+.notification-center :where(h2, h3, p, ul) { margin: 0; padding: 0; list-style: none; }
+.notification-center__heading { padding: 24px 0 0 28px; font-size: 30px; line-height: 36px; letter-spacing: -.02em; }
+/* The count sits after the list in the markup so the CSS counter can total the unread rows. */
+.notification-center__count { grid-area: 2 / 1; padding: 0 0 14px 28px; color: var(--nc-muted); }
+.notification-center__count::before { content: counter(nc-unread) " "; }
+.notification-center__all { grid-area: 1 / 2 / span 2; align-self: center; margin: 8px 24px 0 0; }
+.notification-center__body { grid-area: 3 / 1 / auto / -1; overflow-y: auto; padding: 0 14px 18px; }
+.notification-center__group { padding: 12px 14px 8px; font-size: 15px; color: var(--nc-muted); }
+
+.notification-center__item {
+  display: grid; grid-template-columns: 44px 1fr auto; column-gap: 12px;
+  margin-bottom: 6px; padding: 13px 14px; border-radius: var(--nc-radius);
+  transition: background-color .25s;
+}
+.notification-center__icon { grid-row: span 2; width: 44px; height: 44px; }
+.notification-center__title { font-size: 16px; line-height: 23px; font-weight: 500; }
+.notification-center__time { position: relative; padding-right: 20px; font-size: 14px; color: var(--nc-muted); font-variant-numeric: tabular-nums; }
+.notification-center__text, .notification-center__actions { grid-column: 2 / -1; }
+.notification-center__text { color: var(--nc-muted); }
+.notification-center__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Unread look: switched off by "mark all", or by answering the row. */
+.notification-center:not(:has(.notification-center__all :checked)) .notification-center__item--unread:not(:has(:checked)) {
+  counter-increment: nc-unread; background: var(--nc-tint);
+  & .notification-center__title { font-weight: 700; }
+  & .notification-center__time::after {
+    content: ""; content: "" / "Unread";
+    position: absolute; right: 0; top: 5px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--nc-unread);
+  }
+}
+
+/* A label around a checkbox or radio: first span before the click, second span after. */
+.notification-center__button {
+  position: relative; padding: 8px 15px; border-radius: 99px;
+  background: var(--nc-surface); box-shadow: inset 0 0 0 1.5px rgb(15 90 73 / .28);
+  font-size: 14px; line-height: 21px; font-weight: 600; white-space: nowrap;
+}
+.notification-center__button--primary { background: var(--nc-action); color: #fff; }
+.notification-center__button:hover { box-shadow: inset 0 0 0 2px var(--nc-action); }
+.notification-center__button:has(:checked) { background: #d8f1e6; color: var(--nc-ink); }
+.notification-center__button:has(:focus-visible) { outline: 3px solid var(--nc-unread); outline-offset: 2px; }
+.notification-center__button input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.notification-center__button :checked + span, .notification-center__button :not(:checked) ~ span + span { display: none; }
+</style>
+<style id="scene">
+body {
+  box-sizing: border-box; min-height: 100dvh; margin: 0; padding: 26px 456px 28px 36px;
+  display: grid; grid-template-rows: auto auto 1fr;
+  background: #c6ebdc; color: #12372f;
+  font: 14px/20px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  transition: padding .35s;
+}
+.notification-center { transition: translate .35s, visibility .35s; }
+body:has(#bell:not(:checked)) { padding-right: 36px; }
+body:has(#bell:not(:checked)) .notification-center { translate: 105% 0; visibility: hidden; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+.brand svg { width: 30px; fill: #0f5a49; }
+.bell { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #effaf5; }
+.bell svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bell input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bell:has(:checked) { background: #0f5a49; color: #fff; }
+.bell:has(:focus-visible) { outline: 3px solid #ff5a43; outline-offset: 3px; }
+.bell::after { content: ""; position: absolute; right: 0; top: 0; width: 12px; height: 12px; border: 3px solid #c6ebdc; border-radius: 50%; background: #ff5a43; }
+body:has(#read-all:checked) .bell::after { display: none; }
+
+.title { margin: 22px 0 18px; }
+.title h1 { margin: 0; font-size: 34px; line-height: 40px; letter-spacing: -.025em; }
+.title p { margin: 2px 0 0; font-size: 16px; color: #33594f; }
+
+.day { display: grid; grid-template: 30px repeat(6, minmax(66px, 1fr)) / 44px repeat(3, 1fr); column-gap: 10px; }
+.room { font-size: 14px; font-weight: 600; color: #33594f; }
+.hour { grid-column: 1 / -1; padding-top: 5px; border-top: 1px solid #9fd3bf; font-size: 13px; color: #33594f; }
+.visit { display: flex; gap: 10px; margin: 6px 0; padding: 12px; border-radius: 14px; background: #effaf5; }
+.visit svg { flex: none; width: 38px; height: 38px; }
+.visit b { display: block; font-size: 15px; }
+.visit span { color: #41665c; }
+
+@media (max-width: 1000px) {
+  .day { display: flex; flex-direction: column; }
+  .room, .hour { display: none; }
+}
+@media (max-width: 640px) {
+  .notification-center { --nc-width: calc(100vw - 60px); }
+  .notification-center__heading, .notification-center__count { padding-left: 22px; }
+  .notification-center__all { margin-right: 16px; }
+  .notification-center__body { padding-inline: 8px; }
+  body, body:has(#bell:not(:checked)) { padding: 18px 16px; }
+  body:has(#bell:checked) {
+    padding: 24px calc(100vw - 50px) 24px 10px;
+    & .brand, & .title, & .visit div { display: none; }
+    & .bell { width: 40px; height: 40px; }
+    & .bar { margin-bottom: 26px; }
+    & .visit { margin: 0 0 22px; padding: 0; background: none; }
+    & .visit svg { width: 40px; height: 40px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { *, body { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="5" cy="14" rx="3" ry="4"/><ellipse cx="11" cy="7" rx="3" ry="4.4"/><ellipse cx="19" cy="7" rx="3" ry="4.4"/><ellipse cx="25" cy="14" rx="3" ry="4"/><path d="M15 14c4 0 8 6 8 9.500s-4 4-8 2.500c-4 1.500-8 1-8-2.500S11 14 15 14z"/></svg>Pawprint Ward</div>
+  <label class="bell"><input type="checkbox" id="bell" checked aria-label="Show alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></label>
+</header>
+<div class="title"><h1>Wednesday</h1><p>Eight visits, three rooms</p></div>
+<main class="day">
+  <span class="hour" style="grid-row:2">8:00</span><span class="hour" style="grid-row:3">9:00</span><span class="hour" style="grid-row:4">10:00</span><span class="hour" style="grid-row:5">11:00</span><span class="hour" style="grid-row:6">12:00</span><span class="hour" style="grid-row:7">13:00</span>
+  <span class="room" style="grid-area:1/2">Room 1</span><span class="room" style="grid-area:1/3">Room 2</span><span class="room" style="grid-area:1/4">Theatre</span>
+  <article class="visit" style="grid-area:2/3"><svg><use href="#nc-tortoise"/></svg><div><b>Walnut</b><span>8:00 Blood test</span></div></article>
+  <article class="visit" style="grid-area:2/4/span 2"><svg><use href="#nc-cat"/></svg><div><b>Olive</b><span>8:00 Dental surgery</span></div></article>
+  <article class="visit" style="grid-area:3/2"><svg><use href="#nc-dog"/></svg><div><b>Moss</b><span>9:00 Vaccination</span></div></article>
+  <article class="visit" style="grid-area:4/3"><svg><use href="#nc-parrot"/></svg><div><b>Pickle</b><span>10:00 Wing recheck</span></div></article>
+  <article class="visit" style="grid-area:5/2"><svg><use href="#nc-cat"/></svg><div><b>Juniper</b><span>11:00 Ear check</span></div></article>
+  <article class="visit" style="grid-area:5/4/span 2"><svg><use href="#nc-dog"/></svg><div><b>Bramble</b><span>11:00 Knee repair</span></div></article>
+  <article class="visit" style="grid-area:6/3"><svg><use href="#nc-rabbit"/></svg><div><b>Fig</b><span>12:00 Weigh-in</span></div></article>
+  <article class="visit" style="grid-area:7/2"><svg><use href="#nc-tortoise"/></svg><div><b>Clover</b><span>13:00 Shell care</span></div></article>
+</main>
+
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="nc-rabbit" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#cfc6f2"/><g fill="#fff"><ellipse cx="16.500" cy="13" rx="4" ry="9"/><ellipse cx="27.500" cy="13" rx="4" ry="9"/><ellipse cx="22" cy="27" rx="11" ry="10"/></g><path d="M16.500 8v9M27.500 8v9" stroke="#f3a9b8" stroke-width="3" stroke-linecap="round"/><circle cx="17.500" cy="26" r="1.600" fill="#2b2740"/><circle cx="26.500" cy="26" r="1.600" fill="#2b2740"/><ellipse cx="22" cy="30" rx="2" ry="1.500" fill="#e87f95"/></symbol>
+  <symbol id="nc-cat" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#ffd772"/><path d="M10 9l8 6h8l8-6v17a12 11 0 0 1-24 0z" fill="#4c5870"/><path d="M22 15v5M18 15v3M26 15v3" stroke="#7d8aa5" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="25" r="2.200" fill="#d9f08a"/><circle cx="27" cy="25" r="2.200" fill="#d9f08a"/><path d="M20 29h4l-2 2.500z" fill="#ffb3b8"/></symbol>
+  <symbol id="nc-dog" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#f4d9b6"/><ellipse cx="22" cy="23" rx="11" ry="12" fill="#b9753f"/><path d="M14 12c-6-1-8 7-7 15 5 2 7-6 7-15zM30 12c6-1 8 7 7 15-5 2-7-6-7-15z" fill="#6d3f22"/><ellipse cx="22" cy="29" rx="6" ry="5" fill="#fbead5"/><ellipse cx="22" cy="27" rx="2.600" ry="1.900" fill="#33211a"/><circle cx="17.500" cy="21" r="1.600" fill="#33211a"/><circle cx="26.500" cy="21" r="1.600" fill="#33211a"/></symbol>
+  <symbol id="nc-tortoise" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#cfeaa9"/><g fill="#8aa84a"><rect x="10" y="26" width="6" height="8" rx="3"/><rect x="24" y="26" width="6" height="8" rx="3"/><path d="M30 29c2-9 10-10 10-5s-4 5-10 5z"/></g><path d="M6 29a14 15 0 0 1 28 0z" fill="#3f6b3a"/><path d="M15 29l2-8h6l2 8M17 21l-3-4M23 21l3-4" fill="none" stroke="#9cc46a" stroke-width="1.800"/><circle cx="36.500" cy="23.500" r="1.300" fill="#1f3320"/></symbol>
+  <symbol id="nc-parrot" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#b9dff6"/><path d="M22 13c-5-2-6-6-5-8 3 0 4 2 5 4 1-2 3-4 6-3 0 3-2 6-6 7z" fill="#f5b921"/><ellipse cx="22" cy="24" rx="12" ry="13" fill="#1f9a74"/><circle cx="16.500" cy="22" r="4" fill="#fff"/><circle cx="27.500" cy="22" r="4" fill="#fff"/><circle cx="17" cy="22" r="1.700" fill="#16352c"/><circle cx="27" cy="22" r="1.700" fill="#16352c"/><path d="M18 26q4-4 8 0-1 6-4 8-3-2-4-8z" fill="#f5b921"/></symbol>
+</svg>
+<aside class="notification-center" aria-label="Alerts">
+  <h2 class="notification-center__heading">Alerts</h2>
+  <label class="notification-center__button notification-center__all"><input type="checkbox" id="read-all"><span>Mark all as read</span><span>Undo</span></label>
+  <div class="notification-center__body">
+    <h3 class="notification-center__group">Today</h3>
+    <ul>
+      <li class="notification-center__item notification-center__item--unread">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-rabbit"/></svg>
+        <strong class="notification-center__title">Biscuit’s nail trim</strong><time class="notification-center__time">9:36</time>
+        <p class="notification-center__text">The family asked for Thursday at 14:30 in Room 2.</p>
+        <div class="notification-center__actions">
+          <label class="notification-center__button notification-center__button--primary"><input type="radio" name="biscuit"><span>Confirm</span><span>✓ Confirmed</span></label>
+          <label class="notification-center__button"><input type="radio" name="biscuit"><span>Reschedule</span><span>✓ New time sent</span></label>
+        </div>
+      </li>
+      <li class="notification-center__item notification-center__item--unread">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-cat"/></svg>
+        <strong class="notification-center__title">Olive is awake</strong><time class="notification-center__time">9:18</time>
+        <p class="notification-center__text">Purring quietly in Kennel 3.</p>
+      </li>
+      <li class="notification-center__item notification-center__item--unread">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-tortoise"/></svg>
+        <strong class="notification-center__title">Walnut’s results</strong><time class="notification-center__time">9:05</time>
+        <p class="notification-center__text">Calcium is back to normal.</p>
+      </li>
+      <li class="notification-center__item">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-dog"/></svg>
+        <strong class="notification-center__title">Moss checked in</strong><time class="notification-center__time">8:52</time>
+        <p class="notification-center__text">Weighed and ready for Room 1.</p>
+      </li>
+    </ul>
+    <h3 class="notification-center__group">Yesterday</h3>
+    <ul>
+      <li class="notification-center__item notification-center__item--unread">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-parrot"/></svg>
+        <strong class="notification-center__title">Pickle’s X-rays</strong><time class="notification-center__time">17:20</time>
+        <p class="notification-center__text">Two wing views on the chart.</p>
+      </li>
+      <li class="notification-center__item">
+        <svg class="notification-center__icon" aria-hidden="true"><use href="#nc-dog"/></svg>
+        <strong class="notification-center__title">Tansy went home</strong><time class="notification-center__time">15:48</time>
+        <p class="notification-center__text">Stitches out in ten days.</p>
+      </li>
+    </ul>
+  </div>
+  <p class="notification-center__count">unread</p>
+</aside>
+<!-- use:end -->
+</body>
+</html>

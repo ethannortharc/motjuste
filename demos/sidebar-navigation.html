@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thistlepot: recipes for the Alder house</title>
+<style id="core">
+/* Whatever holds the sidebar becomes a row, so the content sits beside it */
+:where(:has(> .sidebar-navigation)) { display: flex; margin: 0; }
+.sidebar-navigation + * { flex: 1; min-width: 0; }
+
+.sidebar-navigation {
+  --sidebar-width: 256px;        /* column width */
+  --sidebar-rail: 84px;          /* column width on small screens */
+  --sidebar-bg: #3a1b40;         /* column colour */
+  --sidebar-ink: #f7ecdf;        /* links */
+  --sidebar-muted: #c9aecb;      /* group headings, footer */
+  --sidebar-active: #f8d975;     /* current section */
+  --sidebar-active-ink: #35173b; /* text on current section */
+  --sidebar-radius: 12px;        /* link corners */
+
+  position: sticky; top: 0;
+  box-sizing: border-box; flex: none;
+  display: flex; flex-direction: column;
+  width: var(--sidebar-width);
+  height: 100vh; height: 100dvh;
+  padding: 28px 16px 24px;
+  overflow-y: auto;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-ink);
+  font: 500 17px/1.25 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.sidebar-navigation__brand {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 12px; padding: 0 14px;
+  font-size: 20px; font-weight: 700;
+}
+.sidebar-navigation__heading {
+  margin: 24px 0 8px; padding: 0 14px;
+  color: var(--sidebar-muted); font-size: 13px; font-weight: 500;
+}
+.sidebar-navigation__list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sidebar-navigation__link {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--sidebar-radius);
+  color: inherit; text-decoration: none;
+}
+.sidebar-navigation__link:hover { background: rgb(255 255 255 / .1); }
+.sidebar-navigation__link:focus-visible { outline: 2px solid var(--sidebar-active); outline-offset: 2px; }
+.sidebar-navigation__link[aria-current="page"] {
+  background: var(--sidebar-active); color: var(--sidebar-active-ink);
+}
+.sidebar-navigation__icon {
+  flex: none; width: 24px; height: 24px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sidebar-navigation__foot {
+  margin: auto 0 0; padding: 24px 14px 0;
+  color: var(--sidebar-muted); font-size: 14px;
+}
+
+/* Small screens: same column, slimmer, icon above label */
+@media (max-width: 720px) {
+  .sidebar-navigation { width: var(--sidebar-rail); padding: 20px 6px; font-size: 12.5px; text-align: center; }
+  .sidebar-navigation__brand, .sidebar-navigation__link { flex-direction: column; gap: 5px; padding: 10px 2px; }
+  .sidebar-navigation__brand { margin: 0; padding-top: 0; font-size: 12.5px; }
+  .sidebar-navigation__heading { margin: 16px 0 6px; padding: 0; font-size: 12px; }
+  .sidebar-navigation__foot { padding: 20px 0 0; font-size: 12px; }
+}
+</style>
+<style id="scene">
+html { background: #fcf5e7; }
+body { color: #35173b; font: 500 16px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+main { padding: 40px 48px; }
+h1, h2 { margin: 0; font-family: "Arial Rounded MT Bold", "Avenir Next", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-synthesis: none; line-height: 1.1; }
+h1 { font-size: 44px; letter-spacing: -.02em; }
+main p { margin: 0; color: #755a72; }
+main ul { margin: 0; padding: 0; list-style: none; }
+
+.view { display: none; max-width: 1100px; scroll-margin-top: 100px; }
+.view:target, main:not(:has(:target)) #recipes { display: block; }
+.view header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 28px; }
+
+/* the highlight follows the opened view */
+body:has(.view:target:not(#recipes)) [aria-current] { background: none; color: inherit; }
+body:has(#pantry:target) [href="#pantry"],
+body:has(#plan:target) [href="#plan"],
+body:has(#shopping:target) [href="#shopping"] { background: var(--sidebar-active); color: var(--sidebar-active-ink); }
+
+.shelf { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 28px 32px; }
+.shelf svg { display: block; width: 100%; filter: drop-shadow(0 5px 7px rgb(90 50 40 / .16)); }
+.shelf h2 { margin-top: 10px; font-size: 17px; line-height: 1.25; }
+.shelf p { font-size: 15px; }
+.shelf .tonight {
+  grid-row: span 2; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: 30px 28px 34px; border-radius: 24px; background: #d9e2c4;
+}
+.tonight h2 { margin: 8px 0 12px; font-size: 34px; line-height: 1.1; }
+.tonight p { color: #4b5a38; font-size: 16px; }
+
+.lines { max-width: 620px; font-size: 18px; }
+.lines li, .lines label { display: flex; align-items: center; gap: 14px; }
+.lines li { justify-content: space-between; padding: 15px 0; border-bottom: 1.5px solid #ead9c3; }
+.lines b { font-weight: 500; color: #755a72; text-align: right; }
+.lines input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #6b3473; }
+.lines input:checked + span { text-decoration: line-through; color: #755a72; }
+
+@media (min-width: 721px) and (min-height: 700px) {
+  .sidebar-navigation { background-repeat: no-repeat; background-position: right -52px bottom 84px; background-size: 210px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'%3E%3Cpath fill='%234a2751' d='M120 60C170 80 190 140 170 195C150 245 80 255 50 215C20 170 60 140 75 100C82 75 95 55 120 60Z'/%3E%3Cpath fill='%235b3562' d='M120 60C95 50 75 70 68 100C85 92 92 96 98 112C106 96 118 96 134 110C138 92 150 90 165 96C158 75 145 62 130 60L140 30L126 24Z'/%3E%3C/svg%3E"); }
+}
+@media (max-width: 980px) {
+  main { padding: 28px 18px; }
+  h1 { font-size: 34px; }
+  .view header { margin-bottom: 20px; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+  .shelf .tonight { grid-row: auto; grid-column: 1 / -1; padding: 22px 20px 24px; }
+  .tonight h2 { font-size: 25px; }
+  .tonight svg { max-width: 400px; }
+  .lines { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<nav class="sidebar-navigation" aria-label="Main">
+  <p class="sidebar-navigation__brand">
+    <svg class="sidebar-navigation__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 11h20M6 8c2-3 10-3 12 0M12 4v1"/></svg>
+    Thistlepot
+  </p>
+  <h2 class="sidebar-navigation__heading" id="nav-kitchen">Kitchen</h2>
+  <ul class="sidebar-navigation__list" aria-labelledby="nav-kitchen">
+    <li><a class="sidebar-navigation__link" href="#pantry">
+      <svg class="sidebar-navigation__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7zM8 7c-2 1-3 2-3 4v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8c0-2-1-3-3-4M5 13h14"/></svg>
+      Pantry</a></li>
+    <li><a class="sidebar-navigation__link" href="#recipes" aria-current="page">
+      <svg class="sidebar-navigation__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg>
+      Recipes</a></li>
+  </ul>
+  <h2 class="sidebar-navigation__heading" id="nav-week">This week</h2>
+  <ul class="sidebar-navigation__list" aria-labelledby="nav-week">
+    <li><a class="sidebar-navigation__link" href="#plan">
+      <svg class="sidebar-navigation__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 15h3"/></svg>
+      Meal Plan</a></li>
+    <li><a class="sidebar-navigation__link" href="#shopping">
+      <svg class="sidebar-navigation__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M10 14v3M14 14v3"/></svg>
+      Shopping</a></li>
+  </ul>
+  <p class="sidebar-navigation__foot">Alder house, four at the table</p>
+</nav>
+<!-- use:end -->
+
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <g id="plate"><circle r="57" fill="#fffdf8"/><circle r="45" fill="none" stroke="#eadcc6" stroke-width="1.5"/></g>
+    <g id="leaf"><path fill="#5f8042" d="M0 0C4-8 14-9 21 0C14 9 4 8 0 0Z"/><path d="M2 0H16" stroke="#a9c07f"/></g>
+    <ellipse id="bean" rx="6.5" ry="4.2" fill="#fbeacb" stroke="#e3a878"/>
+    <g id="carrot"><path fill="none" stroke="#5f8042" stroke-width="2" stroke-linecap="round" d="M20 0L33-6M20 0H36M20 0L33 6"/><path fill="#e5812e" d="M-30 0C-20-7 10-9 18-6C23-3 23 3 18 6C10 9-20 7-30 0Z"/><path stroke="#c0601a" stroke-width="1.5" stroke-linecap="round" d="M-8-5v4M4 2v4M11-6v4"/></g>
+    <pattern id="peas" width="17" height="15" patternUnits="userSpaceOnUse"><g fill="#7c9f4b"><circle cx="5" cy="5" r="3.4"/><circle cx="13" cy="11" r="3"/></g></pattern>
+    <path id="plum" fill="#7d2b4f" stroke="#a9486b" d="M11-2C16-13 31-11 35 3C28-3 19-4 11-2Z"/>
+    <g id="plums"><use href="#plum"/><use href="#plum" transform="rotate(40)"/><use href="#plum" transform="rotate(80)"/></g>
+    <g id="greens"><use href="#leaf" transform="translate(12) scale(1.45)"/><use href="#leaf" transform="rotate(45) translate(14) scale(1.3)"/></g>
+  </defs></svg>
+
+  <section class="view" id="recipes">
+    <header><h1>Recipes</h1><p>38 saved, five ready to cook from what’s in</p></header>
+    <ul class="shelf">
+      <li class="tonight">
+        <div><p>Tonight</p><h2>Tomato and white bean stew</h2><p>40 min, serves four</p></div>
+        <svg viewBox="-60 -60 146 120" aria-hidden="true">
+          <use href="#plate"/><circle r="44" fill="#cb4a2c" stroke="#a93a20" stroke-width="2"/>
+          <path d="M-28 10C-24-22 16-30 27-7S6 30-10 17" fill="none" stroke="#e9855c" stroke-width="4" stroke-linecap="round"/>
+          <use href="#bean" x="-22" y="-20"/><use href="#bean" transform="translate(12 -29) rotate(30)"/><use href="#bean" transform="translate(31 9) rotate(-50)"/><use href="#bean" transform="translate(-31 2) rotate(70)"/><use href="#bean" transform="translate(14 28) rotate(-20)"/><use href="#bean" transform="translate(-16 29) rotate(25)"/><use href="#bean" transform="translate(15 12) rotate(15)"/>
+          <use href="#leaf" transform="translate(-3 -2) rotate(-35)"/><use href="#leaf" transform="translate(-3 -2) rotate(95) scale(.85)"/><use href="#leaf" transform="translate(-3 -2) rotate(205) scale(.9)"/>
+          <g fill="#a9713a"><ellipse cx="74" cy="-34" rx="9" ry="14"/><rect x="71.7" y="-24" width="4.6" height="76" rx="2.3"/></g>
+        </svg>
+      </li>
+      <li><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#plate"/><use href="#carrot" transform="translate(-2 -21) rotate(8)"/><use href="#carrot" transform="translate(2 0) rotate(6) scale(-1 1)"/><use href="#carrot" transform="translate(-2 21) rotate(-6)"/></svg>
+        <h2>Carrots with dill</h2><p>35 min</p></li>
+      <li><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#plate"/><use href="#greens"/><use href="#greens" transform="rotate(90)"/><use href="#greens" transform="rotate(180)"/><use href="#greens" transform="rotate(270)"/><path fill="#fff" stroke="#eadcc6" d="M-22-6C-22-24-4-26 6-21C20-22 27-8 21 3C24 16 8 25-3 20C-17 24-28 10-22-6Z"/><circle r="10" fill="#f0a52c"/><path d="M-5-3Q-3-6 1-6" fill="none" stroke="#fbd98c" stroke-width="2" stroke-linecap="round"/></svg>
+        <h2>Greens and a fried egg</h2><p>12 min</p></li>
+      <li><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#plate"/><path fill="#efdca0" d="M-36-8C-34-32-8-40 10-35C32-34 41-12 36 6C37 28 14 39-4 35C-26 37-40 14-36-8Z"/><circle r="31" fill="url(#peas)"/><g transform="translate(20 -18)"><circle r="13" fill="#eec235"/><circle r="10.5" fill="#fdf0b4"/><path d="M-9 0H9M-4.5-8L4.5 8M4.5-8L-4.5 8" stroke="#eec235" stroke-width="1.6"/></g></svg>
+        <h2>Pea and lemon risotto</h2><p>30 min</p></li>
+      <li><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#plate"/><circle r="44" fill="#dda65c"/><circle r="42" fill="none" stroke="#b97c35" stroke-width="5" stroke-dasharray="4.4 4.4"/><circle r="38" fill="#f3ddb0"/><use href="#plums"/><use href="#plums" transform="rotate(120)"/><use href="#plums" transform="rotate(240)"/><circle r="6" fill="#7d2b4f"/></svg>
+        <h2>Plum and almond tart</h2><p>1 hr 10 min</p></li>
+    </ul>
+  </section>
+
+  <section class="view" id="pantry">
+    <header><h1>Pantry</h1><p>Counted on Sunday</p></header>
+    <ul class="lines"><li>White beans <b>3 tins</b></li><li>Risotto rice <b>800 g</b></li><li>Ground almonds <b>250 g</b></li><li>Plum tomatoes <b>5 tins</b></li><li>Olive oil <b>half a bottle</b></li></ul>
+  </section>
+
+  <section class="view" id="plan">
+    <header><h1>Meal Plan</h1><p>Five suppers, two nights off</p></header>
+    <ul class="lines"><li>Monday <b>Tomato and white bean stew</b></li><li>Tuesday <b>Greens and a fried egg</b></li><li>Wednesday <b>Pea and lemon risotto</b></li><li>Thursday <b>Leftover stew on toast</b></li><li>Saturday <b>Carrots with dill, then tart</b></li></ul>
+  </section>
+
+  <section class="view" id="shopping">
+    <header><h1>Shopping</h1><p>For Wednesday onwards</p></header>
+    <ul class="lines"><li><label><input type="checkbox" checked><span>Lemons</span></label><b>2</b></li><li><label><input type="checkbox"><span>Carrots, with tops</span></label><b>1 bunch</b></li><li><label><input type="checkbox"><span>Dill</span></label><b>1 bunch</b></li><li><label><input type="checkbox"><span>Ripe plums</span></label><b>9</b></li><li><label><input type="checkbox"><span>Eggs</span></label><b>6</b></li></ul>
+  </section>
+</main>
+</body>
+</html>

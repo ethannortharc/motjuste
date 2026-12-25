@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnhold VF, drawing sheet</title>
+<style id="core">
+@property --sx{syntax:"<number>";inherits:true;initial-value:0}
+@property --sy{syntax:"<number>";inherits:true;initial-value:0}
+@property --st{syntax:"<number>";inherits:true;initial-value:0}
+@property --sh{syntax:"<number>";inherits:true;initial-value:0}
+.parametric-font{
+  --u:.6px;        /* size of one font unit (1000 = 1 em) */
+  --stem:96;       /* default XOPQ, vertical stem */
+  --arch:78;       /* default YOPQ, horizontal stroke */
+  --counter:300;   /* default XTRA, inner width */
+  --xheight:500;   /* default YTLC, lowercase height */
+  --ink:#12233f;   /* outline */
+  --fill:#fff;     /* inside of the letter */
+  --grid:#bcd3e0;  /* graph paper */
+  --loop:16s;      /* one tour of the four axes */
+  --XOPQ:calc(var(--stem) + 28*var(--sx)); --YOPQ:calc(var(--arch) + 24*var(--sy));
+  --XTRA:calc(var(--counter) + 60*var(--st)); --YTLC:calc(var(--xheight) + 60*var(--sh));
+  display:grid; grid-template-columns:calc(1000*var(--u)) minmax(0,1fr);
+  color:var(--ink); font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",system-ui,sans-serif;
+  transition:--sx .45s,--sy .45s,--st .45s,--sh .45s;
+  animation:parametric-font var(--loop) ease-in-out infinite;
+  &:has(.parametric-font__axes:is(:hover,:focus-within)){animation-play-state:paused}
+  &:has(:checked:not(:nth-child(3))){animation:none}
+  &:has([name=XOPQ]:nth-child(1):checked){--sx:-1} &:has([name=XOPQ]:nth-child(2):checked){--sx:-.5}
+  &:has([name=XOPQ]:nth-child(4):checked){--sx:.5} &:has([name=XOPQ]:nth-child(5):checked){--sx:1}
+  &:has([name=YOPQ]:nth-child(1):checked){--sy:-1} &:has([name=YOPQ]:nth-child(2):checked){--sy:-.5}
+  &:has([name=YOPQ]:nth-child(4):checked){--sy:.5} &:has([name=YOPQ]:nth-child(5):checked){--sy:1}
+  &:has([name=XTRA]:nth-child(1):checked){--st:-1} &:has([name=XTRA]:nth-child(2):checked){--st:-.5}
+  &:has([name=XTRA]:nth-child(4):checked){--st:.5} &:has([name=XTRA]:nth-child(5):checked){--st:1}
+  &:has([name=YTLC]:nth-child(1):checked){--sh:-1} &:has([name=YTLC]:nth-child(2):checked){--sh:-.5}
+  &:has([name=YTLC]:nth-child(4):checked){--sh:.5} &:has([name=YTLC]:nth-child(5):checked){--sh:1}
+}
+@keyframes parametric-font{0%,25%,50%,75%,100%{--sx:0;--sy:0;--st:0;--sh:0} 12%{--sx:1} 37%{--sy:1} 62%{--st:1} 87%{--sh:1}}
+/* one colour, value and slider position per axis */
+.parametric-font [data-axis=XOPQ]{--c:#d63a22;--v:var(--XOPQ);--p:var(--sx)}
+.parametric-font [data-axis=YOPQ]{--c:#6a3fd0;--v:var(--YOPQ);--p:var(--sy)}
+.parametric-font [data-axis=XTRA]{--c:#0a7a50;--v:var(--XTRA);--p:var(--st)}
+.parametric-font [data-axis=YTLC]{--c:#a65c00;--v:var(--YTLC);--p:var(--sh)}
+/* the letter: stem + arch, drawn only from the four values */
+.parametric-font__n{display:block;position:relative;width:calc((2*var(--XOPQ) + var(--XTRA))*var(--u));height:calc(var(--YTLC)*var(--u));
+  --l:var(--line,2px);filter:drop-shadow(var(--l) 0 var(--ink)) drop-shadow(calc(-1*var(--l)) 0 var(--ink)) drop-shadow(0 var(--l) var(--ink)) drop-shadow(0 calc(-1*var(--l)) var(--ink))}
+.parametric-font__n::before,.parametric-font__n::after{content:"";position:absolute;top:0;height:100%;box-sizing:border-box}
+.parametric-font__n::before{z-index:1;left:0;width:calc(var(--XOPQ)*var(--u));background:var(--fill)}
+.parametric-font__n::after{left:calc(.3*var(--XOPQ)*var(--u));width:calc((1.7*var(--XOPQ) + var(--XTRA))*var(--u));border:0 solid var(--fill);
+  border-top-width:calc(var(--YOPQ)*var(--u));border-right-width:calc(var(--XOPQ)*var(--u));border-radius:50% 50% 0 0/44% 44% 0 0}
+.parametric-font__sheet{position:relative;height:calc(800*var(--u));--a:calc(100*var(--u));--b:calc(25*var(--u));background:
+  linear-gradient(var(--grid) 1px,#0000 0) 0 calc(50*var(--u))/100% var(--a),linear-gradient(90deg,var(--grid) 1px,#0000 0) 0 0/var(--a) 100%,
+  linear-gradient(#dbe8ef 1px,#0000 0) 0 0/100% var(--b),linear-gradient(90deg,#dbe8ef 1px,#0000 0) 0 0/var(--b) 100%,#f3f8fb}
+.parametric-font__sheet>.parametric-font__n{position:absolute;left:calc((430 - var(--XOPQ) - var(--XTRA)/2)*var(--u));top:calc((650 - var(--YTLC))*var(--u))}
+/* dimension arrows with live numbers */
+.parametric-font__dim{position:absolute;box-sizing:border-box;color:var(--c);counter-reset:v var(--v);font-size:18px;line-height:1.1;white-space:nowrap}
+.parametric-font__dim::before{content:"";position:absolute;background:var(--c);left:0;right:0;top:calc(50% - 6.5px);height:13px;
+  clip-path:polygon(0 50%,10px 0,10px 5px,calc(100% - 10px) 5px,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,calc(100% - 10px) 8px,10px 8px,10px 100%)}
+.parametric-font__dim:is([data-axis^=Y])::before{left:auto;top:0;width:13px;height:100%;
+  clip-path:polygon(50% 0,100% 10px,8px 10px,8px calc(100% - 10px),100% calc(100% - 10px),50% 100%,0 calc(100% - 10px),5px calc(100% - 10px),5px 10px,0 10px)}
+.parametric-font__dim::after{content:counter(v);position:absolute}
+.parametric-font__dim[data-axis=XOPQ]{left:calc((430 - var(--XOPQ) - var(--XTRA)/2)*var(--u));width:calc(var(--XOPQ)*var(--u));top:calc(658*var(--u));height:calc(40*var(--u));border:solid;border-width:0 1px}
+.parametric-font__dim[data-axis=XOPQ]::after{left:calc(100% + 8px);top:50%;translate:0 -50%}
+.parametric-font__dim[data-axis=YOPQ]{left:calc((430 + .15*var(--XOPQ))*var(--u) - 6.5px);width:13px;top:calc((650 - var(--YTLC))*var(--u));height:calc(var(--YOPQ)*var(--u))}
+.parametric-font__dim[data-axis=YOPQ]::after{left:14px;bottom:calc(100% + 4px)}
+.parametric-font__dim[data-axis=XTRA]{left:calc((430 - var(--XTRA)/2)*var(--u));width:calc(var(--XTRA)*var(--u));top:calc(480*var(--u) - 6.5px);height:13px}
+.parametric-font__dim[data-axis=XTRA]::after{inset:auto 0 100%;text-align:center}
+.parametric-font__dim[data-axis=YTLC]{left:0;width:calc((500 + var(--XOPQ) + var(--XTRA)/2)*var(--u));top:calc((650 - var(--YTLC))*var(--u));height:calc(var(--YTLC)*var(--u));border:dashed;border-width:1px 0}
+.parametric-font__dim[data-axis=YTLC]::before{right:calc(20*var(--u))}
+.parametric-font__dim[data-axis=YTLC]::after{left:100%;top:62%}
+/* wires: x start, gutter, top, height, drop */
+.parametric-font__wire,.parametric-font__wire::before,.parametric-font__wire::after{position:absolute;box-sizing:border-box;border:0 solid var(--c)}
+.parametric-font__wire{left:calc(var(--x)*var(--u) - 1px);right:calc(var(--g)*var(--u));top:calc(var(--t)*var(--u) - 1px);height:calc(var(--h)*var(--u) + 2px);border-width:0 2px 2px 0;border-bottom-right-radius:8px}
+.parametric-font__wire::before{content:"";left:0;bottom:0;height:calc(var(--d)*var(--u));border-left-width:2px}
+.parametric-font__wire::after{content:"";left:100%;top:0;width:calc(var(--g)*var(--u));border-top-width:2px}
+.parametric-font__wire[data-axis=YOPQ]{--x:(430 + .15*var(--XOPQ));--g:40;--t:40;--h:88;--d:(610 - var(--YTLC));transform:scaleY(-1)}
+.parametric-font__wire[data-axis=YTLC]{--x:(470 + var(--XOPQ) + var(--XTRA)/2);--g:0;--t:328;--h:0;--d:0;border-radius:0}
+.parametric-font__wire[data-axis=XTRA]{--x:430;--g:70;--t:528;--h:172;--d:220}
+.parametric-font__wire[data-axis=XOPQ]{--x:(430 - var(--XOPQ)/2 - var(--XTRA)/2);--g:35;--t:728;--h:37;--d:87}
+/* sliders */
+.parametric-font__axis{display:grid;grid-template:calc(64% - 16px) 32px/auto 1fr auto;column-gap:10px;align-items:end;align-items:last baseline;
+  height:calc(200*var(--u));box-shadow:0 -1px var(--grid);counter-reset:v var(--v);font-size:15px}
+.parametric-font__axis b{margin-left:16px;color:var(--c);font-size:23px}
+.parametric-font__axis::after{content:counter(v);grid-area:1/3;margin-right:16px;font-size:23px;font-variant-numeric:tabular-nums}
+.parametric-font__track{grid-area:2/1/3/4;align-self:stretch;position:relative;display:flex}
+.parametric-font__track::before{content:"";position:absolute;inset:15px 10% 15px 0;background:var(--c)}
+.parametric-font__track::after{content:"";position:absolute;left:calc(50% + 40%*var(--p) - 7px);top:3px;width:14px;height:26px;border-radius:4px;background:var(--c);box-shadow:0 0 0 3px #fff;pointer-events:none}
+.parametric-font__track input{appearance:none;-webkit-appearance:none;position:relative;flex:1;height:32px;margin:0;cursor:pointer;border-radius:4px;background:linear-gradient(var(--c) 0 0) 50%/2px 12px no-repeat}
+.parametric-font__track input:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:860px){
+  .parametric-font{--u:min(.6px,.09vw);grid-template-columns:minmax(0,1fr)}
+  .parametric-font__sheet{width:calc(1000*var(--u));margin:auto}
+  .parametric-font__wire{display:none}
+  .parametric-font__dim{font-size:13px}
+  .parametric-font__dim::after{content:attr(data-axis) " " counter(v)}
+  .parametric-font__axis{height:88px}
+}
+@media(prefers-reduced-motion:reduce){.parametric-font{animation:none;transition:none}}
+</style>
+<style id="scene">
+@property --w{syntax:"<number>";inherits:true;initial-value:0}
+@property --d1{syntax:"<number>";inherits:true;initial-value:0}
+@property --o{syntax:"<number>";inherits:true;initial-value:0}
+*{box-sizing:border-box}
+body{--k:.64px;--cy:#25c8ec;--ink:#12233f;margin:0;background:#fff;color:var(--ink);font:15px/1.35 "DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",system-ui,sans-serif;transition:--w .5s,--d1 .5s,--o .5s}
+body:has(#w1:checked){--w:-1} body:has(#w3:checked){--w:1}
+body:has(#d1:checked){--d1:-1} body:has(#d3:checked){--d1:1}
+body:has(#o1:checked){--o:-1} body:has(#o3:checked){--o:1}
+.parametric-font{--stem:calc(96 + 36*var(--w));--arch:calc(78 + 20*var(--w) - 8*var(--o));--counter:calc(300 + 50*var(--d1) - 20*var(--w) - 10*var(--o));--xheight:calc(500 - 20*var(--o))}
+h1,h2,p,figure,fieldset{margin:0;padding:0;border:0}
+h1{font-size:36px;line-height:1;letter-spacing:-.01em}
+h2{font-size:17px;line-height:1.2}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding:18px 24px;border-bottom:2px solid var(--ink)}
+.top div{margin-right:auto}
+.top p{margin-top:6px}
+legend{padding:0 0 5px;font-size:14px}
+label{position:relative;float:left;min-width:50px;padding:7px 10px;margin-right:-1px;border:1px solid var(--ink);text-align:center;line-height:18px;cursor:pointer}
+label:has(:checked){background:var(--ink);color:#fff}
+label:has(:focus-visible){outline:3px solid var(--cy);z-index:1}
+label input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.board{position:relative}
+.board h2{padding:16px 20px 10px}
+.v{position:relative;display:block;width:max-content;--XOPQ:96;--YOPQ:78;--XTRA:300;--YTLC:500;--fill:#fff;--line:1.25px;--u:calc(var(--k)*.24)}
+.one{display:grid;grid-template-columns:1fr 1fr;padding:12px 0}
+.one figure{display:grid;justify-items:center;align-content:center;gap:8px;min-height:140px;font-size:13px;line-height:1.1}
+.x i::before,.h::before{background:var(--cy)}
+.x i::after{border-right-color:var(--cy)}
+.y i::after{border-top-color:var(--cy)}
+.t i::after{background:var(--cy) padding-box}
+.h::before{content:"";position:absolute;inset:0 -14px auto;height:calc(90*var(--u))}
+.reuse{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px;padding:22px 24px;background:var(--ink);color:#e9f1f7}
+.reuse h2{font-size:22px}
+code{display:block;margin-top:10px;font:14px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+code b{font-weight:600}
+.fonts{--fu:calc(var(--k)*.3);display:flex;gap:clamp(12px,4vw,56px);padding:0 clamp(4px,2vw,28px);background:linear-gradient(#f2ad45 0 0) 0 0/100% 1px no-repeat,linear-gradient(#f2ad45 0 0) 0 calc(500*var(--fu))/100% 1px no-repeat}
+.fonts figure{display:grid;justify-items:center;gap:10px;font-size:14px;line-height:1.1;text-align:center}
+.fonts .v{--u:var(--fu);--fill:#e9f1f7}
+.fonts i{filter:none}
+.fonts i::before{background:#ff6f52}
+.slab{--s:linear-gradient(var(--fill) 0 0) no-repeat;padding:0 calc(30*var(--u));background:linear-gradient(var(--fill) 0 0) 0 0/calc(126*var(--u)) calc(66*var(--u)) no-repeat,linear-gradient(var(--fill) 0 0) 0 100%/calc(156*var(--u)) calc(66*var(--u)) no-repeat,linear-gradient(var(--fill) 0 0) 100% 100%/calc(156*var(--u)) calc(66*var(--u)) no-repeat}
+.stencil i{-webkit-mask:linear-gradient(90deg,#000 calc(96*var(--u)),#0000 0 calc(126*var(--u)),#000 0);mask:linear-gradient(90deg,#000 calc(96*var(--u)),#0000 0 calc(126*var(--u)),#000 0)}
+@media(min-width:861px){
+  body{--k:clamp(.42px,min(.05vw,.08vh),1.1px);display:grid;grid-template-rows:auto auto 1fr;min-height:100vh}
+  .parametric-font{--u:var(--k)}
+  .board{display:grid;grid-template-columns:minmax(0,1fr) 168px}
+  .board h2{position:absolute;z-index:2;left:20px;top:12px;padding:0}
+  .one{display:block;padding:0;border-left:1px solid #bcd3e0}
+  .one figure{height:calc(200*var(--k));min-height:0;gap:6px;box-shadow:0 -1px #bcd3e0}
+}
+@media(max-width:860px){
+  .top{padding:20px 16px;gap:14px}
+  .top div{width:100%}
+  .top fieldset{flex:1 0 150px}
+  .reuse{padding:24px 16px}
+  .fonts{--fu:.17px;width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Tarnhold VF</h1><p>One font file, seven axes</p></div>
+  <h2>Set first</h2>
+  <fieldset><legend>Weight, wght</legend><label><input type="radio" name="wght" id="w1">300</label><label><input type="radio" name="wght" checked>400</label><label><input type="radio" name="wght" id="w3">700</label></fieldset>
+  <fieldset><legend>Width, wdth</legend><label><input type="radio" name="wdth" id="d1">85</label><label><input type="radio" name="wdth" checked>100</label><label><input type="radio" name="wdth" id="d3">115</label></fieldset>
+  <fieldset><legend>Optical size, opsz</legend><label><input type="radio" name="opsz" id="o1">10</label><label><input type="radio" name="opsz" checked>14</label><label><input type="radio" name="opsz" id="o3">72</label></fieldset>
+</header>
+<main class="board">
+<h2>Then fine-tune</h2>
+<!-- use:start -->
+<div class="parametric-font">
+  <div class="parametric-font__sheet" role="img" aria-label="Letter n with its stem, stroke, counter and height measured">
+    <b class="parametric-font__dim" data-axis="YTLC"></b>
+    <i class="parametric-font__n"></i>
+    <b class="parametric-font__dim" data-axis="YOPQ"></b>
+    <b class="parametric-font__dim" data-axis="XTRA"></b>
+    <b class="parametric-font__dim" data-axis="XOPQ"></b>
+    <i class="parametric-font__wire" data-axis="YOPQ"></i>
+    <i class="parametric-font__wire" data-axis="YTLC"></i>
+    <i class="parametric-font__wire" data-axis="XTRA"></i>
+    <i class="parametric-font__wire" data-axis="XOPQ"></i>
+  </div>
+  <div class="parametric-font__axes">
+    <div class="parametric-font__axis" data-axis="YOPQ" role="radiogroup" aria-label="YOPQ, horizontal stroke"><b>YOPQ</b><span>Horizontal stroke</span>
+      <div class="parametric-font__track"><input type="radio" name="YOPQ" aria-label="-24"><input type="radio" name="YOPQ" aria-label="-12"><input type="radio" name="YOPQ" aria-label="Default" checked><input type="radio" name="YOPQ" aria-label="+12"><input type="radio" name="YOPQ" aria-label="+24"></div></div>
+    <div class="parametric-font__axis" data-axis="YTLC" role="radiogroup" aria-label="YTLC, x-height"><b>YTLC</b><span>x-height</span>
+      <div class="parametric-font__track"><input type="radio" name="YTLC" aria-label="-60"><input type="radio" name="YTLC" aria-label="-30"><input type="radio" name="YTLC" aria-label="Default" checked><input type="radio" name="YTLC" aria-label="+30"><input type="radio" name="YTLC" aria-label="+60"></div></div>
+    <div class="parametric-font__axis" data-axis="XTRA" role="radiogroup" aria-label="XTRA, counter width"><b>XTRA</b><span>Counter width</span>
+      <div class="parametric-font__track"><input type="radio" name="XTRA" aria-label="-60"><input type="radio" name="XTRA" aria-label="-30"><input type="radio" name="XTRA" aria-label="Default" checked><input type="radio" name="XTRA" aria-label="+30"><input type="radio" name="XTRA" aria-label="+60"></div></div>
+    <div class="parametric-font__axis" data-axis="XOPQ" role="radiogroup" aria-label="XOPQ, vertical stem"><b>XOPQ</b><span>Vertical stem</span>
+      <div class="parametric-font__track"><input type="radio" name="XOPQ" aria-label="-28"><input type="radio" name="XOPQ" aria-label="-14"><input type="radio" name="XOPQ" aria-label="Default" checked><input type="radio" name="XOPQ" aria-label="+14"><input type="radio" name="XOPQ" aria-label="+28"></div></div>
+  </div>
+</div>
+<!-- use:end -->
+<aside class="one" aria-label="One measurement changed at a time">
+  <figure><span class="v y" style="--YOPQ:136"><i class="parametric-font__n"></i></span><figcaption>YOPQ 78 → 136</figcaption></figure>
+  <figure><span class="v h" style="--YTLC:590"><i class="parametric-font__n"></i></span><figcaption>YTLC 500 → 590</figcaption></figure>
+  <figure><span class="v t" style="--XTRA:440"><i class="parametric-font__n"></i></span><figcaption>XTRA 300 → 440</figcaption></figure>
+  <figure><span class="v x" style="--XOPQ:160"><i class="parametric-font__n"></i></span><figcaption>XOPQ 96 → 160</figcaption></figure>
+</aside>
+</main>
+<footer class="reuse">
+  <div><h2>Same numbers, three fonts</h2>
+  <code>font-variation-settings:<br><b style="color:#ff8a70">"XOPQ" 96</b>, <b style="color:#b9a0ff">"YOPQ" 78</b>,<br><b style="color:#5fd6a5">"XTRA" 300</b>, <b style="color:#f2ad45">"YTLC" 500</b>;</code></div>
+  <div class="fonts">
+    <figure><span class="v"><i class="parametric-font__n"></i></span><figcaption>Tarnhold Sans</figcaption></figure>
+    <figure><span class="v slab"><i class="parametric-font__n"></i></span><figcaption>Orrin Slab</figcaption></figure>
+    <figure><span class="v stencil"><i class="parametric-font__n"></i></span><figcaption>Vessle Stencil</figcaption></figure>
+  </div>
+</footer>
+</body>
+</html>

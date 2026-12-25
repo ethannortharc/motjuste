@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norrvik: lettering commission no. 14</title>
+<style id="core">
+.bespoke{
+  --bespoke-ink:#12305a;    /* the client's own letters */
+  --bespoke-ghost:#8fafc0;  /* outline of the sans they started from */
+  --bespoke-cut:#d9e6ec;    /* fill where the old shape was cut away */
+  --bespoke-mark:#cb2f20;   /* callouts and stamp */
+  container-type:inline-size;position:relative;margin:0;
+  color:var(--bespoke-ink);
+  font:500 14px/22px "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;
+}
+.bespoke__sheet{display:block;width:100%;height:auto;overflow:visible}
+.bespoke__letters{fill:var(--bespoke-ink)}
+.bespoke__base{fill:var(--bespoke-cut);stroke:var(--bespoke-ghost);stroke-width:5}
+.bespoke__base--over{fill:none;opacity:.6}
+.bespoke__lines,.bespoke__marks{fill:none;stroke:var(--bespoke-ghost)}
+.bespoke__lines{stroke-width:3;stroke-dasharray:14 12}
+.bespoke__marks{stroke:var(--bespoke-mark);stroke-width:1.75px}
+.bespoke__marks *{vector-effect:non-scaling-stroke}
+.bespoke__stamp{
+  position:absolute;left:47cqw;top:6cqw;translate:-50% -50%;rotate:-3deg;
+  padding:.2em .55em;border:.11em solid;border-radius:.2em;
+  color:var(--bespoke-mark);font-size:clamp(13px,2.3cqw,34px);font-weight:700;line-height:1.3;white-space:nowrap;
+}
+/* narrow: numbered discs on the letters, notes listed below */
+.bespoke__notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:2px 26px;margin:20px 0 0;padding:0 0 0 20px}
+.bespoke__notes li::marker{color:var(--bespoke-mark);font-weight:700}
+.bespoke__notes li::before{
+  content:counter(list-item);position:absolute;
+  left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);translate:-50% -50%;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--bespoke-mark);color:#fff;font-size:12px;font-weight:700;text-align:center;
+}
+.bespoke__key{margin-top:12px;font-size:13px;line-height:18px}
+.bespoke__key::before{content:"";display:inline-block;width:20px;height:10px;margin-right:8px;background:var(--bespoke-cut);border:1.5px solid var(--bespoke-ghost)}
+/* wide: each note sits at the end of its own leader */
+@container (min-width:860px){
+  .bespoke__notes{display:block;margin:0;padding:0;list-style:none}
+  .bespoke__notes li{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);translate:-11px -50%;padding-left:30px;white-space:nowrap}
+  .bespoke__notes li::before{left:0;top:0;translate:none}
+  .bespoke__notes .bespoke__note--end{translate:calc(-100% + 11px) -50%;padding:0 30px 0 0}
+  .bespoke__notes .bespoke__note--end::before{left:auto;right:0}
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  --strip:max(200px,min(17vw,28vh));
+  margin:0;min-height:100vh;background:#f4f8f9;color:#12305a;
+  font:500 14px/20px "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;
+  display:grid;grid-template:"title facts" auto "sheet sheet" 1fr "uses uses" auto / 210px 1fr;
+}
+h1{grid-area:title;margin:24px 0 0 32px;font-size:25px;line-height:28px;font-weight:700;letter-spacing:-.01em}
+.facts{grid-area:facts;margin:27px 32px 0 36px;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:12px 22px}
+.facts dt{font-size:13px;line-height:18px;color:#4d6c82}
+.facts dd{margin:2px 0 0;font-weight:600}
+.bespoke{grid-area:sheet;place-self:center;width:min(100% - 64px,max(640px,(100vh - 370px)*3.05));margin:14px 0}
+.uses{grid-area:uses;display:grid;grid-template-columns:1.6fr 1fr 1fr;height:var(--strip)}
+.uses>*{display:block;width:100%;height:100%;min-width:0;min-height:0}
+.uses .counter{display:grid;place-items:center;background:#f3c33c}
+.ticket{
+  width:276px;padding:14px 18px 14px 20px;rotate:-4deg;background:#fff;
+  -webkit-mask:radial-gradient(circle at 0 50%,#0000 9px,#000 9.5px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 9px,#000 9.5px) 100%/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 50%,#0000 9px,#000 9.5px) 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 9px,#000 9.5px) 100%/51% 100% no-repeat;
+}
+.ticket svg{display:block;width:168px;fill:#12305a}
+.ticket p{margin:10px 0 0;padding-top:8px;border-top:2px dashed #b9cdd8;font-size:13px;line-height:18px}
+.ticket p::after{content:"";display:block;height:20px;margin-top:8px;background:repeating-linear-gradient(90deg,#12305a 0 2px,#0000 2px 5px,#12305a 5px 9px,#0000 9px 11px,#12305a 11px 12px,#0000 12px 16px)}
+@media (max-width:899px){
+  body{grid-template:"title" auto "sheet" auto "facts" auto "uses" auto / minmax(0,1fr)}
+  h1{margin:20px 16px 0}
+  .bespoke{width:calc(100% - 32px);margin:20px 0 0}
+  .facts{margin:20px 16px 22px;padding-top:16px;border-top:1px solid #c3d5de;grid-template-columns:1fr 1fr}
+  .facts div:last-child{grid-column:1/-1}
+  .uses{grid-template-columns:1fr;grid-auto-rows:195px;height:auto}
+}
+</style>
+</head>
+<body>
+<h1>New letters for&nbsp;Norrvik</h1>
+<dl class="facts">
+  <div><dt>Commissioned by</dt><dd>Norrvik Island Ferries</dd></div>
+  <div><dt>Used for</dt><dd>The line’s name on everything it runs</dd></div>
+  <div><dt>Drawn from</dt><dd>A stock sans, five parts redrawn</dd></div>
+  <div><dt>Public release</dt><dd>None, not for sale</dd></div>
+  <div><dt>Invoice</dt><dd>€48,000 design fee<br>+ €12,000 exclusive licence fee</dd></div>
+</dl>
+
+<!-- use:start -->
+<figure class="bespoke">
+  <svg class="bespoke__sheet" viewBox="-30 -200 3310 1080" role="img" aria-label="Norrvik in custom letters, laid over the outline of a plain sans">
+    <defs>
+      <g id="bespoke-word">
+        <path d="M0 70c45 60 80-130 130-70C215 90 345 370 430 460V70c45 60 80-130 130-70V675c-50-40-85 85-130 35C345 620 215 330 130 240V675c-50-40-85 85-130 35Z"/>
+        <path transform="translate(610)" fill-rule="evenodd" d="M0 455a260 255 0 1 0 520 0a260 255 0 1 0-520 0ZM130 530A150 105-30 1 0 390 380A150 105-30 1 0 130 530Z"/>
+        <path id="bespoke-r" transform="translate(1180)" d="M0 280c45 60 80-130 130-70V268C160 218 205 198 250 198C295 198 315 228 365 205c-60 50 35 90-25 140C310 335 290 330 258 330C175 330 130 370 130 460V675c-50-40-85 85-130 35Z"/>
+        <use href="#bespoke-r" x="395"/>
+        <path transform="translate(1960)" d="M0 280c45 60 85-130 140-70L255 520L360 280c45 60 85-130 140-70L330 675c-50-40-90 85-140 35Z"/>
+        <path transform="translate(2500)" d="M0 280c45 60 80-130 130-70V675c-50-40-85 85-130 35ZM0 50c45 60 80-130 130-70V105c-50-60-85 130-130 70Z"/>
+        <path transform="translate(2690)" d="M0 70c45 60 80-130 130-70V415L265 282c50 55 130-130 200-72L295 415C345 470 375 590 440 592C480 593 510 590 555 555C545 650 500 712 420 712C320 712 285 590 205 510L130 585V675c-50-40-85 85-130 35Z"/>
+      </g>
+      <g id="bespoke-base">
+        <path d="M0 0H140L420 470V0H560V700H420L140 230V700H0Z"/>
+        <path transform="translate(610)" fill-rule="evenodd" d="M0 455a260 255 0 1 0 520 0a260 255 0 1 0-520 0ZM132 455a128 125 0 1 0 256 0a128 125 0 1 0-256 0Z"/>
+        <path id="bespoke-base-r" transform="translate(1180)" d="M0 210H128V290C155 235 205 200 265 200C290 200 315 204 335 210V335C315 328 295 325 270 325C185 325 130 370 130 470V700H0Z"/>
+        <use href="#bespoke-base-r" x="395"/>
+        <path transform="translate(1960)" d="M-10 210H130L250 545L370 210H510L325 700H175Z"/>
+        <path transform="translate(2500)" d="M0 210H130V700H0ZM0 0H130V130H0Z"/>
+        <path transform="translate(2690)" d="M0 0H130V415L305 210H470L275 425L490 700H330L185 512L130 570V700H0Z"/>
+      </g>
+    </defs>
+    <path class="bespoke__lines" d="M-30 0H640M2440 0H3280M-30 210H3280M-30 700H3280"/>
+    <use href="#bespoke-base" class="bespoke__base"/>
+    <use href="#bespoke-word" class="bespoke__letters"/>
+    <use href="#bespoke-base" class="bespoke__base bespoke__base--over"/>
+    <g class="bespoke__marks">
+      <circle cx="65" cy="35" r="90"/><circle cx="870" cy="455" r="80"/><circle cx="1530" cy="270" r="85"/><circle cx="2565" cy="78" r="115"/><circle cx="3190" cy="620" r="95"/>
+      <path d="M65-55V-150M870 535V850M1530 355V850M2565-37V-150M3190 715V850"/>
+    </g>
+  </svg>
+  <strong class="bespoke__stamp">Drawn for Norrvik only</strong>
+  <ol class="bespoke__notes">
+    <li style="--x:2.87;--y:1.51">Stems cut to the swell</li>
+    <li style="--x:27.19;--y:31.72">Bowl heels over</li>
+    <li style="--x:47.13;--y:31.72">Arm ends in a breaker</li>
+    <li style="--x:78.4;--y:1.51">Dot flies as a pennant</li>
+    <li style="--x:97.28;--y:31.72" class="bespoke__note--end">Leg kicks up a bow wave</li>
+  </ol>
+  <figcaption class="bespoke__key">Pale outline: the stock sans before redrawing</figcaption>
+</figure>
+<!-- use:end -->
+
+<section class="uses" aria-label="The letters in service">
+  <svg viewBox="0 0 570 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Norrvik on a ferry hull">
+    <defs><pattern id="sea" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 7q10-8 20 0t20 0V14H0Z" fill="#3f86a3"/></pattern></defs>
+    <path fill="#c6dce6" d="M0 0H570V220H0Z"/>
+    <path fill="#f3c33c" d="M196 32l8-26h46v26Z"/>
+    <path fill="#fff" d="M0 30H330l14 24H400l16 32H0Z"/>
+    <path stroke="#12305a" stroke-width="9" stroke-dasharray="15 9" d="M0 43H318"/>
+    <path stroke="#12305a" stroke-width="12" stroke-dasharray="26 10" d="M0 68H388"/>
+    <path fill="#12305a" d="M0 84H512Q488 128 464 190H0Z"/>
+    <path fill="#f3c33c" d="M0 84H512l-3 6H0Z"/>
+    <use href="#bespoke-word" fill="#fff" transform="translate(108 101)scale(.088)"/>
+    <path fill="url(#sea)" d="M0 168H570V182H0Z"/>
+    <path fill="#3f86a3" d="M0 181H570V220H0Z"/>
+    <path fill="none" stroke="#8fbdd0" stroke-width="2" stroke-linecap="round" d="M70 200q10-7 20 0t20 0M250 194q10-7 20 0t20 0M430 203q10-7 20 0t20 0"/>
+  </svg>
+  <div class="counter">
+    <div class="ticket">
+      <svg viewBox="0 -30 3250 750" role="img" aria-label="Norrvik on a ticket"><use href="#bespoke-word"/></svg>
+      <p>Foot passenger, return<br>Ytterholm, 08:40, dock 3</p>
+    </div>
+  </div>
+  <svg viewBox="0 0 355 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Norrvik on a dock sign">
+    <path fill="#dfebf0" d="M0 0H355V220H0Z"/>
+    <path fill="#3f86a3" d="M0 158H355V220H0Z"/>
+    <path fill="#a9c6d3" d="M0 158V146q40-20 84-6t92 2 84-4 95 12v8Z"/>
+    <path fill="#6d8798" d="M72 40h10V196H72ZM273 40h10V196H273Z"/>
+    <rect x="36" y="48" width="283" height="82" rx="4" fill="#12305a"/>
+    <use href="#bespoke-word" fill="#fff" transform="translate(54 68)scale(.061)"/>
+    <path fill="none" stroke="#f3c33c" stroke-width="7" d="M268 90h32M286 75l15 15-15 15"/>
+    <path fill="#294a60" d="M0 192H355V220H0Z"/>
+    <path stroke="#6d8798" stroke-width="2" d="M0 193H355"/>
+  </svg>
+</section>
+</body>
+</html>

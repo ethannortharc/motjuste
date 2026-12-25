@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The ferry shop that puts itself back together</title>
+<style id="scene">
+:root{--ink:#12292f;--sea:#bfd3d7;--red:#b0230f;--tk:#f5b62c;--tt:#f5f2e6;--pm:#74cdb6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea)}
+body{color:var(--ink);font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide{display:block;width:100%;height:100vh;min-height:600px}
+.tall{display:none;width:100%;height:auto;max-width:560px;margin:0 auto}
+text{fill:var(--ink);font-weight:600}
+.h{font-size:32px;font-weight:700}
+.l{font-size:21px;text-anchor:middle}
+.n{font-size:25px}
+.on{fill:var(--tt)}
+.bad{fill:var(--red);font-weight:700}
+.mono{font:500 22px ui-monospace,Menlo,Consolas,monospace}
+.mono tspan{font-weight:700}
+.e{text-anchor:end}
+.c{text-anchor:middle}
+.tk{color:var(--tk)}.tt{color:var(--tt)}.pm{color:var(--pm)}
+.new{fill:currentColor;font-size:22px}
+.box{fill:currentColor}
+.rib{fill:url(#rib)}
+.ghost rect{fill:none;stroke:#4b666d;stroke-width:2.5;stroke-dasharray:7 6}
+.ghost text{fill:#3f5a61}
+.gap{fill:none;stroke:#8fa9ae;stroke-width:2;stroke-dasharray:6 6}
+.sheet{fill:#fff}
+.rule{stroke:var(--sea);stroke-width:2}
+.mach{fill:var(--ink)}
+.dead{fill:#e2ebec;stroke:var(--red);stroke-width:3;stroke-dasharray:12 8}
+.wire{fill:none;stroke:var(--ink);stroke-width:5;marker-end:url(#tip)}
+.cut{stroke:var(--red);stroke-width:4;stroke-dasharray:5 5}
+.x circle{fill:var(--red)}
+.x path{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.arc{fill:none;stroke:var(--ink);stroke-width:6;marker-end:url(#tip)}
+#arc2{stroke-width:4}
+.disc{fill:#fff}
+.big{font-size:62px;font-weight:700}
+.r{font-size:22px;text-anchor:middle}
+.now{fill:var(--red);text-anchor:end}
+.n6,.n8{opacity:0}
+.n8{fill:var(--ink)}
+
+.wide{--s:translate(487px,382px);--tc:translate(487px,202px);--te:translate(719px,202px);--pc:translate(487px,598px);--pe:translate(719px,598px);--mid:translate(530px,598px)}
+.tall{--s:translate(147px,240px);--tc:translate(24px,240px);--te:translate(24px,392px);--pc:translate(270px,240px);--pe:translate(270px,392px);--mid:translate(270px,300px)}
+.goT{transform:var(--te)}
+.goP{transform:var(--mid)}
+
+.tall .h{font-size:23px}
+.tall .l{font-size:16px}
+.tall .n{font-size:18px}
+.tall .new{font-size:16px}
+.tall .mono{font-size:13px}
+.tall .big{font-size:40px}
+.tall .r{font-size:16px}
+.tall .wire{stroke-width:4}
+.tall .x path{stroke-width:2.5}
+.s{font-size:16px;text-anchor:middle}
+
+@media (max-width:960px){
+ .wide{display:none}
+ .tall{display:block}
+}
+@media (prefers-reduced-motion:no-preference){
+ .goT{animation:goT 13s ease-in-out infinite}
+ .goP{animation:goP 13s ease-in-out infinite}
+ .spin{animation:spin 13s linear infinite}
+ .n6{animation:n6 13s linear infinite}
+ .n7{animation:n7 13s linear infinite}
+ .n8{animation:n8 13s linear infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes goT{
+ 0%,5%{transform:var(--s);opacity:1}
+ 17%{transform:var(--tc)}
+ 31%,94%{transform:var(--te);opacity:1}
+ 97%{transform:var(--te);opacity:0}
+ 97.1%{transform:var(--s);opacity:0}
+ 100%{transform:var(--s);opacity:1}
+}
+@keyframes goP{
+ 0%,33%{transform:var(--s);opacity:1}
+ 45%{transform:var(--pc)}
+ 59%,94%{transform:var(--pe);opacity:1}
+ 97%{transform:var(--pe);opacity:0}
+ 97.1%{transform:var(--s);opacity:0}
+ 100%{transform:var(--s);opacity:1}
+}
+@keyframes n6{0%,30.9%{opacity:1}31%,95.9%{opacity:0}96%,100%{opacity:1}}
+@keyframes n7{0%,30.9%{opacity:0}31%,58.9%{opacity:1}59%,100%{opacity:0}}
+@keyframes n8{0%,58.9%{opacity:0}59%,95.9%{opacity:1}96%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="rib" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="3" height="8" fill="#12292f" opacity=".38"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12292f"/></marker>
+<g id="b"><rect class="box" width="116" height="78" rx="3"/><path class="rib" d="M8 8h100v13H8zM8 57h100v13H8z"/></g>
+<g id="b4"><use href="#b"/><use href="#b" x="132"/><use href="#b" x="264"/><use href="#b" x="396"/></g>
+<g id="b2"><use href="#b"/><use href="#b" x="132"/></g>
+<g id="tk" class="tk"><use href="#b"/><text class="l" x="58" y="46">tickets</text></g>
+<g id="tt" class="tt"><use href="#b"/><text class="l" x="58" y="46">timetable</text></g>
+<g id="pm" class="pm"><use href="#b"/><text class="l" x="58" y="46">payments</text></g>
+<g id="q"><rect class="box" width="96" height="60" rx="3"/><path class="rib" d="M8 6h80v9H8zM8 45h80v9H8z"/></g>
+<g id="qk" class="tk"><use href="#q"/><text class="s" x="48" y="35">tickets</text></g>
+<g id="qt" class="tt"><use href="#q"/><text class="s" x="48" y="35">timetable</text></g>
+<g id="qp" class="pm"><use href="#q"/><text class="s" x="48" y="35">payments</text></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A written order asks for eight containers of a ferry shop. Machine 2 is down and lost two of them, so a control loop starts new copies on machines 1 and 3.">
+<text class="h" x="48" y="112">What you want</text>
+<text class="h c" x="545" y="112">Checks and fixes</text>
+<text class="h" x="700" y="112">What is running</text>
+
+<path class="sheet" d="M48 146h312l36 36v514H48z"/>
+<path d="M360 146v36h36z" fill="#8fa9ae"/>
+<text class="mono" x="78" y="188">ferry-shop.yaml</text>
+<path class="rule" d="M78 208h288M78 368h288M78 528h288"/>
+<text class="mono" x="78" y="246">app: <tspan>tickets</tspan></text>
+<text class="mono" x="78" y="276">replicas: <tspan>4</tspan></text>
+<g class="tk" transform="translate(78 299) scale(.5)"><use href="#b4"/></g>
+<text class="mono" x="78" y="406">app: <tspan>timetable</tspan></text>
+<text class="mono" x="78" y="436">replicas: <tspan>2</tspan></text>
+<g transform="translate(78 459) scale(.5)" style="color:#cfc9b0"><use href="#b2"/></g>
+<text class="mono" x="78" y="566">app: <tspan>payments</tspan></text>
+<text class="mono" x="78" y="596">replicas: <tspan>2</tspan></text>
+<g class="pm" transform="translate(78 619) scale(.5)"><use href="#b2"/></g>
+
+<path class="wire" d="M396 421H424"/>
+<path class="wire" d="M545 303V255Q545 241 559 241H692"/>
+<path class="wire" d="M545 539V623Q545 637 559 637H692"/>
+<path class="cut" d="M664 421H686"/>
+
+<rect class="mach" x="700" y="146" width="532" height="154" rx="6"/>
+<text class="n on" x="719" y="184">Machine 1</text>
+<text class="new e tk" x="1213" y="184">+1 new copy</text>
+<rect class="gap" x="720" y="203" width="114" height="76" rx="3"/>
+<use href="#tk" x="845" y="202"/><use href="#tt" x="971" y="202"/><use href="#pm" x="1097" y="202"/>
+
+<rect class="dead" x="700" y="344" width="532" height="154" rx="6"/>
+<text class="n bad" x="719" y="382">Machine 2 is down</text>
+<g class="ghost"><rect x="721" y="402" width="112" height="74" rx="3"/><text class="l" x="777" y="446">tickets</text>
+<rect x="847" y="402" width="112" height="74" rx="3"/><text class="l" x="903" y="446">payments</text></g>
+<text class="n" x="988" y="447">2 copies lost</text>
+<g class="x" transform="translate(700 421)"><circle r="15"/><path d="M-5-5L5 5M5-5L-5 5"/></g>
+
+<rect class="mach" x="700" y="542" width="532" height="154" rx="6"/>
+<text class="n on" x="719" y="580">Machine 3</text>
+<text class="new e pm" x="1213" y="580">+1 new copy</text>
+<rect class="gap" x="720" y="599" width="114" height="76" rx="3"/>
+<use href="#tk" x="845" y="598"/><use href="#tk" x="971" y="598"/><use href="#tt" x="1097" y="598"/>
+
+<g class="goT"><use href="#tk"/></g>
+<g class="goP"><use href="#pm"/></g>
+
+<g transform="translate(545 421)">
+<circle class="disc" r="91"/>
+<g class="spin"><path id="arc" class="arc" d="M-97.7-35.6A104 104 0 0 1 97.7-35.6"/><use href="#arc" transform="rotate(180)"/></g>
+<text class="big now n6" x="-6" y="4">6</text><text class="big now n7" x="-6" y="4">7</text><text class="big now n8" x="-6" y="4">8</text>
+<text class="big" x="-4" y="4">/8</text>
+<text class="r" y="55">running</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A written order asks for eight containers of a ferry shop. Machine 2 is down and lost two of them, so a control loop starts new copies on machines 1 and 3.">
+<text class="h" x="16" y="36">What you want</text>
+<path class="sheet" d="M16 48h340l18 18v96H16z"/>
+<path d="M356 48v18h18z" fill="#8fa9ae"/>
+<text class="mono" x="28" y="70">ferry-shop.yaml</text>
+<path class="rule" d="M28 79h334"/>
+<text class="mono" x="28" y="99">app: <tspan>tickets</tspan></text>
+<text class="mono" x="28" y="118">replicas: <tspan>4</tspan></text>
+<g class="tk" transform="translate(28 130) scale(.22)"><use href="#b4"/></g>
+<text class="mono" x="143" y="99">app: <tspan>timetable</tspan></text>
+<text class="mono" x="143" y="118">replicas: <tspan>2</tspan></text>
+<g transform="translate(143 130) scale(.22)" style="color:#cfc9b0"><use href="#b2"/></g>
+<text class="mono" x="262" y="99">app: <tspan>payments</tspan></text>
+<text class="mono" x="262" y="118">replicas: <tspan>2</tspan></text>
+<g class="pm" transform="translate(262 130) scale(.22)"><use href="#b2"/></g>
+
+<text class="h" x="16" y="212">Checks</text>
+<text class="h e" x="374" y="212">and fixes</text>
+
+<path class="wire" d="M195 162V187"/>
+<path class="wire" d="M118 270H84Q72 270 72 282V376"/>
+<path class="wire" d="M272 270H306Q318 270 318 282V376"/>
+<path class="cut" d="M195 349V374"/>
+
+<rect class="mach" x="16" y="382" width="112" height="344" rx="5"/>
+<rect class="gap" x="25" y="393" width="94" height="58" rx="3"/>
+<use href="#qk" x="24" y="462"/><use href="#qt" x="24" y="532"/><use href="#qp" x="24" y="602"/>
+<text class="n on c" x="72" y="689">Machine 1</text>
+<text class="new c tk" x="72" y="711">+1 new copy</text>
+
+<rect class="dead" x="139" y="382" width="112" height="344" rx="5"/>
+<g class="ghost"><rect x="149" y="395" width="92" height="56" rx="3"/><text class="l" x="195" y="428">tickets</text>
+<rect x="149" y="464" width="92" height="56" rx="3"/><text class="l" x="195" y="497">payments</text></g>
+<text class="n c" x="195" y="584">2 copies</text><text class="n c" x="195" y="610">lost</text>
+<text class="n bad c" x="195" y="686">Machine 2</text>
+<text class="n bad c" x="195" y="712">is down</text>
+<g class="x" transform="translate(195 382)"><circle r="9"/><path d="M-3-3L3 3M3-3L-3 3"/></g>
+
+<rect class="mach" x="262" y="382" width="112" height="344" rx="5"/>
+<rect class="gap" x="271" y="393" width="94" height="58" rx="3"/>
+<use href="#qk" x="270" y="462"/><use href="#qk" x="270" y="532"/><use href="#qt" x="270" y="602"/>
+<text class="n on c" x="318" y="689">Machine 3</text>
+<text class="new c pm" x="318" y="711">+1 new copy</text>
+<text class="h" x="16" y="764">What is running</text>
+
+<g class="goT"><use href="#qk"/></g>
+<g class="goP"><use href="#qp"/></g>
+
+<g transform="translate(195 270)">
+<circle class="disc" r="58"/>
+<g class="spin"><path id="arc2" class="arc" d="M-62-22.6A66 66 0 0 1 62-22.6"/><use href="#arc2" transform="rotate(180)"/></g>
+<text class="big now n6" x="-4" y="1">6</text><text class="big now n7" x="-4" y="1">7</text><text class="big now n8" x="-4" y="1">8</text>
+<text class="big" x="-3" y="1">/8</text>
+<text class="r" y="36">running</text>
+</g>
+</svg>
+</body>
+</html>

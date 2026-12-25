@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turbo Slice: Order 47</title>
+<style id="core">
+.comic-style-ui{
+  --ink:#15110f;     /* outlines and text */
+  --paper:#fffdf5;   /* bubbles, lettering */
+  --note:#fff2a8;    /* caption boxes */
+  --hot:#ea2a1f;     /* burst colour */
+  --pop:#ffd21c;     /* default panel colour */
+  --sky:#4cbcf0;     /* burst colour once pressed */
+  --tone:#ff9d1c;    /* halftone ink, set per panel */
+  --dot:18px;        /* halftone dot spacing */
+  --slant:56px;      /* lean of the panel edges */
+  --gutter:13px;     /* white gap between panels */
+  --loud:Impact,Haettenschweiler,Anton,"Roboto Condensed","Liberation Sans Narrow","Arial Narrow",sans-serif;
+  --star:polygon(50% 0,58% 15%,72% 5%,72% 22%,89% 19%,83% 34%,99% 38%,86% 50%,100% 63%,83% 66%,90% 83%,72% 78%,70% 97%,58% 84%,48% 100%,42% 85%,27% 96%,28% 78%,10% 84%,17% 66%,0 64%,14% 50%,2% 36%,17% 34%,9% 16%,28% 22%,30% 3%,42% 15%);
+  display:flex;color:var(--ink);
+  font:700 15px/1.3 "Chalkboard SE","Comic Neue","Comic Sans MS","Trebuchet MS",sans-serif;text-transform:uppercase;
+}
+.comic-style-ui,.comic-style-ui *{box-sizing:border-box;margin:0}
+/* Panels: an ink shape with a smaller copy of the same shape on top */
+.comic-style-ui__panel{--l:var(--slant);--r:var(--slant);
+  --shape:polygon(var(--l) 0,100% 0,calc(100% - var(--r)) 100%,0 100%);
+  position:relative;flex:var(--grow,1) 1 0;min-width:0;min-height:290px}
+.comic-style-ui--back>*{--shape:polygon(0 0,calc(100% - var(--r)) 0,100% 100%,var(--l) 100%)}
+.comic-style-ui__panel:first-child{--l:0px}
+.comic-style-ui__panel:last-child{--r:0px}
+.comic-style-ui__panel+.comic-style-ui__panel{margin-left:calc(var(--gutter) - var(--slant))}
+.comic-style-ui__panel::before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:var(--shape)}
+.comic-style-ui__art{position:absolute;inset:5px 7px 8px 5px;overflow:hidden;background:var(--fill,var(--pop));clip-path:var(--shape)}
+.comic-style-ui__art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+/* Halftone (dots shrink downwards; --rise flips it) and action lines */
+.comic-style-ui__tone,.comic-style-ui__rays{position:absolute;inset:0;background:var(--tone)}
+.comic-style-ui__tone{mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='160' viewBox='0 0 20 160' stroke='red' stroke-linecap='round'><path d='M10 0h0M0 10h0m20 0h0' stroke-width='15'/><path d='M10 20h0M0 30h0m20 0h0' stroke-width='13.4'/><path d='M10 40h0M0 50h0m20 0h0' stroke-width='11.8'/><path d='M10 60h0M0 70h0m20 0h0' stroke-width='10'/><path d='M10 80h0M0 90h0m20 0h0' stroke-width='8.4'/><path d='M10 100h0M0 110h0m20 0h0' stroke-width='6.6'/><path d='M10 120h0M0 130h0m20 0h0' stroke-width='4.8'/><path d='M10 140h0M0 150h0m20 0h0' stroke-width='3'/></svg>") 0 0/var(--dot) auto repeat-x}
+.comic-style-ui__tone--rise{transform:scaleY(-1)}
+.comic-style-ui__rays{background:repeating-conic-gradient(at 65% 45%,var(--tone) 0 5deg,transparent 5.3deg 14.7deg,var(--tone) 15deg)}
+/* Everything lettered is placed with --x and --y */
+.comic-style-ui__caption,.comic-style-ui__bubble,.comic-style-ui__sfx,.comic-style-ui__burst{position:absolute;left:var(--x);top:var(--y)}
+.comic-style-ui__caption{--x:16px;--y:16px;padding:3px 10px 4px;font-size:13px;background:var(--note);border:solid var(--ink);border-width:2px 4px 4px 2px}
+.comic-style-ui__bubble{--tail:42px;--flip:1;width:max-content;max-width:min(46%,215px);padding:10px 17px 11px;text-align:center;
+  background:var(--paper);border:solid var(--ink);border-width:3px 5px 6px 3px;border-radius:38px 32px 40px 34px/30px 34px 28px 32px}
+.comic-style-ui__bubble--right{--tail:calc(100% - 78px);--flip:-1}
+.comic-style-ui__bubble::before,.comic-style-ui__bubble::after{content:"";position:absolute;left:var(--tail);top:calc(100% - 1px);width:36px;height:40px;transform:scaleX(var(--flip));background:var(--ink);clip-path:polygon(0 0,36px 0,2px 40px)}
+.comic-style-ui__bubble::after{background:var(--paper);clip-path:polygon(4px 0,30.7px 0,5.5px 29.7px)}
+.comic-style-ui__sfx,.comic-style-ui__burst{font:italic 900 var(--size,clamp(52px,7vw,104px))/.92 var(--loud);font-synthesis:style;color:var(--paper);
+  -webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;text-shadow:.05em .07em 0 var(--ink)}
+.comic-style-ui__sfx{rotate:var(--tilt,-6deg);white-space:nowrap}
+/* Burst: a jagged label wrapped round a real checkbox */
+.comic-style-ui__burst{--size:clamp(36px,4.7vw,66px);display:grid;place-items:center;width:clamp(172px,23vw,330px);aspect-ratio:4/3;translate:-50% -50%;isolation:isolate;text-align:center;filter:drop-shadow(5px 7px 0 var(--ink));transition:scale .15s}
+.comic-style-ui__burst::before,.comic-style-ui__burst::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--ink);clip-path:var(--star)}
+.comic-style-ui__burst::after{inset:6% 5% 7%;background:var(--hot)}
+.comic-style-ui__burst span{width:min-content}
+.comic-style-ui__burst input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.comic-style-ui__burst input:checked+span,.comic-style-ui__burst input:not(:checked)~span+span{display:none}
+.comic-style-ui__burst:has(:checked)::after{background:var(--sky)}
+.comic-style-ui__burst:hover{scale:1.07}
+.comic-style-ui__burst:active{scale:.95}
+.comic-style-ui__burst:has(:focus-visible){outline:4px dashed var(--ink);outline-offset:2px}
+@media (max-width:760px){
+  .comic-style-ui{--slant:28px;flex-direction:column}
+  .comic-style-ui__panel{flex:none;--shape:polygon(0 var(--l),100% 0,100% calc(100% - var(--r)),0 100%)}
+  .comic-style-ui__panel+.comic-style-ui__panel{margin:calc(var(--gutter) - var(--slant)) 0 0}
+  .comic-style-ui__panel+.comic-style-ui__panel>.comic-style-ui__caption{top:36px}
+}
+</style>
+<style id="scene">
+body{--pad-y:18px;--pad-x:22px;margin:0;min-height:100svh;box-sizing:border-box;padding:var(--pad-y) var(--pad-x);display:grid;grid-template:auto 1fr 1fr/minmax(0,1fr);gap:14px;background:#fffdf5}
+.mast{position:relative;align-items:center;gap:18px}
+.mast .comic-style-ui__tone{inset:calc(-1*var(--pad-y)) calc(-1*var(--pad-x)) auto;height:170px;z-index:-1;--tone:#ffd21c}
+.mast h1{position:relative;--size:clamp(58px,6.6vw,96px);--tilt:-2deg;color:var(--hot);margin:0 auto 0 8px}
+.order{text-align:right;font-size:14px}
+.order b{display:block;font-size:17px}
+.status{padding:9px 30px 10px 26px;background:var(--ink);color:var(--pop);font:italic 900 32px/1 var(--loud);font-synthesis:style;letter-spacing:.02em;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.status i+i,body:has(:checked) .status i{display:none}
+body:has(:checked) .status i+i{display:inline}
+.oven{--grow:2}
+.oven .comic-style-ui__bubble{--x:4%;--y:21%}
+.oven .comic-style-ui__sfx{--x:4%;--y:73%;--size:clamp(46px,5.2vw,80px);color:var(--pop)}
+.ride{--grow:3.4;--fill:var(--sky);--tone:#1f86cf;--dot:24px}
+.ride .comic-style-ui__caption{--x:76px}
+.ride .comic-style-ui__bubble{--x:37%;--y:9%}
+.ride .comic-style-ui__sfx{--x:7%;--y:47%;--size:clamp(50px,7.8vw,120px);color:var(--pop)}
+.bob{animation:bob .7s ease-in-out infinite alternate}
+.road{stroke-dasharray:50 40;animation:road 1.3s linear infinite}
+.wind{stroke-dasharray:70 30;animation:road 1.6s linear infinite}
+.fire{transform-box:fill-box;transform-origin:50% 100%;animation:fire .9s ease-in-out infinite alternate}
+.comic-style-ui__burst:not(:has(:checked)){animation:ring 2.6s ease-in-out infinite}
+@keyframes bob{to{transform:translateY(-5px)}}
+@keyframes road{to{stroke-dashoffset:180}}
+@keyframes fire{to{transform:scale(.94,1.12)}}
+@keyframes ring{0%,40%,100%{rotate:0deg}8%,24%{rotate:-4deg}16%,32%{rotate:4deg}}
+@media (max-width:760px){
+  body{--pad-y:14px;--pad-x:12px;grid-template-rows:auto}
+  .mast{flex-flow:row wrap;gap:8px 12px}
+  .mast h1{width:calc(100% - 8px)}
+  .order{order:1;flex:1;font-size:12px}
+  .order b{font-size:13px}
+  .status{font-size:25px;padding-inline:22px}
+  .ride{min-height:320px}
+  .ride svg{transform:translateY(-36px)}
+  .ride .comic-style-ui__caption{left:16px}
+  .ride .comic-style-ui__bubble{--x:55%;--y:8%;--tail:40px;--flip:1;max-width:43%;padding-inline:12px}
+  .ride .comic-style-ui__sfx{--x:5%;--y:82%;--tilt:-2deg}
+  .comic-style-ui--back .comic-style-ui__burst{top:69%}
+}
+@media (prefers-reduced-motion:reduce){body *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="comic-style-ui mast">
+  <span class="comic-style-ui__tone"></span>
+  <h1 class="comic-style-ui__sfx">Turbo Slice</h1>
+  <p class="order">Order 47<b>Volcano pie + garlic knots</b></p>
+  <p class="status" role="status"><i>At your door</i><i>Delivered!</i></p>
+</header>
+
+<main class="comic-style-ui">
+  <section class="comic-style-ui__panel oven">
+    <div class="comic-style-ui__art">
+      <span class="comic-style-ui__tone comic-style-ui__tone--rise"></span>
+      <svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M232-20V60h56V-20" fill="#b9150f"/>
+        <path d="M150 320V160Q150 38 260 38T370 160V320Z" fill="#ea2a1f" stroke-width="8"/>
+        <path d="M176 92l20 14M216 56l10 22M304 56l-10 22M344 92l-20 14M152 170h28M340 170h28M150 212h30M340 212h30" stroke-width="4"/>
+        <path d="M184 252V190Q184 112 260 112T336 190V252Z" fill="#3a130c" stroke-width="7"/>
+        <path class="fire" d="M200 250q-10-40 14-64 0 20 14 28 4-40 30-66 0 32 18 46 6-12 4-28 36 34 38 84Z" fill="#ff8a1c" stroke-width="4"/>
+        <path d="M136 250H384V274H136Z" fill="#fffdf5" stroke-width="6"/>
+        <ellipse cx="264" cy="240" rx="64" ry="16" fill="#ffd21c"/>
+        <path d="M228 238h12M260 232h12M262 247h12M292 240h12" stroke="#c3160f" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="comic-style-ui__caption">6:31 pm: Into the oven</p>
+    <p class="comic-style-ui__bubble comic-style-ui__bubble--right">Two minutes till golden!</p>
+    <strong class="comic-style-ui__sfx">Sizzle!</strong>
+  </section>
+
+  <section class="comic-style-ui__panel ride">
+    <div class="comic-style-ui__art">
+      <span class="comic-style-ui__tone"></span>
+      <svg viewBox="0 0 800 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <pattern id="win" width="24" height="28" patternUnits="userSpaceOnUse"><path d="M7 8h8v11H7z" fill="#ffd21c" stroke="none"/></pattern>
+        <path d="M664 74a20 20 0 0 1 16-36 30 30 0 0 1 56-6 24 24 0 0 1 24 42Z" fill="#fffdf5"/>
+        <g fill="#1668b3"><path id="city" d="M-60 262V170h70V130h80v50h60V110h50l20-30 20 30v60h70v-30h90v50h70V130h80v60h60v-40h90v40h90V140h80V262Z"/></g>
+        <use href="#city" fill="url(#win)"/>
+        <path d="M-60 256H900V420H-60Z" fill="#5b5560" stroke-width="7"/>
+        <path class="road" d="M-60 287H900" stroke="#fffdf5" stroke-width="6"/>
+        <path class="wind" d="M300 128H500M250 168H490M330 214H505" stroke="#fffdf5" stroke-width="7"/>
+        <g class="bob"><g transform="translate(505 95)">
+          <circle cx="45" cy="153" r="22" fill="#fffdf5" stroke-width="13"/><circle cx="192" cy="153" r="22" fill="#fffdf5" stroke-width="13"/>
+          <path d="M0 40H56V92H0Z" fill="#ffd21c" stroke-width="6"/><path d="M13 53h30L28 80Z" fill="#ea2a1f" stroke-width="4"/>
+          <path d="M12 140Q10 94 52 94H104Q112 136 122 138H146L158 62H178L188 130Q152 160 118 158H74Q70 126 42 126 22 126 12 140Z" fill="#ea2a1f" stroke-width="6"/>
+          <path d="M162 136Q190 108 220 142Z" fill="#ea2a1f"/>
+          <circle cx="183" cy="74" r="10" fill="#fff2a8"/>
+          <path d="M46 94Q50 80 70 80H110V94Z"/>
+          <path d="M70 68H112Q126 74 128 90L138 134H112L103 98H72Z" fill="#1668b3"/>
+          <path d="M109 128h30q12 4 10 13h-40z"/>
+          <path d="M86 32Q50 20 26 32 40 38 30 48 62 48 92 44Z" fill="#ea2a1f" stroke-width="4"/>
+          <path d="M66 88Q62 44 90 32L112 34Q122 60 110 88Z" fill="#ffd21c"/>
+          <path d="M168 62L152 48" stroke-width="10" stroke-linecap="round"/>
+          <path d="M92 46Q108 74 154 60L152 46Q124 50 112 36Z" fill="#ffd21c"/>
+          <path d="M106 10H130L135 22 128 26V36Q116 42 104 34Z" fill="#f5b98a" stroke-width="4"/>
+          <path d="M77 14A27 27 0 0 1 131 6H112L108 34H96Q77 32 77 14Z" fill="#fffdf5"/>
+          <path d="M108 4h26v12h-26z" fill="#4cbcf0" stroke-width="4"/>
+        </g></g>
+      </svg>
+    </div>
+    <p class="comic-style-ui__caption">6:48 pm: On the road</p>
+    <p class="comic-style-ui__bubble comic-style-ui__bubble--right">Hold on tight, pepperoni!</p>
+    <strong class="comic-style-ui__sfx">Vrooom!</strong>
+  </section>
+</main>
+
+<!-- use:start -->
+<div class="comic-style-ui comic-style-ui--back">
+  <section class="comic-style-ui__panel" style="--grow:2.6;--fill:var(--hot);--tone:#b3120f">
+    <div class="comic-style-ui__art">
+      <span class="comic-style-ui__rays"></span>
+      <span class="comic-style-ui__tone comic-style-ui__tone--rise"></span>
+      <svg viewBox="10 0 200 200" preserveAspectRatio="xMaxYMid" aria-hidden="true">
+        <path d="M30 62Q100 30 170 62L146 110v20a8 8 0 0 1-16 0v-8L104 186Q100 192 96 186L72 142v8a7 7 0 0 1-14 0v-34Z" fill="#ffd21c"/>
+        <path d="M22 38Q100-4 178 38L172 66Q100 32 28 66Z" fill="#e58a2b"/>
+        <g fill="#ea2a1f" stroke-width="4"><circle cx="76" cy="82" r="14"/><circle cx="122" cy="80" r="15"/><circle cx="100" cy="124" r="13"/></g>
+      </svg>
+    </div>
+    <p class="comic-style-ui__caption">7:02 pm: Around the corner</p>
+    <p class="comic-style-ui__bubble comic-style-ui__bubble--right" style="--x:4%;--y:23%">One street away, still piping hot!</p>
+    <strong class="comic-style-ui__sfx" style="--x:4%;--y:64%">Skrrrt!</strong>
+  </section>
+  <section class="comic-style-ui__panel" style="--grow:3.4">
+    <div class="comic-style-ui__art">
+      <span class="comic-style-ui__tone"></span>
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMinYMax" aria-hidden="true">
+        <path d="M-60 268H1800V400H-60Z" fill="#ea2a1f" stroke-width="7"/>
+        <path d="M222 52H352V268H222Z" fill="#fffdf5" stroke-width="7"/>
+        <path d="M236 66H338V268H236Z" fill="#4cbcf0"/>
+        <path d="M255 86h64v54h-64zM287 86v54M255 113h64" fill="#fff2a8" stroke-width="4"/>
+        <path d="M255 162h64v82h-64z" fill="none" stroke-width="4"/>
+        <circle cx="328" cy="176" r="6" fill="#ffd21c" stroke-width="4"/>
+        <path d="M-40 236L78 222 84 254-40 306Z" fill="#ffd21c"/>
+        <path d="M78 218h44q12 8 2 16l2 8q-6 12-42 10Z" fill="#f5b98a" stroke-width="4"/>
+        <path d="M54 196L72 178H188L206 196V218H54ZM54 196H206" fill="#fffdf5"/>
+        <path d="M70 207H190" stroke="#ea2a1f" stroke-width="7"/>
+      </svg>
+    </div>
+    <p class="comic-style-ui__caption">7:04 pm: Your front step</p>
+    <p class="comic-style-ui__bubble" style="--x:5%;--y:22%">Pizza at your door! Got it?</p>
+    <label class="comic-style-ui__burst" style="--x:74%;--y:57%">
+      <input type="checkbox" aria-label="Confirm delivery"><span>Ding dong!</span><span>Yum!</span>
+    </label>
+  </section>
+</div>
+<!-- use:end -->
+</body>
+</html>

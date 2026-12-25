@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tern-01, the harbour server</title>
+<style id="scene">
+:root{--ink:#14262c;--sea:#d3dfe2;--oil:#ffc629;--mute:#3a525b;--a:#54808d;--b:#9dbac2;--c:#f3f7f7;--band:20px;--pad:12px;--pin:34px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:500;line-height:1.25;min-height:100vh;display:grid;align-content:center;padding:20px 16px}
+.defs{position:absolute;width:0;height:0}
+main{display:grid;gap:30px;width:100%;max-width:560px;margin:auto}
+strong,h2{font-family:"DIN Alternate",Bahnschrift,"Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05}
+section,aside{min-width:0}
+
+/* the job */
+.app{display:flex;align-items:stretch;height:64px;margin:0 12px -3px;border:3px solid var(--ink);background:#f6fafa}
+.app p{flex:none;align-self:center;padding:0 12px;font-size:12px}
+.app b{display:block;font-size:14px;font-weight:700}
+.app svg{flex:1;min-width:0;width:0;height:100%;display:block}
+.swell{animation:swell 7s linear infinite}
+.back{animation-duration:11s}
+@keyframes swell{to{transform:translateX(-80px)}}
+
+/* the one operating system, plugged into the metal */
+.os{position:relative;background:var(--oil);border:3px solid var(--ink);padding:16px 14px 18px}
+.os strong{display:block;font-size:27px;letter-spacing:-.01em}
+.os span{display:block;margin-top:5px;font-size:13px}
+.os .seam{display:none}
+
+.metal{position:relative;margin-top:-3px;border:3px solid var(--ink);background:repeating-linear-gradient(0deg,#a9b8bc 0 2px,#a1b1b6 2px 4px)}
+.metal::before,.metal::after{content:"";position:absolute;top:34px;bottom:14px;width:10px;right:100%;border:3px solid var(--ink);border-right:0;background:#a5b4b9}
+.metal::after{right:auto;left:100%;border:3px solid var(--ink);border-left:0}
+.bays{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:var(--band) 8px 0}
+.bays li{position:relative;background:var(--ink);color:#fff;padding:var(--pad) 4px 9px;text-align:center;font-size:12px;white-space:nowrap}
+.bays svg{position:relative;display:block;width:88%;margin:0 auto 7px}
+.bays b{display:block;color:var(--oil);font-size:14px;font-weight:700}
+.pin{position:absolute;left:50%;width:var(--pin);margin-left:calc(var(--pin)/-2);top:calc(-3px - var(--band));height:calc(var(--band) + var(--pad) + 5px);background:var(--oil);border:solid var(--ink);border-width:0 3px}
+.pin::before,.pin::after,.way{background:linear-gradient(var(--ink) 55%,transparent 0) 0 0/100% 12px;animation:run 1.1s linear infinite}
+.pin::before,.pin::after{content:"";position:absolute;top:0;bottom:3px;width:4px;left:24%}
+.pin::after{left:auto;right:24%;animation-direction:reverse}
+@keyframes run{to{background-position:0 12px}}
+.plate{display:flex;align-items:center;gap:12px;padding:12px 10px}
+.plate strong{font-size:22px;white-space:nowrap}
+.plate span{font-size:13px;font-weight:700;border:2px solid var(--ink);background:#e3eaec;padding:2px 7px;white-space:nowrap}
+.plate i{flex:1;height:22px;background:radial-gradient(circle,var(--ink) 2px,transparent 2.6px) 0 0/8px 8px}
+.feet{height:7px;margin:0 7%;background:linear-gradient(90deg,var(--ink) 14%,transparent 0 86%,var(--ink) 0)}
+
+/* the other way, small and quiet */
+aside{color:var(--mute);font-size:13px}
+h2{font-size:18px;margin-bottom:10px;color:var(--ink)}
+.guests,.ways,.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.guests b{border:2px solid var(--mute);padding:12px 0;text-align:center;font-size:14px;color:var(--ink);background:var(--b)}
+.guests b:first-child{background:var(--a);color:#fff}
+.guests b:last-child{background:var(--c)}
+.way{width:4px;height:22px;margin:auto;opacity:.75;animation-duration:2.2s}
+.layer{border:2px solid var(--mute);padding:7px;text-align:center;background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 8px)}
+.layer span{background:var(--sea);padding:3px 10px;font-weight:700;color:var(--ink)}
+.host{border:2px solid var(--mute);background:#b9c6ca;padding:10px;text-align:center;color:var(--ink)}
+.split{grid-template-columns:repeat(4,1fr);margin-bottom:8px}
+.split i{height:30px;border:2px solid var(--mute);background:linear-gradient(90deg,var(--a) 33.3%,var(--b) 0 66.6%,var(--c) 0)}
+
+@media(min-width:1040px){
+html{font-size:clamp(13px,min(1.25vw,2vh),30px)}
+:root{--band:2.6rem;--pad:1.4rem;--pin:3.8rem}
+body{padding:1.5rem 3.5rem}
+main{max-width:73rem;grid-template-columns:47rem 17rem;justify-content:space-between;align-items:end;gap:0;border-bottom:3px solid var(--ink)}
+.app{height:7.4rem;margin:0 2.2rem -3px}
+.app p{padding:0 1.6rem;font-size:max(13px,1rem)}
+.app b{font-size:1.45rem}
+.os{padding:1.7rem 2rem 1.9rem}
+.os strong{font-size:3.9rem}
+.os span{font-size:1.25rem;margin-top:.5rem}
+.os .seam{display:block;position:absolute;left:calc(100% + 3px);bottom:-3px;width:7.4rem;margin:0;padding:0 0 .5rem .9rem;border-bottom:3px solid var(--ink);font-size:1.2rem;font-weight:700;line-height:1.15}
+.metal::before,.metal::after{width:1.5rem;top:3rem;bottom:1.5rem;background:radial-gradient(circle,var(--ink) .28rem,transparent .32rem) 50% 0/100% 4.2rem,#a5b4b9}
+.bays{gap:1rem;padding:var(--band) 1.4rem 0}
+.bays li{padding:var(--pad) .5rem .9rem;font-size:max(13px,1.05rem)}
+.bays svg{width:84%;margin-bottom:.7rem}
+.bays b{font-size:1.35rem}
+.pin::before,.pin::after{width:.4rem}
+.plate{gap:1.4rem;padding:1.4rem}
+.plate strong{font-size:2.7rem}
+.plate span{font-size:1.15rem;padding:.2rem .7rem}
+.plate i{height:2.5rem;background-size:.625rem .625rem}
+.feet{height:.8rem}
+aside{font-size:max(13px,.95rem)}
+h2{font-size:1.45rem;margin-bottom:.9rem}
+.guests b{padding:1.1rem 0;font-size:1.1rem}
+.way{height:1.9rem}
+.layer{padding:.7rem}
+.host{padding:.9rem}
+.split i{height:3rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="cores" x="28" y="22" width="8" height="8" patternUnits="userSpaceOnUse"><path fill="#ffc629" d="M1 1h6v6H1z"/></pattern>
+<pattern id="sticks" x="5" y="0" width="14" height="18" patternUnits="userSpaceOnUse"><path fill="#ffc629" d="M0 0h10v18H0z"/><path fill="#14262c" d="M2.5 5h5v9h-5z"/></pattern>
+<pattern id="drives" x="4" y="4" width="58" height="27" patternUnits="userSpaceOnUse"><path fill="#ffc629" d="M0 0h54v23H0z"/><path fill="#14262c" d="M7 9h24v5H7z"/><circle cx="44" cy="11.5" r="3.5" fill="#14262c"/></pattern>
+<g id="jack"><path fill="#14262c" d="M18 86V46h8v-8h6v-8h10v8h6v8h8v40z"/><path stroke="#ffc629" stroke-width="12" stroke-dasharray="3 2.5" d="M24 78h26"/><circle cx="37" cy="97" r="3.5" fill="#14262c"/></g>
+<symbol id="cpu" viewBox="0 0 120 112"><path stroke="#ffc629" stroke-width="12" stroke-dasharray="5 5" d="M13 12v86M107 12v86"/><path fill="#ffc629" d="M18 0h84v108H18z"/><path fill="#14262c" d="M24 18h72v72H24z"/><path fill="url(#cores)" d="M28 22h64v64H28z"/></symbol>
+<symbol id="mem" viewBox="0 0 120 112"><path fill="url(#sticks)" d="M5 0h112v108H5z"/><path fill="#ffc629" d="M5 0h108v15H5z"/></symbol>
+<symbol id="disk" viewBox="0 0 120 112"><path fill="url(#drives)" d="M4 4h116v108H4z"/><path fill="#ffc629" d="M4 0h112v8H4zM56 0h8v108h-8z"/></symbol>
+<symbol id="net" viewBox="0 0 120 112"><path fill="#ffc629" d="M6 0h108v108H6z"/><use href="#jack"/><use href="#jack" x="46"/></symbol>
+</defs>
+</svg>
+<main>
+<section aria-label="One physical server with one operating system sitting directly on its hardware">
+<div class="app">
+<p><b>Storm surge forecast</b>has the machine to itself</p>
+<svg viewBox="0 0 320 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path class="swell back" fill="#9dbac2" d="M0 32q20-26 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V80H0z"/>
+<path class="swell" fill="#1f5a6b" d="M0 50q20-22 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V80H0z"/>
+</svg>
+</div>
+<div class="os"><strong>One operating system</strong><span>Skerry OS 4, straight on the hardware</span><span class="seam">No layer in between</span></div>
+<div class="metal">
+<ul class="bays">
+<li><i class="pin"></i><svg viewBox="0 0 120 112" aria-hidden="true"><use href="#cpu"/></svg><b>CPU</b>all 64 cores</li>
+<li><i class="pin"></i><svg viewBox="0 0 120 112" aria-hidden="true"><use href="#mem"/></svg><b>Memory</b>all 512 GB</li>
+<li><i class="pin"></i><svg viewBox="0 0 120 112" aria-hidden="true"><use href="#disk"/></svg><b>Storage</b>all 8 disks</li>
+<li><i class="pin"></i><svg viewBox="0 0 120 112" aria-hidden="true"><use href="#net"/></svg><b>Network</b>both ports</li>
+</ul>
+<div class="plate"><strong>One physical server</strong><i></i><span>tern-01</span></div>
+</div>
+<div class="feet"></div>
+</section>
+<aside aria-label="For contrast: a host shared by three virtual machines">
+<h2>Not this: a shared host</h2>
+<div class="guests"><b>OS 1</b><b>OS 2</b><b>OS 3</b></div>
+<div class="ways"><i class="way"></i><i class="way"></i><i class="way"></i></div>
+<div class="layer"><span>virtual layer</span></div>
+<div class="ways"><i class="way"></i><i class="way"></i><i class="way"></i></div>
+<div class="host"><div class="split"><i></i><i></i><i></i><i></i></div>hardware, split three ways</div>
+<div class="feet"></div>
+</aside>
+</main>
+</body>
+</html>

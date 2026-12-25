@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eau de Libellule</title>
+<style id="core">
+.art-nouveau {
+  --ink: #2c2a1b;    /* contour and lettering */
+  --cream: #f1e3bf;  /* paper, inner petals */
+  --gold: #c99f48;   /* antique gold */
+  --olive: #666d3e;  /* deep leaf green */
+  --moss: #a9ab69;   /* light stems */
+  --rose: #c1857b;   /* dusty rose */
+  --blush: #e2b7a5;  /* pale rose */
+  --mist: #c5d3bd;   /* wings */
+  --water: #7c9a8b;  /* pond */
+  --line: 3px;       /* contour weight */
+  --w: 8px;          /* stem thickness */
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* flat colors: every shape keeps its dark contour */
+.art-nouveau__cream { fill: var(--cream); }
+.art-nouveau__gold  { fill: var(--gold); }
+.art-nouveau__olive { fill: var(--olive); }
+.art-nouveau__moss  { fill: var(--moss); }
+.art-nouveau__rose  { fill: var(--rose); }
+.art-nouveau__blush { fill: var(--blush); }
+.art-nouveau__mist  { fill: var(--mist); }
+.art-nouveau__water { fill: var(--water); }
+.art-nouveau__vein  { stroke-width: 1.1px; }
+
+/* stem: the same path used twice, ink below and color above; a third adds rings */
+.art-nouveau__stem use { stroke: var(--moss); stroke-width: var(--w); }
+.art-nouveau__stem use:first-child { stroke: var(--ink); stroke-width: calc(var(--w) + 6px); }
+.art-nouveau__stem use:nth-child(3) { stroke: var(--ink); stroke-dasharray: 3 13; stroke-linecap: butt; }
+.art-nouveau__stem--gold use:nth-child(2) { stroke: var(--gold); }
+
+/* halo: one circle used four times, its round dashes become peacock eyes */
+.art-nouveau__halo use { stroke-dasharray: 0 1; stroke-width: 42px; }
+.art-nouveau__halo use:nth-child(2) { stroke: var(--olive); stroke-width: 36px; }
+.art-nouveau__halo use:nth-child(3) { stroke: var(--gold); stroke-width: 23px; }
+.art-nouveau__halo use:nth-child(4) { stroke-width: 9px; }
+.art-nouveau__rays { stroke: var(--blush); stroke-width: 176px; stroke-dasharray: .5 .5; stroke-linecap: butt; }
+
+/* lettering: flared stems first, hairline arms second */
+.art-nouveau__letter path { fill: var(--ink); stroke-width: 1.5px; }
+.art-nouveau__letter path:last-child { fill: none; stroke-width: 5.5px; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.scene { display: block; background: #a7b08f; }
+.scene__wall { opacity: .36; --w: 9px; }
+.scene__shadow { fill: #2c2a1b; stroke: none; opacity: .22; }
+.scene__beads { stroke: var(--olive); stroke-width: 7px; stroke-dasharray: 0 14; }
+.scene__vine { --w: 6px; }
+</style>
+</head>
+<body>
+<svg class="art-nouveau scene" viewBox="-640 0 1280 800" width="1280" height="800" role="img" aria-label="Poster for the perfume Eau de Libellule">
+  <defs>
+    <path id="wall-a" d="M350 810C350 640 600 620 560 440 530 300 400 320 420 210 436 110 580 110 578 200 574 262 500 252 512 206 520 184 546 190 540 210"/>
+    <path id="wall-b" d="M392 810C420 690 480 640 446 540 428 480 396 480 396 420"/>
+    <path id="wall-c" d="M462 810C480 720 600 760 578 640"/>
+    <path id="vine" d="M278 424C266 402 297 394 294 436 292 476 260 500 270 560 280 610 297 640 293 700 290 744 266 742 270 724"/>
+    <path id="crest" d="M22 106C50 100 52 72 74 76 84 80 76 92 68 87"/>
+  </defs>
+
+  <g class="scene__wall">
+    <g id="wall">
+      <g class="art-nouveau__stem"><use href="#wall-c"/><use href="#wall-c"/></g>
+      <g class="art-nouveau__stem"><use href="#wall-b"/><use href="#wall-b"/></g>
+      <g class="art-nouveau__stem"><use href="#wall-a"/><use href="#wall-a"/></g>
+      <use href="#an-lily" transform="translate(396 424) scale(.85)"/>
+      <use href="#an-lily" transform="translate(576 646) scale(.8)"/>
+    </g>
+    <use href="#wall" transform="scale(-1 1)"/>
+  </g>
+
+  <rect class="scene__shadow" x="-302" y="26" width="622" height="768"/>
+  <rect class="art-nouveau__cream" x="-310" y="16" width="620" height="768"/>
+  <rect class="art-nouveau__gold" x="-299" y="27" width="598" height="746"/>
+  <rect class="scene__beads" x="-287.500" y="38.500" width="575" height="723"/>
+  <rect class="art-nouveau__olive" x="-276" y="50" width="552" height="700"/>
+  <path class="art-nouveau__cream" d="M-276 50H276V310C262 250 244 300 200 300H-200C-244 300-262 250-276 310Z"/>
+  <path class="art-nouveau__cream" d="M-276 548C-190 560-130 626 0 626S190 560 276 548V750H-276Z"/>
+
+  <!-- use:start -->
+  <svg class="art-nouveau" x="-285" y="105" width="570" height="535" viewBox="-285 105 570 535" role="img" aria-label="Dragonfly above water lilies">
+    <defs>
+      <circle id="an-ring" cy="350" r="214" pathLength="36"/>
+      <pattern id="an-net" width="16" height="12" patternUnits="userSpaceOnUse"><path class="art-nouveau__vein" d="M0 0L5 6 0 12M5 6H13L16 0M13 6L16 12"/></pattern>
+      <path id="an-blade" d="M0 0C46-30 140-54 206-44 240-38 244-10 214 0 150 20 60 24 0 10Z"/>
+      <g id="an-wing">
+        <use href="#an-blade"/><use href="#an-blade" fill="url(#an-net)"/>
+        <path stroke-width="2" d="M0 4C70-20 150-32 230-26M0 6C70-6 150-6 226-10"/>
+        <path class="art-nouveau__gold" stroke-width="2" d="M166-46Q190-49 206-44L203-34Q186-38 168-36Z"/>
+      </g>
+      <g id="an-petal"><path d="M0 0C-24-24-19-56 0-78 19-56 24-24 0 0Z"/><path class="art-nouveau__vein" d="M0-16V-56"/></g>
+      <g id="an-lily">
+        <g class="art-nouveau__cream"><use href="#an-petal" transform="rotate(-24)"/><use href="#an-petal" transform="rotate(24)"/><use href="#an-petal"/></g>
+        <g class="art-nouveau__rose"><use href="#an-petal" transform="rotate(-77)"/><use href="#an-petal" transform="rotate(77)"/></g>
+        <g class="art-nouveau__blush"><use href="#an-petal" transform="rotate(-51)"/><use href="#an-petal" transform="rotate(51)"/></g>
+        <path stroke="#c99f48" stroke-width="4" d="M-12-30L-19-55M-4-30L-6-60M4-30L6-60M12-30L19-55"/>
+        <g class="art-nouveau__cream"><use href="#an-petal" transform="rotate(-33) scale(.7)"/><use href="#an-petal" transform="rotate(33) scale(.7)"/><use href="#an-petal" transform="scale(.62)"/></g>
+      </g>
+      <path id="an-tail" d="M0 328C-10 372 17 404 12 444 7 480-20 490-9 520"/>
+    </defs>
+
+    <g class="art-nouveau__halo">
+      <use href="#an-ring"/><use href="#an-ring"/><use href="#an-ring"/><use href="#an-ring"/>
+      <circle class="art-nouveau__gold" cy="350" r="196"/>
+      <circle class="art-nouveau__rose" cy="350" r="180"/>
+      <circle class="art-nouveau__rays" cy="350" r="90" pathLength="24"/>
+    </g>
+    <path class="art-nouveau__water" d="M-124 480q31-12 62 0t62 0 62 0 62 0A180 180 0 0 1-124 480Z"/>
+
+    <g id="an-side">
+      <path class="art-nouveau__moss" d="M20 592C130 608 206 586 238 500 262 440 226 410 245 345 258 291 232 275 221 297 214 313 230 325 240 313 232 333 205 321 214 293 228 261 268 283 252 347 236 412 274 440 250 504 216 602 130 626 20 606Z"/>
+      <path d="M120 560C206 520 100 470 146 424M133 490C158 486 172 462 158 452 148 448 144 460 153 463"/>
+      <use href="#an-petal" class="art-nouveau__cream" transform="translate(145 428) rotate(22) scale(.62)"/>
+      <path class="art-nouveau__olive" d="M72 592L4 582C-9 603 39 620 76 619 120 618 153 603 144 589 133 577 94 573 39 576Z"/>
+      <path class="art-nouveau__vein" d="M72 592L128 600M72 592L84 616M72 592L28 606"/>
+      <use href="#an-lily" transform="translate(120 582) rotate(16) scale(.85)"/>
+    </g>
+    <use href="#an-side" transform="scale(-1 1)"/>
+    <use href="#an-lily" transform="translate(0 602) scale(1.200)"/>
+
+    <g id="an-wings">
+      <path d="M9 290C32 284 18 262 36 252M10 318C34 330 24 350 40 362"/>
+      <use href="#an-wing" class="art-nouveau__cream" transform="translate(8 312) rotate(20) scale(.96 1.150)"/>
+      <use href="#an-wing" class="art-nouveau__mist" transform="translate(8 292) rotate(-9)"/>
+    </g>
+    <use href="#an-wings" transform="scale(-1 1)"/>
+    <g class="art-nouveau__stem art-nouveau__stem--gold" style="--w:13px"><use href="#an-tail"/><use href="#an-tail"/><use href="#an-tail"/></g>
+    <ellipse class="art-nouveau__gold" cy="303" rx="17" ry="28"/>
+    <path d="M-7 282Q-1 304-8 324M7 282Q1 304 8 324"/>
+    <g class="art-nouveau__water"><circle cx="-10" cy="268" r="12"/><circle cx="10" cy="268" r="12"/></g>
+    <path stroke="#f1e3bf" d="M-15 265q1-4 5-5M6 265q1-4 5-5"/>
+  </svg>
+  <!-- use:end -->
+
+  <g id="edge">
+    <g class="art-nouveau__stem scene__vine"><use href="#vine"/><use href="#vine"/></g>
+    <use href="#crest"/>
+  </g>
+  <use href="#edge" transform="scale(-1 1)"/>
+  <use href="#an-lily" transform="translate(0 114) scale(.6)"/>
+
+  <g class="art-nouveau__letter">
+    <path d="M-256 66q8 64 0 126h17q-8-62 0-126zM-190 66h14q3 50 16 92h-17q-12-40-13-92zM-150 66q6 20 1 34c-2 20 10 30 26 27l2-6c-12 1-15-9-13-22q2-16 0-33zM112 66q6 28 0 56h16q-6-28 0-56zM192 66q8 60 0 116h16q-7-56 0-116z"/>
+    <path d="M-248 69h16q12 0 16 9M-248 122q14-6 26 2M-248 189h10q18 0 20-18M-186 68q-2 60-20 108M-200 142q14 8 26-4M-122 124c14-3 16-14 15-26q-1-16 1-30M122 69c44-3 58 24 54 48-4 24-28 20-54 2M200 69h22q14 0 20 9M200 116q16-6 30 2M200 179q10 14 26 14 16 0 18-17"/>
+  </g>
+  <g class="art-nouveau__letter">
+    <path d="M-248 572q8 80 0 158h17q-8-75 0-153zM-190 600q8 64 0 130h17q-8-62 0-125zM-162 609q8 60 0 121h17q-8-58 0-117zM-102 627q7 50 0 103h16q-7-50 0-100zM-42 637q7 48 0 93h16q-7-46 0-92zM18 639q7 46 0 91h16q-7-46 0-92zM77 634q6 36 1 62c-2 22 8 36 26 36l3-7c-12 0-15-12-13-29q3-34 0-65zM138 621q8 56 0 109h17q-8-54 0-114zM198 599q8 66 0 131h17q-8-66 0-138z"/>
+    <path d="M-236 727h12q20 0 22-20M-150 617c30-6 34 33 2 43 44-4 42 72-4 67M-92 633q18 5 34-1M-92 672q14-6 26 2M-92 727h14q20 0 22-18M-30 727h12q20 0 22-20M30 727h12q20 0 22-20M104 729c16-2 20-16 19-34q-2-36 1-71M150 727h12q20 0 22-20M208 597q20 2 34-14M208 660q14-6 28 2M208 727h14q20 0 22-20"/>
+  </g>
+</svg>
+</body>
+</html>

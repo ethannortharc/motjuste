@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lungwort, evening session</title>
+<style id="core">
+.biomimetic-organic-2-0{
+  --breath:10s;      /* one full breath: 40% in, 60% out */
+  --flesh:#ffb9ae;   /* membrane light, default cell */
+  --blood:#d8455f;   /* cytoplasm, default cell */
+  --leaf:#c4f58a;    /* membrane light, green cell */
+  --moss:#2e9a55;    /* cytoplasm, green cell */
+  --tide:#8ff5e4;    /* membrane light, ocean cell */
+  --reef:#1390a0;    /* cytoplasm, ocean cell */
+  --ink:#5b1230;     /* words on the nucleus */
+  --water:radial-gradient(at 50% 0,#0f5c66,#063845 45%,#021c27); /* ground */
+  --play:running;    /* set to paused to hold the breath */
+  position:relative;width:min(100%,45rem);aspect-ratio:1;margin:auto;container-type:inline-size;
+  background:var(--water);border-radius:47% 53% 50% 50%/52% 48% 52% 48%;
+  font-family:Optima,Candara,"Gill Sans Nova","Noto Sans",sans-serif;
+}
+/* place with --x --y, scale with --size, shift the phase with --seed (0 to 1) */
+.biomimetic-organic-2-0__cell{
+  --tone:var(--flesh);--deep:var(--blood);
+  --at:calc(var(--breath)*var(--seed,0)*-1);
+  --grain:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 75%,transparent) 65%,transparent);
+  position:absolute;left:var(--x,50%);top:var(--y,50%);
+  width:var(--size,40cqi);height:var(--size,40cqi);margin:calc(var(--size,40cqi)/-2);
+  display:grid;place-items:center;isolation:isolate;overflow:visible;mix-blend-mode:screen;
+  animation:bio-breathe var(--breath) ease-in-out var(--at) infinite var(--play),
+    bio-drift calc(var(--breath)*1.618) ease-in-out var(--at) infinite alternate var(--play);
+}
+.biomimetic-organic-2-0__cell--leaf{--tone:var(--leaf);--deep:var(--moss)}
+.biomimetic-organic-2-0__cell--tide{--tone:var(--tide);--deep:var(--reef)}
+/* body and outer membrane: morph and spin run on cycles that almost never line up */
+.biomimetic-organic-2-0__cell::before,.biomimetic-organic-2-0__cell::after,
+.biomimetic-organic-2-0__ring,.biomimetic-organic-2-0__nucleus{
+  content:"";box-sizing:border-box;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;
+  animation:bio-morph calc(var(--breath)*1.37) ease-in-out var(--at) infinite var(--play),
+    bio-spin calc(var(--breath)*7.3) linear var(--at) infinite var(--play);
+}
+.biomimetic-organic-2-0__cell::before{
+  position:absolute;inset:0;border:max(1.5px,calc(var(--size)*.006)) solid var(--tone);
+  background:var(--grain) 14% 40%/7% 9%,var(--grain) 84% 30%/9% 6%,var(--grain) 70% 89%/8% 8%,
+    var(--grain) 28% 85%/6% 7%,var(--grain) 42% 8%/8% 5%,
+    radial-gradient(closest-side,color-mix(in srgb,var(--deep) 55%,transparent) 40%,color-mix(in srgb,var(--deep) 82%,transparent) 78%,color-mix(in srgb,var(--tone) 75%,transparent));
+  background-repeat:no-repeat;
+  box-shadow:inset 0 0 calc(var(--size)*.09) color-mix(in srgb,var(--tone) 55%,transparent),
+    0 0 calc(var(--size)*.16) color-mix(in srgb,var(--deep) 45%,transparent);
+}
+.biomimetic-organic-2-0__cell::after{
+  position:absolute;inset:-3.5%;border:1.5px solid color-mix(in srgb,var(--tone) 50%,transparent);
+  animation-duration:calc(var(--breath)*1.9),calc(var(--breath)*11);animation-direction:reverse;pointer-events:none;
+}
+.biomimetic-organic-2-0__nucleus{
+  position:relative;grid-area:1/1;width:var(--nucleus,36%);aspect-ratio:1;
+  background:radial-gradient(closest-side,#fff6e6,color-mix(in srgb,var(--tone) 55%,#fff6e6) 60%,var(--tone));
+  box-shadow:0 0 calc(var(--size)*.13) var(--tone);
+}
+/* echoes of the membrane: each ring breathes a little later than the last */
+.biomimetic-organic-2-0__ring{
+  --at:calc(var(--breath)*(var(--i)*.07 - 1));
+  position:absolute;z-index:-1;inset:calc(var(--i)*-9%);border:1.5px solid var(--tone);opacity:calc(.62 - var(--i)*.14);
+  animation-name:bio-morph,bio-breathe;animation-duration:calc(var(--breath)*1.37),var(--breath);animation-timing-function:ease-in-out;
+}
+.biomimetic-organic-2-0__words{
+  position:relative;grid-area:1/1;display:grid;margin:0;text-align:center;
+  color:var(--ink);font-size:calc(var(--size)*.145);line-height:1.02;
+}
+.biomimetic-organic-2-0__in,.biomimetic-organic-2-0__out{grid-area:2/1;animation:bio-in var(--breath) linear infinite var(--play)}
+.biomimetic-organic-2-0__out{opacity:0;animation-name:bio-out}
+/* the two halves of a dividing cell, --side is -1 or 1 */
+.biomimetic-organic-2-0__half{
+  translate:calc(var(--side)*64px);
+  animation:bio-divide calc(var(--breath)*.81) ease-in-out var(--at) infinite alternate var(--play);
+}
+@keyframes bio-breathe{0%,100%{scale:.93}40%{scale:1.05}}
+@keyframes bio-drift{from{translate:-2% 1.5%}50%{translate:1% -2%}to{translate:2.5% 1%}}
+@keyframes bio-spin{to{rotate:360deg}}
+@keyframes bio-morph{
+  0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}
+  33%{border-radius:60% 40% 44% 56%/58% 52% 48% 42%}
+  66%{border-radius:38% 62% 52% 48%/62% 45% 55% 38%}
+}
+@keyframes bio-divide{from{translate:calc(var(--side)*55px)}to{translate:calc(var(--side)*70px)}}
+@keyframes bio-in{0%,38%,100%{opacity:1}40%,98.5%{opacity:0}}
+@keyframes bio-out{0%,40%,98.5%,100%{opacity:0}42%,97%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  [class*="biomimetic-organic-2-0"],[class*="biomimetic-organic-2-0"]::before,[class*="biomimetic-organic-2-0"]::after{animation:none!important}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#021c27}
+.scene{width:100%;height:100vh;height:100svh;aspect-ratio:auto;border-radius:0;overflow:hidden;color:#ffe9dc}
+.stage{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100svh,133vw)}
+.stage>div{width:100%;background:none}
+.around{position:absolute;inset:0}
+.around>:nth-child(1){--x:62%;--y:104%;--size:52vmin;--seed:.3}
+.around>:nth-child(2){--x:35%;--y:-4%;--size:40vmin;--seed:.7}
+.around>:nth-child(-n+2){filter:blur(9px);opacity:.42}
+.around>:nth-child(3){--x:7%;--y:43%;--size:43vmin;--seed:.55}
+.around>:nth-child(4){--x:95.5%;--y:48%;--size:35vmin;--seed:.2}
+.around>:nth-child(5){--x:24%;--y:16%;--size:13vmin;--seed:.85}
+.around>:nth-child(6){--x:80%;--y:13%;--size:8vmin;--seed:.4}
+.around>:nth-child(7){--x:31%;--y:92%;--size:7vmin;--seed:.1}
+.top,.bottom{position:absolute;left:40px;right:40px;display:flex;justify-content:space-between}
+.top{top:32px;align-items:baseline;font-size:17px}
+.top b{font-size:26px;font-weight:400;letter-spacing:.01em}
+.bottom{bottom:32px;align-items:end;font-size:17px;line-height:1.4}
+.bottom p{margin:0}
+.soft{color:#a9d9d3}
+.rounds{display:flex;align-items:center;gap:7px;height:30px}
+.rounds i{box-sizing:border-box;width:13px;height:12px;border:1.5px solid #8ff5e499;border-radius:42% 58% 63% 37%/45% 40% 60% 55%}
+.rounds i:nth-child(even){rotate:70deg}
+.rounds i:nth-child(-n+2){background:#8ff5e4;border-color:#8ff5e4}
+.rounds i:nth-child(3){width:21px;height:19px;background:#ffb9ae;border-color:#ffe9dc;box-shadow:0 0 14px #ff8f8a}
+.scene .pause{--size:96px;position:relative;left:auto;top:auto;margin:0;cursor:pointer;font-size:17px;color:#fffbe9}
+.pause:hover::before{filter:brightness(1.25)}
+.pause input{position:absolute;opacity:0;margin:0}
+.pause:has(:focus-visible)::after{outline:3px solid #fffbe9;outline-offset:4px}
+.pause span{position:relative}
+.pause span+span,.pause :checked+span{display:none}
+.pause :checked+span+span{display:block}
+body:has(.pause :checked) .biomimetic-organic-2-0{--play:paused}
+@media (prefers-reduced-motion:reduce){.scene .pause{display:none}}
+@media (max-width:640px){
+  .stage{top:45%}
+  .stage>div>:nth-child(1){--x:73%!important;--y:19%!important}
+  .stage>div>svg{--x:56%!important;--y:87%!important;--size:60cqi!important;rotate:8deg!important}
+  .around>:nth-child(1){--x:85%;--y:96%;--size:60vmin}
+  .around>:nth-child(2){--x:40%;--y:2%;--size:50vmin}
+  .around>:nth-child(3){--x:2%;--y:20%;--size:36vmin}
+  .around>:nth-child(4){--x:103%;--y:61%;--size:34vmin}
+  .around>:nth-child(5){--x:38%;--y:14%}
+  .around>:nth-child(6){--x:92%;--y:12%}
+  .around>:nth-child(7){--x:11%;--y:79%;--size:8vmin}
+  .top,.bottom{left:24px;right:24px}
+  .top{top:22px}
+  .bottom{bottom:22px;font-size:16px}
+  .scene .pause{--size:86px}
+}
+</style>
+</head>
+<body>
+<main class="biomimetic-organic-2-0 scene">
+  <div class="around" aria-hidden="true">
+    <div class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--leaf"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--leaf"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--tide"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--tide"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+    <div class="biomimetic-organic-2-0__cell"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+  </div>
+  <div class="stage">
+<!-- use:start -->
+<div class="biomimetic-organic-2-0">
+  <div class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--leaf" style="--x:78%;--y:24%;--size:24cqi;--seed:.35"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+  <div class="biomimetic-organic-2-0__cell" style="--x:19%;--y:72%;--size:22cqi;--seed:.6"><i class="biomimetic-organic-2-0__nucleus"></i></div>
+  <svg class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--leaf" style="--x:77%;--y:77%;--size:46cqi;--seed:.15;rotate:-38deg" viewBox="0 0 320 320" aria-hidden="true">
+    <filter id="bio-membrane" filterUnits="userSpaceOnUse" x="0" y="60" width="320" height="200" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13"/>
+      <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10" result="body"/>
+      <feGaussianBlur stdDeviation="10" result="soft"/>
+      <feComposite in="body" in2="soft" operator="arithmetic" k2="1" k3="-.62" result="skin"/>
+      <feMorphology in="body" operator="erode" radius="1.6" result="inner"/>
+      <feComposite in="body" in2="inner" operator="out" result="rim"/>
+      <feMerge><feMergeNode in="skin"/><feMergeNode in="rim"/></feMerge>
+    </filter>
+    <radialGradient id="bio-nucleus"><stop offset=".15" stop-color="#fff6e6"/><stop offset=".55" style="stop-color:var(--tone)"/><stop offset="1" style="stop-color:var(--tone);stop-opacity:0"/></radialGradient>
+    <g filter="url(#bio-membrane)">
+      <ellipse class="biomimetic-organic-2-0__half" style="--side:-1;fill:var(--leaf)" cx="160" cy="160" rx="62" ry="67"/>
+      <ellipse class="biomimetic-organic-2-0__half" style="--side:1;fill:var(--tide)" cx="160" cy="160" rx="60" ry="63"/>
+    </g>
+    <path d="M106 160Q160 134 214 160Q160 186 106 160Q160 149 214 160Q160 171 106 160" style="fill:none;stroke:var(--tone);stroke-width:1.5;opacity:.7"/>
+    <circle class="biomimetic-organic-2-0__half" style="--side:-1" cx="160" cy="160" r="37" fill="url(#bio-nucleus)"/>
+    <circle class="biomimetic-organic-2-0__half" style="--side:1" cx="160" cy="160" r="35" fill="url(#bio-nucleus)"/>
+  </svg>
+  <div class="biomimetic-organic-2-0__cell" style="--size:50cqi;--nucleus:67%">
+    <i class="biomimetic-organic-2-0__ring" style="--i:1"></i><i class="biomimetic-organic-2-0__ring" style="--i:2"></i><i class="biomimetic-organic-2-0__ring" style="--i:3"></i>
+    <i class="biomimetic-organic-2-0__nucleus"></i>
+    <p class="biomimetic-organic-2-0__words">Breathe <span class="biomimetic-organic-2-0__in">in</span><span class="biomimetic-organic-2-0__out" aria-hidden="true">out</span></p>
+  </div>
+</div>
+<!-- use:end -->
+  </div>
+  <header class="top"><b>Lungwort</b><span class="soft">4 min left</span></header>
+  <footer class="bottom">
+    <div>
+      <p>Round 3 of 8</p>
+      <div class="rounds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="soft">In for four, out for six</p>
+    </div>
+    <label class="biomimetic-organic-2-0__cell biomimetic-organic-2-0__cell--leaf pause"><input type="checkbox"><span>Pause</span><span>Resume</span></label>
+  </footer>
+</main>
+</body>
+</html>

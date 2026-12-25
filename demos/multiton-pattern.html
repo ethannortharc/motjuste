@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One light for every name</title>
+<style id="scene">
+:root{--fog:#d3e2e3;--ink:#0d2a38;--night:#123a4b;--sea:#0a2431;--coral:#ff7354;--sun:#f7c548;--pale:#f4f8f5;--mist:#9dc0c9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fog)}
+svg.p{position:fixed;inset:0;width:100%;height:100%;overflow:visible;font-family:"Gill Sans","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{text-anchor:middle}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+.n{font-weight:700}
+.s{color:var(--coral)}
+.h{color:var(--sun)}
+.k{fill:currentColor}
+.i{fill:var(--ink)}
+.w{fill:var(--pale)}
+.q{fill:var(--mist)}
+.night{fill:var(--night)}
+.sea{fill:var(--sea)}
+.start{text-anchor:start}
+.end{text-anchor:end}
+.line{fill:none;stroke:currentColor;stroke-width:10}
+.trunk{fill:none;stroke:var(--coral);stroke-width:24}
+.ghost{fill:none;stroke:var(--mist);stroke-width:2;stroke-dasharray:6 5}
+/* the key goes down dark, the same light comes back white */
+.run{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-dasharray:6 300;stroke-dashoffset:-34;animation:run 12s linear infinite}
+.run:nth-child(1){animation-delay:-1s}
+.run:nth-child(2){animation-delay:-10s}
+.run:nth-child(3){animation-delay:-7s}
+.run:nth-child(4){animation-delay:-4s}
+.beam{fill:#ffe596}
+.s .beam{animation:thrice 12s ease-in-out -1s infinite}
+.h .beam{animation:once 12s ease-in-out -4s infinite}
+@keyframes run{
+0%{stroke-dashoffset:12;stroke:var(--ink)}
+12%{stroke-dashoffset:-92;stroke:var(--ink)}
+14%{stroke-dashoffset:-92;stroke:#fff}
+25%,100%{stroke-dashoffset:12;stroke:#fff}
+}
+@keyframes thrice{
+0%,11%,30%,36%,55%,61%,80%,100%{opacity:.4}
+14%,39%,64%{opacity:1}
+}
+@keyframes once{
+0%,11%,30%,100%{opacity:.4}
+14%{opacity:1}
+}
+@media (max-aspect-ratio:1/1){
+.wide{display:none}
+.tall{display:block}
+.line{stroke-width:6}
+.trunk{stroke-width:16}
+.run{stroke-width:4}
+}
+@media (prefers-reduced-motion:reduce){
+.run,.s .beam,.h .beam{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="wave" width="44" height="10" patternUnits="userSpaceOnUse"><path d="M0 8Q11 0 22 8T44 8" fill="none" stroke="#2f6374" stroke-width="2"/></pattern>
+<path id="body" d="M0 4L22 22H20V48H31V55H24L40 230H-40L-24 55H-31V48H-20V22H-22Z"/>
+<path id="beam" d="M0 35L120 8V62ZM0 35L-120 8V62Z"/>
+<path id="rock" d="M-84 240L-62 221L-34 227H36L60 217L84 240Z" fill="#2f6374"/>
+<g id="light">
+<use href="#body" fill="#f4f8f5"/>
+<path fill="currentColor" d="M0 4L22 22H-22ZM-25.4 70H25.4L29 110H-29ZM-34 165H34L37.7 205H-37.7Z"/>
+<path fill="#ffe596" d="M-15 24H15V46H-15Z"/>
+<path fill="#0d2a38" d="M-31 48H31V55H-31Z"/>
+</g>
+<g id="askWide">
+<path class="k" d="M-133 86H17V130H-133Z"/>
+<path class="i" d="M17 86H133V130H17Z"/>
+</g>
+<g id="askS">
+<use href="#askWide"/>
+<text class="m" x="-58" y="116" font-size="24">"skerry"</text>
+<text class="w n" x="75" y="115" font-size="21">got No. 1</text>
+</g>
+<g id="askTall">
+<path class="k" d="M-44 52H44V80H-44Z"/>
+<path class="i" d="M-44 80H44V106H-44Z"/>
+</g>
+<g id="askT">
+<use href="#askTall"/>
+<text class="m" y="71" font-size="14">"skerry"</text>
+<text class="w n" y="98" font-size="14">got No. 1</text>
+</g>
+<path id="a1" pathLength="100" d="M165 130C165 210 640 170 640 282V372"/>
+<path id="a2" pathLength="100" d="M481 130C481 210 640 170 640 282V372"/>
+<path id="a3" pathLength="100" d="M799 130C799 210 640 170 640 282V372"/>
+<path id="a4" pathLength="100" d="M1115 130C1115 210 700 170 700 282C700 360 1010 300 1010 372"/>
+<path id="b1" pathLength="100" d="M51 106C51 170 195 140 195 224V330"/>
+<path id="b2" pathLength="100" d="M147 106C147 170 195 140 195 224V330"/>
+<path id="b3" pathLength="100" d="M243 106C243 170 195 140 195 224V330"/>
+<path id="b4" pathLength="100" d="M339 106C339 170 235 140 235 224C235 310 325 240 325 330"/>
+</defs>
+</svg>
+
+<svg class="p wide" viewBox="0 0 1280 800" role="img" aria-label="Three callers ask for skerry and all get lighthouse No. 1. One asks for holm and gets No. 2. Nobody asked for vane, so it was never built.">
+<path class="night" d="M-3000 282H5000V4000H-3000Z"/>
+<path class="sea" d="M-3000 736H5000V4000H-3000Z"/>
+<path fill="url(#wave)" d="M-3000 730H5000V740H-3000Z"/>
+
+<g class="s"><use href="#a1" class="line"/><use href="#a2" class="line"/><use href="#a3" class="line"/></g>
+<use href="#a4" class="line h"/>
+<path class="trunk" d="M640 290V374"/>
+<g><use href="#a1" class="run"/><use href="#a2" class="run"/><use href="#a3" class="run"/><use href="#a4" class="run"/></g>
+
+<g class="n" font-size="28">
+<text x="165" y="68">Ferry desk</text><text x="481" y="68">Fog siren</text><text x="799" y="68">Pilot boat</text><text x="1115" y="68">Night watch</text>
+</g>
+<g class="s"><use href="#askS" x="165"/><use href="#askS" x="481"/><use href="#askS" x="799"/></g>
+<g class="h" transform="translate(1115)">
+<use href="#askWide"/>
+<text class="m" x="-58" y="116" font-size="24">"holm"</text>
+<text class="w n" x="75" y="115" font-size="21">got No. 2</text>
+</g>
+
+<path d="M460 250H820V314H460Z" fill="#fff" stroke="#0d2a38" stroke-width="4"/>
+<text class="m" x="640" y="293" font-size="32">Beacon.at(key)</text>
+<text class="end" x="442" y="269" font-size="21">the one way in</text>
+<text class="q start" x="48" y="326" font-size="21">registry, kept inside Beacon</text>
+
+<g transform="translate(270 424)">
+<path class="ghost" d="M-95 -52H95V-10H-95Z"/>
+<text class="m q" y="-22" font-size="28">"vane"</text>
+<g transform="scale(1.3)"><use href="#rock"/><use href="#body" class="ghost"/></g>
+<text class="q" y="353" font-size="25">no ask, none built</text>
+</g>
+<g class="s" transform="translate(640 424)">
+<path class="k" d="M-100 -52H100V-10H-100Z"/>
+<text class="m" y="-21" font-size="30">"skerry"</text>
+<g transform="scale(1.3)"><use href="#beam" class="beam"/><use href="#rock"/><use href="#light"/><text class="n" y="144" font-size="19">No. 1</text></g>
+<text class="w n" y="354" font-size="31">3 asks, 1 beacon</text>
+</g>
+<g class="h" transform="translate(1010 424)">
+<path class="k" d="M-95 -52H95V-10H-95Z"/>
+<text class="m" y="-21" font-size="30">"holm"</text>
+<g transform="scale(1.3)"><use href="#beam" class="beam"/><use href="#rock"/><use href="#light"/><text class="n" y="144" font-size="19">No. 2</text></g>
+<text class="w" y="353" font-size="25">1 ask, 1 beacon</text>
+</g>
+</svg>
+
+<svg class="p tall" viewBox="0 0 390 800" role="img" aria-label="Three callers ask for skerry and all get lighthouse No. 1. One asks for holm and gets No. 2. Nobody asked for vane, so it was never built.">
+<path class="night" d="M-3000 224H4000V4000H-3000Z"/>
+<path class="sea" d="M-3000 712H4000V4000H-3000Z"/>
+<path fill="url(#wave)" d="M-3000 710H4000V720H-3000Z"/>
+
+<g class="s"><use href="#b1" class="line"/><use href="#b2" class="line"/><use href="#b3" class="line"/></g>
+<use href="#b4" class="line h"/>
+<path class="trunk" d="M195 230V332"/>
+<g><use href="#b1" class="run"/><use href="#b2" class="run"/><use href="#b3" class="run"/><use href="#b4" class="run"/></g>
+
+<g class="n" font-size="14.5">
+<text x="51" y="42">Ferry desk</text><text x="147" y="42">Fog siren</text><text x="243" y="42">Pilot boat</text><text x="339" y="42">Night watch</text>
+</g>
+<g class="s"><use href="#askT" x="51"/><use href="#askT" x="147"/><use href="#askT" x="243"/></g>
+<g class="h" transform="translate(339)">
+<use href="#askTall"/>
+<text class="m" y="71" font-size="14">"holm"</text>
+<text class="w n" y="98" font-size="14">got No. 2</text>
+</g>
+
+<path d="M95 200H295V248H95Z" fill="#fff" stroke="#0d2a38" stroke-width="3"/>
+<text class="m" x="195" y="231" font-size="20">Beacon.at(key)</text>
+<text class="q start" x="15" y="282" font-size="15">registry, kept</text>
+<text class="q start" x="15" y="301" font-size="15">inside Beacon</text>
+
+<g transform="translate(65 376)">
+<path class="ghost" d="M-50 -46H50V-12H-50Z"/>
+<text class="m q" y="-23" font-size="18">"vane"</text>
+<g transform="scale(1.4)"><use href="#rock" transform="scale(.55 1)"/><use href="#body" class="ghost"/></g>
+<text class="q" y="370" font-size="16">no ask,</text><text class="q" y="391" font-size="16">none built</text>
+</g>
+<g class="s" transform="translate(195 376)">
+<path class="k" d="M-54 -46H54V-12H-54Z"/>
+<text class="m" y="-23" font-size="19">"skerry"</text>
+<g transform="scale(1.4)"><use href="#beam" class="beam" transform="scale(.38 1)"/><use href="#rock" transform="scale(.55 1)"/><use href="#light"/><text class="n" y="144" font-size="19">No. 1</text></g>
+<text class="w n" y="370" font-size="19">3 asks,</text><text class="w n" y="392" font-size="19">1 beacon</text>
+</g>
+<g class="h" transform="translate(325 376)">
+<path class="k" d="M-50 -46H50V-12H-50Z"/>
+<text class="m" y="-23" font-size="19">"holm"</text>
+<g transform="scale(1.4)"><use href="#beam" class="beam" transform="scale(.38 1)"/><use href="#rock" transform="scale(.55 1)"/><use href="#light"/><text class="n" y="144" font-size="19">No. 2</text></g>
+<text class="w" y="370" font-size="16">1 ask,</text><text class="w" y="391" font-size="16">1 beacon</text>
+</g>
+</svg>
+</body>
+</html>

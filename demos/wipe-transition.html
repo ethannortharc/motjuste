@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arroyo Lento, shot 12</title>
+<style id="core">
+@property --wipe-at  { syntax: "<number>"; inherits: true; initial-value: .5 }
+@property --wipe-in  { syntax: "<number>"; inherits: true; initial-value: .5 }
+@property --wipe-out { syntax: "<number>"; inherits: true; initial-value: 0 }
+
+.wipe-transition {
+  --wipe-time: 7s;            /* one crossing of the frame */
+  --wipe-slant: 22%;          /* lean of the edge; 0% makes it vertical */
+  --wipe-edge: 5px;           /* thickness of the edge line */
+  --wipe-color: #fff6e0;      /* edge line and arrow */
+  --wipe-arrow: 76px;         /* arrow length; 0px hides it */
+  --wipe-arrow-y: .9;         /* arrow height on the edge, 0 top to 1 bottom */
+  --wipe-at: .5;              /* resting position when nothing moves, 0 to 1 */
+
+  --wipe-in: var(--wipe-at);
+  --wipe-out: 0;
+  --_run: (100% + var(--wipe-slant));
+  --_x: calc(var(--wipe-at) * var(--_run));
+  --_in: calc(var(--wipe-in) * var(--_run));
+  --_out: calc(var(--wipe-out) * var(--_run));
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  animation: wipe-transition-scenes calc(var(--wipe-time) * 2) infinite,
+             wipe-transition-edge var(--wipe-time) infinite;
+  animation-timing-function: cubic-bezier(.3, .55, .7, .45);
+  animation-delay: calc(var(--wipe-time) * -.4);
+}
+.wipe-transition__scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the second scene shows only between its leading and trailing edge */
+.wipe-transition__scene + .wipe-transition__scene {
+  clip-path: polygon(var(--_out) 0, var(--_in) 0,
+    calc(var(--_in) - var(--wipe-slant)) 100%, calc(var(--_out) - var(--wipe-slant)) 100%);
+}
+.wipe-transition::before,
+.wipe-transition::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: var(--wipe-color);
+}
+.wipe-transition::before {
+  inset: 0;
+  clip-path: polygon(
+    calc(var(--_x) - var(--wipe-edge) / 2) 0, calc(var(--_x) + var(--wipe-edge) / 2) 0,
+    calc(var(--_x) - var(--wipe-slant) + var(--wipe-edge) / 2) 100%,
+    calc(var(--_x) - var(--wipe-slant) - var(--wipe-edge) / 2) 100%);
+}
+.wipe-transition::after {
+  left: calc(var(--_x) - var(--wipe-slant) * var(--wipe-arrow-y));
+  top: calc(var(--wipe-arrow-y) * 100%);
+  width: var(--wipe-arrow);
+  aspect-ratio: 5 / 2;
+  transform: translateY(-50%);
+  clip-path: polygon(0 41%, 68% 41%, 68% 0, 100% 50%, 68% 100%, 68% 59%, 0 59%);
+}
+.wipe-transition--still { animation: none }
+
+@keyframes wipe-transition-scenes {
+  0%   { --wipe-in: 0; --wipe-out: 0 }
+  50%  { --wipe-in: 1; --wipe-out: 0 }
+  100% { --wipe-in: 1; --wipe-out: 1 }
+}
+@keyframes wipe-transition-edge {
+  from { --wipe-at: 0 }
+  to   { --wipe-at: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wipe-transition { animation: none }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0 }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(280px, 1fr) auto;
+  background: #120d1f;
+  color: #fff1d6;
+  font: 500 16px/1.45 Futura, "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+.stage { display: grid; min-width: 0 }
+.stage > .wipe-transition { aspect-ratio: auto }
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
+  gap: 40px;
+  align-items: center;
+  padding: 24px 40px 18px;
+}
+h1 { font-size: clamp(30px, 3.4vw, 46px); font-weight: 500; line-height: 1.05; letter-spacing: -.015em }
+.sheet p { margin-top: 10px; max-width: 30ch; color: #c9bedb }
+.stills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+  color: #f8c25a;
+  font-variant-numeric: tabular-nums;
+}
+.stills .wipe-transition { --wipe-edge: 2.5px; --wipe-arrow: 28px; --wipe-arrow-y: .88; margin-bottom: 6px }
+@media (max-width: 760px) {
+  .stage > .wipe-transition { --wipe-slant: 36%; --wipe-arrow: 58px }
+  .sheet { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 20px 20px 16px }
+  .sheet p { margin-top: 6px; max-width: none }
+  .stills { gap: 10px }
+  .stills .wipe-transition { --wipe-arrow: 20px; --wipe-edge: 2px; aspect-ratio: 4 / 3 }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="desert" fill="none" stroke-linecap="round">
+      <path fill="var(--sky)" d="M0 0h1600v700H0z"/>
+      <circle cx="960" cy="130" r="118" fill="var(--halo)"/>
+      <circle cx="960" cy="130" r="58" fill="var(--sun)"/>
+      <circle cx="984" cy="114" r="50" fill="var(--bite)"/>
+      <path stroke="var(--star)" stroke-width="6" d="M130 90h.01M255 190h.01M330 60h.01M470 230h.01M520 110h.01M610 60h.01M640 210h.01M700 120h.01M1120 70h.01M1130 260h.01M1210 150h.01M1330 60h.01M1420 180h.01M1530 100h.01M1010 330h.01M590 340h.01"/>
+      <path stroke="var(--bird)" stroke-width="6" d="M560 150q18-20 32 0q14-20 32 0M640 210q13-15 24 0q11-15 24 0M300 130q15-17 28 0q13-17 28 0"/>
+      <path fill="var(--mesa)" d="M0 440h120l30-140h210l25 60h65l40 80h630l40-110h50l15-80h175l20 90h60l40 100h80v260H0z"/>
+      <path fill="var(--shade)" d="M330 300h30l25 60h65l40 80h-85zM1355 250h45l20 90h60l40 100h-90z"/>
+      <path stroke="var(--cactus)" stroke-width="22" d="M1130 510V400M1130 462h-16q-12 0-12-12v-16M1130 450h16q12 0 12-12v-22"/>
+      <path fill="var(--dune)" d="M0 470C300 400 520 450 800 490S1350 430 1600 480V700H0z"/>
+      <path fill="var(--wall)" d="M318 398h132v-14h14v74H318z"/>
+      <path fill="var(--lamp)" d="M340 414h26v22h-26zM400 414h26v44h-26z"/>
+      <g stroke="var(--cactus)">
+        <path stroke-width="78" d="M800 640V182"/>
+        <path stroke-width="48" d="M800 450h-60q-42 0-42-42v-88M800 392h62q42 0 42-42v-68"/>
+      </g>
+      <path stroke="var(--rib)" stroke-width="5" d="M780 640V186M800 640V172M820 640V186M752 450h-12q-42 0-42-42v-84M848 392h14q42 0 42-42v-64"/>
+      <path stroke="var(--bloom)" stroke-width="18" d="M698 292h.01M904 254h.01M782 148h.01M812 142h.01"/>
+      <path fill="var(--ground)" d="M0 590C260 540 540 560 800 575S1300 595 1600 555V700H0z"/>
+      <path stroke="var(--shade)" stroke-width="6" d="M150 612h80M270 634h40M520 598h60M1040 606h70M1290 622h90M1430 602h30"/>
+    </g>
+    <symbol id="noon" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+      <use href="#desert" style="--sky:#f3ab35;--halo:#f9c660;--sun:#fff3d0;--bite:none;--star:none;--bird:#8a3413;--mesa:#dc7a2a;--shade:#c4601d;--dune:#f6cf80;--wall:#fff0cc;--lamp:#8a3413;--cactus:#256b4b;--rib:#174a34;--bloom:none;--ground:#b0451a"/>
+    </symbol>
+    <symbol id="midnight" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+      <use href="#desert" style="--sky:#28248c;--halo:#3430a6;--sun:#f4efff;--bite:#3430a6;--star:#f4efff;--bird:none;--mesa:#1d1a6e;--shade:#2b288f;--dune:#3f3db4;--wall:#6664d6;--lamp:#ffc554;--cactus:#4fb3a9;--rib:#2b7c7f;--bloom:#fff;--ground:#17145a"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wipe-transition" role="img" aria-label="A desert at noon giving way to the same desert at midnight">
+  <svg class="wipe-transition__scene"><use href="#noon"/></svg>
+  <svg class="wipe-transition__scene"><use href="#midnight"/></svg>
+</div>
+<!-- use:end -->
+</main>
+<section class="sheet">
+  <div>
+    <h1>Arroyo Lento</h1>
+    <p>Reel 3, shot 12. Noon to midnight, camera locked off.</p>
+  </div>
+  <ol class="stills">
+    <li><div class="wipe-transition wipe-transition--still" style="--wipe-at:.2"><svg class="wipe-transition__scene"><use href="#noon"/></svg><svg class="wipe-transition__scene"><use href="#midnight"/></svg></div>20%</li>
+    <li><div class="wipe-transition wipe-transition--still" style="--wipe-at:.5"><svg class="wipe-transition__scene"><use href="#noon"/></svg><svg class="wipe-transition__scene"><use href="#midnight"/></svg></div>50%</li>
+    <li><div class="wipe-transition wipe-transition--still" style="--wipe-at:.8"><svg class="wipe-transition__scene"><use href="#noon"/></svg><svg class="wipe-transition__scene"><use href="#midnight"/></svg></div>80%</li>
+  </ol>
+</section>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight geese, one trip</title>
+<style id="scene">
+:root{--ink:#0f343b;--deep:#123f47;--wet:#2c7f86;--hot:#f4622d;--fog:#c3d0cd;--corn:#f4c550}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;display:grid;grid-template:48px 1fr/1fr 1.22fr;background:var(--fog);color:var(--ink);
+font-family:"Gill Sans","Gill Sans MT","Avenir Next",Candara,"Trebuchet MS",sans-serif}
+header{grid-column:1/-1;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.02em}
+section{display:flex;align-items:flex-end;justify-content:center;padding:12px 16px 26px}
+.packed{background:var(--corn)}
+.head{display:flex;align-items:baseline;gap:18px;padding:0 0 14px 2.4%;white-space:nowrap}
+h2{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.packed h2{font-size:84px}
+.head p{font-size:20px}
+.packed .head p{font-size:25px}
+svg{display:block;aspect-ratio:504/536;max-width:100%;--h:min(calc(100vh - 208px),47vw);height:var(--h)}
+.loose svg{height:calc(var(--h)*.84)}
+text{font-size:21px;fill:var(--ink)}
+.frame{fill:none;stroke:var(--hot);stroke-width:5}
+.route{fill:none;stroke:var(--hot);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.src{transform:translateY(var(--y))}
+.loose .src,.loose .fly,.loose .m{opacity:0}
+.loose .s:first-child>*{opacity:1}
+.cover{fill:var(--corn);transform:translateX(480px)}
+@media (prefers-reduced-motion:no-preference){
+.loose .s>*{animation:fly 9.6s ease-in-out calc(var(--i)*1.2s - 9.6s) infinite}
+.loose .s>.src{animation-name:src}
+.loose .s>.m{animation-name:mark}
+.packed .fly{animation:once 4.8s ease-in-out infinite}
+.packed .cover{animation:walk 4.8s infinite}
+}
+@keyframes fly{0%,2%{opacity:1;transform:translateY(var(--y))}7%{opacity:1;transform:none}19.4%{opacity:1;transform:none}19.5%,100%{opacity:0;transform:none}}
+@keyframes src{0%,12.4%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes mark{0%,7%{opacity:0}7.1%,19.4%{opacity:1}19.5%,100%{opacity:0}}
+@keyframes once{0%{opacity:0;transform:translateY(var(--y))}4%{opacity:1;transform:translateY(var(--y))}14%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes walk{0%,14%{transform:none;animation-timing-function:steps(8)}56%,97%{transform:translateX(480px)}100%{transform:none}}
+@media (max-width:900px){
+body{grid-template:36px 1fr 1fr/1fr}
+header{font-size:16px}
+section{align-items:center;padding:8px 12px}
+.head,.packed .head{height:44px;padding-bottom:8px;gap:12px}
+h2,.packed h2{font-size:36px}
+.head p,.packed .head p{font-size:17px}
+svg,.loose svg{height:max(300px,calc(50vh - 82px))}
+text{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header>Every frame, the game moves 8 geese</header>
+
+<section class="loose"><div>
+<div class="head"><h2>8 trips</h2><p>geese scattered about</p></div>
+<svg viewBox="0 0 504 536" role="img" aria-label="Eight geese lie in eight different rows of memory. The route between them zigzags, and each fetched row brings only one goose into the cache.">
+<defs>
+<pattern id="pond" patternUnits="userSpaceOnUse" x="12" y="40" width="180" height="92">
+<path fill="#1a505a" d="M1.500 1.500h57v43h-57zM61.500 1.500h57v43h-57zM121.500 1.500h57v43h-57zM1.500 47.500h57v43h-57zM61.500 47.500h57v43h-57zM121.500 47.500h57v43h-57z"/>
+<path fill="none" stroke="#3a727b" stroke-width="2.500" stroke-linecap="round" d="M17 20q6.500-6 13 0t13 0M22 28q4-4 8 0t8 0M84 34V16M90 34V11M96 34V19M24 80V63M30 80V57M36 80V66M137 66q6.500-6 13 0t13 0M142 74q4-4 8 0t8 0"/>
+<path fill="#3a727b" d="M138 30q2-13 13-13t12 13zM78 76q1-11 9-11t8 11zM97 76q1-7 6-7t5 7z"/>
+</pattern>
+<pattern id="wet" patternUnits="userSpaceOnUse" x="12" y="40" width="60" height="46"><path fill="#2c7f86" d="M1.500 1.500h57v43h-57z"/></pattern>
+<path id="c" fill="#2c7f86" d="M-28.500-21.500h57v43h-57z"/>
+<g id="b">
+<path fill="#fff" d="M-22 1C-16 5-12 3-6 2C0 1 5 2 7-1C9-5 5-9 6-13C7-18 15-18 16-12C17-7 13-4 14 2C15 10 8 14-3 14C-14 14-20 9-22 1z"/>
+<path fill="#f4622d" d="M15.500-14.500L24-10.500L16-9z"/>
+<circle cx="11.500" cy="-12.500" r="1.500" fill="#0f343b"/>
+<path fill="none" stroke="#a9c3c4" stroke-width="2" stroke-linecap="round" d="M-12 7c4 3 10 3 14-1"/>
+</g>
+<g id="g"><use href="#c"/><use href="#b"/></g>
+<g id="b2"><use href="#b" x="42"/><use href="#b" x="102"/></g>
+<g id="b4"><use href="#b2"/><use href="#b2" x="120"/></g>
+<g id="flock"><use href="#b4"/><use href="#b4" x="240"/></g>
+<path id="t" fill="#d9430f" d="M-8 0h16l-8 10z"/>
+<g id="t2"><use href="#t" x="42"/><use href="#t" x="102"/></g>
+<g id="t4"><use href="#t2"/><use href="#t2" x="120"/></g>
+<rect id="f" class="frame" x="12" y="40" width="480" height="46" rx="3"/>
+<g id="card"><path fill="#123f47" d="M12 40h480v46H12z"/><path fill="url(#pond)" d="M12 40h480v46H12z"/><use href="#f"/></g>
+<g id="base">
+<rect x="9" y="37" width="486" height="52" rx="4" fill="#123f47"/>
+<rect x="9" y="129" width="486" height="374" rx="4" fill="#123f47"/>
+<path fill="url(#pond)" d="M12 132h480v368H12z"/>
+</g>
+</defs>
+<text x="12" y="17">in the cache: 1 goose, 7 cells of pond</text>
+<use href="#base"/>
+<use href="#c" x="102" y="201"/><use href="#c" x="402" y="339"/><use href="#c" x="342" y="155"/><use href="#c" x="42" y="385"/><use href="#c" x="222" y="293"/><use href="#c" x="162" y="477"/><use href="#c" x="462" y="247"/><use href="#c" x="462" y="431"/>
+<path class="route" d="M102 201L402 339L342 155L42 385L222 293L162 477L462 247V431"/>
+<use href="#b" x="102" y="201"/><use href="#b" x="402" y="339"/><use href="#b" x="342" y="155"/><use href="#b" x="42" y="385"/><use href="#b" x="222" y="293"/><use href="#b" x="162" y="477"/><use href="#b" x="462" y="247"/><use href="#b" x="462" y="431"/>
+<g>
+<g class="s" style="--i:0;--y:138px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="102" y="63"/></g><use class="m" href="#t" x="102" y="25"/></g>
+<g class="s" style="--i:1;--y:276px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="402" y="63"/></g><use class="m" href="#t" x="402" y="25"/></g>
+<g class="s" style="--i:2;--y:92px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="342" y="63"/></g><use class="m" href="#t" x="342" y="25"/></g>
+<g class="s" style="--i:3;--y:322px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="42" y="63"/></g><use class="m" href="#t" x="42" y="25"/></g>
+<g class="s" style="--i:4;--y:230px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="222" y="63"/></g><use class="m" href="#t" x="222" y="25"/></g>
+<g class="s" style="--i:5;--y:414px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="162" y="63"/></g><use class="m" href="#t" x="162" y="25"/></g>
+<g class="s" style="--i:6;--y:184px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="462" y="63"/></g><use class="m" href="#t" x="462" y="25"/></g>
+<g class="s" style="--i:7;--y:368px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><use href="#g" x="462" y="63"/></g><use class="m" href="#t" x="462" y="25"/></g>
+</g>
+<text x="12" y="527">memory, fetched one whole row at a time</text>
+</svg>
+</div></section>
+
+<section class="packed"><div>
+<div class="head"><h2>1 trip</h2><p>geese side by side</p></div>
+<svg viewBox="0 0 504 536" role="img" aria-label="The same eight geese fill one row of memory. A single fetch brings all of them into the cache, where they are used one after another.">
+<text x="12" y="17">in the cache: 8 geese, no pond</text>
+<use href="#base"/>
+<path fill="url(#wet)" d="M12 132h480v46H12z"/>
+<path class="route" d="M24 162H480"/>
+<use href="#flock" y="155"/>
+<use href="#t4" y="25"/><use href="#t4" x="240" y="25"/>
+<rect class="cover" x="12" y="23" width="480" height="13"/>
+<g style="--y:92px"><use class="src" href="#f"/><g class="fly"><use href="#card"/><path fill="url(#wet)" d="M14 42h476v42H14z"/><use href="#flock" y="63"/></g></g>
+<text x="12" y="527">memory, fetched one whole row at a time</text>
+</svg>
+</div></section>
+</body>
+</html>

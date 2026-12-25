@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seats on the 08:40 ferry</title>
+<style id="scene">
+:root{--fog:#cfe0e1;--ink:#14283c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fog)}
+main{position:relative;height:100vh;height:100svh;overflow:hidden}
+svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;
+  font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.a{--c:#e5452a;--d:-2.9s}
+.b{--c:#f0a40f;--d:-12.9s}
+.c{--c:#3a8bd6;--d:-7.9s}
+.tall{display:none}
+
+/* the object and its lock */
+.shackle{fill:none;stroke:#4d6679;stroke-width:52;animation:shackle 5s -2.9s ease-in-out infinite}
+.core{fill:#1f3b54}
+.hole{fill:var(--fog)}
+.k text{text-anchor:middle;fill:#f4f8f6}
+.n{font-size:136px;font-weight:700;opacity:0;animation:num 15s var(--d) linear infinite}
+.k .in{font-size:44px;font-weight:700;fill:var(--c)}
+.s1,.s2{font-size:30px}
+.k .s2{fill:#a9c3cb}
+
+/* the threads */
+.t path{fill:none;stroke:var(--c);stroke-width:18;stroke-linecap:round;
+  stroke-dasharray:3100px 3100px;--o:1660px;stroke-dashoffset:var(--o);
+  animation:reach 15s var(--d) ease-in-out infinite}
+.t.a path{stroke-dashoffset:0}
+.name{font-size:44px;font-weight:700;transform:translate(0,-30px)}
+.th,.st{font-size:29px}
+.th{transform:translate(0,54px)}
+.st{transform:translate(128px,54px)}
+.t .in{font-weight:700}
+.a .l{transform:translate(70px,240px)}
+.b .l{transform:translate(70px,480px)}
+.c .l{transform:translate(70px,720px)}
+
+.in{opacity:0;animation:in 15s var(--d) linear infinite}
+.out{animation:out 15s var(--d) linear infinite}
+.n.a,.in.a,.a .in{opacity:1}
+.a .out{opacity:0}
+
+@keyframes reach{0%,2%{stroke-dashoffset:var(--o)}10%,26%{stroke-dashoffset:0}31%,100%{stroke-dashoffset:var(--o)}}
+@keyframes shackle{0%,10%{transform:translateY(-44px)}16%,92%{transform:translateY(0)}98%,100%{transform:translateY(-44px)}}
+@keyframes num{0%,12.99%{opacity:0}13%,46.32%{opacity:1}46.33%,100%{opacity:0}}
+@keyframes in{0%,5.5%{opacity:0}6%,29.5%{opacity:1}30%,100%{opacity:0}}
+@keyframes out{0%,5%{opacity:1}5.5%,30%{opacity:0}30.5%,100%{opacity:1}}
+
+/* upright screens: lock above, threads rise from below */
+@media (max-aspect-ratio:1/1){
+  svg{width:min(328.2vw,160vh);height:min(205.13vw,100vh);
+    left:calc(50% - min(50vw,24.375vh));top:calc(50% - min(102.56vw,50vh))}
+  .wide{display:none}
+  .tall{display:inline}
+  .k{transform:translate(-413px,4px) scale(.64)}
+  .t path{stroke-width:12;stroke-dasharray:1700px 1700px;--o:1110px}
+  .name{font-size:18px;transform:none}
+  .th,.st{font-size:15px}
+  .th{transform:translate(0,23px)}
+  .st{transform:translate(0,43px)}
+  .a .l{transform:translate(40px,668px)}
+  .b .l{transform:translate(164px,668px)}
+  .c .l{transform:translate(288px,668px)}
+}
+@media (prefers-reduced-motion:reduce){
+  svg *{animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 1280 800" role="img" aria-label="Three threads want to change one seat count that sits inside a padlock. The thread of the quay desk is inside and wrapped around the number. The phone line and refunds threads wait outside until it leaves.">
+  <defs>
+    <path id="hole" d="M-284 -25L-246 -11A26 26 0 1 1 -246 11L-284 25Z"/>
+  </defs>
+
+  <g class="k">
+    <path class="shackle" d="M830 238V200a120 120 0 0 1 240 0V330"/>
+    <rect x="670" y="225" width="520" height="515" rx="62"/>
+    <circle class="core" cx="950" cy="480" r="175"/>
+    <use class="hole wide" href="#hole" transform="translate(950 480)"/>
+    <use class="hole tall" href="#hole" transform="translate(950 460) rotate(-90)"/>
+  </g>
+
+  <g class="t c">
+    <path class="wide" d="M-980 720H470C600 720 540 480 680 480H775a175 175 0 0 1 350 0a175 175 0 0 1 -350 0"/>
+    <path class="tall" d="M272 1200V600C272 530 195 555 195 490V423a112 112 0 0 1 0 -224a112 112 0 0 1 0 224"/>
+    <g class="l">
+      <text class="name">Refunds</text><text class="th">thread 3</text>
+      <text class="st out">waits</text><text class="st in">has the lock</text>
+    </g>
+  </g>
+  <g class="t b">
+    <path class="wide" d="M-980 480H775a175 175 0 0 1 350 0a175 175 0 0 1 -350 0"/>
+    <path class="tall" d="M148 1200V600C148 540 195 550 195 490V423a112 112 0 0 1 0 -224a112 112 0 0 1 0 224"/>
+    <g class="l">
+      <text class="name">Phone line</text><text class="th">thread 2</text>
+      <text class="st out">waits</text><text class="st in">has the lock</text>
+    </g>
+  </g>
+  <g class="t a">
+    <path class="wide" d="M-980 240H470C600 240 540 480 680 480H775a175 175 0 0 1 350 0a175 175 0 0 1 -350 0"/>
+    <path class="tall" d="M24 1200V600C24 520 195 560 195 490V423a112 112 0 0 1 0 -224a112 112 0 0 1 0 224"/>
+    <g class="l">
+      <text class="name">Quay desk</text><text class="th">thread 1</text>
+      <text class="st out">waits</text><text class="st in">has the lock</text>
+    </g>
+  </g>
+
+  <g class="k">
+    <text class="s2" x="950" y="276">08:40 ferry</text>
+    <text class="in a" x="950" y="376">42 − 1</text>
+    <text class="in b" x="950" y="376">41 − 2</text>
+    <text class="in c" x="950" y="376">39 + 3</text>
+    <text class="n a" x="950" y="540">41</text>
+    <text class="n b" x="950" y="540">39</text>
+    <text class="n c" x="950" y="540">42</text>
+    <text class="s1" x="950" y="622">seats left</text>
+  </g>
+</svg>
+</main>
+</body>
+</html>

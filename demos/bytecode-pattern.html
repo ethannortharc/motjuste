@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moss Mend, a spell in five bytes</title>
+<style id="scene">
+:root{--ink:#1e1b3a;--pit:#0f0d24;--stone:#6e66b8;--live:#ffc233;--berry:#d9305c;
+--s:92px;--t:max(170px,calc(50vh - 230px));
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 17px/1.4 "Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif;color:var(--ink);background:#8fbf6a}
+main{display:grid;grid-template-columns:31fr 35fr 34fr;min-height:max(100vh,760px);overflow:hidden}
+section{position:relative;min-width:0}
+ol,ul{list-style:none}
+h2{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+i{font-style:normal}
+
+/* the data */
+.file{background:#d8d3ee;z-index:2;padding:44px 48px 56px;display:flex;flex-direction:column}
+.file header{margin-bottom:30px}
+.back{height:36px;padding:7px 16px 0;margin:0 28px;background:#b3aadb;font:500 14px/1.4 var(--mono)}
+.back+.back{margin:0 14px;background:#c6bfe6}
+.sheet{flex:1;background:#fff;display:flex;flex-direction:column}
+.sheet h3{font:700 18px/1.3 var(--mono);padding:14px 20px}
+.sheet ol{flex:1;display:grid;grid-template-rows:repeat(4,1fr)}
+.sheet li{position:relative;z-index:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-top:2px solid #e3dff4}
+.sheet li::before{content:"";position:absolute;z-index:-1;inset:0 -78px 0 -12px;background:var(--live);opacity:0;
+clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%)}
+.sheet b{font:700 52px/1 var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.sheet b i{color:#5b4fc4}
+.sheet li:nth-child(4)::before{opacity:1}
+
+/* the machine */
+.vm{background:var(--ink);color:#eeebfc;z-index:1}
+.vm header,.world header{position:absolute;top:44px;left:48px;right:40px}
+.vm p{color:#b9b2ea}
+.wall{position:absolute;right:0;top:0;bottom:0;width:26px;background:repeating-linear-gradient(var(--stone) 0 34px,var(--ink) 34px 37px)}
+.stack{position:absolute;left:48px;top:var(--t);width:40%;border:4px solid var(--stone);border-top:0;display:flex;flex-direction:column-reverse}
+.stack p{position:absolute;top:calc(100% + 10px);left:0}
+.slot{height:var(--s);position:relative;overflow:hidden;border-top:2px dashed #453e7c}
+.slot b{position:absolute;inset:4px;display:grid;place-items:center;background:var(--live);color:var(--ink);font:700 50px/1 var(--mono)}
+.v30,.v12{opacity:0}
+.keys{position:absolute;left:48px;right:50px;bottom:56px}
+.keys ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.keys li{position:relative;height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#2f2a58}
+.keys li b{font:700 20px/1 var(--mono);color:#b9b2ea}
+.keys li::after{content:"";position:absolute;inset:0;border:4px solid var(--live);opacity:0}
+.keys li:nth-child(4)::after{opacity:1}
+
+/* the only two openings */
+.lane{position:absolute;left:calc(40% + 44px);right:-110px;height:60px;border:4px solid var(--stone);background:var(--pit);
+--x0:0px;--x1:calc(100% - 84px);--y0:0px;--y1:0px}
+.in{top:calc(var(--t) + var(--s)*1.5 - 30px)}
+.out{top:calc(var(--t) + var(--s)*2.5 - 30px)}
+.lane::before{content:"";position:absolute;top:calc(50% - 10px);width:16px;height:20px;background:var(--stone)}
+.in::before{left:14px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+.out::before{right:14px;clip-path:polygon(0 0,0 100%,100% 50%)}
+.lane b{position:absolute;left:0;top:0;width:84px;height:100%;display:grid;place-items:center;background:var(--live);color:var(--ink);font:700 28px/1 var(--mono)}
+.in b{opacity:0}
+.out b{left:58%}
+
+/* the game */
+.world{background:#8fbf6a}
+.world::before{content:"";position:absolute;inset:auto 0 0;height:130px;background:#6fa656}
+.stat{position:absolute;left:130px;right:30px;height:60px;display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600}
+.wis{top:calc(var(--t) + var(--s)*1.5 - 30px)}
+.hp{top:calc(var(--t) + var(--s)*2.5 - 30px)}
+.stat b{display:inline-grid;font:700 42px/1 var(--mono)}
+.stat b i{grid-area:1/1}
+.h35{opacity:0}
+.bar{position:absolute;left:130px;right:40px;top:calc(var(--t) + var(--s)*2.5 + 38px);height:22px;background:var(--ink);border:4px solid var(--ink)}
+.bar i{display:block;height:100%;background:var(--berry);transform-origin:0 0;transform:scaleX(.77)}
+.world svg{position:absolute;left:40px;right:40px;bottom:66px;width:calc(100% - 80px);max-height:235px}
+
+@media (max-width:1000px){
+:root{--s:46px;--t:58px}
+body{font-size:14px}
+main{grid-template-columns:none;grid-template-rows:auto 306px minmax(276px,1fr);min-height:100vh}
+h2{font-size:22px}
+header{display:flex;align-items:baseline;gap:10px}
+.file{padding:16px 20px 26px}
+.file header{margin-bottom:10px}
+.back{height:22px;padding:2px 10px 0;margin:0 16px;font-size:12px}
+.back+.back{margin:0 8px}
+.sheet h3{font-size:14px;padding:5px 10px}
+.sheet ol{grid-template:66px/1.7fr 1fr 1fr 1fr}
+.sheet li{flex-direction:column;justify-content:center;gap:6px;padding:0;border-top:0}
+.sheet li::before{inset:0 0 -38px;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),50% 100%,0 calc(100% - 14px))}
+.sheet b{font-size:30px}
+.vm header{top:20px;left:20px;right:20px}
+.wall{top:auto;left:0;width:auto;height:18px;background:repeating-linear-gradient(90deg,var(--stone) 0 34px,var(--ink) 34px 37px)}
+.stack{left:20px}
+.stack p{top:calc(100% + 4px)}
+.slot b{font-size:26px;inset:3px}
+.keys{left:calc(40% + 44px);right:20px;top:58px;bottom:auto;display:flex;flex-direction:column-reverse}
+.keys ul{grid-template-columns:1fr;gap:6px;margin:0 0 6px}
+.keys li{height:31px;padding:0 10px}
+.keys li b{font-size:15px}
+.keys li::after{border-width:3px}
+.lane{top:234px;bottom:-34px;right:auto;height:auto;width:66px;--x1:0px;--y1:calc(100% - 36px)}
+.in{left:20px}
+.out{left:calc(40% + 44px)}
+.lane::before{left:calc(50% - 9px);right:auto;width:18px;height:13px}
+.in::before{top:10px;clip-path:polygon(0 100%,100% 100%,50% 0)}
+.out::before{top:auto;bottom:10px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.lane b{width:100%;height:36px;font-size:21px}
+.out b{left:0;top:34%}
+.world::before{height:66px}
+.world header{top:auto;bottom:12px;left:20px;right:10px}
+.stat{top:42px;height:40px;gap:8px;font-size:15px}
+.wis{left:20px;right:auto}
+.hp,.bar{left:calc(40% + 44px);right:20px}
+.stat b{font-size:30px}
+.bar{top:84px;height:14px;border-width:3px}
+.world svg{bottom:42px;height:138px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.sheet li::before,.keys li::after,.slot b,.lane b,.stat i,.bar i,.bloom{animation:14s ease-in-out infinite}
+.sheet li:nth-child(1)::before,.keys li:nth-child(1)::after{animation-name:a1}
+.sheet li:nth-child(2)::before,.keys li:nth-child(3)::after{animation-name:a2}
+.sheet li:nth-child(3)::before,.keys li:nth-child(2)::after{animation-name:a3}
+.sheet li:nth-child(4)::before,.keys li:nth-child(4)::after{animation-name:a4}
+.slot .v30{animation-name:v30}.slot .v12{animation-name:v12}.slot .v42{animation-name:v42}
+.in b{animation-name:in}.out b{animation-name:out}
+.stat .h35{animation-name:h35}.stat .h77{animation-name:h77}
+.bar i{animation-name:bar}.bloom{animation-name:bloom}
+}
+@keyframes a1{0%,18%{opacity:1}20%,98%{opacity:0}100%{opacity:1}}
+@keyframes a2{0%,18%{opacity:0}20%,40%{opacity:1}42%,100%{opacity:0}}
+@keyframes a3{0%,40%{opacity:0}42%,58%{opacity:1}60%,100%{opacity:0}}
+@keyframes a4{0%,58%{opacity:0}60%,98%{opacity:1}100%{opacity:0}}
+@keyframes v30{0%,2%{opacity:1;transform:translateX(-110%)}6%,44%{opacity:1;transform:none}47%,100%{opacity:0;transform:none}}
+@keyframes v12{0%,29%{opacity:1;transform:translateX(110%)}33%,43%{opacity:1;transform:none}47%,100%{opacity:0;transform:translateY(60%)}}
+@keyframes v42{0%,47%{opacity:0;transform:scale(.8)}50%,60%{opacity:1;transform:none}64%,100%{opacity:1;transform:translateX(110%)}}
+@keyframes in{0%,20%{opacity:0;left:var(--x1);top:var(--y1)}22%{opacity:1;left:var(--x1);top:var(--y1)}30%{opacity:1;left:var(--x0);top:var(--y0)}32%,100%{opacity:0;left:var(--x0);top:var(--y0)}}
+@keyframes out{0%,61%{opacity:0;left:var(--x0);top:var(--y0)}63%{opacity:1;left:var(--x0);top:var(--y0)}73%{opacity:1;left:var(--x1);top:var(--y1)}75%,100%{opacity:0;left:var(--x1);top:var(--y1)}}
+@keyframes h35{0%,73%{opacity:1}74.5%,98.5%{opacity:0}100%{opacity:1}}
+@keyframes h77{0%,74.5%{opacity:0}76%,97%{opacity:1}98.5%,100%{opacity:0}}
+@keyframes bar{0%,73%{transform:scaleX(.35)}79%,97%{transform:scaleX(.77)}100%{transform:scaleX(.35)}}
+@keyframes bloom{0%,74%{transform:scale(0)}80%,97%{transform:scale(1)}100%{transform:scale(0)}}
+</style>
+</head>
+<body>
+<main>
+<section class="file">
+  <header><h2>Spell file</h2><p>data, edit any time</p></header>
+  <div class="back">warm_rain.spell</div>
+  <div class="back">frost_nip.spell</div>
+  <div class="sheet">
+    <h3>moss_mend.spell</h3>
+    <ol>
+      <li><b>01 <i>1E</i></b><span>push 30</span></li>
+      <li><b>03</b><span>wisdom</span></li>
+      <li><b>02</b><span>add</span></li>
+      <li><b>04</b><span>heal</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="vm">
+  <header><h2>Interpreter</h2><p>runs one instruction at a time</p></header>
+  <div class="wall"></div>
+  <div class="stack">
+    <div class="slot"><b class="v30">30</b><b class="v42">42</b></div>
+    <div class="slot"><b class="v12">12</b></div>
+    <div class="slot"></div>
+    <p>stack</p>
+  </div>
+  <div class="lane in"><b>12</b></div>
+  <div class="lane out"><b>+42</b></div>
+  <div class="keys">
+    <p>all it can do</p>
+    <ul>
+      <li><b>01</b>push</li>
+      <li><b>02</b>add</li>
+      <li><b>03</b>wisdom</li>
+      <li><b>04</b>heal</li>
+    </ul>
+  </div>
+</section>
+
+<section class="world">
+  <header><h2>Game</h2><p>compiled once, only two ways in</p></header>
+  <div class="stat wis">wisdom <b>12</b></div>
+  <div class="stat hp">health <b><i class="h35">35</i><i class="h77">77</i></b></div>
+  <div class="bar"><i></i></div>
+  <svg viewBox="0 0 380 250" role="img" aria-label="A mossy tortoise, flowers opening on its shell as it heals">
+    <defs>
+      <g id="f">
+        <path d="M0 6V-34" stroke="#2c5e4a" stroke-width="5"/>
+        <g fill="#d9305c"><circle cy="-53" r="9"/><circle cx="10" cy="-45" r="9"/><circle cx="6" cy="-34" r="9"/><circle cx="-6" cy="-34" r="9"/><circle cx="-10" cy="-45" r="9"/></g>
+        <circle cy="-42" r="6" fill="#ffc233"/>
+      </g>
+      <path id="p" d="M-26 0L-14-24H14L26 0L14 24H-14Z" fill="#3f7d5f"/>
+    </defs>
+    <g transform="translate(153 106)"><use href="#f" class="bloom"/></g>
+    <g transform="translate(212 97)"><use href="#f" class="bloom"/></g>
+    <g transform="translate(267 106)"><use href="#f" class="bloom"/></g>
+    <g fill="#f3e3a2">
+      <path d="M335 192L372 208L330 210Z"/>
+      <path d="M112 190h52v42a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8zM258 190h52l8 42a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/>
+      <path d="M50 97c30 0 42 20 44 44l22 40v26H92c-24 0-30-24-36-38-30 2-44-14-44-34 0-22 16-38 38-38z"/>
+    </g>
+    <circle cx="42" cy="126" r="6" fill="#1e1b3a"/>
+    <path d="M20 146q12 9 26 3" fill="none" stroke="#1e1b3a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M80 195C80 60 340 60 340 195Z" fill="#2c5e4a"/>
+    <use href="#p" x="210" y="142"/><use href="#p" x="150" y="160"/><use href="#p" x="270" y="160"/>
+    <rect x="72" y="184" width="276" height="22" rx="11" fill="#b7db7e"/>
+  </svg>
+</section>
+</main>
+</body>
+</html>

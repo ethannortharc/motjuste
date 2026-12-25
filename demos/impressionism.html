@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moored Boats, Six in the Morning</title>
+<style id="core">
+.impressionism{
+  --sun:#fff3d2;    /* brightest light, laid on last */
+  --peach:#ffc999;  /* warm light on water and sky */
+  --rose:#f0a085;   /* warm half-tone */
+  --sky:#b7cbe8;    /* cool daylight */
+  --water:#84b5c2;  /* river body colour */
+  --cobalt:#6489c0; /* cool half-tone */
+  --leaf:#9dbd74;   /* sunlit green */
+  --lilac:#bbb4e0;  /* pale shadow */
+  --shade:#8076bb;  /* deepest shadow: violet, never black */
+  --load:13;        /* brush width */
+  display:block;max-width:100%;height:auto;
+}
+/* one set of dabs, five unblended colours */
+.impressionism__dabs{fill:none;stroke-width:var(--load)}
+.impressionism__ground{fill:var(--ground,none)}
+.impressionism__a{stroke:var(--a)}
+.impressionism__b{stroke:var(--b)}
+.impressionism__c{stroke:var(--c)}
+.impressionism__d{stroke:var(--d)}
+.impressionism__e{stroke:var(--e)}
+/* palettes: put one on any <use> of the dabs */
+.impressionism__sky{--a:var(--sky);--b:#dcd6ec;--c:#f7d3bd;--d:#a3b6e0;--e:#fde6c4}
+.impressionism__glow{--a:var(--peach);--b:#ffe5ba;--c:#f9b998;--d:#f7cdbd;--e:var(--sun)}
+.impressionism__water{--a:var(--water);--b:var(--cobalt);--c:var(--lilac);--d:#f5c4a6;--e:var(--shade)}
+.impressionism__haze{--ground:#93a4c8;--a:#879bc4;--b:#7ea6a4;--c:#a7a6d3;--d:#6c80b5;--e:#d3bcc6}
+.impressionism__leaf{--ground:#86aa80;--a:var(--leaf);--b:#659a86;--c:#cbd388;--d:#7f86bd;--e:#f6dca0}
+.impressionism__shade{--ground:#7f80ba;--a:var(--shade);--b:#6b7fb8;--c:#5c66a8;--d:#a598d0;--e:var(--water)}
+/* strokes that follow a form, and strokes that break up its edge */
+.impressionism__line{fill:none;stroke-dasharray:46 7 28 10 60 6}
+.impressionism__fringe{stroke-width:26;stroke-dasharray:9 6 7 10}
+/* wobble of the hand, bristle marks, raking light on thick paint */
+.impressionism__paint{filter:url(#impressionism-paint)}
+</style>
+<style id="scene">
+body{margin:0}
+.board{position:relative;width:1280px;height:800px;overflow:hidden;background:#cfd3e4}
+.board svg{position:absolute;inset:0;max-width:none}
+.hull{fill:var(--h1)}
+.h1{stroke:var(--h1)}
+.h2{stroke:var(--h2)}
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="impressionism" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Early light on a river">
+<defs>
+<filter id="impressionism-paint" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1360" height="880" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="2" seed="7" result="hand"/>
+<feComposite in="SourceGraphic" in2="hand" operator="arithmetic" k1="0" k2="1" k3=".5" k4="-.12" result="tint"/>
+<feComposite in="tint" in2="SourceGraphic" operator="in" result="tinted"/>
+<feDisplacementMap in="tinted" in2="hand" scale="34" xChannelSelector="R" yChannelSelector="G" result="loose"/>
+<feTurbulence type="fractalNoise" baseFrequency=".03 .28" numOctaves="2" seed="3" result="bristle"/>
+<feDisplacementMap in="loose" in2="bristle" scale="15" xChannelSelector="R" yChannelSelector="B" result="paint"/>
+<feColorMatrix in="paint" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 .5 .2 0 0" result="lum"/>
+<feComposite in="lum" in2="bristle" operator="arithmetic" k1="0" k2=".75" k3=".3" k4="0"/>
+<feGaussianBlur stdDeviation=".7"/>
+<feDiffuseLighting surfaceScale="8" diffuseConstant=".65" lighting-color="#fff" result="relief"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+<feComposite in="paint" in2="relief" operator="arithmetic" k1="1.4" k2=".3" k3="0" k4="0"/>
+</filter>
+<g id="impressionism-dabs" class="impressionism__dabs">
+<path class="impressionism__a" d="M6 12q25-7 50 1M128 34q26 6 54-2M200 48q22-6 46 3M84 72q28-8 56 0M8 92q24 7 52-1M186 108q24-7 50 2M112 131q22 6 48-1M28 152q30-8 58 1M170 149q20 6 46 0M222 69q24-6 48 2"/>
+<path class="impressionism__b" d="M104 11q22 5 46-1M30 31q22-7 48 1M160 52q20-6 42 1M132 68q24 7 50 1M204 91q24-6 52 1M36 112q20-6 44 0M148 127q26-7 54 2M218 152q22 5 44-2M56 133q26-6 54 1"/>
+<path class="impressionism__c" d="M58 14q22-6 44 2M182 30q24-5 46 3M4 51q24-6 50 0M176 73q22-7 46 0M100 88q26 6 56 1M230 111q20-6 46 1M10 129q22 6 44 0M134 153q18-6 38 0"/>
+<path class="impressionism__d" d="M150 13q26-6 52 2M76 30q24 6 50 0M110 49q22-5 48 3M24 69q28-6 58 2M154 92q22 5 46-2M80 109q20-6 44 2M198 132q24-6 50 0"/>
+<path class="impressionism__e" d="M205 14q18 4 36-1M228 33q18-5 40 0M52 53q26-6 54-1M60 89q18-5 38 1M126 112q26-6 56-1M88 148q20 5 42 0"/>
+</g>
+<g id="impressionism-tile"><rect class="impressionism__ground" width="240" height="160"/><use href="#impressionism-dabs"/><use href="#impressionism-dabs" x="-240"/><use href="#impressionism-dabs" y="-160"/><use href="#impressionism-dabs" x="-240" y="-160"/></g>
+<pattern id="impressionism-sky" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-17) scale(1.3)"><use href="#impressionism-tile" class="impressionism__sky"/></pattern>
+<pattern id="impressionism-glow" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-8) scale(1.1)"><use href="#impressionism-tile" class="impressionism__glow"/></pattern>
+<pattern id="impressionism-haze" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-72) scale(.75)"><use href="#impressionism-tile" class="impressionism__haze"/></pattern>
+<pattern id="impressionism-water" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="scale(.7)"><use href="#impressionism-tile" class="impressionism__water"/></pattern>
+<pattern id="impressionism-near" href="#impressionism-water" patternTransform="rotate(-3) scale(1.55)"/>
+<linearGradient id="impressionism-air" x2="0" y2="1"><stop stop-color="#adbfe2"/><stop offset=".6" stop-color="#f3cdb9"/><stop offset="1" stop-color="#ffe2b4"/></linearGradient>
+<linearGradient id="impressionism-river" x2="0" y2="1"><stop stop-color="#ecd0c4"/><stop offset=".35" stop-color="#9dbccb"/><stop offset="1" stop-color="#6a86b8"/></linearGradient>
+<radialGradient id="impressionism-halo" gradientUnits="userSpaceOnUse" cx="400" cy="215" r="440"><stop offset=".2" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="impressionism-depth" gradientUnits="userSpaceOnUse" x1="0" y1="370" x2="0" y2="500"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="impressionism-warm" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1360" height="880"><path fill="url(#impressionism-halo)" d="M-40-40h1360v880H-40z"/></mask>
+<mask id="impressionism-close" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1360" height="880"><path fill="url(#impressionism-depth)" d="M-40-40h1360v880H-40z"/></mask>
+</defs>
+<g class="impressionism__paint">
+<path fill="url(#impressionism-air)" d="M-40-40h1360v320H-40z"/>
+<path fill="url(#impressionism-sky)" d="M-40-40h1360v320H-40z"/>
+<path fill="url(#impressionism-glow)" mask="url(#impressionism-warm)" d="M-40-40h1360v320H-40z"/>
+<circle cx="400" cy="198" r="24" fill="var(--sun)"/>
+<path fill="url(#impressionism-river)" d="M-40 272h1360v568H-40z"/>
+<path id="impressionism-trees" class="impressionism__fringe" fill="url(#impressionism-haze)" stroke="#8c9fc6" d="M-60 278V96q40-50 90-14q38-40 78 12q50-14 62 46q44-12 58 38q46-6 60 40q40-4 70 22L640 254q40-34 80-14q14-60 36-62q22 4 30 58q30-26 60-6q14-76 38-78q24 4 34 70q40-30 80-6q40-40 90-10q40-30 90 0q50-40 150-10V278Z"/>
+<use href="#impressionism-trees" transform="matrix(1 0 0 -.8 0 500)" opacity=".6"/>
+<path fill="url(#impressionism-water)" opacity=".8" d="M-40 284h1360v240H-40z"/>
+<path fill="url(#impressionism-near)" mask="url(#impressionism-close)" d="M-40 360h1360v480H-40z"/>
+<g fill="none">
+<path stroke="var(--rose)" stroke-width="13" d="M296 432q36-6 70 1M478 446q30 5 62-1M318 520q34-7 72 1M506 566q34-6 70 2M294 578q30 6 66 0M486 672q40-7 84 2M336 700q36 6 76 0"/>
+<path stroke="var(--peach)" stroke-width="9" d="M370 288h62M348 306q20-3 42 0M408 304h58M374 326q36-4 74 0M336 344h46M410 348q30 4 64 0M360 370h60M438 378h50"/>
+<path stroke="var(--peach)" stroke-width="17" d="M330 402q38-6 80 1M430 412q30 5 66-1M370 436q44-7 90 1M302 464q34 6 72-1M420 470q46-7 94 1M344 500q42 6 86-1M458 522q34-6 74 1M312 546q38-6 82 0M400 568q46 7 98-1M328 606q44-7 90 1M448 632q40 6 84-1M378 668q50-8 106 1M468 716q42 6 86-1M348 742q44-7 94 1M430 782q50-7 104 1"/>
+<path stroke="var(--sun)" stroke-width="12" d="M384 296h40M394 316h38M368 336h50M402 360h44M384 420q28-5 58 0M350 453q28 5 62-1M406 488q32-6 66 1M374 524q26 5 54-1M428 548q30-5 60 1M358 586q34-6 68 0M408 616q36 6 74-1M398 650q26-5 54 1M438 694q36-6 72 1M388 724q24 4 50-1"/>
+</g>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="impressionism" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Rowing boats moored at the bank, a woman waiting in the grass">
+<defs>
+<pattern id="leaf" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-62) scale(.95)"><use href="#impressionism-tile" class="impressionism__leaf"/></pattern>
+<pattern id="shade" width="240" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(4) scale(.95)"><use href="#impressionism-tile" class="impressionism__shade"/></pattern>
+<g id="boat">
+<path fill="url(#shade)" d="M20 80C120 130 300 134 396 100L378 168C300 198 130 190 46 142Z"/>
+<path class="h1" fill="none" stroke-width="11" d="M70 150q30-5 66 1M168 174q40 6 84-1M286 160q30-5 62 0M150 152q24 4 50 0"/>
+<path fill="#6a62a6" d="M0 30C90-5 280-10 400 22L412 50C300 92 110 88 0 30Z"/>
+<g class="impressionism__line" stroke-width="11">
+<path stroke="#d39c8c" d="M30 28C110 7 280 3 394 31"/>
+<path stroke="#8e86c6" d="M50 42C130 22 270 18 394 44"/>
+</g>
+<path fill="none" stroke="#f3c79c" stroke-width="20" d="M126 72L156 12M232 78L246 8M330 74L334 12"/>
+<path fill="none" stroke="#a48fc4" stroke-width="6" d="M140 74L170 14M246 80L260 10M344 74L348 14"/>
+<path class="hull" d="M0 30C110 88 300 92 412 50L394 106C300 142 120 138 24 86Z"/>
+<g class="impressionism__line" stroke-width="13">
+<path class="h2" d="M14 50C120 104 300 108 406 68"/>
+<path stroke="#6b70b6" stroke-dashoffset="30" d="M22 70C125 122 296 126 398 88"/>
+<path stroke="#8076bb" stroke-dashoffset="66" d="M34 90C130 134 290 138 392 104"/>
+<path stroke="#f8c49c" stroke-width="8" d="M0 30C90-5 280-10 400 22L412 50"/>
+<path stroke="#fff0cf" stroke-width="9" stroke-dashoffset="12" d="M0 30C110 88 300 92 412 50"/>
+</g>
+<path fill="none" stroke="#f6dba6" stroke-width="7" d="M84 52L366 14"/>
+</g>
+<g id="willow">
+<path class="impressionism__d" d="M0-40C10 60-10 160-50 250"/><path class="impressionism__b" d="M40-40C54 40 40 150-4 290"/><path class="impressionism__a" d="M86-40C96 70 80 180 40 330"/><path class="impressionism__d" d="M130-40C140 50 130 130 86 240"/><path class="impressionism__c" d="M170-40C186 80 170 200 128 370"/><path class="impressionism__b" d="M214-40C224 60 214 150 180 270"/>
+</g>
+</defs>
+<g class="impressionism__paint">
+<!-- rower in the middle distance -->
+<g style="--h1:#6f79b8;--h2:#a7a6d3"><use href="#boat" transform="translate(664 350) scale(-.3 .3)"/></g>
+<path fill="none" stroke="#5f63a6" stroke-width="15" d="M606 358l-5-30"/><circle cx="600" cy="317" r="8" fill="#e0a88c"/>
+<path fill="none" stroke="#f6dba6" stroke-width="5" d="M590 312h20M604 340l-56 36"/>
+<!-- green and violet reflections -->
+<g fill="none" stroke-width="12">
+<path stroke="#7fa98c" d="M900 318q40-5 76 1M1000 336q40 5 84-1M1100 322q40-6 90 0M930 358q30 5 70 0M1050 372q44-6 88 1M880 392q36-5 70 0M986 402q40 6 82-1"/>
+<path stroke="#7f86bd" d="M950 338q30 4 62 0M1080 350q40-6 90 1M900 374q40-6 80 1M1030 390q40 5 90-1M1100 412q30-5 70 0"/>
+</g>
+<path fill="url(#shade)" d="M890 840C960 740 1010 640 1070 560L1130 480 1160 520 1010 840Z"/>
+<!-- bank -->
+<path id="bank" class="impressionism__fringe" fill="url(#leaf)" stroke="#6a84a8" stroke-width="50" d="M960 850C1010 740 1050 650 1090 590C1120 540 1130 470 1180 440C1230 415 1290 405 1350 400V850Z"/>
+<path fill="url(#shade)" opacity=".85" d="M1080 716C1160 640 1250 664 1340 620V752C1240 738 1150 790 1040 800Z"/>
+<g fill="none" stroke-width="30" stroke-dasharray="7 12 8 17">
+<path stroke="#b7cc7c" d="M974 850C1024 740 1064 650 1104 590C1134 540 1144 474 1190 448C1240 424 1290 414 1350 408"/>
+<path stroke="#f6d794" stroke-dasharray="6 44 7 31" d="M990 850C1036 746 1076 656 1116 598C1146 550 1160 486 1204 460C1250 440 1290 428 1350 424"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="13">
+<path stroke="#ec6f55" stroke-dasharray="2 47 3 29 2 71" d="M1040 800C1100 700 1180 690 1300 660"/>
+<path stroke="#fff0dc" stroke-dasharray="2 39 1 63 2 27" d="M1070 790C1120 640 1200 640 1310 600"/>
+<path stroke="#f0a9b6" stroke-dasharray="2 58 2 34" d="M1100 800C1160 750 1240 770 1310 710"/>
+</g>
+<!-- figure -->
+<path fill="none" stroke="#7a70b8" stroke-width="14" d="M1184 582q40-6 86 2M1206 598q40 6 88-1M1232 614q36-5 76 0"/>
+<path fill="#e6def1" d="M1203 490C1190 528 1178 556 1172 576h88C1254 540 1240 512 1230 490Z"/>
+<path fill="none" stroke="#9a8fcf" stroke-width="10" d="M1229 498C1238 528 1246 550 1248 572M1214 506l-3 64"/>
+<path fill="none" stroke="#fff3d8" stroke-width="10" d="M1199 506C1190 534 1186 552 1181 570"/>
+<path fill="#6f92cc" d="M1200 496C1197 474 1202 460 1215 455C1229 458 1235 474 1232 496Z"/>
+<path fill="none" stroke="#c6d6ee" stroke-width="6" d="M1204 490C1202 476 1206 466 1212 461"/>
+<path fill="none" stroke="#e8b598" stroke-width="7" d="M1228 470C1240 482 1230 492 1214 495"/>
+<circle cx="1215" cy="443" r="11" fill="#dc9f88"/>
+<path fill="none" stroke="#f8da8e" stroke-width="9" d="M1192 437q22-10 46 0"/><path fill="none" stroke="#efc271" stroke-width="12" d="M1204 427h22"/>
+<!-- moored boats -->
+<path fill="none" stroke="#6a62a6" stroke-width="13" d="M1152 498l-6 88"/><path fill="none" stroke="#f0b48e" stroke-width="5" d="M1146 498l-6 86"/>
+<use href="#boat" transform="translate(1120 430) rotate(-5) scale(-.88 .88)" style="--h1:#dd7f68;--h2:#f8b48c"/>
+<use href="#boat" transform="translate(1066 508) rotate(-7) scale(-1.28 1.28)" style="--h1:#4a7cb6;--h2:#8fc6d2"/>
+<path fill="none" stroke="#fbe3b8" stroke-width="5" d="M1064 548q46 30 84-32M1118 458q14 40 32 50"/>
+<use href="#boat" transform="translate(296 612) rotate(-8) scale(-1.55 1.55)" style="--h1:#549a8c;--h2:#b3d6a4"/>
+<!-- light coming back over the reflections -->
+<g fill="none" stroke-width="13">
+<path stroke="#ffc999" d="M566 742q40-6 84 1M700 768q44 6 90-1M820 736q34-5 70 1M610 790q40-5 82 0M884 700q28 4 60-1M210 772q34-5 70 1M720 578q-30 5-64 0"/>
+<path stroke="#a9c6dc" d="M640 760q40 6 86-1M780 748q36-6 74 0M850 780q40-6 88 1M930 742q26 4 54 0M254 794q30 5 64 0"/>
+</g>
+<!-- willow, stirred by the breeze -->
+<path class="impressionism__fringe" fill="url(#leaf)" stroke="#6b9488" stroke-width="40" d="M810-50C860 24 930 6 980 40C1040 74 1100 34 1160 66C1220 96 1280 76 1350 100V-50Z"/>
+<g fill="none">
+<g class="impressionism__shade" stroke-width="38" stroke-dasharray="8 13 6 19"><use href="#willow" x="940" y="-24"/><use href="#willow" x="1126" y="-46"/></g>
+<g class="impressionism__leaf" stroke-width="34" stroke-dasharray="7 21 9 16"><use href="#willow" x="926" y="-34"/><use href="#willow" x="1112" y="-70"/></g>
+<g class="impressionism__leaf" stroke-width="12" stroke-dasharray="30 8 18 11 24 6"><use href="#willow" x="956" y="-10"/><use href="#willow" x="1140" y="-54"/></g>
+<path stroke="#fbe3a4" stroke-width="22" stroke-dasharray="7 38 6 57" d="M900-20C916 60 890 160 866 226M1000-20C1010 100 990 200 962 280M1110-20C1124 90 1110 190 1070 300M1240-20C1250 80 1240 170 1206 260"/>
+</g>
+</g>
+</svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelder Gothic, five spans</title>
+<style id="core">
+/* Stems keep their thickness while the letterforms stretch, as on a real wdth axis.
+   With a variable font, the same setting is: font-stretch: calc(var(--width) * 1%) */
+.width {
+  --width: 100;                      /* axis value, 50 to 200 */
+  --width-weight: 15;                /* stem thickness, % of cap height (9 to 20) */
+  --width-size: min(64px, 6.5vw);    /* cap height */
+  --width-ink: #14212c;              /* letters */
+  --width-deck: #4b7fa6;             /* deck and ruler ticks */
+  --_w: calc(var(--width) / 103.8 - .2216);
+  --_length: calc((519 * var(--_w) + 6 * var(--width-weight) + 25) * var(--width-size) / 100);
+  display: grid;
+  grid-template-columns: max-content auto;
+  justify-content: start;
+  column-gap: 16px;
+  color: var(--width-ink);
+}
+.width + .width { margin-top: calc(var(--width-size) * .3); }
+.width__word {
+  grid-area: 1 / 1;
+  display: block;
+  width: var(--_length);
+  height: var(--width-size);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--width-weight) * var(--width-size) / 100);
+  stroke-linecap: square;
+}
+/* --n: letter index, --x: where the letter starts on the stretching grid */
+.width__glyphs path {
+  vector-effect: non-scaling-stroke;
+  transform:
+    translate(calc(1px * ((var(--n) + .5) * var(--width-weight) + var(--n) * 5 + var(--x) * var(--_w))), calc(.5px * var(--width-weight)))
+    scale(var(--_w), calc(1 - var(--width-weight) / 100));
+}
+.width::after {
+  content: "";
+  grid-area: 2 / 1;
+  width: var(--_length);
+  height: calc(var(--width-size) * .25);
+  background:
+    linear-gradient(var(--width-deck) 0 0) 0 0 / 100% 36% no-repeat,
+    linear-gradient(var(--width-deck) 0 0) 100% 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--width-deck) 0 2px, #0000 2px calc(var(--width-size) * .5)),
+    repeating-linear-gradient(90deg, var(--width-deck) 0 1px, #0000 1px calc(var(--width-size) * .1)) 0 0 / 100% 66% no-repeat;
+}
+.width__label {
+  grid-area: 1 / 2 / span 2;
+  align-self: end;
+  margin: 0;
+  font: 14px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.width__defs { position: absolute; width: 0; height: 0; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --cap: min(6.25vw, 10vh);
+  --steel: #3b6686;
+  --signal: #c2381a;
+  margin: 0;
+  background: #e8eef1;
+  color: #14212c;
+  font: 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sheet {
+  display: grid;
+  grid-template: 1fr auto / calc(var(--cap) * 10) 1fr;
+  column-gap: 40px;
+  min-height: 100vh;
+  padding: 40px 56px 28px;
+}
+.intro, .weights { grid-area: 1 / 2; align-self: start; }
+h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+.intro p, .weights > p { margin: 0; color: var(--steel); }
+.weights { margin-top: calc(var(--cap) * 1.45); }
+.weights > p { margin-bottom: 14px; }
+.weights .width { --width-size: calc(var(--cap) * .5); }
+
+.stage {
+  grid-area: 1 / 1 / 2 / 3;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+.stage .width { --width-size: var(--cap); --drop: #b9c8d2; position: relative; column-gap: 24px; }
+/* hairline from the end of each deck down to its stop on the axis */
+.stage .width::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: calc(var(--_length) - 1px);
+  width: 1px;
+  height: 100vh;
+  background: var(--drop);
+}
+.width__label b { display: block; font-size: 24px; line-height: 1.1; }
+.width__label span { display: block; color: var(--steel); }
+.weights .width__label b { font-size: 14px; line-height: 1.35; }
+
+.axis { position: relative; grid-area: 2 / 1; height: 62px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.axis::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto 25%;
+  height: 18px;
+  background:
+    linear-gradient(#4b7fa6 0 0) 0 50% / 100% 4px no-repeat,
+    linear-gradient(#4b7fa6 0 0) 100% 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(90deg, #4b7fa6 0 2px, #0000 2px calc(100% / 6));
+}
+.axis legend { position: absolute; top: 6px; left: 0; padding: 0; color: var(--steel); }
+.axis label {
+  position: absolute;
+  top: 5px;
+  left: calc(var(--v) * .5%);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.axis input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 5px solid #4b7fa6;
+  border-radius: 50%;
+  background: #e8eef1;
+  cursor: pointer;
+}
+.axis label:hover input { border-color: #14212c; }
+.axis input:checked { border-color: var(--signal); background: var(--signal); box-shadow: 0 0 0 4px #e8eef1, 0 0 0 6px var(--signal); }
+.axis input:focus-visible { outline: 3px solid #14212c; outline-offset: 8px; }
+.axis label:has(:checked) { color: var(--signal); }
+.note { grid-area: 2 / 2; margin: 5px 0 0; color: var(--steel); }
+
+.sheet:has(#s50:checked) .stage .width:nth-of-type(1),
+.sheet:has(#s75:checked) .stage .width:nth-of-type(2),
+.sheet:has(#s100:checked) .stage .width:nth-of-type(3),
+.sheet:has(#s140:checked) .stage .width:nth-of-type(4),
+.sheet:has(#s200:checked) .stage .width:nth-of-type(5) { --width-deck: #d9482a; --drop: #d9482a; }
+.sheet:has(#s50:checked) .stage .width:nth-of-type(1) b,
+.sheet:has(#s75:checked) .stage .width:nth-of-type(2) b,
+.sheet:has(#s100:checked) .stage .width:nth-of-type(3) b,
+.sheet:has(#s140:checked) .stage .width:nth-of-type(4) b,
+.sheet:has(#s200:checked) .stage .width:nth-of-type(5) b { color: var(--signal); }
+
+@media (max-width: 900px) {
+  body { --cap: calc((100vw - 40px) / 10); }
+  .sheet { display: flex; flex-direction: column; padding: 22px 20px; }
+  .intro { align-self: auto; margin-bottom: 20px; }
+  h1 { font-size: 24px; }
+  .stage { overflow: visible; }
+  .stage .width::before { display: none; }
+  .sheet .width { grid-template-columns: max-content; row-gap: 0; }
+  .sheet .width + .width { margin-top: 14px; }
+  .width__label { grid-area: 1 / 1; margin-bottom: 6px; }
+  .width__word { grid-area: 2 / 1; }
+  .width::after { grid-area: 3 / 1; }
+  .width__label b, .width__label span { display: inline; font-size: 14px; }
+  .width__label span { margin-left: 6px; }
+  .axis { flex: none; width: 100%; margin-top: 6px; }
+  .note { margin: 2px 0 0; }
+  .weights { align-self: auto; display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px; }
+  .weights > p { flex: 0 0 100%; margin: 0; }
+  .weights .width { --width-size: calc(var(--cap) * .85); }
+  .sheet .weights .width + .width { margin: 0; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="intro">
+    <h1>Kelder Gothic</h1>
+    <p>One height, one weight, five spans.</p>
+  </header>
+
+  <section class="stage" aria-label="Five settings">
+<!-- use:start -->
+<svg class="width__defs" aria-hidden="true"><defs>
+  <g id="width-word" class="width__glyphs">
+    <path style="--n:0;--x:0" d="M0 48H50A40 20 0 0 0 90 28V20A40 20 0 0 0 50 0H0V100H54A42 21 0 0 0 96 79V69A42 21 0 0 0 54 48"/>
+    <path style="--n:1;--x:105" d="M0 100V0H54A42 22 0 0 1 96 22V32A42 22 0 0 1 54 54H0M54 54A42 16 0 0 1 96 70V100"/>
+    <path style="--n:2;--x:210" d="M0 0V100"/>
+    <path style="--n:3;--x:219" d="M0 0H46A54 32 0 0 1 100 32V68A54 32 0 0 1 46 100H0Z"/>
+    <path style="--n:4;--x:328" d="M100 26A50 26 0 0 0 0 26V72A50 28 0 0 0 100 72V58H76"/>
+    <path style="--n:5;--x:437" d="M82 0H0V100H82M0 49H74"/>
+  </g>
+</defs></svg>
+<div class="width" style="--width:50">
+  <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge"><use href="#width-word"/></svg>
+  <p class="width__label"><b>50</b> Ultra-condensed <span>250 units</span></p>
+</div>
+<div class="width" style="--width:75">
+  <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge"><use href="#width-word"/></svg>
+  <p class="width__label"><b>75</b> Condensed <span>375 units</span></p>
+</div>
+<div class="width" style="--width:100">
+  <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge"><use href="#width-word"/></svg>
+  <p class="width__label"><b>100</b> Normal <span>500 units</span></p>
+</div>
+<div class="width" style="--width:140">
+  <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge"><use href="#width-word"/></svg>
+  <p class="width__label"><b>140</b> In-between <span>700 units</span></p>
+</div>
+<div class="width" style="--width:200">
+  <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge"><use href="#width-word"/></svg>
+  <p class="width__label"><b>200</b> Ultra-expanded <span>1000 units</span></p>
+</div>
+<!-- use:end -->
+  </section>
+
+  <fieldset class="axis">
+    <legend>Axis</legend>
+    <label style="--v:50"><input type="radio" name="stop" id="s50">50</label>
+    <label style="--v:75"><input type="radio" name="stop" id="s75">75</label>
+    <label style="--v:100"><input type="radio" name="stop" id="s100">100</label>
+    <label style="--v:140"><input type="radio" name="stop" id="s140" checked>140</label>
+    <label style="--v:200"><input type="radio" name="stop" id="s200">200</label>
+  </fieldset>
+  <p class="note">Any value from 50 to 200 will set, not only the named stops.</p>
+
+  <section class="weights">
+    <p>Both at 100. The heavier one runs longer.</p>
+    <div class="width" style="--width:100;--width-weight:9">
+      <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge, regular"><use href="#width-word"/></svg>
+      <p class="width__label"><b>Regular</b> <span>464 units</span></p>
+    </div>
+    <div class="width" style="--width:100;--width-weight:20">
+      <svg class="width__word" viewBox="0 0 1 100" preserveAspectRatio="xMinYMin" role="img" aria-label="Bridge, bold"><use href="#width-word"/></svg>
+      <p class="width__label"><b>Bold</b> <span>530 units</span></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

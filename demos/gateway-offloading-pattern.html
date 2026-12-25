@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Ferries: one gate, three light boats</title>
+<style id="scene">
+:root{--ink:#0d3340;--fog:#cfe3e6;--sun:#ffc935;--red:#cf3a1d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fog)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.d{display:block;width:100%;height:100vh;min-height:560px}
+.m{display:none}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.c{text-anchor:middle}
+.on text{fill:#e4f1f2}
+.on .y{fill:var(--sun)}
+.slab{fill:var(--ink)}
+.lane{fill:var(--fog)}
+.way{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.m .way{stroke-width:3}
+.tool{fill:var(--sun)}
+.ico{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.gone{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:5 4.5}
+.hull{fill:#fff}
+.sea{fill:none;stroke:#4f929f;stroke-width:4;stroke-linecap:round}
+.phone{fill:#fff;stroke:var(--ink);stroke-width:4}
+
+/* resting state: one sealed, one checked, one on its way to a boat */
+.p{transform:translate(var(--x),var(--y))}
+.seal{opacity:var(--s)}
+.tick{opacity:var(--t)}
+
+@media (prefers-reduced-motion:no-preference){
+  .p,.seal,.tick{animation:14s ease-in-out var(--w) infinite}
+  .d .p{animation-name:across}
+  .m .p{animation-name:down}
+  .seal{animation-name:unseal}
+  .tick{animation-name:stamp}
+}
+@keyframes across{
+  0%{transform:translate(95px,400px)}
+  12%,17%{transform:translate(340px,400px)}
+  25%,30%{transform:translate(474px,400px)}
+  38%,43%{transform:translate(608px,400px)}
+  51%{transform:translate(742px,400px)}
+  56%{transform:translate(742px,400px);animation-timing-function:ease-in}
+  64%{transform:translate(850px,400px);animation-timing-function:linear}
+  74%{transform:translate(920px,var(--e));animation-timing-function:ease-out}
+  80%,100%{transform:translate(1012px,var(--e))}
+}
+@keyframes down{
+  0%{transform:translate(70px,83px)}
+  12%,17%{transform:translate(70px,282px)}
+  25%,30%{transform:translate(70px,346px)}
+  38%,43%{transform:translate(70px,410px)}
+  51%{transform:translate(70px,474px)}
+  56%{transform:translate(70px,474px);animation-timing-function:ease-in}
+  64%{transform:translate(70px,620px);animation-timing-function:linear}
+  74%{transform:translate(var(--e),648px);animation-timing-function:ease-out}
+  80%,100%{transform:translate(var(--e),694px)}
+}
+@keyframes unseal{0%,13%{opacity:1}17%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes stamp{0%,26%{opacity:0}29%,99.9%{opacity:1}100%{opacity:0}}
+
+@media (max-width:900px){
+  .d{display:none}
+  .m{display:block;width:min(100%,max(390px,48.7vh));height:auto;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="lock"><rect x="-15" y="-4" width="30" height="22" rx="3"/><path d="M-9-4v-7a9 9 0 0 1 18 0v7"/></g>
+    <g id="key"><circle cx="-11" r="10"/><path d="M-1 0H23M14 0v9M22 0v8"/></g>
+    <g id="dial"><path d="M-21 11a21 21 0 0 1 42 0M0 11L10-3"/></g>
+    <g id="log"><path d="M-17-12H17M-17 0H17M-17 12H5"/></g>
+    <g id="kit">
+      <circle r="20"/><circle cx="52" r="20"/><circle cx="104" r="20"/><circle cx="156" r="20"/>
+      <g stroke-dasharray="none" opacity=".5" stroke-width="3.6">
+        <use href="#lock" transform="scale(.55)"/>
+        <use href="#key" transform="translate(52)scale(.55)"/>
+        <use href="#dial" transform="translate(104)scale(.55)"/>
+        <use href="#log" transform="translate(156)scale(.55)"/>
+      </g>
+    </g>
+    <g id="boat">
+      <path class="hull" d="M960-90H1240L1212 80H988Z"/>
+      <path class="sea" d="M960 85q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/>
+      <use href="#kit" class="gone" x="1022" y="32"/>
+    </g>
+    <g id="skiff">
+      <path class="hull" d="M-57 0H57L49 84H-49Z"/>
+      <path class="sea" style="stroke-width:3" d="M-57 88q9.500-7 19 0t19 0 19 0 19 0 19 0 19 0"/>
+      <use href="#kit" class="gone" transform="translate(-35.900 56)scale(.46)"/>
+    </g>
+    <g id="open"><rect x="-28" y="-22" width="56" height="44" rx="3" fill="#fff" stroke="#0d3340" stroke-width="3"/><path d="M-17-9H17M-17 1H8M-17 11H0" stroke="#0d3340" stroke-width="3"/></g>
+    <g id="ok"><circle cx="19" cy="13" r="12" fill="#ffc935" stroke="#0d3340" stroke-width="2.500"/><path d="M13 13l5 5 8-9" fill="none" stroke="#0d3340" stroke-width="3"/></g>
+    <g id="shut"><rect x="-29.500" y="-23.500" width="59" height="47" rx="4" fill="#cf3a1d"/><use href="#lock" transform="scale(.8)" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g id="ferry"><path d="M-30 0H30L20 22H-20Z" fill="#0d3340"/><path d="M-14-4V-18H12V-4Z" fill="#ffc935"/></g>
+  </defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="Sealed requests from passengers' phones pass through one gate that decrypts, checks sign-in, limits and logs. Three ferry services behind it have empty sockets where those checks used to be.">
+  <text class="b" x="40" y="62" font-size="24">Skerry Ferries</text>
+  <text class="b" x="960" y="62" font-size="22">No checks left in here</text>
+
+  <rect class="slab" x="270" y="90" width="542" height="620"/>
+  <rect class="lane" x="268" y="362" width="546" height="76"/>
+  <path class="way" d="M95 400H990M850 400L920 180H990M850 400L920 620H990"/>
+
+  <g class="tool">
+    <path d="M335 320h10v52h-10zM469 320h10v52h-10zM603 320h10v52h-10zM737 320h10v52h-10z"/>
+    <circle cx="340" cy="285" r="47"/><circle cx="474" cy="285" r="47"/><circle cx="608" cy="285" r="47"/><circle cx="742" cy="285" r="47"/>
+  </g>
+  <g class="ico">
+    <use href="#lock" transform="translate(340 285)scale(1.25)"/>
+    <use href="#key" transform="translate(472 283)scale(1.25)"/>
+    <use href="#dial" transform="translate(608 283)scale(1.25)"/>
+    <use href="#log" transform="translate(742 285)scale(1.25)"/>
+  </g>
+  <g class="on">
+    <text class="b" x="294" y="160" font-size="54">Gateway</text>
+    <text x="296" y="208" font-size="21">shared checks, done once</text>
+    <g class="c b" font-size="24">
+      <text x="340" y="484">TLS</text><text x="474" y="484">Sign-in</text><text x="608" y="484">Rate limit</text><text x="742" y="484">Log</text>
+    </g>
+    <g class="c" font-size="18">
+      <text x="340" y="516">opens the seal</text><text x="474" y="516">checks token</text><text x="608" y="516">60 a minute</text><text x="742" y="516">every call</text>
+    </g>
+    <path d="M296 566H786" stroke="#4f929f" stroke-width="2"/>
+    <text class="b y" x="296" y="616" font-size="26">Certificate renewed today</text>
+    <text x="296" y="656" font-size="21">1 place changed, 0 services redeployed</text>
+  </g>
+
+  <g class="p" style="--w:-.85s;--e:400px;--x:210px;--y:400px;--s:1;--t:0"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g>
+  <g class="p" style="--w:-5.52s;--e:620px;--x:541px;--y:400px;--s:0;--t:1"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g>
+  <g class="p" style="--w:-10.18s;--e:180px;--x:885px;--y:290px;--s:0;--t:1"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g>
+
+  <rect class="phone" x="40" y="285" width="110" height="230" rx="16"/>
+  <use href="#ferry" x="95" y="368"/>
+  <path class="sea" d="M61 396q8.500-8 17 0t17 0 17 0 17 0"/>
+  <rect x="58" y="446" width="74" height="38" rx="4" fill="#cf3a1d"/>
+  <text class="c b" x="95" y="472" font-size="19" style="fill:#fff">Book</text>
+  <text class="c" x="95" y="548" font-size="20">passengers</text>
+  <text class="c" x="210" y="352" font-size="20">sealed</text>
+
+  <use href="#boat" y="180"/><use href="#boat" y="400"/><use href="#boat" y="620"/>
+  <g class="b" font-size="32">
+    <text x="1002" y="134">Sailings</text><text x="1002" y="354">Tickets</text><text x="1002" y="574">Cargo</text>
+  </g>
+  <g font-size="19">
+    <text x="1002" y="170">lists departures</text><text x="1002" y="390">sells seats</text><text x="1002" y="610">books freight</text>
+  </g>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="Sealed requests pass down through one gate with four checks, then on to three ferry services that have none.">
+  <text class="b" x="20" y="34" font-size="19">Skerry Ferries</text>
+  <rect class="slab" x="16" y="168" width="358" height="434"/>
+  <rect class="lane" x="44" y="166" width="52" height="438"/>
+  <path class="way" d="M70 83V680M70 620L195 648V680M70 620L320 648V680"/>
+
+  <g class="tool">
+    <path d="M90 279h40v6h-40zM90 343h40v6h-40zM90 407h40v6h-40zM90 471h40v6h-40z"/>
+    <circle cx="146" cy="282" r="26"/><circle cx="146" cy="346" r="26"/><circle cx="146" cy="410" r="26"/><circle cx="146" cy="474" r="26"/>
+  </g>
+  <g class="ico">
+    <use href="#lock" transform="translate(146 282)scale(.7)"/>
+    <use href="#key" transform="translate(145 345)scale(.7)"/>
+    <use href="#dial" transform="translate(146 409)scale(.7)"/>
+    <use href="#log" transform="translate(146 474)scale(.7)"/>
+  </g>
+  <g class="on">
+    <text class="b" x="118" y="207" font-size="32">Gateway</text>
+    <text x="120" y="239" font-size="16">shared checks, done once</text>
+    <g class="b" font-size="19">
+      <text x="186" y="277">TLS</text><text x="186" y="341">Sign-in</text><text x="186" y="405">Rate limit</text><text x="186" y="469">Log</text>
+    </g>
+    <g font-size="15">
+      <text x="186" y="303">opens the seal</text><text x="186" y="367">checks token</text><text x="186" y="431">60 a minute</text><text x="186" y="495">every call</text>
+    </g>
+    <path d="M120 514H354" stroke="#4f929f" stroke-width="1.500"/>
+    <text class="b y" x="120" y="538" font-size="17">Certificate renewed today</text>
+    <text x="120" y="564" font-size="15">1 place changed,</text>
+    <text x="120" y="588" font-size="15">0 services redeployed</text>
+  </g>
+
+  <g class="p" style="--w:-.85s;--e:195px;--x:70px;--y:142px;--s:1;--t:0"><g transform="scale(.7)"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g></g>
+  <g class="p" style="--w:-5.52s;--e:70px;--x:70px;--y:378px;--s:0;--t:1"><g transform="scale(.7)"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g></g>
+  <g class="p" style="--w:-10.18s;--e:320px;--x:195px;--y:634px;--s:0;--t:1"><g transform="scale(.7)"><use href="#open"/><use class="tick" href="#ok"/><use class="seal" href="#shut"/></g></g>
+
+  <rect class="phone" x="47" y="48" width="46" height="70" rx="8" style="stroke-width:3"/>
+  <use href="#ferry" transform="translate(70 80)scale(.5)"/>
+  <rect x="56" y="99" width="28" height="9" rx="2" fill="#cf3a1d"/>
+  <text x="108" y="88" font-size="16">passengers</text>
+  <text x="108" y="148" font-size="16">sealed</text>
+
+  <use href="#skiff" x="70" y="664"/><use href="#skiff" x="195" y="664"/><use href="#skiff" x="320" y="664"/>
+  <g class="b c" font-size="18">
+    <text x="70" y="694">Sailings</text><text x="195" y="694">Tickets</text><text x="320" y="694">Cargo</text>
+  </g>
+  <text class="b c" x="195" y="783" font-size="16">No checks left in here</text>
+</svg>
+</body>
+</html>

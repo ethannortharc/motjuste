@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which valve stops the leak?</title>
+<style id="scene">
+:root{--sheet:#d9ebe5;--ink:#0d3940;--soft:#3b636a;--line:#7ba2a4;--hot:#d2381d;--deep:#0b3036}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Gill Sans","Gill Sans MT",Carlito,Calibri,"Trebuchet MS",sans-serif;color:var(--ink);background:var(--sheet)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,31.25%);height:100vh;height:100dvh;min-height:620px}
+.ask{display:flex;flex-direction:column;padding:38px 48px 30px;min-width:0;min-height:0}
+.tag{font-size:19px;font-weight:600;color:var(--soft)}
+h1{font-size:clamp(30px,3.3vw,58px);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:4px 0 18px}
+h1 span{display:block}
+svg.g{flex:1;min-height:0;width:100%;display:block}
+.defs{position:absolute;width:0;height:0}
+.s{display:none!important}
+
+/* graph */
+.off path{fill:none;stroke:var(--line);stroke-width:2.5;marker-end:url(#t)}
+.on path{fill:none;stroke:var(--hot);stroke-width:7;marker-end:url(#h)}
+.n{fill:var(--sheet);stroke:var(--line);stroke-width:2.5}
+.k{fill:var(--hot)}
+text{fill:var(--soft);font-size:20px}
+.c{text-anchor:middle;font-size:23px}
+.w{fill:#fff;font-weight:700;font-size:29px}
+.b{fill:var(--ink);font-weight:700;font-size:29px}
+.r{fill:var(--ink);font-weight:600;font-size:21px}
+.i{fill:#fff;font-weight:700;font-size:19px;text-anchor:middle}
+.dot path{fill:none;stroke:var(--ink);stroke-width:19;stroke-linecap:round;stroke-dasharray:.1 300;opacity:0;animation:go 9s linear infinite}
+.dot path:nth-child(2),li:nth-child(2){animation-delay:-6s!important}
+.dot path:nth-child(3),li:nth-child(3){animation-delay:-3s!important}
+@keyframes go{0%{stroke-dashoffset:0;opacity:0}3%{stroke-dashoffset:0;opacity:1}26%{stroke-dashoffset:-100;opacity:1}30%,100%{stroke-dashoffset:-100;opacity:0}}
+
+/* model */
+.out{position:relative;background:var(--deep);color:#fff;padding:38px 32px 40px 60px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.out::before{content:"";position:absolute;left:-1px;top:50%;width:32px;height:84px;margin-top:-42px;background:var(--sheet);clip-path:polygon(0 0,100% 50%,0 100%)}
+.out .tag{color:#a5c6c6}
+ol{list-style:none;counter-reset:n;display:grid;gap:22px}
+li{counter-increment:n;display:grid;grid-template-columns:32px 1fr;gap:14px;font-size:23px;line-height:1.25;animation:lit 9s linear infinite}
+li::before{content:counter(n);width:32px;height:32px;border-radius:50%;background:var(--hot);color:#fff;font-weight:700;font-size:19px;line-height:32px;text-align:center}
+@keyframes lit{0%,28%{color:#fff}36%,94%{color:#9dbfc0}100%{color:#fff}}
+.ans{font-size:clamp(46px,4.7vw,80px);line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.ans span,.ans em{display:block}
+.ans em{font-style:normal;color:#ff9d82}
+.ans small{display:block;font-size:26px;line-height:1.25;letter-spacing:0;font-weight:600;margin-top:12px}
+
+@media(max-width:820px){
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:760px}
+.ask{padding:16px 16px 12px}
+.tag{font-size:15px}
+h1{font-size:23px;margin:2px 0 10px}
+.l{display:none!important}
+.s{display:block!important}
+.off path{stroke-width:1.7}
+.on path{stroke-width:4.6}
+.n{stroke-width:1.7}
+text{font-size:14px}
+.c{font-size:15px}
+.w,.b{font-size:18px}
+.r{font-size:14.5px}
+.i{font-size:14px}
+.dot path{stroke-width:13}
+.out{padding:20px 20px 16px;gap:9px}
+.out::before{left:50%;top:-1px;width:52px;height:18px;margin:0 0 0 -26px;clip-path:polygon(0 0,100% 0,50% 100%)}
+ol{gap:6px}
+li{font-size:16px;grid-template-columns:22px 1fr;gap:10px;line-height:22px}
+li::before{width:22px;height:22px;line-height:22px;font-size:14px}
+.ans{font-size:34px}
+.ans span,.ans em{display:inline}
+.ans small{font-size:18px;margin-top:2px}
+}
+@media(prefers-reduced-motion:reduce){
+.dot path,li{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7ba2a4"/></marker>
+<marker id="h" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="2.4" markerHeight="2.7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d2381d"/></marker>
+<path id="v" d="M-60-36L60 36V-36L-60 36z" stroke-linejoin="round"/>
+</defs></svg>
+<main>
+<section class="ask">
+<p class="tag">Prompt</p>
+<h1><span>Water is pouring into the bakery.</span> <span>Which valve do we close?</span></h1>
+
+<svg class="g l" viewBox="0 0 784 560" role="img" aria-label="Water network as a graph. Bakery is fed by pipe 7, pipe 7 is shut by valve 12, pipe 7 feeds the clinic. School, pipe 3, valve 9 and reservoir lie off the path.">
+<g class="off"><path d="M159 101L272 87"/><path d="M383 72L520 52"/><path d="M611 174L385 98"/><path d="M611 226L455 277"/></g>
+<g class="on"><path d="M160 334L300 313"/><path d="M450 314L600 347"/><path d="M403 366L423 440"/></g>
+<g class="dot"><path pathLength="100" d="M160 334L300 313"/><path pathLength="100" d="M450 314L600 347"/><path pathLength="100" d="M403 366L423 440"/></g>
+<rect class="n" x="25" y="74" width="130" height="72"/><text class="c" x="90" y="118">School</text>
+<circle class="n" cx="330" cy="80" r="50"/><text class="c" x="330" y="88">Pipe 3</text>
+<use class="n" href="#v" transform="translate(570 45) scale(.7)"/><text class="c" x="570" y="100">Valve 9</text>
+<rect class="n" x="615" y="164" width="150" height="72"/><text class="c" x="690" y="208">Reservoir</text>
+<rect class="k" x="12" y="301" width="146" height="88"/><text class="c w" x="85" y="355">Bakery</text>
+<circle class="k" cx="385" cy="300" r="66"/><text class="c w" x="385" y="310">Pipe 7</text>
+<use class="k" href="#v" x="680" y="365"/><text class="c b" x="680" y="435">Valve 12</text>
+<rect class="k" x="370" y="460" width="140" height="80"/><text class="c w" x="440" y="510">Clinic</text>
+<text x="186" y="80">fed by</text><text x="418" y="44">shut by</text><text x="438" y="151">fills</text><text x="486" y="242">fills</text>
+<circle class="k" cx="197" cy="292" r="15"/><text class="i" x="197" y="298.500">1</text><text class="r" x="219" y="299">fed by</text>
+<circle class="k" cx="505" cy="296" r="15"/><text class="i" x="505" y="302.500">2</text><text class="r" x="527" y="303">shut by</text>
+<circle class="k" cx="448" cy="408" r="15"/><text class="i" x="448" y="414.500">3</text><text class="r" x="470" y="415">feeds</text>
+</svg>
+
+<svg class="g s" viewBox="0 0 358 414" role="img" aria-label="Water network as a graph. Bakery is fed by pipe 7, pipe 7 is shut by valve 12, pipe 7 feeds the clinic.">
+<g class="off"><path d="M95 35L152 41"/><path d="M225 42L278 38"/><path d="M270 110L219 69"/><path d="M258 160L205 191"/></g>
+<g class="on"><path d="M83 300L127 254"/><path d="M201 234L256 262"/><path d="M171 255L184 345"/></g>
+<g class="dot"><path pathLength="100" d="M83 300L127 254"/><path pathLength="100" d="M201 234L256 262"/><path pathLength="100" d="M171 255L184 345"/></g>
+<rect class="n" x="8" y="10" width="84" height="40"/><text class="c" x="50" y="35">School</text>
+<circle class="n" cx="190" cy="45" r="32"/><text class="c" x="190" y="50">Pipe 3</text>
+<use class="n" href="#v" transform="translate(310 35) scale(.46)"/><text class="c" x="310" y="72">Valve 9</text>
+<rect class="n" x="248" y="114" width="104" height="42"/><text class="c" x="300" y="140">Reservoir</text>
+<rect class="k" x="6" y="303" width="98" height="54"/><text class="c w" x="55" y="336">Bakery</text>
+<circle class="k" cx="165" cy="215" r="40"/><text class="c w" x="165" y="221">Pipe 7</text>
+<use class="k" href="#v" transform="translate(308 290) scale(.6)"/><text class="c b" x="308" y="334">Valve 12</text>
+<rect class="k" x="143" y="360" width="94" height="50"/><text class="c w" x="190" y="391">Clinic</text>
+<text x="104" y="27">fed by</text><text x="230" y="29">shut by</text><text x="210" y="106">fills</text><text x="242" y="190">fills</text>
+<circle class="k" cx="46" cy="262" r="11"/><text class="i" x="46" y="267">1</text><text class="r" x="62" y="267">fed by</text>
+<circle class="k" cx="232" cy="225" r="11"/><text class="i" x="232" y="230">2</text><text class="r" x="248" y="230">shut by</text>
+<circle class="k" cx="205" cy="322" r="11"/><text class="i" x="205" y="327">3</text><text class="r" x="221" y="327">feeds</text>
+</svg>
+</section>
+
+<section class="out">
+<p class="tag">Model</p>
+<ol><li>The bakery is fed by pipe 7</li><li>Pipe 7 is shut by valve 12</li><li>Pipe 7 also feeds the clinic</li></ol>
+<p class="ans"><span>Close</span> <em>valve 12.</em><small>Warn the clinic first.</small></p>
+</section>
+</main>
+</body>
+</html>

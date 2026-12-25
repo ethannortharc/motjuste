@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One tide clock for the whole ferry</title>
+<style id="scene">
+:root{--sea:#17494d;--slip:#245c60;--cream:#f5ecd9;--hole:#ddcfb2;--edge:#b9a57f;--ink:#12282b;--sun:#ffc83d;--coral:#f58a68}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+.view{display:block;width:100%;height:100vh;height:100dvh}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+@media (max-width:860px) and (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{font-family:"Gill Sans","Gill Sans Nova","Avenir Next","Trebuchet MS",sans-serif;fill:var(--ink)}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.b{font-weight:700}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.l,.l text{fill:var(--cream)}
+.y{fill:var(--sun)}
+.wide text{font-size:22px}
+.wide .s{font-size:20px}
+.wide .n{font-size:27px}
+.wide .h{font-size:36px}
+.tall text{font-size:14px}
+.tall .k{font-size:15px}
+.tall .n{font-size:18px}
+.tall .h{font-size:25px}
+.body{fill:var(--cream)}
+.trim{fill:var(--edge)}
+.slip{fill:var(--slip)}
+.hole{fill:var(--hole);stroke:var(--edge);stroke-width:2}
+.hole.t{fill:var(--sun);stroke:var(--ink);stroke-width:4}
+.hole.f{fill:var(--coral)}
+.ic{fill:var(--cream);stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.no{fill:none}
+.ink{fill:var(--ink)}
+.co{fill:var(--coral)}
+.arrow{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rope{fill:none;stroke:var(--cream);stroke-opacity:.5;stroke-width:3;stroke-dasharray:3 8}
+.lit{fill:none;stroke:var(--sun);stroke-width:8;stroke-dasharray:1 2;animation:lit 12s linear infinite}
+.lit.f{stroke:var(--coral)}
+.tall .lit{stroke-width:6}
+.plug{fill:var(--sun);stroke:var(--ink);stroke-width:3}
+.plug.f{fill:var(--coral)}
+.tag{animation:ask 12s ease-in-out infinite}
+.tag rect{fill:var(--sun);stroke:var(--ink);stroke-width:3}
+.tag.f rect{fill:var(--coral)}
+.d2{animation-delay:-4s}
+.d3{animation-delay:-8s}
+.hand{stroke:#d1432b;stroke-width:8;stroke-linecap:round;transform-origin:0 0;transform:rotate(38deg);animation:turn 48s linear infinite}
+@keyframes ask{
+0%{transform:translate(var(--x),var(--y));opacity:0}
+3%{transform:translate(var(--x),var(--y));opacity:1}
+18%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1));opacity:1}
+21%,100%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1));opacity:0}}
+@keyframes lit{
+0%,20%{stroke-dashoffset:1;opacity:1}
+30%,94%{stroke-dashoffset:0;opacity:1}
+100%{stroke-dashoffset:0;opacity:0}}
+@keyframes turn{to{transform:rotate(398deg)}}
+@media (prefers-reduced-motion:reduce){.tag,.lit,.hand{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="clock"><circle r="88" class="ic" style="stroke-width:7"/><path d="M-81 12q13.500-14 27 0t27 0t27 0t27 0t27 0t27 0A82 82 0 0 1-81 12z" fill="#3f8f92"/><circle r="70" class="no" stroke="#12282b" stroke-width="12" pathLength="12" stroke-dasharray=".1 .9" stroke-dashoffset=".05"/></g>
+<g id="mail" class="ic"><path d="M-36-24h72v48h-72z"/><path class="no" d="M-36-22L0 8 36-22"/></g>
+<g id="log" class="ic"><rect x="-28" y="-34" width="56" height="68" rx="4"/><path class="no" d="M-15-34v68M-3-14h18M-3 0h18"/></g>
+<g id="sky" class="ic"><circle class="co" cx="14" cy="-14" r="17"/><path d="M-24 28a14 14 0 0 1 0-28a20 20 0 0 1 38-4a16 16 0 0 1 10 32z"/></g>
+<g id="crew" class="ic"><path d="M-28 34a28 26 0 0 1 56 0z"/><circle cy="-10" r="16"/><path class="ink" d="M-19-18h38l-5-14h-28z"/></g>
+<g id="fare" class="ic"><path d="M-36-22h72v14a8 8 0 0 0 0 16v14h-72v-14a8 8 0 0 0 0-16z"/><path class="no" d="M14-14v28" stroke-dasharray="1 8"/></g>
+<g id="booth"><path class="body" d="M-45-22h90v70h-90z"/><path d="M-28-8h56v28h-56z" fill="#17494d"/><path class="co" d="M-54-18l10-30h88l10 30z"/><path class="body" d="M-27-18l5-30h15l-2 30zM9-18l-2-30h15l5 30zM-54 20h108v9h-108z"/></g>
+<g id="wheel" fill="none" stroke="#f5ecd9" stroke-linecap="round"><path stroke-width="6" d="M0-49v98M-49 0h98M-35-35l70 70M-35 35l70-70"/><circle r="32" stroke-width="10"/><circle r="11" class="co" stroke="none"/></g>
+<g id="board"><path class="body" d="M-52-46h104v78h-104zM-38 32h7v18h-7zM31 32h7v18h-7z"/><path d="M-40-30h46M18-30h22M-40 4h46M18 4h22M-40 20h46M18 20h22" stroke="#12282b" stroke-width="6"/><path d="M-40-13h46M18-13h22" stroke="#d1432b" stroke-width="8"/></g>
+</defs></svg>
+
+<svg class="view wide" viewBox="0 0 1280 800" role="img" aria-label="Start-up puts one of each object in a central locker. The ticket desk and the captain both ask for tides by name and are connected to the same tide clock. The timetable asks for fares.">
+<path class="slip" d="M40 195h240v372l-20 14-20-14-20 14-20-14-20 14-20-14-20 14-20-14-20 14-20-14-20 14-20-14z"/>
+<g class="l"><text class="n b" x="62" y="242">Start-up</text><text class="s" x="62" y="272">makes each one once</text>
+<text class="m" y="288"><tspan class="y" x="62" dy="36">tides</tspan><tspan x="62" dy="40">fares</tspan><tspan x="62" dy="40">mailer</tspan><tspan x="62" dy="40">log</tspan><tspan x="62" dy="40">weather</tspan><tspan x="62" dy="40">crew</tspan></text>
+<text class="m e" y="288"><tspan class="y" x="258" dy="36">×1</tspan><tspan x="258" dy="40">×1</tspan><tspan x="258" dy="40">×1</tspan><tspan x="258" dy="40">×1</tspan><tspan x="258" dy="40">×1</tspan><tspan x="258" dy="40">×1</tspan></text></g>
+<path class="arrow" d="M292 385h50M330 373l12 12-12 12"/>
+
+<path class="trim" d="M348 98h484v14h-484zM378 678h42v18h-42zM760 678h42v18h-42z"/>
+<path class="body" d="M360 110h460v568h-460z"/>
+<text class="h b" x="380" y="160">locker</text><text class="s e" x="800" y="158">ask here, by name</text>
+<g class="hole"><path d="M380 184h132v150h-132zM380 346h132v150h-132zM380 508h132v150h-132zM524 508h132v150h-132z"/></g>
+<path class="hole f" d="M668 508h132v150h-132z"/><path class="hole t" d="M524 184h276v312h-276z"/>
+<use href="#mail" transform="translate(446 246) scale(1.150)"/><use href="#log" transform="translate(446 406) scale(1.100)"/><use href="#sky" transform="translate(446 570) scale(1.150)"/><use href="#crew" transform="translate(590 568) scale(1.150)"/><use href="#fare" transform="translate(734 568) rotate(-8) scale(1.200)"/>
+<g class="c"><text class="m" x="446" y="318">mailer</text><text class="m" x="446" y="480">log</text><text class="m" x="446" y="642">weather</text><text class="m" x="590" y="642">crew</text><text class="m b" x="734" y="642">fares</text>
+<text class="m h b" x="662" y="432">tides</text><text class="s" x="662" y="470">made once, used by 2</text></g>
+<g transform="translate(662 294)"><use href="#clock"/><path class="hand" d="M0 14V-56"/><circle r="9" class="ink"/></g>
+
+<path class="rope" d="M1026 156L810 270M1030 370L810 350M1030 590L810 583"/>
+<path class="lit" pathLength="1" d="M810 270L1026 156"/><path class="lit d2" pathLength="1" d="M810 350L1030 370"/><path class="lit f d3" pathLength="1" d="M810 583L1030 590"/>
+<circle class="plug" cx="810" cy="270" r="9"/><circle class="plug" cx="810" cy="350" r="9"/><circle class="plug f" cx="810" cy="583" r="9"/>
+<g class="c"><g transform="translate(922 211)"><g class="tag" style="--x:50px;--y:-26px"><rect x="-42" y="-18" width="84" height="36"/><text class="m b" y="7">tides</text></g></g>
+<g transform="translate(922 360)"><g class="tag d2" style="--x:50px;--y:4.500px"><rect x="-42" y="-18" width="84" height="36"/><text class="m b" y="7">tides</text></g></g>
+<g transform="translate(922 586.500)"><g class="tag f d3" style="--x:50px;--y:1.600px"><rect x="-42" y="-18" width="84" height="36"/><text class="m b" y="7">fares</text></g></g></g>
+
+<use href="#booth" x="1090" y="150"/><use href="#wheel" x="1090" y="370"/><use href="#board" x="1090" y="590"/>
+<g class="l"><text class="n b" x="1036" y="232">Ticket desk</text><text class="m" x="1036" y="263">get("tides")</text>
+<text class="n b" x="1036" y="454">Captain</text><text class="m" x="1036" y="485">get("tides")</text>
+<text class="n b" x="1036" y="674">Timetable</text><text class="m" x="1036" y="705">get("fares")</text></g>
+</svg>
+
+<svg class="view tall" viewBox="0 0 390 800" role="img" aria-label="Start-up puts one of each object in a central locker. The ticket desk and the captain both ask for tides by name and are connected to the same tide clock. The timetable asks for fares.">
+<g transform="translate(0 10)">
+<path class="slip" d="M20 18h350v74h-350z"/>
+<g class="l"><text class="n b" x="36" y="48">Start-up makes each one once</text><text class="m" x="36" y="75">add("tides", new TideClock())</text></g>
+<path class="arrow" style="stroke-width:3" d="M195 99v24M187 115l8 8 8-8"/>
+<path class="trim" d="M13 130h364v9h-364z"/><path class="body" d="M20 138h350v368h-350z"/>
+<text class="h b" x="34" y="170">locker</text><text class="k e" x="356" y="168">ask here, by name</text>
+<path class="hole" d="M34 182h102v98h-102zM144 182h102v98h-102zM254 182h102v98h-102zM254 288h102v98h-102z"/>
+<path class="hole f" d="M254 394h102v98h-102z"/><path class="hole t" d="M34 288h212v204h-212z"/>
+<use href="#mail" transform="translate(85 223) scale(.8)"/><use href="#log" transform="translate(195 222) scale(.75)"/><use href="#sky" transform="translate(305 224) scale(.75)"/><use href="#crew" transform="translate(305 328) scale(.75)"/><use href="#fare" transform="translate(305 434) rotate(-8) scale(.8)"/>
+<g class="c"><text class="m k" x="85" y="269">mailer</text><text class="m k" x="195" y="269">log</text><text class="m k" x="305" y="269">weather</text><text class="m k" x="305" y="375">crew</text><text class="m k b" x="305" y="479">fares</text>
+<text class="m h b" x="140" y="456">tides</text><text class="k" x="140" y="479">made once, used by 2</text></g>
+<g transform="translate(140 364) scale(.72)"><use href="#clock"/><path class="hand" d="M0 14V-56"/><circle r="9" class="ink"/></g>
+
+<path class="rope" d="M72 604L85 499M195 604V499M318 604L305 499"/>
+<path class="lit" pathLength="1" d="M85 499L72 604"/><path class="lit d2" pathLength="1" d="M195 499V604"/><path class="lit f d3" pathLength="1" d="M305 499L318 604"/>
+<circle class="plug" cx="85" cy="499" r="6"/><circle class="plug" cx="195" cy="499" r="6"/><circle class="plug f" cx="305" cy="499" r="6"/>
+<g class="c"><g transform="translate(78 555)"><g class="tag" style="--x:-3px;--y:24px"><rect x="-30" y="-13" width="60" height="26"/><text class="m k b" y="5">tides</text></g></g>
+<g transform="translate(195 555)"><g class="tag d2" style="--x:0px;--y:24px"><rect x="-30" y="-13" width="60" height="26"/><text class="m k b" y="5">tides</text></g></g>
+<g transform="translate(312 555)"><g class="tag f d3" style="--x:3px;--y:24px"><rect x="-30" y="-13" width="60" height="26"/><text class="m k b" y="5">fares</text></g></g></g>
+
+<use href="#booth" transform="translate(72 650) scale(.8)"/><use href="#wheel" transform="translate(195 650) scale(.8)"/><use href="#board" transform="translate(318 650) scale(.8)"/>
+<g class="l c"><text class="n b" x="72" y="720">Ticket desk</text><text class="m" x="72" y="744">get("tides")</text>
+<text class="n b" x="195" y="720">Captain</text><text class="m" x="195" y="744">get("tides")</text>
+<text class="n b" x="318" y="720">Timetable</text><text class="m" x="318" y="744">get("fares")</text></g>
+</g>
+</svg>
+</body>
+</html>

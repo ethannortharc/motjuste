@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dawnlist: first open to first sighting</title>
+<style id="core">
+.user-behavior-analytics {
+  --ink: #10363b;      /* text */
+  --muted: #567477;    /* secondary text */
+  --strong: #06474d;   /* bars, nodes, darkest heat cell */
+  --pale: #e6f4f3;     /* lightest heat cell, funnel slopes */
+  --leak: #c43f1d;     /* everything about people leaving */
+  --plot: 272px;       /* height of the funnel and the flow */
+  --foot: 62px;        /* room for step names under the funnel */
+  --row: 28px;         /* height of a cohort row */
+  display: flex; flex-wrap: wrap; gap: 14px;
+  color: var(--ink);
+  font: 13px/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.user-behavior-analytics * { box-sizing: border-box; margin: 0; }
+.user-behavior-analytics__panel {
+  flex: 5 1 400px; min-width: 0; padding: 16px 20px 18px;
+  background: #fff; border: 1px solid #d9e8e8; border-radius: 12px;
+}
+.user-behavior-analytics__panel--flow { flex: 7 1 480px; }
+.user-behavior-analytics__panel--cohorts { flex: 1 1 100%; }
+.user-behavior-analytics header { margin-bottom: 12px; }
+.user-behavior-analytics__panel--cohorts header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 8px; }
+.user-behavior-analytics h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.user-behavior-analytics :is(p, small, thead) { color: var(--muted); font-size: 13px; }
+
+/* Funnel: --from is this step's share, --to the next one's */
+.user-behavior-analytics__funnel { display: grid; grid-template-columns: repeat(3, 1fr) .62fr; padding: 0; list-style: none; }
+.user-behavior-analytics__funnel li { position: relative; min-height: var(--plot); padding-top: calc(var(--plot) - var(--foot) + 8px); font-weight: 600; }
+.user-behavior-analytics__funnel small { display: block; font-weight: 400; }
+.user-behavior-analytics__funnel li::before {
+  counter-reset: v var(--from); content: counter(v) "%";
+  position: absolute; left: 0; bottom: var(--foot); width: 62%;
+  height: calc((100% - var(--foot)) * var(--from) / 100);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+  background: var(--strong); color: #fff; font-size: 17px; border-radius: 4px 4px 0 0;
+}
+.user-behavior-analytics__funnel li:last-child::before { width: 100%; }
+.user-behavior-analytics__funnel li:not(:last-child)::after {
+  content: ""; position: absolute; inset: 0 0 var(--foot) 62%;
+  background: color-mix(in srgb, var(--strong) 20%, var(--pale));
+  clip-path: polygon(0 calc(100% - var(--from) * 1%), 100% calc(100% - var(--to) * 1%), 100% 100%, 0 100%);
+}
+.user-behavior-analytics__drop {
+  position: absolute; z-index: 1; left: 81%; transform: translate(-50%, 50%);
+  bottom: calc(var(--foot) + (100% - var(--foot)) * (var(--from) + var(--to)) / 200);
+  padding: 2px 6px; border: 1.5px solid var(--leak); border-radius: 99px;
+  background: #fff; color: var(--leak); font-style: normal; white-space: nowrap;
+}
+.user-behavior-analytics__drop--worst { background: var(--leak); color: #fff; }
+
+/* Flow: the drawing stretches, the labels stay real text */
+.user-behavior-analytics__flow { position: relative; height: var(--plot); }
+.user-behavior-analytics__flow svg { position: absolute; width: 100%; height: 100%; fill: var(--strong); }
+.user-behavior-analytics__flow g path { opacity: .15; transition: opacity .2s; }
+.user-behavior-analytics__flow g .is-goal { opacity: .5; }
+.user-behavior-analytics__flow .is-exit { fill: var(--leak); }
+.user-behavior-analytics__flow g .is-exit { opacity: .2; }
+.user-behavior-analytics__flow g path:hover { opacity: .7; }
+.user-behavior-analytics__screen {
+  position: absolute; left: calc(var(--x) * 1%); bottom: calc(100% - var(--y) * .25% + 2px);
+  white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff;
+}
+.user-behavior-analytics__screen--end { left: auto; right: 0; }
+
+/* Cohorts: --v is the share still active; it sets both number and shade */
+.user-behavior-analytics table { width: 100%; table-layout: fixed; border-spacing: 3px; }
+.user-behavior-analytics :is(th, td) { padding: 0; font-weight: 500; }
+.user-behavior-analytics thead th { font-size: 12px; white-space: nowrap; }
+.user-behavior-analytics th:first-child { width: 130px; text-align: left; }
+.user-behavior-analytics th b { display: inline-block; min-width: 4em; font-weight: 600; white-space: nowrap; }
+.user-behavior-analytics td {
+  height: var(--row); border-radius: 4px; text-align: center; font-weight: 600;
+  background: color-mix(in srgb, var(--strong) calc(var(--v) * 1.5%), var(--pale));
+  color: hsl(186 70% clamp(8%, calc((var(--v) - 45) * 100%), 100%));
+}
+.user-behavior-analytics td::after { counter-reset: v var(--v); content: counter(v) "%"; }
+@media (max-width: 600px) {
+  .user-behavior-analytics__panel { padding-inline: 15px; }
+  .user-behavior-analytics th:first-child { width: 52px; }
+  .user-behavior-analytics :is(td, th small) { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .user-behavior-analytics__flow g path { transition: none; } }
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; box-sizing: border-box; padding: 20px 28px;
+  display: grid; align-content: center; justify-content: center;
+  grid-template-columns: minmax(0, 1480px);
+  background: linear-gradient(#e4f1f3, #f5faf9 45%);
+  color: #10363b; font: 14px/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.user-behavior-analytics { --plot: clamp(264px, 34vh, 460px); }
+.top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.top__mark { flex: none; width: 46px; height: 46px; }
+.top h1 { margin: 0; font-size: 27px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.top p { margin: 3px 0 0; color: #456467; }
+.top p b { margin-right: 8px; color: #06474d; }
+.top__wire { flex: none; width: 420px; height: 52px; margin-left: auto; }
+@media (max-width: 860px) {
+  body { padding: 18px 16px 24px; }
+  .top__wire { display: none; }
+  .top h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <svg class="top__mark" viewBox="0 0 24 24" aria-hidden="true">
+    <symbol id="bird" viewBox="0 0 24 24">
+      <path fill="#06474d" d="M2 8.6 5.8 7C6.8 3 12.800 2.800 14 7c1.100 4 6 7 9 12.500L16.500 17C11 19.500 4.500 16 5.800 9.800Z"/>
+      <path fill="#dd5a35" d="M5.800 9.300c2.600.300 4.700 3 4.200 8.200C6.600 16.700 5 13.600 5.800 9.300Z"/>
+      <circle cx="8.600" cy="7" r=".9" fill="#fff"/>
+    </symbol>
+    <use href="#bird"/>
+  </svg>
+  <div>
+    <h1>From first open to first sighting</h1>
+    <p><b>Dawnlist</b>12,400 new birders, joined 2 March to 12 April</p>
+  </div>
+  <svg class="top__wire" viewBox="0 0 420 52" aria-hidden="true">
+    <path d="M0 34Q210 52 420 34" fill="none" stroke="#7fa3a6" stroke-width="1.500"/>
+    <use href="#bird" x="47" y="19.500" width="26" height="26"/>
+    <use href="#bird" x="180" y="24" width="26" height="26"/>
+    <use href="#bird" x="214" y="24" width="26" height="26"/>
+    <use href="#bird" x="327" y="20.500" width="26" height="26"/>
+  </svg>
+</div>
+<main>
+<!-- use:start -->
+<div class="user-behavior-analytics">
+  <section class="user-behavior-analytics__panel">
+    <header><h2>Most stop before their first checklist</h2><p>New birders reaching each step of their first session</p></header>
+    <ol class="user-behavior-analytics__funnel">
+      <li style="--from:100;--to:68">Open app <small>12,400</small><i class="user-behavior-analytics__drop">−32%</i></li>
+      <li style="--from:68;--to:31">Find a hotspot <small>8,432</small><i class="user-behavior-analytics__drop user-behavior-analytics__drop--worst">−54%</i></li>
+      <li style="--from:31;--to:22">Start checklist <small>3,844</small><i class="user-behavior-analytics__drop">−29%</i></li>
+      <li style="--from:22">Log first sighting <small>2,728</small></li>
+    </ol>
+  </section>
+
+  <section class="user-behavior-analytics__panel user-behavior-analytics__panel--flow">
+    <header><h2>The map leads to sightings, the guide to browsing</h2><p>Screens opened in a first session, left to right</p></header>
+    <div class="user-behavior-analytics__flow">
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="Paths from Home through Map, Bird guide and Search to a first sighting, browsing or leaving">
+        <g>
+          <path class="is-goal" d="M14 60C171 60 171 34 329 34V211C171 211 171 237 14 237Z"><title>Home to Map, 68%</title></path>
+          <path d="M14 237C171 237 171 258 329 258V310C171 310 171 289 14 289Z"><title>Home to Bird guide, 20%</title></path>
+          <path d="M14 289C171 289 171 357 329 357V388C171 388 171 320 14 320Z"><title>Home to Search, 12%</title></path>
+          <path class="is-goal" d="M343 34C500 34 500 66 657 66V147C500 147 500 115 343 115Z"><title>Map to Checklist, 31%</title></path>
+          <path d="M343 115C500 115 500 196 657 196V261C500 261 500 180 343 180Z"><title>Map to Species, 25%</title></path>
+          <path d="M343 258C500 258 500 261 657 261V313C500 313 500 310 343 310Z"><title>Bird guide to Species, 20%</title></path>
+          <path class="is-exit" d="M343 180C500 180 500 322 657 322C828 322 828 326 986 326V357C828 357 828 353 657 353C500 353 500 211 343 211Z"><title>Map to Left app, 12%</title></path>
+          <path class="is-exit" d="M343 357H986V388H343Z"><title>Search to Left app, 12%</title></path>
+          <path class="is-goal" d="M671 66C828 66 828 34 986 34V91C828 91 828 123 671 123Z"><title>Checklist to First sighting, 22%</title></path>
+          <path d="M671 123C828 123 828 145 986 145V169C828 169 828 147 671 147Z"><title>Checklist to Browsing, 9%</title></path>
+          <path d="M671 196C828 196 828 169 986 169V231C828 231 828 258 671 258Z"><title>Species to Browsing, 24%</title></path>
+          <path class="is-exit" d="M671 258C828 258 828 271 986 271V326C828 326 828 313 671 313Z"><title>Species to Left app, 21%</title></path>
+        </g>
+        <path d="M0 60h14v260H0zM329 34h14v177h-14zM329 258h14v52h-14zM329 357h14v31h-14zM657 66h14v81h-14zM657 196h14v117h-14zM986 34h14v57h-14zM986 145h14v86h-14z"/>
+        <path class="is-exit" d="M986 271h14v117h-14z"/>
+      </svg>
+      <span class="user-behavior-analytics__screen" style="--x:0;--y:60">Home <b>100%</b></span>
+      <span class="user-behavior-analytics__screen" style="--x:32.9;--y:34">Map <b>68%</b></span>
+      <span class="user-behavior-analytics__screen" style="--x:32.9;--y:258">Bird guide <b>20%</b></span>
+      <span class="user-behavior-analytics__screen" style="--x:32.9;--y:357">Search <b>12%</b></span>
+      <span class="user-behavior-analytics__screen" style="--x:65.7;--y:66">Checklist <b>31%</b></span>
+      <span class="user-behavior-analytics__screen" style="--x:65.7;--y:196">Species <b>45%</b></span>
+      <span class="user-behavior-analytics__screen user-behavior-analytics__screen--end" style="--y:34">First sighting <b>22%</b></span>
+      <span class="user-behavior-analytics__screen user-behavior-analytics__screen--end" style="--y:145">Browsing <b>33%</b></span>
+      <span class="user-behavior-analytics__screen user-behavior-analytics__screen--end" style="--y:271">Left app <b>45%</b></span>
+    </div>
+  </section>
+
+  <section class="user-behavior-analytics__panel user-behavior-analytics__panel--cohorts">
+    <header><h2>April arrivals come back more often</h2><p>Each week’s joiners still active, by weeks since they joined</p></header>
+    <table>
+      <thead><tr><th>Joined</th><th>Wk 1</th><th>Wk 2</th><th>Wk 3</th><th>Wk 4</th><th>Wk 5</th><th>Wk 6</th><th>Wk 7</th><th>Wk 8</th></tr></thead>
+      <tbody>
+        <tr><th><b>2 Mar</b> <small>1,840</small></th><td style="--v:52"><td style="--v:38"><td style="--v:31"><td style="--v:26"><td style="--v:23"><td style="--v:21"><td style="--v:20"><td style="--v:19"></tr>
+        <tr><th><b>9 Mar</b> <small>1,910</small></th><td style="--v:53"><td style="--v:39"><td style="--v:32"><td style="--v:27"><td style="--v:24"><td style="--v:22"><td style="--v:20"></tr>
+        <tr><th><b>16 Mar</b> <small>2,020</small></th><td style="--v:55"><td style="--v:41"><td style="--v:33"><td style="--v:29"><td style="--v:26"><td style="--v:24"></tr>
+        <tr><th><b>23 Mar</b> <small>2,130</small></th><td style="--v:58"><td style="--v:42"><td style="--v:36"><td style="--v:31"><td style="--v:28"></tr>
+        <tr><th><b>30 Mar</b> <small>2,200</small></th><td style="--v:62"><td style="--v:47"><td style="--v:40"><td style="--v:35"></tr>
+        <tr><th><b>6 Apr</b> <small>2,300</small></th><td style="--v:64"><td style="--v:49"><td style="--v:41"></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

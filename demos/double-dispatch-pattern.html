@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Right of way on Lake Orrin</title>
+<style id="scene">
+:root{--ink:#17294a;--mag:#a3105c;--buff:#f3d88a;
+--x1:48px;--x2:68px;--G:92px;--L:222px;--p:32px;--b1:66px;--y2:124px;--Gt:150px;--T:242px;--pb:30px;--r:36px;--c1:30px;--c2:30px;--fs:21px;--cs:16px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--buff);color:var(--ink);font-family:"Avenir Next","Gill Sans","Trebuchet MS","Segoe UI",sans-serif}
+main{position:relative;height:100vh;min-height:640px;overflow:hidden;
+--B:calc(100% - var(--T) - var(--pb));
+--Xs:calc(var(--L) + (100% - var(--L) - var(--p))*.8333)}
+code{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+
+/* the two calls */
+.call{position:absolute;display:grid;grid-template-columns:var(--r) auto;column-gap:12px;white-space:nowrap}
+.call b{width:var(--r);height:var(--r);border-radius:50%;background:var(--mag);color:#fff;display:grid;place-items:center;font-size:calc(var(--r)*.56)}
+.call code{font-size:var(--fs);font-weight:600;line-height:var(--r)}
+.call em{color:var(--mag);font-style:normal;font-weight:800}
+.call span{grid-column:2;font-size:var(--cs);line-height:1.35}
+.c1{left:calc(var(--x1) - var(--r)/2);top:var(--c1)}
+.c2{right:var(--p);top:var(--c2)}
+
+/* their routes */
+.l1,.l2,.l2:before,.l2:after{position:absolute;border:0 solid var(--mag)}
+.l1{left:calc(var(--x1) - 1.5px);width:calc(var(--G) - var(--x1) - 7px);top:var(--b1);height:calc(var(--T) + var(--B)*.58 - var(--b1) + 1.5px);border-width:0 0 3px 3px;border-bottom-left-radius:10px}
+.l2{left:calc(var(--x2) - 1.5px);width:calc(var(--Xs) - var(--x2) - 17px);top:calc(var(--y2) - 1.5px);height:calc(var(--T) + var(--B)*.42 - var(--y2) - 17px);border-width:3px 0 0 3px;border-top-left-radius:10px}
+.l2:before{content:"";left:-3px;bottom:-20px;width:calc(var(--G) - var(--x2) + 4px);height:20px;border-width:0 0 3px 3px;border-bottom-left-radius:10px}
+.l2:after{content:"";right:-20px;top:-3px;width:20px;height:calc(var(--Gt) - var(--y2) - 5px);border-width:3px 3px 0 0;border-top-right-radius:10px}
+.tip{position:absolute;width:0;height:0;border:7px solid transparent}
+.t1{left:calc(var(--G) - 9px);top:calc(var(--T) + var(--B)*.58 - 7px);border-left:11px solid var(--mag);border-right:0}
+.t2{left:calc(var(--Xs) - 7px);top:calc(var(--Gt) - 9px);border-top:11px solid var(--mag);border-bottom:0}
+.dot{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;border:4px solid var(--mag);opacity:0}
+.d1{animation:one 12s linear infinite}
+.d2{animation:two 12s linear infinite}
+@keyframes one{
+0%{left:var(--x1);top:var(--b1);opacity:0}
+2%{left:var(--x1);top:var(--b1);opacity:1}
+18%{left:var(--x1);top:calc(var(--T) + var(--B)*.58);opacity:1}
+20%{left:var(--G);top:calc(var(--T) + var(--B)*.58);opacity:1}
+21%,100%{left:var(--G);top:calc(var(--T) + var(--B)*.58);opacity:0}}
+@keyframes two{
+0%,27%{left:var(--G);top:calc(var(--T) + var(--B)*.42);opacity:0}
+28%{left:var(--G);top:calc(var(--T) + var(--B)*.42);opacity:1}
+30%{left:var(--x2);top:calc(var(--T) + var(--B)*.42);opacity:1}
+37%{left:var(--x2);top:var(--y2);opacity:1}
+53%{left:var(--Xs);top:var(--y2);opacity:1}
+55%{left:var(--Xs);top:var(--Gt);opacity:1}
+56%,100%{left:var(--Xs);top:var(--Gt);opacity:0}}
+
+/* the lake: receiver down, argument across */
+.lake{position:absolute;left:var(--G);right:var(--p);top:var(--Gt);bottom:var(--pb);display:grid;grid-template-columns:calc(var(--L) - var(--G)) repeat(3,minmax(0,1fr));grid-template-rows:calc(var(--T) - var(--Gt)) repeat(3,minmax(0,1fr))}
+.lake>*{margin:3px;min-width:0;min-height:0}
+.lake>i{place-self:center;font-size:16px}
+.h{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:18px;font-weight:700;border-radius:4px}
+.h svg{width:88px;height:46px}
+.h.me{background:var(--mag);color:#fff;animation:ring 12s infinite}
+.h.me.sw{animation-name:ring2}
+@keyframes ring{0%,19%,30%,100%{box-shadow:0 0 0 0 #a3105c00}22%{box-shadow:0 0 0 7px #a3105c59}}
+@keyframes ring2{0%,54%,65%,100%{box-shadow:0 0 0 0 #a3105c00}57%{box-shadow:0 0 0 7px #a3105c59}}
+.c{position:relative;display:flex;flex-direction:column;background:#e3f0f1;border-radius:4px;padding:8px 14px 10px}
+.c svg{flex:1;min-height:0;width:100%;opacity:.5}
+.c p{display:flex;justify-content:space-between;align-items:baseline;gap:0 10px;font-size:16px;font-weight:600;line-height:1.25}
+.c code{font-size:13px;font-weight:400}
+.lake>:nth-child(8),.lake>:nth-child(10),.lake>:nth-child(11),.lake>:nth-child(16){background:#9ccfdf}
+.lake>:nth-child(8) svg,.lake>:nth-child(10) svg,.lake>:nth-child(11) svg,.lake>:nth-child(16) svg{opacity:.8}
+.lake>.on{margin:-3px;z-index:1;background:#123f7c;color:#fff;border:5px solid var(--mag);padding:8px 15px 11px}
+.on svg{opacity:1}
+.on p{font-size:20px}
+.w{fill:none;stroke:#2f7690;stroke-width:1.6;stroke-dasharray:4 4;stroke-linecap:round}
+.on .w{stroke:#9ccfdf}
+.go{transform:translateY(8px);animation:cross 12s ease-in-out infinite}
+@keyframes cross{0%,60%{transform:translateY(-14px);opacity:1}88%,95%{transform:translateY(14px);opacity:1}97.5%{transform:translateY(14px);opacity:.15}98%{transform:translateY(-14px);opacity:.15}100%{transform:translateY(-14px);opacity:1}}
+
+@media(max-width:1080px){
+:root{--x1:20px;--x2:34px;--G:50px;--L:106px;--p:10px;--b1:42px;--y2:128px;--Gt:150px;--T:216px;--pb:12px;--r:28px;--c1:14px;--c2:72px;--fs:16px;--cs:13px}
+main{min-height:780px}
+.call{column-gap:10px}
+.lake>i{font-size:13px}
+.h{font-size:14px;gap:2px}
+.h svg{width:50px;height:28px}
+.c{padding:4px;justify-content:flex-end}
+.c svg{position:absolute;flex:none;left:50%;top:61px;width:112px;height:63px;transform:translate(-50%,-50%) rotate(90deg)}
+.c p{flex-direction:column;align-items:center;text-align:center;font-size:13px}
+.c code{font-size:12px;order:-1}
+.lake>.on{padding:4px 1px 5px}
+.on p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="k" stroke="#17294a" stroke-width="1.2"><path d="M-23 0Q0-10 23 0Q0 10-23 0Z" fill="#ef6a2c"/><ellipse rx="6" ry="2.8" fill="#17294a"/><path d="M-5-14L5 14" stroke-width="1.8"/><path d="M-7-19l4 5M7 19l-4-5" stroke-width="4" stroke-linecap="round"/></g>
+<g id="f" stroke="#17294a" stroke-width="1.2"><path d="M-27-12H12Q27-10 31 0Q27 10 12 12H-27Q-31 0-27-12Z" fill="#fff"/><path d="M-22-8H8V8H-22Z" fill="#b9c8d3"/><path d="M13-7Q20-5 22 0Q20 5 13 7Z" fill="#17294a"/><path d="M-19-5.500h9v4h-9zM-5 1.500h9v4h-9z" fill="#ef6a2c" stroke="none"/><path d="M-5-5.500h9v4h-9zM-19 1.500h9v4h-9z" fill="#2f7690" stroke="none"/></g>
+<g id="s" stroke="#17294a" stroke-width="1.2" stroke-linecap="round"><path d="M8 0H19" stroke-width="7.500"/><path d="M20-3L30 0 20 3Z" fill="#ef6a2c"/><path d="M-19 0Q-9-13 4-9Q12-5 12 0Q12 5 4 9Q-9 13-19 0Z" fill="#fff"/><path d="M8 0H19" stroke="#fff" stroke-width="5"/><path d="M-14-1.500Q-5-6 5-4.500M-14 1.500Q-5 6 5 4.500" fill="none"/></g>
+</defs></svg>
+<main>
+<div class="l1"></div><div class="l2"></div>
+<div class="tip t1"></div><div class="tip t2"></div>
+<div class="call c1"><b>1</b><code><em>ferry</em>.meet(swan)</code><span>the ferry picks the row: 9 methods → 3</span></div>
+<div class="call c2"><b>2</b><code><em>swan</em>.metByFerry(ferry)</code><span>the swan picks the column: 3 → 1</span></div>
+
+<div class="lake">
+<i>meets</i>
+<div class="h"><svg viewBox="-34 -20 68 40"><use href="#k"/></svg>Kayak</div>
+<div class="h"><svg viewBox="-34 -20 68 40"><use href="#f"/></svg>Ferry</div>
+<div class="h me sw"><svg viewBox="-30 -20 68 40"><use href="#s"/></svg>Swan</div>
+
+<div class="h"><svg viewBox="-34 -20 68 40"><use href="#k"/></svg>Kayak</div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M4 26H26M134 64H156"/><use href="#k" x="54" y="26"/><use href="#k" transform="translate(106 64) rotate(180)"/></svg><p>both wave</p></div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M8 18H60"/><use href="#f" x="98" y="18"/><use href="#k" transform="translate(98 63) rotate(-90)"/></svg><p>kayak waits</p></div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M14 74Q46 2 100 20"/><use href="#s" x="78" y="62"/><use href="#k" transform="translate(126 30) rotate(24)"/></svg><p>kayak curves</p></div>
+
+<div class="h me"><svg viewBox="-34 -20 68 40"><use href="#f"/></svg>Ferry</div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M116 3V20M4 45H14"/><use href="#f" x="50" y="45"/><use href="#k" transform="translate(116 48) rotate(90)"/></svg><p>ferry slows <code>Kayak.<wbr>metByFerry</code></p></div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M4 24H24M136 66H156"/><use href="#f" x="58" y="24"/><use href="#f" transform="translate(102 66) rotate(180)"/></svg><p>keep right <code>Ferry.<wbr>metByFerry</code></p></div>
+<div class="c on"><svg viewBox="0 0 160 90"><path class="w" d="M116 2V88"/><use href="#f" transform="translate(43 45) scale(1.2)"/><path d="M89 29V61" stroke="#ffd34f" stroke-width="4" stroke-linecap="round"/><g class="go"><use href="#s" transform="translate(116 40) rotate(90) scale(1.15)"/></g></svg><p>ferry stops <code>Swan.<wbr>metByFerry</code></p></div>
+
+<div class="h"><svg viewBox="-30 -20 68 40"><use href="#s"/></svg>Swan</div>
+<div class="c"><svg viewBox="0 0 160 90"><use href="#s" x="52" y="45"/><path d="M87 38l8-5M89 45h9M87 52l8 5" stroke="#a3105c" stroke-width="2.500" stroke-linecap="round"/><use href="#k" x="128" y="45"/></svg><p>swan hisses</p></div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M48 66V87"/><use href="#s" transform="translate(48 43) rotate(-90)"/><use href="#f" transform="translate(114 45) rotate(180)"/></svg><p>swan crosses</p></div>
+<div class="c"><svg viewBox="0 0 160 90"><path class="w" d="M6 45H24M136 45H154"/><use href="#s" x="47" y="45"/><use href="#s" transform="translate(113 45) rotate(180)"/></svg><p>both bow</p></div>
+</div>
+<div class="dot d1"></div><div class="dot d2"></div>
+</main>
+</body>
+</html>

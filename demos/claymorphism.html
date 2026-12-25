@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolo Blows Stars</title>
+<style id="core">
+.claymorphism {
+  --clay: #a6ebd0;   /* body colour; edge, shade and ink derive from it */
+  --rim: 7px;        /* outline thickness */
+  --round: 46px;     /* corner radius */
+  --puff: 15px;      /* how inflated it is, and how high it floats */
+  --cast: #a5505f;   /* tint of the outer shadow */
+  --edge: oklch(from var(--clay) calc(l - .12) calc(c + .035) h);
+  --shade: oklch(from var(--clay) calc(l - .19) calc(c + .05) h / .62);
+  box-sizing: border-box;
+  border: var(--rim) solid var(--edge);
+  border-radius: var(--round);
+  background: var(--clay);
+  color: oklch(from var(--clay) .37 .09 h);
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, "Varela Round", "Segoe UI", system-ui, sans-serif;
+  font-weight: 800;
+  font-synthesis: none;
+  box-shadow:
+    inset calc(var(--puff) * .5) calc(var(--puff) * .65) calc(var(--puff) * .8) #ffffffd9,
+    inset calc(var(--puff) * -.6) calc(var(--puff) * -.95) calc(var(--puff) * 1.1) var(--shade),
+    0 calc(var(--puff) * .35) calc(var(--puff) * .5) color-mix(in srgb, var(--cast) 24%, transparent),
+    calc(var(--puff) * .5) calc(var(--puff) * 1.5) calc(var(--puff) * 2.1) color-mix(in srgb, var(--cast) 34%, transparent);
+}
+.claymorphism--lilac  { --clay: #d5c4fc; }
+.claymorphism--butter { --clay: #ffe28f; }
+.claymorphism--pink   { --clay: #ffbfce; }
+
+/* three keys to a row, anything else spans it */
+.claymorphism__set {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 480px;
+}
+
+/* a key: wraps a radio or checkbox and stays squashed while checked */
+.claymorphism__key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: clamp(3rem, 5.4vw, 4.4rem);
+  line-height: 1;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .5s cubic-bezier(.3, 2.3, .5, 1), box-shadow .25s;
+}
+.claymorphism__key input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.claymorphism__key:hover { transform: translateY(-4px) scale(.98, 1.03); }
+.claymorphism__key:active,
+.claymorphism__key:has(:checked) {
+  transform: translateY(9%) scale(1.08, .79);
+  box-shadow:
+    inset 0 calc(var(--puff) * .7) calc(var(--puff) * 1.1) var(--shade),
+    inset 0 calc(var(--puff) * -.4) calc(var(--puff) * .6) #ffffffb3,
+    0 3px 6px color-mix(in srgb, var(--cast) 40%, transparent);
+}
+.claymorphism__key:has(:focus-visible) { outline: 4px solid; outline-offset: 4px; }
+
+/* a groove pressed into the clay, with a fat bar lying in it */
+.claymorphism--well {
+  --clay: #fff1e6;
+  grid-column: 1 / -1;
+  padding: 5px;
+  box-shadow:
+    inset 0 calc(var(--puff) * .5) calc(var(--puff) * .8) var(--shade),
+    0 calc(var(--puff) * .5) calc(var(--puff) * 1.2) color-mix(in srgb, var(--cast) 24%, transparent);
+}
+.claymorphism__fill {
+  --rim: 5px;
+  --puff: 10px;
+  width: var(--value, 60%);
+  height: 40px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .claymorphism__key { transition: none; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  background: radial-gradient(circle at 72% 42%, #fff6ee, #ffe5d6 62%) fixed #ffe5d6;
+}
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 1240px;
+  margin: auto;
+  padding: 32px 48px;
+  display: grid;
+  grid-template: "q w" auto "p w" auto / minmax(0, 480px) minmax(0, 580px);
+  gap: 32px 76px;
+  place-content: center;
+}
+h1 {
+  grid-area: q;
+  align-self: end;
+  margin: 0;
+  color: #6d3c55;
+  font: 800 clamp(2.4rem, 4.3vw, 3.4rem)/1.08 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, "Varela Round", "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.pad { grid-area: p; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pad > * + * { margin-top: 24px; }
+
+.whale { grid-area: w; align-self: center; margin: 0; }
+.whale svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 4px #a5505f33) drop-shadow(7px 18px 15px #a5505f47);
+}
+.plinth {
+  --round: 40px;
+  width: 64%;
+  margin: -16px 0 0 8%;
+  padding: 32px 12px 22px;
+  text-align: center;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+main:has([value="5"]:checked) .no,
+main:has([value="5"]:not(:checked)) .yes { display: none; }
+
+/* drawn clay: a wide rim below, a puffed body above */
+.rim { fill: var(--e); stroke: var(--e); --e: oklch(from var(--c) calc(l - .12) calc(c + .035) h); }
+.fat { fill: var(--c); stroke: var(--c); filter: url(#puff); }
+.line { fill: none; }
+.star { animation: bob 2.8s ease-in-out infinite alternate; }
+.star:nth-of-type(2n) { animation-delay: -1.3s; }
+.star:nth-of-type(3n) { animation-delay: -2.1s; }
+.breathe {
+  transform-box: fill-box;
+  transform-origin: 45% 100%;
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+@keyframes bob { from { transform: translateY(5px); } to { transform: translateY(-8px); } }
+@keyframes breathe { from { transform: scale(1.018, .972); } to { transform: scale(.99, 1.02); } }
+
+@media (max-width: 860px) {
+  main {
+    grid-template: "q" auto "w" auto "p" auto / minmax(0, 480px);
+    gap: 12px;
+    padding: 16px 20px 24px;
+  }
+  h1 { font-size: 1.9rem; text-align: center; }
+  .claymorphism { --rim: 5px; --puff: 11px; --round: 34px; }
+  .claymorphism__set { gap: 14px; }
+  .claymorphism__fill { --puff: 8px; height: 28px; }
+  .pad > * + * { margin-top: 14px; }
+  .whale { width: min(74vw, 300px); justify-self: center; }
+  .plinth { --round: 26px; width: 78%; margin: -8px 0 0 1%; padding: 17px 6px 11px; font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star, .breathe { animation: none; }
+}
+/* Safari draws SVG filters anew for every frame: it gets the finished picture, standing still */
+@supports (font: -apple-system-body) {
+  .star, .breathe { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="q">How many stars did Bolo blow?</h1>
+
+  <figure class="whale">
+    <svg viewBox="0 0 580 560" role="img" aria-label="A chubby blue whale blowing five stars into the air">
+      <defs>
+        <filter id="puff" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/>
+          <feOffset in="b" dx="-9" dy="-15" result="up"/>
+          <feOffset in="b" dx="8" dy="12" result="down"/>
+          <feComposite in="SourceAlpha" in2="up" operator="out" result="low"/>
+          <feBlend in="SourceGraphic" in2="SourceGraphic" mode="multiply"/>
+          <feComposite in2="low" operator="in" result="shade"/>
+          <feFlood flood-color="#fff" flood-opacity=".8"/>
+          <feComposite in2="down" operator="out"/>
+          <feComposite in2="SourceAlpha" operator="in" result="light"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+        </filter>
+        <path id="s" d="M0-50 16-22 48-16 26 9 30 41 0 27-30 41-26 9-48-16-16-22Z"/>
+        <g id="star"><g transform="scale(.6)" stroke-linejoin="round">
+          <use href="#s" class="rim" stroke-width="52"/>
+          <use href="#s" class="fat" stroke-width="30"/>
+          <g fill="#4a3560"><circle cx="-13" cy="-4" r="5"/><circle cx="13" cy="-4" r="5"/></g>
+          <path d="M-7 7q7 8 14 0" fill="none" stroke="#4a3560" stroke-width="4" stroke-linecap="round"/>
+        </g></g>
+        <path id="spout" d="M206 270V205C204 160 150 150 138 190M206 205C208 160 262 150 274 190"/>
+        <path id="body" d="M36 236C36 128 122 66 226 66C318 66 372 118 396 186C404 208 424 204 426 176L424 130H472C484 200 478 262 440 306C404 348 320 366 226 366C110 366 36 330 36 236Z"/>
+        <g id="w">
+          <use href="#body"/>
+          <ellipse cx="404" cy="104" rx="52" ry="30" transform="rotate(28 404 104)"/>
+          <ellipse cx="488" cy="100" rx="52" ry="30" transform="rotate(-32 488 100)"/>
+        </g>
+        <ellipse id="fin" cx="282" cy="292" rx="58" ry="31" transform="rotate(26 282 292)"/>
+        <clipPath id="in"><use href="#body"/></clipPath>
+      </defs>
+
+      <g style="--c:#c9e6ff" stroke-linecap="round" stroke-linejoin="round">
+        <use href="#spout" class="rim line" style="fill:none" stroke-width="42"/>
+        <use href="#spout" class="fat line" style="fill:none" stroke-width="27"/>
+      </g>
+      <g>
+        <use class="star" href="#star" x="52" y="172" style="--c:#ffe28f"/>
+        <use class="star" href="#star" x="98" y="66" style="--c:#ffbfce"/>
+        <use class="star" href="#star" x="206" y="52" style="--c:#a6ebd0"/>
+        <use class="star" href="#star" x="314" y="66" style="--c:#d5c4fc"/>
+        <use class="star" href="#star" x="362" y="172" style="--c:#ffe28f"/>
+      </g>
+
+      <g transform="translate(0 180)"><g class="breathe" style="--c:#a9cffc">
+        <use href="#w" class="rim" stroke-width="16"/>
+        <g class="fat" stroke-width="0">
+          <use href="#w"/>
+          <g clip-path="url(#in)">
+            <path d="M20 274C110 304 250 296 372 338L300 400H20Z" style="fill:#fff0e4"/>
+            <path d="M78 316q62 22 142 18M118 342q50 11 104 9" fill="none" style="fill:none;stroke:#f2cdb9;stroke-width:6;stroke-linecap:round"/>
+          </g>
+        </g>
+        <ellipse cx="182" cy="244" rx="21" ry="13" fill="#ffb3c6"/>
+        <circle cx="142" cy="208" r="16" fill="#42355f"/>
+        <circle cx="137" cy="202" r="5.5" fill="#fff"/>
+        <path d="M66 238q20 28 52 14" fill="none" stroke="#42355f" stroke-width="7" stroke-linecap="round"/>
+        <g style="--c:#9ec6fa">
+          <use href="#fin" class="rim" stroke-width="14"/>
+          <use href="#fin" class="fat" stroke-width="0"/>
+        </g>
+      </g></g>
+    </svg>
+    <p class="claymorphism claymorphism--pink plinth" role="status"><span class="yes">Yes, five stars!</span><span class="no">Count once more</span></p>
+  </figure>
+
+  <fieldset class="pad" aria-labelledby="q">
+    <div class="claymorphism__set">
+      <label class="claymorphism claymorphism__key"><input type="radio" name="count" value="1">1</label>
+      <label class="claymorphism claymorphism--lilac claymorphism__key"><input type="radio" name="count" value="2">2</label>
+      <label class="claymorphism claymorphism--butter claymorphism__key"><input type="radio" name="count" value="3">3</label>
+    </div>
+    <!-- use:start -->
+    <div class="claymorphism__set">
+      <label class="claymorphism claymorphism--butter claymorphism__key"><input type="radio" name="count" value="4">4</label>
+      <label class="claymorphism claymorphism__key"><input type="radio" name="count" value="5" checked>5</label>
+      <label class="claymorphism claymorphism--lilac claymorphism__key"><input type="radio" name="count" value="6">6</label>
+      <div class="claymorphism claymorphism--well" role="progressbar" aria-label="Rounds finished" aria-valuenow="4" aria-valuemin="0" aria-valuemax="6">
+        <div class="claymorphism claymorphism--pink claymorphism__fill" style="--value:67%"></div>
+      </div>
+    </div>
+    <!-- use:end -->
+  </fieldset>
+</main>
+</body>
+</html>

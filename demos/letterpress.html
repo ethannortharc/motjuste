@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maren &amp; Theo, the eighth of May</title>
+<style id="core">
+.letterpress {
+  --letterpress-paper: #f1eadc;   /* cotton sheet */
+  --letterpress-edge: #c9bda6;    /* cut side of the thick sheet */
+  --letterpress-ink: #4b6a8c;     /* first ink */
+  --letterpress-ink-2: #7f8a4c;   /* second ink */
+  --letterpress-blind: #e7dfce;   /* pressed without ink */
+  --letterpress-shade: #111c2a;   /* wall turned away from the light */
+  --letterpress-light: #fffefa;   /* wall that catches the light */
+  --letterpress-face: Baskerville, "Hoefler Text", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--letterpress-paper);
+  font-family: var(--letterpress-face);
+  font-weight: 600;
+  /* seven hard steps build the thickness, two soft ones the cast shadow */
+  box-shadow:
+    1px 1px var(--letterpress-edge), 2px 2px var(--letterpress-edge),
+    3px 3px var(--letterpress-edge), 4px 4px var(--letterpress-edge),
+    5px 5px var(--letterpress-edge), 6px 6px var(--letterpress-edge),
+    7px 7px var(--letterpress-edge),
+    12px 14px 14px rgba(52, 42, 26, .42), 30px 38px 60px rgba(52, 42, 26, .34);
+}
+/* the sheet: noise lit from the upper left */
+.letterpress__paper { fill: var(--letterpress-paper); filter: url(#letterpress-paper); }
+.letterpress__grain { lighting-color: var(--letterpress-paper); }
+
+/* everything in this group is pushed into the sheet;
+   scale the group down for a shallower bite on small type */
+.letterpress__press { color: var(--letterpress-ink); fill: currentColor; filter: url(#letterpress-press); }
+.letterpress__shade { flood-color: var(--letterpress-shade); }
+.letterpress__light { flood-color: var(--letterpress-light); }
+
+/* treatments inside a pressed group */
+.letterpress__second { color: var(--letterpress-ink-2); fill: currentColor; }
+.letterpress__blind { color: var(--letterpress-blind); fill: currentColor; }
+.letterpress__line { fill: none; stroke: currentColor; stroke-linecap: round; }
+.letterpress__display { font-size: 168px; letter-spacing: -.01em; }
+.letterpress__text { font-size: 70px; letter-spacing: .01em; }
+.letterpress__caps { font-size: 52px; letter-spacing: .15em; text-transform: uppercase; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #cfc5b3; }
+.board__linen { position: absolute; inset: 0; }
+.board__envelope {
+  position: absolute; left: 97px; top: 75px; width: 1086px; height: 650px;
+  border-radius: 3px; background: #8596a6; transform: rotate(5deg);
+  box-shadow: 1px 1px #6c7d8d, 2px 2px #6c7d8d, 10px 14px 26px rgba(52, 42, 26, .4);
+}
+.board__card { position: absolute; left: 118px; top: 68px; width: 1040px; }
+.board::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(130deg, rgba(255, 250, 234, .26), rgba(255, 250, 234, 0) 42%, rgba(58, 44, 24, .15));
+}
+</style>
+</head>
+<body>
+<div class="board">
+<svg class="board__linen" width="1280" height="800" aria-hidden="true">
+  <filter id="linen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .34" numOctaves="2" seed="3" result="weft"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".34 .012" numOctaves="2" seed="8"/>
+    <feComposite in2="weft" operator="arithmetic" k2=".5" k3=".5"/>
+    <feDiffuseLighting surfaceScale="2.6" diffuseConstant="1.15" lighting-color="#d6ccbb"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+  </filter>
+  <rect width="1280" height="800" fill="#cfc5b3" filter="url(#linen)"/>
+</svg>
+<div class="board__envelope"></div>
+<div class="board__card">
+<!-- use:start -->
+<svg class="letterpress" viewBox="0 0 1040 660">
+  <defs>
+    <filter id="letterpress-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="5" seed="4"/>
+      <feDiffuseLighting class="letterpress__grain" surfaceScale="2.2" diffuseConstant="1.14"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+    </filter>
+    <filter id="letterpress-press" color-interpolation-filters="sRGB">
+      <!-- paper rolling down into the recess -->
+      <feOffset in="SourceAlpha" dx="-1.5" dy="-1.5" result="up"/>
+      <feGaussianBlur stdDeviation="2.5" result="halo"/>
+      <feFlood class="letterpress__shade" flood-opacity=".42"/>
+      <feComposite in2="halo" operator="in" result="roll"/>
+      <!-- inner shadow, upper left -->
+      <feOffset in="SourceAlpha" dx="5" dy="5"/>
+      <feGaussianBlur stdDeviation="1.8" result="floor"/>
+      <feFlood class="letterpress__shade" flood-opacity=".76"/>
+      <feComposite in2="floor" operator="out"/>
+      <feComposite in2="SourceAlpha" operator="in" result="wall"/>
+      <!-- lit rim, lower right -->
+      <feOffset in="SourceAlpha" dx="2.6" dy="2.6"/>
+      <feGaussianBlur stdDeviation=".5"/>
+      <feComposite in2="up" operator="out" result="rim"/>
+      <feFlood class="letterpress__light"/>
+      <feComposite in2="rim" operator="in" result="lit"/>
+      <feMerge><feMergeNode in="roll"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/><feMergeNode in="lit"/></feMerge>
+    </filter>
+    <pattern id="letterpress-beads" x="50" y="50" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path class="letterpress__blind" d="M25 9 41 25 25 41 9 25z"/>
+    </pattern>
+    <path id="letterpress-leaf" fill-rule="evenodd" d="M0 0C25-19 75-21 112 0 78 15 30 15 0 0zM14-1Q56-9 96-1 56 0 14-1z"/>
+  </defs>
+
+  <rect class="letterpress__paper" width="1040" height="660"/>
+
+  <g class="letterpress__press">
+    <text class="letterpress__display" x="96" y="213">Maren</text>
+    <text class="letterpress__display" x="96" y="407"><tspan class="letterpress__second" font-style="italic">&amp;</tspan> Theo</text>
+    <g class="letterpress__second">
+      <path class="letterpress__line" stroke-width="7" d="M838 560C880 470 850 330 905 150"/>
+      <path class="letterpress__line" stroke-width="4" d="M864 434 884 440M869 360 850 364M879 270 902 278"/>
+      <use href="#letterpress-leaf" transform="translate(905 152) rotate(-73) scale(.65)"/>
+      <use href="#letterpress-leaf" transform="translate(881 253) rotate(-38) scale(.82)"/>
+      <use href="#letterpress-leaf" transform="translate(881 253) rotate(-130) scale(.86 -.86)"/>
+      <use href="#letterpress-leaf" transform="translate(870 346) rotate(-34) scale(.92)"/>
+      <use href="#letterpress-leaf" transform="translate(870 346) rotate(-136) scale(.95 -.95)"/>
+      <use href="#letterpress-leaf" transform="translate(864 428) rotate(-33) scale(.98)"/>
+      <use href="#letterpress-leaf" transform="translate(864 428) rotate(-138) scale(1 -1)"/>
+      <use href="#letterpress-leaf" transform="translate(856 500) rotate(-30)"/>
+    </g>
+    <ellipse cx="891" cy="441" rx="11" ry="13"/>
+    <ellipse cx="842" cy="365" rx="12" ry="14"/>
+    <ellipse cx="909" cy="280" rx="11" ry="13"/>
+  </g>
+
+  <g class="letterpress__press" transform="scale(.4)">
+    <rect x="75" y="75" width="2450" height="1500" fill="none" stroke="url(#letterpress-beads)" stroke-width="50"/>
+    <rect class="letterpress__line" x="125" y="125" width="2350" height="1400" stroke-width="16"/>
+    <rect class="letterpress__line" x="151" y="151" width="2298" height="1348" stroke-width="5"/>
+    <text class="letterpress__caps" x="250" y="1175">Invite you to their wedding</text>
+    <path class="letterpress__second" d="M250 1214h690v9H250zM1060 1214h690v9h-690zM1000 1198l20 20-20 20-20-20z"/>
+    <text class="letterpress__text" x="250" y="1315">Saturday, the eighth of May, at four o’clock</text>
+    <text class="letterpress__text" x="250" y="1400">Hollin Lea Walled Garden, supper to follow</text>
+  </g>
+</svg>
+<!-- use:end -->
+</div>
+</div>
+</body>
+</html>

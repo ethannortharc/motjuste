@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quillet Text at 12 pixels</title>
+<style id="core">
+.hinting {
+  --hinting-ink: #0f2a19;    /* lit pixels and text */
+  --hinting-lcd: #c5d3ac;    /* unlit pixels */
+  --hinting-seam: #e0e8d0;   /* gaps between pixels */
+  --hinting-line: #cf380c;   /* outline, guides, control points */
+  --hinting-space: 48px;     /* distance between the two grids */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px var(--hinting-space);
+  color: var(--hinting-ink);
+  font: 16px/1.35 "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+.hinting__cell { margin: 0; min-width: 0; }
+.hinting__grid {
+  display: block;
+  width: 100%;
+  aspect-ratio: 13 / 11;
+  background: var(--hinting-lcd);
+}
+.hinting__grid > path { fill: none; }
+
+/* one SVG unit = one screen pixel; stroke-opacity = how much of it is covered */
+.hinting__px { fill: none; stroke: var(--hinting-ink); stroke-width: 1; }
+
+/* two very wide dashed strokes draw every seam of the grid */
+.hinting__seams {
+  stroke: var(--hinting-seam);
+  stroke-width: 13;
+  stroke-dasharray: .05 .95;
+  stroke-dashoffset: .025;
+}
+.hinting__outline, .hinting__guides, .hinting__points {
+  stroke: var(--hinting-line);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.hinting__guides { stroke-width: 1.5px; stroke-dasharray: 4 4; }
+.hinting__points { stroke-width: 10px; stroke-linecap: square; }
+.hinting__shift {
+  fill: var(--hinting-ink);
+  font: 600 13px ui-monospace, Menlo, Consolas, monospace;
+  text-anchor: middle;
+}
+.hinting__note {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  margin-top: 14px;
+}
+.hinting__note strong { display: block; font-size: 18px; font-weight: 600; }
+.hinting__note code { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+.hinting__actual { display: grid; justify-items: end; gap: 4px; font-size: 12px; }
+.hinting__actual svg {
+  box-sizing: content-box;
+  width: 13px;
+  height: 11px;
+  padding: 8px 12px;
+  background: var(--hinting-lcd);
+  shape-rendering: crispEdges;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --space: 48px;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 32px 48px;
+  background: #e8eedb;
+  color: #0f2a19;
+  font: 16px/1.35 "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+main {
+  width: 100%;
+  max-width: max(640px, calc((100vh - 290px) * 2.36 + 48px));
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px var(--space);
+  align-items: baseline;
+}
+h1 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+header p { margin: 0; color: #a82b07; font-weight: 600; }
+.file {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 2.6fr repeat(3, calc((50% - var(--space) / 2) / 3));
+  margin: 14px 0 28px;
+  padding: 0;
+  list-style: none;
+  font: 14px/44px ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+}
+.file li { background: #cbd7b6; box-shadow: inset -2px 0 #e8eedb; }
+.file li:nth-child(n+7) { background: #cf380c; color: #fafcf3; font-weight: 600; }
+.file li:last-child { box-shadow: none; }
+.hinting { --hinting-space: var(--space); }
+@media (max-width: 700px) {
+  body { padding: 22px 20px 28px; }
+  main { max-width: none; }
+  header { grid-template-columns: 1fr; }
+  h1 { font-size: 27px; }
+  .file { grid-template-columns: repeat(9, 1fr); margin: 12px 0 20px; font-size: 12px; line-height: 34px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>quillet-text.ttf</h1>
+    <p>Instructions: 2.1 KB of 48 KB</p>
+  </header>
+  <ul class="file" aria-label="Tables in the font file">
+    <li>head</li><li>hhea</li><li>hmtx</li><li>cmap</li><li>loca</li><li>glyf</li><li>cvt</li><li>fpgm</li><li>prep</li>
+  </ul>
+<!-- use:start -->
+<div class="hinting">
+  <figure class="hinting__cell">
+    <svg class="hinting__grid" viewBox="0 0 13 11" role="img" aria-label="Letter m with three uneven, grey stems">
+      <g id="hinting-off" class="hinting__px">
+        <path d="M10.5 3v6"/>
+        <path stroke-opacity=".9" d="M2.5 3v1M6.5 3v6"/>
+        <path stroke-opacity=".75" d="M4.5 2v1M8.5 2v1M5.5 3v1M7.5 3v1M2.5 4v1"/>
+        <path stroke-opacity=".6" d="M1.5 3v6M2.5 5v4M5.5 2v1M9.5 2v2M3.5 3v1"/>
+        <path stroke-opacity=".36" d="M1.5 2v1M2.5 2v1M3.5 2v1M7.5 2v1M4.5 3v1M8.5 3v1M5.5 4v5"/>
+        <path stroke-opacity=".19" d="M10.5 2v1M11.5 4v5"/>
+        <path stroke-opacity=".08" d="M6.5 2v1M7.5 4v1M9.5 4v1M11.5 3v1"/>
+      </g>
+      <path class="hinting__seams" d="M0 5.5H13M6.5 0V11"/>
+      <path class="hinting__outline" d="M1.4 9V2.4H2.6V3.4C3 2.7 3.7 2.25 4.6 2.25C5.6 2.25 6.35 2.7 6.7 3.5C7.15 2.7 7.95 2.25 8.9 2.25C10.4 2.25 11.2 3.2 11.2 4.8V9H10V5C10 3.9 9.55 3.35 8.7 3.35C7.6 3.35 6.9 4.1 6.9 5.3V9H5.7V5C5.7 3.9 5.25 3.35 4.4 3.35C3.3 3.35 2.6 4.1 2.6 5.3V9Z"/>
+    </svg>
+    <figcaption class="hinting__note">
+      <div><strong>Outline alone</strong><code>0 instructions</code></div>
+      <div class="hinting__actual"><svg viewBox="0 0 13 11" aria-hidden="true"><use href="#hinting-off"/></svg>actual size</div>
+    </figcaption>
+  </figure>
+  <figure class="hinting__cell">
+    <svg class="hinting__grid" viewBox="0 0 13 11" role="img" aria-label="Letter m with three crisp, equal stems on whole pixels">
+      <g id="hinting-on" class="hinting__px">
+        <path d="M2.5 2v7M6.5 3v6M10.5 3v6M3 2.5h3M7 2.5h3"/>
+      </g>
+      <path class="hinting__seams" d="M0 5.5H13M6.5 0V11"/>
+      <path class="hinting__guides" d="M2 1V10.4M3 1V10.4M6 1V10.4M7 1V10.4M10 1V10.4M11 1V10.4M0 2H13M0 9H13"/>
+      <path class="hinting__outline" d="M2 9V2H3V2.95C3.4 2.35 4 2 4.8 2C5.7 2 6.35 2.3 6.7 3C7.1 2.3 7.9 2 8.8 2C10.2 2 11 2.9 11 4.4V9H10V4.5C10 3.5 9.6 3 8.8 3C7.7 3 7 3.6 7 4.8V9H6V4.5C6 3.5 5.6 3 4.8 3C3.7 3 3 3.6 3 4.8V9Z"/>
+      <path class="hinting__points" d="M2 2h.001M3 2h.001M2 9h.001M3 9h.001M6 9h.001M7 9h.001M10 9h.001M11 9h.001"/>
+      <g class="hinting__shift" transform="scale(.04)">
+        <text x="62.5" y="18.5">+0.6</text><text x="162.5" y="18.5">+0.3</text><text x="262.5" y="18.5">0.0</text>
+      </g>
+    </svg>
+    <figcaption class="hinting__note">
+      <div><strong>Outline with instructions</strong><code>SVTCA[X] MDAP[R] MIRP[R] IUP[X]</code></div>
+      <div class="hinting__actual"><svg viewBox="0 0 13 11" aria-hidden="true"><use href="#hinting-on"/></svg>actual size</div>
+    </figcaption>
+  </figure>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

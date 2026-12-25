@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honey Islands: letters between four islands</title>
+<style id="scene">
+:root{--ink:#12313b;--sea:#c3e3e9;--mid:#a6d4dd;--near:#83c0cd;--land:#f5cf66;--post:#b0105f}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+svg{display:block;width:100%;height:100vh;height:100dvh;overflow:visible;
+font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+svg.defs{position:absolute;width:0;height:0}
+.p{display:none}
+.r2{fill:none;stroke:var(--mid);stroke-width:96;stroke-linejoin:round}
+.r1{fill:none;stroke:var(--near);stroke-width:46;stroke-linejoin:round}
+.land{fill:var(--land);stroke:var(--ink);stroke-width:3}
+.dead{fill:#d3d8d6;stroke:var(--ink);stroke-width:3;stroke-dasharray:9 7}
+.crack{fill:var(--near);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.route{fill:none;stroke:var(--post);stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.pier{stroke:var(--ink);stroke-width:2.5}
+.big{font-weight:800;font-size:180px;letter-spacing:-4px}
+.st{font-weight:700;font-size:48px}
+.nm{font-weight:700;font-size:36px}
+.un{font-weight:600;font-size:34px}
+.sm{font-weight:500;font-size:21px}
+.sea{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:23px}
+.say{font-size:31px}
+.l{text-anchor:start}
+.m text{fill:#fff;font-weight:700;font-size:25px}
+.spin{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* stops of each letter: sender, turn, queue 3-2-1, inside */
+.w{--k:1;--s:130px,225px;--t:130px,400px;--q3:265px,400px;--q2:385px,400px;--q1:505px,400px;--in:655px,400px;
+--o:1000px,270px;--c:1135px,270px;--u2:1135px,415px;--u1:1135px,500px;--j:1135px,562px}
+.w .c{--s:130px,575px}
+.p{--k:.72;--s:100px,140px;--t:100px,195px;--q3:195px,195px;--q2:195px,258px;--q1:195px,321px;--in:195px,374px;
+--o:70px,560px;--c:70px,715px;--u2:70px,715px;--u1:155px,715px;--j:192px,715px}
+.p .c{--s:290px,140px;--t:290px,195px}
+
+/* resting picture, also used for reduced motion */
+.m.a{transform:translate(var(--q1)) scale(var(--k))}
+.m.b{transform:translate(var(--q2)) scale(var(--k))}
+.m.c{transform:translate(var(--q3)) scale(var(--k))}
+.m.x{transform:translate(var(--u1)) scale(var(--k))}
+.m.y{transform:translate(var(--u2)) scale(var(--k))}
+.big.a,.big.b,.up{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+.m,.big,.dn,.up{animation:queue 15s ease-in-out -7s infinite}
+.big{animation-name:count;animation-timing-function:linear}
+.m.x{animation-name:first}
+.m.y{animation-name:second}
+.dn{animation-name:down;animation-timing-function:linear}
+.up{animation-name:up;animation-timing-function:linear}
+.m.b,.big.b{animation-delay:-2s}
+.m.c,.big.c{animation-delay:-12s}
+.spin{animation:turn 5s linear infinite}
+}
+@keyframes queue{
+0%{transform:translate(var(--s)) scale(var(--k));opacity:0}
+3%{transform:translate(var(--s)) scale(var(--k));opacity:1}
+10%{transform:translate(var(--t)) scale(var(--k))}
+18%,31%{transform:translate(var(--q3)) scale(var(--k))}
+35%,64%{transform:translate(var(--q2)) scale(var(--k))}
+68%,92%{transform:translate(var(--q1)) scale(var(--k))}
+97%{transform:translate(var(--in)) scale(var(--k));opacity:1}
+100%{transform:translate(var(--in)) scale(var(--k));opacity:0}}
+@keyframes first{
+0%{transform:translate(var(--o)) scale(var(--k));opacity:0}
+3%{transform:translate(var(--o)) scale(var(--k));opacity:1}
+8%{transform:translate(var(--c)) scale(var(--k))}
+15%,72%{transform:translate(var(--u1)) scale(var(--k));opacity:1}
+76%{transform:translate(var(--j)) scale(var(--k));opacity:1}
+79%,100%{transform:translate(var(--j)) scale(var(--k));opacity:0}}
+@keyframes second{
+0%,33%{transform:translate(var(--o)) scale(var(--k));opacity:0}
+36%{transform:translate(var(--o)) scale(var(--k));opacity:1}
+43%{transform:translate(var(--c)) scale(var(--k))}
+50%,77%{transform:translate(var(--u2)) scale(var(--k))}
+81%,88%{transform:translate(var(--u1)) scale(var(--k));opacity:1}
+92%{transform:translate(var(--j)) scale(var(--k));opacity:1}
+95%,100%{transform:translate(var(--j)) scale(var(--k));opacity:0}}
+@keyframes count{0%,33.32%{opacity:1}33.34%,100%{opacity:0}}
+@keyframes down{0%,66.6%{opacity:1}66.7%,100%{opacity:0}}
+@keyframes up{0%,66.6%{opacity:0}66.7%,100%{opacity:1}}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+@media (max-aspect-ratio:1/1){
+.w{display:none}.p{display:block}
+.p .big{font-size:108px;letter-spacing:-2px}
+.p .st{font-size:27px}.p .nm{font-size:23px}.p .un{font-size:22px}
+.p .sm{font-size:14px}.p .sea{font-size:15.5px}
+.p .route{stroke-width:2.5;stroke-dasharray:2 7}
+.p .pier{stroke-width:2}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="I" d="M-195-20C-205-110-130-190-30-196C70-204 150-180 186-95C215-25 200 70 150 130C95 195-20 215-105 178C-170 148-188 60-195-20Z"/>
+<path id="i" d="M-122-8C-128-60-70-92-5-88C60-84 118-70 126-12C133 42 80 84 14 88C-55 92-116 50-122-8Z"/>
+<path id="k" d="M127 8L99 16L108 27L80 38L104 41L97 55L116 40Z"/>
+<g id="e"><path d="M-52-38H52V38H-52Z" fill="#b0105f" stroke="#fff" stroke-width="2.5"/><path d="M-51-37H51L0-5Z" fill="#e0639f"/></g>
+<path id="z" d="M13 5A14 14 0 1 1 10-10M11-19V-9H1"/>
+<pattern id="h" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15H0Z" fill="#fbf8ee"/><path d="M1 0V15" stroke="#b9c6c6" stroke-width="2"/></pattern>
+<pattern id="v" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15H0Z" fill="#fbf8ee"/><path d="M0 1H15" stroke="#b9c6c6" stroke-width="2"/></pattern>
+</defs></svg>
+
+<svg class="w" viewBox="0 0 1280 800" role="img" aria-label="Four islands exchange letters. Letters to Store queue on its pier and are handled one by one, changing its own jar count. Packer has crashed and is restarting while its letters wait.">
+<g class="r2"><use href="#i" x="175" y="140"/><use href="#i" transform="translate(175 660) rotate(180)"/><use href="#I" transform="translate(810 400) scale(1.05)"/><use href="#i" transform="translate(1135 660) scale(1 1.2)"/></g>
+<g class="r1"><use href="#i" x="175" y="140"/><use href="#i" transform="translate(175 660) rotate(180)"/><use href="#I" transform="translate(810 400) scale(1.05)"/><use href="#i" transform="translate(1135 660) scale(1 1.2)"/></g>
+<path class="route" d="M130 230V400M130 570V400H200M990 270H1135V368"/>
+<path class="pier" fill="url(#h)" d="M205 346H640V454H205Z"/>
+<path class="pier" fill="url(#v)" d="M1071 370H1199V590H1071Z"/>
+<g class="land"><use href="#i" x="175" y="140"/><use href="#i" transform="translate(175 660) rotate(180)"/><use href="#I" transform="translate(810 400) scale(1.05)"/></g>
+<text class="sea say" x="800" y="112">only letters cross the water</text>
+<text class="sea l" x="207" y="326">mailbox: one at a time, in order</text>
+<text class="nm" x="175" y="134">Shop</text><text class="sm" x="175" y="164">2 open orders</text>
+<text class="nm" x="175" y="670">Hives</text><text class="sm" x="175" y="700">8 full combs</text>
+<text class="st" x="810" y="282">Store</text>
+<text class="big a" x="835" y="452">9</text><text class="big b" x="835" y="452">7</text><text class="big c" x="835" y="452">12</text>
+<text class="un" x="835" y="500">jars</text>
+<text class="sm" x="810" y="544">only Store can change it</text>
+<g transform="translate(1135 660)">
+<g class="up"><use class="land" href="#i" transform="scale(1 1.2)"/><text class="sm" y="38">restarted,</text><text class="sm" y="64">reading its mail</text></g>
+<g class="dn"><use class="dead" href="#i" transform="scale(1 1.2)"/><use class="crack" href="#k"/><text class="sm" y="38">crashed,</text><text class="sm" y="64">restarting</text><g transform="translate(-84 -7)"><use class="spin" href="#z"/></g></g>
+<text class="nm" x="10" y="6">Packer</text></g>
+<g class="m a"><use href="#e"/><text y="27">take 3</text></g>
+<g class="m b"><use href="#e"/><text y="27">take 2</text></g>
+<g class="m c"><use href="#e"/><text y="27">add 5</text></g>
+<g class="m x"><use href="#e"/><text y="27">pack 3</text></g>
+<g class="m y"><use href="#e"/><text y="27">pack 2</text></g>
+</svg>
+
+<svg class="p" viewBox="0 0 390 800" role="img" aria-label="Four islands exchange letters. Letters to Store queue on its pier and are handled one by one, changing its own jar count. Packer has crashed and is restarting while its letters wait.">
+<g class="r2"><use href="#i" transform="translate(100 85) scale(.68)"/><use href="#i" transform="translate(290 85) scale(-.68)"/><use href="#I" transform="translate(195 495) scale(.62)"/><use href="#i" transform="translate(290 715) scale(.69 .8)"/></g>
+<g class="r1"><use href="#i" transform="translate(100 85) scale(.68)"/><use href="#i" transform="translate(290 85) scale(-.68)"/><use href="#I" transform="translate(195 495) scale(.62)"/><use href="#i" transform="translate(290 715) scale(.69 .8)"/></g>
+<path class="route" d="M100 146V195H148M290 146V195H242M92 560H70V676"/>
+<path class="pier" fill="url(#v)" d="M151 160H239V395H151Z"/>
+<path class="pier" fill="url(#h)" d="M25 680H225V750H25Z"/>
+<g class="land"><use href="#i" transform="translate(100 85) scale(.68)"/><use href="#i" transform="translate(290 85) scale(-.68)"/><use href="#I" transform="translate(195 495) scale(.62)"/></g>
+<text class="sea l" x="20" y="272">only letters</text><text class="sea l" x="20" y="292">cross the water</text>
+<text class="sea l" x="256" y="262">mailbox:</text><text class="sea l" x="256" y="282">one at a time,</text><text class="sea l" x="256" y="302">in order</text>
+<text class="nm" x="100" y="82">Shop</text><text class="sm" x="100" y="102">2 open orders</text>
+<text class="nm" x="290" y="82">Hives</text><text class="sm" x="290" y="102">8 full combs</text>
+<text class="st" x="195" y="434">Store</text>
+<text class="big a" x="195" y="529">9</text><text class="big b" x="195" y="529">7</text><text class="big c" x="195" y="529">12</text>
+<text class="un" x="195" y="556">jars</text>
+<text class="sm" x="195" y="581">only Store can change it</text>
+<g transform="translate(290 715)">
+<g class="up"><use class="land" href="#i" transform="scale(.69 .8)"/><text class="sm" y="24">restarted,</text><text class="sm" y="42">reading its mail</text></g>
+<g class="dn"><use class="dead" href="#i" transform="scale(.69 .8)"/><use class="crack" href="#k" transform="scale(.69)"/><text class="sm" y="24">crashed,</text><text class="sm" y="42">restarting</text><g transform="translate(-58 -7) scale(.7)"><use class="spin" href="#z"/></g></g>
+<text class="nm" x="8" y="1">Packer</text></g>
+<g class="m a"><use href="#e"/><text y="27">take 3</text></g>
+<g class="m b"><use href="#e"/><text y="27">take 2</text></g>
+<g class="m c"><use href="#e"/><text y="27">add 5</text></g>
+<g class="m x"><use href="#e"/><text y="27">pack 3</text></g>
+<g class="m y"><use href="#e"/><text y="27">pack 2</text></g>
+</svg>
+</body>
+</html>

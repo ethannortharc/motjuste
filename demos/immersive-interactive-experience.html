@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velmora Ninety</title>
+<style id="core">
+@property --yaw{syntax:"<angle>";inherits:true;initial-value:58deg}
+@property --roll{syntax:"<angle>";inherits:true;initial-value:-16deg}
+@property --turn{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --sway{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --open{syntax:"<number>";inherits:true;initial-value:1}
+@property --s{syntax:"<number>";inherits:true;initial-value:1}
+@property --cy{syntax:"<percentage>";inherits:true;initial-value:47%}
+.immersive-interactive-experience{
+  --ground:#1a0a20; /* page colour */
+  --ink:#f6ebf7;    /* text */
+  --light:#ffc98a;  /* anything you can act on */
+  --pace:1.1s;      /* time one step takes to turn */
+  --cx:55.5%;--cy:47%; /* where the object floats */
+  --u:min(.078vw,.125vh); /* one object unit: raise to enlarge */
+  --lean:0deg;      /* extra diagonal, used on phones */
+  --pad:clamp(20px,4.4vw,56px); /* page margin */
+  /* a definite width: every child is absolute, so a flex, grid or inline parent would shrink it to 0 */
+  display:block;box-sizing:border-box;width:100vw;max-width:100%;height:100vh;height:100svh;min-height:640px;
+  position:relative;overflow:hidden;text-align:left;color:var(--ink);background-color:var(--ground);
+  background-image:var(--sky,none),radial-gradient(circle at 70% 38%,#5b2550,#34153d 34%,var(--ground) 68%);
+  font:17px/1.5 Optima,Candara,"Segoe UI",system-ui,sans-serif;
+  transition:--yaw var(--pace),--roll var(--pace),--open var(--pace),--s var(--pace),--cy var(--pace),--turn .9s;
+  &:has([value="1"]:checked){--open:0;--yaw:50deg;--roll:-20deg;--s:1.25}
+  &:has([value="3"]:checked){--open:.5;--yaw:72deg;--roll:-14deg;--shell:.2}
+  &:has([value="4"]:checked){--open:0;--yaw:40deg;--roll:-24deg;--s:.95}
+  /* pointer position turns the object */
+  &:has(.immersive-interactive-experience__look :nth-child(1):hover){--turn:12deg}
+  &:has(.immersive-interactive-experience__look :nth-child(2):hover){--turn:6deg}
+  &:has(.immersive-interactive-experience__look :nth-child(4):hover){--turn:-8deg}
+  &:has(.immersive-interactive-experience__look :nth-child(5):hover){--turn:-16deg}
+  & :is(h2,h3,p){margin:0;font-weight:400}
+  & label{cursor:pointer}
+  & label:has(:focus-visible),& a:focus-visible{outline:2px solid var(--light);outline-offset:5px}
+}
+.immersive-interactive-experience__stage,.immersive-interactive-experience__look{position:absolute;inset:0}
+.immersive-interactive-experience__stage{perspective:calc(var(--u)*2200);perspective-origin:var(--cx) var(--cy)}
+.immersive-interactive-experience__look{display:grid;grid-template-columns:repeat(5,1fr)}
+.immersive-interactive-experience__rig{position:absolute;left:var(--cx);top:var(--cy);transform-style:preserve-3d;pointer-events:none;
+  transform:rotateZ(calc(var(--roll) + var(--lean))) rotateY(calc(var(--yaw) + var(--turn) + var(--sway))) scale3d(var(--s),var(--s),var(--s));
+  animation:iie-sway 7s ease-in-out infinite alternate}
+/* a turned part: d diameter, l length, a place when closed, e travel when open */
+.immersive-interactive-experience__part,.immersive-interactive-experience__orbit{--D:calc(var(--d)*var(--u));
+  position:absolute;left:0;top:0;width:var(--D);height:var(--D);margin:calc(var(--D)/-2);box-sizing:border-box;border-radius:50%;transform-style:preserve-3d;
+  transform:translate3d(calc(var(--x,0)*var(--u)),calc(var(--y,0)*var(--u)),calc((var(--a) + var(--e)*var(--open))*var(--u))) rotateY(var(--aim,0deg))}
+.immersive-interactive-experience__part{--rim:#eadcf0;
+  --metal:linear-gradient(#412650,#a98bb8 16%,#f3e4f6 27%,#957aa6 46%,#4a2d59 78%,#2c1637 92%,#5b3c69);
+  background:linear-gradient(100deg,#ffb57a33,#0000 55%),radial-gradient(closest-side,#ffe9c4,#e9915f calc(var(--spot,0%) - 8%),#35183f var(--spot,0%),#200d28 84%,var(--rim) 87%);
+  &::before,&::after{content:"";position:absolute;background:var(--metal);transition:opacity var(--pace)}
+  &::before{left:50%;top:0;width:calc(var(--l)*var(--u));height:100%;transform-origin:0 50%;transform:translateZ(-.5px) rotateY(90deg);
+    background:linear-gradient(90deg,#1a0a2066 0 4px,#0000 0 calc(100% - 4px),#1a0a2066 0),var(--metal)}
+  &::after{inset:0;border-radius:50%;transform:translateZ(calc(var(--l)*var(--u)*-1 - 1px))}
+}
+.immersive-interactive-experience__part--brass{--rim:#ffd6a0;--metal:linear-gradient(#4a2418,#d9925a 14%,#ffe3b8 26%,#c47c48 46%,#5e2c22 80%,#3b1a1c 92%,#8a4e34)}
+.immersive-interactive-experience__part--shell::before,.immersive-interactive-experience__part--shell::after{opacity:var(--shell,1)}
+.immersive-interactive-experience__part--lit{--metal:linear-gradient(#ffb36a,#fff1d6 26%,#ff9d5c 70%,#ffd9a0);
+  background:radial-gradient(circle at 36% 30%,#fff,#ffe2b0 14%,#ffb36a 46%,#ff8d5c 78%,#ffe6bf 96%);
+  box-shadow:0 0 calc(var(--u)*80) #ff9d5c,0 0 calc(var(--u)*18) #ffe0ac}
+.immersive-interactive-experience__beam{position:absolute;left:0;top:calc(var(--u)*-75);height:calc(var(--u)*150);width:calc((406 + 230*var(--open))*var(--u));
+  transform-origin:0 50%;transform:translate3d(1px,0,calc((170 + 80*var(--open))*var(--u))) rotateY(90deg);
+  clip-path:polygon(0 0,100% 46%,100% 54%,0 100%);background:linear-gradient(90deg,#ffb36a99,#fff0d0)}
+.immersive-interactive-experience__orbit{border:1px solid #ffc98a66;animation:iie-spin 36s linear infinite;
+  &::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-6px;border-radius:50%;background:var(--light)}}
+/* the handle always faces the visitor */
+.immersive-interactive-experience__grip{position:absolute;left:0;top:0;
+  transform:translateZ(calc((185 + 80*var(--open))*var(--u))) rotateY(calc(-1*(var(--yaw) + var(--turn) + var(--sway)))) rotateZ(calc(-1*(var(--roll) + var(--lean)))) scale(calc(1/var(--s))) translate3d(calc(var(--u)*-14),0,calc(var(--u)*130));
+  &::before{content:"";position:absolute;left:-9px;top:-9px;width:12px;height:12px;border:3px solid #fff;border-radius:50%;background:var(--ground)}
+  &::after{content:"";position:absolute;left:-1px;top:9px;width:2px;height:calc(var(--u)*160);background:#fff}
+  & label{position:absolute;z-index:1;top:calc(var(--u)*165);transform:translateX(var(--grip-x,-50%));padding:10px 20px;border-radius:99px;white-space:nowrap;pointer-events:auto;background:var(--light);color:var(--ground);font-weight:600;box-shadow:0 8px 30px #0008}
+  & label:hover{background:#fff}}
+.immersive-interactive-experience__copy{position:absolute;left:var(--pad);top:112px;width:370px;display:grid;pointer-events:none;
+  & article{grid-area:1/1}
+  & b{font-size:20px;font-weight:600;color:var(--light)}
+  & h2{margin:10px 0 14px;font-size:44px;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}}
+/* one text and one handle per step */
+.immersive-interactive-experience :is(article,.immersive-interactive-experience__grip label){visibility:hidden;opacity:0;transition:opacity .5s}
+.immersive-interactive-experience:has([value="1"]:checked) :is(article,.immersive-interactive-experience__grip label):nth-child(1),
+.immersive-interactive-experience:has([value="2"]:checked) :is(article,.immersive-interactive-experience__grip label):nth-child(2),
+.immersive-interactive-experience:has([value="3"]:checked) :is(article,.immersive-interactive-experience__grip label):nth-child(3),
+.immersive-interactive-experience:has([value="4"]:checked) article:nth-child(4){visibility:visible;opacity:1}
+.immersive-interactive-experience:has([value="4"]:checked) .immersive-interactive-experience__grip{visibility:hidden}
+.immersive-interactive-experience__bar{position:absolute;right:var(--pad);top:24px;display:flex;align-items:center;gap:20px;font-size:16px;
+  & input{width:16px;height:16px;margin:0 8px 0 0;vertical-align:-2px;accent-color:var(--light)}
+  & label+label{padding:8px 18px;border:1.5px solid var(--ink);border-radius:99px;background:var(--ground)}
+  & label+label:hover{background:var(--ink);color:var(--ground)}
+  & label:nth-child(3){display:none}}
+.immersive-interactive-experience__next{position:absolute;inset:auto var(--pad) 28px}
+.immersive-interactive-experience__rail,.immersive-interactive-experience__gains{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
+.immersive-interactive-experience__rail{margin:10px 0 20px;
+  & label{padding-top:8px;border-top:3px solid #f6ebf740;color:#cdb9d3}
+  & label:has(:checked),& label:has(~ label :checked){border-color:var(--light)}
+  & label:has(:checked),& label:hover{color:var(--light)}
+  & input{position:absolute;opacity:0}}
+.immersive-interactive-experience__gains{
+  & section{display:grid;grid-template-rows:auto 0fr;align-content:start;opacity:.58;transition:.8s}
+  & h3{font-size:19px;line-height:1.4}
+  & p{overflow:hidden;min-height:0;opacity:0;font-size:15px;line-height:1.45;transition:opacity .8s}}
+.immersive-interactive-experience__cta{display:grid;align-items:start;text-align:center;
+  & *{grid-area:1/1;padding:10px 16px;border:1.5px dashed #f6ebf770;border-radius:99px;color:#bba6c2;font-size:16px}
+  & a{visibility:hidden;border:1.5px solid var(--light);background:var(--light);color:var(--ground);font-weight:600;text-decoration:none}
+  & a:hover{background:#fff}}
+/* tour finished or skipped */
+.immersive-interactive-experience:has([value="4"]:checked){
+  & section{grid-template-rows:auto 1fr;opacity:1}
+  & section p{opacity:1}
+  & .immersive-interactive-experience__cta a{visibility:visible}
+  & .immersive-interactive-experience__cta span,& .immersive-interactive-experience__bar label:nth-child(2){display:none}
+  & .immersive-interactive-experience__bar label:nth-child(3){display:block}}
+/* flat view: no perspective, no movement */
+.immersive-interactive-experience:has([type=checkbox]:checked){--turn:0deg;
+  & .immersive-interactive-experience__stage{perspective:none}
+  & :is(.immersive-interactive-experience__rig,.immersive-interactive-experience__orbit){animation:none}}
+@keyframes iie-sway{from{--sway:-5deg}to{--sway:5deg}}
+@keyframes iie-spin{to{rotate:360deg}}
+@media (max-width:760px){
+  .immersive-interactive-experience{--u:min(.113vw,.055vh);--cx:43%;--cy:57.5%;--lean:-26deg;--grip-x:-35%;
+    &:has([value="4"]:checked){--cy:46%;--s:.75}}
+  .immersive-interactive-experience__copy{top:76px;width:auto;right:var(--pad);font-size:16px;line-height:1.4;
+    & h2{margin:4px 0 8px;font-size:30px}}
+  .immersive-interactive-experience__bar{gap:14px;top:18px}
+  .immersive-interactive-experience__next{bottom:16px;& >p{display:none}}
+  .immersive-interactive-experience__rail{margin:0 0 12px;gap:8px}
+  .immersive-interactive-experience__gains{grid-template-columns:1fr;gap:4px;& h3{font-size:17px}}
+  .immersive-interactive-experience__cta{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.immersive-interactive-experience,.immersive-interactive-experience *,.immersive-interactive-experience ::before,.immersive-interactive-experience ::after{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#1a0a20;color-scheme:dark}
+main{position:relative;font-family:Optima,Candara,"Segoe UI",system-ui,sans-serif;color:#f6ebf7;
+  --sky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='460' fill='%23ffe9d6'%3E%3Ccircle cx='40' cy='70' r='1'/%3E%3Ccircle cx='150' cy='210' r='.8'/%3E%3Ccircle cx='228' cy='36' r='1.4'/%3E%3Ccircle cx='310' cy='300' r='.9'/%3E%3Ccircle cx='402' cy='128' r='1'/%3E%3Ccircle cx='476' cy='390' r='1.5'/%3E%3Ccircle cx='96' cy='402' r='1.1'/%3E%3Ccircle cx='350' cy='430' r='.7'/%3E%3C/svg%3E")}
+.logo{position:absolute;z-index:1;left:clamp(20px,4.4vw,56px);top:26px;display:flex;align-items:center;gap:10px;font-size:22px;line-height:32px}
+.logo svg{width:26px;fill:none;stroke:#ffc98a;stroke-width:2}
+#reserve{position:absolute;z-index:2;inset:0;display:grid;place-content:center;justify-items:start;padding:24px;background:#1a0a20ee;visibility:hidden;opacity:0;transition:opacity .4s}
+#reserve:target{visibility:visible;opacity:1}
+#reserve h2{margin:0;font-size:40px;font-weight:400;line-height:1.1}
+#reserve p{margin:12px 0 24px;max-width:22em;font-size:18px;line-height:1.5}
+#reserve a{color:#ffc98a;font-size:17px;text-underline-offset:4px}
+@media (max-width:760px){.logo{top:20px;font-size:19px;gap:7px}.logo svg{width:22px}}
+@media (prefers-reduced-motion:reduce){#reserve{transition:none}}
+</style>
+</head>
+<body>
+<main id="tour">
+<div class="logo"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6"/><ellipse cx="13" cy="13" rx="12" ry="4.5" transform="rotate(-28 13 13)"/></svg>Velmora</div>
+<!-- use:start -->
+<div class="immersive-interactive-experience">
+  <div class="immersive-interactive-experience__stage">
+    <div class="immersive-interactive-experience__look"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="immersive-interactive-experience__rig">
+      <i class="immersive-interactive-experience__orbit" style="--d:330;--a:185;--e:80"></i>
+      <i class="immersive-interactive-experience__orbit" style="--d:470;--a:185;--e:80;animation-direction:reverse"></i>
+      <i class="immersive-interactive-experience__beam"></i>
+      <i class="immersive-interactive-experience__part" style="--d:226;--l:130;--a:290;--e:180"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--lit" style="--d:186;--l:14;--a:185;--e:80"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--brass" style="--d:200;--l:30;--a:172;--e:13;--spot:82%"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--shell" style="--d:180;--l:310;--a:150;--e:-45;--spot:64%"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--brass" style="--d:46;--l:170;--a:40;--e:-30;--y:-115"></i>
+      <i class="immersive-interactive-experience__part" style="--d:126;--l:80;--a:-158;--e:-102;--spot:32%"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--brass" style="--d:48;--l:36;--a:-198;--e:-102;--x:-88;--aim:-90deg"></i>
+      <i class="immersive-interactive-experience__part immersive-interactive-experience__part--brass" style="--d:76;--l:100;--a:-236;--e:-150;--spot:30%"></i>
+      <div class="immersive-interactive-experience__grip"><label for="iie-2">Open it up</label><label for="iie-3">Look inside</label><label for="iie-4">Put it together</label></div>
+    </div>
+  </div>
+  <div class="immersive-interactive-experience__copy">
+    <article><b>1 of 4</b><h2>A sky machine in seven parts</h2><p>Turn it, open it, and see why it stays sharp on a cold night.</p></article>
+    <article><b>2 of 4</b><h2>Two kinds of glass, one sharp star</h2><p>The front pair bends red and blue light to the same point, so bright stars keep clean edges.</p></article>
+    <article><b>3 of 4</b><h2>Nothing in the way of the light</h2><p>No mirrors, no struts. Ninety millimetres of starlight narrow to a single point.</p></article>
+    <article><b>4 of 4</b><h2>Built to live by the back door</h2><p>Together it weighs 3.1 kg, and it is ready before your eyes are.</p></article>
+  </div>
+  <div class="immersive-interactive-experience__bar"><label><input type="checkbox">Flat view</label><label for="iie-4">Skip tour</label><label for="iie-1">Replay tour</label></div>
+  <div class="immersive-interactive-experience__next">
+    <p>Move to look around, or press ← → to change step</p>
+    <div class="immersive-interactive-experience__rail" role="radiogroup" aria-label="Tour steps">
+      <label><input type="radio" name="iie" id="iie-1" value="1">Whole</label>
+      <label><input type="radio" name="iie" id="iie-2" value="2" checked>Lens</label>
+      <label><input type="radio" name="iie" id="iie-3" value="3">Light</label>
+      <label><input type="radio" name="iie" id="iie-4" value="4">Yours</label>
+    </div>
+    <div class="immersive-interactive-experience__gains">
+      <section><h3>Ready in two minutes</h3><p>No tools and no alignment. Set it down and look.</p></section>
+      <section><h3>Saturn by the weekend</h3><p>Rings, moons and cloud bands, even from a city garden.</p></section>
+      <section><h3>Serviced for 25 years</h3><p>Every part comes off, so every part can be replaced.</p></section>
+      <div class="immersive-interactive-experience__cta"><span>Reserve after step 4</span><a href="#reserve">Reserve yours for €640</a></div>
+    </div>
+  </div>
+</div>
+<!-- use:end -->
+<aside id="reserve"><h2>One Ninety is set aside</h2><p>We hold it until Sunday. You pay when it ships in March.</p><a href="#tour">Back to the telescope</a></aside>
+</main>
+</body>
+</html>

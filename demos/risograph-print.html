@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night Swimmers, issue 7</title>
+<style id="core">
+/* Draw each plate in black, like a stencil master:
+   black = full ink, opacity = grainy tone, white = knocked out. */
+.risograph-print {
+  --risograph-print-paper: #f5f0e3;   /* uncoated stock */
+  --risograph-print-ink-1: #ff48b0;   /* first drum, fluorescent pink */
+  --risograph-print-ink-2: #4468d0;   /* second drum, medium blue */
+  --risograph-print-density: .95;     /* how much ink is laid down */
+  --risograph-print-shift-x: 7px;     /* plate 2 drift, sideways */
+  --risograph-print-shift-y: 5px;     /* plate 2 drift, downwards */
+  display: block;
+  isolation: isolate;
+}
+.risograph-print__paper {
+  fill: var(--risograph-print-paper);
+}
+/* Plates multiply, so two inks make a third colour */
+.risograph-print__plate {
+  fill: #000;
+  mix-blend-mode: multiply;
+}
+.risograph-print__plate--1 {
+  filter: url(#risograph-print-1);
+}
+.risograph-print__plate--2 {
+  filter: url(#risograph-print-2);
+  transform: translate(var(--risograph-print-shift-x), var(--risograph-print-shift-y));
+}
+/* Ink colours, read by the feFlood inside each filter */
+.risograph-print__ink-1 {
+  flood-color: var(--risograph-print-ink-1);
+  flood-opacity: var(--risograph-print-density);
+}
+.risograph-print__ink-2 {
+  flood-color: var(--risograph-print-ink-2);
+  flood-opacity: var(--risograph-print-density);
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f5f0e3; }
+.title { font: 900 150px "Arial Black", "Helvetica Neue", Arial, sans-serif; }
+.note { font: 700 20px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.line { fill: none; stroke: #000; }
+.cut { fill: #fff; }
+.cut-line { fill: none; stroke: #fff; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<svg class="risograph-print" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Zine cover: Night Swimmers, issue 7">
+<defs>
+  <linearGradient id="water" x1="0" y1="1" x2="1" y2="0">
+    <stop offset=".1" stop-opacity=".36"/><stop offset=".9" stop-opacity=".8"/>
+  </linearGradient>
+  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <circle cx="6.5" cy="6.5" r="4.3"/>
+  </pattern>
+  <g id="body">
+    <path d="M-38-44C-36-58-14-56 0-56S36-58 38-44C38-10 24 10 23 34 23 50 27 62 26 78H-26C-27 62-23 50-23 34-24 10-38-10-38-44Z"/>
+    <path d="M2 70H27C28 110 20 140 16 165 14 185 16 200 10 212 4 214 2 204 2 194 2 170 0 150 1 130ZM-2 70H-27C-32 110-28 138-27 160-26 180-32 194-28 206-22 210-16 200-15 188-13 160-4 130-2 100Z"/>
+    <path d="M22-52C26-80 28-104 30-128 31-146 30-160 35-174 40-182 47-176 46-164 46-146 46-136 45-122 45-96 44-70 38-40Z"/>
+    <path d="M-24-54C-44-58-62-46-78-28-90-14-94 6-96 26-98 38-92 46-86 42-80 36-80 20-72 4-64-10-50-20-36-26Z"/>
+    <path d="M-10-72H10V-50H-10Z"/><ellipse cy="-77" rx="19" ry="23"/>
+  </g>
+  <g id="kit">
+    <ellipse cy="-77" rx="19" ry="23"/>
+    <path d="M-23 30H23C23 50 28 66 27 94H3L0 82-3 94H-28C-28 66-23 50-23 30Z"/>
+  </g>
+  <g id="pair">
+    <use href="#body" transform="translate(770 270) rotate(-38) scale(.85)"/>
+    <use href="#body" transform="translate(1030 455) rotate(62) scale(.8)"/>
+  </g>
+  <path id="ripple" d="M0 0q10-10 20 0t20 0 20 0 20 0M24 17q10-10 20 0t20 0 20 0"/>
+  <g id="mark"><circle r="10"/><path d="M-18 0H18M0-18V18"/></g>
+  <g id="marks" class="line" stroke-width="2">
+    <use href="#mark" x="36" y="36"/><use href="#mark" x="1244" y="36"/>
+    <use href="#mark" x="36" y="764"/><use href="#mark" x="1244" y="764"/>
+  </g>
+  <filter id="fibre" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".03 .4" numOctaves="3" seed="5"/>
+    <feColorMatrix values="0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .5 -.2"/>
+  </filter>
+</defs>
+
+<rect class="risograph-print__paper" width="1280" height="800"/>
+
+<g transform="translate(240 6)">
+<!-- use:start -->
+<svg class="risograph-print" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <filter id="risograph-print-1" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0" result="tone"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="grain"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .02" numOctaves="2" seed="9" result="blotch"/>
+      <feComposite in="grain" in2="blotch" operator="arithmetic" k2="2.2" k3="1.1" k4="-1.15" result="noise"/>
+      <feComposite in="tone" in2="noise" operator="arithmetic" k2="5.6" k3="-5" result="plate"/>
+      <feFlood class="risograph-print__ink-1" result="ink"/>
+      <feComposite in="ink" in2="plate" operator="in"/>
+    </filter>
+    <filter id="risograph-print-2" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0" result="tone"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="21" result="grain"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".005 .024" numOctaves="2" seed="33" result="blotch"/>
+      <feComposite in="grain" in2="blotch" operator="arithmetic" k2="2.2" k3="1.1" k4="-1.15" result="noise"/>
+      <feComposite in="tone" in2="noise" operator="arithmetic" k2="5.6" k3="-5" result="plate"/>
+      <feFlood class="risograph-print__ink-2" result="ink"/>
+      <feComposite in="ink" in2="plate" operator="in"/>
+    </filter>
+    <linearGradient id="risograph-print-fade" x2="0" y2="1">
+      <stop offset=".3"/><stop offset="1" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect class="risograph-print__paper" width="400" height="400"/>
+  <g class="risograph-print__plate risograph-print__plate--1">
+    <circle cx="200" cy="200" r="168" fill="url(#risograph-print-fade)"/>
+    <circle cx="258" cy="136" r="46" fill="#fff"/>
+  </g>
+  <g class="risograph-print__plate risograph-print__plate--2">
+    <circle cx="258" cy="136" r="46"/>
+    <path d="M24 232q29-26 58 0t58 0 58 0 58 0 58 0 58 0M54 274q29-26 58 0t58 0 58 0 58 0 58 0M24 316q29-26 58 0t58 0 58 0 58 0 58 0 58 0" fill="none" stroke="#000" stroke-width="19" stroke-linecap="round"/>
+  </g>
+</svg>
+<!-- use:end -->
+</g>
+
+<g class="risograph-print__plate risograph-print__plate--1">
+  <use href="#pair"/>
+  <circle class="line" cx="1060" cy="200" r="70" stroke-width="48"/>
+  <circle class="line" cx="636" cy="476" r="48" stroke-width="36"/>
+  <circle cx="1118" cy="616" r="104" fill="url(#dots)"/>
+  <g class="title">
+    <text x="66" y="504" textLength="468" lengthAdjust="spacingAndGlyphs">Night</text>
+    <text x="66" y="726" textLength="900" lengthAdjust="spacingAndGlyphs">Swimmers</text>
+  </g>
+  <path d="M604 764h36v18h-36z"/>
+  <use href="#marks"/>
+</g>
+
+<g class="risograph-print__plate risograph-print__plate--2">
+  <path fill="url(#water)" d="M700 66C630 90 625 160 648 230 668 300 640 350 632 420 622 520 400 540 396 650 394 726 520 744 640 742 800 738 1000 752 1120 730 1230 708 1224 600 1200 500 1180 410 1236 330 1222 220 1210 100 1130 62 1000 70 900 78 800 40 700 66Z"/>
+  <path class="line" stroke-width="13" stroke-linecap="round" d="M74 576q29-26 58 0t58 0 58 0 58 0 58 0 58 0"/>
+  <use href="#pair" x="22" y="30"/>
+  <circle class="line" cx="1080" cy="228" r="70" stroke-width="48"/>
+  <g class="cut-line" stroke-width="5">
+    <use href="#ripple" x="800" y="126"/><use href="#ripple" x="892" y="322"/>
+    <use href="#ripple" x="1112" y="342"/><use href="#ripple" x="752" y="556"/>
+  </g>
+  <use href="#pair" class="cut"/>
+  <use href="#kit" transform="translate(770 270) rotate(-38) scale(.85)"/>
+  <use href="#kit" transform="translate(1030 455) rotate(62) scale(.8)"/>
+  <circle class="cut-line" cx="1060" cy="200" r="70" stroke-width="48"/>
+  <circle class="line" cx="1060" cy="200" r="70" stroke-width="48" pathLength="8" stroke-dasharray="1 1"/>
+  <g class="note">
+    <text x="60" y="90">Issue 7, August</text>
+    <text x="60" y="116">Drawings made after</text>
+    <text x="60" y="142">the pool has closed</text>
+  </g>
+  <path d="M622 764h36v18h-36z"/>
+  <use href="#marks"/>
+</g>
+
+<rect width="1280" height="800" filter="url(#fibre)"/>
+</svg>
+</body>
+</html>

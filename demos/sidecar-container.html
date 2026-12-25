@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry tickets at Orrin Bay</title>
+<style id="scene">
+:root{--ink:#0f2a35;--sea:#c6dcd9;--deck:#f2f7f4;--app:#134052;--help:#ff7d48;--folder:#ffd257;--mint:#7fe3b6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh;height:100svh}
+.wide{display:block;min-height:500px}
+.tall{display:none;min-height:640px}
+text{fill:var(--ink);font-weight:500}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.wide text{font-size:23px}
+.wide .t1{font-size:50px;letter-spacing:-.5px}
+.wide .t2{font-size:35px;letter-spacing:-.3px}
+.wide .t3{font-size:29px}
+.wide .h{font-size:28px}
+.wide .s text{font-size:21px}
+.tall text{font-size:15px}
+.tall .t1{font-size:24px;letter-spacing:-.3px}
+.tall .t2{font-size:18px;letter-spacing:-.2px}
+.tall .t3{font-size:17px}
+.tall .h{font-size:16px}
+svg .t1{fill:#fff}
+svg .t3{fill:#c3e4e2}
+.pod{fill:var(--deck);stroke:var(--ink);stroke-width:4}
+.tall .pod{stroke-width:3}
+.app{fill:var(--app)}
+.help{fill:var(--help)}
+.fold{fill:var(--folder)}
+.l{fill:none;stroke:var(--ink);stroke-width:3}
+.tall .l{stroke-width:2.4}
+.a{marker-end:url(#tip)}
+.lamp{fill:var(--mint);stroke:var(--ink);stroke-width:3;animation:beat 4s ease-in-out infinite}
+.paper{fill:#fff;stroke:var(--ink);stroke-width:2}
+.go{animation:go 4s linear -2s infinite}
+.s{animation:go 12s linear -2s infinite}
+.s:nth-of-type(2){animation-delay:-6s}
+.s:nth-of-type(3){animation-delay:-10s}
+.tall .s{animation-duration:8s;animation-delay:-2s}
+.tall .s:nth-of-type(2){animation-delay:-6s}
+@keyframes go{
+0%{transform:translate(0,0);opacity:0}
+9%,91%{opacity:1}
+100%{transform:translate(var(--x,0px),var(--y,0px));opacity:0}
+}
+@keyframes beat{0%,100%{fill:#7fe3b6}50%{fill:#2fae7c}}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+.wide{display:none}
+.tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+.go,.s,.lamp{animation-play-state:paused!important}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f2a35"/></marker>
+<pattern id="ribs" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h7v16H0z" fill="#0f2a35" opacity=".3"/></pattern>
+<g id="slip"><path class="paper" d="M-15-12h30v24h-30z"/><path d="M-9-4H9M-9 4H4" stroke="#0f2a35" stroke-width="2.5"/></g>
+<g id="ticket"><path d="M-19-12h38v7a5 5 0 0 0 0 10v7h-38v-7a5 5 0 0 0 0-10z" fill="#7fe3b6" stroke="#0f2a35" stroke-width="2"/><path d="M6-9V9" stroke="#0f2a35" stroke-width="2" stroke-dasharray="3 3"/></g>
+<g id="one"><circle cy="-13" r="10"/><path d="M-17 18a17 17 0 0 1 34 0z"/></g>
+<g id="people" fill="#134052" stroke="#c6dcd9" stroke-width="3"><use href="#one" x="-19" y="-5"/><use href="#one" x="19" y="-5"/><use href="#one" y="5"/></g>
+<g id="drawer"><path d="M-55-18H55v36H-55z" fill="#f2f7f4" stroke="#0f2a35" stroke-width="4"/><path d="M-14 0h28" stroke="#0f2a35" stroke-width="6"/></g>
+<g id="archive"><use href="#drawer" y="-36"/><use href="#drawer"/><use href="#drawer" y="36"/></g>
+<g id="power"><circle r="24" fill="#0f2a35"/><path d="M-8-7a11 11 0 1 0 16 0M0-14v12" fill="none" stroke="#7fe3b6" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ticket app and a smaller log helper run next to each other in one pod with one power switch. The app writes to a shared folder; the helper reads it and sends the logs to an archive.">
+<rect class="pod" x="206" y="66" width="848" height="654" rx="18"/>
+
+<text class="h b m" x="740" y="118">Start and stop together</text>
+<path class="l" d="M475 210V162H895V270"/>
+<use href="#power" x="740" y="162"/>
+
+<path class="app" d="M240 210h470v250H240z"/>
+<path fill="url(#ribs)" d="M240 396h470v64H240z"/>
+<text class="t1 b" x="270" y="286">ferry-tickets</text>
+<text class="t3" x="272" y="329">sells tickets,</text>
+<text class="t3" x="272" y="365">nothing else</text>
+
+<path class="help" d="M770 270h250v190H770z"/>
+<path fill="url(#ribs)" d="M770 396h250v64H770z"/>
+<text class="t2 b" x="792" y="332">log-shipper</text>
+<text x="793" y="367">sends the logs</text>
+
+<circle class="lamp" cx="475" cy="210" r="11"/>
+<circle class="lamp" cx="895" cy="270" r="11"/>
+
+<path class="fold" d="M240 550H462l14-42H774l14 42H1020V684H240z"/>
+<text class="b m" x="625" y="540">shared log folder</text>
+
+<path class="l a" d="M340 460V548"/>
+<path class="l a" d="M895 550V464"/>
+<use class="go" style="--y:46px" href="#slip" x="340" y="475"/>
+<use class="go" style="--y:-42px" href="#slip" x="895" y="534"/>
+<text x="366" y="511">writes</text>
+<text x="921" y="511">reads</text>
+
+<g>
+<g class="s" style="--x:555px"><path class="paper" d="M256 588h168v56H256z"/><text class="m" x="340" y="623">sold 2 seats</text></g>
+<g class="s" style="--x:555px"><path class="paper" d="M256 588h168v56H256z"/><text class="m" x="340" y="623">sold 1 van</text></g>
+<g class="s" style="--x:555px"><path class="paper" d="M256 588h168v56H256z"/><text class="m" x="340" y="623">sold 4 bikes</text></g>
+</g>
+
+<use href="#people" x="80" y="320"/>
+<text class="m" x="86" y="396">passengers</text>
+<path class="l a" d="M136 290H238"/>
+<path class="l a" d="M240 346H138"/>
+<use class="go" style="--x:-48px" href="#ticket" x="218" y="346"/>
+
+<path class="l a" d="M1020 346H1112"/>
+<use class="go" style="--x:46px" href="#slip" x="1038" y="346"/>
+<use href="#archive" x="1171" y="346"/>
+<text class="m" x="1171" y="436">log archive</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ticket app and a smaller log helper run next to each other in one pod with one power switch. The app writes to a shared folder; the helper reads it and sends the logs to an archive.">
+<rect class="pod" x="13" y="118" width="364" height="640" rx="14"/>
+
+<text class="h b m" x="211" y="163">Start and stop together</text>
+<path class="l" d="M165 250V200H285V330"/>
+<use href="#power" transform="translate(235 200) scale(.75)"/>
+
+<path class="app" d="M28 250h200v240H28z"/>
+<path fill="url(#ribs)" d="M28 432h200v58H28z"/>
+<text class="t1 b" x="42" y="322">ferry-tickets</text>
+<text class="t3" x="43" y="352">sells tickets,</text>
+<text class="t3" x="43" y="375">nothing else</text>
+
+<path class="help" d="M242 330h120v160H242z"/>
+<path fill="url(#ribs)" d="M242 432h120v58H242z"/>
+<text class="t2 b" x="251" y="375">log-shipper</text>
+<text x="251" y="399">sends logs</text>
+
+<circle class="lamp" cx="165" cy="250" r="8"/>
+<circle class="lamp" cx="285" cy="330" r="8"/>
+
+<path class="fold" d="M28 600H112l10-36H260l10 36H362V732H28z"/>
+<text class="b m" x="191" y="590">shared folder</text>
+
+<path class="l a" d="M80 490V598"/>
+<path class="l a" d="M302 600V493"/>
+<use class="go" style="--y:66px" href="#slip" x="80" y="506"/>
+<use class="go" style="--y:-62px" href="#slip" x="302" y="582"/>
+<text x="102" y="541">writes</text>
+<text x="323" y="541">reads</text>
+
+<g>
+<g class="s" style="--x:222px"><path class="paper" d="M31 642h100v48H31z"/><text class="m" x="81" y="671">sold 2 seats</text></g>
+<g class="s" style="--x:222px"><path class="paper" d="M31 642h100v48H31z"/><text class="m" x="81" y="671">sold 1 van</text></g>
+</g>
+
+<use href="#people" x="67" y="50"/>
+<text x="112" y="56">passengers</text>
+<path class="l a" d="M50 84V247"/>
+<path class="l a" d="M88 250V87"/>
+<use class="go" style="--y:-116px" href="#ticket" x="88" y="230"/>
+
+<path class="l a" d="M337 330V85"/>
+<use class="go" style="--y:-190px" href="#slip" x="337" y="306"/>
+<use href="#archive" transform="translate(337 51) scale(.52)"/>
+<text class="e" x="299" y="56">log archive</text>
+</svg>
+</body>
+</html>

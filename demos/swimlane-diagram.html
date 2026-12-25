@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spoke &amp; Pawl: how a repair gets done</title>
+<style id="core">
+.swimlane-diagram {
+  --lanes: 4;            /* number of bands */
+  --steps: 9;            /* number of positions along the flow */
+  --height: 460px;       /* overall height of the chart */
+  --head: 124px;         /* room for the role names */
+  --pad-flow: 12px;      /* space before and after a box, along the flow */
+  --pad-across: 24px;    /* space between a box and its band's edges */
+  --line: 4px;           /* arrow thickness */
+  --tip: 14px;           /* arrowhead length */
+  --ink: #1f2544;        /* lines and text */
+  --paper: #fffdf5;      /* box fill */
+  box-sizing: border-box;
+  display: grid;
+  grid-template: repeat(var(--lanes), minmax(0, 1fr)) / var(--head) repeat(var(--steps), minmax(0, 1fr));
+  width: 100%;
+  height: var(--height);
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  color: var(--ink);
+  font: 600 15px/1.15 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.swimlane-diagram * { box-sizing: border-box; }
+
+/* A band: role name first, then a lighter track. --lane picks its place. */
+.swimlane-diagram__lane {
+  grid-area: var(--lane) / 1 / auto / -1;
+  display: grid;
+  grid-template-columns: var(--head) 1fr;
+  background: var(--tint);
+}
+.swimlane-diagram__lane + .swimlane-diagram__lane { border-block-start: 2px solid var(--ink); }
+.swimlane-diagram__lane::after { content: ""; background: #ffffff85; border-inline-start: 2px solid var(--ink); }
+.swimlane-diagram__role { writing-mode: horizontal-tb; display: grid; place-content: center; text-align: center; font-size: 1.13em; font-weight: 700; }
+
+/* A step: --lane is its owner, --at its position along the flow. */
+.swimlane-diagram__steps { display: contents; list-style: none; }
+.swimlane-diagram__step {
+  grid-area: var(--lane) / calc(var(--at) + 1);
+  position: relative;
+  display: grid;
+  padding-block: var(--pad-across);
+  padding-inline: var(--pad-flow);
+}
+.swimlane-diagram__box {
+  writing-mode: horizontal-tb;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15em;
+  border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+}
+.swimlane-diagram__box--end { border-radius: 99px; background: var(--ink); color: var(--paper); }
+.swimlane-diagram__box small { font-size: 12px; font-weight: 500; }
+
+/* The arrow coming in from the step before. --hop is how many bands it crosses. */
+.swimlane-diagram__step::before, .swimlane-diagram__step::after { content: ""; position: absolute; border: 0 solid transparent; }
+.swimlane-diagram__step--along::before { inset-inline: calc(var(--pad-flow) * -1) calc(100% - var(--pad-flow) + var(--tip) - 1px); inset-block-start: calc(50% - var(--line) / 2); border-block-start: var(--line) solid var(--ink); }
+.swimlane-diagram__step--along::after { inset-inline-start: calc(var(--pad-flow) - var(--tip)); inset-block-start: calc(50% - var(--tip) * .6); border-block-width: calc(var(--tip) * .6); border-inline-start: var(--tip) solid var(--ink); }
+.swimlane-diagram__step--down::before, .swimlane-diagram__step--up::before {
+  --far: calc(50% - var(--hop, 1) * 100% - var(--line) / 2);
+  --near: calc(100% - var(--pad-across) + var(--tip) - 1px);
+  inset-inline: calc(var(--pad-flow) * -1) calc(50% - var(--line) / 2);
+  border-inline-end: var(--line) solid var(--ink);
+}
+.swimlane-diagram__step--down::before { inset-block: var(--far) var(--near); border-block-start: var(--line) solid var(--ink); border-start-end-radius: 12px; }
+.swimlane-diagram__step--up::before { inset-block: var(--near) var(--far); border-block-end: var(--line) solid var(--ink); border-end-end-radius: 12px; }
+.swimlane-diagram__step--down::after, .swimlane-diagram__step--up::after { inset-inline-start: calc(50% - var(--tip) * .6); border-inline-width: calc(var(--tip) * .6); }
+.swimlane-diagram__step--down::after { inset-block-start: calc(var(--pad-across) - var(--tip)); border-block-start: var(--tip) solid var(--ink); }
+.swimlane-diagram__step--up::after { inset-block-end: calc(var(--pad-across) - var(--tip)); border-block-end: var(--tip) solid var(--ink); }
+
+/* Narrow: turning the writing mode turns the whole chart, so it flows downwards. */
+@media (max-width: 1080px) {
+  .swimlane-diagram {
+    --height: 680px; --head: 38px; --pad-flow: 9px; --pad-across: 7px; --line: 3px; --tip: 10px;
+    writing-mode: vertical-lr;
+    font-size: 13px;
+  }
+  .swimlane-diagram__role { font-size: 13px; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f6eedb; color: #1f2544; }
+.page { box-sizing: border-box; max-width: 1560px; margin: auto; padding: 24px 32px 30px; }
+.mast { display: flex; justify-content: space-between; align-items: flex-end; height: 112px; }
+.mast h1 { margin: 0; font: 700 46px/1 Rockwell, "Rockwell Nova", "Roboto Slab", "Bookman Old Style", Georgia, serif; letter-spacing: -.02em; }
+.mast p { margin: 8px 0 20px; font: 500 18px/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.bike { flex: none; display: block; width: 172px; margin-right: 34px; fill: none; stroke: #1f2544; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bike .frame { stroke: #d2472f; stroke-width: 4.5; }
+.spokes { stroke-width: 1; }
+@media (min-width: 1081px) {
+  .page .swimlane-diagram { --height: clamp(500px, calc(100svh - 168px), 760px); --pad-across: 34px; }
+}
+@media (max-width: 1080px) {
+  .page { padding: 12px 12px 14px; }
+  .mast { height: 88px; }
+  .mast h1 { font-size: 30px; }
+  .mast p { margin: 5px 0 12px; font-size: 14px; }
+  .bike { width: 104px; margin-right: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="mast">
+    <div>
+      <h1>Spoke &amp; Pawl</h1>
+      <p>Dropped off by nine, rolling again by lunch.</p>
+    </div>
+    <svg class="bike" viewBox="0 0 150 90" aria-hidden="true">
+      <defs>
+        <g id="wheel"><circle r="28"/><path class="spokes" d="M-28 0H28M0-28V28M-20-20 20 20M-20 20 20-20"/></g>
+      </defs>
+      <use href="#wheel" x="31" y="60.5"/>
+      <use href="#wheel" x="118" y="60.5"/>
+      <path class="frame" d="M31 60.5 66 63 57 27ZM57 27 103 22M66 63 105 30M102 17 105 30 118 60.5"/>
+      <path d="M57 27 55 17M46 16H65M102 17 100 9H111Q119 10 116 18M66 63 73 75M69 75H78"/>
+      <circle cx="66" cy="63" r="7" fill="#f6eedb"/>
+    </svg>
+  </header>
+
+<!-- use:start -->
+<section class="swimlane-diagram" aria-label="Bicycle repair, step by step">
+  <div class="swimlane-diagram__lane" style="--lane:1;--tint:#f8d77e"><span class="swimlane-diagram__role">Customer</span></div>
+  <div class="swimlane-diagram__lane" style="--lane:2;--tint:#f4b3a2"><span class="swimlane-diagram__role">Front Desk</span></div>
+  <div class="swimlane-diagram__lane" style="--lane:3;--tint:#a3d3c5"><span class="swimlane-diagram__role">Mechanic</span></div>
+  <div class="swimlane-diagram__lane" style="--lane:4;--tint:#c3b9e6"><span class="swimlane-diagram__role">Parts Store</span></div>
+  <ol class="swimlane-diagram__steps">
+    <li class="swimlane-diagram__step" style="--lane:1;--at:1"><span class="swimlane-diagram__box swimlane-diagram__box--end"><small>8:40</small>Drop off bike</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--down" style="--lane:2;--at:2"><span class="swimlane-diagram__box"><small>8:45</small>Write ticket</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--down" style="--lane:3;--at:3"><span class="swimlane-diagram__box"><small>9:10</small>Inspect bike</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--up" style="--lane:1;--at:4;--hop:2"><span class="swimlane-diagram__box"><small>9:30</small>Approve quote</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--down" style="--lane:4;--at:5;--hop:3"><span class="swimlane-diagram__box"><small>9:40</small>Pull parts</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--up" style="--lane:3;--at:6"><span class="swimlane-diagram__box"><small>10:00</small>Fit parts</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--along" style="--lane:3;--at:7"><span class="swimlane-diagram__box"><small>11:20</small>Test ride</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--up" style="--lane:2;--at:8"><span class="swimlane-diagram__box"><small>11:45</small>Take payment</span></li>
+    <li class="swimlane-diagram__step swimlane-diagram__step--up" style="--lane:1;--at:9"><span class="swimlane-diagram__box swimlane-diagram__box--end"><small>11:50</small>Ride home</span></li>
+  </ol>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dozy Comet, the night light that nods off first</title>
+<style id="core">
+.z-pattern-layout {
+  --z-page: #17123f;    /* page colour */
+  --z-ink: #f4f0ff;     /* text */
+  --z-accent: #ffe45c;  /* trail and button */
+  --z-pad: clamp(1.5rem, 4.4vw, 3.5rem); /* distance of the corners from the edge */
+  --z-dot: 7px;         /* trail dot size */
+  --z-step: 20px;       /* trail dot spacing */
+  --z-loop: 10s;        /* one full trip */
+  --z-display: "Arial Rounded MT Bold", "Varela Round", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+  padding: var(--z-pad); overflow: hidden;
+  display: grid; grid-template: auto minmax(16rem, 1fr) auto / minmax(0, 1fr); gap: 1rem;
+  background: var(--z-page); color: var(--z-ink);
+  font: 1.125rem/1.5 system-ui, "Segoe UI", sans-serif;
+}
+/* top and bottom strokes: corner, trail, corner */
+.z-pattern-layout__row { display: flex; align-items: center; gap: 1.25rem 1.75rem; }
+.z-pattern-layout__start { display: flex; align-items: center; gap: .7rem; font: 700 1.5rem/1.1 var(--z-display); color: inherit; text-decoration: none; }
+.z-pattern-layout__end { color: inherit; font-weight: 600; text-decoration: underline 3px var(--z-accent); text-underline-offset: .45em; }
+.z-pattern-layout__text { flex: 0 1 27rem; }
+.z-pattern-layout__text > * { margin: 0; }
+.z-pattern-layout__text > :first-child { margin-bottom: .7rem; font: 700 clamp(1.8rem, 3.5vw, 2.8rem)/1.1 var(--z-display); text-wrap: balance; }
+.z-pattern-layout__action {
+  padding: 1.15em 1.8em; border-radius: 9em; background: var(--z-accent); color: #17123f;
+  font: 700 1.25rem/1.1 var(--z-display); text-decoration: none; white-space: nowrap;
+  filter: drop-shadow(0 0 1.4rem rgb(255 228 92 / .4)); transition: scale .25s;
+}
+.z-pattern-layout__action:hover { scale: 1.05; }
+.z-pattern-layout a:focus-visible { outline: 3px solid var(--z-ink); outline-offset: 5px; border-radius: 9em; }
+/* the diagonal: a picture on top of the falling trail */
+.z-pattern-layout__middle { position: relative; }
+.z-pattern-layout__picture { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* dotted trail; --order is its turn in the trip: 0, 1, 2 */
+.z-pattern-layout__trail { --from: 50%; --to: 50%; --wait: calc((var(--order, 0) - 3) * var(--z-loop) / 3); position: relative; flex: 1; height: 1rem; }
+.z-pattern-layout__trail--down { --from: 0%; --to: 100%; position: absolute; inset: 0 2.5%; height: auto; transform: scaleX(-1); }
+.z-pattern-layout__trail svg {
+  position: absolute; inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); padding: 9px;
+  box-sizing: border-box; overflow: visible;
+  stroke: var(--z-accent); stroke-width: var(--z-dot); stroke-linecap: round; stroke-dasharray: .1 var(--z-step);
+  mask: linear-gradient(90deg, #0000, #000 80% 88%, #0000) -125% 0 / 60% 100% no-repeat, linear-gradient(rgb(0 0 0 / .45) 0 0);
+  animation: z-pattern-light var(--z-loop) var(--wait) linear infinite;
+}
+.z-pattern-layout__trail::after {
+  content: ""; position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; opacity: 0;
+  background: #fffbe0; box-shadow: 0 0 0 6px rgb(255 228 92 / .35), 0 0 30px 8px var(--z-accent);
+  animation: z-pattern-head var(--z-loop) var(--wait) linear infinite;
+}
+@keyframes z-pattern-light { 28% { mask-position: 125% 0, 0 0; } 42%, 100% { mask-position: 250% 0, 0 0; } }
+@keyframes z-pattern-head {
+  0% { left: 0; top: var(--from); opacity: 0; }
+  3%, 26% { opacity: 1; }
+  28%, 100% { left: 100%; top: var(--to); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .z-pattern-layout { --z-dot: 6px; --z-step: 16px; font-size: 1.0625rem; }
+  .z-pattern-layout__row { flex-wrap: wrap; column-gap: 1.1rem; }
+  .z-pattern-layout__start { font-size: 1.25rem; }
+  .z-pattern-layout__text { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .z-pattern-layout__trail svg { animation: none; mask: none; }
+  .z-pattern-layout__trail::after { animation: none; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='430' height='370' fill='%23cfc9ff'%3E%3Ccircle cx='60' cy='90' r='1.3' opacity='.6'/%3E%3Ccircle cx='210' cy='40' r='1' opacity='.5'/%3E%3Ccircle cx='330' cy='170' r='1.6' opacity='.5'/%3E%3Ccircle cx='140' cy='250' r='1' opacity='.7'/%3E%3Ccircle cx='390' cy='320' r='1.2' opacity='.5'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 46% 48%, #43379f, rgb(50 41 130 / .5) 32%, transparent 62%),
+    linear-gradient(#110d35, #1d1755) #17123f;
+}
+.z-pattern-layout { --z-page: transparent; }
+.z-pattern-layout__text p { color: #cbc5f3; }
+.z-pattern-layout__start svg { border-radius: 50%; }
+/* the first and last stop answer when the light is there */
+.z-pattern-layout__start svg, .z-pattern-layout__action { animation: visit var(--z-loop) var(--at, 0s) ease-out infinite; }
+.z-pattern-layout__action { --at: calc(var(--z-loop) * -.06); }
+.z-pattern-layout__picture { transform-origin: 42% 62%; animation: breathe 5s ease-in-out infinite alternate; }
+@keyframes visit { 0% { box-shadow: 0 0 0 0 rgb(255 228 92 / .6); } 14%, 100% { box-shadow: 0 0 0 1.4rem rgb(255 228 92 / 0); } }
+@keyframes breathe { to { transform: scale(1.03) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .z-pattern-layout__start svg, .z-pattern-layout__action, .z-pattern-layout__picture { animation: none; }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="z-pattern-layout">
+  <div class="z-pattern-layout__row">
+    <a class="z-pattern-layout__start" href="#">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 20 35 5M14 14l9-9M26 26l9-9" stroke="#918dff" stroke-width="5"/>
+        <circle cx="14" cy="26" r="11" fill="#ffe45c"/>
+        <path d="M7 26q2.500 3 5 0M16 26q2.500 3 5 0" stroke="#3a2a63" stroke-width="1.800"/>
+      </svg>
+      Dozy Comet
+    </a>
+    <span class="z-pattern-layout__trail" aria-hidden="true"><svg><line y1="50%" x2="100%" y2="50%"/></svg></span>
+    <a class="z-pattern-layout__end" href="#">How it dims</a>
+  </div>
+
+  <div class="z-pattern-layout__middle">
+    <span class="z-pattern-layout__trail z-pattern-layout__trail--down" style="--order:1" aria-hidden="true"><svg><line x2="100%" y2="100%"/></svg></span>
+    <svg class="z-pattern-layout__picture" viewBox="0 0 520 400" role="img" aria-label="A round moon asleep in a long striped nightcap">
+      <defs>
+        <radialGradient id="z-moon" cx=".36" cy=".4" r=".7"><stop stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffe45c"/><stop offset="1" stop-color="#f3ae3c"/></radialGradient>
+        <radialGradient id="z-halo"><stop offset=".5" stop-color="#ffe45c" stop-opacity=".38"/><stop offset="1" stop-color="#ffe45c" stop-opacity="0"/></radialGradient>
+        <pattern id="z-cap" width="60" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path fill="#918dff" d="M0 0h60v56H0z"/><path fill="#6a63e6" d="M0 0h60v26H0z"/></pattern>
+      </defs>
+      <circle cx="200" cy="245" r="225" fill="url(#z-halo)"/>
+      <circle cx="200" cy="245" r="135" fill="url(#z-moon)"/>
+      <g fill="#e9a43a" opacity=".35"><circle cx="103" cy="214" r="15"/><circle cx="196" cy="350" r="19"/><circle cx="240" cy="338" r="9"/><circle cx="122" cy="178" r="7"/></g>
+      <g transform="translate(200 245) rotate(38)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="url(#z-cap)" d="M-114-74C-90-200 0-270 111-296 70-250 105-170 114-74Q0-30-114-74Z"/>
+        <path stroke="#f4f0ff" stroke-width="36" d="M-116-70Q0-30 116-70"/>
+        <path transform="translate(112 -298)" fill="#ffe45c" stroke="#ffe45c" stroke-width="9" d="M0-26 7-10 25-8 11 4 15 21 0 12-15 21-11 4-25-8-7-10Z"/>
+        <g fill="#ff8f7a" opacity=".6"><circle cx="-74" cy="48" r="16"/><circle cx="74" cy="48" r="16"/></g>
+        <path stroke="#3a2a63" stroke-width="8" d="M-72 14q22 21 44 0M28 14q22 21 44 0M-11 52q11 11 22 0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="z-pattern-layout__row">
+    <div class="z-pattern-layout__text">
+      <h1>Drifts off when they do.</h1>
+      <p>A night light that dims a little with every slow breath, then goes out on its own.</p>
+    </div>
+    <span class="z-pattern-layout__trail" style="--order:2" aria-hidden="true"><svg><line y1="50%" x2="100%" y2="50%"/></svg></span>
+    <a class="z-pattern-layout__action" href="#">Bring one home</a>
+  </div>
+</main>
+<!-- use:end -->
+</body>
+</html>

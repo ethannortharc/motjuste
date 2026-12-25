@@ -1,0 +1,7 @@
+---
+import type { Term } from "../lib/terms";
+import { stillOf } from "../lib/stills";
+interface Props { term: Term; label: string; still?: boolean; eager?: boolean; id?: string }
+const { term, label, still = true, eager = false, id } = Astro.props;
+---
+<span class:list={["demo", still && "demo--still"]} id={id} data-demo={term.slug} data-eager={eager || undefined} data-label={label} data-still={still || undefined} data-pic={still ? stillOf(term.slug) : undefined}></span>

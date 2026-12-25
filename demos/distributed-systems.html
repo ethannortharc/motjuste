@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berth 14 on the Halden Sleeper</title>
+<style id="scene">
+:root{--ink:#2a1a40;--dusk:#b7d0d8;--lamp:#ffd667;--ask:#ff7d5c;--wire:#a997cf}
+*{box-sizing:border-box;margin:0}
+body{background:var(--dusk);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;max-width:1210px;margin:auto;padding:24px 32px;display:grid;grid-template:auto auto/340px minmax(0,1fr);grid-auto-flow:column;column-gap:100px;row-gap:20px;align-content:center}
+h2{font-size:36px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+
+.app{position:relative;z-index:2;background:#fffaf0;border:12px solid var(--ink);border-radius:38px;padding:26px 24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;margin-bottom:84px}
+.line{font-size:20px;font-weight:600}
+.app svg{display:block;width:100%}
+.big{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.yours{font-size:28px;font-weight:600;margin-top:6px}
+
+.net{display:block;width:100%;height:calc(100vh - 150px);min-height:460px;max-height:720px;overflow:visible}
+.net text{font-size:22px;text-anchor:middle;fill:var(--ink);font-weight:500}
+.net text+text{font-weight:800}
+.live,.dead,.out{fill:none;stroke:var(--wire);stroke-width:4}
+.dead{stroke:#7a689c;stroke-width:3;stroke-dasharray:3 10;stroke-linecap:round}
+.out{stroke:var(--ink);stroke-width:6}
+.n{color:var(--lamp)}
+.asks{color:var(--ask)}
+.off{color:#49386a}
+.net .off text{fill:#d9cfee}
+.phone{display:none}
+
+.e{color:var(--ask);transform:translate(calc((var(--a) + var(--c))/2),calc((var(--b) + var(--d))/2))}
+.e:nth-child(even){color:var(--lamp)}
+.ada{--a:-230px;--b:110px;--c:112px;--d:110px}
+
+@media (prefers-reduced-motion:no-preference){
+.e{animation:trip 8s linear infinite,tint 8s step-end infinite}
+.e:nth-child(2){animation-delay:-1.4s}
+.e:nth-child(3){animation-delay:-5.2s}
+.e:nth-child(4){animation-delay:-3s}
+.e:nth-child(5){animation-delay:-6.4s}
+.e:nth-child(6){animation-delay:-2.2s}
+.e:nth-child(7){animation-delay:-4.4s}
+.e:nth-child(8){animation-delay:-7.2s}
+.e:nth-child(9){animation-delay:-.7s}
+.e.ada{animation-delay:-1.6s}
+}
+@keyframes trip{
+0%,3%,97%,100%{transform:translate(calc(var(--a)*.88 + var(--c)*.12),calc(var(--b)*.88 + var(--d)*.12))}
+47%,53%{transform:translate(calc(var(--a)*.12 + var(--c)*.88),calc(var(--b)*.12 + var(--d)*.88))}
+}
+@keyframes tint{0%{color:var(--ask)}50%,100%{color:var(--lamp)}}
+
+@media (max-width:860px){
+main{display:block;max-width:560px;padding:22px 12px;display:grid;grid-template:none/minmax(0,1fr);grid-auto-flow:row;row-gap:0}
+h2{font-size:23px}
+h2:first-child{padding-left:4px}
+.app{margin:12px 0 0;border-width:8px;border-radius:26px;padding:16px;display:grid;grid-template-columns:1fr 158px;gap:4px 12px;align-items:center}
+.line{font-size:15px;align-self:start}
+.app svg{grid-area:1/2/3/3}
+.big{font-size:38px}
+.yours{font-size:20px;margin-top:4px}
+.net{height:auto;min-height:0;max-height:none}
+.behind{margin:24px 0 24px 28%}
+.desk{display:none}
+.phone{display:inline}
+.ada{--a:112px;--b:-260px}
+}
+</style>
+</head>
+<body>
+<main>
+<h2>Ada sees one app</h2>
+<section class="app">
+  <p class="line">Halden Sleeper, tonight 22:40</p>
+  <svg viewBox="0 0 250 206" role="img" aria-label="Carriage plan with berth 14 marked">
+    <defs><pattern id="berths" x="5" y="5" width="48" height="49" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="40" height="41" rx="7" fill="#b7d0d8"/></pattern></defs>
+    <rect x="2" y="2" width="246" height="202" rx="20" fill="none" stroke="#2a1a40" stroke-width="4"/>
+    <rect x="5" y="5" width="240" height="196" fill="url(#berths)"/>
+    <rect x="151" y="105" width="44" height="45" rx="8" fill="#ffd667" stroke="#2a1a40" stroke-width="4"/>
+    <text x="173" y="136" text-anchor="middle" font-size="23" font-weight="800" fill="#2a1a40">14</text>
+  </svg>
+  <div><p class="big">Berth 14</p><p class="yours">is yours</p></div>
+</section>
+
+<h2 class="behind">Seven computers answer as one</h2>
+<svg class="net" viewBox="0 0 640 590" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Inside the outline of one large computer, seven small computers in different towns pass messages to each other. Halvik asks whether berth 14 is free, the others say yes. Pell is off and Lunmere has just been added.">
+  <defs>
+    <g id="m"><path d="M-14 34h28l8 18h-44z" fill="currentColor"/><rect x="-70" y="-38" width="140" height="76" rx="11" fill="currentColor" stroke="#2a1a40" stroke-width="5"/></g>
+    <g id="env"><rect x="-18" y="-12.500" width="36" height="25" rx="4" fill="currentColor" stroke="#2a1a40" stroke-width="3"/><path d="M-16-10 0 3 16-10" fill="none" stroke="#2a1a40" stroke-width="3"/></g>
+  </defs>
+
+  <path class="out desk" d="M20 110H-230"/>
+  <path class="out phone" d="M112 20V-260"/>
+  <path d="M44 8H596a36 36 0 0 1 36 36V476a36 36 0 0 1-36 36H382l14 58h34a9 9 0 0 1 0 18H210a9 9 0 0 1 0-18h34l14-58H44a36 36 0 0 1-36-36V44A36 36 0 0 1 44 8z" fill="#2a1a40"/>
+  <path class="live desk" d="M112 110H8"/>
+  <path class="live phone" d="M112 110V8"/>
+
+  <path class="dead" d="M112 110V330L322 250M112 330 330 420"/>
+  <path class="live" d="M112 110 330 84 536 140 528 330 330 420 322 250 112 110M330 84 322 250 536 140M322 250 528 330"/>
+
+  <g>
+    <use href="#env" class="e" style="--a:112px;--b:110px;--c:330px;--d:84px"/>
+    <use href="#env" class="e" style="--a:112px;--b:110px;--c:322px;--d:250px"/>
+    <use href="#env" class="e" style="--a:330px;--b:84px;--c:536px;--d:140px"/>
+    <use href="#env" class="e" style="--a:322px;--b:250px;--c:528px;--d:330px"/>
+    <use href="#env" class="e" style="--a:322px;--b:250px;--c:330px;--d:420px"/>
+    <use href="#env" class="e" style="--a:536px;--b:140px;--c:528px;--d:330px"/>
+    <use href="#env" class="e" style="--a:322px;--b:250px;--c:536px;--d:140px"/>
+    <use href="#env" class="e" style="--a:528px;--b:330px;--c:330px;--d:420px"/>
+    <use href="#env" class="e" style="--a:330px;--b:84px;--c:322px;--d:250px"/>
+  </g>
+  <g><use href="#env" class="e ada"/></g>
+
+  <g class="n asks" transform="translate(112 110)"><use href="#m"/><text y="-6">Halvik</text><text y="21">14 free?</text></g>
+  <g class="n" transform="translate(330 84)"><use href="#m"/><text y="-6">Ostrel</text><text y="21">yes</text></g>
+  <g class="n" transform="translate(536 140)"><use href="#m"/><text y="-6">Brack</text><text y="21">yes</text></g>
+  <g class="n" transform="translate(322 250)"><use href="#m"/><text y="-6">Corrin</text><text y="21">yes</text></g>
+  <g class="n" transform="translate(528 330)"><use href="#m"/><text y="-6">Vesk</text><text y="21">yes</text></g>
+  <g class="n off" transform="translate(112 330)"><use href="#m"/><text y="-6">Pell</text><text y="21">off</text></g>
+  <g class="n" transform="translate(330 420)"><use href="#m"/><text y="-6">Lunmere</text><text y="21">just added</text>
+    <circle cx="70" cy="-36" r="16" fill="#fffaf0" stroke="#2a1a40" stroke-width="4"/><path d="M62-36h16M70-44v16" stroke="#2a1a40" stroke-width="4"/></g>
+</svg>
+</main>
+</body>
+</html>

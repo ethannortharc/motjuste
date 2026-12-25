@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One heron, four fittings</title>
+<style id="core">
+.style {
+  --style-face: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif; /* one family for every panel */
+  --style-lean: -12deg;      /* tilt of the oblique */
+  --style-word: 26cqi;       /* word size, relative to its panel */
+  --style-pair: 70cqi;       /* size of the enlarged letters */
+  --style-panel: 16rem;      /* panel width when the parent shrinks to fit */
+  --style-dark: #1a6e6b;     /* odd panels */
+  --style-light: #f7edd8;    /* even panels, enlarged letters */
+  --style-shade: #0a3033;    /* space behind the panels */
+  --style-floor: #e0a458;    /* strip under the baseline */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%; /* keeps its size inside centring grid and flex parents */
+  font-family: var(--style-face);
+  background: var(--style-shade);
+}
+
+/* The four cuts */
+.style--regular { font-style: normal; }
+.style--italic  { font-style: italic; }
+.style--caps    { font-variant-caps: small-caps; }
+/* Asked for "oblique", a browser hands over the italic if the family has one.
+   Leaning the regular keeps the true oblique: same letters, only tilted. */
+.style--oblique :is(.style__name, .style__word, .style__pair) { transform: skewX(var(--style-lean)); }
+
+/* The panels */
+.style__panel {
+  container-type: inline-size;
+  contain-intrinsic-inline-size: var(--style-panel); /* a size container has no width of its own */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+.style__panel p { margin: 0; text-align: center; white-space: nowrap; }
+.style__door {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  min-height: 100cqi;
+  box-sizing: border-box;
+  margin: 8px 6px 0;
+  padding: 7cqi 0;
+  border-radius: 3px;
+  background: var(--style-dark);
+  color: var(--style-light);
+  box-shadow: 0 14px 22px #0007;
+}
+.style__panel:nth-child(even) .style__door { background: var(--style-light); color: var(--style-dark); }
+.style__name { font-size: clamp(1.1rem, 8cqi, 1.75rem); line-height: 1.2; }
+.style__word { font-size: var(--style-word); line-height: 1; }
+.style__value { font: normal .875rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.style__pair { height: 1em; font-size: var(--style-pair); line-height: 1; color: var(--style-light); }
+.style__pair::before { /* floor: its top edge sits exactly on the baseline */
+  content: "";
+  display: inline-block;
+  width: 400cqi;
+  height: .6em;
+  margin: 0 -200cqi;
+  vertical-align: -.6em;
+  background: var(--style-floor);
+}
+
+@media (max-width: 52rem) {
+  .style { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .style__panel:nth-child(3) .style__door { background: var(--style-light); color: var(--style-dark); }
+  .style__panel:nth-child(4) .style__door { background: var(--style-dark); color: var(--style-light); }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  background: #0a3033;
+  color: #f7edd8;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+}
+.lintel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 32px;
+  padding: 20px 28px 18px;
+  border-bottom: 8px solid #e0a458;
+}
+.lintel h1 { margin: 0; font-size: 2.125rem; font-weight: 400; line-height: 1.2; letter-spacing: -.01em; }
+.lintel p { margin: 0; font-size: 1.125rem; line-height: 1.35; color: #c3dcd2; }
+
+/* Door furniture: a brass knob and two hinges */
+.style__door { position: relative; }
+.style__door::before,
+.style__door::after { content: ""; position: absolute; }
+.style__door::after {
+  right: 5cqi;
+  top: 69%;
+  width: 7cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fbdca4 0 12%, #e0a458 46%, #a86f2b);
+  box-shadow: 0 3px 5px #0005;
+}
+.style__door::before {
+  left: 0;
+  top: 13%;
+  bottom: 13%;
+  width: 5px;
+  background: linear-gradient(#e0a458 0 0) top / 100% 30px no-repeat,
+              linear-gradient(#e0a458 0 0) bottom / 100% 30px no-repeat;
+}
+
+@media (max-width: 52rem) {
+  .lintel { padding: 14px 16px 12px; }
+  .lintel h1 { font-size: 1.75rem; }
+  .lintel p { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<header class="lintel">
+  <h1>One heron, four fittings</h1>
+  <p>Look under the doors: the feet give each one away.</p>
+</header>
+<!-- use:start -->
+<div class="style">
+  <div class="style__panel style--regular">
+    <div class="style__door">
+      <p class="style__name">Regular</p>
+      <p class="style__word">Heron</p>
+      <code class="style__value">normal</code>
+    </div>
+    <p class="style__pair">en</p>
+  </div>
+  <div class="style__panel style--italic">
+    <div class="style__door">
+      <p class="style__name">Italic</p>
+      <p class="style__word">Heron</p>
+      <code class="style__value">italic</code>
+    </div>
+    <p class="style__pair">en</p>
+  </div>
+  <div class="style__panel style--oblique">
+    <div class="style__door">
+      <p class="style__name">Oblique</p>
+      <p class="style__word">Heron</p>
+      <code class="style__value">oblique 12deg</code>
+    </div>
+    <p class="style__pair">en</p>
+  </div>
+  <div class="style__panel style--caps">
+    <div class="style__door">
+      <p class="style__name">Small Caps</p>
+      <p class="style__word">Heron</p>
+      <code class="style__value">small-caps</code>
+    </div>
+    <p class="style__pair">en</p>
+  </div>
+</div>
+<!-- use:end -->
+</body>
+</html>

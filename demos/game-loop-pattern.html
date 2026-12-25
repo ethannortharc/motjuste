@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip crosses the pond</title>
+<style id="scene">
+:root{--bg:#c3ddd1;--ink:#10302c;--key:#ffc42e;--upd:#f4664b;--frog:#c9ec55;--pale:#f5f9ee;--water:#2f7f78;--pad:#62b45c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Avenir Next","Century Gothic","Segoe UI",system-ui,sans-serif;font-weight:700;
+  display:grid;place-items:center;padding:28px 40px}
+main{width:100%;max-width:1480px;display:grid;grid-template-columns:minmax(0,690fr) minmax(0,454fr);gap:56px;align-items:center}
+svg{display:block;width:100%;max-height:calc(100vh - 56px)}
+text{fill:var(--ink)}
+.word{font-size:30px;text-anchor:middle}
+.lap{font-size:19px;text-anchor:middle}
+.s text{font:700 26px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle;visibility:hidden}
+.s text:nth-child(3){visibility:visible}
+.name{font-size:24px}
+.end{text-anchor:end}
+.span{font-size:19px;text-anchor:middle}
+.dots{fill:none;stroke:var(--key);stroke-width:6;stroke-linecap:round}
+.line{fill:none;stroke:var(--ink);stroke-width:2}
+.run{transform:rotate(180deg)}
+.hop{transform:translate(40px,-52px)}
+.slow,.fx{transform:translate(180px,0)}
+
+@media (prefers-reduced-motion:no-preference){
+  .run{animation:run 4s linear infinite}
+  .arc{animation:out 4s ease-in-out infinite}
+  .a2{animation-delay:-2.667s}
+  .a3{animation-delay:-1.333s}
+  .press{animation:press 4s ease-in-out infinite}
+  .s text{animation:on 16s step-end infinite}
+  .s text:nth-child(1){animation-delay:-14s}
+  .s text:nth-child(2){animation-delay:-10s}
+  .s text:nth-child(3){animation-delay:-6s}
+  .s text:nth-child(4){animation-delay:-2s}
+  .hop{animation:hop 16s step-end -12.667s infinite}
+  .fade{animation:fade 7s linear infinite}
+  .slow{animation:slow 7s step-end infinite}
+  .fx{animation:fx 7s linear infinite}
+  .fy{animation:fy 7s linear infinite}
+}
+@keyframes run{from{transform:rotate(240deg)}to{transform:rotate(600deg)}}
+@keyframes out{0%,37%,100%{transform:translate(0,0)}5%,30%{transform:translate(var(--o))}}
+@keyframes press{0%,38%,100%{transform:translate(0,0)}6%,30%{transform:translate(0,6px)}}
+@keyframes on{0%{visibility:visible}25%,100%{visibility:hidden}}
+@keyframes hop{0%{transform:translate(-40px,-52px)}25%{transform:translate(0,-70px)}50%{transform:translate(40px,-52px)}75%,100%{transform:translate(80px,0)}}
+@keyframes fade{0%,100%{opacity:0}4%,96%{opacity:1}}
+@keyframes slow{0%{transform:translate(0,0)}26%{transform:translate(45px,-33px)}42%{transform:translate(90px,-44px)}58%{transform:translate(135px,-33px)}74%,100%{transform:translate(180px,0)}}
+@keyframes fx{0%,10%{transform:translate(0,0)}74%,100%{transform:translate(180px,0)}}
+@keyframes fy{0%,10%{transform:translate(0,0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}42%{transform:translate(0,-44px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}74%,100%{transform:translate(0,0)}}
+
+@media (max-width:760px){
+  body{padding:12px}
+  main{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
+  svg{max-width:480px;max-height:none}
+}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 480 480" role="img" aria-label="A ring of three arrows, read input, update game, draw frame, runs around a small screen where a frog hops one step per lap">
+  <defs>
+    <path id="arc" d="M6-227.9A228 228 0 0 1 200.4 108.8L165.3 117.9 156.4 84.9A178 178 0 0 0 4.7-177.9L30-200.8Z"/>
+    <path id="top" d="M-167.1 96.5A193 193 0 1 1 167.1 96.5"/>
+    <path id="low" d="M-184.5 106.5A213 213 0 0 0 184.5 106.5"/>
+    <g id="frog" shape-rendering="crispEdges">
+      <path fill="#c9ec55" transform="translate(-6 -9)" d="M2 0h2v1H2zM8 0h2v1H8zM1 1h4v1H1zM7 1h4v1H7zM1 2h10v1H1zM0 3h12v2H0zM1 5h10v1H1zM2 6h8v1H2zM0 7h2v1H0zM3 7h2v1H3zM7 7h2v1H7zM10 7h2v1h-2zM0 8h3v1H0zM9 8h3v1H9z"/>
+      <path fill="#10302c" transform="translate(-6 -9)" d="M2 1h1v1H2zM9 1h1v1H9zM3 4h6v.6H3z"/>
+    </g>
+    <use id="big" href="#frog" transform="scale(3.2)"/>
+    <use id="small" href="#frog" transform="scale(2.4)"/>
+    <g id="pond">
+      <rect width="264" height="104" fill="#10302c"/>
+      <rect y="88" width="264" height="16" fill="#2f7f78"/>
+      <path fill="#62b45c" d="M18 84h48v6H18zM198 84h48v6h-48z"/>
+    </g>
+  </defs>
+  <g transform="translate(240 240)">
+    <g class="arc" style="--o:-5px,-3px">
+      <use href="#arc" transform="rotate(240)" fill="var(--key)"/>
+      <text class="word"><textPath href="#top" startOffset="26.5%">Read input</textPath></text>
+    </g>
+    <g class="arc a2" style="--o:5px,-3px">
+      <use href="#arc" fill="var(--upd)"/>
+      <text class="word"><textPath href="#top" startOffset="76.5%">Update game</textPath></text>
+    </g>
+    <g class="arc a3" style="--o:0px,6px">
+      <use href="#arc" transform="rotate(120)" fill="var(--ink)"/>
+      <text class="word" style="fill:var(--pale)"><textPath href="#low" startOffset="48.5%">Draw frame</textPath></text>
+    </g>
+
+    <circle r="166" class="line" opacity=".3"/>
+
+    <rect x="-82" y="-112" width="42" height="40" rx="7" fill="var(--ink)"/>
+    <g class="press">
+      <rect x="-82" y="-119" width="42" height="39" rx="7" fill="var(--key)" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M-72-99.500h21M-59-108l8.500 8.500-8.500 8.500" fill="none" stroke="var(--ink)" stroke-width="4"/>
+    </g>
+
+    <rect x="-30" y="-119" width="112" height="46" fill="var(--upd)"/>
+    <g class="s">
+      <text x="26" y="-87">x = 10</text>
+      <text x="26" y="-87">x = 20</text>
+      <text x="26" y="-87">x = 30</text>
+      <text x="26" y="-87">x = 40</text>
+    </g>
+
+    <rect x="-118" y="-56" width="236" height="148" fill="var(--ink)"/>
+    <rect x="-118" y="71" width="236" height="21" fill="var(--water)"/>
+    <path d="M-110 66h60v8h-60zM50 66h60v8H50z" fill="var(--pad)"/>
+    <g transform="translate(0 66)">
+      <g opacity=".25">
+        <use href="#big" x="-40" y="-52"/>
+        <use href="#big" y="-70"/>
+        <use href="#big" x="40" y="-52"/>
+        <use href="#big" x="80"/>
+      </g>
+      <g class="hop"><use href="#big"/></g>
+    </g>
+    <text class="lap" y="123">1 lap = 1 frame</text>
+
+    <g class="run"><circle cy="-166" r="9" fill="var(--pale)" stroke="var(--ink)" stroke-width="4"/></g>
+  </g>
+</svg>
+
+<svg viewBox="0 0 400 392" role="img" aria-label="A slow handheld draws the hop in 4 laps, a fast desktop in 16 laps; both frogs land on the same spot after the same half second">
+  <text class="name" y="21">Slow handheld</text>
+  <text class="name end" x="400" y="21">4 laps</text>
+  <rect y="34" width="400" height="126" rx="26" fill="var(--pale)"/>
+  <path d="M28 78h12v12h12v12H40v12H28v-12H16V90h12z" fill="var(--ink)"/>
+  <circle cx="366" cy="82" r="10" fill="var(--upd)"/>
+  <circle cx="366" cy="110" r="10" fill="var(--key)"/>
+  <g transform="translate(68 45)">
+    <use href="#pond"/>
+    <path class="dots" d="M87 40h.01M132 29h.01M177 40h.01M222 73h.01"/>
+    <g class="fade"><g transform="translate(42 84)"><g class="slow"><use href="#small"/></g></g></g>
+  </g>
+
+  <path class="line" stroke-dasharray="4 4" d="M110 160v52M290 160v52"/>
+  <path class="line" d="M114 174h172M121 168l-7 6 7 6M279 168l7 6-7 6"/>
+  <text class="span" x="200" y="201">same ½ second</text>
+
+  <path d="M180 336h40v14h44v8H136v-8h44z" fill="var(--ink)"/>
+  <rect x="58" y="212" width="284" height="126" rx="5" fill="var(--pale)"/>
+  <g transform="translate(68 222)">
+    <use href="#pond"/>
+    <path class="dots" d="M53.300 62.700h.01M64.500 53.800h.01M75.800 46.200h.01M87 40h.01M98.300 35.200h.01M109.500 31.800h.01M120.800 29.700h.01M132 29h.01M143.300 29.700h.01M154.500 31.800h.01M165.800 35.200h.01M177 40h.01M188.300 46.200h.01M199.500 53.800h.01M210.800 62.700h.01M222 73h.01"/>
+    <g class="fade"><g transform="translate(42 84)"><g class="fx"><g class="fy"><use href="#small"/></g></g></g></g>
+  </g>
+  <text class="name" y="385">Fast desktop</text>
+  <text class="name end" x="400" y="385">16 laps</text>
+</svg>
+</main>
+</body>
+</html>

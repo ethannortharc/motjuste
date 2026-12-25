@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quillmoor Type Office, sheet 27</title>
+<style id="core">
+/* Works on live text in any font: 1ex finds the x-height, and both
+   zones are inline boxes hung from the text's own baseline. */
+.ascenders-descenders {
+  --ad-font: Georgia, Gelasio, "Times New Roman", serif;
+  --ad-size: min(20vw, 18rem); /* letter size */
+  --ad-ink: #1f2628;           /* letter bodies: keep darker than the two below */
+  --ad-up: #007d75;            /* strokes above the x-height */
+  --ad-down: #d1126b;          /* strokes below the baseline */
+  --ad-rule: #86ab9f;          /* x-height and baseline rules */
+  --ad-reach: .36em;           /* depth of the upper zone */
+  --ad-drop: .28em;            /* depth of the lower zone */
+  --ad-slack: .02em;           /* lets round letters overshoot uncoloured */
+
+  --base: calc(var(--ad-drop) + var(--ad-slack));
+  display: inline-block;
+  padding-inline: .1em;
+  font: 400 var(--ad-size)/0 var(--ad-font);
+  white-space: nowrap;
+  color: var(--ad-ink);
+  background:
+    linear-gradient(var(--ad-rule) 0 0) 0 calc(100% - var(--base) - 1ex) / 100% 1px no-repeat,
+    linear-gradient(var(--ad-rule) 0 0) 0 calc(100% - var(--base) + 1px) / 100% 1px no-repeat,
+    #fff;
+  mix-blend-mode: multiply;    /* the white drops out on any light page */
+}
+.ascenders-descenders::before,
+.ascenders-descenders::after {
+  content: "";
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  mix-blend-mode: lighten;     /* tints dark letters, leaves white alone */
+}
+.ascenders-descenders::before {
+  height: var(--ad-reach);
+  margin-right: -100%;
+  vertical-align: calc(1ex + var(--ad-slack));
+  background: var(--ad-up);
+}
+.ascenders-descenders::after {
+  height: var(--ad-drop);
+  margin-left: -100%;
+  vertical-align: calc(0em - var(--base));
+  background: var(--ad-down);
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --m: 48px;
+  --serif: Georgia, Gelasio, "Times New Roman", serif;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  overflow-x: hidden;
+  background: #dcf3e9;
+  color: #1f2628;
+  font: 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px var(--m) 0;
+}
+header b { font-weight: 600; }
+
+.hero {
+  position: relative;
+  align-self: center;
+  font: 400 min(22.4vw, 38vh)/1 var(--serif);
+}
+h1 { display: flex; margin: 0; font: inherit; }
+h1 .ascenders-descenders { --ad-size: 1em; flex: none; padding: 0 0 0 var(--m); }
+h1 .ascenders-descenders + .ascenders-descenders { flex: 1; padding: 0 var(--m) 0 0; }
+
+/* annotations: .38em is the top of the box down to the x-height */
+.mark {
+  position: absolute;
+  left: calc(var(--m) + 3.58em);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-style: normal;
+}
+.mark b { font: italic 400 24px/1 var(--serif); }
+.mark:not(.mid)::before {
+  content: "";
+  align-self: stretch;
+  width: 11px;
+  border: 2px solid;
+  border-left: 0;
+}
+.rise { top: calc(.38em + 1ex - .757em); height: calc(.757em - 1ex); color: #00736b; }
+.drop { top: calc(.38em + 1ex); height: .217em; color: #c00f61; }
+.mid {
+  top: .38em;
+  height: 1ex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 0 8px 23px;
+  color: #45625a;
+}
+.mid b { font-size: 17px; }
+
+.band {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  padding: 26px var(--m) 28px;
+  background: #f7fdfa;
+}
+figure { position: relative; margin: 0; font-family: var(--serif); }
+figure .ascenders-descenders { --ad-size: 1em; }
+figcaption { margin-top: 10px; font: 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: #45625a; }
+.faces { font-size: min(7.8vw, 13vh); }
+.faces div { display: flex; align-items: flex-end; }
+.faces .low { --ad-font: Baskerville, "Hoefler Text", Garamond, "EB Garamond", "Times New Roman", serif; }
+.faces .tall { --ad-font: Verdana, "DejaVu Sans", sans-serif; }
+.pair { display: grid; justify-items: start; font-size: min(6.1vw, 10vh); }
+.pair span + span { margin-top: calc(var(--lead) - 1ex - .68em); }
+.tight { --lead: .8em; }
+.open { --lead: 1.3em; }
+.tight::after {
+  content: "";
+  position: absolute;
+  left: 1.59em;
+  top: calc(1ex + .51em);
+  width: .52em;
+  height: .52em;
+  border: 1.5px solid #1f2628;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 700px) {
+  body { --m: 20px; font-size: 13px; }
+  header { padding-top: 18px; }
+  .hero { font-size: 37vw; }
+  h1 { flex-direction: column; }
+  h1 .ascenders-descenders + .ascenders-descenders { flex: none; padding-left: var(--m); }
+  .mark { left: calc(var(--m) + 1.9em); gap: 6px; }
+  .mark:not(.mid)::before { width: 8px; }
+  .mark b { font-size: 18px; }
+  .mid { padding: 6px 0 6px 14px; }
+  .mid b { font-size: 13px; }
+  .band { grid-template-columns: auto auto; gap: 18px 12px; padding-block: 16px 20px; }
+  .faces { grid-column: 1 / -1; font-size: 15vw; }
+  .pair { font-size: 14.4vw; }
+  figcaption { margin-top: 6px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<header><b>Quillmoor Type Office</b><span>Sheet 27</span></header>
+
+<main class="hero">
+  <h1 aria-label="ladybug">
+    <!-- use:start -->
+    <span class="ascenders-descenders">lady</span>
+    <!-- use:end -->
+    <span class="ascenders-descenders">bug</span>
+  </h1>
+  <i class="mark rise"><b>rise</b></i>
+  <i class="mark mid"><b>x-height</b><b>baseline</b></i>
+  <i class="mark drop"><b>drop</b></i>
+</main>
+
+<section class="band" aria-label="Settings">
+  <figure class="faces">
+    <div><span class="ascenders-descenders low">depth</span><span class="ascenders-descenders tall">depth</span></div>
+    <figcaption>One size, two faces</figcaption>
+  </figure>
+  <figure class="pair tight">
+    <span class="ascenders-descenders">loopy</span>
+    <span class="ascenders-descenders">hedge</span>
+    <figcaption>Leading 0.8</figcaption>
+  </figure>
+  <figure class="pair open">
+    <span class="ascenders-descenders">loopy</span>
+    <span class="ascenders-descenders">hedge</span>
+    <figcaption>Leading 1.3</figcaption>
+  </figure>
+</section>
+</body>
+</html>

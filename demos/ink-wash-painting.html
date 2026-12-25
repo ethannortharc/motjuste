@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Boat Enters the Blank</title>
+<style id="core">
+.ink-wash-painting{
+  --ink:#15181b;      /* the ink stick: a cool near-black */
+  --paper:#f1ede3;    /* bare absorbent paper, also the mist and water */
+  --seal:#b4261c;     /* cinnabar seal paste */
+  --dense:.93;        /* ink with almost no water */
+  --mid:.5;           /* ink half diluted */
+  --pale:.24;         /* mostly water */
+  --script:"Xingkai SC","STXingkai","Kaiti SC","STKaiti","KaiTi","BiauKai","DFKai-SB","Noto Serif CJK SC",serif; /* brush hand */
+  display:block;width:100%;height:auto;
+  background:var(--paper);color:var(--ink);fill:var(--ink);
+  stroke-linecap:round;stroke-linejoin:round;isolation:isolate;
+}
+.ink-wash-painting filter{color-interpolation-filters:sRGB}
+
+/* how the brush meets the paper */
+.ink-wash-painting__paper{filter:url(#iwp-paper)}
+.ink-wash-painting__wash{filter:url(#iwp-wash);mix-blend-mode:multiply}
+.ink-wash-painting__bleed{filter:url(#iwp-bleed);mix-blend-mode:multiply}
+.ink-wash-painting__dry{filter:url(#iwp-dry);mix-blend-mode:multiply}
+.ink-wash-painting__line{filter:url(#iwp-line)}
+.ink-wash-painting__mist{mask:url(#iwp-mist)}
+
+/* what the brush draws */
+.ink-wash-painting__peak{fill:url(#iwp-fade);stroke:url(#iwp-fade);stroke-width:3}
+.ink-wash-painting__cun{fill:url(#iwp-cun);opacity:.55}
+.ink-wash-painting__moss{
+  fill:none;stroke:url(#iwp-fade);stroke-width:8;
+  stroke-dasharray:.1 13 .1 31 .1 9 .1 47 .1 11;
+}
+.ink-wash-painting__hair{fill:none;stroke:var(--ink);stroke-width:1.6}
+
+/* tones of ink */
+.ink-wash-painting__dense{fill-opacity:var(--dense)}
+.ink-wash-painting__mid{fill-opacity:var(--mid)}
+.ink-wash-painting__pale{fill-opacity:var(--pale)}
+
+/* inscription and seal */
+.ink-wash-painting__script{font:42px/1 var(--script);text-anchor:middle;fill-opacity:var(--dense)}
+.ink-wash-painting__script--small{font-size:21px}
+.ink-wash-painting__seal{fill:var(--seal)}
+.ink-wash-painting__cut{fill:none;stroke:var(--paper);stroke-width:2.7}
+</style>
+<style id="scene">
+body{margin:0}
+.mount{position:relative;width:1280px;height:800px;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,#0000 0 2px,#00000012 2px 3px),
+    repeating-linear-gradient(90deg,#0000 0 3px,#ffffff10 3px 4px),
+    #7b8074}
+.mount::before,.mount::after{content:"";position:absolute;top:0;bottom:0;width:24px;
+  background:linear-gradient(90deg,#1b1310,#4d372b 38%,#6b5040 50%,#35251d 72%,#140e0b);
+  box-shadow:0 0 14px #0007}
+.mount::before{left:0}
+.mount::after{right:0}
+.sheet{position:absolute;left:70px;top:50px;width:1140px;height:700px;
+  box-shadow:0 0 0 5px #d8d1bd,0 0 0 6px #474b42}
+.pine{position:absolute;inset:0;background:none}
+</style>
+</head>
+<body>
+<div class="mount"><div class="sheet">
+<!-- use:start -->
+<svg class="ink-wash-painting" viewBox="0 0 1140 700" role="img" aria-label="A lone fishing boat below peaks in mist, with a brushed inscription and a red seal">
+<defs>
+  <filter id="iwp-paper" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .4" numOctaves="4" seed="21"/>
+    <feColorMatrix values="0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .24 .6 0 0 0 -.22"/>
+  </filter>
+  <filter id="iwp-wash" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="5" seed="4" result="n"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".05 .008" numOctaves="4" seed="9" result="s"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="68" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation=".8" result="d"/>
+    <feColorMatrix in="s" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.9 0 0 0 -.6" result="t"/>
+    <feComposite in="d" in2="t" operator="in" result="body"/>
+    <feGaussianBlur in="d" stdDeviation="9"/>
+    <feComponentTransfer result="halo"><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+    <feMerge><feMergeNode in="halo"/><feMergeNode in="body"/></feMerge>
+  </filter>
+  <filter id="iwp-bleed" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="2" result="n"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="6"/>
+    <feDisplacementMap in2="n" scale="62" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation=".7" result="d"/>
+    <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 -.1" result="t"/>
+    <feComposite in="d" in2="t" operator="in"/>
+  </filter>
+  <filter id="iwp-dry" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".009 .22" numOctaves="3" seed="12" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="15" xChannelSelector="G" yChannelSelector="B" result="d"/>
+    <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 0 0 0 -4.2" result="t"/>
+    <feComposite in="d" in2="t" operator="in"/>
+  </filter>
+  <filter id="iwp-line" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="6" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation=".3"/>
+  </filter>
+  <linearGradient id="iwp-fade" x2="0" y2="1">
+    <stop stop-color="currentColor" stop-opacity=".95"/>
+    <stop offset=".3" stop-color="currentColor" stop-opacity=".6"/>
+    <stop offset=".65" stop-color="currentColor" stop-opacity=".26"/>
+    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="iwp-veil" x2="0" y2="1">
+    <stop offset=".44" stop-color="#fff"/><stop offset=".7" stop-color="#000"/>
+  </linearGradient>
+  <mask id="iwp-mist" maskUnits="userSpaceOnUse" x="0" y="0" width="1140" height="700">
+    <rect width="1140" height="700" fill="url(#iwp-veil)"/>
+    <g filter="url(#iwp-bleed)" fill="#000" fill-opacity=".85">
+      <ellipse cx="265" cy="296" rx="190" ry="15"/><ellipse cx="510" cy="346" rx="170" ry="20"/><ellipse cx="120" cy="362" rx="150" ry="19"/>
+    </g>
+  </mask>
+  <pattern id="iwp-cun" width="34" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+    <path d="M6 2q5 14 1 30M17 20q6 12 3 34M27 1q4 12 2 26M12 38q4 8 1 17" fill="none" stroke="currentColor" stroke-width="2.3"/>
+  </pattern>
+  <g id="iwp-near">
+    <path d="M206 480L228 392L234 318L252 262L256 206L276 168L288 122L316 86L338 96L352 140L372 172L376 226L396 268L404 336L428 396L452 480Z"/>
+    <path d="M384 490L410 398L420 336L440 300L452 256L478 240L498 262L508 306L532 344L544 410L584 490Z"/>
+    <path d="M50 490L84 410L96 344L118 304L130 252L160 226L186 236L202 280L226 318L238 400L270 490Z"/>
+  </g>
+  <g id="iwp-rock">
+    <path d="M-40 740V548L24 516L70 498L118 514L150 552L206 566L262 600L318 652L352 740Z"/>
+    <path d="M300 740L332 682L378 654L424 668L470 690L560 712L600 740Z"/>
+  </g>
+  <path id="iwp-stroke" d="M0 0C18-10 70-13 120-7C150-4 162 0 170 5C130 6 60 12 14 8C4 7-3 4 0 0Z"/>
+</defs>
+
+<rect class="ink-wash-painting__paper" width="1140" height="700"/>
+
+<g class="ink-wash-painting__mist">
+  <g class="ink-wash-painting__wash ink-wash-painting__peak" opacity=".34">
+    <path d="M470 420L520 300L540 214L570 176L596 206L622 300L680 420Z"/>
+    <path d="M120 400L160 270L178 176L206 140L232 170L262 280L300 400Z"/>
+    <path d="M600 450L650 350L684 300L712 316L736 344L768 326L800 360L860 450Z"/>
+  </g>
+  <g class="ink-wash-painting__wash">
+    <use href="#iwp-near" class="ink-wash-painting__peak"/>
+    <use href="#iwp-near" class="ink-wash-painting__cun"/>
+    <use href="#iwp-near" class="ink-wash-painting__moss"/>
+  </g>
+</g>
+
+<g class="ink-wash-painting__bleed ink-wash-painting__pale">
+  <use href="#iwp-rock" x="16" y="-8"/>
+  <path d="M800 452C880 434 960 438 1030 428C1080 424 1120 430 1180 426V448C1060 454 900 458 800 452Z"/>
+  <ellipse cx="734" cy="545" rx="98" ry="9"/>
+</g>
+<g class="ink-wash-painting__wash">
+  <use href="#iwp-rock" class="ink-wash-painting__mid"/>
+  <use href="#iwp-rock" class="ink-wash-painting__cun"/>
+  <use href="#iwp-rock" class="ink-wash-painting__moss"/>
+</g>
+<path class="ink-wash-painting__bleed" fill-opacity=".78" d="M-40 740V606L30 566L84 590L120 650L196 676L240 740ZM330 740L372 690L430 704L500 740Z"/>
+<g transform="rotate(34 118 514)"><g class="ink-wash-painting__dry ink-wash-painting__dense">
+  <use href="#iwp-stroke" transform="translate(112 512) scale(1.45 1.5)"/>
+  <use href="#iwp-stroke" transform="translate(150 546) scale(1.2 1.8)"/>
+  <use href="#iwp-stroke" transform="translate(84 578) scale(1.6 2)"/>
+  <use href="#iwp-stroke" transform="translate(206 588) scale(.9 1.3)"/>
+</g></g>
+<g class="ink-wash-painting__dry ink-wash-painting__dense">
+  <use href="#iwp-stroke" transform="translate(-34 548) rotate(-24) scale(.8 1.4)"/>
+  <use href="#iwp-stroke" transform="translate(362 658) rotate(14) scale(1.1 1.5)"/>
+  <use href="#iwp-stroke" transform="translate(420 688) rotate(9) scale(1.2 1.1)"/>
+  <g opacity=".6">
+    <use href="#iwp-stroke" transform="translate(596 554) scale(1 .4)"/>
+    <use href="#iwp-stroke" transform="translate(772 566) scale(1.1 .35)"/>
+    <use href="#iwp-stroke" transform="translate(540 604) scale(.8 .35)"/>
+    <use href="#iwp-stroke" transform="translate(900 618) scale(.7 .3)"/>
+  </g>
+</g>
+
+<g class="ink-wash-painting__line" transform="translate(640 508) scale(1.1)">
+  <path class="ink-wash-painting__mid" d="M40 14C42-16 92-18 96 14C78 18 56 18 40 14ZM114 8C112-10 116-24 124-26C134-24 140-8 140 5C132 10 122 11 114 8Z"/>
+  <path class="ink-wash-painting__dense" d="M0 2C34 18 112 20 168-6C158 14 136 27 94 29C48 30 16 20 0 2ZM104-24C114-30 120-37 126-40C132-36 140-30 149-23C134-18 118-19 104-24Z"/>
+  <path class="ink-wash-painting__hair" d="M52 14C53-4 55-8 59-9M67 15V-10M82 14C83 0 80-5 76-9M132-8C160-34 190-50 226-56"/>
+  <path class="ink-wash-painting__hair" style="stroke-width:.8" d="M226-56C228-30 227 0 228 28"/>
+</g>
+
+<g class="ink-wash-painting__line ink-wash-painting__script" lang="zh">
+  <text x="1042 1038 1041 1039 1043" y="110 160 209 261 311" rotate="-2 1 -1 2 -1">山色忽然淡</text>
+  <text x="984 986 982 985 983" y="108 158 210 259 310" rotate="1 -2 2 -1 1">一舟入空白</text>
+  <text class="ink-wash-painting__script--small" x="936 937 935 936 937" y="172 197 222 256 281">丙午冬石舟</text>
+</g>
+<g class="ink-wash-painting__line ink-wash-painting__seal" transform="translate(912 300)">
+  <path d="M2 1L46 0L48 46L1 48Z"/>
+  <path class="ink-wash-painting__cut" d="M27 9H43M34 9V17Q32 26 27 31M33 24H42V39H33ZM14 5L11 9M7 10H20V41M7 10V30Q7 37 5 41M4 24H23M13 14V19M13 29V35"/>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="ink-wash-painting pine" viewBox="0 0 1140 700" aria-hidden="true">
+<defs>
+  <path id="s-fan" d="M0 0L-27-5M0 0L-23-14M0 0L-15-22M0 0L-5-26M0 0L6-26M0 0L16-21M0 0L24-12M0 0L27-3"/>
+  <g id="s-tuft"><use href="#s-fan"/><use href="#s-fan" x="23" y="6"/><use href="#s-fan" x="-22" y="4"/></g>
+</defs>
+<g class="ink-wash-painting__bleed" fill-opacity=".42">
+  <ellipse cx="246" cy="410" rx="62" ry="17"/><ellipse cx="108" cy="322" rx="60" ry="17"/>
+  <ellipse cx="300" cy="336" rx="60" ry="16"/><ellipse cx="62" cy="394" rx="56" ry="15"/>
+  <ellipse cx="258" cy="278" rx="54" ry="16"/>
+</g>
+<path id="s-trunk" class="ink-wash-painting__line ink-wash-painting__mid" d="M84 520C104 486 96 452 118 420C136 392 172 384 188 356C198 338 204 318 226 306L230 310C214 326 212 346 202 366C188 394 154 404 140 430C126 458 132 490 128 524Z"/>
+<use href="#s-trunk" class="ink-wash-painting__dry"/>
+<g class="ink-wash-painting__line ink-wash-painting__hair">
+  <path stroke-width="4" style="stroke-width:4" d="M136 430C176 424 210 432 262 420M192 356C160 340 130 344 92 330M204 346C240 346 276 340 318 352M120 424C96 412 76 414 46 400M224 308C240 294 262 292 284 284"/>
+  <use href="#s-tuft" x="266" y="419"/><use href="#s-tuft" x="218" y="427"/>
+  <use href="#s-tuft" x="86" y="329"/><use href="#s-tuft" x="134" y="339"/>
+  <use href="#s-tuft" x="324" y="351"/><use href="#s-tuft" x="274" y="342"/>
+  <use href="#s-tuft" x="42" y="399"/><use href="#s-tuft" x="86" y="410"/>
+  <use href="#s-tuft" x="284" y="283"/><use href="#s-tuft" x="238" y="296"/>
+</g>
+</svg>
+</div></div>
+</body>
+</html>

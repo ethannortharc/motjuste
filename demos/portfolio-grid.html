@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oda Fenwick, potter and tile maker</title>
+<style id="core">
+.portfolio-grid{
+  --paper:#f3efe7;   /* neutral backdrop */
+  --ink:#231e19;     /* text */
+  --muted:#6a6258;   /* role, headings */
+  --accent:#2b4a9b;  /* the only accent: link and focus ring */
+  --veil:#1d1814d6;  /* overlay behind project details */
+  --gap:12px;        /* space between tiles */
+  --edge:40px;       /* page margin */
+  --rows:12;         /* row units per column; tile spans (--h) in a column add up to this */
+  --row-min:26px;    /* smallest row unit */
+  box-sizing:border-box;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:24px;
+  min-height:100vh;min-height:100svh;padding:30px var(--edge) 28px;
+  background:var(--paper);color:var(--ink);
+  font:400 1.25rem/1.4 Optima,Candara,"Gill Sans","Noto Sans",sans-serif;
+}
+.portfolio-grid *{box-sizing:border-box;margin:0}
+.portfolio-grid__hero,.portfolio-grid__foot{display:grid;grid-template-columns:3fr 2fr;column-gap:var(--gap)}
+.portfolio-grid__hero{align-items:baseline}
+.portfolio-grid__name{font-size:min(9vw,10rem);font-weight:400;line-height:.9;letter-spacing:-.02em}
+.portfolio-grid__role{font-size:min(2.8vw,3rem);line-height:1.1;color:var(--muted)}
+.portfolio-grid__work{
+  display:grid;gap:var(--gap);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+  grid-template-rows:repeat(var(--rows),minmax(var(--row-min),1fr));
+}
+.portfolio-grid__tile{position:relative;overflow:hidden;grid-row:span var(--h,6);border-radius:2px;background:#d9d1c3}
+.portfolio-grid__tile>:is(svg,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.portfolio-grid__tile:hover>:is(svg,img){transform:scale(1.04)}
+.portfolio-grid__tile:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.portfolio-grid__detail{
+  position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:space-between;
+  gap:4px 10px;padding:12px clamp(12px,1.3vw,20px);background:var(--veil);color:#f8f4ec;
+  font-size:.875rem;line-height:1.3;opacity:0;transition:opacity .25s ease;
+}
+.portfolio-grid__detail b{flex:0 0 100%;padding-bottom:7px;border-bottom:1px solid #fff6;font-size:clamp(1.1rem,1.9vw,1.9rem);font-weight:400;line-height:1.15}
+/* details appear on hover, focus or tap; --shown is open until another tile is used */
+.portfolio-grid__tile:is(:hover,:focus) .portfolio-grid__detail,
+.portfolio-grid__work:not(:has(:hover,:focus)) .portfolio-grid__tile--shown .portfolio-grid__detail{opacity:1}
+.portfolio-grid__foot h2{margin-bottom:6px;font-size:.9375rem;font-weight:400;color:var(--muted)}
+.portfolio-grid__foot p{max-width:62ch;padding-right:1em}
+.portfolio-grid__foot a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+.portfolio-grid__foot a:hover{text-decoration-thickness:2px}
+@media (max-width:900px){
+  .portfolio-grid{--rows:30;--row-min:max(28px,5.5vw);--gap:10px;--edge:20px} /* 5 columns fold into 2 */
+  .portfolio-grid__hero,.portfolio-grid__foot{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .portfolio-grid__foot{row-gap:26px}
+  .portfolio-grid__name{font-size:14.5vw}
+  .portfolio-grid__role{font-size:max(1.5rem,4vw)}
+}
+@media (prefers-reduced-motion:reduce){.portfolio-grid *{transition:none!important}}
+</style>
+<style id="scene">
+html{background:#f3efe7}
+body{margin:0}
+/* drawn pointer resting on the open tile; it leaves when a real one arrives */
+.portfolio-grid__tile--shown::after{
+  content:"";position:absolute;left:60%;top:36%;width:32px;height:43px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 38'%3E%3Cpath d='M3 2v27l7-6 5 12 5-2-5-12h9z' fill='%23fff' stroke='%231d1814' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0/contain;
+}
+.portfolio-grid__work:has(:hover,:focus) .portfolio-grid__tile--shown::after{display:none}
+@media (max-width:900px){.portfolio-grid__tile--shown::after{display:none}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="portfolio-grid">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="pg-shade"><stop offset=".64" stop-opacity="0"/><stop offset=".64" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="pg-ochre" x2=".1" y2="1"><stop offset=".72" stop-color="#c8953f"/><stop offset=".72" stop-color="#8d6247"/></linearGradient>
+    <linearGradient id="pg-celadon" x2=".14" y2="1"><stop offset=".66" stop-color="#7f9f8d"/><stop offset=".66" stop-color="#c39a78"/></linearGradient>
+    <path id="pg-bowl" d="M35 62h160c0 40-30 62-58 66v8H93v-8C65 124 35 102 35 62z"/>
+    <path id="pg-cup" d="M0 0h48l-6 58H6z"/>
+    <path id="pg-jar" d="M92 62h46v14c38 10 60 40 60 78 0 40-26 66-52 80H84c-26-14-52-40-52-80 0-38 22-68 60-78z"/>
+    <path id="pg-bottle" d="M84 50h24v86c0 24 30 34 30 74v70H54v-70c0-40 30-50 30-74z"/>
+    <path id="pg-gourd" d="M103 48h24v26c22 8 34 24 34 44s-14 32-24 40c28 10 48 34 48 64 0 28-16 48-36 60H81c-20-12-36-32-36-60 0-30 20-54 48-64-10-8-24-20-24-40s12-36 34-44z"/>
+    <path id="pg-jug" d="M74 58h70l12-10-6 34c-2 14 22 36 22 74 0 26-12 44-26 54H72c-14-10-26-28-26-54 0-38 26-60 26-74z"/>
+    <g id="pg-chip"><rect width="44" height="62" rx="4"/><path d="M0 48h44v10a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#c39a78"/><circle cx="22" cy="10" r="3.5" fill="#e9e3d7"/></g>
+    <pattern id="pg-petal" width="46" height="46" patternUnits="userSpaceOnUse"><path fill="#f1ebdf" d="M0 0h46v46H0z"/><path fill="#2f4a86" d="M0 0h23A23 23 0 0 1 0 23zM46 46H23a23 23 0 0 1 23-23z"/><circle cx="23" cy="23" r="4" fill="#c8953f"/><path d="M0 0h46M0 0v46" stroke="#cfc6b6" stroke-width="3"/></pattern>
+    <pattern id="pg-half" width="57.5" height="57.5" patternUnits="userSpaceOnUse"><path fill="#ece5d8" d="M0 0h58v58H0z"/><path fill="#c8953f" d="M0 57.5L57.5 0v57.5z"/><path d="M0 0h58M0 0v58" stroke="#d6cdbd" stroke-width="3"/></pattern>
+  </defs></svg>
+
+  <header class="portfolio-grid__hero">
+    <h1 class="portfolio-grid__name">Oda Fenwick</h1>
+    <p class="portfolio-grid__role">Potter and tile maker</p>
+  </header>
+
+  <section class="portfolio-grid__work" aria-label="Selected work">
+    <figure class="portfolio-grid__tile" style="--h:7" tabindex="0">
+      <svg viewBox="0 0 230 285" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#bfb6a7" d="M0 0h230v285H0z"/><path fill="#a99f8f" d="M0 212h230v73H0z"/><use href="#pg-jar" fill="#f5f0e6"/><use href="#pg-jar" fill="url(#pg-shade)"/><path fill="#6b4a37" d="M92 62h46v5H92z"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Moon jar</b><span>2024</span><span>Porcelain</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:5" tabindex="0">
+      <svg viewBox="0 0 230 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e9e3d7" d="M0 0h230v200H0z"/><use href="#pg-chip" x="35" y="30" fill="#7f9f8d"/><use href="#pg-chip" x="93" y="30" fill="#c8953f"/><use href="#pg-chip" x="151" y="30" fill="#2f4a86"/><use href="#pg-chip" x="35" y="108" fill="#7d2f28"/><use href="#pg-chip" x="93" y="108" fill="#3a2c25"/><use href="#pg-chip" x="151" y="108" fill="#aebfc0"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Glaze tests</b><span>2021</span><span>Red earthenware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:4" tabindex="0">
+      <svg viewBox="0 0 230 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ded6c8" d="M0 0h230v158H0z"/><path fill="#cabfae" d="M0 112h230v46H0z"/><g transform="translate(0 -14)"><use href="#pg-bowl" fill="url(#pg-celadon)"/><use href="#pg-bowl" fill="url(#pg-shade)"/></g></svg>
+      <figcaption class="portfolio-grid__detail"><b>Harbour bowl</b><span>2022</span><span>Stoneware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:8" tabindex="0">
+      <svg viewBox="0 0 230 327" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a7ada0" d="M0 0h230v327H0z"/><path fill="#8f9688" d="M0 256h230v71H0z"/><use href="#pg-bottle" fill="url(#pg-ochre)"/><use href="#pg-bottle" fill="url(#pg-shade)"/><g transform="translate(150 222)"><use href="#pg-cup" fill="#3a2c25"/><use href="#pg-cup" fill="url(#pg-shade)"/></g></svg>
+      <figcaption class="portfolio-grid__detail"><b>Stove pair</b><span>2023</span><span>Buff stoneware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:6" tabindex="0">
+      <svg viewBox="0 0 230 242" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#pg-petal)" d="M0 0h230v242H0z"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Pantry wall</b><span>2024</span><span>White clay</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:6" tabindex="0">
+      <svg viewBox="0 0 230 242" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#d3cabb" d="M0 0h230v242H0z"/><path fill="#bdb2a1" d="M0 190h230v52H0z"/><use href="#pg-bowl" y="-2" fill="#c8953f"/><use href="#pg-bowl" y="24" fill="#f3ede1"/><use href="#pg-bowl" y="50" fill="#7f9f8d"/><use href="#pg-bowl" y="76" fill="#7d2f28"/><use href="#pg-bowl" y="76" fill="url(#pg-shade)"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Four for soup</b><span>2022</span><span>Stoneware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile portfolio-grid__tile--shown" style="--h:8" tabindex="0">
+      <svg viewBox="0 0 230 327" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#cdc3b3" d="M0 0h230v327H0z"/><path fill="#b5aa99" d="M0 258h230v69H0z"/><use href="#pg-gourd" fill="url(#pg-celadon)"/><use href="#pg-gourd" fill="url(#pg-shade)"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Ash gourd</b><span>2025</span><span>Black stoneware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:4" tabindex="0">
+      <svg viewBox="0 0 230 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#e2dbce" d="M0 0h230v158H0z"/><circle cx="119" cy="84" r="60" fill="#cbc1b0"/><circle cx="115" cy="79" r="60" fill="#7d2f28"/><circle cx="115" cy="79" r="41" fill="#92413a"/><path d="M84 88q30-34 62-16" fill="none" stroke="#f1ebdf" stroke-width="6" stroke-linecap="round"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Rust plate</b><span>2020</span><span>Red earthenware</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:3" tabindex="0">
+      <svg viewBox="0 0 230 115" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#c4c8bd" d="M0 0h230v115H0z"/><path fill="#adb2a5" d="M0 80h230v35H0z"/><use href="#pg-cup" x="31" y="34" fill="#2f4a86"/><use href="#pg-cup" x="91" y="34" fill="#f3ede1"/><use href="#pg-cup" x="151" y="34" fill="#7d2f28"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Morning cups</b><span>2025</span><span>Porcelain</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:6" tabindex="0">
+      <svg viewBox="0 0 230 242" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#ddd2c2" d="M0 0h230v242H0z"/><path fill="#c8baa6" d="M0 186h230v56H0z"/><path d="M74 78c-44-8-50 52-20 66" fill="none" stroke="#6f8e7d" stroke-width="11"/><use href="#pg-jug" fill="url(#pg-celadon)"/><use href="#pg-jug" fill="url(#pg-shade)"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Well jug</b><span>2023</span><span>Flecked clay</span></figcaption>
+    </figure>
+    <figure class="portfolio-grid__tile" style="--h:3" tabindex="0">
+      <svg viewBox="0 0 230 115" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#pg-half)" d="M0 0h230v115H0z"/></svg>
+      <figcaption class="portfolio-grid__detail"><b>Hearth tiles</b><span>2019</span><span>Grogged clay</span></figcaption>
+    </figure>
+  </section>
+
+  <footer class="portfolio-grid__foot">
+    <section>
+      <h2>About</h2>
+      <p>I make pots to be picked up: bowls that fit two hands, tiles that forgive a muddy boot. Clay from the flats, ash from the stove, eight firings a year.</p>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <p><a href="mailto:hello@odafenwick.example">hello@odafenwick.example</a><br>Studio open Fridays, 3 Kiln Lane, Saltmere</p>
+    </section>
+  </footer>
+</main>
+<!-- use:end -->
+</body>
+</html>

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: tickets }
+  template:
+    metadata:
+      labels: { app: tickets }
+    spec:
+      containers:
+        - name: tickets
+          image: registry.ternline.example/tickets:7.1
+          volumeMounts:
+            - { name: logs, mountPath: /var/log/app }
+      initContainers:
+        - name: logmate
+          image: registry.ternline.example/logmate:2.5 # own image and version, the app's stays as it is
+          restartPolicy: Always # starts before the app, runs beside it, stops after it
+          env:
+            - { name: LOG_STORE_URL, value: "http://log-store:8080" }
+          resources:
+            limits: { cpu: 100m, memory: 64Mi } # limited separately from the app
+          volumeMounts:
+            - { name: logs, mountPath: /var/log/app, readOnly: true } # the only contract: a folder of log lines
+      volumes:
+        - name: logs
+          emptyDir: {} # shared inside the pod, gone when the pod goes

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay office: eight berths, one object</title>
+<style id="scene">
+:root{--ink:#14222b;--buoy:#f8683a;--mist:#cfe0e1;--tooth:48px;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--mist);color:var(--ink);font:16px/1.35 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+code{font-family:var(--mono)}
+ul{list-style:none}
+main{width:100%;max-width:1380px;height:100vh;min-height:660px;max-height:920px;padding:28px 44px;display:grid;grid-template-columns:310px 330px minmax(0,1fr)}
+section{position:relative;display:flex;flex-direction:column;padding:22px 0;min-width:0}
+header{height:104px;flex:none;display:flex;gap:14px;align-items:flex-start}
+header b{font-size:88px;line-height:.86;font-weight:700;letter-spacing:-.04em}
+header span{font-size:25px;line-height:1.2;font-weight:600;padding-top:7px}
+header code{display:block;font-size:15px;font-weight:400;margin-top:5px}
+ul{flex:1;display:flex;flex-direction:column}
+li{flex:1;display:flex;flex-direction:column;justify-content:center}
+.a{--p:0}.b{--p:1}.c{--p:2}
+
+/* callers */
+.ask small{font-size:16px;margin-bottom:5px}
+.ask p{display:flex;align-items:center;height:36px}
+.ask p>:first-child{min-width:190px;font-size:19px;white-space:nowrap}
+.ask p code{padding:3px 9px;margin-left:-9px;margin-right:9px}
+.ask p b{font-size:22px;font-weight:700}
+.ask i{position:relative;flex:1;height:2px;background:var(--ink)}
+.ask i::before{content:"";position:absolute;right:0;top:-5px;border:6px solid transparent;border-left:10px solid var(--ink);border-right:0}
+.ask b+i::before{right:auto;left:0;transform:scaleX(-1)}
+.ask i::after{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--buoy);border:2px solid var(--ink);opacity:0}
+.ask .a i::after{opacity:1}
+
+/* the one object */
+.one{background:var(--buoy);z-index:1}
+.one header,.one li{padding-left:24px;padding-right:20px}
+.one li{border-top:2px solid var(--ink);gap:5px}
+.one li code{font-size:14px}
+.one li code:first-child{font-size:23px;font-weight:700}
+.ask .a code,.one .a{background:var(--ink);color:#fff}
+
+/* the rows */
+.all{padding-left:var(--tooth)}
+table,tbody{display:flex;flex-direction:column;flex:1}
+thead,tr,td,th{display:block}
+tr{display:grid;grid-template-columns:52px minmax(0,1fr) 62px 58px 44px;gap:12px;align-items:center;padding:0 18px}
+thead tr{height:30px;align-items:start}
+th{font-size:14px;font-weight:500;text-align:left}
+tbody{gap:7px}
+tbody tr{flex:1;position:relative;isolation:isolate;background:#fff;font-size:18px}
+td:nth-child(2){font-weight:600}
+:is(td,th):nth-child(3),:is(td,th):nth-child(4){text-align:right}
+:is(td,th):last-child{text-align:right}
+tbody tr::before{content:"";position:absolute;right:100%;top:50%;width:calc(var(--tooth) + 1px);height:16px;margin-top:-8px;background:var(--buoy)}
+tbody tr::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--buoy);transform:scaleX(0);transform-origin:0 50%}
+tbody tr:nth-child(5)::after{transform:none}
+
+@media (max-width:899px){
+:root{--tooth:14px}
+main{display:block;height:auto;min-height:0;max-height:none;max-width:480px;padding:14px 16px}
+section{padding:0}
+header{height:36px;gap:8px;align-items:center}
+header b{font-size:34px;line-height:1}
+header span{font-size:18px;padding:0;display:flex;align-items:baseline;gap:10px}
+header code{font-size:13px;margin:0}
+.ask{padding-right:18px;margin-bottom:10px}
+.ask li{flex:none;height:52px;display:grid;grid-template-columns:92px 1fr;align-content:center;column-gap:10px}
+.ask small{grid-row:1/3;align-self:center;font-size:14px;line-height:1.2;margin:0}
+.ask p{height:24px}
+.ask p>:first-child{min-width:130px;font-size:13px}
+.ask p code{padding:2px 6px;margin-left:-6px;margin-right:6px}
+.ask p b{font-size:15px}
+.one::before{content:"";position:absolute;right:0;bottom:100%;width:18px;height:166px;background:var(--buoy)}
+.one header{height:44px}
+.one header,.one li{padding-left:14px;padding-right:12px}
+.one li{flex:none;height:50px;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-content:center;gap:1px 8px;font-size:13px}
+.one li code{grid-column:1/3;grid-row:2;font-size:12px}
+.one li code:first-child{grid-column:1;grid-row:1;font-size:15px}
+.all{padding:8px 0 0 calc(18px + var(--tooth))}
+.all::before{content:"";position:absolute;left:0;top:-1px;bottom:0;width:18px;background:var(--buoy)}
+tr{grid-template-columns:34px minmax(0,1fr) 42px 38px 28px;gap:8px;padding:0 10px}
+thead tr{height:22px}
+th{font-size:12px}
+tbody{gap:4px}
+tbody tr{flex:none;height:27px;font-size:14px}
+tbody tr::before{height:9px;margin-top:-4.5px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.ask p code{animation:say 15s linear calc(var(--p)*5s - 17s) infinite}
+.one li{animation:say 15s linear calc(var(--p)*5s - 16.1s) infinite}
+.ask i::after{animation:go 15s linear calc(var(--p)*5s - 17s) infinite}
+.ask b+i::after{animation-name:back}
+tbody tr::after{animation:every 15s ease-in-out -16.1s infinite}
+tbody tr:is(:nth-child(2),:nth-child(4),:nth-child(7))::after{animation-name:some}
+tbody tr:nth-child(5)::after{animation-name:single}
+}
+@keyframes say{0%,32%,100%{background:#14222b;color:#fff}34%,98%{background:#14222b00;color:#14222b}}
+@keyframes go{0%{left:0;opacity:1}6%{left:100%;opacity:1}6.5%,100%{left:100%;opacity:0}}
+@keyframes back{0%,21%{left:100%;opacity:0}21.5%{left:100%;opacity:1}28%{left:0;opacity:1}30%,100%{left:0;opacity:0}}
+@keyframes single{0%,32%{transform:scaleX(1)}35%,65%{transform:scaleX(0)}68%,100%{transform:scaleX(1)}}
+@keyframes some{0%,32%{transform:scaleX(0)}35%,97%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes every{0%,65%{transform:scaleX(0)}68%,97%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+</style>
+</head>
+<body>
+<main>
+<section class="ask" aria-label="Callers">
+<header><b>3</b><span>callers<code>quay office</code></span></header>
+<ul>
+<li class="a"><small>Front desk</small><p><code>berths.fee(5)</code><i></i></p><p><b>€96</b><i></i></p></li>
+<li class="b"><small>Bookkeeper</small><p><code>berths.owed()</code><i></i></p><p><b>€230</b><i></i></p></li>
+<li class="c"><small>Harbour master</small><p><code>berths.nights()</code><i></i></p><p><b>34</b><i></i></p></li>
+</ul>
+</section>
+<section class="one" aria-label="The single object">
+<header><b>1</b><span>object<code>new Berths(db)</code></span></header>
+<ul>
+<li class="a"><code>fee(berth)</code><span>metres × nights × €2</span><code>SELECT … WHERE berth = ?</code></li>
+<li class="b"><code>owed()</code><span>sum of unpaid fees</span><code>SELECT … WHERE NOT paid</code></li>
+<li class="c"><code>nights()</code><span>sum of all stays</span><code>SELECT SUM(nights) …</code></li>
+</ul>
+</section>
+<section class="all" aria-label="The database table">
+<header><b>8</b><span>rows<code>table berths</code></span></header>
+<table>
+<thead><tr><th>berth</th><th>boat</th><th>metres</th><th>nights</th><th>paid</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Marlet</td><td>9</td><td>4</td><td>yes</td></tr>
+<tr><td>2</td><td>Tern Song</td><td>12</td><td>6</td><td>no</td></tr>
+<tr><td>3</td><td>Oline</td><td>7</td><td>2</td><td>yes</td></tr>
+<tr><td>4</td><td>Grey Wren</td><td>10</td><td>1</td><td>no</td></tr>
+<tr><td>5</td><td>Skerry</td><td>8</td><td>6</td><td>yes</td></tr>
+<tr><td>6</td><td>Pilot Moth</td><td>14</td><td>5</td><td>yes</td></tr>
+<tr><td>7</td><td>Saltbox</td><td>11</td><td>3</td><td>no</td></tr>
+<tr><td>8</td><td>Little Ebb</td><td>6</td><td>7</td><td>yes</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</body>
+</html>

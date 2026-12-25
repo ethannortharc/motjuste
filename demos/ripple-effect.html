@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The sill on Thursday</title>
+<style id="core">
+.ripple-effect {
+  --ripple-surface: #005f59;               /* control colour */
+  --ripple-ink: #fff;                      /* label colour */
+  --ripple-tint: rgb(255 255 255 / .28);   /* lighter or darker shade laid over the surface */
+  --ripple-x: 16%;                         /* press point; from script, set both on pointerdown */
+  --ripple-y: 58%;
+  --ripple-reach: 200%;                    /* final diameter, relative to the control's width */
+  --ripple-time: 3.6s;                     /* length of one self-running loop */
+  --ripple-at: .3;                         /* 0-1: where the loop starts, or where --still stops */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;                        /* the outline clips the circle */
+  display: inline-grid;
+  place-content: center;
+  box-sizing: border-box;
+  padding: 1.1em 2.6em;
+  border: 0;
+  border-radius: 9em;
+  background: var(--ripple-surface);
+  color: var(--ripple-ink);
+  font: 700 1.5rem/1.1 ui-rounded, "SF Pro Rounded", Nunito, "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ripple-effect:focus-visible { outline: 3px solid var(--ripple-surface); outline-offset: 4px; }
+.ripple-effect__label { position: relative; z-index: 1; pointer-events: none; }
+
+/* 8 x 2 invisible cells: the one under the pointer sends out the circle */
+.ripple-effect__cells { position: absolute; inset: 0; display: grid; grid: 1fr 1fr / repeat(8, 1fr); }
+.ripple-effect__cells i { position: relative; }
+
+.ripple-effect::before,
+.ripple-effect__cells i::after {
+  content: "";
+  position: absolute;
+  left: var(--ripple-x);
+  top: var(--ripple-y);
+  width: var(--ripple-reach);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ripple-tint);
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: scale .7s cubic-bezier(.2, .6, .4, 1), opacity .9s ease-out;
+}
+.ripple-effect__cells i::after { left: 50%; top: 50%; width: calc(var(--ripple-reach) * 8); }
+.ripple-effect:focus-visible:active::before,
+.ripple-effect__cells i:active::after { scale: .08; opacity: 1; transition-duration: 0s; }
+
+/* optional: play by itself, or hold one moment, until someone takes over */
+.ripple-effect--loop::before,
+.ripple-effect--still::before {
+  animation: ripple-effect var(--ripple-time) cubic-bezier(.3, .3, .6, 1) infinite;
+  animation-delay: calc(var(--ripple-time) * var(--ripple-at) * -1);
+}
+.ripple-effect--still::before { animation-play-state: paused; }
+.ripple-effect:hover::before,
+.ripple-effect:focus-visible::before { animation: none; }
+@keyframes ripple-effect {
+  0% { scale: .04; opacity: 0; }
+  4%, 45% { opacity: 1; }
+  96%, 100% { scale: 1; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ripple-effect::before { animation-play-state: paused; }
+  .ripple-effect::before, .ripple-effect__cells i::after { scale: .3; transition: opacity .4s; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #e2f5ec;
+  color: #0a4a45;
+  font-family: ui-rounded, "SF Pro Rounded", Nunito, "Segoe UI", system-ui, sans-serif;
+}
+h1 { margin: 0 0 44px; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; text-align: center; }
+
+.hero { position: relative; font-size: min(6vw, 76px); }
+.hero .ripple-effect, .finger { --ripple-x: 10%; --ripple-y: 50%; --ripple-time: 3.6s; --ripple-at: .3; }
+.hero .ripple-effect {
+  width: 12.6em;
+  height: 3.1em;
+  padding: 0 0 0 1.2em;
+  font-size: 1em;
+  letter-spacing: -.025em;
+  box-shadow: 0 .5em .8em -.5em rgb(0 95 89 / .45);
+}
+.finger {
+  position: absolute;
+  left: var(--ripple-x);
+  top: var(--ripple-y);
+  width: 1.14em;
+  aspect-ratio: 80 / 190;
+  translate: -50% -17.9%;
+  rotate: 24deg;
+  transform-origin: 50% 17.9%;
+  overflow: visible;
+  pointer-events: none;
+  fill: #fffaf0;
+  stroke: #06322f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 98%);
+  mask-image: linear-gradient(#000 62%, transparent 98%);
+  transition: opacity .25s;
+  animation: tap var(--ripple-time) ease-in-out infinite;
+  animation-delay: calc(var(--ripple-time) * var(--ripple-at) * -1);
+}
+.ripple-effect:hover ~ .finger, .ripple-effect:focus-visible ~ .finger { opacity: 0; }
+@keyframes tap {
+  0%, 10% { scale: .93; }
+  34%, 78% { scale: 1.05; }
+  100% { scale: .93; }
+}
+
+.pots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: min(75.6vw, 957px); margin-top: 76px; }
+.pots .ripple-effect {
+  --ripple-surface: #b5e0d3;
+  --ripple-ink: #053d39;
+  --ripple-tint: rgb(0 95 89 / .36);
+  --ripple-x: 24%;
+  --ripple-reach: 150%;
+  height: 84px;
+  padding: 0;
+  font-size: 24px;
+}
+.pots .ripple-effect:focus-visible { outline-color: #005f59; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; margin-bottom: 28px; }
+  .hero { font-size: 13.6vw; }
+  .hero .ripple-effect, .finger { --ripple-x: 21%; --ripple-y: 76%; }
+  .hero .ripple-effect {
+    width: 6.45em;
+    height: 5em;
+    padding: .6em .5em 0 .6em;
+    border-radius: 1.3em;
+    place-content: start;
+    text-align: left;
+    line-height: 1;
+  }
+  .finger { width: 1.25em; }
+  .pots { grid-template-columns: 1fr 1fr; gap: 14px; width: 87.7vw; margin-top: 72px; }
+  .pots .ripple-effect { height: 70px; font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .finger { animation: none; } }
+</style>
+</head>
+<body>
+<h1>Four dry pots on the sill</h1>
+<div class="hero">
+<!-- use:start -->
+<button type="button" class="ripple-effect ripple-effect--loop">
+  <span class="ripple-effect__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="ripple-effect__label">Water the plants</span>
+</button>
+<!-- use:end -->
+<svg class="finger" viewBox="0 0 80 190" aria-hidden="true">
+  <path d="M8 190V40a32 32 0 0 1 64 0V190"/>
+  <path d="M23 34a17 17 0 0 1 34 0V50a17 13 0 0 1-34 0Z" fill="#ffe3d3" stroke-width="2.5"/>
+  <path d="M27 102q13 6 26 0M31 111q9 4 18 0" fill="none" stroke-width="2.5"/>
+</svg>
+</div>
+<div class="pots">
+  <button type="button" class="ripple-effect ripple-effect--still" style="--ripple-at:.08"><span class="ripple-effect__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ripple-effect__label">Fern</span></button>
+  <button type="button" class="ripple-effect ripple-effect--still" style="--ripple-at:.23"><span class="ripple-effect__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ripple-effect__label">Basil</span></button>
+  <button type="button" class="ripple-effect ripple-effect--still" style="--ripple-at:.4"><span class="ripple-effect__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ripple-effect__label">Ivy</span></button>
+  <button type="button" class="ripple-effect ripple-effect--still" style="--ripple-at:.66"><span class="ripple-effect__cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ripple-effect__label">Moss</span></button>
+</div>
+</body>
+</html>

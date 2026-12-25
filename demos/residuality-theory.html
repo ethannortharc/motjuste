@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Line: ferry tickets that outlast the storm</title>
+<style id="scene">
+:root{--ink:#10303b;--sea:#a8cbc7;--white:#fbfdf9;--new:#ffd13b;--hit:#ff7044;--water:#2c686e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font:600 14px/1.15 "Gill Sans","Gill Sans MT","Avenir Next","Segoe UI",Arial,sans-serif}
+main{display:grid;grid-template-columns:1fr 2.1fr 1.65fr;min-height:100vh}
+section{display:flex;flex-direction:column;padding:44px 22px 0;min-width:0}
+h2{font-size:28px;line-height:1.08;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+ul{list-style:none;display:grid;gap:5px}
+li{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--white);border:2px dashed var(--white);padding:2px;min-width:0}
+
+/* the ticket system: six parts, always in the same places */
+.six{grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(72px,11.5vh,104px)}
+.first .six{margin:auto 0;width:100%}
+
+/* the storm */
+.storm{position:relative;z-index:1;background:var(--ink);color:var(--white);margin-right:-26px;padding:44px 48px 30px 40px;
+ clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%,26px 50%)}
+.shocks{flex:1;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:space-evenly}
+h3{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;margin-bottom:12px}
+b{flex:none;display:grid;place-items:center;width:38px;height:38px;background:var(--hit);color:var(--ink);font-size:17px;
+ clip-path:polygon(50% 0,61% 15%,79% 10%,80% 28%,98% 35%,87% 50%,98% 65%,80% 72%,79% 90%,61% 85%,50% 100%,39% 85%,21% 90%,20% 72%,2% 65%,13% 50%,2% 35%,20% 28%,21% 10%,39% 15%)}
+.storm li{color:var(--ink)}
+.storm li:nth-child(5){box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 5px var(--ink)}
+.storm .x{--r:-5deg;background:transparent;color:var(--hit);border-color:var(--hit);text-decoration:line-through;transform:rotate(var(--r)) scale(.86)}
+.storm .x~.x{--r:6deg}
+
+/* the redrawn system */
+.after{padding:44px 24px 0 46px}
+.wheel{grid-template:repeat(4,1fr)/repeat(4,1fr);aspect-ratio:1;width:100%;max-width:520px;margin:auto}
+.wheel .core{grid-area:2/2/4/4;flex-direction:column;gap:8px;font-size:29px;line-height:1;box-shadow:inset 0 0 0 5px var(--white),inset 0 0 0 9px var(--ink)}
+.core span{font-size:15px}
+.new{background:var(--new);border-color:var(--new);font-size:16px;gap:7px}
+.new:nth-child(2){grid-area:1/2/2/4}
+.new:nth-child(3){grid-area:2/4/4/5;flex-direction:column}
+.new:nth-child(4){grid-area:4/2/5/4}
+.new:nth-child(5){grid-area:2/1/4/2;flex-direction:column}
+.c1{grid-area:1/1}.c2{grid-area:1/4}.c3{grid-area:4/4}.c4{grid-area:4/1}
+.c1{background:transparent;border-color:var(--ink);transform:rotate(-7deg) scale(.82)}
+svg{display:block;height:130px;width:calc(100% + 44px);margin:0 -22px;flex:none}
+.after svg{width:calc(100% + 70px);margin:0 -24px 0 -46px}
+text{fill:var(--white);font-size:16px}
+
+.n1{--d:-16s}.n2{--d:-12s}.n3{--d:-8s}.n4{--d:-4s}
+@media (prefers-reduced-motion:no-preference){
+ .storm .x{animation:fall 16s ease-in-out var(--d) infinite}
+ .wheel .c{animation:part 16s ease-in-out var(--d) infinite}
+ b{animation:hit 16s ease-out var(--d) infinite}
+ .wave{animation:wave 5s linear infinite}
+ .bob{animation:bob 5s ease-in-out infinite alternate;transform-origin:120px 90px}
+}
+@keyframes fall{
+ 0%,3%,100%{background:var(--white);color:var(--ink);border-color:var(--white);text-decoration-color:transparent;transform:none}
+ 8%,97%{background:transparent;color:var(--hit);border-color:var(--hit);text-decoration-color:var(--hit);transform:rotate(var(--r)) scale(.86)}}
+@keyframes part{
+ 0%,3%,25%,100%{background:var(--white);border-color:var(--white);transform:none}
+ 7%,22%{background:transparent;border-color:var(--ink);transform:rotate(-7deg) scale(.82)}}
+@keyframes hit{0%,9%,100%{transform:none}3%{transform:scale(1.28) rotate(14deg)}}
+@keyframes wave{to{transform:translateX(48px)}}
+@keyframes bob{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg) translateY(2px)}}
+
+@media (max-width:1040px){
+ main{display:block}
+ section,.after{padding:30px 20px 0}
+ h2{font-size:26px}
+ .six{grid-auto-rows:58px}
+ li{font-size:13px}
+ .first .six{margin:20px auto 6px;max-width:480px}
+ svg,.after svg{width:calc(100% + 40px);margin:0 -20px}
+ .storm{margin:-22px 0;padding:52px 20px 50px;clip-path:polygon(0 0,50% 22px,100% 0,100% calc(100% - 22px),50% 100%,0 calc(100% - 22px))}
+ .shocks{display:block;max-width:560px;width:100%;margin:0 auto}
+ .shocks>div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-top:26px}
+ h3{flex-direction:column;align-items:flex-start;font-size:16px;margin:0}
+ .after{padding-top:54px}
+ .wheel{margin:22px auto 8px}
+ .new{font-size:15px}
+ .wheel .core{font-size:26px}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="first">
+ <h2>Ferry tickets, drawn for a calm day</h2>
+ <ul class="six"><li>Web shop<li>Card payment<li>Email ticket<li>Timetable<li>Boarding list<li>Gate scanner</ul>
+ <svg aria-hidden="true">
+  <defs>
+   <g id="ferry"><path fill="#10303b" d="M0 30H112L98 54H12ZM32 2h11v14H32z"/><path fill="#fbfdf9" d="M22 14H62V4H82V14H90V30H22z"/><path stroke="#10303b" stroke-width="5" stroke-dasharray="7 5" d="M29 22H84"/></g>
+   <pattern id="swell" width="48" height="70" y="76" patternUnits="userSpaceOnUse"><path fill="#2c686e" d="M0 10Q12-4 24 10T48 10V70H0z"/></pattern>
+  </defs>
+  <use href="#ferry" x="64" y="42"/>
+  <rect y="86" width="100%" height="44" fill="#2c686e"/>
+ </svg>
+</section>
+
+<section class="storm">
+ <h2>Four shocks: what still stands?</h2>
+ <div class="shocks">
+  <div class="n1"><h3><b>1</b>Card firm goes bust</h3>
+   <ul class="six"><li>Web shop<li class="x">Card payment<li class="x">Email ticket<li>Timetable<li>Boarding list<li>Gate scanner</ul></div>
+  <div class="n2"><h3><b>2</b>Storm stops all boats</h3>
+   <ul class="six"><li class="x">Web shop<li>Card payment<li>Email ticket<li class="x">Timetable<li>Boarding list<li>Gate scanner</ul></div>
+  <div class="n3"><h3><b>3</b>Harbour signal dies</h3>
+   <ul class="six"><li>Web shop<li>Card payment<li class="x">Email ticket<li>Timetable<li>Boarding list<li class="x">Gate scanner</ul></div>
+  <div class="n4"><h3><b>4</b>Rival halves fares</h3>
+   <ul class="six"><li class="x">Web shop<li class="x">Card payment<li>Email ticket<li>Timetable<li>Boarding list<li>Gate scanner</ul></div>
+ </div>
+</section>
+
+<section class="after">
+ <h2>Redrawn around what stood</h2>
+ <ul class="wheel">
+  <li class="core">Boarding list<span>stood every time</span>
+  <li class="new n1"><b>1</b>Pay on board
+  <li class="new n2"><b>2</b>Swap to next boat
+  <li class="new n3"><b>3</b>Printed list
+  <li class="new n4"><b>4</b>Regulars’ pass
+  <li class="c c1 n1">Card payment
+  <li class="c c2 n2">Timetable
+  <li class="c c3 n3">Gate scanner
+  <li class="c c4 n4">Web shop
+ </ul>
+ <svg role="img" aria-label="The ferry still sailing on rough water">
+  <g class="bob"><use href="#ferry" x="64" y="40"/></g>
+  <g class="wave"><rect x="-48" y="76" width="125%" height="60" fill="url(#swell)"/></g>
+  <text x="78" y="118">Still sailing</text>
+ </svg>
+</section>
+</main>
+</body>
+</html>

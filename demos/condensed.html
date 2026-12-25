@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmere Gothic: Harbour, two widths</title>
+<style id="core">
+.condensed {
+  --condensed-cap: clamp(40px, 12vw, 160px); /* cap height, shared by both cuts */
+  --condensed-ink: #f8ead2;                  /* letters and brackets */
+  --condensed-ground: #9c3322;               /* field behind them */
+  --condensed-gap: 28px;                     /* space between rows */
+  display: grid;
+  justify-content: start;
+  gap: var(--condensed-gap);
+  margin: 0;
+  padding: clamp(16px, 4vw, 48px);
+  color: var(--condensed-ink);
+  background: var(--condensed-ground);
+  /* live text: ask for a narrow cut that was drawn, never a scaled one */
+  font: 600 16px/22px "Avenir Next Condensed", "Roboto Condensed", Bahnschrift,
+    "Arial Narrow", "Liberation Sans Narrow", system-ui, sans-serif;
+  font-stretch: condensed;
+}
+.condensed__defs { position: absolute; width: 0; height: 0; }
+
+/* row width = word width in glyph units / 200 units of cap height */
+.condensed__row { position: relative; width: calc(var(--condensed-cap) * 6.615); }
+.condensed__row--narrow { width: calc(var(--condensed-cap) * 3.605); }
+.condensed__word { display: block; width: 100%; height: auto; fill: currentColor; }
+
+/* width bracket: |---- label ----| */
+.condensed__gauge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-inline: 2px solid;
+  white-space: nowrap;
+}
+.condensed__gauge::before,
+.condensed__gauge::after { content: ""; flex: 1; height: 2px; background: currentColor; }
+</style>
+<style id="scene">
+body { margin: 0; background: #9c3322; }
+.stage {
+  --cap: min(calc((100vw - 112px) / 6.62), calc((100vh - 250px) / 3.1));
+  --d: calc(var(--cap) * 1.12);
+  --g: 72px;
+  --drop: 30px;
+  --line: 3px;
+  --figure: calc(var(--cap) * .36);
+  --step: calc(var(--cap) * .5);
+  --dark: #57150c;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 44px 56px;
+  display: grid;
+  grid-template-columns: calc(var(--cap) * 3.605) var(--d) 1fr;
+  align-content: center;
+  gap: var(--drop) var(--g);
+}
+.stage .condensed { display: contents; --condensed-cap: var(--cap); }
+.stage .sham { --condensed-ink: #f6c5b0; }
+.condensed__row:not(.condensed__row--narrow) { grid-column: 1 / -1; }
+
+/* guides that carry the narrow width down to the last bracket */
+.sham .condensed__row::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--drop);
+  border-inline: 2px dashed;
+  opacity: .65;
+}
+
+/* enlarged detail, its ring on the last letter, and the leader between */
+.loupe {
+  position: relative;
+  align-self: start;
+  width: var(--d);
+  height: var(--d);
+  margin-top: calc(34px + var(--cap) * .475 - var(--d) / 2);
+}
+.loupe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: circle(50%);
+  background: var(--dark);
+  fill: currentColor;
+}
+.loupe path { fill: none; stroke: var(--dark); stroke-width: 1.7; }
+.loupe::before, .loupe::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); }
+.loupe::before {
+  right: 100%;
+  width: calc(var(--g) - var(--cap) * .04);
+  height: var(--line);
+  background: var(--dark);
+}
+.loupe::after {
+  box-sizing: border-box;
+  right: calc(100% + var(--g) - var(--cap) * .04);
+  width: calc(var(--cap) * .54);
+  height: calc(var(--cap) * .54);
+  border: var(--line) solid var(--dark);
+  border-radius: 50%;
+}
+
+/* --step stays above 1.37 x --figure, so the two lines never touch */
+.note { align-self: center; margin: 0; padding-top: 20px; font-size: 20px; }
+.note span { display: block; height: var(--step); line-height: var(--step); white-space: nowrap; }
+.note b { margin-right: .12em; font-size: var(--figure); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .stage {
+    --cap: calc((100vw - 48px) / 6.62);
+    --g: 24px;
+    --d: calc(100vw - 72px - var(--cap) * 3.605);
+    --drop: 180px; /* note: 16 + 2 x 56 + 52 */
+    --line: 2px;
+    --figure: 40px;
+    --step: 56px;
+    padding: 24px;
+    grid-template-columns: calc(var(--cap) * 3.605) var(--d);
+    row-gap: 0;
+  }
+  .condensed__row:not(.condensed__row--narrow) { margin-bottom: 68px; }
+  .loupe { grid-row: span 2; }
+  .note { align-self: start; margin: 16px 0 52px; padding: 0 0 0 16px; font-size: 18px; }
+  .sham .note { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- use:start -->
+<figure class="condensed">
+  <svg class="condensed__defs" aria-hidden="true">
+    <defs>
+      <g id="condensed-regular" fill-rule="evenodd">
+        <path d="M0 0h40v82h84V0h40v200h-40v-84H40v84H0z"/>
+        <path transform="translate(174)" d="M70 0h50l70 200h-43l-14-42H57l-14 42H0zM69 126h52L95 46z"/>
+        <path id="condensed-r1" transform="translate(378)" d="M0 0h98c38 0 62 22 62 59c0 27-13 45-36 53l44 88h-45l-40-82H40v82H0zM40 34v50h54c17 0 26-9 26-25s-9-25-26-25z"/>
+        <path transform="translate(566)" d="M0 0h96c36 0 58 20 58 53c0 19-9 33-25 41c21 7 34 25 34 48c0 37-25 58-64 58H0zM40 33v47h50c16 0 24-8 24-23.500s-8-23.500-24-23.500zM40 112v55h56c18 0 27-10 27-27.500s-9-27.500-27-27.500z"/>
+        <path transform="translate(745)" d="M98-3c58 0 98 42 98 103s-40 103-98 103S0 161 0 100S40-3 98-3zM98 32c35 0 57 26 57 68s-22 68-57 68s-57-26-57-68s22-68 57-68z"/>
+        <path transform="translate(963)" d="M0 0h40v122c0 30 14 46 42 46s42-16 42-46V0h40v123c0 50-31 80-82 80S0 173 0 123z"/>
+        <use href="#condensed-r1" x="777"/>
+      </g>
+      <g id="condensed-narrow" fill-rule="evenodd">
+        <path d="M0 0h32v85h24V0h32v200H56v-86H32v86H0z"/>
+        <path transform="translate(95)" d="M31 0h38l31 200H67l-5-38H38l-5 38H0zM42 133h16L50 48z"/>
+        <path id="condensed-r2" transform="translate(204)" d="M0 0h46c28 0 42 15 42 45v20c0 19-6 32-18 39l22 96H59L39 111H32v89H0zM32 29v53h11c9 0 13-5 13-16V45c0-11-4-16-13-16z"/>
+        <path transform="translate(308)" d="M0 0h45c27 0 41 14 41 43v10c0 20-5 34-17 42c14 7 21 22 21 44v15c0 31-15 46-44 46H0zM32 29v54h9c9 0 13-5 13-15V44c0-10-4-15-13-15zM32 111v60h11c10 0 15-5 15-17v-26c0-12-5-17-15-17z"/>
+        <path transform="translate(411)" d="M46-3c30 0 46 18 46 51v104c0 33-16 51-46 51S0 185 0 152V48C0 15 16-3 46-3zM46 26c10 0 14 7 14 20v108c0 13-4 20-14 20s-14-7-14-20V46c0-13 4-20 14-20z"/>
+        <path transform="translate(519)" d="M0 0h32v154c0 13 4 20 13 20s13-7 13-20V0h32v152c0 33-16 51-45 51S0 185 0 152z"/>
+        <use href="#condensed-r2" x="425"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="condensed__row">
+    <div class="condensed__gauge">Regular 100</div>
+    <svg class="condensed__word" viewBox="0 -3 1323 206" role="img" aria-label="Harbour"><use href="#condensed-regular"/></svg>
+  </div>
+  <div class="condensed__row condensed__row--narrow">
+    <div class="condensed__gauge">Drawn 55</div>
+    <svg class="condensed__word" viewBox="0 -3 721 206" role="img" aria-label="Harbour"><use href="#condensed-narrow"/></svg>
+  </div>
+</figure>
+<!-- use:end -->
+  <div class="condensed">
+    <div class="loupe" aria-hidden="true">
+      <svg viewBox="621 38 108 108"><use href="#condensed-narrow"/><path d="M630 62v8M660 62v8M630 66h30M665 83v27M661 83h8M661 110h8"/></svg>
+    </div>
+    <p class="note"><span><b>32</b> stem</span><span><b>29</b> bar</span></p>
+  </div>
+  <div class="condensed sham">
+    <div class="condensed__row condensed__row--narrow">
+      <div class="condensed__gauge">Squeezed 55</div>
+      <svg class="condensed__word" viewBox="0 -3 721 206" role="img" aria-label="Harbour"><use href="#condensed-regular" transform="scale(.545 1)"/></svg>
+    </div>
+    <div class="loupe" aria-hidden="true">
+      <svg viewBox="621 38 108 108"><use href="#condensed-regular" transform="scale(.545 1)"/><path d="M631 62v8M650 62v8M631 66h19M663 85v32M659 85h8M659 117h8"/></svg>
+    </div>
+    <p class="note"><span><b>22</b> stem</span><span><b>34</b> bar</span></p>
+  </div>
+</main>
+</body>
+</html>

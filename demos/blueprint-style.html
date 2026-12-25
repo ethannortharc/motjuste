@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bough No. 4, a flat-pack treehouse kit</title>
+<style id="core">
+.blueprint-style{
+  --blueprint-ground:#0b3a8a;   /* the one deep blue */
+  --blueprint-line:#f4f8ff;     /* outlines, lettering */
+  --blueprint-pale:#a9c9f8;     /* thin, hidden and dimension lines */
+  --blueprint-grid:169 201 248; /* grid colour, as r g b */
+  --blueprint-cell:20px;        /* fine grid; every fifth line is stronger */
+  --blueprint-weight:2;         /* outline thickness */
+  --blueprint-text:12px;        /* lettering inside drawings, in drawing units */
+  display:grid;gap:20px;padding:24px;color:var(--blueprint-line);
+  font:14px/1.4 "DIN Alternate",Bahnschrift,"Roboto Condensed","Avenir Next",Arial,sans-serif;
+  background:
+    linear-gradient(rgb(var(--blueprint-grid)/.22) 1px,#0000 1px) 0 0/calc(var(--blueprint-cell)*5) calc(var(--blueprint-cell)*5),
+    linear-gradient(90deg,rgb(var(--blueprint-grid)/.22) 1px,#0000 1px) 0 0/calc(var(--blueprint-cell)*5) calc(var(--blueprint-cell)*5),
+    linear-gradient(rgb(var(--blueprint-grid)/.12) 1px,#0000 1px) 0 0/var(--blueprint-cell) var(--blueprint-cell),
+    linear-gradient(90deg,rgb(var(--blueprint-grid)/.12) 1px,#0000 1px) 0 0/var(--blueprint-cell) var(--blueprint-cell),
+    var(--blueprint-ground);
+}
+.blueprint-style__drawing{display:block;width:100%;max-width:760px;margin:auto;overflow:visible}
+.blueprint-style__drawing text{fill:var(--blueprint-line);stroke:none;font-size:var(--blueprint-text);text-anchor:middle;letter-spacing:.03em}
+/* line types: put the class on a shape or on a whole <g> */
+.blueprint-style__line,.blueprint-style__thin,.blueprint-style__hidden,.blueprint-style__centre,.blueprint-style__dim,.blueprint-style__leader{
+  fill:none;stroke:var(--blueprint-pale);stroke-width:1;stroke-linejoin:round}
+.blueprint-style__line{stroke:var(--blueprint-line);stroke-width:var(--blueprint-weight);stroke-linecap:round}
+.blueprint-style__hidden{stroke-dasharray:5 3.5}
+.blueprint-style__centre{stroke-dasharray:16 4 3 4}
+.blueprint-style__dim{marker-start:url(#blueprint-start);marker-end:url(#blueprint-end)}
+.blueprint-style__leader{marker-end:url(#blueprint-end)}
+.blueprint-style__arrow{fill:var(--blueprint-line)}
+/* the pen draws solid lines in once; exploded parts drift by --slide */
+.blueprint-style__line,.blueprint-style__thin,.blueprint-style__dim{animation:blueprint-style-draw 3.5s ease-in-out backwards}
+.blueprint-style__part{animation:blueprint-style-slide 6s ease-in-out infinite alternate}
+@keyframes blueprint-style-draw{from{stroke-dasharray:600px;stroke-dashoffset:540px}to{stroke-dasharray:600px;stroke-dashoffset:0px}}
+@keyframes blueprint-style-slide{0%,20%{transform:none}to{transform:translateX(var(--slide,0px))}}
+.blueprint-style__title{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;justify-self:end;box-sizing:border-box;
+  width:min(100%,340px);margin:0;border:2px solid var(--blueprint-line)}
+.blueprint-style__title div{padding:5px 9px;outline:1px solid var(--blueprint-pale)}
+.blueprint-style__title div:first-child{grid-column:1/-1}
+.blueprint-style__title dt{font-size:12px;color:var(--blueprint-pale)}
+.blueprint-style__title dd{margin:0}
+@media (max-width:640px){.blueprint-style{--blueprint-text:18px}}
+@media (prefers-reduced-motion:reduce){.blueprint-style *{animation:none!important}}
+</style>
+<style id="scene">
+body{margin:0}
+.page{display:block;position:relative;box-sizing:border-box;min-height:100vh;padding:28px}
+.sheet{box-sizing:border-box;height:max(690px,calc(100vh - 56px));border:2px solid var(--blueprint-line);padding:20px 24px;
+  display:grid;gap:18px 28px;grid-template:"elev head head" auto "elev detail detail" minmax(0,1fr) "elev parts title" auto/46% 1fr 1.25fr}
+.zones{position:absolute;inset:0 28px auto;height:28px;display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--blueprint-pale)}
+.zones--side{inset:28px auto 28px 0;width:28px;height:auto;flex-direction:column}
+/* the copied piece joins this sheet instead of being a sheet of its own */
+.sheet .blueprint-style{display:contents}
+.sheet .blueprint-style__drawing{grid-area:detail;height:100%;max-width:none;min-height:0}
+.sheet .elev{grid-area:elev;--blueprint-text:10px}
+.sheet .blueprint-style__title{grid-area:title;width:100%;align-self:end}
+.elev .start{text-anchor:start}
+.boards{stroke:var(--blueprint-pale);stroke-opacity:.55}
+.head{grid-area:head}
+.head h1{margin:0}
+.head svg{display:block;width:min(100%,490px);overflow:visible}
+.head p{margin:12px 0 14px;font-size:17px;line-height:1.45;max-width:58ch}
+.buy{display:flex;align-items:center;gap:20px;font-size:22px}
+.buy button{font:inherit;font-size:16px;color:inherit;background:none;border:2px solid;padding:9px 20px;cursor:pointer}
+.buy button:hover{background:var(--blueprint-line);color:var(--blueprint-ground)}
+.buy button:focus-visible{outline:2px dashed var(--blueprint-line);outline-offset:4px}
+#dates{max-width:300px;padding:22px 26px;color:var(--blueprint-line);background:var(--blueprint-ground);border:2px solid;font-size:16px}
+#dates::backdrop{background:rgb(4 20 56/.6)}
+.parts{grid-area:parts;align-self:end;list-style:none;margin:0;padding:0;counter-reset:p;font-size:13px;line-height:21px}
+.parts li{counter-increment:p;display:flex;border-bottom:1px solid rgb(var(--blueprint-grid)/.5)}
+.parts li::before{content:counter(p);width:22px;color:var(--blueprint-pale)}
+.parts span{margin-left:auto}
+@media (max-width:960px){
+  .page{padding:10px}
+  .zones{display:none}
+  .sheet{height:auto;padding:20px 12px 12px;gap:28px;grid-template:"head" "elev" "detail" "parts" "title"/minmax(0,1fr)}
+  .sheet .blueprint-style__drawing{height:auto}
+  .sheet .elev{max-width:560px}
+  .parts{align-self:auto;font-size:15px;line-height:28px}
+}
+@media (max-width:640px){.sheet .elev{--blueprint-text:15px}}
+</style>
+</head>
+<body class="blueprint-style page">
+<div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+<div class="zones zones--side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+<main class="sheet">
+<header class="head">
+<h1><svg viewBox="-4 -6 440 72" role="img" aria-label="Bough No. 4">
+<path class="blueprint-style__thin" d="M-4 0H436M-4 60H436"/>
+<path class="blueprint-style__line" style="stroke-width:5" d="M0 60V0H22a14 14 0 0 1 0 28H0M22 28h3a16 16 0 0 1 0 32H0M56 20a20 20 0 0 1 40 0v20a20 20 0 0 1-40 0zM112 0v40a20 20 0 0 0 40 0V0M206.8 13.2a20 20 0 0 0-38.8 6.8v20a20 20 0 0 0 40 0v-8h-16M224 0v60M264 0v60M224 29h40M296 60V0l36 60V0M346 14a11 11 0 0 1 22 0a11 11 0 0 1-22 0M346 37h22M416 60V0L386 42h40"/>
+</svg></h1>
+<p>A treehouse that arrives flat, in eleven numbered crates. Two adults and one hex key put it up in a weekend, without a nail in the tree.</p>
+<div class="buy"><span>£2,480</span><button popovertarget="dates">Delivery dates</button></div>
+<div id="dates" popover>The first 120 kits leave the workshop on 2 April. The next batch follows on 18 June.</div>
+</header>
+
+<svg class="blueprint-style__drawing elev" viewBox="14 -4 384 490" role="img" aria-label="Front elevation of the treehouse, 3740 mm high with a 2400 mm deck">
+<defs>
+<pattern id="boards" width="13" height="13" patternUnits="userSpaceOnUse"><path class="boards" d="M0 6.5h13"/></pattern>
+<pattern id="earth" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="boards" d="M3.5 0v7"/></pattern>
+</defs>
+<path fill="url(#boards)" fill-rule="evenodd" d="M120 270V140L210 76 300 140V270ZM134 270V200a20 20 0 0 1 40 0V270ZM284 204a22 22 0 1 0-44 0a22 22 0 1 0 44 0Z"/>
+<path fill="url(#earth)" d="M30 440H392v9H30z"/>
+<g class="blueprint-style__thin">
+<path d="M98 122a22 22 0 0 1-14-38a24 24 0 0 1 18-36a26 26 0 0 1 38-26a30 30 0 0 1 48-10a30 30 0 0 1 48 2a28 28 0 0 1 44 14a26 26 0 0 1 36 28a24 24 0 0 1 14 36a20 20 0 0 1-12 32"/>
+<path d="M204 66H34M86 270H64M90 288V480M330 288V480M320 141H362M334 270H362"/>
+<path d="M90 248h30M300 248h30M100 226v44M110 226v44M310 226v44M320 226v44M147 182v88M161 182v88M262 187v34M245 204h34"/>
+<circle cx="262" cy="204" r="17"/><circle cx="188" cy="349" r="23"/><path d="M170 363 137 385"/>
+<circle cx="127" cy="392" r="12"/><circle cx="380" cy="84" r="12"/><circle cx="380" cy="300" r="12"/><circle cx="380" cy="345" r="12"/>
+</g>
+<path class="blueprint-style__hidden" d="M190 91V270M230 91V270"/>
+<path class="blueprint-style__centre" d="M210 34V455"/>
+<g class="blueprint-style__line">
+<path d="M104 151.4 210 76 316 151.4V141L210 66 104 141ZM120 142V270M300 142V270M90 270H330V282H90ZM90 270V226H120M300 226H330V270"/>
+<path d="M134 270V200a20 20 0 0 1 40 0V270M168 228v7"/><circle cx="262" cy="204" r="22"/>
+<path d="M176 440C184 420 188 380 188 282M244 440C236 420 232 380 232 282M191 79C188 62 172 48 146 38M229 79C232 62 248 48 274 38M164 24C188 32 204 44 210 56C216 44 232 32 256 24"/>
+<path d="M188 340 140 282M188 356 126 282M232 340 280 282M232 356 294 282M30 440H392"/>
+<path d="M296 282V440M318 282V440M296 300h22m-22 18h22m-22 18h22m-22 18h22m-22 18h22m-22 18h22m-22 18h22m-22 18h22"/>
+</g>
+<path class="blueprint-style__dim" d="M40 66V440"/><path class="blueprint-style__dim" d="M70 270V440"/>
+<path class="blueprint-style__dim" d="M90 474H330"/><path class="blueprint-style__dim" d="M356 141V270"/>
+<path class="blueprint-style__leader" d="M368 87 274 115"/><path class="blueprint-style__leader" d="M369 295 331 277"/><path class="blueprint-style__leader" d="M368 345H319"/>
+<text transform="translate(35 253)rotate(-90)">3740</text><text transform="translate(65 355)rotate(-90)">1700</text>
+<text transform="translate(351 206)rotate(-90)">1290</text><text x="210" y="470">2400</text>
+<text x="127" y="392" dy=".35em">A</text><text x="380" y="84" dy=".35em">1</text><text x="380" y="300" dy=".35em">2</text><text x="380" y="345" dy=".35em">3</text>
+<text class="start" x="14" y="10">FRONT</text><text class="start" x="14" y="27">ELEVATION</text>
+</svg>
+
+<!-- use:start -->
+<section class="blueprint-style">
+<svg class="blueprint-style__drawing" viewBox="8 -118 464 224" role="img" aria-label="Exploded joint: block, plate, brace, washer and bolt on one axis">
+<defs>
+<marker id="blueprint-start" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="6" refY="3" orient="auto"><path class="blueprint-style__arrow" d="M0 3 10 .6v4.8z"/></marker>
+<marker id="blueprint-end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="6" refX="10" refY="3" orient="auto"><path class="blueprint-style__arrow" d="M10 3 0 .6v4.8z"/></marker>
+<ellipse id="blueprint-hole" rx="4.4" ry="11.4" transform="rotate(7)"/>
+</defs>
+<path class="blueprint-style__centre" d="M12 0H468"/>
+<text x="420" y="-102">DETAIL A</text>
+<g>
+<path class="blueprint-style__hidden" d="M41-11.3H96M39 11.3H94M55-71V53H110M25 71 55 53"/>
+<g class="blueprint-style__line"><path d="M25-53H80V71H25ZM25-53l30-18H110L80-53M110-71V53L80 71"/><use href="#blueprint-hole" x="95"/></g>
+<g class="blueprint-style__thin"><path d="M25 76V102M80 76V102"/><circle cx="52" cy="-100" r="13"/></g>
+<path class="blueprint-style__dim" d="M25 96H80"/><path class="blueprint-style__leader" d="M56-87 68-63"/>
+<text x="52.500" y="91">55</text><text x="52" y="-100" dy=".35em">4</text>
+</g>
+<g class="blueprint-style__part" style="--slide:-6px">
+<g class="blueprint-style__line"><path d="M145-41 175-59V41L145 59ZM145-41H139V59H145M139-41l30-18H175"/><use href="#blueprint-hole" x="160"/></g>
+<g class="blueprint-style__thin"><circle cx="168" cy="-41" r="2.500"/><circle cx="168" cy="31" r="2.500"/><circle cx="152" cy="-31" r="2.500"/><circle cx="152" cy="41" r="2.500"/><circle cx="184" cy="-98" r="13"/></g>
+<path class="blueprint-style__leader" d="M179-86 160-36"/><text x="184" y="-98" dy=".35em">5</text>
+</g>
+<g class="blueprint-style__part" style="--slide:-11px">
+<path class="blueprint-style__hidden" d="M213-11.3H253M211 11.3H251M227-53V35H267M197 53 227 35"/>
+<g class="blueprint-style__line"><path d="M197-35H237V53H197ZM197-35l30-18H267L237-35M267-53V35L237 53"/><use href="#blueprint-hole" x="252"/></g>
+<g class="blueprint-style__thin"><path d="M197 58V102M237 58V102"/><circle cx="270" cy="-94" r="13"/></g>
+<path class="blueprint-style__dim" d="M197 96H237"/><path class="blueprint-style__leader" d="M265-82 246-45"/>
+<text x="217" y="91">40</text><text x="270" y="-94" dy=".35em">6</text>
+</g>
+<g class="blueprint-style__part blueprint-style__line" style="--slide:-16px;animation-name:blueprint-style-slide;animation-duration:6s;animation-iteration-count:infinite;animation-direction:alternate">
+<path d="M304-20.700h-4A8.100 20.800 7 0 0 295.900 20.700h4"/><ellipse rx="8.100" ry="20.800" transform="translate(302)rotate(7)"/><use href="#blueprint-hole" x="302"/>
+</g>
+<g class="blueprint-style__part" style="--slide:-29px">
+<g class="blueprint-style__line"><path d="M428.500-10.300H334.100A4 10.400 7 0 0 331.900 10.300H426.400M444.800-17.600h-10A6.900 17.700 7 0 0 431.200 17.600h10"/><ellipse rx="6.900" ry="17.700" transform="translate(443)rotate(7)"/></g>
+<g class="blueprint-style__thin"><path d="M446.400-2.100 444.700-8 441.300-5.900 439.600 2.100 441.300 8 444.700 5.900ZM342-10.300a4 10.400 7 0 0-2.200 20.600m9.200-20.600a4 10.400 7 0 0-2.200 20.600m9.200-20.600a4 10.400 7 0 0-2.200 20.600m9.200-20.600a4 10.400 7 0 0-2.200 20.600m9.200-20.600a4 10.400 7 0 0-2.200 20.600M333 16V102M433 22V102"/><circle cx="404" cy="-62" r="13"/></g>
+<path class="blueprint-style__dim" d="M333 96H433"/><path class="blueprint-style__leader" d="M401-49 393-11"/>
+<text x="383" y="91">100</text><text x="404" y="-62" dy=".35em">7</text>
+</g>
+</svg>
+<dl class="blueprint-style__title">
+<div><dt>Title</dt><dd>Treehouse kit, brace joint</dd></div>
+<div><dt>Drawing no.</dt><dd>BG4-102</dd></div><div><dt>Scale</dt><dd>1:20, A 1:2</dd></div><div><dt>Sheet</dt><dd>2 of 6</dd></div>
+<div><dt>Units</dt><dd>mm</dd></div><div><dt>Drawn</dt><dd>I. Fennick</dd></div><div><dt>Revision</dt><dd>C</dd></div>
+</dl>
+</section>
+<!-- use:end -->
+
+<ol class="parts"><li>Roof panel <span>2</span></li><li>Deck frame <span>1</span></li><li>Ladder <span>1</span></li><li>Trunk block <span>4</span></li><li>Steel plate <span>4</span></li><li>Brace <span>4</span></li><li>Bolt and washer <span>4</span></li></ol>
+</main>
+</body>
+</html>

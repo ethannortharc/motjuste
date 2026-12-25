@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dogleg: take the long way round</title>
+<style id="core">
+.tab-bar {
+  --tab-bar-accent: #1f5a41;   /* current destination */
+  --tab-bar-ink: #7a6154;      /* other destinations */
+  --tab-bar-surface: #fffaf4;  /* strip, and the icon on the accent */
+  --tab-bar-size: 12px;        /* label size; icons and height follow it */
+  --tab-bar-item: 9em;         /* widest one item may get */
+  --tab-bar-inset: env(safe-area-inset-bottom, 0px); /* room for the home indicator */
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  box-sizing: border-box;
+  height: calc(var(--tab-bar-size) * 5.5 + var(--tab-bar-inset));
+  padding: 0 .4em var(--tab-bar-inset);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--tab-bar-item));
+  justify-content: center;
+  background: var(--tab-bar-surface);
+  box-shadow: 0 -1px 0 rgb(70 40 20 / .14), 0 -.6em 2em rgb(70 40 20 / .08);
+  font-family: system-ui, sans-serif;
+  font-size: var(--tab-bar-size);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.tab-bar__item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .3em;
+  color: var(--tab-bar-ink);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-bar__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tab-bar__icon {
+  box-sizing: border-box;
+  width: 4.4em;
+  height: 2.7em;
+  padding: .3em 0;
+  border-radius: 9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color .2s, color .2s;
+}
+/* Current: a checked radio, or a link with aria-current="page" */
+.tab-bar__item:is([aria-current="page"], :has(:checked)) { color: var(--tab-bar-accent); font-weight: 700; }
+.tab-bar__item:is([aria-current="page"], :has(:checked)) .tab-bar__icon {
+  background: var(--tab-bar-accent);
+  color: var(--tab-bar-surface);
+  fill: currentColor;
+}
+.tab-bar__item:is([aria-current="page"], :has(:checked)) .tab-bar__cut { stroke: var(--tab-bar-accent); }
+.tab-bar__item:is(:focus-visible, :has(:focus-visible)) .tab-bar__icon { outline: 2px solid var(--tab-bar-accent); outline-offset: 2px; }
+@media (hover: hover) { .tab-bar__item:hover { color: var(--tab-bar-accent); } }
+@media (prefers-reduced-motion: reduce) { .tab-bar__icon { transition: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: #f5b48c;
+  color: #163c2c;
+  font-family: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.page {
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 64px;
+  display: grid;
+  grid-template-columns: 1fr min(680px, 53vw);
+  gap: 56px;
+  overflow: hidden;
+}
+.copy { align-self: end; padding-bottom: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; }
+.brand svg { width: 40px; height: 40px; color: #fff3e6; }
+h1 { margin: 24px 0 20px; font-size: clamp(42px, 5.2vw, 66px); line-height: 1; letter-spacing: -.035em; font-weight: 800; }
+.copy > p:last-child { max-width: 19em; font-size: 19px; line-height: 1.45; font-weight: 500; }
+
+.phone {
+  --s: min(19px, 1.48vw);
+  --i: 18px;
+  --top: 46px;
+  min-height: 0;
+  margin: -60px 0 44px;
+  padding: 14px;
+  border-radius: 80px;
+  background: #10271d;
+  box-shadow: 0 40px 70px -30px rgb(110 45 10 / .55);
+  font-size: min(22px, 1.72vw);
+}
+/* the transform makes the screen, not the window, the frame for fixed children */
+.screen { position: relative; height: 100%; overflow: hidden; border-radius: 66px; background: #fbe0cb; transform: translateZ(0); }
+.screen .tab-bar { --tab-bar-size: var(--s); --tab-bar-inset: var(--i); font-family: inherit; }
+.screen::after {
+  content: "";
+  position: absolute;
+  z-index: 11;
+  bottom: 8px;
+  left: 33%;
+  right: 33%;
+  height: 5px;
+  border-radius: 5px;
+  background: #10271d;
+  pointer-events: none;
+}
+.view {
+  position: absolute;
+  inset: 0 0 calc(var(--s) * 5.5 + var(--i));
+  padding: calc(var(--top) + 1.3em) 1.4em 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  overflow-y: auto;
+  visibility: hidden;
+}
+.screen:has([value=home]:checked) .home,
+.screen:has([value=walks]:checked) .walks,
+.screen:has([value=friends]:checked) .friends,
+.screen:has([value=treats]:checked) .treats,
+.screen:has([value=profile]:checked) .profile { visibility: visible; }
+h2 { position: relative; font-size: 1.9em; line-height: 1.15; letter-spacing: -.025em; font-weight: 800; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+ul { position: relative; list-style: none; padding: 0; display: grid; gap: .7em; }
+.walks ul { margin-top: auto; }
+li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .8em;
+  padding: .8em 1.1em .8em .8em;
+  border-radius: 1.4em;
+  background: #fffaf4;
+  box-shadow: 0 .5em 1.4em -.6em rgb(110 45 10 / .35);
+}
+li svg { width: 3.2em; height: 3.2em; padding: .35em; border-radius: 1em; background: #f9cfb0; color: #cf8c58; }
+li:nth-child(2) svg { background: #cfdfc0; color: #fff3e6; }
+li:nth-child(3) svg { background: #f3b792; color: #9b9a97; }
+li b, li span { display: block; line-height: 1.35; }
+li b { font-size: 1.12em; }
+li span { font-size: .88em; color: #6b5447; font-weight: 500; }
+li i { font-style: normal; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .page { min-height: 620px; padding: 18px 14px 16px; grid-template: auto 1fr / minmax(0, 430px); justify-content: center; gap: 16px; }
+  .copy { padding: 0 6px; }
+  .brand { font-size: 17px; }
+  .brand svg { width: 30px; height: 30px; }
+  h1 { margin: 6px 0 0; font-size: 27px; }
+  .copy > p:last-child { display: none; }
+  .phone { --s: 12.5px; --i: 16px; --top: 30px; margin: 0; padding: 9px; border-radius: 48px; font-size: 15px; }
+  .screen { border-radius: 39px; }
+  .screen::before { content: ""; position: absolute; z-index: 2; top: 10px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 22px; background: #10271d; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dog" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M7 6.5c3-1.6 7-1.6 10 0V14c0 3-2.2 5.5-5 5.5S7 17 7 14z"/>
+    <path fill="#5b3726" d="M7 6.5C4.6 5.6 2.8 8 3 11c.1 2 1.2 3.2 2.3 3.2S7 13 7 11.5zM17 6.5c2.4-.9 4.2 1.5 4 4.5-.1 2-1.2 3.2-2.3 3.2S17 13 17 11.5z"/>
+    <path stroke="#2b1a12" stroke-width="1.7" stroke-linecap="round" d="M10 11v.01M14 11v.01M11.3 14.8h1.4"/>
+  </symbol>
+</svg>
+
+<main class="page">
+  <header class="copy">
+    <p class="brand"><svg aria-hidden="true"><use href="#dog"/></svg>Dogleg</p>
+    <h1>Take the long way round.</h1>
+    <p>Muddy routes, good company and a pocket full of biscuits, planned before breakfast.</p>
+  </header>
+
+  <div class="phone"><div class="screen">
+    <section class="view home">
+      <h2>Morning, Ida</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Moss</b><span>Waiting by the door</span></p><i>7:10</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Biscuit</b><span>Still asleep</span></p><i>7:45</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Pepper</b><span>Visiting until Sunday</span></p><i>8:00</i></li>
+      </ul>
+    </section>
+
+    <section class="view walks">
+      <svg class="map" viewBox="0 0 650 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path fill="#fad3b6" d="M0 0h650v700H0z"/>
+        <path fill="#cddcb9" d="M-20 330c90-50 180-30 210 50s110 90 100 170-90 170-310 170zM420-20c-30 70 20 120 80 130s60 90 170 100V-20z"/>
+        <path fill="#b5d6d0" d="M350 340c40-20 80 0 78 34s-50 50-84 34-36-48 6-68z"/>
+        <path stroke="#fff1e3" stroke-width="17" d="M-20 240C120 270 90 130 200 90S380 60 400-20M200 220C170 330 60 300-20 420M470 390c60 20 100-40 200-20M300 430c30 90-20 180 20 290M450 190c50 60 110 70 220 60"/>
+        <path stroke="#7fa57c" stroke-width="30" d="M60 400v.01M112 440v.01M70 492v.01M140 372v.01M222 540v.01M530 62v.01M584 96v.01M606 44v.01"/>
+        <path id="route" stroke="#fffaf4" stroke-width="22" d="M190 500C150 420 250 400 300 430S430 470 470 390 400 270 330 290 190 300 200 220 330 150 450 190"/>
+        <path stroke="#1f5a41" stroke-width="10" d="M190 500C150 420 250 400 300 430S430 470 470 390 400 270 330 290 190 300 200 220 330 150 450 190"/>
+        <circle cx="190" cy="500" r="12" fill="#fffaf4" stroke="#1f5a41" stroke-width="8"/>
+        <circle cx="450" cy="190" r="37" fill="#fffaf4" stroke="#1f5a41" stroke-width="7"/>
+        <use href="#dog" x="424" y="164" width="52" height="52" color="#cf8c58"/>
+      </svg>
+      <h2>Morning loop</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Quarry Lane</b><span>2.8 km with Moss</span></p><i>8:15</i></li>
+      </ul>
+    </section>
+
+    <section class="view friends">
+      <h2>At the park</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Olive</b><span>Circling the pond</span></p><i>200 m</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Dumpling</b><span>Guarding a stick</span></p><i>350 m</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Fig</b><span>Just arrived</span></p><i>600 m</i></li>
+      </ul>
+    </section>
+
+    <section class="view treats">
+      <h2>Biscuit jar</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Moss</b><span>Earned on the hill</span></p><i>3 left</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Biscuit</b><span>Sat, eventually</span></p><i>1 left</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Pepper</b><span>Guest allowance</span></p><i>2 left</i></li>
+      </ul>
+    </section>
+
+    <section class="view profile">
+      <h2>Ida’s pack</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Moss</b><span>Whippet, four years</span></p><i>12 kg</i></li>
+        <li><svg aria-hidden="true"><use href="#dog"/></svg><p><b>Biscuit</b><span>Terrier, nine years</span></p><i>8 kg</i></li>
+      </ul>
+    </section>
+
+<!-- use:start -->
+<nav class="tab-bar" aria-label="Main">
+  <label class="tab-bar__item">
+    <input type="radio" name="tab" value="home">
+    <svg class="tab-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path class="tab-bar__cut" d="M9.5 20v-4a2.5 2.5 0 0 1 5 0v4"/></svg>
+    Home
+  </label>
+  <label class="tab-bar__item">
+    <input type="radio" name="tab" value="walks" checked>
+    <svg class="tab-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4.9" cy="11" rx="1.6" ry="2.1"/><ellipse cx="9.2" cy="6" rx="1.7" ry="2.3"/><ellipse cx="14.8" cy="6" rx="1.7" ry="2.3"/><ellipse cx="19.1" cy="11" rx="1.6" ry="2.1"/><path d="M12 11.8c-2.6 0-5 3-5 5.3 0 1.6 1.2 2.4 2.5 2.2 1-.1 1.6-.4 2.5-.4s1.5.3 2.5.4c1.3.2 2.5-.6 2.5-2.2 0-2.3-2.4-5.3-5-5.3z"/></svg>
+    Walks
+  </label>
+  <label class="tab-bar__item">
+    <input type="radio" name="tab" value="friends">
+    <svg class="tab-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.3" r="3.3"/><path d="M3.2 19.5c0-3.4 2.5-5.6 5.8-5.6s5.8 2.2 5.8 5.6zM15.6 5.2a3.3 3.3 0 0 1 0 6.2M17.4 14.2c2.1.7 3.4 2.6 3.4 5.3"/></svg>
+    Friends
+  </label>
+  <label class="tab-bar__item">
+    <input type="radio" name="tab" value="treats">
+    <svg class="tab-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(-45 12 12)" d="M7.6 10.4h8.8a2.4 2.4 0 1 1 3.9 1.6 2.4 2.4 0 1 1-3.9 1.6H7.6A2.4 2.4 0 1 1 3.7 12a2.4 2.4 0 1 1 3.9-1.6z"/></svg>
+    Treats
+  </label>
+  <label class="tab-bar__item">
+    <input type="radio" name="tab" value="profile">
+    <svg class="tab-bar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6.5c3-1.6 7-1.6 10 0V14c0 3-2.2 5.5-5 5.5S7 17 7 14zM7 6.5C4.6 5.6 2.8 8 3 11c.1 2 1.2 3.2 2.3 3.2S7 13 7 11.5M17 6.5c2.4-.9 4.2 1.5 4 4.5-.1 2-1.2 3.2-2.3 3.2S17 13 17 11.5"/><path class="tab-bar__cut" d="M10.2 11v.01M13.8 11v.01M11.4 15h1.2"/></svg>
+    Profile
+  </label>
+</nav>
+<!-- use:end -->
+  </div></div>
+</main>
+</body>
+</html>

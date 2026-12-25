@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seats at the Lantern Playhouse</title>
+<style id="scene">
+*{box-sizing:border-box}
+html,body{margin:0;background:#dbe8ee}
+main{overflow:hidden;min-height:100vh}
+main svg{display:block;width:100%;height:100vh;overflow:visible}
+.wide{--x:245px;--y:0px;min-height:min(62.5vw,640px)}
+.tall{--x:0px;--y:96px;min-height:min(205vw,800px);display:none}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;fill:#3d0b1d;font-weight:500}
+.h{font-size:46px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:20px}
+.tall .h{font-size:28px}
+.tall .sub{font-size:15px}
+.tall .net{font-size:17px;letter-spacing:0}
+.mid{text-anchor:middle}
+.rack text{fill:#ffeef0}
+.band{fill:#bdd4df}
+.box{fill:#4a0d23}
+.unit{fill:#671833}
+.vent{stroke:#4a0d23;stroke-width:22;stroke-dasharray:4 8;fill:none}
+.tall .vent{stroke-width:16}
+.step text{font-size:24px}
+.tall .step text{font-size:17px}
+.w{stroke:#4a0d23;stroke-width:3;fill:none}
+.p{stroke:#dbe8ee;stroke-width:13;stroke-linecap:round;fill:none}
+.body{fill:#fff;stroke:#4a0d23;stroke-width:5;stroke-linejoin:round}
+.dark{fill:#4a0d23}
+.q{fill:#ffd02e}
+.r{fill:#fff;stroke:#4a0d23;stroke-width:2.5;stroke-linejoin:round}
+.say{font-size:22px;font-weight:600;text-anchor:middle}
+.tall .slip{font-size:15.5px}
+.got{font-size:28px;font-weight:700;text-anchor:middle}
+/* seats: dots along each row's arc */
+.seat{fill:none;stroke-linecap:round;stroke-width:27;stroke:#e9929d;stroke-dasharray:.01 .99;stroke-dashoffset:-.5}
+.taken{stroke:#8d3650}
+.hit{stroke:#ffd02e;stroke-width:31}
+.n1{stroke-dasharray:.01 99}
+.n2{stroke-dasharray:.01 .99 .01 99}
+.n3{stroke-dasharray:.01 .99 .01 .99 .01 99}
+.plan text{font-size:18px;text-anchor:middle;fill:#ffdfe3}
+.plan .st{fill:#3d0b1d;font-weight:600}
+/* one 12s round per client, a third apart */
+.c1{--t:-2.4s}.c2{--t:-6.4s}.c3{--t:-10.4s}
+.ask,.ans,.got,.hit{animation:ask 12s ease-in-out var(--t) infinite}
+.ans{animation-name:ans}
+.got{animation-name:got}
+.hit{animation-name:hit}
+@keyframes ask{
+0%{opacity:0;transform:translate(0px,0px)}
+4%{opacity:1;transform:translate(0px,0px)}
+28%{opacity:1;transform:translate(var(--x),var(--y))}
+32%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes ans{
+0%,44%{opacity:0;transform:translate(0px,0px)}
+48%{opacity:1;transform:translate(0px,0px)}
+72%{opacity:1;transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}
+76%,100%{opacity:0;transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}}
+@keyframes got{0%,73%{opacity:0}76%,97%{opacity:1}100%{opacity:0}}
+@keyframes hit{0%,32%{opacity:0}36%,97%{opacity:1}100%{opacity:0}}
+.step .unit{animation:unit 4s linear -2.8s infinite}
+.step circle{animation:led 4s linear -2.8s infinite}
+.step:nth-of-type(2)>*{animation-delay:-2.2s}
+.step:nth-of-type(3)>*{animation-delay:-1.6s}
+@keyframes unit{0%,16%{fill:#9c2c50}30%,94%{fill:#671833}100%{fill:#9c2c50}}
+@keyframes led{0%,16%{fill:#ffd02e}30%,94%{fill:#b0566e}100%{fill:#ffd02e}}
+@media (max-width:899px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){main svg *{animation-play-state:paused!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="A" pathLength="5" d="M-100 173A200 200 0 0 0 100 173"/>
+<path id="B" pathLength="7" d="M-123 213A246 246 0 0 0 123 213"/>
+<path id="C" pathLength="8" d="M-146 253A292 292 0 0 0 146 253"/>
+<path id="D" pathLength="9" d="M-169 293A338 338 0 0 0 169 293"/>
+<path id="E" pathLength="10" d="M-192 333A384 384 0 0 0 192 333"/>
+<g id="plan" class="plan">
+<path fill="#ffeef0" d="M-100 84H100V110A190 190 0 0 1-100 110Z"/>
+<text class="st" y="117">stage</text>
+<g class="seat"><use href="#A"/><use href="#B"/><use href="#C"/><use href="#D"/><use href="#E"/></g>
+<use href="#A" class="seat taken n2" style="stroke-dashoffset:-1.5"/>
+<use href="#B" class="seat taken n2" style="stroke-dashoffset:-3.5"/>
+<use href="#C" class="seat taken n1" style="stroke-dashoffset:-1.5"/>
+<use href="#D" class="seat taken n3" style="stroke-dashoffset:-5.5"/>
+<use href="#E" class="seat taken n2" style="stroke-dashoffset:-1.5"/>
+<text x="-113" y="175">A</text><text x="-136" y="215">B</text><text x="-159" y="255">C</text><text x="-182" y="295">D</text><text x="-205" y="335">E</text>
+</g>
+<g id="phone">
+<rect class="body" x="-58" y="-82" width="116" height="164" rx="17"/>
+<path class="w" d="M-14 66H14"/>
+<rect class="q" x="-49" y="-53" width="98" height="36" rx="4"/>
+<text class="say" y="-27">2 seats?</text>
+</g>
+<g id="laptop">
+<rect class="body" x="-92" y="-74" width="184" height="126" rx="9"/>
+<path class="dark" d="M-112 52H112L101 68H-101Z"/>
+<rect class="q" x="-68" y="-53" width="136" height="36" rx="4"/>
+<text class="say" y="-27">aisle seat?</text>
+</g>
+<g id="till">
+<path class="dark" d="M-13 40H13V64H52V75H-52V64H-13Z"/>
+<rect class="body" x="-88" y="-74" width="176" height="122" rx="9"/>
+<rect class="q" x="-68" y="-53" width="136" height="36" rx="4"/>
+<text class="say" y="-27">3 together?</text>
+</g>
+<path id="q" class="q" stroke="#4a0d23" stroke-width="2.5" stroke-linejoin="round" d="M0 0H146L164 20 146 40H0Z"/>
+<path id="r" class="r" d="M18 0H164V40H18L0 20Z"/>
+<path id="qd" class="q" stroke="#4a0d23" stroke-width="2" stroke-linejoin="round" d="M-52 0H52V28H9L0 38-9 28H-52Z"/>
+<path id="ru" class="r" d="M-52 10H-9L0 0 9 10H52V38H-52Z"/>
+</defs>
+</svg>
+<main>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A phone, a laptop and a box office computer each send a seat request across the network. One server finds and holds the seats on its seat plan and sends back the answer.">
+<rect class="band" x="350" y="-2000" width="346" height="5000"/>
+<text class="h" x="60" y="76">Client</text><text class="sub" x="62" y="126">asks, then shows the answer</text>
+<text class="h mid" x="523" y="76">Network</text><text class="sub mid" x="523" y="126">only messages cross</text>
+<text class="h" x="735" y="76">Server</text><text class="sub" x="737" y="126">does the work, keeps the seat plan</text>
+<g class="rack">
+<rect class="box" x="735" y="150" width="500" height="587" rx="14"/>
+<rect class="unit" x="747" y="162" width="476" height="347" rx="5"/>
+<g transform="translate(985 95)"><use href="#plan"/>
+<use href="#E" class="seat hit n2 c1" style="stroke-dashoffset:-4.5"/>
+<use href="#B" class="seat hit n1 c2"/>
+<use href="#C" class="seat hit n3 c3" style="stroke-dashoffset:-3.5"/></g>
+<g>
+<g class="step"><rect class="unit" x="747" y="519" width="476" height="62" rx="5"/><circle cx="780" cy="550" r="9"/><text x="806" y="558">find free seats</text></g>
+<g class="step"><rect class="unit" x="747" y="591" width="476" height="62" rx="5"/><circle cx="780" cy="622" r="9"/><text x="806" y="630">hold them</text></g>
+<g class="step"><rect class="unit" x="747" y="663" width="476" height="62" rx="5"/><circle cx="780" cy="694" r="9"/><text x="806" y="702">write the tickets</text></g>
+</g>
+<path class="vent" d="M1078 550h124M1078 622h124M1078 694h124"/>
+</g>
+<g class="c1" transform="translate(190 235)">
+<path class="w" d="M0-28H545M0 28H545"/><path class="p" d="M545-28h.01M545 28h.01"/>
+<use href="#phone"/><text class="got" y="24">E5 E6</text>
+<g transform="translate(130 -48)"><g class="ask"><use href="#q"/><text class="say" x="75" y="28">2 seats?</text></g></g>
+<g transform="translate(375 8)"><g class="ans"><use href="#r"/><text class="say" x="90" y="28">E5 E6</text></g></g>
+</g>
+<g class="c2" transform="translate(190 445)">
+<path class="w" d="M0-28H545M0 28H545"/><path class="p" d="M545-28h.01M545 28h.01"/>
+<use href="#laptop"/><text class="got" y="24">B1</text>
+<g transform="translate(130 -48)"><g class="ask"><use href="#q"/><text class="say" x="75" y="28">aisle seat?</text></g></g>
+<g transform="translate(375 8)"><g class="ans"><use href="#r"/><text class="say" x="90" y="28">B1</text></g></g>
+</g>
+<g class="c3" transform="translate(190 650)">
+<path class="w" d="M0-28H545M0 28H545"/><path class="p" d="M545-28h.01M545 28h.01"/>
+<use href="#till"/><text class="got" y="24">C4 to C6</text>
+<g transform="translate(130 -48)"><g class="ask"><use href="#q"/><text class="say" x="75" y="28">3 together?</text></g></g>
+<g transform="translate(375 8)"><g class="ans"><use href="#r"/><text class="say" x="90" y="28">C4 to C6</text></g></g>
+</g>
+</svg>
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three devices send seat requests down across the network. One server finds and holds the seats and sends the answers back up.">
+<rect class="band" x="-2000" y="168" width="5000" height="170"/>
+<text class="h" x="16" y="38">Client</text><text class="sub" x="112" y="37">asks, then shows the answer</text>
+<text class="h net mid" x="121.500" y="189">Network</text>
+<g class="rack">
+<rect class="box" x="16" y="338" width="358" height="446" rx="12"/>
+<text class="h" x="28" y="374">Server</text><text class="sub" x="130" y="373">does the work, keeps the plan</text>
+<rect class="unit" x="24" y="386" width="342" height="244" rx="4"/>
+<g transform="translate(195 330) scale(.74)"><use href="#plan"/>
+<use href="#E" class="seat hit n2 c1" style="stroke-dashoffset:-4.5"/>
+<use href="#B" class="seat hit n1 c2"/>
+<use href="#C" class="seat hit n3 c3" style="stroke-dashoffset:-3.5"/></g>
+<g>
+<g class="step"><rect class="unit" x="24" y="636" width="342" height="42" rx="4"/><circle cx="45" cy="657" r="6"/><text x="62" y="663">find free seats</text></g>
+<g class="step"><rect class="unit" x="24" y="684" width="342" height="42" rx="4"/><circle cx="45" cy="705" r="6"/><text x="62" y="711">hold them</text></g>
+<g class="step"><rect class="unit" x="24" y="732" width="342" height="42" rx="4"/><circle cx="45" cy="753" r="6"/><text x="62" y="759">write the tickets</text></g>
+</g>
+<path class="vent" d="M266 657h88M266 705h88M266 753h88"/>
+</g>
+<g class="c1" transform="translate(60 108)">
+<path class="w" d="M-10 0V230M10 0V230"/>
+<g transform="scale(.62)"><use href="#phone"/><text class="got" y="24">E5 E6</text></g>
+<g transform="translate(0 92)"><g class="ask"><use href="#qd"/><text class="say slip" y="20">2 seats?</text></g></g>
+<g transform="translate(0 188)"><g class="ans"><use href="#ru"/><text class="say slip" y="30">E5 E6</text></g></g>
+</g>
+<g class="c2" transform="translate(183 108)">
+<path class="w" d="M-10 0V230M10 0V230"/>
+<g transform="scale(.62)"><use href="#laptop"/><text class="got" y="24">B1</text></g>
+<g transform="translate(0 92)"><g class="ask"><use href="#qd"/><text class="say slip" y="20">aisle seat?</text></g></g>
+<g transform="translate(0 188)"><g class="ans"><use href="#ru"/><text class="say slip" y="30">B1</text></g></g>
+</g>
+<g class="c3" transform="translate(318 108)">
+<path class="w" d="M-10 0V230M10 0V230"/>
+<g transform="scale(.62)"><use href="#till"/><text class="got" y="24">C4 to C6</text></g>
+<g transform="translate(0 92)"><g class="ask"><use href="#qd"/><text class="say slip" y="20">3 together?</text></g></g>
+<g transform="translate(0 188)"><g class="ans"><use href="#ru"/><text class="say slip" y="30">C4 to C6</text></g></g>
+</g>
+</svg>
+</main>
+</body>
+</html>

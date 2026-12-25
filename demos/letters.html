@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A to Z, Out Loud</title>
+<style id="core">
+.letters {
+  --letters-paper: #f8e3a1;      /* sheet, and ink on the big tile */
+  --letters-consonant: #1d2e57;  /* main ink, grid, big tile */
+  --letters-vowel: #a83822;      /* second ink */
+  --letters-lips: #e4694d;       /* mouth drawing */
+  --letters-line: 2px;           /* grid line weight */
+  --letters-font: Futura, "Century Gothic", "URW Gothic", "Avenir Next", sans-serif;
+  container-type: inline-size;
+  background: var(--letters-paper);
+  color: var(--letters-consonant);
+  font: 500 1rem/1.2 var(--letters-font);
+}
+.letters__grid {
+  --letters-size: 4.8cqi;  /* pair in a small tile */
+  --letters-big: 19cqi;    /* pair in the big tile */
+  --letters-text: 2.1cqi;  /* key and note */
+  --letters-row: 12.6cqi;  /* tile height */
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--letters-row), auto);
+  gap: var(--letters-line);
+  margin: 0;
+  padding: var(--letters-line);
+  list-style: none;
+  font-size: var(--letters-size);
+}
+.letters li {
+  overflow: hidden;
+  align-content: center;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 0 0 var(--letters-line) var(--letters-consonant);
+}
+/* writing lines: they sit on the font's own baseline and x-height */
+.letters li::before, .letters__pair::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: 300%;
+  height: 1ex;
+  margin-inline: -150%;
+  vertical-align: -1px;
+  border: solid;
+  border-width: 1px 0;
+  border-top-style: dashed;
+  color: var(--letters-consonant);
+  opacity: .3;
+}
+.letters .letters__pair::before { color: inherit; opacity: .45; }
+.letters .letters__focus::before, .letters .letters__key::before { content: none; }
+.letters__vowel { color: var(--letters-vowel); }
+
+.letters .letters__focus {
+  grid-area: span 3 / span 3;
+  display: grid;
+  align-content: space-evenly;
+  justify-items: center;
+  background: var(--letters-consonant);
+  color: var(--letters-paper);
+}
+.letters__pair { justify-self: stretch; font-size: var(--letters-big); line-height: 1; }
+.letters__mouth { display: block; width: 20cqi; height: auto; }
+.letters__lips { fill: var(--letters-lips); }
+.letters__note { font-size: max(14px, calc(var(--letters-text) * 1.3)); }
+.letters__note b { font-weight: inherit; font-size: 1.25em; }
+.letters .letters__key {
+  grid-column: span 2;
+  display: grid;
+  justify-items: start;
+  padding-inline: .9em;
+  font-size: max(13px, var(--letters-text));
+}
+@container (max-width: 40rem) {
+  .letters__grid {
+    --letters-size: 9cqi; --letters-big: 28cqi; --letters-text: 4.4cqi; --letters-row: 24.5cqi;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .letters .letters__focus {
+    grid-area: span 2 / span 4;
+    grid-template-columns: 1.15fr 1fr;
+    align-content: center;
+    gap: 1.5cqi 2cqi;
+    padding-right: 4cqi;
+  }
+  .letters__pair { grid-row: 1 / 3; align-self: center; overflow: hidden; line-height: 1.3; }
+  .letters__mouth { width: 100%; align-self: end; }
+  .letters__note b { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letters__waves path { animation: letters-sound 2.6s ease-in-out infinite; }
+  .letters__waves path:nth-child(2) { animation-delay: .25s; }
+  .letters__waves path:nth-child(3) { animation-delay: .5s; }
+}
+@keyframes letters-sound { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .3; } }
+</style>
+<style id="scene">
+*, ::before, ::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px 32px;
+  background: linear-gradient(160deg, #b4c4b6, #93aa9d);
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  padding: 36px 28px 38px;
+  background: #f8e3a1;
+  color: #1d2e57;
+  font: 500 1rem/1.2 Futura, "Century Gothic", "URW Gothic", "Avenir Next", sans-serif;
+  box-shadow: 0 22px 34px -14px #24382e80, 0 2px 5px #24382e40;
+}
+/* wooden rails, top and bottom */
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0 -10px auto;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(#a8703f, #7d4a27 55%, #5d351b);
+  box-shadow: 0 3px 5px #24382e4d;
+}
+.sheet::after { inset: auto -10px 0; }
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 16px;
+}
+h1 { margin: 0; font-size: clamp(28px, 4vw, 50px); font-weight: 500; line-height: 1.05; letter-spacing: -.015em; }
+h1 span { color: #a83822; }
+.set { display: flex; margin: 0; padding: 0; list-style: none; text-align: center; }
+.set li { padding: 6px 14px 7px; font-size: 13px; }
+.set b { display: block; font-size: 23px; font-weight: 500; line-height: 1.15; }
+.set [aria-current] { background: #1d2e57; color: #f8e3a1; }
+@media (min-width: 700px) {
+  .sheet { max-width: max(640px, calc((100vh - 200px) * 1.96 + 56px)); }
+}
+@media (max-width: 699px) {
+  body { padding: 10px; }
+  .sheet { padding: 24px 14px; }
+  .sheet::before, .sheet::after { height: 10px; inset-inline: -5px; }
+  .top { display: grid; justify-content: stretch; margin-bottom: 12px; gap: 9px; }
+  .set { display: grid; grid-template-columns: repeat(4, auto); }
+  .set li { padding: 4px 4px 5px; font-size: 12px; }
+  .set b { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="top">
+    <h1>A to Z, <span>out loud</span></h1>
+    <ol class="set" aria-label="Charts in this set">
+      <li aria-current="true"><b>Aa</b>Alphabet</li>
+      <li><b>12</b>Numerals</li>
+      <li><b>?!</b>Punctuation</li>
+      <li><b>&amp;%</b>Symbols</li>
+    </ol>
+  </header>
+<!-- use:start -->
+<div class="letters">
+  <ol class="letters__grid">
+    <li class="letters__vowel">Aa</li>
+    <li class="letters__focus">
+      <span class="letters__pair">Bb</span>
+      <svg class="letters__mouth" viewBox="0 0 206 90" role="img" aria-label="Lips sending out a sound">
+        <path class="letters__lips" d="M8 44C28 30 44 12 56 12c6 0 10 5 14 5s8-5 14-5c12 0 28 18 48 32-18-5-40-3-62-2-22-1-44-3-62 2ZM8 44c18 27 40 38 62 38s44-11 62-38c-20 11-40 16-62 16S28 55 8 44Z"/>
+        <path fill="currentColor" d="M34 43c20-1 52-1 72 0-9 7-22 9-36 9s-27-2-36-9Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6" d="M54 70q16 4 32 0"/>
+        <g class="letters__waves" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+          <path d="M149 31q9 14 0 28"/><path d="M166 20q16 25 0 50"/><path d="M183 9q23 36 0 72"/>
+        </g>
+      </svg>
+      <span class="letters__note"><b>/b/</b> as in boat</span>
+    </li>
+    <li>Cc</li><li>Dd</li><li class="letters__vowel">Ee</li><li>Ff</li><li>Gg</li>
+    <li>Hh</li><li class="letters__vowel">Ii</li><li>Jj</li><li>Kk</li><li>Ll</li><li>Mm</li>
+    <li>Nn</li><li class="letters__vowel">Oo</li><li>Pp</li><li>Qq</li><li>Rr</li><li>Ss</li>
+    <li>Tt</li><li class="letters__vowel">Uu</li><li>Vv</li><li>Ww</li><li>Xx</li>
+    <li>Y<span class="letters__vowel">y</span></li><li>Zz</li>
+    <li class="letters__key"><span class="letters__vowel">vowels</span><span>consonants</span></li>
+  </ol>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

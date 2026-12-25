@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernel Vault</title>
+<style id="core">
+.tree-view {
+  --tree-step: 1.8em;      /* indent added by every level */
+  --tree-row: 2em;         /* height of one row */
+  --tree-line: #87586d;    /* guide lines */
+  --tree-stroke: 2px;      /* guide line thickness */
+  --tree-branch: #efbd5c;  /* arrows, folders, folder names */
+  --tree-text: #f6e8cd;    /* single items */
+  --tree-bg: #2a1026;
+  --tree-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 4.500A1.500 1.500 0 0 1 2.500 3h5l2 2.500h8A1.500 1.500 0 0 1 19 7v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 1 16z'/%3E%3C/svg%3E");
+  --tree-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M1 15V4.500A1.500 1.500 0 0 1 2.500 3h5l2 2.500H16A1.500 1.500 0 0 1 17.500 7v1H5.500L2 16zM6.500 9.300H20l-3 8.200H3z'/%3E%3C/svg%3E");
+  /* icon of single items; set it on any branch to change that branch */
+  --tree-item: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath transform='rotate(32 10 10)' fill-rule='evenodd' d='M10 0C15 5 16 10 14.500 15c-1 3-2.500 5-4.500 5s-3.500-2-4.500-5C4 10 5 5 10 0zM9.300 6v10h1.400V6z'/%3E%3C/svg%3E");
+  max-width: 32em; margin: 0; padding: 1em;
+  font: clamp(1rem, .8rem + 1vw, 1.25rem)/1.3 ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color: var(--tree-text); background: var(--tree-bg);
+  interpolate-size: allow-keywords;
+}
+.tree-view, .tree-view ul { list-style: none; }
+.tree-view ul { margin: 0; padding: 0; }
+
+/* rows */
+.tree-view summary, .tree-view__item { display: flex; align-items: center; gap: .4em; min-height: var(--tree-row); }
+.tree-view summary { color: var(--tree-branch); border-radius: .25em; cursor: pointer; }
+.tree-view summary::-webkit-details-marker { display: none; }
+.tree-view summary:hover { background: rgb(255 255 255 / .07); }
+.tree-view summary:focus-visible { outline: 2px solid; outline-offset: -2px; }
+.tree-view small { margin-left: auto; font-size: .8em; color: #c9a3ae; }
+.tree-view__item { padding-left: 1.4em; }
+
+/* arrow, then icon */
+.tree-view summary::before {
+  content: ""; order: -2; flex: none; width: 1em; height: 1em;
+  background: currentColor; clip-path: polygon(24% 8%, 88% 50%, 24% 92%);
+  transition: rotate .3s;
+}
+.tree-view [open] > summary::before { rotate: 90deg; }
+.tree-view summary::after, .tree-view__item::before {
+  content: ""; flex: none; width: 1.2em; height: 1.2em;
+  background: currentColor; mask: var(--tree-item) center / contain no-repeat;
+}
+.tree-view summary::after { order: -1; mask-image: var(--tree-closed); }
+.tree-view [open] > summary::after { mask-image: var(--tree-open); }
+
+/* guide lines: a drop from the parent's arrow, an elbow to each child */
+.tree-view ul > li {
+  --drop: 100%;
+  --reach: calc(var(--tree-step) - .5em);
+  padding-left: var(--tree-step);
+  background:
+    linear-gradient(var(--tree-line) 0 0) calc(.5em - var(--tree-stroke) / 2) 0 / var(--tree-stroke) var(--drop) no-repeat,
+    linear-gradient(var(--tree-line) 0 0) .5em calc((var(--tree-row) - var(--tree-stroke)) / 2) / var(--reach) var(--tree-stroke) no-repeat;
+}
+.tree-view ul > li:last-child { --drop: calc((var(--tree-row) + var(--tree-stroke)) / 2); }
+.tree-view ul > .tree-view__item { --reach: calc(var(--tree-step) + .6em); padding-left: calc(var(--tree-step) + 1.4em); }
+.tree-view summary:is(:hover, :focus-visible) + ul { --tree-line: var(--tree-branch); }
+
+/* smooth opening where supported, instant elsewhere */
+.tree-view details::details-content { block-size: 0; overflow: clip; transition: block-size .3s, content-visibility .3s allow-discrete; }
+.tree-view details[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .tree-view summary::before, .tree-view details::details-content { transition: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid; grid-template: 100% / minmax(0, 640px) minmax(0, 1fr); gap: 56px;
+  padding-inline: max(72px, 50vw - 620px);
+  background: #2a1026; color: #efbd5c;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+main { display: flex; flex-direction: column; padding-block: 44px 24px; min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 10px 20px 4px; }
+h1 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: -.05em; }
+header p { margin: 0; font-size: 16px; color: #c9a3ae; }
+.shelves { flex: 1; min-height: 0; overflow: hidden auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: #87586d transparent; }
+.shelves .tree-view { max-width: none; padding: 0; background: none; }
+.bean { --tree-item: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath transform='rotate(20 10 10)' d='M8 1c5-1 8 2 7.500 5-.4 2-2.500 2.300-2.500 4s2.500 2 2.500 4.500C15.500 18 12 20 8.500 18.500 2.500 16 2 2.500 8 1z'/%3E%3C/svg%3E"); }
+.round { --tree-item: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3C/svg%3E"); }
+.ear { width: 100%; height: 100%; overflow: visible; fill: #47213f; stroke: #96626c; stroke-width: 2; stroke-linecap: round; }
+.line { fill: none; }
+@media (max-width: 960px) {
+  body { grid-template-columns: minmax(0, 640px); justify-content: center; padding-inline: 20px; }
+  .ear { display: none; }
+}
+@media (max-width: 520px) {
+  body { padding-inline: 16px 10px; }
+  main { padding-block: 28px 12px; }
+  h1 { font-size: 32px; }
+  header { padding-bottom: 16px; }
+  header p { font-size: 13px; }
+  .shelves .tree-view { --tree-row: 2.4em; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Kernel Vault</h1><p>Seeds held</p></header>
+  <div class="shelves">
+<!-- use:start -->
+<ul class="tree-view">
+  <li><details open><summary>Grains <small>11,690</small></summary>
+    <ul>
+      <li><details open><summary>Wheat <small>7,310</small></summary>
+        <ul>
+          <li><details open><summary>Winter sown <small>5,110</small></summary>
+            <ul>
+              <li class="tree-view__item">Amber Latch <small>1,840</small></li>
+              <li class="tree-view__item">Old Tollgate <small>2,310</small></li>
+              <li class="tree-view__item">Hollow Crown <small>960</small></li>
+            </ul></details></li>
+          <li><details><summary>Spring sown <small>2,200</small></summary>
+            <ul>
+              <li class="tree-view__item">Larkfield <small>1,420</small></li>
+              <li class="tree-view__item">Thin Morning <small>780</small></li>
+            </ul></details></li>
+        </ul></details></li>
+      <li><details><summary>Barley <small>2,540</small></summary>
+        <ul>
+          <li class="tree-view__item">Six Bellows <small>1,650</small></li>
+          <li class="tree-view__item">Bare Harbour <small>890</small></li>
+        </ul></details></li>
+      <li><details><summary>Oats <small>1,840</small></summary>
+        <ul>
+          <li class="tree-view__item">Grey Shuttle <small>1,200</small></li>
+          <li class="tree-view__item">Potter’s Black <small>640</small></li>
+        </ul></details></li>
+    </ul></details></li>
+</ul>
+<!-- use:end -->
+<ul class="tree-view">
+  <li class="bean"><details open><summary>Legumes <small>1,370</small></summary>
+    <ul>
+      <li class="round"><details><summary>Peas <small>785</small></summary>
+        <ul>
+          <li class="tree-view__item">Marrow Moon <small>420</small></li>
+          <li class="tree-view__item">Tall Telegram <small>365</small></li>
+        </ul></details></li>
+      <li class="tree-view__item">Saltmarsh Bean <small>310</small></li>
+      <li class="tree-view__item">Speckled Vicar <small>275</small></li>
+    </ul></details></li>
+  <li class="round"><details><summary>Roots <small>5,050</small></summary>
+    <ul>
+      <li class="tree-view__item">Copper Carrot <small>3,900</small></li>
+      <li class="tree-view__item">Keeper Beet <small>1,150</small></li>
+    </ul></details></li>
+  <li><details><summary>Squashes <small>235</small></summary>
+    <ul>
+      <li class="tree-view__item">Lantern Gourd <small>140</small></li>
+      <li class="tree-view__item">Blue Pillow <small>95</small></li>
+    </ul></details></li>
+</ul>
+  </div>
+</main>
+<svg class="ear" viewBox="0 0 480 800" aria-hidden="true">
+  <defs>
+    <g id="kernel">
+      <path class="line" d="M0-116Q4-230 34-330"/>
+      <path d="M0 0C-34-24-32-78 0-118C32-78 34-24 0 0Z"/>
+      <path class="line" d="M0-18V-88"/>
+    </g>
+    <g id="pair"><use href="#kernel" transform="translate(6) rotate(27)"/><use href="#kernel" transform="translate(-6) scale(-1 1) rotate(27)"/></g>
+  </defs>
+  <g transform="rotate(7 240 800)">
+    <path class="line" stroke-width="7" d="M240 210V640Q240 740 226 860"/>
+    <use href="#kernel" transform="translate(240 232) scale(.8)"/>
+    <use href="#pair" transform="translate(240 268) scale(.8)"/>
+    <use href="#pair" transform="translate(240 326) scale(.9)"/>
+    <use href="#pair" transform="translate(240 388)"/>
+    <use href="#pair" transform="translate(240 452) scale(1.060)"/>
+    <use href="#pair" transform="translate(240 518) scale(1.060)"/>
+    <use href="#pair" transform="translate(240 582)"/>
+    <use href="#pair" transform="translate(240 640) scale(.88)"/>
+  </g>
+</svg>
+</body>
+</html>

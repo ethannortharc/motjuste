@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Wheel of the Evening</title>
+<style id="core">
+.chiaroscuro{
+  --lit:#fff0c9;    /* brightest touch, save it for the subject */
+  --warm:#e6a052;   /* lit skin, wax, brass */
+  --earth:#9c4f26;  /* half-tone */
+  --umber:#43200f;  /* form turning into shadow */
+  --night:#0d0705;  /* the dark that swallows the rest */
+  --shadow:.62;     /* depth of the modelled hollows */
+  --brush:.3;       /* strength of the visible brush strokes */
+  display:block;max-width:100%;height:auto;background:var(--night);
+}
+/* gradient stops, shared by every form */
+.chiaroscuro__s1{stop-color:var(--lit)}
+.chiaroscuro__s2{stop-color:var(--warm)}
+.chiaroscuro__s3{stop-color:var(--earth)}
+.chiaroscuro__s4{stop-color:var(--umber)}
+.chiaroscuro__s5{stop-color:var(--night)}
+/* oil surface: wavering edges and raked relief */
+.chiaroscuro__paint{filter:url(#chiaroscuro-paint)}
+.chiaroscuro__night{fill:var(--night)}
+/* turn: a form rolls from light to dark. fall: light fades with distance */
+.chiaroscuro__turn{fill:url(#chiaroscuro-turn)}
+.chiaroscuro__fall{fill:url(#chiaroscuro-fall)}
+.chiaroscuro__glow{fill:url(#chiaroscuro-glow)}
+/* planes that melt into each other */
+.chiaroscuro__shade{fill:var(--night);opacity:var(--shadow);filter:url(#chiaroscuro-melt)}
+.chiaroscuro__half{fill:var(--warm);opacity:.5;filter:url(#chiaroscuro-melt)}
+.chiaroscuro__light{fill:var(--lit);filter:url(#chiaroscuro-soft)}
+/* drawn accents and strokes */
+.chiaroscuro__line{fill:none;stroke:var(--night);stroke-width:2.6;stroke-linecap:round}
+.chiaroscuro__line--lit{stroke:var(--lit)}
+.chiaroscuro__line--warm{stroke:var(--warm)}
+.chiaroscuro__hair{fill:url(#chiaroscuro-strokes);opacity:.6}
+.chiaroscuro__brush{fill:url(#chiaroscuro-strokes);opacity:var(--brush);mix-blend-mode:soft-light}
+</style>
+<style id="scene">
+body{margin:0;background:#0d0705}
+.board{position:relative;width:1280px;height:800px;overflow:hidden}
+.board svg{max-width:none}
+.board .bench{position:absolute;inset:0;background:none}
+.bench .limb{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bench .t1{stroke:#240f07;stroke-width:35}
+.bench .t2{stroke:var(--earth);stroke-width:28;filter:url(#chiaroscuro-soft)}
+.bench .t3{stroke:var(--warm);stroke-width:16;filter:url(#chiaroscuro-soft)}
+.bench .t4{stroke:var(--lit);stroke-width:7;stroke-dasharray:46 20;filter:url(#chiaroscuro-soft)}
+.bench .brass{stroke:var(--warm)}
+.bench .dull{stroke:var(--earth)}
+.bench .dark{stroke:var(--night)}
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="chiaroscuro" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="An old bearded man in spectacles bows his head toward a single candle in a dark room">
+<defs>
+<linearGradient id="chiaroscuro-turn"><stop class="chiaroscuro__s1"/><stop offset=".14" class="chiaroscuro__s2"/><stop offset=".36" class="chiaroscuro__s3"/><stop offset=".6" class="chiaroscuro__s4"/><stop offset=".92" class="chiaroscuro__s5"/></linearGradient>
+<radialGradient id="chiaroscuro-fall" gradientUnits="userSpaceOnUse" cx="330" cy="335" r="760"><stop class="chiaroscuro__s1"/><stop offset=".1" class="chiaroscuro__s2"/><stop offset=".32" class="chiaroscuro__s3"/><stop offset=".56" class="chiaroscuro__s4"/><stop offset=".9" class="chiaroscuro__s5"/></radialGradient>
+<radialGradient id="chiaroscuro-glow"><stop class="chiaroscuro__s2" stop-opacity=".62"/><stop offset=".25" class="chiaroscuro__s3" stop-opacity=".36"/><stop offset=".6" class="chiaroscuro__s4" stop-opacity=".3"/><stop offset="1" class="chiaroscuro__s4" stop-opacity="0"/></radialGradient>
+<pattern id="chiaroscuro-strokes" width="34" height="70" patternUnits="userSpaceOnUse">
+<path class="chiaroscuro__line chiaroscuro__line--lit" style="stroke-width:1.6" d="M4 2Q0 22 5 44M12 30Q17 48 11 68M20 6Q16 20 21 36M28 24Q33 44 27 62"/>
+<path class="chiaroscuro__line" style="stroke-width:2" d="M8 10Q12 28 8 50M16 40Q13 52 17 66M24 2Q28 14 24 26M31 34Q28 50 31 64"/></pattern>
+<filter id="chiaroscuro-paint" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".02 .08" numOctaves="3" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="p"/>
+<feDiffuseLighting in="n" surfaceScale="5" lighting-color="#fff" result="r"><feDistantLight azimuth="200" elevation="55"/></feDiffuseLighting>
+<feComposite in="p" in2="r" operator="arithmetic" k1="1.2"/></filter>
+<filter id="chiaroscuro-soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="chiaroscuro-melt" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter>
+<path id="chiaroscuro-head" d="M240 8C180 4 130 35 108 85C96 112 90 132 86 150C85 160 96 166 99 176C92 196 66 222 48 242C40 252 46 264 60 266C72 267 80 268 86 274L78 292L84 345C110 372 190 350 235 330C300 320 375 290 388 190C392 80 320 12 240 8Z"/>
+<clipPath id="chiaroscuro-clip"><use href="#chiaroscuro-head"/></clipPath>
+</defs>
+<g class="chiaroscuro__paint">
+<rect class="chiaroscuro__night" width="1280" height="800"/>
+<circle class="chiaroscuro__glow" cx="330" cy="335" r="400"/>
+<!-- coat, collar, table -->
+<path class="chiaroscuro__fall" d="M690 540C740 500 790 440 830 395C850 350 880 315 905 300C1030 310 1140 420 1190 560C1220 650 1225 800 1225 800H640C640 700 655 600 690 540Z"/>
+<path class="chiaroscuro__half" style="opacity:.2" d="M690 560C740 540 790 500 830 440C826 520 770 600 700 680Z"/>
+<path class="chiaroscuro__shade" d="M760 640C830 580 880 500 900 400C960 480 900 640 800 700Z"/>
+<path class="chiaroscuro__turn" d="M738 498C790 470 830 430 862 372L884 392C860 450 810 505 750 538Z"/>
+<path class="chiaroscuro__fall" d="M0 676L1280 668V800H0Z"/>
+<ellipse class="chiaroscuro__half" cx="400" cy="732" rx="290" ry="30"/>
+<!-- candle -->
+<ellipse class="chiaroscuro__shade" cx="318" cy="722" rx="110" ry="13"/>
+<g class="chiaroscuro__fall"><ellipse cx="330" cy="704" rx="92" ry="15"/><path d="M318 636H342L352 702H308ZM290 600H370L360 642H300ZM304 392C312 382 346 380 356 390C360 420 353 440 357 470C361 490 355 520 356 606H304C306 540 298 470 304 392Z"/></g>
+<path class="chiaroscuro__line" opacity=".5" d="M292 603H368M330 388V362M310 640H350M256 712Q330 726 404 712"/>
+<path class="chiaroscuro__line chiaroscuro__line--warm" d="M302 612L308 636M250 699Q280 690 306 690M352 690Q390 692 410 700"/>
+<path fill="#e6a052" class="chiaroscuro__s" d="M330 276C352 322 358 352 330 374C302 352 310 322 330 276Z"/>
+<path class="chiaroscuro__light" opacity=".72" d="M331 306C342 332 346 352 330 366C316 352 320 332 331 306Z"/>
+<!-- head, drawn upright and then bowed -->
+<g transform="translate(470 150) rotate(-22)">
+<use href="#chiaroscuro-head" class="chiaroscuro__turn"/>
+<g clip-path="url(#chiaroscuro-clip)">
+<g class="chiaroscuro__shade"><path d="M150 0C230 -20 400 40 400 200L270 140C230 66 180 40 130 48Z"/><path d="M106 172C126 162 152 168 162 186C150 206 122 206 106 194Z"/><path d="M172 130C190 150 196 190 188 214L214 200V120Z"/><path d="M140 262C170 262 200 240 214 224L220 320H130Z"/></g>
+<g class="chiaroscuro__half" style="opacity:.75"><path d="M114 74C98 104 94 130 94 148C128 144 158 124 164 92C156 62 130 56 114 74Z"/><ellipse cx="144" cy="228" rx="32" ry="17" transform="rotate(-18 144 228)"/></g>
+<g class="chiaroscuro__light"><path d="M113 86C101 108 96 126 95 142C114 138 131 120 135 96C132 80 120 76 113 86Z"/><path d="M99 184C94 202 70 224 52 244C50 254 58 258 64 254C80 240 100 214 106 194Z"/><ellipse cx="134" cy="224" rx="17" ry="8" transform="rotate(-22 134 224)" opacity=".85"/><ellipse cx="121" cy="189" rx="12" ry="5" opacity=".7"/></g>
+</g>
+<g class="chiaroscuro__line" opacity=".62"><path d="M104 196Q121 206 143 195"/><path d="M107 179Q124 171 146 184" stroke-width="2"/><path d="M80 246Q92 244 92 258Q88 266 78 264M94 262Q114 274 122 292"/><path style="stroke-width:1.6" d="M108 106Q130 98 154 105M102 123Q128 114 156 122M154 188L172 182M154 194L174 196M150 201L168 209M116 208Q130 214 144 208"/></g>
+<!-- hair, ear, beard -->
+<path id="chiaroscuro-fringe" class="chiaroscuro__turn" opacity=".5" d="M206 96C194 130 212 166 236 178C250 160 288 166 292 200C292 240 288 270 300 304C372 284 396 200 388 160C350 118 260 72 206 96Z"/>
+<use href="#chiaroscuro-fringe" class="chiaroscuro__hair" style="fill:none"/>
+<path class="chiaroscuro__hair" style="opacity:.28" d="M206 96C194 130 212 166 236 178C250 160 288 166 292 200L330 200C330 140 270 90 206 96Z"/>
+<path class="chiaroscuro__turn" opacity=".55" d="M248 188C262 168 290 178 286 208C284 232 270 244 262 262C250 262 246 246 248 230C240 215 240 200 248 188Z"/>
+<path class="chiaroscuro__line" opacity=".7" d="M258 197Q275 192 272 212Q268 226 258 232"/>
+<path class="chiaroscuro__turn" d="M86 274C66 280 54 300 58 320C46 350 50 395 78 428C130 422 204 380 234 300C238 270 228 244 222 226C206 268 162 286 120 284Z"/>
+<path class="chiaroscuro__hair" d="M58 320C46 350 50 395 78 428C130 422 204 380 234 300C238 270 228 244 222 226C206 268 162 286 120 284Z"/>
+<path class="chiaroscuro__shade" d="M66 318C92 312 124 318 146 346C124 352 84 344 66 318Z"/>
+<path class="chiaroscuro__light" opacity=".85" d="M88 273C66 279 53 300 60 321C82 309 110 314 136 336C140 312 116 283 88 273Z"/>
+<path class="chiaroscuro__line" style="stroke-width:1.7" opacity=".5" d="M88 280Q70 292 66 314M94 281Q84 294 82 310M101 285Q102 298 108 314M108 289Q118 302 126 324"/>
+<path class="chiaroscuro__line chiaroscuro__line--lit" d="M62 332Q50 372 74 424M72 344Q64 384 90 430M86 352Q84 392 106 420M57 326Q42 352 54 396M90 150Q104 137 128 142M93 155Q112 144 142 151M100 159Q120 150 148 162"/>
+<path class="chiaroscuro__line chiaroscuro__line--warm" opacity=".7" d="M106 354Q110 386 128 410M126 352Q134 374 148 394M206 100Q196 134 214 160M218 96Q210 130 228 164"/>
+<!-- spectacles -->
+<path class="chiaroscuro__line chiaroscuro__line--warm" opacity=".8" d="M106 192L244 182"/>
+<ellipse class="chiaroscuro__line chiaroscuro__line--warm" cx="98" cy="202" rx="9" ry="24"/>
+<path class="chiaroscuro__line chiaroscuro__line--lit" d="M90 194Q92 182 98 178"/>
+</g>
+<rect class="chiaroscuro__brush" y="-740" width="1520" height="1400" transform="rotate(35)"/>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="chiaroscuro bench" viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+<defs>
+<g id="wheel" fill="none"><circle r="29" stroke-width="7" stroke-dasharray="5.2 3.91"/><circle r="22" stroke-width="7"/><path d="M-20 0H20M0-20V20" stroke-width="5"/><circle r="5" stroke-width="5"/></g>
+<g id="far"><path d="M690 544Q642 480 606 495Q586 505 556 554"/><path d="M694 570Q652 524 624 532Q602 540 582 574"/></g>
+<g id="near"><path d="M668 624Q612 574 572 585L524 604"/><path d="M657 648Q602 620 572 623L526 629"/><path d="M657 676Q602 652 574 657Q550 663 542 684"/><path d="M666 704Q617 686 594 691Q574 697 568 716"/><path d="M684 728Q647 718 626 723Q610 729 606 742"/></g>
+</defs>
+<g class="chiaroscuro__paint">
+<!-- workshop, nearly lost -->
+<g fill="none" class="dull">
+<g opacity=".5"><circle cx="128" cy="170" r="66" stroke-width="5" fill="#43200f" fill-opacity=".5"/><circle cx="128" cy="170" r="53" stroke-width="9" stroke-dasharray="3 24.75"/><path d="M128 170L104 142M128 170L162 156" stroke-width="4"/><path d="M128 240V330" stroke-width="3"/><circle cx="128" cy="344" r="15" stroke-width="4"/></g>
+<g opacity=".26"><circle cx="1096" cy="164" r="74" stroke-width="5"/><circle cx="1096" cy="164" r="60" stroke-width="9" stroke-dasharray="3 28.4"/><path d="M1096 164V122M1096 164L1068 180" stroke-width="4"/><path d="M1206 250V350M1230 250V330M1252 250V366" stroke-width="5"/></g>
+</g>
+<g class="chiaroscuro__line chiaroscuro__line--warm"><path d="M194 178A66 66 0 0 1 150 232" stroke-width="4"/><path d="M142 338Q143 350 136 356"/><path opacity=".6" d="M1023 172A74 74 0 0 0 1044 216M1204 318V340M1228 306V322M1250 340V356"/></g>
+<!-- loose wheels on the bench -->
+<g class="dark"><use href="#wheel" transform="translate(174 753) scale(1.4 .46)"/><use href="#wheel" transform="translate(494 765) scale(1 .33)"/></g>
+<use href="#wheel" class="brass" opacity=".75" transform="translate(172 748) scale(1.4 .46)"/>
+<use href="#wheel" class="brass" opacity=".8" transform="translate(492 761) scale(1 .33)"/>
+<use href="#wheel" class="dull" opacity=".6" transform="translate(94 774) scale(.9 .3)"/>
+<!-- far hand with its steel tool -->
+<path class="chiaroscuro__fall" d="M676 506C740 496 790 540 806 640L690 650C694 590 690 540 676 506Z"/>
+<g class="limb"><use href="#far" class="t1"/></g>
+<path class="chiaroscuro__turn" d="M632 512C664 494 704 520 722 566L700 616C664 606 634 566 632 512Z"/>
+<!-- the small brass wheel -->
+<use href="#wheel" class="dark" transform="translate(495 617) rotate(8) scale(1.2)"/>
+<use href="#wheel" class="brass" transform="translate(490 612) rotate(8) scale(1.2)"/>
+<path class="chiaroscuro__line chiaroscuro__line--lit" stroke-width="4" d="M463 612A27 27 0 0 1 484 586"/>
+<path class="chiaroscuro__line" style="stroke-width:9" d="M534 580L650 432"/>
+<path class="chiaroscuro__line chiaroscuro__line--warm" style="stroke-width:5" d="M509 604L649 430"/>
+<path class="chiaroscuro__line chiaroscuro__line--lit" d="M508 602L540 562M612 473L640 438"/>
+<g class="limb"><use href="#far" class="t2"/><use href="#far" class="t3" x="-3" y="-4"/><use href="#far" class="t4" x="-6" y="-7"/></g>
+<!-- near arm and hand -->
+<ellipse class="chiaroscuro__shade" cx="680" cy="766" rx="130" ry="12"/>
+<path class="chiaroscuro__fall" d="M805 602C900 590 1010 640 1070 800H798C830 740 832 660 805 602Z"/>
+<path class="chiaroscuro__shade" d="M860 640C930 650 990 710 1020 800H880C900 740 890 690 860 640Z"/>
+<g class="limb"><use href="#near" class="t1"/></g>
+<path class="chiaroscuro__turn" d="M640 602C690 590 740 608 792 636L800 748C750 754 706 752 672 742C640 715 632 645 640 602Z"/>
+<g class="limb"><use href="#near" class="t2"/><use href="#near" class="t3" x="-3" y="-4"/><use href="#near" class="t4" x="-5" y="-8"/></g>
+<path class="chiaroscuro__line" opacity=".45" d="M574 575Q580 584 577 594M578 616Q584 624 581 632M580 650Q586 657 582 665M690 628Q724 640 762 668M694 662Q724 672 756 692"/>
+<g class="chiaroscuro__line chiaroscuro__line--lit" opacity=".8"><path d="M518 599Q526 592 537 593M519 624Q528 619 538 621"/></g>
+<path class="chiaroscuro__turn" d="M768 616C790 650 798 712 786 762L832 768C846 710 838 650 812 602Z"/>
+<path class="chiaroscuro__line" opacity=".5" d="M790 616Q814 680 806 762M804 610Q828 670 820 764"/>
+</g>
+</svg>
+</div>
+</body>
+</html>

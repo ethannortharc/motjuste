@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket.java, reviewed by the numbers</title>
+<style id="scene">
+:root{
+  --ink:#14263d; --soft:#52657a; --sheet:#f5f8f9; --gold:#f4b92f; --tint:#fbe7b3; --pale:#ffd978; --old:#b03a26;
+  --slab:Rockwell,"Rockwell Nova","Roboto Slab","DejaVu Serif",Cambria,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --pad:44px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-height:100vh;display:grid;grid-template-columns:53% 47%;
+  background:var(--sheet);color:var(--ink);font-family:var(--sans);
+  font-variant-numeric:lining-nums;
+}
+
+/* the class under review */
+.file{display:flex;flex-direction:column;justify-content:center;padding:20px 0;min-width:0}
+.file header{
+  display:flex;align-items:baseline;gap:18px;
+  padding:0 24px 16px var(--pad);font-size:14px
+}
+h1{font:700 24px/1.2 var(--slab);margin-right:auto}
+header del{color:var(--old)}
+header ins{text-decoration:none;background:var(--tint);padding:3px 9px}
+.code{font:15px/25px var(--mono)}
+.code>*{display:block;white-space:pre;position:relative;padding-left:var(--pad)}
+.code p{color:var(--soft)}
+.code del{color:var(--old);padding-left:calc(var(--pad) + 2ch);text-decoration-thickness:1px}
+.code del.in{padding-left:calc(var(--pad) + 4ch)}
+.code .gap{margin-top:12px}
+.code ins{
+  text-decoration:none;background:var(--tint);font-weight:600;isolation:isolate
+}
+.code ins::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);
+  transform:scaleX(0);transform-origin:100% 50%;
+  animation:reach 16s cubic-bezier(.4,0,.2,1) calc(var(--d)*4s - 2s) infinite backwards
+}
+.code ins b{
+  position:absolute;right:24px;top:50%;transform:translateY(-50%);
+  font:700 25px/1 var(--slab)
+}
+.code ins.main{background:var(--gold)}
+.code ins.main::before{content:none}
+.code ins.main b{font-size:52px}
+
+/* the catalogue */
+.book{
+  background:var(--gold);padding:30px var(--pad) 28px;min-width:0;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px
+}
+.lead{display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:end}
+.lead small{grid-column:1/-1;font:700 20px/1 var(--slab);margin-bottom:38px}
+.lead b{font:700 208px/.74 var(--slab);letter-spacing:-.04em;margin-left:-.03em}
+h2{font:700 25px/1.2 var(--slab)}
+code{font-family:var(--mono);font-size:.92em}
+dl{display:grid;grid-template-columns:52px 1fr;gap:6px 12px;font-size:16px;line-height:1.36}
+dt,em{font-weight:700;font-style:normal}
+ul{list-style:none;border-top:3px solid var(--ink)}
+li{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:52px 1fr;column-gap:12px;
+  align-items:center;padding:8px 0;border-bottom:1px solid var(--ink);
+  font-size:14px;line-height:1.4
+}
+li::before{
+  content:"";position:absolute;inset:0 -12px;z-index:-1;background:var(--pale);opacity:0;
+  animation:lit 16s ease calc(var(--d)*4s - 2s) infinite backwards
+}
+li>b{font:700 34px/1 var(--slab)}
+li strong{display:block;font-size:16px;line-height:1.35}
+
+/* all ninety, five pulled up */
+.shelf p{font-size:14px;font-weight:700}
+.rail{
+  position:relative;height:56px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px calc(100%/90)) 0 100%/100% 16px no-repeat
+}
+.rail i{
+  position:absolute;bottom:0;left:calc((var(--n) - 1)*100%/90 - 1px);
+  width:4px;height:30px;background:var(--ink)
+}
+.rail i span{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  font:700 14px/1.1 var(--slab)
+}
+
+@keyframes reach{
+  0%{transform:scaleX(0);opacity:1}
+  6%,21%{transform:scaleX(1);opacity:1}
+  26%,100%{transform:scaleX(1);opacity:0}
+}
+@keyframes lit{
+  0%{opacity:0}
+  4%,21%{opacity:1}
+  26%,100%{opacity:0}
+}
+
+@media (max-width:1100px){
+  body{display:block}
+  .book{min-height:0;gap:22px}
+}
+@media (max-width:600px){
+  :root{--pad:14px}
+  .file{padding:16px 0 14px}
+  .file header{padding:0 14px 12px;gap:12px;font-size:13px}
+  h1{font-size:20px}
+  .code{font-size:12px;line-height:19px}
+  .code .gap{margin-top:8px}
+  .code ins b{right:14px;font-size:22px}
+  .code ins.main b{font-size:42px}
+  .book{padding:22px 20px 26px}
+  .lead{column-gap:16px}
+  .lead b{font-size:138px}
+  h2{font-size:19px}
+  dl{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .code ins::before,li::before{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="file">
+  <header><h1>Ticket.java</h1><del>before</del><ins>after, with its item</ins></header>
+  <div class="code">
+    <p>public final class Ticket {</p>
+    <del>public static final int DECK = 0, CABIN = 1;</del>
+    <ins style="--d:0">  public enum Berth { DECK, CABIN }<b>34</b></ins>
+    <del class="gap">public String route;
+public int berth;</del>
+    <ins style="--d:1">  private final String route;
+  private final Berth berth;<b>17</b></ins>
+    <del class="gap">public Ticket(String r, int b) {</del>
+    <ins style="--d:2">  public static Ticket on(String r, Berth b) {
+    return new Ticket(r, b);
+  }
+  private Ticket(String r, Berth b) {<b>1</b></ins>
+    <del class="in">route = r; berth = b;</del>
+    <ins style="--d:3">    route = requireNonNull(r);
+    berth = requireNonNull(b);<b>49</b></ins>
+    <p>  }</p>
+    <p class="gap">  @Override public boolean equals(Object o) {
+    return o instanceof Ticket t
+      &amp;&amp; route.equals(t.route)
+      &amp;&amp; berth == t.berth;
+  }</p>
+    <ins class="main">  @Override public int hashCode() {
+    return Objects.hash(route, berth);
+  }<b>11</b></ins>
+    <p>}</p>
+  </div>
+</main>
+
+<aside class="book">
+  <div class="lead">
+    <small>Item</small>
+    <b>11</b>
+    <h2>Override <code>hashCode</code> whenever you override <code>equals</code></h2>
+  </div>
+  <dl>
+    <dt>Why</dt><dd>Equal tickets must share a hash code, or a HashSet loses them.</dd>
+    <dt>Cost</dt><dd>Objects.hash is a little slow. Fine, unless it is called constantly.</dd>
+  </dl>
+  <ul>
+    <li style="--d:2"><b>1</b><p><strong>Consider a static factory over a constructor</strong>It has a name you can read. <em>Cost:</em> harder to spot in the docs.</p></li>
+    <li style="--d:1"><b>17</b><p><strong>Minimize mutability</strong>A sold ticket can never change. <em>Cost:</em> one object per value.</p></li>
+    <li style="--d:0"><b>34</b><p><strong>Use enums, not int constants</strong>No berth number 7 slips in. <em>Cost:</em> a moment to load.</p></li>
+    <li style="--d:3"><b>49</b><p><strong>Check parameters for validity</strong>A null fails here, not at boarding. <em>Cost:</em> a check per call.</p></li>
+  </ul>
+  <div class="shelf">
+    <p>5 of the 90 items</p>
+    <div class="rail">
+      <i style="--n:1"><span>1</span></i><i style="--n:11"><span>11</span></i><i style="--n:17"><span>17</span></i><i style="--n:34"><span>34</span></i><i style="--n:49"><span>49</span></i>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

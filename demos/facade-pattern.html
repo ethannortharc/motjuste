@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParcelDesk: one call in, five calls out</title>
+<style id="scene">
+:root{--ink:#14233a;--pale:#dfeaf0;--sun:#f7b718;--mid:#7f95ad;--lite:#e8f0f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}
+svg.v{display:block;width:100%;height:100vh;min-height:700px}
+.defs{position:absolute;width:0;height:0}
+.phone{display:none!important}
+text{fill:var(--ink)}
+.h{font-weight:700;letter-spacing:-.02em}
+.h .b{fill:#7a5200}
+.c,.l,.d text,.t{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.c{font-weight:700}
+.n{font-size:22px;font-weight:700;fill:#fff}
+.l{font-size:18px;font-weight:700;fill:var(--sun)}
+.d text{font-size:14px;fill:#93a7be}
+.d .o{fill:#fff}
+.t{font-weight:700;fill:#fff;text-anchor:middle}
+.sign{font-weight:700;fill:var(--sun);text-anchor:middle}
+.ink{fill:none;stroke:var(--ink)}
+.dash{stroke-width:3;stroke-dasharray:7 6}
+.w{fill:none;stroke:var(--sun);stroke-width:4}
+.p{fill:none;stroke:#fff;stroke-width:6}
+.p path{stroke-dasharray:11 200;stroke-dashoffset:12}
+.x{fill:none;stroke:#4d6484;stroke-width:2}
+.k circle{fill:var(--sun)}
+.k .r{fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.k text{font-size:16px;font-weight:700;text-anchor:middle}
+.s>:nth-child(2){--i:1}
+.s>:nth-child(3){--i:2}
+.s>:nth-child(4){--i:3}
+.s>:nth-child(5){--i:4}
+.wide .go{--a:translate(-90px,0);--z:translate(230px,0)}
+.wide .back{--a:translate(110px,0);--z:translate(-70px,0)}
+.phone .go{--a:translate(0,-28px);--z:translate(0,111px)}
+.phone .back{--a:translate(0,40px);--z:translate(0,-36px)}
+@media (max-width:1100px){
+  .wide{display:none!important}
+  svg.phone{display:block!important;min-height:740px}
+  .w{stroke-width:3}
+  .p{stroke-width:5}
+}
+@media (prefers-reduced-motion:no-preference){
+  .go{animation:go 15s ease-in-out infinite}
+  .back{animation:back 15s ease-in-out infinite}
+  .p path{animation:pulse 15s linear infinite both;animation-delay:calc(2.2s + var(--i,0)*1.9s)}
+  .k .r{animation:ring 15s linear infinite both;animation-delay:calc(3.4s + var(--i,0)*1.9s)}
+}
+@keyframes go{
+  0%{transform:var(--a);opacity:1}
+  13%,75%{transform:var(--z);opacity:1}
+  77%{transform:var(--z);opacity:0}
+  78%,96%{transform:var(--a);opacity:0}
+  100%{transform:var(--a);opacity:1}
+}
+@keyframes back{
+  0%,76%{transform:var(--a);opacity:0}
+  79%{transform:var(--a);opacity:1}
+  92%,97%{transform:var(--z);opacity:1}
+  100%{transform:var(--z);opacity:0}
+}
+@keyframes pulse{0%{stroke-dashoffset:12}9%,100%{stroke-dashoffset:-101}}
+@keyframes ring{0%{opacity:0}1%,9%{opacity:1}13%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="brick" width="44" height="28" patternUnits="userSpaceOnUse"><path d="M0 1H44M0 15H44M11 1V15M33 15V28" fill="none" stroke="#e5a30c" stroke-width="2"/></pattern>
+<marker id="mi" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14233a"/></marker>
+<marker id="mw" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+<g id="box"><path d="M-24-22H24V22H-24z" fill="#c8884a" stroke="#14233a" stroke-width="3"/><path d="M-5-20H5V20H-5z" fill="#f4dcae"/><path d="M10 8H19M10 13H19" stroke="#14233a" stroke-width="2"/></g>
+<g id="m1"><path d="M4-26H86V-18H50V-6H74L84 36H6L16-6H40V-18H4z" fill="#e8f0f6"/><circle cx="45" cy="15" r="14" fill="#14233a"/><path d="M45 15L53 6" stroke="#f7b718" stroke-width="4"/><path d="M30-46H60V-26H30z" fill="#c8884a"/>
+<text class="n" x="105" y="-20">Scale</text><text class="l" x="105" y="6">weigh()</text></g>
+<g id="m2"><path d="M8-39H82V39H8z" fill="#e8f0f6"/><path d="M8-39H82V-25H8z" fill="#7f95ad"/><path d="M33-4H57V11H33z" fill="#f7b718"/><path d="M8-4H82M8 11H82M8 25H82M33-25V39M57-25V39" stroke="#14233a" stroke-width="2"/>
+<text class="n" x="105" y="-20">Tariff</text><text class="l" x="105" y="6">price()</text></g>
+<g id="m3"><circle cx="45" cy="-27" r="13" fill="#e8f0f6"/><path d="M39-18H51L57 6H76V20H14V6H33z" fill="#e8f0f6"/><path d="M14 13H76V20H14z" fill="#7f95ad"/><path d="M8 28H82V37H8z" fill="#f7b718"/>
+<text class="n" x="105" y="-20">Customs</text><text class="l" x="105" y="6">declare()</text></g>
+<g id="m4"><path d="M16-40H74V-28H16z" fill="#7f95ad"/><path d="M3-28H87V12H3z" fill="#e8f0f6"/><path d="M15-4H75V4H15z" fill="#14233a"/><path d="M22 0H68V39H22z" fill="#f7b718"/><path d="M29 9V25M34 9V25M41 9V25M45 9V25M52 9V25M60 9V25M29 32H54" stroke="#14233a" stroke-width="3"/>
+<text class="n" x="105" y="-20">Labels</text><text class="l" x="105" y="6">print()</text></g>
+<g id="m5"><path d="M0-32H56V24H0z" fill="#e8f0f6"/><path d="M0-8H56V2H0z" fill="#f7b718"/><path d="M59-16H76L90 4V24H59z" fill="#7f95ad"/><path d="M65-9H73L81 4H65z" fill="#14233a"/><g fill="#e8f0f6" stroke="#14233a" stroke-width="5"><circle cx="18" cy="25" r="10"/><circle cx="71" cy="25" r="10"/></g>
+<text class="n" x="105" y="-20">Courier</text><text class="l" x="105" y="6">book()</text></g>
+<g id="d1" class="d"><text>tare()</text><text y="18">zero()</text></g>
+<g id="d2" class="d"><text>zones()</text><text y="18">fuel()</text></g>
+<g id="d3" class="d"><text>appeal()</text><text y="18">refund()</text></g>
+<g id="d4" class="d"><text>queue()</text><text y="18">reprint()</text></g>
+<g id="d5" class="d"><text class="o">reroute()</text><text y="18">recall()</text></g>
+</defs>
+</svg>
+
+<svg class="v wide" viewBox="0 0 1280 800" role="img" aria-label="A shop checkout makes one call, send(parcel), at the ParcelDesk window. Behind the wall the desk calls five machines in turn. A dispatcher still reaches the courier directly through a side gate.">
+<path d="M-3000-3000H460V4000H-3000z" fill="#dfeaf0"/>
+<path d="M455-3000H675V4000H455z" fill="#f7b718"/>
+<path d="M455-3000H675V4000H455z" fill="url(#brick)"/>
+<path d="M455 684H675V732H455z" fill="#14233a"/>
+
+<g class="h" font-size="40"><text x="46" y="74">The shop makes</text><text x="46" y="134">one call.</text><text class="b" x="46" y="206">The desk makes</text><text class="b" x="46" y="266">five.</text></g>
+
+<g transform="translate(48 335)"><path d="M0 0H150V130H0z" fill="#fff" stroke="#14233a" stroke-width="5"/><path d="M0 0H150V24H0z" fill="#14233a"/><path d="M18 46H92M18 62H72M112 46H132M112 62H132" stroke="#7f95ad" stroke-width="6"/><path d="M18 84H132V112H18z" fill="#f7b718"/></g>
+<text x="46" y="497" font-size="22" font-weight="700">Checkout</text>
+
+<path d="M465 226H665V284H465z" fill="#14233a"/><text class="sign" x="565" y="266" font-size="32">ParcelDesk</text>
+<path d="M505 424V370a60 60 0 0 1 120 0V424z" fill="#fff6d6" stroke="#14233a" stroke-width="5"/><path d="M492 422H638V433H492z" fill="#14233a"/>
+
+<text class="c" x="214" y="360" font-size="30">send(parcel)</text>
+<path class="ink" d="M200 400H476" stroke-width="8" marker-end="url(#mi)"/>
+<path class="ink" d="M500 454H216" stroke-width="3" marker-end="url(#mi)"/>
+<g transform="translate(340 454)"><g class="back"><path d="M-50-16H50V16H-50z" fill="#14233a"/><text class="t" y="6" font-size="17">PD-4471</text></g></g>
+<g transform="translate(335 400)"><g class="go"><use href="#box"/></g></g>
+
+<path class="x" d="M985 110H1086V205M985 400H1086M1086 300V498M1086 592V685H985"/>
+<g class="w"><path d="M675 376H690Q700 376 700 366V120Q700 110 710 110H742"/><path d="M675 388H705Q715 388 715 378V265Q715 255 725 255H1018"/><path d="M675 400H742"/><path d="M675 412H705Q715 412 715 422V535Q715 545 725 545H1018"/><path d="M675 424H690Q700 424 700 434V658Q700 668 710 668H742"/></g>
+<g class="p s"><path pathLength="100" d="M675 376H690Q700 376 700 366V120Q700 110 710 110H742"/><path pathLength="100" d="M675 388H705Q715 388 715 378V265Q715 255 725 255H1018"/><path pathLength="100" d="M675 400H742"/><path pathLength="100" d="M675 412H705Q715 412 715 422V535Q715 545 725 545H1018"/><path pathLength="100" d="M675 424H690Q700 424 700 434V658Q700 668 710 668H742"/></g>
+<g class="k s">
+<g transform="translate(742 110)"><circle r="13"/><circle class="r" r="16"/><text y="6">1</text></g>
+<g transform="translate(1018 255)"><circle r="13"/><circle class="r" r="16"/><text y="6">2</text></g>
+<g transform="translate(742 400)"><circle r="13"/><circle class="r" r="16"/><text y="6">3</text></g>
+<g transform="translate(1018 545)"><circle r="13"/><circle class="r" r="16"/><text y="6">4</text></g>
+<g transform="translate(742 668)"><circle r="13"/><circle class="r" r="16"/><text y="6">5</text></g>
+</g>
+<use href="#m1" x="767" y="110"/><use href="#d1" x="872" y="136"/>
+<use href="#m2" x="1043" y="255"/><use href="#d2" x="1148" y="281"/>
+<use href="#m3" x="767" y="400"/><use href="#d3" x="872" y="426"/>
+<use href="#m4" x="1043" y="545"/><use href="#d4" x="1148" y="571"/>
+<use href="#m5" x="767" y="685"/><use href="#d5" x="872" y="711"/>
+
+<text x="46" y="714" font-size="20" font-weight="700">Dispatcher</text>
+<text class="c" x="214" y="694" font-size="17">reroute()</text>
+<path class="ink dash" d="M170 708H455"/>
+<path class="dash" d="M457 708H752" fill="none" stroke="#fff" marker-end="url(#mw)"/>
+</svg>
+
+<svg class="v phone" viewBox="0 0 390 800" role="img" aria-label="A shop checkout makes one call, send(parcel), at the ParcelDesk window. Below the wall the desk calls five machines in turn. A dispatcher still reaches the courier directly.">
+<path d="M-3000-3000H4000V252H-3000z" fill="#dfeaf0"/>
+<path d="M-3000 250H4000V346H-3000z" fill="#f7b718"/><path d="M-3000 250H4000V346H-3000z" fill="url(#brick)"/>
+<path d="M362 250H389V347H362z" fill="#14233a"/>
+<g class="h" font-size="23"><text x="19" y="34">The shop makes one call.</text><text class="b" x="19" y="69">The desk makes five.</text></g>
+
+<path d="M20 92H285V140H20z" fill="#fff" stroke="#14233a" stroke-width="4"/><path d="M212 104H273V128H212z" fill="#f7b718"/><text x="34" y="123" font-size="19" font-weight="700">Checkout</text>
+<text x="384" y="112" font-size="14" font-weight="700" text-anchor="end">Dispatcher</text>
+<path class="ink dash" d="M376 122V250"/>
+<path class="dash" d="M376 252V725H366" fill="none" stroke="#fff" marker-end="url(#mw)"/>
+
+<path d="M96 272H300V322H96z" fill="#14233a"/><text class="sign" x="198" y="307" font-size="29">ParcelDesk</text>
+<path d="M22 318V288a28 28 0 0 1 56 0V318z" fill="#fff6d6" stroke="#14233a" stroke-width="4"/><path d="M15 317H85V325H15z" fill="#14233a"/>
+<text class="c" x="75" y="201" font-size="17">send(parcel)</text>
+<path class="ink" d="M50 142V242" stroke-width="6" marker-end="url(#mi)"/>
+<path class="ink" d="M242 250V153" stroke-width="3" marker-end="url(#mi)"/>
+<g transform="translate(242 196)"><g class="back"><path d="M-36-12H36V12H-36z" fill="#14233a"/><text class="t" y="5" font-size="14">PD-4471</text></g></g>
+<g transform="translate(50 190)"><g class="go"><use href="#box" transform="scale(.75)"/></g></g>
+
+<g class="w"><path d="M48 346V394"/><path d="M28 346V472Q28 480 36 480H48"/><path d="M21 346V558Q21 566 29 566H48"/><path d="M14 346V644Q14 652 22 652H48"/><path d="M7 346V730Q7 738 15 738H48"/></g>
+<g class="p s"><path pathLength="100" d="M48 346V394"/><path pathLength="100" d="M28 346V472Q28 480 36 480H48"/><path pathLength="100" d="M21 346V558Q21 566 29 566H48"/><path pathLength="100" d="M14 346V644Q14 652 22 652H48"/><path pathLength="100" d="M7 346V730Q7 738 15 738H48"/></g>
+<g class="k s">
+<g transform="translate(48 394)"><circle r="12"/><circle class="r" r="14"/><text y="6">1</text></g>
+<g transform="translate(48 480)"><circle r="12"/><circle class="r" r="14"/><text y="6">2</text></g>
+<g transform="translate(48 566)"><circle r="12"/><circle class="r" r="14"/><text y="6">3</text></g>
+<g transform="translate(48 652)"><circle r="12"/><circle class="r" r="14"/><text y="6">4</text></g>
+<g transform="translate(48 738)"><circle r="12"/><circle class="r" r="14"/><text y="6">5</text></g>
+</g>
+<use href="#m1" x="66" y="398"/><use href="#d1" x="274" y="386"/>
+<use href="#m2" x="66" y="480"/><use href="#d2" x="274" y="472"/>
+<use href="#m3" x="66" y="566"/><use href="#d3" x="274" y="558"/>
+<use href="#m4" x="66" y="652"/><use href="#d4" x="274" y="644"/>
+<use href="#m5" x="66" y="738"/><use href="#d5" x="274" y="730"/>
+</svg>
+</body>
+</html>

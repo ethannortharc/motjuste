@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ollum Grotesk: seven styles and the space between</title>
+<style id="core">
+@property --wght{syntax:"<integer>";inherits:true;initial-value:400}
+@property --wdth{syntax:"<integer>";inherits:true;initial-value:100}
+.instance{
+  --wght-min:300; --wght-max:700;      /* horizontal axis range */
+  --wdth-min:75; --wdth-max:125;       /* vertical axis range */
+  --cols:4; --rows:2;                  /* grid steps on each axis */
+  --named:#5a2be0;                     /* pins fixed by the type designer */
+  --between:#f24a00;                   /* pin at a freely chosen position */
+  --field:#e6defc; --line:#cbbcf4; --ink:#23104f;
+  --size:min(20cqh,13cqw,88px);        /* letter height */
+  --top:clamp(64px,10vw,112px);        /* room above the plot */
+  --side:clamp(48px,6vw,80px);         /* room beside the plot */
+  container-type:size;position:relative;box-sizing:border-box;
+  height:clamp(400px,56vw,600px);padding:var(--top) var(--side) 76px;
+  background:
+    linear-gradient(90deg,var(--line) 1px,#0000 0) 0 0/calc((100% - 1px)/var(--cols)) 100% content-box,
+    linear-gradient(var(--line) 1px,#0000 0) 0 0/100% calc((100% - 1px)/var(--rows)) content-box,
+    linear-gradient(var(--field) 0 0);
+  color:var(--ink);font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* A pin sits where its --wght and --wdth meet */
+.instance__pin{
+  --x:calc(100cqw*(var(--wght) - var(--wght-min))/(var(--wght-max) - var(--wght-min)));
+  --y:calc(100cqh*(var(--wdth) - var(--wdth-min))/(var(--wdth-max) - var(--wdth-min)));
+  --dot:15px;
+  position:absolute;left:calc(var(--side) + var(--x));top:calc(var(--top) + 100cqh - var(--y));
+  color:var(--named);
+}
+.instance__pin input{
+  appearance:none;box-sizing:border-box;position:absolute;z-index:1;left:0;top:0;
+  width:var(--dot);height:var(--dot);margin:calc(var(--dot)/-2);
+  border-radius:50%;background:currentColor;color:inherit;cursor:pointer;
+}
+.instance__pin input:checked{box-shadow:0 0 0 6px color-mix(in srgb,currentColor 26%,#0000)}
+.instance__pin input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.instance__pin .instance__glyph{position:absolute;left:0;bottom:13px;translate:-50%;font-size:var(--size);cursor:pointer}
+.instance__name{
+  position:absolute;left:0;top:12px;translate:-50%;width:max-content;text-align:center;
+  color:var(--ink);font-weight:var(--wght);font-stretch:calc(var(--wdth)*1%);cursor:pointer;
+}
+.instance__pin--between{--dot:19px;color:var(--between)}
+.instance__pin--between input{background:var(--field);border:4px solid}
+.instance__pin--between::before,.instance__pin--between::after{content:"";position:absolute;top:0;border:0 dashed}
+.instance__pin--between::before{left:-1px;height:var(--y);border-left-width:2px}
+.instance__pin--between::after{right:0;margin-top:-1px;width:var(--x);border-top-width:2px}
+.instance__pin--between .instance__name{
+  left:calc(var(--size)*.5 + 8px);top:auto;bottom:13px;translate:none;width:max-content;
+  padding:4px 7px;border-radius:4px;background:var(--between);
+}
+/* The letter: stem, bar and width are all computed from the two axis values */
+.instance__glyph{
+  --stem:calc((var(--wght)*.000375 - .0125)*(.55 + var(--wdth)*.0045)*1em);
+  --bar:calc((var(--wght)*.0002125 + .02125)*1em);
+  display:block;position:relative;height:1em;
+  width:calc((.65 + var(--wght)*.0003)*var(--wdth)*.01em);
+}
+.instance__glyph::before,.instance__glyph::after{content:"";position:absolute;box-sizing:border-box;border:solid}
+.instance__glyph::before{
+  inset:0 0 0 4%;border-width:var(--bar) var(--stem) 0;border-radius:46% 46% 0 0/.36em .36em 0 0;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,50% .3em,0 .3em);
+}
+.instance__glyph::after{
+  inset:.41em 0 0;border-width:var(--bar) 0 var(--bar) var(--stem);border-radius:48% 0 0 48%/50% 0 0 50%;
+}
+/* Axis ticks */
+.instance__axis{position:absolute;display:flex;justify-content:space-between;margin:0;font-size:12px;font-variant-numeric:tabular-nums}
+.instance__axis::before{content:attr(data-axis);position:absolute;font-weight:800}
+.instance__axis--x{left:calc(var(--side) - 1.5em);width:calc(100cqw + 3em);bottom:12px}
+.instance__axis--x span{width:3em;text-align:center}
+.instance__axis--x::before{left:calc(1.5em - var(--side))}
+.instance__axis--y{left:0;top:calc(var(--top) - .6em);height:calc(100cqh + 1.2em);flex-direction:column}
+.instance__axis--y::before{bottom:calc(100% + 4px)}
+@container (max-width:480px){.instance__name{width:min-content;font-size:12px}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;background:#e6defc;color:#23104f;font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) 392px;min-height:100vh;min-height:100dvh}
+.plane{display:flex;flex-direction:column;padding:30px 20px 14px 32px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
+h1{margin:0;font-size:30px;line-height:1.1;font-weight:750;letter-spacing:-.025em}
+header p{margin:0}
+.field{position:relative;flex:1;min-height:400px}
+.field .instance{position:absolute;inset:0;height:auto}
+.field .instance:not(.ghosts){background:none}
+.ghosts i{
+  --wght:300;--wdth:125;position:absolute;translate:-50%;color:#b3a0ec;font-size:var(--size);
+  left:calc(var(--side) + .25cqw*(var(--wght) - 300));
+  top:calc(var(--top) + 2cqh*(125 - var(--wdth)) - var(--size) - 13px);
+}
+.ghosts i:nth-child(5n+2){--wght:400}
+.ghosts i:nth-child(5n+3){--wght:500}
+.ghosts i:nth-child(5n+4){--wght:600}
+.ghosts i:nth-child(5n){--wght:700}
+.ghosts i:nth-child(n+6){--wdth:100}
+.ghosts i:nth-child(n+11){--wdth:75}
+
+.cut{
+  --wght:537;--wdth:88;--name:"Unlisted";--tone:#ff6426;
+  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  padding:30px 36px 40px;background:#1f0c49;color:#efe9ff;
+  transition:--wght .7s cubic-bezier(.3,.7,.2,1),--wdth .7s cubic-bezier(.3,.7,.2,1);
+}
+main:has([value=named]:checked) .cut{--tone:#bda6ff}
+main:has(.li :checked) .cut{--wght:300;--wdth:100;--name:"Light"}
+main:has(.re :checked) .cut{--wght:400;--wdth:100;--name:"Regular"}
+main:has(.bo :checked) .cut{--wght:700;--wdth:100;--name:"Bold"}
+main:has(.co :checked) .cut{--wght:400;--wdth:75;--name:"Condensed"}
+main:has(.bc :checked) .cut{--wght:700;--wdth:75;--name:"Bold Condensed"}
+main:has(.ex :checked) .cut{--wght:400;--wdth:125;--name:"Extended"}
+main:has(.be :checked) .cut{--wght:700;--wdth:125;--name:"Bold Extended"}
+.cut h2{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:var(--wght)}
+.cut h2::before{content:var(--name)}
+.big{
+  display:grid;justify-content:center;margin:0 -36px;font-size:292px;line-height:1;
+  color:var(--tone);transition:color .5s;
+  box-shadow:0 1px #57429a,0 -1px #57429a;
+}
+.scales{display:grid;gap:26px}
+.scale{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:12px;font-size:17px}
+.scale::after{content:counter(v);order:1;font-size:34px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.scale i{
+  order:2;grid-column:1/-1;position:relative;height:16px;
+  background:linear-gradient(90deg,#8f7ad0 1px,#0000 0) 0 0/calc((100% - 1px)/var(--n)) 100%,linear-gradient(#8f7ad0 0 0) 0 100%/100% 1px no-repeat;
+}
+.scale i::after{
+  content:"";position:absolute;left:calc(100%*var(--p));bottom:0;width:6px;height:26px;margin-left:-3px;
+  border-radius:3px;background:var(--tone);transition:background .5s;
+}
+.w{--n:4;--p:calc((var(--wght) - 300)/400);counter-reset:v var(--wght)}
+.d{--n:2;--p:calc((var(--wdth) - 75)/50);counter-reset:v var(--wdth)}
+
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+  .plane{padding:18px 12px 6px}
+  h1{font-size:25px}
+  header p{font-size:14px}
+  .cut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px 24px;align-items:center;padding:20px 20px 26px}
+  .cut h2{grid-column:1/-1;font-size:22px}
+  .big{margin:0 0 0 -20px;padding-left:20px;font-size:124px}
+  .scales{gap:16px}
+  .scale{row-gap:10px;font-size:15px}
+  .scale::after{font-size:24px}
+  .scale i{height:12px}
+  .scale i::after{height:20px}
+}
+@media (prefers-reduced-motion:reduce){.cut,.big,.scale i::after{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="plane">
+    <header><h1>Ollum Grotesk</h1><p>Seven listed styles, and every step between them</p></header>
+    <div class="field">
+      <div class="instance ghosts" aria-hidden="true"><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i><i class="instance__glyph"></i></div>
+<!-- use:start -->
+<div class="instance" role="radiogroup" aria-label="Styles by weight and width">
+  <p class="instance__axis instance__axis--y" data-axis="wdth"><span>125</span><span>100</span><span>75</span></p>
+  <p class="instance__axis instance__axis--x" data-axis="wght"><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span></p>
+  <label class="instance__pin ex" style="--wght:400;--wdth:125"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Extended</span></label>
+  <label class="instance__pin be" style="--wght:700;--wdth:125"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Bold Extended</span></label>
+  <label class="instance__pin li" style="--wght:300;--wdth:100"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Light</span></label>
+  <label class="instance__pin re" style="--wght:400;--wdth:100"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Regular</span></label>
+  <label class="instance__pin bo" style="--wght:700;--wdth:100"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Bold</span></label>
+  <label class="instance__pin co" style="--wght:400;--wdth:75"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Condensed</span></label>
+  <label class="instance__pin bc" style="--wght:700;--wdth:75"><input type="radio" name="pin" value="named"><i class="instance__glyph"></i><span class="instance__name">Bold Condensed</span></label>
+  <label class="instance__pin instance__pin--between" style="--wght:537;--wdth:88"><input type="radio" name="pin" value="between" checked><i class="instance__glyph"></i><span class="instance__name">wght 537, wdth 88</span></label>
+</div>
+<!-- use:end -->
+    </div>
+  </section>
+  <aside class="cut" aria-label="Selected style">
+    <h2></h2>
+    <div class="big"><i class="instance__glyph"></i></div>
+    <div class="scales">
+      <div class="scale w">wght<i></i></div>
+      <div class="scale d">wdth<i></i></div>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

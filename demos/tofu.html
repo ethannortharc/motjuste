@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Main entrance, Orrel Harbour Museum</title>
+<style id="core">
+.tofu {
+  --tofu-size: clamp(2rem, 8vw, 3.6rem); /* text size; boxes scale with it */
+  --tofu-width: .56em;                   /* width of one box */
+  --tofu-height: .74em;                  /* height, close to the capitals */
+  --tofu-stroke: .055em;                 /* outline thickness */
+  --tofu-gap: .1em;                      /* space between boxes */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 var(--tofu-size)/1.3 "Helvetica Neue", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
+/* A stretch of text with no glyphs: one <i> per lost character.
+   Real spaces stay, because the font still has those. */
+.tofu__run {
+  word-spacing: .12em;
+}
+.tofu__run i {
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--tofu-width);
+  height: var(--tofu-height);
+  margin-inline: calc(var(--tofu-gap) / 2);
+  border: var(--tofu-stroke) solid currentColor;
+  vertical-align: baseline;
+}
+
+/* Some fonts draw the empty box with a cross in it */
+.tofu__run--crossed i {
+  --line: transparent calc(50% - var(--tofu-stroke) * .4),
+    currentColor calc(50% - var(--tofu-stroke) * .4 + .5px),
+    currentColor calc(50% + var(--tofu-stroke) * .4 - .5px),
+    transparent calc(50% + var(--tofu-stroke) * .4);
+  background:
+    linear-gradient(to top right, var(--line)),
+    linear-gradient(to top left, var(--line));
+}
+</style>
+<style id="scene">
+:root { --teal: #0a6165; --ink: #06363a; --sun: #ffbf3c; --edge: 56px; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--edge);
+  position: relative;
+  font: 500 18px/1.35 "Helvetica Neue", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(90% 80% at 38% 0, #f1f5f3, #0000), linear-gradient(#dbe4e1, #b9c8c5);
+}
+.sign {
+  --bolt: radial-gradient(closest-side, #dcebe6 50%, #83aaa8 88%, #0000);
+  --at: 16px;
+  width: 84%;
+  min-height: calc(100vh - 2 * var(--edge));
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #f0f8f4;
+  background:
+    var(--bolt) left var(--at) top var(--at) / 14px 14px no-repeat,
+    var(--bolt) right var(--at) top var(--at) / 14px 14px no-repeat,
+    var(--bolt) left var(--at) bottom var(--at) / 14px 14px no-repeat,
+    var(--bolt) right var(--at) bottom var(--at) / 14px 14px no-repeat,
+    linear-gradient(165deg, #0d7175, var(--teal) 45%, #07494e);
+  border-radius: 4px;
+  box-shadow: 0 5px 0 #04363a, 0 12px 14px #0b333633, 0 40px 60px #0b333650;
+}
+.sign header, .sign footer { display: flex; align-items: center; gap: 12px; }
+.sign header { font-size: 22px; font-weight: 600; }
+.sign footer { gap: 32px; color: #c4e0da; }
+.sign svg { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.sign footer span { display: flex; align-items: center; gap: 8px; }
+.sign .tofu { --tofu-size: clamp(28px, min(4.6vw, 7.4vh), 96px); margin-left: -.04em; }
+
+/* the box under the lens, and the line that leads to the inset */
+.sign [lang=ko] i:last-child { position: relative; color: var(--sun); }
+.sign [lang=ko] i:last-child::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + var(--tofu-stroke));
+  top: 50%;
+  width: 45vw;
+  border-top: 2px solid;
+}
+
+.inset {
+  position: absolute;
+  z-index: 1;
+  right: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36vw;
+  margin: 0;
+  padding: 28px 32px 30px;
+  background: var(--sun);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px #06363a40, 0 24px 44px #06363a59;
+}
+.pair { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+.pair .tofu {
+  --tofu-size: 18.5vw;
+  margin: 14px 0 24px;
+  line-height: 0;
+  border-block: 1.5px solid #06363a59;
+}
+.pair svg { width: .74em; height: .74em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 8; }
+figcaption { font-size: clamp(19px, 1.8vw, 30px); font-weight: 700; line-height: 1.25; }
+figcaption small { display: block; margin-top: 6px; font-size: 16px; font-weight: 500; }
+
+@media (max-width: 860px) {
+  :root { --edge: 12px; }
+  body { display: flex; flex-direction: column; justify-content: center; font-size: 15px; }
+  .sign { --at: 7px; width: 100%; min-height: 0; padding: 26px 24px 46px; gap: 16px; }
+  .sign header { font-size: 17px; }
+  .sign footer { gap: 22px; }
+  .sign .tofu { --tofu-size: 7.7vw; }
+  .sign [lang=ko] i:last-child::after {
+    width: calc(100vw - 82px - 3.7em);
+    height: calc(4.5em + 90px);
+    border-right: 2px solid;
+  }
+  .inset { position: relative; right: auto; top: auto; transform: none; width: auto; margin: -24px 16px 0; padding: 20px 22px 22px; }
+  .pair .tofu { --tofu-size: 44vw; margin: 12px 0 18px; }
+  figcaption small { font-size: 14px; margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<main class="sign">
+  <header>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M2 12q2.5-3 5 0t5 0 5 0 5 0M4 17q2-2.600 4 0t4 0 4 0 4 0"/></svg>
+    Orrel Harbour Museum
+  </header>
+
+  <!-- use:start -->
+  <ul class="tofu">
+    <li lang="en">Welcome</li>
+    <li lang="el">Καλώς ήρθατε</li>
+    <li lang="ko"><span class="tofu__run" role="img" aria-label="어서 오세요"><i></i><i></i> <i></i><i></i><i></i></span></li>
+    <li lang="ru">Добро пожаловать</li>
+    <li lang="am"><span class="tofu__run tofu__run--crossed" role="img" aria-label="እንኳን ደህና መጡ"><i></i><i></i><i></i><i></i> <i></i><i></i><i></i> <i></i><i></i></span></li>
+    <li lang="es">Bienvenidos</li>
+  </ul>
+  <!-- use:end -->
+
+  <footer>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg>Galleries 1–6</span>
+    <span>Open 10 to 18</span>
+  </footer>
+</main>
+
+<figure class="inset">
+  <div class="pair">
+    <div>on the sign
+      <p class="tofu"><span class="tofu__run" role="img" aria-label="Empty box"><i></i></span></p>
+    </div>
+    <div>in the file
+      <p class="tofu"><svg viewBox="0 0 100 100" role="img" aria-label="요"><ellipse cx="50" cy="28" rx="28" ry="23"/><path d="M34 60v34M66 60v34M2 95h96"/></svg></p>
+    </div>
+  </div>
+  <figcaption>no glyph in font, no fallback <small>U+C694, Hangul syllable yo</small></figcaption>
+</figure>
+</body>
+</html>

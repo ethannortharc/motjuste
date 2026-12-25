@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slowmere: Harbour rain</title>
+<style id="core">
+.aurora-ui{
+  --aurora-night:#050b1f;   /* the dark behind the light, also tints the panel */
+  --aurora-1:#1fe08f;       /* main veil and its bright crest */
+  --aurora-2:#0aa5c4;       /* side glow */
+  --aurora-3:#5b35e6;       /* upper glow */
+  --aurora-4:#c63bb8;       /* small warm accent */
+  --aurora-glow:.9;         /* strength of the light, 0 to 1 */
+  --aurora-time:22s;        /* one drift, lower is livelier */
+  --aurora-height:100svh;   /* least height of the field */
+  position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;box-sizing:border-box;
+  min-height:var(--aurora-height);padding:1.5rem;
+  background:var(--aurora-night);color:#fff;
+  font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.aurora-ui__sky{
+  position:absolute;z-index:-1;left:50%;top:50%;
+  width:max(100%,56rem);height:max(100%,40rem);transform:translate(-50%,-50%);
+}
+/* each light is an ellipse that fades out along a soft bell curve, so it has no edge */
+.aurora-ui__sky i{
+  position:absolute;width:var(--w);height:var(--h);
+  left:calc(var(--x) - var(--w)/2);top:calc(var(--y) - var(--h)/2);
+  transform:rotate(var(--r,0deg));
+  background:radial-gradient(closest-side,var(--c),
+    color-mix(in srgb,var(--c) 86%,transparent) 20%,
+    color-mix(in srgb,var(--c) 55%,transparent) 40%,
+    color-mix(in srgb,var(--c) 24%,transparent) 60%,
+    color-mix(in srgb,var(--c) 6%,transparent) 80%,transparent);
+  opacity:var(--aurora-glow);mix-blend-mode:screen;
+  animation:aurora-ui-drift var(--aurora-time) ease-in-out infinite alternate;
+}
+.aurora-ui__sky i:nth-child(1){--c:var(--aurora-3);--x:24%;--y:10%;--w:130%;--h:125%;--r:-12deg}
+.aurora-ui__sky i:nth-child(2){--c:var(--aurora-2);--x:88%;--y:54%;--w:105%;--h:115%;--r:20deg;animation-delay:-9s;animation-duration:calc(var(--aurora-time)*1.3)}
+.aurora-ui__sky i:nth-child(3){--c:var(--aurora-4);--x:58%;--y:2%;--w:76%;--h:72%;animation-delay:-15s}
+.aurora-ui__sky i:nth-child(4){--c:var(--aurora-1);--x:50%;--y:51%;--w:135%;--h:76%;--r:-26deg;animation-delay:-5s;animation-duration:calc(var(--aurora-time)*1.15)}
+/* a fold of night between the veils, then the bright crest */
+.aurora-ui__sky i:nth-child(5){--c:var(--aurora-night);--x:35%;--y:31%;--w:88%;--h:34%;--r:-30deg;mix-blend-mode:normal;opacity:.7;animation-delay:-12s}
+.aurora-ui__sky i:nth-child(6){--c:var(--aurora-1);--x:60%;--y:43%;--w:84%;--h:30%;--r:-32deg;animation-delay:-18s;animation-duration:calc(var(--aurora-time)*.85)}
+@keyframes aurora-ui-drift{
+  from{translate:-5% -4%;rotate:-5deg;scale:.94 1.1}
+  to{translate:5% 5%;rotate:6deg;scale:1.1 .88}
+}
+.aurora-ui__panel{
+  display:grid;justify-items:start;gap:.75rem;box-sizing:border-box;
+  width:min(100%,25rem);padding:2rem;border-radius:1.75rem;
+  border:1px solid rgb(255 255 255/.17);
+  background:color-mix(in srgb,var(--aurora-night) 55%,transparent);
+}
+.aurora-ui__title{margin:0;font-size:3rem;font-weight:200;line-height:1.1;letter-spacing:-.02em}
+.aurora-ui__text{margin:0;color:rgb(255 255 255/.88);text-wrap:pretty}
+.aurora-ui__play{
+  appearance:none;-webkit-appearance:none;display:grid;place-items:center;
+  width:4.5rem;height:4.5rem;margin:1rem 0 0;border-radius:50%;cursor:pointer;
+  background:#f3fffa;box-shadow:0 0 2.5rem color-mix(in srgb,var(--aurora-1) 55%,transparent);
+  transition:scale .3s;
+}
+.aurora-ui__play::before{
+  content:"";width:1.25rem;height:1.5rem;margin-left:.3rem;
+  background:var(--aurora-night);clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.aurora-ui__play:checked::before{
+  margin-left:0;clip-path:none;
+  background:linear-gradient(90deg,var(--aurora-night) 34%,transparent 34% 66%,var(--aurora-night) 66%);
+}
+.aurora-ui__play:hover{scale:1.06}
+.aurora-ui__play:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){
+  .aurora-ui__sky i{animation:none}
+  .aurora-ui__play{transition:none}
+}
+</style>
+<style id="scene">
+/* registered colours let the whole sky cross-fade when another light is picked */
+@property --aurora-1{syntax:"<color>";inherits:true;initial-value:#1fe08f}
+@property --aurora-2{syntax:"<color>";inherits:true;initial-value:#0aa5c4}
+@property --aurora-3{syntax:"<color>";inherits:true;initial-value:#5b35e6}
+@property --aurora-4{syntax:"<color>";inherits:true;initial-value:#c63bb8}
+html{background:#050b1f}
+body{
+  --pad:3.5rem;position:relative;margin:0;color:#fff;
+  font:400 .9375rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.aurora-ui{
+  place-items:end start;padding:7rem var(--pad) var(--pad);
+  transition:--aurora-1 1.6s,--aurora-2 1.6s,--aurora-3 1.6s,--aurora-4 1.6s;
+}
+body:has(#iris:checked) .aurora-ui{--aurora-1:#17c9c6;--aurora-2:#2f62ee;--aurora-3:#7a2fe0;--aurora-4:#d53fc0}
+body:has(#ember:checked) .aurora-ui{--aurora-1:#5fdc86;--aurora-2:#17899c;--aurora-3:#98309f;--aurora-4:#f5655c}
+
+.top{
+  position:absolute;z-index:1;inset:2.5rem var(--pad) auto;
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+}
+.top b{font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+
+/* the player gets a hairline that fills while it is playing */
+.aurora-ui__panel{grid-template-columns:auto 1fr;column-gap:1.5rem}
+.aurora-ui__title,.aurora-ui__text{grid-column:1/-1}
+.aurora-ui__panel::after{
+  content:"";align-self:center;justify-self:stretch;height:2px;margin-top:1rem;border-radius:2px;
+  background:linear-gradient(#fff,#fff) 0 0/36% 100% no-repeat rgb(255 255 255/.28);
+  animation:play 240s linear infinite paused;
+}
+.aurora-ui__panel:has(:checked)::after{animation-play-state:running}
+@keyframes play{to{background-size:100% 100%}}
+
+.lights{
+  position:absolute;z-index:1;right:var(--pad);bottom:var(--pad);
+  display:flex;gap:1.75rem;margin:0;padding:0;border:0;
+}
+.lights label{display:flex;align-items:center;gap:.625rem;min-height:2.75rem;cursor:pointer}
+.lights input{
+  appearance:none;-webkit-appearance:none;width:1.5rem;height:1.5rem;margin:0;border-radius:50%;cursor:pointer;
+  background:linear-gradient(35deg,var(--a) 15%,var(--b) 85%);
+  outline:1.5px solid transparent;outline-offset:3px;transition:outline-color .3s;
+}
+.lights label:hover input{outline-color:rgb(255 255 255/.5)}
+.lights input:checked{outline-color:#fff}
+.lights input:focus-visible{outline:3px solid #fff}
+#fjord{--a:#1fe08f;--b:#5b35e6}
+#iris{--a:#17c9c6;--b:#a733d6}
+#ember{--a:#5fdc86;--b:#f5655c}
+
+@media (max-width:760px){
+  body{--pad:1.5rem}
+  .top{top:1.5rem;font-size:.875rem}
+  .aurora-ui{padding-bottom:6rem}
+  .aurora-ui__panel{padding:1.75rem}
+  .aurora-ui__title{font-size:2.75rem}
+  .lights{left:var(--pad);bottom:1.5rem;justify-content:space-between;padding:0 .5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .aurora-ui,.lights input{transition:none}
+  .aurora-ui__panel::after{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><b>Slowmere</b><span>Fades to silence at 00:40</span></header>
+
+<!-- use:start -->
+<section class="aurora-ui">
+  <div class="aurora-ui__sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="aurora-ui__panel">
+    <h2 class="aurora-ui__title">Harbour rain</h2>
+    <p class="aurora-ui__text">Slow drops on moored boats, and a bell somewhere past the pier.</p>
+    <input class="aurora-ui__play" type="checkbox" aria-label="Play Harbour rain">
+  </div>
+</section>
+<!-- use:end -->
+
+<fieldset class="lights" aria-label="Night light">
+  <label><input type="radio" name="light" id="fjord" checked>Fjord</label>
+  <label><input type="radio" name="light" id="iris">Iris</label>
+  <label><input type="radio" name="light" id="ember">Ember</label>
+</fieldset>
+</body>
+</html>

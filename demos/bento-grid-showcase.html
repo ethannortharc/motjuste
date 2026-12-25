@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ovelle, a ring for the night</title>
+<style id="core">
+.bento-grid-showcase {
+  --cols: 4;          /* columns on wide screens */
+  --row: 188px;       /* smallest height of one row */
+  --gap: 14px;        /* one gap, used in both directions */
+  --radius: 26px;     /* card corners */
+  --pad: 22px;        /* space inside a card */
+  --card: #251e69;    /* card colour, can be set per card */
+  --ink: #f4f1ff;     /* text colour, can be set per card */
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--row), auto);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  font: 400 .9rem/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.bento-grid-showcase__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+  color: var(--ink);
+}
+/* Size follows importance */
+.bento-grid-showcase__card--hero { grid-area: span 2 / span 2; }
+.bento-grid-showcase__card--tall { grid-row: span 2; }
+.bento-grid-showcase__card--wide { grid-column: span 2; }
+
+.bento-grid-showcase__title { margin: 0; font-size: 1.06rem; font-weight: 600; line-height: 1.25; }
+.bento-grid-showcase__card--hero .bento-grid-showcase__title { font-size: 1.8rem; letter-spacing: -.02em; line-height: 1.15; }
+.bento-grid-showcase__text { margin: 0; max-width: 46ch; opacity: .82; }
+.bento-grid-showcase__figure { display: block; font-size: var(--figure, 7rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+
+/* The visual takes whatever height the words leave over */
+.bento-grid-showcase__visual { display: block; flex: 1 0 56px; width: 100%; min-height: 0; margin-block: 4px 8px; }
+.bento-grid-showcase__visual--bleed { width: calc(100% + 2 * var(--pad)); margin-inline: calc(-1 * var(--pad)); }
+
+.bento-grid-showcase__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.bento-grid-showcase__row + .bento-grid-showcase__title { margin-top: auto; }
+.bento-grid-showcase__key::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--key); }
+
+.bento-grid-showcase__switch { appearance: none; -webkit-appearance: none; width: 46px; height: 28px; margin: 0; padding: 3px; border-radius: 99px; background: #7a70c4; cursor: pointer; transition: background .25s; }
+.bento-grid-showcase__switch::before { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .25s; }
+.bento-grid-showcase__switch:checked { background: var(--ink); }
+.bento-grid-showcase__switch:checked::before { transform: translateX(18px); }
+.bento-grid-showcase__switch:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .bento-grid-showcase { --cols: 2; --gap: 12px; --pad: 16px; --radius: 22px; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0e0b2e radial-gradient(90% 70% at 30% 0, #1f1862, #0e0b2e) no-repeat;
+  color: #f4f1ff;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px 48px;
+}
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; }
+.intro h1 { margin: 0; font-size: clamp(2.1rem, 3.3vw, 2.9rem); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.intro p { flex: 0 0 280px; margin: 0; font-size: .94rem; line-height: 1.45; color: #bdb5ec; }
+.page .bento-grid-showcase { --row: clamp(188px, calc((100vh - 236px) / 3), 250px); }
+
+/* Alarm off: the dawn goes back to night */
+.bento-grid-showcase__card:has(.bento-grid-showcase__switch:not(:checked)) { --card: #251e69 !important; --ink: #f4f1ff !important; }
+
+@media (max-width: 860px) {
+  .page { padding: 36px 16px 24px; }
+  .intro { flex-direction: column; align-items: flex-start; }
+  .intro p { flex: none; max-width: 32ch; }
+  .page .bento-grid-showcase { --row: 196px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bento-grid-showcase__visual ellipse { animation: sense 2.6s ease-in-out infinite alternate; }
+  @keyframes sense { to { opacity: .4; } }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Everything your night is telling you</h1>
+    <p>Ovelle is a quiet titanium ring. Wear it to bed, read the story over breakfast.</p>
+  </header>
+
+<!-- use:start -->
+<section class="bento-grid-showcase" aria-label="Features">
+  <article class="bento-grid-showcase__card bento-grid-showcase__card--hero">
+    <h2 class="bento-grid-showcase__title">Your whole night in one line</h2>
+    <p class="bento-grid-showcase__text">Every drift between light, deep and dream sleep, drawn minute by minute from 23:10 to 06:40.</p>
+    <svg class="bento-grid-showcase__visual bento-grid-showcase__visual--bleed" viewBox="0 -8 600 228" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bgs-stage" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="192">
+          <stop stop-color="#ffc99b"/><stop offset=".22" stop-color="#f5a8d2"/><stop offset=".55" stop-color="#a99bff"/><stop offset="1" stop-color="#5ec8ff"/>
+        </linearGradient>
+        <linearGradient id="bgs-fade" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="220">
+          <stop stop-color="#ffb9b0" stop-opacity=".75"/><stop offset=".5" stop-color="#9385ff" stop-opacity=".5"/><stop offset="1" stop-color="#5ec8ff" stop-opacity=".06"/>
+        </linearGradient>
+        <pattern id="bgs-bars" width="6" height="240" patternUnits="userSpaceOnUse"><path d="M1 0h3v240H1z" fill="url(#bgs-fade)"/></pattern>
+        <filter id="bgs-glow" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+        <path id="bgs-curve" vector-effect="non-scaling-stroke" d="M-20 250V28H0C26 28 24 110 50 110S80 192 118 192S158 110 180 110S206 62 232 62S258 110 280 110S304 176 336 176S368 110 388 110S412 56 446 56S480 110 498 110S524 50 556 50S580 22 600 22H620V250"/>
+      </defs>
+      <path d="M0 56H600M0 110H600M0 192H600" stroke="#fff" stroke-opacity=".1" vector-effect="non-scaling-stroke"/>
+      <use href="#bgs-curve" fill="url(#bgs-bars)"/>
+      <use href="#bgs-curve" fill="none" stroke="url(#bgs-stage)" stroke-width="12" opacity=".75" filter="url(#bgs-glow)"/>
+      <use href="#bgs-curve" fill="none" stroke="url(#bgs-stage)" stroke-width="4"/>
+    </svg>
+    <div class="bento-grid-showcase__row">
+      <span class="bento-grid-showcase__key" style="--key:#f5a8d2">Dream 2h 05</span>
+      <span class="bento-grid-showcase__key" style="--key:#a99bff">Light 3h 21</span>
+      <span class="bento-grid-showcase__key" style="--key:#5ec8ff">Deep 1h 48</span>
+    </div>
+  </article>
+
+  <article class="bento-grid-showcase__card bento-grid-showcase__card--tall" style="--card:#1a154d">
+    <svg class="bento-grid-showcase__visual" viewBox="-6 8 234 224" role="img" aria-label="A titanium ring with three small sensors on its inner side">
+      <defs>
+        <linearGradient id="bgs-metal" x2="0" y2="1">
+          <stop stop-color="#fff"/><stop offset=".2" stop-color="#a79ce6"/><stop offset=".5" stop-color="#4a4094"/><stop offset=".78" stop-color="#8d81d6"/><stop offset="1" stop-color="#ffd3b8"/>
+        </linearGradient>
+        <linearGradient id="bgs-rim" x2="1" y2="1">
+          <stop stop-color="#fff"/><stop offset=".45" stop-color="#b8aef2"/><stop offset=".7" stop-color="#f3efff"/><stop offset="1" stop-color="#8478d0"/>
+        </linearGradient>
+        <radialGradient id="bgs-halo"><stop stop-color="#7a6bff" stop-opacity=".6"/><stop offset="1" stop-color="#7a6bff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="111" cy="120" r="117" fill="url(#bgs-halo)"/>
+      <g transform="rotate(-20 111 120)">
+        <path d="M94 32h34a88 88 0 0 1 0 176H94a88 88 0 0 1 0-176Z" fill="url(#bgs-metal)"/>
+        <circle cx="94" cy="120" r="82" fill="#2c2468" stroke="url(#bgs-rim)" stroke-width="12"/>
+        <path d="M111 45.900a76 76 0 0 1 0 148.200a76 76 0 0 1 0-148.200Z" fill="#120e3a"/>
+        <g fill="#ffb48f"><ellipse cx="40" cy="92" rx="5" ry="7"/><ellipse cx="35" cy="120" rx="6" ry="8"/><ellipse cx="40" cy="148" rx="5" ry="7"/></g>
+      </g>
+    </svg>
+    <h2 class="bento-grid-showcase__title">2.4 grams of titanium</h2>
+    <p class="bento-grid-showcase__text">Light enough to forget by the second night.</p>
+  </article>
+
+  <article class="bento-grid-showcase__card" style="--card:#4034a3">
+    <svg class="bento-grid-showcase__visual" viewBox="0 0 240 72" aria-hidden="true">
+      <g fill="#2b227c"><circle cx="20" cy="36" r="14"/><circle cx="66" cy="36" r="14"/><circle cx="174" cy="36" r="14"/><circle cx="220" cy="36" r="14"/></g>
+      <circle cx="120" cy="36" r="36" fill="#fff2d6" opacity=".16"/>
+      <g fill="#fff2d6">
+        <path d="M20 22a14 14 0 0 1 0 28a8 14 0 0 0 0-28ZM66 22a14 14 0 0 1 0 28ZM174 22a14 14 0 0 0 0 28ZM220 22a14 14 0 0 0 0 28a8 14 0 0 1 0-28Z"/>
+        <circle cx="120" cy="36" r="28"/>
+      </g>
+      <g fill="#e6cfae"><circle cx="111" cy="28" r="6"/><circle cx="130" cy="42" r="8"/><circle cx="113" cy="49" r="3.500"/></g>
+    </svg>
+    <h2 class="bento-grid-showcase__title">In step with the moon</h2>
+    <p class="bento-grid-showcase__text">See how brighter nights shift your rest.</p>
+  </article>
+
+  <article class="bento-grid-showcase__card bento-grid-showcase__card--tall" style="--card:#d8d1ff;--ink:#1c1552">
+    <h2 class="bento-grid-showcase__title"><span class="bento-grid-showcase__figure">9</span> days on one charge</h2>
+    <svg class="bento-grid-showcase__visual" viewBox="0 0 240 120" aria-hidden="true">
+      <g fill="none" stroke-width="18" stroke-linecap="round">
+        <path stroke="#bcb1f7" d="M12 12v96m27-96v96m27-96v96m27-96v96m27-96v96m27-96v96m27-96v96m27-96v96m27-96v96"/>
+        <path stroke="#4034a3" d="M12 12V108M39 23V108M66 34V108M93 45V108M120 56V108M147 67V108M174 78V108M201 90V108M228 102V108"/>
+      </g>
+    </svg>
+    <p class="bento-grid-showcase__text">Top it up in the time it takes to shower.</p>
+  </article>
+
+  <article class="bento-grid-showcase__card" style="--card:linear-gradient(165deg,#ffe0b8,#ff9c86);--ink:#3b1238">
+    <label class="bento-grid-showcase__row">
+      <span class="bento-grid-showcase__figure" style="--figure:2.100rem">06:40</span>
+      <input class="bento-grid-showcase__switch" type="checkbox" role="switch" aria-label="Gentle alarm, 06:40" checked>
+    </label>
+    <h2 class="bento-grid-showcase__title">A gentler alarm</h2>
+    <p class="bento-grid-showcase__text">Wakes you as sleep turns light, never mid-dream.</p>
+  </article>
+
+  <article class="bento-grid-showcase__card bento-grid-showcase__card--wide">
+    <svg class="bento-grid-showcase__visual" viewBox="0 0 540 76" aria-hidden="true">
+      <defs><linearGradient id="bgs-warm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="540" y2="0"><stop stop-color="#5ec8ff"/><stop offset=".5" stop-color="#a99bff"/><stop offset="1" stop-color="#ffb48f"/></linearGradient></defs>
+      <path d="M0 46H540" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 7"/>
+      <path d="M12 52C90 74 130 66 200 50S320 60 380 40S470 12 526 14" fill="none" stroke="url(#bgs-warm)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 23"/>
+    </svg>
+    <h2 class="bento-grid-showcase__title">0.3° warmer, noticed before you do</h2>
+    <p class="bento-grid-showcase__text">Skin temperature, read against your own baseline.</p>
+  </article>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

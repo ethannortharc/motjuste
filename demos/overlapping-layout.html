@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oriel – Lookbook, wet season</title>
+<style id="core">
+.overlapping-layout {
+  --height: 40rem;                    /* height of the whole composition */
+  --panel: #a9baa1;                   /* large block at the very back */
+  --accent: #4b1238;                  /* second block and headline */
+  --card: #e3a92c;                    /* front card */
+  --overlap: 2.5rem;                  /* extra bite of the card into the picture */
+  --tilt: 5deg;                       /* angle of the front card */
+  --shadow: rgb(47 12 37 / .32);      /* one shadow colour for every layer */
+
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+  width: 100%;
+  max-width: 80rem;
+  height: var(--height);
+  margin-inline: auto;
+  color: var(--accent);
+  font-family: Optima, Candara, "Gill Sans", "Trebuchet MS", Arial, sans-serif;
+}
+
+/* Every layer claims grid lines that another layer also uses.
+   z-index sets the order, and shadows deepen towards the front. */
+.overlapping-layout__panel {
+  grid-area: 1 / 4 / 12 / 9;
+  z-index: 1;
+  background: var(--panel);
+}
+.overlapping-layout__panel--accent {
+  grid-area: 2 / 8 / 9 / 12;
+  z-index: 2;
+  background: repeating-linear-gradient(108deg, #fff3 0 1.5px, #fff0 2px 17px) var(--accent);
+  box-shadow: 0 .5rem 1.25rem -.25rem var(--shadow);
+}
+.overlapping-layout__picture {
+  grid-area: 1 / 6 / 13 / 11;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(-.5rem 1rem .9rem var(--shadow));
+}
+.overlapping-layout__title {
+  grid-area: 4 / 1 / 10 / 9;
+  z-index: 4;
+  margin: 0;
+  font-size: 17cqi;
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.overlapping-layout__title span { display: block; padding-left: .8em; }
+.overlapping-layout__card {
+  grid-area: 8 / 9 / 13 / 13;
+  z-index: 5;
+  align-self: start;
+  max-width: 23rem;
+  box-sizing: border-box;
+  margin-left: calc(var(--overlap) * -1);
+  padding: 1.6rem 1.75rem;
+  background: var(--card);
+  box-shadow: 0 .2rem .4rem var(--shadow), 0 1.6rem 2.5rem -.4rem var(--shadow);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  rotate: var(--tilt);
+}
+.overlapping-layout__card > * { margin: 0 0 .5rem; }
+.overlapping-layout__card > :first-child { font-size: 2rem; line-height: 1.1; }
+.overlapping-layout__card > :last-child { margin: 0; font-weight: 700; }
+
+/* Narrow container: same layers, new crossings */
+@container (max-width: 40rem) {
+  .overlapping-layout__panel { grid-area: 1 / 1 / 11 / 9; }
+  .overlapping-layout__panel--accent { grid-area: 2 / 7 / 8 / 13; }
+  .overlapping-layout__picture { grid-area: 1 / 4 / 11 / 13; }
+  .overlapping-layout__title { grid-area: 5 / 1 / 9 / 13; font-size: 23cqi; }
+  .overlapping-layout__card {
+    grid-area: 9 / 3 / 13 / 13;
+    margin-left: 0;
+    padding: 1.15rem 1.4rem;
+    font-size: .9375rem;
+  }
+  .overlapping-layout__card > :first-child { font-size: 1.6rem; }
+}
+</style>
+<style id="scene">
+body {
+  min-height: 100vh;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 3rem 2rem;
+  background: #e6e9ea;
+  color: #4b1238;
+  font: 1rem/1.5 Optima, Candara, "Gill Sans", "Trebuchet MS", Arial, sans-serif;
+}
+.masthead, .stage { max-width: 80rem; margin-inline: auto; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 5rem;
+}
+.masthead h1 { margin: 0; font-size: 2rem; line-height: 1; letter-spacing: -.02em; }
+.masthead p { margin: 0; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.stage .overlapping-layout { --height: clamp(36rem, 100vh - 7rem, 46rem); }
+.note { max-width: 30rem; margin: 1.5rem 0 0; }
+@media (min-width: 1100px) {
+  .stage > * { grid-area: 1 / 1; }
+  .note { align-self: end; max-width: 14.5rem; margin: 0; }
+}
+@media (max-width: 700px) {
+  body { padding: 0 1.25rem 1.25rem; }
+  .masthead { height: 3.75rem; }
+  .masthead h1 { font-size: 1.6rem; }
+  .stage .overlapping-layout { --height: 36rem; }
+  .note { margin-top: 1rem; font-size: .9375rem; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <h1>Oriel</h1>
+  <p>Wet season, look 4 of 11</p>
+</header>
+<main class="stage">
+<!-- use:start -->
+<section class="overlapping-layout">
+  <div class="overlapping-layout__panel"></div>
+  <div class="overlapping-layout__panel overlapping-layout__panel--accent"></div>
+
+  <svg class="overlapping-layout__picture" viewBox="40 8 310 600" role="img" aria-label="Figure in a long pink hooded raincoat and tall dark boots">
+    <defs>
+      <linearGradient id="overlapping-layout-coat">
+        <stop stop-color="#f9d9cc"/><stop offset="1" stop-color="#e8b09f"/>
+      </linearGradient>
+    </defs>
+    <g id="overlapping-layout-leg">
+      <path fill="#7a4634" d="M150 460h34v60h-34z"/>
+      <path fill="#2f0c25" d="M144 506h44v76q0 18-14 18h-46q-2-20 16-26z"/>
+    </g>
+    <use href="#overlapping-layout-leg" transform="matrix(-1 0 0 1 400 0)"/>
+    <g fill="url(#overlapping-layout-coat)" stroke="#c98672" stroke-width="1.5" stroke-linejoin="round">
+      <path stroke="none" d="M160 158C140 170 122 176 114 190L84 468C130 494 190 470 230 484 270 496 310 486 336 456L286 190C278 176 260 170 240 158z"/>
+      <path fill="#c98672" stroke="none" opacity=".4" d="M286 190 336 456C322 478 296 490 266 489 250 400 262 300 268 230zM112 476Q150 400 152 300 166 400 150 479z"/>
+      <path fill="none" stroke-width="2.5" d="M212 236C216 320 212 400 220 481"/>
+      <path fill="none" stroke="#4b1238" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 46" d="M199 262C203 330 199 400 206 470"/>
+      <g id="overlapping-layout-sleeve">
+        <path d="M126 176C104 184 96 206 90 232L56 318C50 336 56 346 68 354L114 386 134 352 106 324 138 250z"/>
+        <path fill="#dc9f8c" d="M102 382 134 338 146 347 114 392z"/>
+      </g>
+      <use href="#overlapping-layout-sleeve" transform="matrix(-1 0 0 1 400 0)"/>
+      <path d="M120 182C150 160 250 160 280 182 276 222 240 240 200 240 160 240 124 222 120 182z"/>
+      <path d="M200 18C150 18 128 62 132 108 134 138 146 160 164 172Q200 190 236 172C254 160 266 138 268 108 272 62 250 18 200 18z"/>
+      <path fill="#b8705d" stroke="none" d="M200 44C168 44 154 76 157 108 159 138 178 160 200 164 222 160 241 138 243 108 246 76 232 44 200 44z"/>
+    </g>
+    <ellipse cx="200" cy="109" rx="32" ry="41" fill="#7a4634"/>
+    <path fill="#2f0c25" d="M165 110C160 68 180 54 202 55 228 56 240 78 235 110 230 90 218 80 206 79 190 80 172 90 165 110z"/>
+    <path fill="none" stroke="#2f0c25" stroke-width="2.5" stroke-linecap="round" d="M180 109q6 4 12 0M208 109q6 4 12 0M184 176l-4 36M216 176l4 36"/>
+    <path fill="#d8735c" d="M191 131q9-5 18 0-9 8-18 0z"/>
+  </svg>
+
+  <h2 class="overlapping-layout__title">Stay out <span>longer</span></h2>
+
+  <div class="overlapping-layout__card">
+    <h3>Harbour coat</h3>
+    <p>Matte rubber outside, brushed cotton inside, and a hood that stays up in wind.</p>
+    <p>Shell pink, £240</p>
+  </div>
+</section>
+<!-- use:end -->
+  <p class="note">Eleven long coats with taped seams, cut wide enough to wear over everything else you own.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03:12 at the ferry ticket desk</title>
+<style id="scene">
+:root{--bg:#cfe3d8;--band:#f4f9f2;--ink:#10312c;--run:#117a5f;--bad:#b92c14;--act:#ffb01a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{overflow-x:hidden}
+.pic{display:block;width:100%;height:100vh;height:100svh;font-family:"Avenir Next","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide{--dx:0px;--dy:-380px;--fall:-130px}
+.tall{--dx:-266px;--dy:0px;--fall:-169px;display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.red{fill:var(--bad)}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.band{stroke:var(--band)}
+.lens{stroke:var(--act);stroke-dasharray:.1 99.9;stroke-dashoffset:-69}
+.chev{stroke:var(--ink)}
+.arrow{stroke:var(--act)}
+.want{fill:none;stroke:var(--ink)}
+.on{fill:var(--run)}
+.gap{fill:none;stroke:var(--bad)}
+.eq{stroke:var(--ink)}
+.slash{stroke:var(--bad)}
+.new{fill:var(--act);stroke:var(--ink);transform-box:fill-box;transform-origin:center;transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.45)) scale(.7)}
+.off{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+.lens,.new,.wreck,.off,.miss{animation:14s linear -8s infinite}
+.lens{animation-name:look}
+.new{animation-name:start}
+.wreck{animation-name:drop}
+.miss{animation-name:miss}
+.off{animation-name:full}
+}
+@keyframes look{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes start{
+0%,12%{transform:none;opacity:1;fill:#117a5f;stroke:#117a5f}
+12.01%,57%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0;fill:#ffb01a;stroke:#10312c}
+60%{transform:translate(calc(var(--dx)*.86),calc(var(--dy)*.86)) scale(.7);opacity:1;fill:#ffb01a;stroke:#10312c}
+77%{transform:scale(.7);opacity:1;fill:#ffb01a;stroke:#10312c}
+82%{transform:none;opacity:1;fill:#ffb01a;stroke:#10312c}
+85%,100%{transform:none;opacity:1;fill:#117a5f;stroke:#117a5f}
+}
+@keyframes drop{
+0%,9%{transform:none;opacity:1}
+11.5%{transform:none;opacity:0}
+12%{transform:translateY(var(--fall));opacity:0}
+12.01%{transform:translateY(var(--fall));opacity:1;animation-timing-function:ease-in}
+18%,100%{transform:none;opacity:1}
+}
+@keyframes miss{0%,12%{opacity:0}12.01%,84%{opacity:1}84.01%,100%{opacity:0}}
+@keyframes full{0%,12%{opacity:1}12.01%,84%{opacity:0}84.01%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="loopW" pathLength="100" d="M300 190H980A190 190 0 0 1 980 570H300A190 190 0 0 1 300 190Z"/>
+<path id="loopT" pathLength="100" d="M62 330V205A60 60 0 0 1 122 145H268A60 60 0 0 1 328 205V565A60 60 0 0 1 268 625H122A60 60 0 0 1 62 565Z"/>
+<g id="broken" fill="#b92c14">
+<path transform="translate(-5 2) rotate(-16)" d="M0-28L-6-8 6 6-2 28A28 28 0 0 1 0-28Z"/>
+<path transform="translate(7 0) rotate(14)" d="M6-27L0-8 12 6 4 27A28 28 0 0 0 6-27Z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A loop keeps comparing five wanted ticket apps with the four that are running, and sends a new one into the gap left by the one that crashed.">
+<text class="b" x="300" y="72" font-size="34">Wanted</text>
+<text x="300" y="112" font-size="21">5 ticket apps, set once by the operators, now asleep</text>
+
+<use href="#loopW" class="ln band" stroke-width="100"/>
+<use href="#loopW" class="ln lens" stroke-width="88"/>
+<path class="ln chev" stroke-width="6" d="M1154 372l16 16 16-16M94 388l16-16 16 16"/>
+
+<path class="ln arrow" stroke-width="12" d="M790 254V504M768 484l22 22 22-22"/>
+
+<g class="want" stroke-width="6">
+<circle cx="340" cy="190" r="26"/><circle cx="490" cy="190" r="26"/><circle cx="640" cy="190" r="26"/><circle cx="790" cy="190" r="26"/><circle cx="940" cy="190" r="26"/>
+</g>
+<g class="on">
+<circle cx="340" cy="570" r="29"/><circle cx="490" cy="570" r="29"/><circle cx="640" cy="570" r="29"/><circle cx="940" cy="570" r="29"/>
+</g>
+<circle class="gap" cx="790" cy="570" r="26" stroke-width="4" stroke-dasharray="8 8.3"/>
+
+<text x="182" y="371" font-size="20">looks again</text>
+<text x="182" y="403" font-size="20">every 10 s</text>
+
+<g class="b m" font-size="170">
+<text x="390" y="428">5</text>
+<text class="red miss" x="650" y="428">4</text>
+<text class="off" x="650" y="428">5</text>
+</g>
+<path class="ln eq" stroke-width="14" d="M486 350H554M486 386H554"/>
+<path class="ln slash miss" stroke-width="14" d="M542 314L498 422"/>
+<g class="m" font-size="22"><text x="390" y="470">wanted</text><text x="650" y="470">running</text></g>
+
+<text class="b" x="834" y="366" font-size="50">start 1</text>
+<text x="836" y="426" font-size="21">no one is woken</text>
+
+<g transform="translate(790 700)"><g class="wreck"><use href="#broken"/></g></g>
+<circle class="new" cx="790" cy="570" r="27" stroke-width="4"/>
+<text class="red b" x="840" y="708" font-size="23">crashed at 03:12</text>
+
+<text class="b" x="300" y="682" font-size="34">Running</text>
+<text x="300" y="722" font-size="21">what is really there right now</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A loop keeps comparing five wanted ticket apps with the four that are running, and sends a new one into the gap left by the one that crashed.">
+<text class="b" x="33" y="46" font-size="23">Wanted</text>
+<text x="33" y="73" font-size="14">5 ticket apps, set once by</text>
+<text x="33" y="95" font-size="14">operators, now asleep</text>
+<g class="e"><text class="b" x="357" y="46" font-size="23">Running</text>
+<text x="357" y="73" font-size="14">what is really</text>
+<text x="357" y="95" font-size="14">there now</text></g>
+
+<use href="#loopT" class="ln band" stroke-width="58"/>
+<use href="#loopT" class="ln lens" stroke-width="52"/>
+<path class="ln chev" stroke-width="4" d="M190 135l10 10-10 10M200 615l-10 10 10 10"/>
+
+<path class="ln arrow" stroke-width="8" d="M102 543H286M274 530l13 13-13 13"/>
+
+<g class="want" stroke-width="4.5">
+<circle cx="62" cy="215" r="17"/><circle cx="62" cy="297" r="17"/><circle cx="62" cy="379" r="17"/><circle cx="62" cy="461" r="17"/><circle cx="62" cy="543" r="17"/>
+</g>
+<g class="on">
+<circle cx="328" cy="215" r="19"/><circle cx="328" cy="297" r="19"/><circle cx="328" cy="379" r="19"/><circle cx="328" cy="461" r="19"/>
+</g>
+<circle class="gap" cx="328" cy="543" r="17" stroke-width="3" stroke-dasharray="6 5.87"/>
+
+<text class="m" x="195" y="212" font-size="15">looks again every 10 s</text>
+
+<g class="b m" font-size="122">
+<text x="134" y="372">5</text>
+<text class="red miss" x="256" y="372">4</text>
+<text class="off" x="256" y="372">5</text>
+</g>
+<path class="ln eq" stroke-width="8" d="M179 319H211M179 339H211"/>
+<path class="ln slash miss" stroke-width="8" d="M205 299L185 359"/>
+<g class="m" font-size="16"><text x="134" y="402">wanted</text><text x="256" y="402">running</text></g>
+
+<text class="b m" x="195" y="512" font-size="34">start 1</text>
+<text class="m" x="195" y="581" font-size="15">no one is woken</text>
+
+<g transform="translate(328 712)"><g class="wreck"><use href="#broken" transform="scale(.72)"/></g></g>
+<circle class="new" cx="328" cy="543" r="17.5" stroke-width="3"/>
+<text class="red b e" x="288" y="718" font-size="18">crashed at 03:12</text>
+</svg>
+</body>
+</html>

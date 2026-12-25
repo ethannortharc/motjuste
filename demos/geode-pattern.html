@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slowknight: one chess game, six nodes</title>
+<style id="scene">
+:root{--page:#0f2d2a;--sea:#1a4740;--land:#2a6458;--ivory:#f3ecd8;--ice:#9fdccd;--ink:#0b211e;--coral:#ff6f4e;--amber:#ffc53d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;overflow:hidden;background:var(--page);font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+svg{display:block;overflow:visible;width:min(96vh,60vw);height:min(96vh,60vw)}
+path,line,use{stroke-linejoin:round}
+.sea{fill:var(--sea)}
+.land{fill:var(--land);stroke:var(--land);stroke-width:3}
+.grid{fill:none;stroke:var(--ice);opacity:.13}
+.door{fill:none;stroke:var(--ivory);stroke-width:28}
+.gate{fill:var(--sea);stroke:var(--ivory);stroke-width:3}
+.arc{fill:var(--ink);font-size:15px;font-weight:600;text-anchor:middle;letter-spacing:.3px}
+.mesh{fill:none;stroke:var(--ice);stroke-width:1.5;opacity:.38}
+.lead{fill:none;stroke:var(--ivory);stroke-width:2.2}
+.few{stroke:var(--ivory);stroke-width:1.4;stroke-dasharray:3 4;opacity:.75}
+.dots{stroke:var(--ivory);stroke-width:8;stroke-linecap:round}
+.pin{fill:var(--ivory);stroke-width:4}
+.city{fill:var(--ivory);font-size:15px;font-weight:600;paint-order:stroke;stroke:var(--sea);stroke-width:4px;stroke-linejoin:round}
+.end{text-anchor:end}
+.k{fill:var(--coral)}.r{fill:var(--amber)}
+.k,.r{stroke:var(--ink);stroke-width:.9}
+/* resting state: the knight has moved, copies are under way */
+.k{transform:translate(14px,-28px)}
+.c{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:11 200;stroke-dashoffset:-48;opacity:0}
+.rep.A{opacity:1}
+.A{stroke:var(--coral);--s:0s}
+.B{stroke:var(--amber);--s:-5s}
+.pa{transform:translate(-448px,60px)}
+.pb{transform:translate(448px,60px)}
+.who{transform:translate(0,76px);text-anchor:middle;fill:var(--ivory);font-size:15px}
+.n{font-size:27px;font-weight:700}
+.pa .n{fill:var(--coral)}.pb .n{fill:var(--amber)}
+.m{display:none}
+@media (max-aspect-ratio:1/1){
+svg{width:min(100vw,57vh);height:min(100vw,57vh)}
+.w{display:none}.m{display:inline}
+.city,.arc,.who{font-size:21px}
+.arc{letter-spacing:0}
+.n{font-size:34px}
+.pa{transform:translate(-233px,-470px)}
+.pb{transform:translate(205px,470px)}
+.pa .who{transform:translate(88px,-62px);text-anchor:start}
+.pb .who{transform:translate(-88px,-62px);text-anchor:end}
+}
+@media (prefers-reduced-motion:no-preference){
+.c{opacity:1;animation:10s linear infinite;animation-delay:calc(var(--s) - 22s)}
+.go{animation-name:go}.rep{animation-name:rep}.back{animation-name:back}
+.k,.r{animation:k 20s infinite;animation-delay:calc(var(--k) - 22s)}
+.r{animation-name:r;animation-delay:calc(var(--r) - 22s)}
+}
+@keyframes go{0%{stroke-dashoffset:20}10%,100%{stroke-dashoffset:-106}}
+@keyframes rep{0%,11%{stroke-dashoffset:20}27%,100%{stroke-dashoffset:-106}}
+@keyframes back{0%,28%{stroke-dashoffset:-106}40%,100%{stroke-dashoffset:20}}
+@keyframes k{0%,52%,100%{transform:translate(0,0)}1.3%,50.7%{transform:translate(0,-28px)}2%,50%{transform:translate(14px,-28px)}}
+@keyframes r{0%,52%,100%{transform:translate(0,0)}2%,50%{transform:translate(0,28px)}}
+</style>
+</head>
+<body>
+<svg viewBox="-334 -334 668 668" role="img" aria-label="A world map seen from the North Pole with six identical nodes, each holding the same chess board. Inés in Santiago plays through São Paulo, Kavi in Port Louis plays through Joburg, and every move is copied to all six nodes.">
+<defs>
+<pattern id="ck" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#86ab9c" d="M14 0h14v14H14zM0 14h14v14H0z"/></pattern>
+<g id="bd"><path fill="#f3ecd8" d="M-28-28h56v56h-56z"/><path fill="url(#ck)" d="M-28-28h56v56h-56z"/></g>
+<g id="st">
+<path fill="#9fdccd" stroke="#0b211e" stroke-width="6" d="M-18-48L20-47 44-28 49 8 36 40 6 50-30 44-48 18-46-22z"/>
+<path fill="#d9f5ec" d="M-28-28L-18-48 28-28zM28-28L44-28 49 8zM28 28L36 40 6 50zM-28 28L-48 18-46-22z"/>
+<path fill="#5fae9f" d="M-28 28L-30 44-48 18zM28 28L49 8 36 40zM28-28L20-47 44-28z"/>
+<use href="#bd"/>
+</g>
+<path id="kn" d="M3.5 12.5H11.5C12 7 10.5 2.5 6 2.2L5.4 1 4.6 2.8 1.8 7 3.2 8.6 6.6 7C6.6 9 3.8 10 3.5 12.5z"/>
+<path id="rk" d="M3 12.5V11L4.5 9.5V5.5L3 4.5V1.5H5V3H6V1.5H8V3H9V1.5H11V4.5L9.5 5.5V9.5L11 11V12.5z"/>
+<g id="sp">
+<path pathLength="100" d="M-163 157L-90-56"/><path pathLength="100" d="M-163 157L-16 101"/><path pathLength="100" d="M-163 157L109 205"/><path pathLength="100" d="M-163 157L173-43"/><path pathLength="100" d="M-163 157L120-217"/>
+</g>
+<g id="jo">
+<path pathLength="100" d="M109 205L-90-56"/><path pathLength="100" d="M109 205L-16 101"/><path pathLength="100" d="M109 205L-163 157"/><path pathLength="100" d="M109 205L173-43"/><path pathLength="100" d="M109 205L120-217"/>
+</g>
+<path id="a" pathLength="100" d="M-381 80H-233L-163 157"/>
+<path id="b" pathLength="100" d="M381 80H255L185 120 109 205"/>
+<path id="a2" pathLength="100" d="M-233-403V80L-163 157"/>
+<path id="b2" pathLength="100" d="M205 403V140L185 120 109 205"/>
+<path id="t1" d="M-311 0A311 311 0 0 1 311 0"/>
+<path id="t2" d="M-323 0A323 323 0 0 0 323 0"/>
+</defs>
+
+<circle class="sea" r="304"/>
+<path class="land" d="M-10-49L-27-58-53-46-94-57-126-46-147-21-155 14-161 28-149 16-138 5-139-17-121-13-122 2-128 20-107 27-93 30-80 41-66 46-54 26-59 12-69 10-60-4-44 4-37 15-15 7-29-21-20-35zM-42 43L-15 37-5 15-23 8-35 26zM-155 41L-140 74-134 108-109 156-130 160-151 168-201 146-233 119-267 108-273 78-243 74-203 74-188 30-172 37zM-11 107L18 104 40 111 63 100 106 114 121 98 118 146 135 161 126 195 109 223 77 236 44 209 28 178 15 169-24 168-44 145-26 121zM154 134L163 163 149 154zM-17 105L-15 93-6 84 9 65 5 60 16 34 31 31 32 12 25-6 23-28 0-44-7-50 16-58 30-72 25-54 48-54 70-63 85-69 87-54 100-63 124-55 149-51 155-41 173-43 162-23 147-13 136 2 160 37 136 42 120 51 118 68 109 109 65 101 62 86 50 94 40 98 20 88 29 100 13 91-4 106zM-7 80L-6 64 1 76zM89-77L71-84 54-77 72-78zM169-15L185-50 179-80 176-50zM150-76L169-79 168-58zM135-122L100-173 129-148zM154-134L124-159 104-205 139-215 170-183 181-163 223-109 205-91zM30-248L61-265 23-261z"/>
+<g class="grid"><circle r="60"/><circle r="120"/><circle r="180"/><circle r="240"/></g>
+
+<g class="mesh"><use href="#sp"/><use href="#jo"/><path d="M-90-56L-16 101 173-43zL120-217-16 101M173-43L120-217"/></g>
+<path class="few" d="M-52-128L-90-56M-90 18V-56M-199 46L-163 157M163 29L173-43M155-134L120-217M22-253L120-217"/>
+<path class="dots" d="M-52-128h.01M-90 18h.01M-199 46h.01M163 29h.01M155-134h.01M22-253h.01"/>
+
+<circle class="door" r="318"/>
+<text class="arc"><textPath href="#t1" startOffset="50%">one address, the nearest node answers</textPath></text>
+<text class="arc"><textPath href="#t2" startOffset="50%">every node holds the same board</textPath></text>
+
+<use href="#sp" class="c rep A"/><use href="#jo" class="c rep B"/>
+<g class="w">
+<use href="#a" class="lead"/><use href="#b" class="lead"/>
+<circle class="gate" cx="-308" cy="80" r="8"/><circle class="gate" cx="308" cy="80" r="8"/>
+<use href="#a" class="c go A"/><use href="#a" class="c back B"/><use href="#b" class="c go B"/><use href="#b" class="c back A"/>
+</g>
+<g class="m">
+<use href="#a2" class="lead"/><use href="#b2" class="lead"/>
+<circle class="gate" cx="-233" cy="-216" r="9"/><circle class="gate" cx="205" cy="243" r="9"/>
+<use href="#a2" class="c go A"/><use href="#a2" class="c back B"/><use href="#b2" class="c go B"/><use href="#b2" class="c back A"/>
+</g>
+<circle class="pin A" cx="-233" cy="80" r="7"/><circle class="pin B" cx="185" cy="120" r="7"/>
+
+<g style="--k:2.7s;--r:7.7s">
+<g transform="translate(-90 -56)"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<g transform="translate(-16 101)"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<g transform="translate(173 -43)"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<g transform="translate(120 -217)"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<g transform="translate(-163 157)" style="--k:1s"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<g transform="translate(109 205)" style="--r:6s"><use href="#st"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+</g>
+
+<g class="city">
+<text class="end" x="-146" y="-50">Oregon</text>
+<text x="42" y="88">Lisbon</text>
+<text x="166" y="-101">Singapore</text>
+<text class="end" x="62" y="-222">Sydney</text>
+<text x="-114" y="205">São Paulo</text>
+<text class="end" x="54" y="230">Joburg</text>
+</g>
+
+<g class="pa" style="--k:0s;--r:9s">
+<g transform="scale(2.4)"><path stroke="#ff6f4e" stroke-width="3" d="M-28-28h56v56h-56z"/><use href="#bd"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<text class="who"><tspan class="n" x="0" dy="1em">Inés</tspan><tspan x="0" dy="1.4em">Santiago</tspan><tspan x="0" dy="1.35em">via São Paulo</tspan></text>
+</g>
+<g class="pb" style="--k:4s;--r:5s">
+<g transform="scale(2.4)"><path stroke="#ffc53d" stroke-width="3" d="M-28-28h56v56h-56z"/><use href="#bd"/><use class="k" href="#kn" x="-28" y="14"/><use class="r" href="#rk" y="-28"/></g>
+<text class="who"><tspan class="n" x="0" dy="1em">Kavi</tspan><tspan x="0" dy="1.4em">Port Louis</tspan><tspan x="0" dy="1.35em">via Joburg</tspan></text>
+</g>
+</svg>
+</body>
+</html>

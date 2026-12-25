@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltwing</title>
+<style id="core">
+.shape-morphing {
+  /* two outlines on a 200 x 180 grid: same commands, same number of points, same order */
+  --from: path("M190 90 C176 72 156 60 130 54 C122 44 108 34 88 30 C92 42 90 52 84 60 C70 66 60 76 46 82 C36 74 26 56 8 44 C18 64 24 78 24 90 C24 102 18 116 8 136 C26 124 36 106 46 98 C60 106 72 116 86 121 C86 130 84 138 78 146 C94 144 108 136 118 125 C150 124 176 108 190 90 Z");
+  --to: path("M192 84 C180 82 170 62 140 74 C138 40 104 14 62 6 C88 30 98 52 96 80 C84 84 70 90 58 92 C40 92 22 86 6 78 C16 88 28 96 34 100 C28 106 16 116 6 124 C26 122 46 116 62 108 C74 108 86 110 96 108 C98 126 86 150 66 166 C102 158 130 138 138 104 C160 106 176 90 192 84 Z");
+  /* the anchor points of each outline, in the same order */
+  --from-points: 190px 90px, 130px 54px, 88px 30px, 84px 60px, 46px 82px, 8px 44px, 24px 90px, 8px 136px, 46px 98px, 86px 121px, 78px 146px, 118px 125px;
+  --to-points: 192px 84px, 140px 74px, 62px 6px, 96px 80px, 58px 92px, 6px 78px, 34px 100px, 6px 124px, 62px 108px, 96px 108px, 66px 166px, 138px 104px;
+  --from-eye: 155px 77px;  /* a detail that travels with the outline */
+  --to-eye: 163px 76px;
+  --color: #ff6b5b;        /* fill */
+  --eye: #0c1639;          /* eye */
+  --point: #0c1639;        /* anchor dots */
+  --dot: 5px;              /* dot size on screen; 0px hides them */
+  --size: 1;               /* scale: 1 = 200 x 180 px */
+  --time: 5s;              /* one way, from first to last */
+  --ease: cubic-bezier(.65, 0, .35, 1);
+  --at: .4;                /* starting position, 0 = first, 1 = last */
+  --play: running;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(200px * var(--size));
+  height: calc(180px * var(--size));
+}
+/* one frozen step: set --at from 0 to 1 */
+.shape-morphing--still { --play: paused; --ease: linear; }
+
+.shape-morphing::before,
+.shape-morphing::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: scale(var(--size));
+  transform-origin: 0 0;
+  animation: shape-morphing-outline var(--time) var(--ease) calc(var(--time) * var(--at) * -1) infinite alternate var(--play);
+}
+.shape-morphing::before {
+  width: 200px;
+  height: 180px;
+  background: radial-gradient(circle closest-side, var(--eye) 88%, transparent) no-repeat var(--from-eye) / 10px 10px var(--color);
+  clip-path: var(--from);
+}
+.shape-morphing::after {
+  width: calc(var(--dot) / var(--size));
+  height: calc(var(--dot) / var(--size));
+  margin: calc(var(--dot) / -2);
+  border-radius: 50%;
+  color: var(--point);
+  box-shadow: var(--from-points);
+  animation-name: shape-morphing-points;
+}
+@keyframes shape-morphing-outline {
+  from { clip-path: var(--from); background-position: var(--from-eye); }
+  to { clip-path: var(--to); background-position: var(--to-eye); }
+}
+@keyframes shape-morphing-points {
+  from { box-shadow: var(--from-points); }
+  to { box-shadow: var(--to-points); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shape-morphing { --play: paused; --at: .5; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+html { background: #0c1639; }
+body {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-x: clip;
+  color: #e6ebff;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+/* every frozen step is placed from its own --at, along one rising curve */
+.stage {
+  --w: 1280px;
+  --x0: 40px; --run: 1020px;
+  --y0: 590px; --rise: 306px; --bend: 144px;
+  position: relative;
+  left: 50%;
+  width: var(--w);
+  height: 800px;
+  margin-left: calc(var(--w) / -2);
+}
+.stage .shape-morphing { --point: #fff; --size: .9; position: absolute; }
+.stage .shape-morphing--still {
+  left: calc(var(--x0) + var(--run) * var(--at));
+  top: calc(var(--y0) - var(--rise) * var(--at) - var(--bend) * var(--at) * var(--at));
+}
+.stage .shape-morphing:not(.shape-morphing--still) {
+  --size: 1.6; --dot: 8px;
+  left: 880px;
+  top: 441px;
+}
+.pool {
+  position: absolute;
+  left: 860px;
+  top: 405px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: #1b2d68;
+}
+.trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #b9c6ff;
+  stroke-width: 1.25;
+}
+.trace .tall { display: none; }
+.copy { position: absolute; left: 56px; top: 44px; width: 600px; }
+h1 { font-size: 124px; line-height: 1; font-weight: 700; letter-spacing: -.045em; margin-left: -6px; }
+.copy p { max-width: 390px; margin-top: 20px; font-size: 22px; line-height: 1.4; }
+.copy p + p { margin-top: 14px; font-size: 17px; color: #a9b7ee; }
+
+@media (min-width: 1600px) and (min-height: 1000px) { .stage { transform: scale(1.25); } }
+@media (min-width: 1000px) and (max-width: 1279px) { .stage { transform: scale(.78); } }
+@media (max-width: 999px) {
+  .stage {
+    --w: 390px;
+    --x0: 16px; --run: 246px;
+    --y0: 702px; --rise: 418px; --bend: 83px;
+  }
+  .stage .shape-morphing { --size: .56; --dot: 4px; }
+  .stage .shape-morphing:not(.shape-morphing--still) { --size: .8; --dot: 5px; left: 208px; top: 618px; }
+  .pool { left: 198px; top: 600px; width: 180px; height: 180px; }
+  .trace { stroke-width: 1; }
+  .trace .wide { display: none; }
+  .trace .tall { display: inline; }
+  .copy { left: 24px; top: 24px; width: 300px; }
+  h1 { font-size: 62px; margin-left: -3px; }
+  .copy p { max-width: 226px; margin-top: 10px; font-size: 16px; line-height: 1.35; }
+  .copy p + p { max-width: 190px; margin-top: 8px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <svg class="trace" aria-hidden="true">
+    <path class="wide" d="M211 671q510.9-155.7 1021.8-455.4M119.2 617q498.3-163.8 996.6-471.6M110.2 721.4q504.6-144 1009.2-432"/>
+    <path class="tall" d="M122.4 752.4q123.6-210.7 247.1-504.4M65.3 718.8q115.7-215.7 231.4-514.4M59.7 783.8q119.7-203.4 239.3-489.8"/>
+  </svg>
+  <div class="pool"></div>
+
+  <!-- use:start -->
+  <div class="shape-morphing shape-morphing--still" style="--at:0"></div>
+  <div class="shape-morphing" role="img" aria-label="A coral fish becoming a bird and back again"></div>
+  <div class="shape-morphing shape-morphing--still" style="--at:1"></div>
+  <!-- use:end -->
+
+  <div class="shape-morphing shape-morphing--still" style="--at:.16667"></div>
+  <div class="shape-morphing shape-morphing--still" style="--at:.33333"></div>
+  <div class="shape-morphing shape-morphing--still" style="--at:.5"></div>
+  <div class="shape-morphing shape-morphing--still" style="--at:.66667"></div>
+  <div class="shape-morphing shape-morphing--still" style="--at:.83333"></div>
+
+  <header class="copy">
+    <h1>Saltwing</h1>
+    <p>A short film about a herring who stops believing in the surface.</p>
+    <p>Old Pier House, nightly at nine</p>
+  </header>
+</main>
+</body>
+</html>

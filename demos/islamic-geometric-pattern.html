@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Unfinished Wall at Qasr Nilufar</title>
+<style id="core">
+.islamic-geometric-pattern{
+  --ground:#0c4457;      /* deep glaze behind everything */
+  --kite:#1fb0ab;        /* turquoise star points */
+  --spindle:#117a88;     /* long tile between stars */
+  --star:#f0a41f;        /* saffron star hearts */
+  --white:#fdf6e6;       /* white glaze: straps and rosettes */
+  --ink:#0b2932;         /* joint line beside each strap */
+  --strap:14px;          /* strap with its joints, 8 to 14px */
+  --strap-face:9.5px;    /* strap without its joints */
+  display:block;
+}
+.islamic-geometric-pattern__ground{fill:var(--ground)}
+.islamic-geometric-pattern__kite{fill:var(--kite)}
+.islamic-geometric-pattern__spindle{fill:var(--spindle)}
+.islamic-geometric-pattern__star{fill:var(--star)}
+.islamic-geometric-pattern__heart{fill:var(--white)}
+/* each strap is drawn twice: a dark joint, then a white face */
+.islamic-geometric-pattern__joint,
+.islamic-geometric-pattern__face{fill:none;stroke-linejoin:miter}
+.islamic-geometric-pattern__joint{stroke:var(--ink);stroke-width:var(--strap)}
+.islamic-geometric-pattern__face{stroke:var(--white);stroke-width:var(--strap-face);stroke-linecap:square}
+</style>
+<style id="scene">
+body{margin:0;background:#e8dac0}
+.wall{display:block;overflow:hidden}
+.draft{fill:none;stroke:#63452f;stroke-width:1.5}
+.draft .far{stroke-width:1;opacity:.55}
+.draft .star{stroke:#b04a22;stroke-width:2.6}
+.draft .prick{fill:#63452f;stroke:none}
+.faint{opacity:.5}
+.laid{fill:#fff;stroke:#fff;stroke-width:14px}
+.shade{fill:#4a2f18;stroke:#4a2f18;stroke-width:14px;opacity:.5;filter:blur(7px)}
+.loose{filter:drop-shadow(-2px 3px 2px rgba(74,47,24,.5))}
+.light{mix-blend-mode:soft-light}
+</style>
+</head>
+<body>
+<svg class="wall" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="A tiled wall of woven ten-point stars, unfinished on the left where the compass drawing shows on bare plaster">
+<defs>
+  <filter id="mottle" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".009 .013" numOctaves="6" seed="8"/>
+    <feColorMatrix values="0 0 0 0 .48 0 0 0 0 .33 0 0 0 0 .18 1.9 0 0 0 -.72"/>
+  </filter>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="90" x2="640">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/>
+  </linearGradient>
+  <linearGradient id="sun" x2="1" y2="1">
+    <stop stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#04161c" stop-opacity=".6"/>
+  </linearGradient>
+  <path id="ten" d="M144.62 0-44.69 137.54-117-85.01 117-85.01 44.69 137.54-144.62 0 44.69-137.54 117 85.01-117 85.01-44.69-137.54Z"/>
+  <!-- edge of the finished tiling: it follows whole stars, so no tile is cut -->
+  <g id="edge">
+    <path d="M1300-20H432V400L666 570V910H1300Z"/>
+    <use href="#ten" x="432" y="60"/><use href="#ten" x="432" y="400"/><use href="#ten" x="666" y="570"/><use href="#ten" x="666" y="910"/>
+    <use href="#igp-spindle" x="432" y="230"/><use href="#igp-spindle" x="666" y="740"/>
+  </g>
+  <mask id="done" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800">
+    <rect width="1280" height="800" fill="url(#fade)"/><use href="#edge" class="laid"/>
+  </mask>
+  <g id="axes"><path d="M-172 0H172"/><path d="M-172 0H172" transform="rotate(18)"/></g>
+  <g id="draft" class="draft">
+    <circle class="far" r="289.24"/>
+    <g class="far"><use href="#axes"/><use href="#axes" transform="rotate(36)"/><use href="#axes" transform="rotate(72)"/><use href="#axes" transform="rotate(108)"/><use href="#axes" transform="rotate(144)"/></g>
+    <circle r="144.62"/><circle r="89.38"/><circle r="47"/>
+    <use href="#ten" class="star"/><circle class="prick" r="4"/>
+  </g>
+</defs>
+
+<rect width="1280" height="800" fill="#e8dac0"/>
+<rect width="1280" height="800" filter="url(#mottle)" opacity=".6"/>
+<g class="faint"><use href="#draft" x="-36" y="60"/><use href="#draft" x="-36" y="400"/><use href="#draft" x="-36" y="740"/></g>
+<use href="#draft" x="198" y="230"/><use href="#draft" x="198" y="570"/><use href="#draft" x="432" y="740"/>
+<use href="#edge" class="shade" transform="translate(-6 8)"/>
+
+<g mask="url(#done)">
+<!-- use:start -->
+<svg class="islamic-geometric-pattern" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <!-- p: five-point star, k: kite, s: one strap, o: the places where that strap passes over -->
+    <path id="igp-p" d="M89.38 0-72.31 52.54 27.62-85.01 27.62 85.01-72.31-52.54Z"/>
+    <path id="igp-k" d="M144.62 0 99.93 32.47 89.38 0 99.93-32.47Z"/>
+    <path id="igp-s" d="M144.62 0 72.31 52.54 27.62 38.02 27.62 85.01-44.69 137.54"/>
+    <path id="igp-o" d="M154.3-7.1 134.9 7.1M82 45.5 72.31 52.54 51.4 45.7M9.7 98-9.7 112.1"/>
+    <path id="igp-spindle" d="M34.14 0 44.69 32.47 0 64.94-44.69 32.47-34.14 0-44.69-32.47 0-64.94 44.69-32.47Z"/>
+    <!-- ten turns of each part -->
+    <g id="igp-k2"><use href="#igp-k"/><use href="#igp-k" transform="rotate(36)"/></g>
+    <g id="igp-s2"><use href="#igp-s"/><use href="#igp-s" transform="rotate(36)"/></g>
+    <g id="igp-o2"><use href="#igp-o"/><use href="#igp-o" transform="rotate(36)"/></g>
+    <g id="igp-k10"><use href="#igp-k2"/><use href="#igp-k2" transform="rotate(72)"/><use href="#igp-k2" transform="rotate(144)"/><use href="#igp-k2" transform="rotate(216)"/><use href="#igp-k2" transform="rotate(288)"/></g>
+    <g id="igp-s10"><use href="#igp-s2"/><use href="#igp-s2" transform="rotate(72)"/><use href="#igp-s2" transform="rotate(144)"/><use href="#igp-s2" transform="rotate(216)"/><use href="#igp-s2" transform="rotate(288)"/></g>
+    <g id="igp-o10"><use href="#igp-o2"/><use href="#igp-o2" transform="rotate(72)"/><use href="#igp-o2" transform="rotate(144)"/><use href="#igp-o2" transform="rotate(216)"/><use href="#igp-o2" transform="rotate(288)"/></g>
+    <g id="igp-p2"><use href="#igp-p"/><use href="#igp-p" transform="rotate(36)"/></g>
+    <g id="igp-star">
+      <use href="#igp-p2" class="islamic-geometric-pattern__star"/>
+      <use href="#igp-p2" class="islamic-geometric-pattern__heart" transform="scale(.42)"/>
+      <circle r="7" class="islamic-geometric-pattern__spindle"/>
+    </g>
+    <!-- one woven star -->
+    <g id="igp-unit">
+      <use href="#igp-k10" class="islamic-geometric-pattern__kite"/>
+      <use href="#igp-star"/>
+      <use href="#igp-s10" class="islamic-geometric-pattern__joint"/><use href="#igp-s10" class="islamic-geometric-pattern__face"/>
+      <use href="#igp-o10" class="islamic-geometric-pattern__joint"/><use href="#igp-o10" class="islamic-geometric-pattern__face"/>
+    </g>
+    <!-- the gap between four stars -->
+    <g id="igp-half">
+      <use href="#igp-p" class="islamic-geometric-pattern__star" transform="translate(89.38 47) rotate(-90) scale(.41)"/>
+      <use href="#igp-p" class="islamic-geometric-pattern__star" transform="translate(89.38 -47) rotate(90) scale(.41)"/>
+      <use href="#igp-k" x="-55.24" class="islamic-geometric-pattern__kite"/>
+      <use href="#igp-k" x="-55.24" class="islamic-geometric-pattern__joint"/><use href="#igp-k" x="-55.24" class="islamic-geometric-pattern__face"/>
+    </g>
+    <g id="igp-gap"><use href="#igp-spindle" class="islamic-geometric-pattern__spindle"/><use href="#igp-half"/><use href="#igp-half" transform="rotate(180)"/></g>
+    <!-- the repeat: move or scale it with patternTransform -->
+    <pattern id="igp" width="468" height="340" patternUnits="userSpaceOnUse" patternTransform="translate(432 60)">
+      <rect class="islamic-geometric-pattern__ground" width="468" height="340"/>
+      <use href="#igp-gap" y="170"/><use href="#igp-gap" x="468" y="170"/><use href="#igp-gap" x="234"/><use href="#igp-gap" x="234" y="340"/>
+      <use href="#igp-unit"/><use href="#igp-unit" x="468"/><use href="#igp-unit" y="340"/><use href="#igp-unit" x="468" y="340"/><use href="#igp-unit" x="234" y="170"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#igp)"/>
+</svg>
+<!-- use:end -->
+</g>
+
+<!-- first tiles set on the drawing, straps still to come -->
+<g class="islamic-geometric-pattern loose">
+  <use href="#igp-k10" class="islamic-geometric-pattern__kite" x="432" y="740"/>
+  <use href="#igp-star" x="432" y="740"/>
+  <use href="#igp-star" x="198" y="570"/>
+</g>
+<rect width="1280" height="800" filter="url(#mottle)" opacity=".16"/>
+<rect class="light" width="1280" height="800" fill="url(#sun)"/>
+</svg>
+</body>
+</html>

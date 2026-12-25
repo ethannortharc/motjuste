@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnwick Baths: a week in the water</title>
+<style id="core">
+.heat-map-and-heatmap-style {
+  /* the colour scale, low to high: cells and legend both read from it */
+  --ramp: linear-gradient(90deg, #dceff5, #aedde4 20%, #5fbfc7 40%, #1e8ea5 60%, #2a559f 80%, #221960);
+  --cols: 18;      /* values per row */
+  --cell: 44px;    /* row height */
+  --gap: 3px;      /* space between cells */
+  --round: 3px;    /* cell corners */
+  --label: 46px;   /* width of the row labels */
+  --ink: #1d1753;  /* text and outlines */
+  container-type: inline-size;
+  margin: 0;
+  color: var(--ink);
+  font: 500 13px/1.25 system-ui, sans-serif;
+}
+.heat-map-and-heatmap-style__grid {
+  display: grid;
+  grid-template: auto / var(--label) repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: var(--cell);
+  gap: var(--gap);
+  font-variant-numeric: tabular-nums;
+}
+.heat-map-and-heatmap-style__grid :is(thead, tbody, tr) { display: contents; }
+.heat-map-and-heatmap-style__grid :is(th, td) { padding: 0; font-weight: inherit; }
+.heat-map-and-heatmap-style__grid th { align-self: center; }
+.heat-map-and-heatmap-style__grid tbody th { text-align: start; }
+
+/* A cell is a 1% wide window onto the ramp, slid along to its value --v (0-100) */
+.heat-map-and-heatmap-style__grid tbody td {
+  position: relative;
+  border-radius: var(--round);
+  background: var(--ramp) calc(var(--v) * 1%) 0 / 10000% 100%;
+  counter-reset: v var(--v);
+  forced-color-adjust: none;
+}
+
+/* Tooltip: on hover for every cell, always open where data-tip is set */
+.heat-map-and-heatmap-style__grid tbody td:is(:hover, [data-tip]) {
+  z-index: 1;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+.heat-map-and-heatmap-style__grid tbody td:hover { z-index: 2; }
+.heat-map-and-heatmap-style__grid td:is(:hover, [data-tip])::after {
+  content: attr(data-tip) counter(v) "%";
+  position: absolute; bottom: calc(100% + 11px); left: 50%; translate: -50%;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(29 23 83 / .16), 0 8px 22px rgb(29 23 83 / .28);
+  font-weight: 650; white-space: pre; pointer-events: none;
+}
+.heat-map-and-heatmap-style__grid:has(tbody td:hover) td[data-tip]:not(:hover)::after { display: none; }
+
+.heat-map-and-heatmap-style__key {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 0;
+  max-width: 440px;
+  margin: 22px 0 0 calc(var(--label) + var(--gap));
+}
+.heat-map-and-heatmap-style__key::before {
+  content: ""; grid-column: 1 / -1; height: 14px;
+  border-radius: var(--round); background: var(--ramp);
+  forced-color-adjust: none;
+}
+.heat-map-and-heatmap-style__key :nth-child(2) { text-align: center; }
+.heat-map-and-heatmap-style__key :nth-child(3) { text-align: end; }
+
+/* Narrow: swap the axes, so columns become rows */
+@container (max-width: 600px) {
+  .heat-map-and-heatmap-style__grid, .heat-map-and-heatmap-style__key { --label: 26px; --cell: 24px; }
+  .heat-map-and-heatmap-style__grid {
+    grid-template: auto repeat(var(--cols), var(--cell)) / var(--label);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+  .heat-map-and-heatmap-style__grid thead th { text-align: start; }
+  .heat-map-and-heatmap-style__grid tbody th { text-align: center; }
+  .heat-map-and-heatmap-style__grid td[data-tip]::after {
+    inset: 50% calc(100% + 9px) auto auto; translate: 0 -50%; padding: 4px 9px;
+  }
+  .heat-map-and-heatmap-style__key { margin-top: 14px; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbfdfd; color: #1d1753; }
+body, .heat-map-and-heatmap-style { font-family: "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+main {
+  display: grid; align-content: space-between; gap: 26px;
+  min-height: 100vh; min-height: 100svh;
+  max-width: 1720px; margin: auto;
+  padding: 34px clamp(24px, 4.4vw, 84px) 32px;
+}
+main > * { min-width: 0; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; }
+h1 {
+  margin: 0;
+  font-size: clamp(31px, 4.6vw, 76px); font-weight: 600;
+  line-height: 1.03; letter-spacing: -.025em;
+}
+h1 span { display: block; color: #1a7d93; }
+p { margin: 0; font-size: 16px; line-height: 1.45; }
+header p { max-width: 21em; padding-bottom: 6px; }
+header b { display: block; font-weight: 650; }
+.note { font-size: 13px; color: #4d4a78; }
+.heat-map-and-heatmap-style { --cell: clamp(30px, 8vh, 98px); font-size: 14px; }
+@media (min-width: 900px) {
+  .heat-map-and-heatmap-style, .note { grid-area: 2 / 1; }
+  .note { place-self: end; max-width: 300px; text-align: end; }
+}
+@media (max-width: 680px) {
+  main { gap: 14px; padding: 20px 16px 16px; }
+  header { display: block; }
+  header p { max-width: none; padding: 8px 0 0; font-size: 14px; line-height: 1.4; }
+  .heat-map-and-heatmap-style { font-size: 13px; }
+  .note { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Packed before work, <span>quiet by ten.</span></h1>
+<p><b>Tarnwick Baths, main hall</b>How busy the water gets, hour by hour. Saturday afternoon is the big exception.</p>
+</header>
+<!-- use:start -->
+<figure class="heat-map-and-heatmap-style">
+<table class="heat-map-and-heatmap-style__grid" aria-label="How full the pool is, by weekday and hour, in percent">
+<thead>
+<tr><td><th>05<th>06<th>07<th>08<th>09<th>10<th>11<th>12<th>13<th>14<th>15<th>16<th>17<th>18<th>19<th>20<th>21<th>22
+<tbody>
+<tr><th>Mon<td style=--v:22><td style=--v:78><td style=--v:94><td style=--v:71><td style=--v:33><td style=--v:16><td style=--v:12><td style=--v:30><td style=--v:24><td style=--v:10><td style=--v:14><td style=--v:31><td style=--v:44><td style=--v:52><td style=--v:47><td style=--v:29><td style=--v:13><td style=--v:4>
+<tr><th>Tue<td style=--v:26><td style=--v:84><td style=--v:98><td style=--v:76><td style=--v:36><td style=--v:14><td style=--v:10><td style=--v:34><td style=--v:27><td style=--v:9><td style=--v:12><td style=--v:36><td style=--v:49><td style=--v:61><td style=--v:55><td style=--v:33><td style=--v:15><td style=--v:5>
+<tr><th>Wed<td style=--v:24><td style=--v:81><td style=--v:95><td style=--v:69><td style=--v:31><td style=--v:18><td style=--v:15><td style=--v:29><td style=--v:22><td style=--v:12><td style=--v:19><td style=--v:42><td style=--v:46><td style=--v:48><td style=--v:41><td style=--v:27><td style=--v:12><td style=--v:3>
+<tr><th>Thu<td style=--v:27><td style=--v:86><td style=--v:96><td style=--v:74><td style=--v:38><td style=--v:15><td style=--v:9><td style=--v:33><td style=--v:25><td style=--v:8><td style=--v:13><td style=--v:34><td style=--v:51><td style=--v:63><td style=--v:58><td style=--v:35><td style=--v:17><td style=--v:6>
+<tr><th>Fri<td style=--v:19><td style=--v:72><td style=--v:88><td style=--v:62><td style=--v:28><td style=--v:13><td style=--v:11><td style=--v:26><td style=--v:21><td style=--v:14><td style=--v:22><td style=--v:38><td style=--v:40><td style=--v:34><td style=--v:26><td style=--v:16><td style=--v:8><td style=--v:2>
+<tr><th>Sat<td style=--v:2><td style=--v:8><td style=--v:17><td style=--v:29><td style=--v:43><td style=--v:56><td style=--v:62><td style=--v:71><td style=--v:85><td style=--v:96><td style=--v:99 data-tip="Saturday 15:00 · "><td style=--v:88><td style=--v:67><td style=--v:41><td style=--v:24><td style=--v:13><td style=--v:7><td style=--v:3>
+<tr><th>Sun<td style=--v:1><td style=--v:5><td style=--v:12><td style=--v:24><td style=--v:39><td style=--v:51><td style=--v:58><td style=--v:54><td style=--v:49><td style=--v:52><td style=--v:46><td style=--v:37><td style=--v:28><td style=--v:19><td style=--v:12><td style=--v:8><td style=--v:4><td style=--v:1>
+</table>
+<div class="heat-map-and-heatmap-style__key"><span>Empty</span><span>Half full</span><span>Packed</span></div>
+</figure>
+<!-- use:end -->
+<p class="note">Averaged over twelve autumn weeks. Packed means 160 swimmers in the water.</p>
+</main>
+</body>
+</html>

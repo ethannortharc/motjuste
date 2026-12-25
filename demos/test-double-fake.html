@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The lending desk and its shoebox catalogue</title>
+<style id="scene">
+:root{--ink:#14303a;--wall:#dfe9eb;--floor:#c9d7db;--red:#c4371f;--sun:#f5b91d;--t:14s;--d:-7.3s;
+font-size:max(11px,min(1.25vw,2vh))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font-family:"Avenir Next","Segoe UI","Gill Sans",Ubuntu,sans-serif}
+main{min-height:100vh;display:grid;place-items:center;overflow:hidden;
+background:linear-gradient(var(--wall) calc(50% + 16.25rem),var(--floor) 0)}
+.stage{position:relative;width:80rem;height:50rem}
+.stage>*{position:absolute}
+
+/* the test */
+.sheet{--r:3.75rem;left:3rem;top:7.5rem;width:23.75rem;height:32.5rem;background:var(--ink);color:#eef5f5;border-radius:.25rem}
+h1{font-size:1.5rem;font-weight:700;height:5.4rem;line-height:5.6rem;padding:0 1.6rem}
+ol{list-style:none;position:relative}
+ol::before{content:"";position:absolute;inset:0 0 auto;height:var(--r);background:#2b5562;box-shadow:inset .4rem 0 var(--sun);
+transform:translateY(500%);animation:step var(--t) ease-in-out var(--d) infinite}
+li{position:relative;height:var(--r);display:flex;align-items:center;justify-content:space-between;padding:0 1.6rem;
+font:1.375rem ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+li b,.chip{display:grid;place-items:center;width:2.125rem;height:2.125rem;border-radius:50%;background:var(--red);color:#fff;
+font:700 1.25rem "Avenir Next","Segoe UI",Ubuntu,sans-serif}
+li i{font:1.125rem "Avenir Next","Segoe UI",Ubuntu,sans-serif;color:#b9d0d6}
+
+/* wires and sockets */
+.wires{left:26.75rem;top:34.4rem;width:10.1rem;height:2.8rem;border:solid var(--ink);border-width:.19rem 0;border-bottom-color:var(--red);z-index:3}
+.wires>*{position:absolute}
+.call{--x:9.6rem;--y:0rem;left:-.56rem;top:-.66rem;width:1.125rem;height:1.125rem;border-radius:50%;background:var(--ink);opacity:0;
+animation:call 2s ease-in-out var(--d) infinite}
+.chip{--x:-9.6rem;--y:0rem;left:8.6rem;top:1.47rem;transform:translate(calc(var(--x)/2),calc(var(--y)/2))}
+.two{opacity:0;animation:two var(--t) ease-in-out var(--d) infinite}
+.one{animation:one var(--t) ease-in-out var(--d) infinite}
+.wires span{left:2.6rem;font-size:1.125rem;line-height:1.4rem}
+.wires .up{top:-2.35rem}
+.wires .dn{top:4rem;color:#9f2a15}
+.ghost{left:26.75rem;top:10.3rem;width:16rem;height:2.8rem;border:dashed #8ea6af;border-width:.19rem 0}
+.off{left:27.6rem;top:8.2rem;font-size:1.125rem;line-height:1.5rem;color:#456069;white-space:nowrap}
+.sock{width:1.7rem;height:5.2rem;background:var(--ink);border-radius:.3rem 0 0 .3rem;display:flex;flex-direction:column;
+align-items:center;justify-content:space-around;z-index:2}
+.sock::before,.sock::after{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--wall)}
+.sock.a{left:36.7rem;top:33.2rem}
+.sock.b{left:47.8rem;top:9.1rem;background:#7f98a2}
+
+/* the real thing, idle */
+.cab{left:49.4rem;top:3.5rem;width:28.1rem;background:#bccdd4;border-radius:.25rem .25rem 0 0}
+.cab div{height:6.9rem;padding:1.5rem 1.6rem 0;color:#2f4a54}
+.cab h2{font-size:1.75rem;line-height:2.1rem;font-weight:700}
+.cab p{font-size:1.125rem;line-height:1.5rem}
+.cab svg{display:block;width:100%}
+
+/* the working stand-in */
+.box{left:37.5rem;top:13.75rem;width:30rem;z-index:1;overflow:visible}
+.box text{fill:var(--ink);font-size:20px}
+.box .ttl{font-size:28px;font-weight:700}
+.box .book{font-size:27px;font-weight:700}
+.box .who{fill:#fff;font-weight:700}
+.box .num{font-size:84px;font-weight:700;fill:var(--sun);text-anchor:middle}
+.box .stamp{font-size:25px;font-weight:700;fill:#8a1d0c}
+.card{transform-box:fill-box;transform-origin:center}
+.m{transform:translateY(-110px) rotate(-5deg);animation:moths var(--t) ease-in-out var(--d) infinite}
+.s{animation:salt var(--t) ease-in-out var(--d) infinite}
+.t{animation:tides var(--t) ease-in-out var(--d) infinite}
+.n0,.n2{opacity:0}
+.n0{animation:n0 var(--t) step-end var(--d) infinite}
+.n1{animation:n1 var(--t) step-end var(--d) infinite}
+.n2{animation:n2 var(--t) step-end var(--d) infinite}
+
+@keyframes step{0%,13%{transform:translateY(0)}14.3%,27.5%{transform:translateY(100%)}28.6%,42%{transform:translateY(200%)}
+42.9%,56%{transform:translateY(300%)}57.1%,70.5%{transform:translateY(400%)}71.4%,85%{transform:translateY(500%)}
+85.7%,99%{transform:translateY(600%)}100%{transform:translateY(0)}}
+@keyframes call{0%{transform:none;opacity:0}6%{opacity:1}42%{opacity:1}46%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes two{0%,49.4%{transform:none;opacity:0}50%{transform:none;opacity:1}56%{opacity:1}56.8%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes one{0%,78%{transform:none;opacity:0}78.6%{transform:none;opacity:1}84.6%{opacity:1}85.4%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes moths{0%,6.4%{transform:translateY(-110px) rotate(0deg);opacity:0}7.2%{transform:translateY(-110px) rotate(0deg);opacity:1}
+9.7%,63.5%{transform:translateY(0) rotate(0deg);opacity:1}67%,92%{transform:translateY(-110px) rotate(-5deg);opacity:1}
+94%,100%{transform:translateY(-110px) rotate(-5deg);opacity:0}}
+@keyframes salt{0%,20.7%{transform:translateY(-110px);opacity:0}21.5%{transform:translateY(-110px);opacity:1}
+24%,92%{transform:none;opacity:1}94%{transform:none;opacity:0}95%,100%{transform:translateY(-110px);opacity:0}}
+@keyframes tides{0%,35%{transform:translateY(-110px);opacity:0}35.8%{transform:translateY(-110px);opacity:1}
+38.3%,92%{transform:none;opacity:1}94%{transform:none;opacity:0}95%,100%{transform:translateY(-110px);opacity:0}}
+@keyframes n0{0%{opacity:1}9%{opacity:0}93%,100%{opacity:1}}
+@keyframes n1{0%{opacity:0}9%{opacity:1}37.8%{opacity:0}65%{opacity:1}93%,100%{opacity:0}}
+@keyframes n2{0%{opacity:0}37.8%{opacity:1}65%,100%{opacity:0}}
+
+@media (max-width:899px){
+:root{font-size:min(4.1vw,max(16px,2vh))}
+.stage{width:24.375rem}
+.sheet{--r:2.25rem;left:1rem;top:1rem;width:22.375rem;height:19.4rem}
+h1{font-size:1.125rem;height:3.05rem;line-height:3.2rem;padding:0 1.1rem}
+li{font-size:1rem;padding:0 1.1rem}
+li b,.chip{width:1.5rem;height:1.5rem;font-size:.95rem}
+li i{font-size:.95rem}
+.wires{left:1.06rem;top:20.4rem;width:1.63rem;height:20.5rem;border-width:0 .19rem;border-color:var(--ink) var(--red)}
+.call{--x:0rem;--y:20rem;left:-.6rem;top:-.5rem;width:1rem;height:1rem}
+.chip{--x:0rem;--y:-19.6rem;left:.6rem;top:19.2rem}
+.wires span{display:none}
+.ghost{left:19.5rem;top:20.4rem;width:1.63rem;height:1.4rem;border-width:0 .19rem}
+.off{left:auto;right:5.6rem;top:20.75rem;font-size:.95rem}
+.sock{width:3.25rem;height:1.3rem;flex-direction:row;border-radius:.3rem .3rem 0 0}
+.sock.a{left:.31rem;top:40.7rem}
+.sock.b{left:18.7rem;top:22.7rem}
+.cab{left:10.7rem;top:23.7rem;width:12.7rem}
+.cab div{height:5.1rem;padding:.7rem .8rem 0}
+.cab h2{font-size:1.2rem;line-height:1.5rem}
+.cab p{font-size:.95rem;line-height:1.2rem}
+.box{left:3.1rem;top:27.5rem;width:20.25rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+
+<section class="sheet">
+<h1>Test: return a book</h1>
+<ol>
+<li>lend("Moths", Ines)</li>
+<li>lend("Salt", Omar)</li>
+<li>lend("Tides", Ines)</li>
+<li>loansOf(Ines) <b>2</b></li>
+<li>giveBack("Moths")</li>
+<li>loansOf(Ines) <b>1</b></li>
+<li>end of test <i>box emptied</i></li>
+</ol>
+</section>
+
+<div class="ghost"></div>
+<p class="off">unplugged for tests</p>
+<div class="sock b"></div>
+<section class="cab">
+<div><h2>Real catalogue</h2><p>4 million cards, disks, a network</p></div>
+<svg viewBox="0 0 450 540" aria-hidden="true">
+<defs><pattern id="dr" width="90" height="54" patternUnits="userSpaceOnUse">
+<rect x="4" y="3" width="82" height="48" rx="2" fill="#cddbe0" stroke="#a5bac3" stroke-width="1.5"/>
+<path d="M27 14h36v12H27z" fill="#e3ecee" stroke="#a5bac3"/>
+<circle cx="45" cy="38" r="4.5" fill="#94acb6"/>
+</pattern></defs>
+<rect width="450" height="540" fill="url(#dr)"/>
+</svg>
+</section>
+
+<div class="wires">
+<span class="up">calls</span><span class="dn">answers</span>
+<div class="call"></div>
+<div class="chip two">2</div>
+<div class="chip one">1</div>
+</div>
+<div class="sock a"></div>
+
+<svg class="box" viewBox="0 0 480 526" role="img" aria-label="An open shoebox holding loan cards. It counts the cards for Ines each time it is asked.">
+<defs><g id="c">
+<path d="M0 0h128v214H0z" fill="#fff" stroke="#14303a" stroke-width="2"/>
+<path d="M14 62h100M14 84h100M14 106h100M14 128h100" stroke="#b4c8cf" stroke-width="2"/>
+</g></defs>
+<path d="M6 516h474v10H6z" fill="#14303a" opacity=".22"/>
+<path d="M30 262H450L470 300H10z" fill="#a87506"/>
+<g transform="translate(40 150)"><g class="card m">
+<path d="M0 1v-22q0-6 6-6h62q6 0 6 6v22z" fill="#c4371f"/><use href="#c"/>
+<text class="who" x="16" y="-7">Ines</text><text class="book" x="14" y="40">Moths</text></g></g>
+<g transform="translate(176 158)"><g class="card s">
+<path d="M0 1v-22q0-6 6-6h68q6 0 6 6v22z" fill="#2a647f"/><use href="#c"/>
+<text class="who" x="13" y="-7">Omar</text><text class="book" x="14" y="40">Salt</text></g></g>
+<g transform="translate(312 150)"><g class="card t">
+<path d="M0 1v-22q0-6 6-6h62q6 0 6 6v22z" fill="#c4371f"/><use href="#c"/>
+<text class="who" x="16" y="-7">Ines</text><text class="book" x="14" y="40">Tides</text></g></g>
+<path d="M10 300h460v206H10z" fill="#f5b91d"/>
+<path d="M0 494h480v26H0z" fill="#d6980c"/>
+<text class="ttl" x="34" y="350">Shoebox catalogue</text>
+<text x="34" y="382">a list in memory, no disk</text>
+<g transform="rotate(-4 110 440)">
+<path d="M36 416h152v46H36z" fill="none" stroke="#8a1d0c" stroke-width="3"/>
+<text class="stamp" x="112" y="448" text-anchor="middle">Tests only</text></g>
+<rect x="342" y="322" width="106" height="112" rx="5" fill="#14303a"/>
+<text class="num n0" x="395" y="408">0</text>
+<text class="num n1" x="395" y="408">1</text>
+<text class="num n2" x="395" y="408">2</text>
+<text x="395" y="466" text-anchor="middle">cards for Ines</text>
+</svg>
+
+</div>
+</main>
+</body>
+</html>

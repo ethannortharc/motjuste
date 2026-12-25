@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hollin Tarn, cover proof</title>
+<style id="core">
+.duotone {
+  --duotone-shadow: #1a1259;   /* colour of the darkest areas */
+  --duotone-light: #ff7a5e;    /* colour of the lightest areas */
+  --duotone-contrast: 1.35;    /* higher = fewer midtones, clearer forms */
+  --duotone-exposure: 1.06;    /* below 1 favours shadow, above 1 favours light */
+
+  position: relative;
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;          /* keeps the blending inside this box */
+  background: var(--duotone-shadow);
+  forced-color-adjust: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* 1. Drop every original hue. Works on an img, video or inline svg. */
+.duotone__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(var(--duotone-exposure)) contrast(var(--duotone-contrast));
+}
+
+.duotone::before,
+.duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2. White becomes the light colour. */
+.duotone::before {
+  background: var(--duotone-light);
+  mix-blend-mode: multiply;
+}
+
+/* 3. Black becomes the shadow colour. */
+.duotone::after {
+  background: var(--duotone-shadow);
+  mix-blend-mode: lighten;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.board {
+  --indigo: #1a1259;
+  --coral: #ff7a5e;
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background: #f1eff8;
+  color: var(--indigo);
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+.board .duotone { position: absolute; left: 384px; top: 0; width: 896px; height: 800px; }
+.intro {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 384px;
+  height: 560px;
+  padding: 26px 32px 32px;
+  display: flex;
+  flex-direction: column;
+}
+.intro h1 { margin: 0 0 auto -4px; font-size: 78px; line-height: .92; font-weight: 700; letter-spacing: -.035em; }
+.intro p { margin: 0 0 10px; font-size: 16px; line-height: 1.3; font-weight: 500; }
+.intro svg { display: block; width: 320px; height: 286px; }
+.inks { position: absolute; left: 0; bottom: 0; display: flex; margin: 0; }
+.inks div {
+  box-sizing: border-box;
+  width: 192px;
+  height: 240px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--indigo);
+  color: var(--coral);
+}
+.inks div + div { background: var(--coral); color: var(--indigo); }
+.inks dt { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.inks dd { margin: 4px 0 0; font-size: 17px; line-height: 1.2; font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="board">
+<!-- use:start -->
+<figure class="duotone">
+  <svg class="duotone__image" viewBox="0 0 896 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A paddler crosses a mountain lake framed by pines">
+    <defs color-interpolation-filters="sRGB">
+      <linearGradient id="duotone-sky" x2="0" y2="1"><stop stop-color="#1c67b0"/><stop offset=".5" stop-color="#5fa5d8"/><stop offset="1" stop-color="#e6f4f9"/></linearGradient>
+      <linearGradient id="duotone-haze" x2="0" y2="1"><stop stop-color="#e4f1f8" stop-opacity="0"/><stop offset="1" stop-color="#e4f1f8" stop-opacity=".8"/></linearGradient>
+      <linearGradient id="duotone-hill" x2="0" y2="1"><stop stop-color="#6aa646"/><stop offset=".55" stop-color="#2f6d33"/><stop offset="1" stop-color="#153d24"/></linearGradient>
+      <linearGradient id="duotone-lake" x2="0" y2="1"><stop stop-color="#d3e9f0"/><stop offset=".5" stop-color="#83c6d3"/><stop offset="1" stop-color="#1d6f86"/></linearGradient>
+      <linearGradient id="duotone-bough"><stop stop-color="#245a30"/><stop offset=".6" stop-color="#0e2b1a"/></linearGradient>
+      <filter id="duotone-cloud" x="0" y="0" width="1" height="1">
+        <feTurbulence type="fractalNoise" baseFrequency=".004 .012" numOctaves="4" seed="8"/>
+        <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3.4 0 0 0 -1.7"/>
+      </filter>
+      <filter id="duotone-rock" filterUnits="userSpaceOnUse" x="-60" y="40" width="1016" height="490">
+        <feTurbulence type="fractalNoise" baseFrequency=".018 .028" numOctaves="4" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feDiffuseLighting in="n" surfaceScale="16" diffuseConstant="1.25" lighting-color="#fff"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+        <feComposite in="d" operator="arithmetic" k1=".9" k2=".18"/>
+      </filter>
+      <filter id="duotone-wood" filterUnits="userSpaceOnUse" x="-60" y="300" width="1016" height="560">
+        <feTurbulence type="fractalNoise" baseFrequency=".14 .012" numOctaves="2" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" in2="" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="duotone-needle">
+        <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="6" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="duotone-ripple" filterUnits="userSpaceOnUse" x="-60" y="505" width="1016" height="310">
+        <feTurbulence type="fractalNoise" baseFrequency=".008 .11" numOctaves="3" seed="2" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <path id="duotone-pine" fill="url(#duotone-bough)" d="M50 0 58 40 54 40 68 85 60 84 78 135 66 133 86 190 72 187 93 245 76 241 98 305 80 300 100 360 56 350V400H44V350L0 360 20 300 2 305 24 241 7 245 28 187 14 190 34 133 22 135 40 84 32 85 46 40 42 40Z"/>
+    </defs>
+    <g id="duotone-scene">
+      <path fill="url(#duotone-sky)" d="M0 0H896V510H0Z"/>
+      <path filter="url(#duotone-cloud)" opacity=".42" d="M0 0H896V420H0Z"/>
+      <g id="duotone-range">
+        <g filter="url(#duotone-rock)">
+          <path fill="#8fadca" d="M-60 530V320L30 270 110 310 330 235 420 290 700 215 790 260 880 225 960 270V530Z"/>
+          <path fill="#6d7688" d="M-60 530V400L60 330 150 270 215 205 270 250 330 300 400 235 470 180 545 100 600 150 650 215 720 250 800 330 960 400V530Z"/>
+          <path fill="#333b4e" d="M545 100 600 150 650 215 720 250 800 330 960 400V530H600L570 430 600 340 550 260 565 180ZM215 205 270 250 330 300 360 330 330 420 280 530H240L255 400 215 320 228 260Z"/>
+          <path fill="#a8c2e2" d="M545 100 565 180 552 260 585 300 592 225 625 280 632 225 680 270 650 215 600 150ZM215 205 228 260 245 300 258 262 290 300 270 250Z"/>
+          <path fill="#fff" d="M545 100 470 180 400 235 360 270 395 285 420 262 432 330 465 270 480 360 510 280 530 340 552 260 565 180ZM215 205 150 270 105 300 140 305 160 285 170 340 195 285 212 330 228 260Z"/>
+        </g>
+        <path fill="url(#duotone-haze)" d="M-60 320H956V520H-60Z"/>
+        <g filter="url(#duotone-wood)" fill="url(#duotone-hill)">
+          <path d="M-60 530V395C60 380 160 420 260 452S420 486 500 494V530Z"/>
+          <path d="M960 530V360C860 380 800 425 700 452S540 484 440 494V530Z"/>
+        </g>
+      </g>
+      <path fill="url(#duotone-lake)" d="M0 505H896V800H0Z"/>
+      <g filter="url(#duotone-ripple)">
+        <use href="#duotone-range" transform="matrix(1 0 0 -.62 0 818)" opacity=".72"/>
+        <use href="#duotone-boat" transform="matrix(1 0 0 -.7 0 1129)" opacity=".55"/>
+        <path stroke="#fff" stroke-width="3" opacity=".7" stroke-dasharray="70 26 18 44 120 60" d="M150 540H800M260 574H700M200 612H860M420 660H820M180 700H640M330 738H720"/>
+      </g>
+      <g id="duotone-boat" fill="none" stroke-linecap="round">
+        <path fill="#24407a" d="M338 650Q334 606 354 598 376 602 378 650Z"/>
+        <circle cx="357" cy="587" r="10" fill="#8a5a3c"/>
+        <path fill="#ffcf3f" d="M342 584Q357 562 372 584Z"/>
+        <path stroke="#1b3160" stroke-width="7" d="M358 612 396 608M362 627 402 632"/>
+        <path stroke="#5a3a22" stroke-width="4" d="M392 588 416 668"/>
+        <path stroke="#5a3a22" stroke-width="10" d="M415 666 421 684"/>
+        <path fill="#c62d20" d="M262 634Q276 662 306 664H414Q444 662 458 632 436 646 412 647H308Q284 646 262 634Z"/>
+        <path stroke="#ffe9cf" stroke-width="3" d="M262 634Q284 646 308 647H412Q436 646 458 632"/>
+      </g>
+      <g filter="url(#duotone-needle)">
+        <use href="#duotone-pine" transform="translate(165 470) scale(.9 .85)"/>
+        <use href="#duotone-pine" transform="translate(-80 300) scale(1.5 1.3)"/>
+        <use href="#duotone-pine" transform="translate(5 170) scale(1.9 1.62)"/>
+        <use href="#duotone-pine" transform="translate(715 540) scale(.8 .66)"/>
+        <use href="#duotone-pine" transform="translate(770 330) scale(1.5 1.2)"/>
+      </g>
+      <path filter="url(#duotone-wood)" fill="#1c4a22" d="M-60 860V725C80 700 200 742 330 772S600 806 690 782 860 735 960 722V860Z"/>
+      <g fill="none" stroke="#ffd84a" stroke-linecap="round">
+        <path stroke-width="7" stroke-dasharray="0 23 0 41 0 17" d="M8 752C100 738 190 764 300 788"/>
+        <path stroke-width="5" stroke-dasharray="0 31 0 14 0 47" d="M4 778C90 764 160 780 240 792M730 788C790 768 840 760 890 754"/>
+      </g>
+    </g>
+  </svg>
+</figure>
+<!-- use:end -->
+  <section class="intro">
+    <h1>Hollin<br>Tarn</h1>
+    <p>Frame 31, as shot</p>
+    <svg viewBox="0 0 896 800" role="img" aria-label="The same lake in its natural colours"><use href="#duotone-scene"/></svg>
+  </section>
+  <dl class="inks">
+    <div><dt>Shadows</dt><dd>#1a1259</dd></div>
+    <div><dt>Highlights</dt><dd>#ff7a5e</dd></div>
+  </dl>
+</main>
+</body>
+</html>

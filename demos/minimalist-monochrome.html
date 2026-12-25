@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt &amp; Margin, No. 27</title>
+<style id="core">
+.minimalist-monochrome {
+  --ink: #000;            /* text, rules, inverted fill */
+  --paper: #fff;          /* ground, inverted text */
+  --rule: 10px;           /* heavy rule between sections */
+  --line: 2px;            /* thin rule between cells */
+  --pad: clamp(20px, 2.5cqi, 32px);  /* side margin, shared by every row */
+  --title: 15.4cqi;       /* masthead size, relative to own width */
+  --display: Didot, "Bodoni MT", "Times New Roman", Times, serif;
+  --text: Georgia, "Times New Roman", serif;
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+  font: 17px/1.45 var(--text);
+}
+.minimalist-monochrome, .minimalist-monochrome * {
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+.minimalist-monochrome :is(h1, h2, h3, p) { margin: 0; font-weight: 400; }
+.minimalist-monochrome :is(h1, h2, h3) { font-family: var(--display); text-wrap: balance; }
+.minimalist-monochrome a { color: inherit; text-decoration: none; }
+
+.minimalist-monochrome__bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-inline: var(--pad);
+  border-bottom: var(--line) solid var(--ink);
+}
+.minimalist-monochrome__bar nav { display: flex; margin-right: -12px; }
+.minimalist-monochrome__bar a { padding: 14px 12px; }
+.minimalist-monochrome__title {
+  padding: 0 var(--pad) .15em;
+  font-size: var(--title); line-height: .9; letter-spacing: -.04em;
+}
+.minimalist-monochrome__lead {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+  gap: 16px 48px;
+  padding: 22px var(--pad) 26px;
+  border-top: var(--rule) solid var(--ink);
+}
+.minimalist-monochrome__lead h2 {
+  max-width: 16em;
+  font-size: clamp(29px, 4.2cqi, 54px); line-height: 1.05; letter-spacing: -.02em;
+}
+.minimalist-monochrome a.minimalist-monochrome__button {
+  padding: 11px 22px;
+  border: var(--line) solid var(--ink);
+  background: var(--ink); color: var(--paper);
+  white-space: nowrap;
+}
+.minimalist-monochrome__cells {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--rule) solid var(--ink);
+}
+.minimalist-monochrome__cell { padding: 20px var(--pad) 28px; }
+.minimalist-monochrome__cell + .minimalist-monochrome__cell { border-left: var(--line) solid var(--ink); }
+.minimalist-monochrome__cell h3 {
+  margin: 14px 0 12px;
+  font-size: clamp(31px, 3.5cqi, 46px); line-height: 1; letter-spacing: -.02em;
+}
+.minimalist-monochrome__label { display: flex; justify-content: space-between; font-size: 15px; }
+
+/* The tap state: ink and paper swap in a single frame */
+.minimalist-monochrome a:is(:hover, :focus-visible, :active),
+.minimalist-monochrome__cells:not(:hover, :has(:focus-visible)) .minimalist-monochrome__cell--on {
+  background: var(--ink); color: var(--paper);
+}
+.minimalist-monochrome a.minimalist-monochrome__button:is(:hover, :focus-visible, :active) {
+  background: var(--paper); color: var(--ink);
+}
+.minimalist-monochrome a:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+
+@container (max-width: 720px) {
+  .minimalist-monochrome__title { font-size: calc(var(--title) * 1.75); }
+  .minimalist-monochrome__cells { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .minimalist-monochrome__cell + .minimalist-monochrome__cell { border-left: 0; border-top: var(--line) solid var(--ink); }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #fff; }
+.minimalist-monochrome { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.minimalist-monochrome__cells { flex: 1; position: relative; }
+.minimalist-monochrome__cell { padding-bottom: 76px; } /* clear lane for the pointer */
+
+/* A pointer that visits each cell; its tip sits on the centre of a cell-sized box */
+.minimalist-monochrome__cells::after {
+  --dx: 100%; --dy: 0%;
+  content: ""; position: absolute; top: 0; left: 0;
+  width: calc(100% / 3); height: 100%;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 20'%3E%3Cpath d='M1 2v14.5l3.7-3.4 2.5 5.7 2.7-1.2-2.5-5.5h5z' fill='white' stroke='black'/%3E%3C/svg%3E") calc(50% + 16px) calc(100% - 18px) / 32px 46px no-repeat;
+  translate: var(--dx) var(--dy);
+}
+.minimalist-monochrome__cells:is(:hover, :has(:focus-visible))::after { display: none; }
+
+@container (max-width: 720px) {
+  .minimalist-monochrome__cell { padding: 16px 84px 18px var(--pad); }
+  .minimalist-monochrome__cell h3 { margin: 8px 0; }
+  .minimalist-monochrome__cell p { font-size: 16px; line-height: 1.35; }
+  .minimalist-monochrome__cells::after {
+    --dx: 0%; --dy: 100%;
+    width: 100%; height: calc(100% / 3);
+    background-position: calc(100% - 26px) calc(50% + 23px);
+  }
+}
+
+/* Cells flip at the exact moment the tip crosses their edge */
+@media (prefers-reduced-motion: no-preference) {
+  .minimalist-monochrome__cells::after { animation: visit 12s ease-in-out -1s infinite; }
+  .minimalist-monochrome__cells:not(:hover, :has(:focus-visible)) .minimalist-monochrome__cell {
+    animation: flip 12s step-end -4s infinite;
+  }
+  .minimalist-monochrome__cells:not(:hover, :has(:focus-visible)) .minimalist-monochrome__cell:nth-child(2) {
+    animation-duration: 6s; animation-name: flip-half; animation-delay: -1s;
+  }
+  .minimalist-monochrome__cells:not(:hover, :has(:focus-visible)) .minimalist-monochrome__cell:nth-child(3) {
+    animation-delay: -10s;
+  }
+}
+@keyframes flip {
+  0% { background: var(--ink); color: var(--paper); }
+  25%, 100% { background: var(--paper); color: var(--ink); }
+}
+@keyframes flip-half {
+  0% { background: var(--ink); color: var(--paper); }
+  50%, 100% { background: var(--paper); color: var(--ink); }
+}
+@keyframes visit {
+  0% { translate: calc(var(--dx) * .5) calc(var(--dy) * .5); animation-timing-function: ease-out; }
+  5%, 20%, 55%, 70% { translate: var(--dx) var(--dy); }
+  30%, 45% { translate: calc(var(--dx) * 2) calc(var(--dy) * 2); }
+  80% { translate: 0% 0%; }
+  95% { translate: 0% 0%; animation-timing-function: ease-in; }
+  100% { translate: calc(var(--dx) * .5) calc(var(--dy) * .5); }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="minimalist-monochrome">
+  <header class="minimalist-monochrome__bar">
+    <span>No. 27, Winter</span>
+    <nav aria-label="Sections"><a href="#index">Essays</a><a href="#harbour">Fiction</a><a href="#kept">Poems</a></nav>
+  </header>
+  <h1 class="minimalist-monochrome__title">Salt &amp; Margin</h1>
+  <section class="minimalist-monochrome__lead">
+    <h2>Eleven writers return to the lines they cut.</h2>
+    <a class="minimalist-monochrome__button" href="#index">Order the issue</a>
+  </section>
+  <section class="minimalist-monochrome__cells" aria-label="In this issue">
+    <a class="minimalist-monochrome__cell" id="index" href="#index">
+      <p class="minimalist-monochrome__label"><span>Essay</span><span>p. 14</span></p>
+      <h3>The Drowned Index</h3>
+      <p>Oda Fennimar reads a library catalogue raised from the harbour floor.</p>
+    </a>
+    <a class="minimalist-monochrome__cell minimalist-monochrome__cell--on" id="harbour" href="#harbour">
+      <p class="minimalist-monochrome__label"><span>Fiction</span><span>p. 38</span></p>
+      <h3>Notes for a Quiet Harbour</h3>
+      <p>A pilot boat, a borrowed coat, and nobody answering the radio.</p>
+    </a>
+    <a class="minimalist-monochrome__cell" id="kept" href="#kept">
+      <p class="minimalist-monochrome__label"><span>Poems</span><span>p. 61</span></p>
+      <h3>What the Proofreader Kept</h3>
+      <p>Nine short poems by Tobin Arkwell, made only from deletions.</p>
+    </a>
+  </section>
+</main>
+<!-- use:end -->
+</body>
+</html>

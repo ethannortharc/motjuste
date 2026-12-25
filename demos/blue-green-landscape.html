@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clear River, Folded Peaks</title>
+<style id="core">
+.blue-green-landscape {
+  --silk: #d4b67e;            /* aged silk ground */
+  --silk-stain: #8a5f31;      /* foxing and age stains */
+  --azurite-deep: #0d2f73;    /* crest of the blue folds */
+  --azurite: #1b5fb4;         /* main mineral blue */
+  --malachite-deep: #0f5a4c;  /* crest of the green folds, foliage */
+  --malachite: #2a9a7b;       /* main mineral green */
+  --malachite-pale: #86bb8c;  /* thinned green, lower slopes */
+  --ochre: #b8602a;           /* foot of every fold */
+  --gold: #f0cb68;            /* contour lines */
+  --gold-width: 1.7;          /* contour weight */
+  --ink: #2f2620;             /* roofs, hulls, trunks */
+  --cinnabar: #b5382a;        /* posts and railings */
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: var(--silk);
+}
+.blue-green-landscape__silk { fill: var(--silk); filter: url(#bgl-stain); }
+.blue-green-landscape__weave { fill: url(#bgl-weave); }
+/* pigment folds: dark mineral crest, thinning down to ochre */
+.blue-green-landscape__azurite,
+.blue-green-landscape__malachite {
+  fill: url(#bgl-azurite);
+  stroke: var(--gold);
+  stroke-width: var(--gold-width);
+  stroke-linecap: round;
+}
+.blue-green-landscape__malachite { fill: url(#bgl-malachite); }
+/* brush lines inside a fold, and dotted trees along a crest */
+.blue-green-landscape__brush { fill: none; stroke: var(--azurite-deep); stroke-width: 1.3; stroke-linecap: round; opacity: .5; }
+.blue-green-landscape__moss { fill: none; stroke: var(--malachite-deep); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 8.5; }
+/* depth: far wash, middle range, mist, worn near range */
+.blue-green-landscape__far { fill: url(#bgl-far); }
+.blue-green-landscape__middle { opacity: .74; }
+.blue-green-landscape__mist { fill: url(#bgl-mist); }
+.blue-green-landscape__near { filter: url(#bgl-worn); }
+.blue-green-landscape__wash { fill: var(--malachite); opacity: .2; }
+.blue-green-landscape__ripple { fill: url(#bgl-ripple); }
+/* tiny things */
+.blue-green-landscape__ink { fill: var(--ink); }
+.blue-green-landscape__line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.blue-green-landscape__post { fill: none; stroke: var(--cinnabar); stroke-width: 2.2; }
+.blue-green-landscape__leaf { fill: none; stroke: var(--malachite-deep); stroke-width: 6.5; stroke-linecap: round; }
+.blue-green-landscape__sail { fill: #f7ebcd; stroke: var(--ink); stroke-width: 1; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #453a32, #1d1815 78%); }
+.mount { position: absolute; left: 70px; top: 106px; width: 1140px; height: 588px; background: repeating-linear-gradient(45deg, #e8e4c826 0 1px, #0000 1px 9px), repeating-linear-gradient(-45deg, #e8e4c826 0 1px, #0000 1px 9px), #8fa294; box-shadow: 0 26px 44px #0009, 0 4px 8px #0006; }
+.picture { position: absolute; left: 84px; top: 150px; width: 1112px; height: 500px; outline: 4px solid #efe2bf; }
+.picture > svg { position: absolute; inset: 0; }
+.picture > .extras { background: none; }
+.picture::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 60px #6b431b66; background: linear-gradient(90deg, #2a180a99, #0000 6%, #0000 95%, #2a180a88); }
+.roll { position: absolute; top: 100px; height: 600px; left: 42px; width: 60px; border-radius: 4px; background: linear-gradient(90deg, #1e2a25, #7d9184 26%, #c3cdb9 42%, #73877a 66%, #1d2823); box-shadow: 6px 8px 18px #0008; }
+.roll--end { left: 1186px; width: 44px; }
+.roll::before, .roll::after { content: ""; position: absolute; left: 22%; right: 22%; height: 30px; background: linear-gradient(90deg, #250d08, #8a4027 38%, #b9694a 46%, #2a0f09); }
+.roll::before { bottom: 100%; border-radius: 9px 9px 0 0; }
+.roll::after { top: 100%; border-radius: 0 0 9px 9px; }
+.title { font: 25px "Kaiti SC", STKaiti, KaiTi, "Songti SC", SimSun, serif; fill: #2f2620; text-anchor: middle; }
+.seal { font-size: 15px; fill: #f6e3c0; }
+</style>
+</head>
+<body>
+<div class="board">
+<div class="mount"></div>
+<div class="picture">
+<!-- use:start -->
+<svg class="blue-green-landscape" viewBox="0 0 1112 500" role="img" aria-label="Mineral-coloured mountains above a river, with a boat and a pavilion">
+<defs>
+<linearGradient id="bgl-azurite" x2="0" y2="1"><stop style="stop-color:var(--azurite-deep)"/><stop offset=".3" style="stop-color:var(--azurite)"/><stop offset=".62" style="stop-color:var(--malachite)"/><stop offset="1" style="stop-color:var(--ochre)"/></linearGradient>
+<linearGradient id="bgl-malachite" x2="0" y2="1"><stop style="stop-color:var(--malachite-deep)"/><stop offset=".34" style="stop-color:var(--malachite)"/><stop offset=".66" style="stop-color:var(--malachite-pale)"/><stop offset="1" style="stop-color:var(--ochre)"/></linearGradient>
+<linearGradient id="bgl-far" x2="0" y2="1"><stop style="stop-color:var(--azurite);stop-opacity:.55"/><stop offset=".85" style="stop-color:var(--malachite);stop-opacity:0"/></linearGradient>
+<linearGradient id="bgl-mist" x2="0" y2="1"><stop style="stop-color:var(--silk);stop-opacity:0"/><stop offset=".6" style="stop-color:var(--silk);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--silk);stop-opacity:0"/></linearGradient>
+<pattern id="bgl-weave" width="5" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h5M1 0v4" stroke="#6d4a22" stroke-width=".6" opacity=".2"/></pattern>
+<pattern id="bgl-ripple" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 4q10-5 20 0t20 0M0 11q10 5 20 0t20 0" fill="none" style="stroke:var(--malachite-deep)" stroke-width=".9" opacity=".42"/></pattern>
+<filter id="bgl-stain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="4" seed="8" result="n"/><feFlood style="flood-color:var(--silk-stain)"/><feComposite in2="SourceGraphic" operator="in" result="c"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 0 0 0 -.68" result="a"/><feComposite in="c" in2="a" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter>
+<filter id="bgl-worn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".05 .4" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 0 0 0 2.1"/><feComposite in="SourceGraphic" operator="in"/></filter>
+<g id="bgl-peak">
+<path class="blue-green-landscape__azurite" d="M70 320C84 250 96 210 108 160C114 128 120 96 134 62C140 44 146 22 158 14C170 8 178 30 184 52C192 84 204 104 210 140C218 186 236 250 252 320"/>
+<path class="blue-green-landscape__brush" d="M156 28C150 64 142 92 128 138M160 30C160 62 154 92 150 126M165 32C172 66 178 92 184 134M176 56C184 88 194 116 200 152M138 72C132 100 122 130 116 166"/>
+<path class="blue-green-landscape__azurite" d="M190 320C196 270 204 210 222 176C230 160 246 158 254 178C268 212 282 270 296 320"/>
+<path class="blue-green-landscape__malachite" d="M20 320C34 270 44 220 62 188C72 168 88 160 98 178C112 204 122 260 134 320"/>
+<path class="blue-green-landscape__brush" d="M78 182C70 206 62 226 56 252M84 182C88 206 92 224 96 250M238 176C230 200 222 222 218 248M243 178C250 204 258 226 264 250"/>
+<path class="blue-green-landscape__moss" d="M56 194C68 168 88 154 101 176M224 168C232 154 248 154 257 176M188 62C194 84 204 104 210 128"/>
+<path class="blue-green-landscape__azurite" d="M112 320C120 260 130 190 146 150C152 134 166 132 172 150C186 190 200 260 214 320"/>
+<path class="blue-green-landscape__brush" d="M157 148C150 176 142 200 138 232M161 148C164 176 172 204 178 236"/>
+<path class="blue-green-landscape__malachite" d="M0 320C10 290 24 262 44 254C62 248 76 276 88 320"/>
+<path class="blue-green-landscape__malachite" d="M150 320C158 290 176 250 196 246C216 244 232 280 244 320"/>
+<path class="blue-green-landscape__azurite" d="M70 320C84 296 92 272 110 268C130 266 140 294 150 320"/>
+</g>
+<g id="bgl-ridge">
+<path class="blue-green-landscape__malachite" d="M0 200C20 150 40 118 66 104C84 94 96 112 108 96C124 62 140 34 160 30C180 28 190 58 204 76C218 88 230 70 246 60C266 50 280 84 296 108C314 128 330 112 346 124C374 144 396 170 420 200"/>
+<path class="blue-green-landscape__brush" d="M158 40C150 60 140 74 130 100M164 40C172 60 180 74 186 98M250 70C254 86 262 98 270 112M66 112C58 126 48 138 42 154"/>
+<path class="blue-green-landscape__moss" d="M60 104C80 90 96 108 106 92M252 56C270 56 282 88 298 106C314 124 330 108 348 122"/>
+<path class="blue-green-landscape__azurite" d="M96 200C108 160 124 112 144 94C158 82 170 96 178 118C190 150 204 176 216 200"/>
+<path class="blue-green-landscape__azurite" d="M210 200C220 164 232 128 250 114C264 106 276 124 284 146C292 170 304 186 312 200"/>
+<path class="blue-green-landscape__malachite" d="M28 200C40 170 56 144 76 142C94 142 104 172 114 200M160 200C170 176 184 156 200 156C218 158 226 182 234 200"/>
+<path class="blue-green-landscape__azurite" d="M300 200C312 172 326 150 344 152C362 156 374 180 384 200"/>
+</g>
+<path id="bgl-shore" class="blue-green-landscape__malachite" d="M0 30C30 8 80 0 140 4C200-4 270 8 320 30C250 40 80 42 0 30"/>
+<g id="bgl-pine"><path class="blue-green-landscape__line" d="M12 46C9 32 16 22 13 6"/><path class="blue-green-landscape__leaf" d="M5 7h15M-2 16h13M14 23h14M-1 31h10"/></g>
+<g id="bgl-pavilion"><path class="blue-green-landscape__post" d="M4 14v17M13 14v17M23 14v17M32 14v17"/><path class="blue-green-landscape__ink" d="M-6 15Q10 12 18-2Q26 12 42 15ZM-2 30h40v4H-2z"/></g>
+<g id="bgl-boat"><path class="blue-green-landscape__sail" d="M24 9V-28C38-22 41-8 37 7Z"/><path class="blue-green-landscape__ink" d="M0 8Q26 18 54 6Q48 18 39 19H13Q4 17 0 8ZM8 11Q14 1 21 12Z"/></g>
+</defs>
+<rect class="blue-green-landscape__silk" width="1112" height="500"/>
+<rect class="blue-green-landscape__weave" width="1112" height="500"/>
+<path class="blue-green-landscape__far" d="M0 350V236C50 190 80 200 120 232S190 170 230 190S330 250 400 230S500 176 545 196S600 250 640 236S700 168 735 176S790 236 830 226S920 150 965 170S1040 230 1112 200V350Z"/>
+<g class="blue-green-landscape__middle">
+<use href="#bgl-ridge" transform="translate(-60 170) scale(.9)"/>
+<use href="#bgl-peak" transform="translate(560 175) scale(.55)"/>
+<use href="#bgl-ridge" transform="translate(1160 190) scale(-.85 .8)"/>
+</g>
+<rect class="blue-green-landscape__wash" y="368" width="1112" height="132"/>
+<rect class="blue-green-landscape__ripple" y="368" width="1112" height="132"/>
+<rect class="blue-green-landscape__mist" y="290" width="1112" height="130"/>
+<g class="blue-green-landscape__near">
+<use href="#bgl-peak" transform="translate(215 52) scale(1.1 1.08)"/>
+<use href="#bgl-ridge" transform="translate(20 240) scale(.75 .8)"/>
+<use href="#bgl-ridge" transform="translate(606 270) scale(-.58 .65)"/>
+<use href="#bgl-peak" transform="translate(1070 118) scale(-.9 .88)"/>
+<use href="#bgl-ridge" transform="translate(900 250) scale(.7 .75)"/>
+<use href="#bgl-ridge" transform="translate(774 318) scale(.35 .4)"/>
+<use href="#bgl-shore" transform="translate(-30 385) scale(1.3 1)"/>
+<use href="#bgl-shore" transform="translate(330 388) scale(.95 .9)"/>
+<use href="#bgl-shore" transform="translate(750 386) scale(1.3 1)"/>
+<use href="#bgl-shore" transform="translate(800 454) scale(1.3)"/>
+</g>
+<use href="#bgl-pavilion" transform="translate(930 422) scale(1.15)"/>
+<use href="#bgl-pine" transform="translate(894 414)"/>
+<use href="#bgl-pine" transform="translate(990 402) scale(1.25)"/>
+<use href="#bgl-boat" transform="translate(462 464) scale(1.25)"/>
+</svg>
+<!-- use:end -->
+<svg class="blue-green-landscape extras" viewBox="0 0 1112 500" aria-hidden="true">
+<g transform="translate(592 372)">
+<path class="blue-green-landscape__line" d="M40 18V44M70 13V46M100 12V47M130 13V46M160 18V44"/>
+<path class="blue-green-landscape__line" style="stroke-width:5" d="M0 28Q100-4 200 28"/>
+<path class="blue-green-landscape__post" d="M0 20Q100-12 200 20M20 15v8M40 10v8M160 10v8M180 15v8M66-14V12M83-14V11M100-14V11M117-14V11M134-14V12"/>
+<path class="blue-green-landscape__ink" d="M50-13Q74-18 84-33H116Q126-18 150-13ZM80-35Q95-38 100-50Q105-38 120-35Z"/>
+</g>
+<use href="#bgl-shore" transform="translate(-70 446) scale(1.2 1.5)"/>
+<use href="#bgl-ridge" transform="translate(-24 404) scale(.34)"/>
+<use href="#bgl-pine" transform="translate(136 392) scale(1.45)"/>
+<use href="#bgl-pine" transform="translate(178 410) scale(1.1)"/>
+<use href="#bgl-pine" transform="translate(546 354) scale(.9)"/>
+<use href="#bgl-pine" transform="translate(806 350) scale(.95)"/>
+<use href="#bgl-pavilion" transform="translate(338 364) scale(.85)"/>
+<use href="#bgl-boat" transform="translate(700 450) scale(.92)"/>
+<use href="#bgl-boat" transform="translate(612 440) scale(.55)"/>
+<g class="title" lang="zh-CN">
+<text x="1056" y="54">晴</text><text x="1056" y="83">江</text><text x="1056" y="112">叠</text><text x="1056" y="141">翠</text>
+<rect x="1044" y="154" width="24" height="40" rx="2" fill="#b5382a"/>
+<text class="seal" x="1056" y="171">云</text><text class="seal" x="1056" y="188">渡</text>
+</g>
+</svg>
+</div>
+<div class="roll"></div><div class="roll roll--end"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rind &amp; Rye: something about counter.ts</title>
+<style id="scene">
+:root{
+  --cheese:#f0c84b; --paper:#fffdf5; --ink:#1f2c46; --rind:#a83410; --dim:#56617a; --ok:#1c7048;
+  font-size:max(7.8px,min(calc(100vw / 128),calc(100vh / 80)));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cheese);color:var(--ink);font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif}
+main{min-height:100vh;display:grid;place-content:center;overflow:hidden;isolation:isolate}
+.stage{position:relative;width:128rem;height:80rem}
+
+.sheet{position:absolute;left:0;top:0;width:62rem;height:80rem}
+.sheet::before{content:"";position:absolute;z-index:-1;inset:-60vh 0 -60vh -60vw;background:var(--paper)}
+.file{position:absolute;left:6rem;top:4.6rem;font-size:1.9rem;line-height:1.3;color:var(--dim);white-space:nowrap}
+.file b{color:var(--ink)}
+pre{position:absolute;left:6rem;top:11rem;font:1.9rem/3.6rem ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--dim)}
+pre::before{content:"";position:absolute;left:-2.6rem;top:.8rem;bottom:.8rem;width:1.2rem;border:.45rem solid var(--rind);border-right:0}
+mark{background:var(--cheese);color:var(--ink);font-weight:700;box-shadow:0 .3rem 0 var(--cheese),0 -.3rem 0 var(--cheese)}
+.pass{position:absolute;left:6rem;top:69rem;padding-left:4.6rem;font-size:3.6rem;line-height:1.2;font-weight:700;color:var(--ok);white-space:nowrap}
+.pass::before{content:"";position:absolute;left:.9rem;top:.1rem;width:1.5rem;height:3rem;border:solid var(--ok);border-width:0 .6rem .6rem 0;transform:rotate(42deg)}
+
+.air{position:absolute;left:0;top:0;width:128rem;height:80rem;fill:none;stroke:var(--rind);stroke-width:.5;stroke-linecap:round;pointer-events:none}
+.air .haze{opacity:.32}
+.air .flow{stroke-dasharray:5 6;animation:drift 5s linear infinite}
+.narrow{display:none}
+@keyframes drift{to{stroke-dashoffset:-11}}
+
+.note{position:absolute;left:80rem;white-space:nowrap}
+.note h2{font-size:5rem;line-height:1;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.note p{font-size:2.4rem;line-height:1.3;margin-top:.7rem}
+.note .fix{margin-top:1.2rem;font-size:2rem}
+.fix b{display:inline-block;margin-left:.7rem;padding:.5rem 1.2rem;background:var(--ink);color:var(--paper);font-size:2.2rem;line-height:1.3}
+.long{top:9rem}
+.envy{top:31.6rem}
+.envy h2{font-size:6.6rem}
+.magic{top:56.6rem}
+
+@media (max-width:999px){
+  :root{font-size:min(calc(100vw / 39),15px)}
+  .stage{width:39rem}
+  .sheet{width:39rem;height:39.6rem}
+  .sheet::before{inset:-60vh -60vw 0}
+  .file{left:2.4rem;top:1.3rem;font-size:1.45rem}
+  pre{left:2.4rem;top:4.4rem;font-size:1.25rem;line-height:1.95rem}
+  pre::before{left:-1.3rem;top:.4rem;bottom:.4rem;width:.7rem;border-width:.25rem}
+  mark{box-shadow:0 .1rem 0 var(--cheese),0 -.1rem 0 var(--cheese)}
+  .pass{left:2.4rem;top:35rem;font-size:2.2rem;padding-left:2.6rem}
+  .pass::before{left:.5rem;top:.1rem;width:.9rem;height:1.8rem;border-width:0 .4rem .4rem 0}
+  .wide{display:none}
+  .narrow{display:block;width:39rem;stroke-width:.32}
+  .narrow .flow{stroke-dasharray:3 3;animation-name:drop}
+  .note{left:2.4rem}
+  .note h2{font-size:3.4rem}
+  .envy h2{font-size:3.8rem}
+  .note p{font-size:1.65rem;margin-top:.3rem}
+  .note .fix{font-size:1.45rem;margin-top:.5rem}
+  .fix b{font-size:1.55rem;padding:.3rem .8rem;margin-left:.4rem}
+  .magic{top:42.1rem}
+  .envy{top:54.5rem}
+  .long{top:67.1rem}
+}
+@keyframes drop{to{stroke-dashoffset:-6}}
+@media (prefers-reduced-motion:reduce){.air .flow{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+  <section class="sheet" aria-label="Source file, working">
+    <p class="file">Rind &amp; Rye cheese shop, <b>counter.ts</b></p>
+<pre><mark>checkout</mark>(order: Order): number {
+  let total = 0;
+  for (const { cheese, kg } of order.cuts) {
+    let price = <mark>cheese.pricePerKg</mark> * kg;
+    if (<mark>cheese.months</mark> &gt; 18) price *= 1.2;
+    if (<mark>cheese.isLastCut</mark>) price *= 0.8;
+    total += price;
+  }
+  if (total &lt; <mark>40</mark>) total += <mark>6.5</mark>;
+
+  this.stock.remove(order.cuts);
+  this.printer.receipt(order, total);
+  this.mailer.thank(order.buyer);
+  return total;
+}</pre>
+    <p class="pass">14 tests pass</p>
+  </section>
+
+  <svg class="air wide" viewBox="0 0 128 80" aria-hidden="true">
+    <defs><g id="w">
+      <path d="M44 11.6q3.3-3.8 6.6-.3t6.6-.3 6.6-.3 6.6-.3 6.6-.3"/>
+      <path d="M44 14q3.3-3.8 6.6-.3t6.6-.3 6.6-.3 6.6-.3 6.6-.3"/>
+      <path d="M54 23.6q3-2.8 6 2.35t6 2.35 6 2.35 6 2.35"/>
+      <path d="M54 27.2q3-3 6 1.95t6 1.95 6 1.95 6 1.95"/>
+      <path d="M54 30.8q3-3.2 6 1.55t6 1.55 6 1.55 6 1.55"/>
+      <path d="M43 41q3.4-2.2 6.8 3.4t6.8 3.4 6.8 3.4 6.8 3.4 6.8 3.4"/>
+      <path d="M43 43.4q3.4-2.2 6.8 3.4t6.8 3.4 6.8 3.4 6.8 3.4 6.8 3.4"/>
+    </g></defs>
+    <use href="#w" class="haze"/><use href="#w" class="flow"/>
+  </svg>
+
+  <svg class="air narrow" viewBox="0 0 39 80" aria-hidden="true">
+    <defs><g id="n">
+      <path d="M26.6 21C30 20 31.8 22 31.8 25q1.4 1.5 0 3t0 3 0 3 0 3 0 3 0 3c0 .9-1 1-2.3.8"/>
+      <path d="M33.8 13.2C34.4 13.2 34.6 14 34.6 15q1.4 1.5 0 3t0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3c0 1.8-1.5 2.4-4.5 2.4"/>
+      <path d="M27.2 5.4C32 4 37.4 4 37.4 8q1.4 1.5 0 3t0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3 0 3c0 3-2 3.7-7 3.7"/>
+    </g></defs>
+    <use href="#n" class="haze"/><use href="#n" class="flow"/>
+  </svg>
+
+  <article class="note long">
+    <h2>Long Method</h2>
+    <p>Five jobs in one place?</p>
+    <p class="fix">try <b>Extract Method</b></p>
+  </article>
+  <article class="note envy">
+    <h2>Feature Envy</h2>
+    <p>Does pricing belong to Cheese?</p>
+    <p class="fix">try <b>Move Method</b></p>
+  </article>
+  <article class="note magic">
+    <h2>Magic Number</h2>
+    <p>What is 40? Why 6.5?</p>
+    <p class="fix">try <b>Extract Constant</b></p>
+  </article>
+</div>
+</main>
+</body>
+</html>

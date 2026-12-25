@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port Ellery harbour register</title>
+<style id="scene">
+:root{--ink:#10323d;--sea:#10323d;--well:#1a4552;--fog:#e2ebe8;--foam:#f7fbf9;
+--c:.5fr 1.5fr 1.4fr repeat(6,minmax(0,1fr))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fog);color:var(--ink);font:500 18px/1.2 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{min-height:100vh;max-width:1480px;margin:auto;padding:34px 48px 40px;display:grid;grid-template-rows:auto 1fr}
+.f{--k:#ffce3a}.t{--k:#ff7d55}.u{--k:#b9a8ff}
+
+.tree,tr{display:grid;grid-template-columns:var(--c)}
+.v,.c{display:flex;flex-direction:column;align-items:center;position:relative}
+.v{grid-column:span 3}
+.c{grid-column:span 2;padding-top:42px}
+.v p{width:100%;height:33px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.v b{grid-column:2;font-style:italic}
+.v span{display:flex;align-items:center;padding-left:10px}
+.v span svg{width:17px;height:20px;flex:none}
+.v i{flex:1;height:3px;background:var(--ink)}
+.c::before,.c::after{content:"";position:absolute;background:var(--ink);top:15px}
+.c::before{left:0;right:0;height:3px}
+.c:last-child::before{right:calc(50% - 1.5px)}
+.c::after{left:calc(50% - 1.5px);width:3px;height:23px}
+.tree b{font-size:24px;font-weight:700}
+.c b{padding:3px 12px 4px;border-radius:3px}
+.boat{width:min(230px,17vw);aspect-ratio:2;margin-top:auto;transform:translateY(15%);fill:var(--k);display:block}
+.c .boat{margin-top:16px}
+.f .boat{transform:translateY(2%)}
+.f b{background:var(--ink);color:var(--k)}
+
+.sea{position:relative;z-index:1;background:var(--sea);border-radius:5px;display:grid;grid-template-rows:1fr auto}
+table{display:grid;grid-template-rows:auto 1fr}
+thead{display:block}
+tbody{display:grid;grid-template-rows:repeat(6,minmax(46px,1fr));position:relative}
+th,td{display:flex;align-items:center;justify-content:center;padding:0;min-width:0}
+th{height:52px;color:var(--foam);font-weight:600}
+th:nth-child(2){background:var(--foam);color:var(--ink);font-weight:800;margin:8px 4px 4px;border-radius:3px}
+th:nth-child(n+4){color:#ffce3a}
+th:nth-child(n+6){color:#ff7d55}
+th:nth-child(n+8){color:#b9a8ff}
+td{margin:4px;border-radius:3px;background:var(--foam);color:var(--ink);font-size:19px}
+td:nth-child(3),th:nth-child(3){justify-content:flex-start;padding-left:14px}
+td:nth-child(2){background:var(--k);font-size:22px;font-weight:800}
+td:nth-child(n+4){background:var(--k);font-weight:700}
+td:empty{background:var(--well)}
+td:empty::before{content:"null";color:#8fb4ba;font-size:15px;font-weight:500}
+tbody::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100%/6);border:3px solid #fff;border-radius:6px;pointer-events:none}
+
+.q{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:16px 18px 18px;color:var(--foam);font:500 18px/1.3 ui-monospace,Menlo,Consolas,monospace}
+.r{display:inline-grid}
+.r span{grid-area:1/1;opacity:0;white-space:pre}
+.r span:first-child{opacity:1}
+.r b{color:var(--k)}
+
+@media (max-width:760px){
+:root{--c:22px 56px minmax(0,1fr) repeat(6,36px)}
+main{padding:20px 12px;align-content:center;grid-template-rows:auto auto}
+.tree b{font-size:14px}
+.c b{padding:2px 5px 3px}
+.v span{padding-left:4px}
+.v span svg{width:12px;height:14px}
+.boat{width:68px}
+.c .boat{margin-top:22px}
+tbody{grid-template-rows:repeat(6,66px)}
+th,td,td:nth-child(2),td:empty::before{font-size:12px}
+th{height:40px;font-weight:500}
+th:nth-child(2){margin:5px 1.5px 2px}
+td{margin:3px 1.5px}
+td:nth-child(3),th:nth-child(3){padding-left:6px}
+tbody::after{border-width:2px}
+.q{font-size:12px;padding:14px 8px 16px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+tbody::after{animation:read 18s ease-in-out infinite}
+.c .boat{animation:rise 9s ease-in-out infinite}
+.c b{animation:name 9s ease-in-out infinite}
+.u .boat,.u b{animation-delay:-6s}
+.t .boat,.t b{animation-delay:-3s}
+.r b{animation:none}
+.r span,.r span:first-child{opacity:0;animation:say 18s linear infinite}
+.r span:nth-child(2){animation-delay:-15s}
+.r span:nth-child(3){animation-delay:-12s}
+.r span:nth-child(4){animation-delay:-9s}
+.r span:nth-child(5){animation-delay:-6s}
+.r span:nth-child(6){animation-delay:-3s}
+}
+@keyframes read{0%,14%{transform:none}16.7%,30.7%{transform:translateY(100%)}33.3%,47.3%{transform:translateY(200%)}50%,64%{transform:translateY(300%)}66.7%,80.7%{transform:translateY(400%)}83.3%,97.3%{transform:translateY(500%)}100%{transform:none}}
+@keyframes rise{0%,28%,100%{transform:translateY(2%)}34%,94%{transform:translateY(15%)}}
+@keyframes name{0%,28%,100%{background:var(--ink);color:var(--k)}32%,96%{background:transparent;color:var(--ink)}}
+@keyframes say{0%{opacity:0}1%,14.5%{opacity:1}15.5%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<path id="hull" d="M4 60H120Q162 58 196 42L178 100H22Z"/>
+<path id="line" d="M9 71H122Q160 69 191 56" fill="none" stroke="#10323d" stroke-width="4"/>
+</svg>
+<main>
+<div class="tree">
+<div class="v"><p><b>Vessel</b><span><svg viewBox="0 0 17 20" aria-hidden="true"><path d="M15.500 2L2 10l13.500 8z" fill="#f7fbf9" stroke="#10323d" stroke-width="2.500"/></svg><i></i></span></p>
+<svg class="boat" viewBox="0 0 200 100" aria-hidden="true"><use href="#hull" fill="#f7fbf9" stroke="#10323d" stroke-width="3" stroke-dasharray="9 6"/></svg></div>
+
+<div class="c f"><b>Ferry</b>
+<svg class="boat" viewBox="0 0 200 100" aria-hidden="true"><path fill="#10323d" d="M18 36H156V62H18zM36 16H136V38H36zM54 2H72V18H54z"/><path d="M28 48H148M46 27H130" stroke="#ffce3a" stroke-width="8" stroke-dasharray="10 6"/><use href="#hull"/><use href="#line"/></svg></div>
+
+<div class="c t"><b>Trawler</b>
+<svg class="boat" viewBox="0 0 200 100" aria-hidden="true"><path d="M66 62V4M66 8L16 60M66 8L122 28M66 34L34 41" fill="none" stroke="#10323d" stroke-width="4"/><circle cx="42" cy="50" r="12" fill="#10323d"/><path fill="#10323d" d="M114 24H160V62H114z"/><path d="M122 36H156" stroke="#ff7d55" stroke-width="9" stroke-dasharray="14 5"/><use href="#hull"/><use href="#line"/></svg></div>
+
+<div class="c u"><b>Tug</b>
+<svg class="boat" viewBox="0 0 200 100" aria-hidden="true"><path fill="#10323d" d="M92 30H158V62H92zM100 6H146V32H100zM58 14H80V62H58zM22 46H34V62H22z"/><path d="M107 18H142" stroke="#b9a8ff" stroke-width="11" stroke-dasharray="14 5"/><path d="M58 26H80" stroke="#b9a8ff" stroke-width="7"/><use href="#hull"/><use href="#line"/></svg></div>
+</div>
+
+<div class="sea">
+<table>
+<thead><tr><th>id</th><th>type</th><th>name</th><th>cars</th><th>seats</th><th>hold</th><th>nets</th><th>pull</th><th>winch</th></tr></thead>
+<tbody>
+<tr class="f"><td>1</td><td>Ferry</td><td>Marlow</td><td>48</td><td>320</td><td></td><td></td><td></td><td></td></tr>
+<tr class="u"><td>2</td><td>Tug</td><td>Bram</td><td></td><td></td><td></td><td></td><td>62</td><td>75</td></tr>
+<tr class="t"><td>3</td><td>Trawler</td><td>Osprey</td><td></td><td></td><td>90</td><td>3</td><td></td><td></td></tr>
+<tr class="f"><td>4</td><td>Ferry</td><td>Liselle</td><td>26</td><td>180</td><td></td><td></td><td></td><td></td></tr>
+<tr class="u"><td>5</td><td>Tug</td><td>Juno</td><td></td><td></td><td></td><td></td><td>45</td><td>50</td></tr>
+<tr class="t"><td>6</td><td>Trawler</td><td>Pike</td><td></td><td></td><td>140</td><td>5</td><td></td><td></td></tr>
+</tbody>
+</table>
+<div class="q"><div>SELECT * FROM vessels WHERE id = <span class="r"><span class="f">1 → <b>Ferry</b></span><span class="u">2 → <b>Tug</b></span><span class="t">3 → <b>Trawler</b></span><span class="f">4 → <b>Ferry</b></span><span class="u">5 → <b>Tug</b></span><span class="t">6 → <b>Trawler</b></span></span></div><div>no joins</div></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledgerow: a vegetable bed for your balcony railing</title>
+<style id="core">
+.hero-features-cta {
+  --brand: #8bcb4b;      /* hero colour */
+  --brand-soft: #e2f2cb; /* value strip */
+  --ink: #12331c;        /* text and footer */
+  --accent: #b5401f;     /* buttons and closing band */
+  --on-accent: #fff;     /* label on accent, keep 4.5:1 or more */
+  --surface: #fafafa;    /* behind the cards */
+  --cols: 4;             /* cards per row */
+  --bar: 56px;           /* sticky bar height */
+  --pad: max(20px, 4.4vw); /* side margin */
+  display: flex; flex-direction: column; min-height: 100vh;
+  background: var(--surface); color: var(--ink);
+  font: 16px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.hero-features-cta, .hero-features-cta * { box-sizing: border-box; margin: 0; }
+.hero-features-cta :is(h1, h2) { font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+
+.hero-features-cta__bar {
+  position: sticky; top: 0; z-index: 2; height: var(--bar); padding: 0 var(--pad);
+  display: flex; align-items: center; justify-content: space-between; background: var(--brand);
+}
+.hero-features-cta__brand { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+
+.hero-features-cta__button {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px;
+  background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.hero-features-cta__button:hover { filter: brightness(.9); }
+.hero-features-cta__button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.hero-features-cta__button--small { min-height: 38px; padding: 0 16px; font-size: 15px; }
+.hero-features-cta__button--light { background: #fff; color: var(--ink); }
+
+.hero-features-cta__hero { position: relative; flex: 1 0 auto; display: flex; align-items: center; background: var(--brand); }
+.hero-features-cta__copy { width: 52%; padding: 12px 0 28px var(--pad); }
+.hero-features-cta__copy h1 { font-size: clamp(40px, 4.7vw, 76px); line-height: 1; letter-spacing: -.035em; }
+.hero-features-cta__copy p { max-width: 45ch; margin: 14px 0 20px; font-size: 17px; }
+.hero-features-cta__art { position: absolute; right: 0; bottom: 0; width: 48%; height: 100%; overflow: hidden; }
+
+.hero-features-cta__value {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px;
+  padding: 21px var(--pad); background: var(--brand-soft);
+}
+.hero-features-cta__value strong { font-size: 25px; line-height: 1.25; letter-spacing: -.015em; }
+
+.hero-features-cta__features {
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 16px;
+  padding: 22px var(--pad); list-style: none; background: var(--surface);
+}
+.hero-features-cta__card {
+  display: grid; grid-template-columns: 40px 1fr; gap: 10px 12px; align-items: center; align-content: start;
+  padding: 17px; border: 1px solid #dfe4d8; border-radius: 10px; background: #fff;
+}
+.hero-features-cta__card svg { width: 40px; color: var(--brand); fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.hero-features-cta__card h2 { font-size: 18px; letter-spacing: -.01em; }
+.hero-features-cta__card p { grid-column: 1 / -1; font-size: 14.5px; }
+
+.hero-features-cta__cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  padding: 22px var(--pad); background: var(--accent); color: var(--on-accent);
+}
+.hero-features-cta__cta h2 { margin-bottom: 4px; font-size: 30px; }
+.hero-features-cta__cta :focus-visible { outline-color: #fff; }
+
+.hero-features-cta__footer { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 12px var(--pad); background: var(--ink); color: #e2f2cb; font-size: 13px; }
+.hero-features-cta__footer span { margin-right: auto; }
+.hero-features-cta__footer a { color: inherit; }
+
+@media (max-width: 960px) { .hero-features-cta { --cols: 2; } }
+@media (max-width: 640px) {
+  .hero-features-cta { --cols: 1; }
+  .hero-features-cta__hero { display: block; }
+  .hero-features-cta__copy { width: auto; padding: 16px var(--pad) 8px; }
+  .hero-features-cta__art { position: static; display: block; width: 100%; height: auto; }
+}
+/* Parallax: only where supported, never under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-features-cta__drift { animation: hero-features-cta-drift linear both; animation-timeline: scroll(); animation-range: 0 600px; }
+  }
+}
+@keyframes hero-features-cta-drift { to { transform: translateY(60px); } }
+</style>
+<style id="scene">
+body { --rail: 96px; margin: 0; padding-left: var(--rail); background: #d3dbc8; }
+.page > :not(.hero-features-cta__bar) { position: relative; }
+.page > ::before, .page > :not(.hero-features-cta__bar)::before {
+  position: absolute; top: 0; right: 100%; box-sizing: border-box; width: var(--rail); padding: 7px 0 0 12px;
+  border-top: 1px solid #12331c; color: #12331c; font: 600 12px/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.page > .hero-features-cta__hero::before { content: "Hero"; top: calc(var(--bar) * -1); }
+.page > .hero-features-cta__value::before { content: "Value"; }
+.page > .hero-features-cta__features::before { content: "Features"; }
+.page > .hero-features-cta__cta::before { content: "Call to action"; }
+.page > .hero-features-cta__footer::before { content: "Footer"; }
+@media (max-width: 640px) {
+  body { --rail: 26px; }
+  .page > :not(.hero-features-cta__bar)::before { writing-mode: vertical-rl; padding: 8px 5px 0 0; line-height: 16px; }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="hero-features-cta page">
+  <header class="hero-features-cta__bar">
+    <span class="hero-features-cta__brand">Ledgerow</span>
+    <a class="hero-features-cta__button hero-features-cta__button--small" href="#order">Order the kit</a>
+  </header>
+
+  <section class="hero-features-cta__hero">
+    <div class="hero-features-cta__copy">
+      <h1>Tomatoes,<br>four floors up.</h1>
+      <p>Planter, soil, seedlings and a watering base in one box, sized for a metre of balcony railing.</p>
+      <a class="hero-features-cta__button" href="#order">Order the kit</a>
+    </div>
+    <svg class="hero-features-cta__art" viewBox="0 0 560 380" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A tomato plant in a clay pot on a balcony, between a watering can and a pot of basil">
+      <defs>
+        <g id="hfc-leaf"><path d="M0-2 60-10V-4L0 3zM52-6C66-34 100-34 124-12 104 12 72 14 52-6zM30-6C24-30 40-46 62-50 64-28 52-10 30-6zM34-4C34 18 50 32 72 32 70 10 56-2 34-4z"/></g>
+        <g id="hfc-tomato"><circle r="25"/><ellipse cx="-10" cy="-5" rx="4" ry="7" transform="rotate(35 -10 -5)" fill="#fff" opacity=".45"/><path fill="#12331c" d="M-2-38H3L2-23 15-26 7-17 10-6 0-14-10-6-7-17-15-26-2-23z"/></g>
+        <g id="hfc-pot"><path fill="#b5401f" d="M12 30h156l-20 100H32z"/><path fill="#8f2f15" d="M12 32h156l-2 12H14z"/><path fill="#cf5a35" d="M0 0h180v34H0z"/></g>
+      </defs>
+      <g stroke="#6dad35"><path stroke-width="12" d="M10 380V122"/><path stroke-width="10" d="M4 127H1600M10 352H1600"/><path stroke-width="225" stroke-dasharray="5 35" d="M44 240H1600"/></g>
+      <g class="hero-features-cta__drift">
+        <g transform="translate(-14 20)" fill="none" stroke="#f8d548" stroke-width="9"><path d="M84 330 32 282M20 294 44 268M150 300c44-6 40 44 6 46"/><path fill="#f8d548" stroke="none" d="M78 286h80l8 74H70z"/><path stroke="#dcb52a" stroke-width="6" d="M76 306h84"/></g>
+        <path stroke="#f7e6b4" stroke-width="6" d="M302 252V22"/>
+        <path fill="none" stroke="#12331c" stroke-width="8" d="M282 252C268 200 298 150 282 100S290 70 288 56"/>
+        <g fill="#1b5e34">
+          <use href="#hfc-leaf" transform="translate(282 225)scale(-1.2 1.2)rotate(8)"/>
+          <use href="#hfc-leaf" transform="translate(286 175)scale(1.2)rotate(-14)"/>
+          <use href="#hfc-leaf" transform="translate(284 120)scale(-1.05 1.05)rotate(-20)"/>
+          <use href="#hfc-leaf" transform="translate(287 64)scale(.45)rotate(-78)"/>
+          <use href="#hfc-leaf" transform="translate(473 320)scale(.5)rotate(-90)"/>
+        </g>
+        <g fill="#2f8a45">
+          <use href="#hfc-leaf" transform="translate(280 215)scale(1.2)rotate(12)"/>
+          <use href="#hfc-leaf" transform="translate(288 165)scale(-1.2 1.2)rotate(-8)"/>
+          <use href="#hfc-leaf" transform="translate(284 110)scale(1.05)rotate(-28)"/>
+          <use href="#hfc-leaf" transform="translate(286 74)scale(-.6 .6)rotate(-40)"/>
+          <use href="#hfc-leaf" transform="translate(473 320)scale(.5)rotate(-35)"/>
+          <use href="#hfc-leaf" transform="translate(473 320)scale(-.5 .5)rotate(-35)"/>
+        </g>
+        <g fill="#db331d">
+          <use href="#hfc-tomato" x="230" y="212"/>
+          <use href="#hfc-tomato" x="342" y="218"/>
+          <use href="#hfc-tomato" transform="translate(374 172)scale(.85)"/>
+          <use href="#hfc-tomato" transform="translate(236 146)scale(.8)"/>
+          <use href="#hfc-tomato" transform="translate(330 128)scale(.7)" fill="#f6a52b"/>
+        </g>
+        <use href="#hfc-pot" x="190" y="250"/>
+        <use href="#hfc-pot" transform="translate(428 315)scale(.5)"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="hero-features-cta__value">
+    <strong>An afternoon to set up. Your first salad six weeks later.</strong>
+    <span>One metre of railing holds four plants.</span>
+  </section>
+
+  <ul class="hero-features-cta__features">
+    <li class="hero-features-cta__card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M5 14h22l-3 13H8z"/><path d="M2 8h28M10 14V5M22 14V5"/></svg>
+      <h2>Railing planter</h2>
+      <p>Hooks over any rail up to 8 cm wide, with no drilling.</p>
+    </li>
+    <li class="hero-features-cta__card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3c6 7 9 11 9 16a9 9 0 0 1-18 0c0-5 3-9 9-16z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg>
+      <h2>Watering base</h2>
+      <p>Six litres in reserve keep the roots damp for nine days.</p>
+    </li>
+    <li class="hero-features-cta__card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 6h14v9H9z"/><path d="M2 17h13v9H2zM17 17h13v9H17z"/></svg>
+      <h2>Peat-free soil</h2>
+      <p>Four dry bricks. Add water and they swell to forty litres.</p>
+    </li>
+    <li class="hero-features-cta__card">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 17C16 9 21 5 29 5c0 8-5 12-13 12zM16 21C16 15 12 11 4 11c0 7 5 10 12 10z"/><path d="M16 28V17M8 28h16"/></svg>
+      <h2>Live seedlings</h2>
+      <p>Tomato, basil, chard and chives, posted after your last frost.</p>
+    </li>
+  </ul>
+
+  <section class="hero-features-cta__cta" id="order">
+    <div>
+      <h2>Spring boxes ship from 3 March</h2>
+      <p>€64 with delivery. Order by Sunday for a second tomato plant.</p>
+    </div>
+    <a class="hero-features-cta__button hero-features-cta__button--light" href="#order">Order the kit</a>
+  </section>
+
+  <footer class="hero-features-cta__footer">
+    <span>Ledgerow, 4 Tannery Yard</span>
+    <a href="#">Delivery</a> <a href="#">Growing guide</a> <a href="#">Contact</a>
+  </footer>
+</div>
+<!-- use:end -->
+</body>
+</html>

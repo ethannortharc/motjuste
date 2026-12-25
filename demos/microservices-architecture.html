@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nattholm Line: one app, four moving parts</title>
+<style id="scene">
+:root{
+  --bg:#d3dfe0;--ink:#13232f;
+  --app:380px;--edge:10px;--h:104px;--bw:220px;--gap:60px;--s:16px;
+  --to:translateX(calc(-100% - var(--gap)));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.25 "Gill Sans","Gill Sans MT","Avenir Next","Trebuchet MS",sans-serif}
+main{
+  max-width:1280px;min-height:100vh;margin:auto;padding:30px 56px 34px;
+  display:grid;grid-template-rows:auto auto 1fr 1.3fr 1fr 1fr auto;
+}
+.heads{display:flex;padding-bottom:16px;font-size:24px;font-weight:600}
+.heads p:first-child{width:var(--app);flex:none}
+.heads p+p{padding-left:80px}
+.top,.end{width:var(--app);background:var(--ink)}
+.top{
+  color:#fff;border-radius:28px 28px 0 0;padding:16px 32px 14px;
+  font-size:23px;font-weight:600;letter-spacing:.01em;
+}
+.end{height:24px;border-radius:0 0 28px 28px}
+
+/* a row: slice of the app, wire, the service behind it */
+.r{position:relative;display:flex;align-items:center;padding-left:var(--app)}
+.s1{--c:#f3c74f;--l:150px}
+.s2{--c:#f4623a;--l:80px}
+.s3{--c:#7db7cb;--l:220px}
+.s4{--c:#a5c795;--l:130px}
+
+.a{
+  position:absolute;left:0;top:0;bottom:0;width:var(--app);
+  background:var(--c);border:solid var(--ink);border-width:0 var(--edge);
+  padding:0 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.times{display:flex;justify-content:space-between;list-style:none;font-size:27px;margin:0 -10px}
+.times li{padding:3px 10px}
+.times li:nth-child(2),.pay{background:var(--ink);color:#fff}
+.a svg{display:block;width:100%;height:auto}
+.sum{display:flex;justify-content:space-between;align-items:center;font-size:46px;font-weight:600;line-height:1}
+.pay{font-size:22px;padding:12px 30px;border-radius:30px}
+.code{height:48px;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px,var(--ink) 7px 9px,transparent 9px 15px,var(--ink) 15px 22px,transparent 22px 25px)}
+
+.w{position:relative;flex:0 0 var(--l);height:3px;background:var(--ink)}
+.w::before,.w::after{
+  content:"";position:absolute;top:50%;left:55%;width:var(--s);height:var(--s);
+  margin-top:calc(var(--s)/-2);background:var(--c);border:3px solid var(--ink);border-radius:50%;
+}
+.w::after{background:var(--ink);opacity:0}
+
+.b{
+  position:relative;z-index:1;flex:none;width:var(--bw);height:var(--h);background:var(--c);
+  padding:0 16px 0 24px;display:grid;grid-template-columns:1fr auto;
+  align-content:center;align-items:baseline;row-gap:4px;
+}
+.b::before{content:"";position:absolute;left:0;top:calc(50% - 18px);width:9px;height:36px;background:var(--ink)}
+.b b{font-size:25px;font-weight:600;line-height:1.1}
+.b em{font-style:normal;font-size:18px}
+.b span{grid-column:1/3;font-size:16px}
+.s1 .b{
+  margin-right:96px;
+  box-shadow:8px 0 0 var(--bg),48px 0 0 var(--c),56px 0 0 var(--bg),96px 0 0 var(--c);
+}
+.track{display:flex;gap:var(--gap);flex:none}
+.d{position:relative;width:var(--bw);height:var(--h);outline:2px dashed var(--ink);outline-offset:-2px}
+.d .b{width:100%}
+.s2 .b em{font-size:34px;font-weight:600;line-height:1}
+.old{background:#f3c3b1;box-shadow:inset 0 0 0 2px var(--ink)}
+.d+.d::before{
+  content:"";position:absolute;left:-46px;top:calc(50% - 13px);width:32px;height:26px;background:var(--ink);
+  clip-path:polygon(0 50%,50% 0,50% 36%,100% 36%,100% 64%,50% 64%,50% 100%);
+}
+.n{padding-left:24px;max-width:236px;font-size:18px}
+.s2 .n{font-weight:600;font-size:20px;max-width:200px}
+
+@media (max-width:1100px){
+  :root{--app:156px;--edge:6px;--h:62px;--bw:100%;--gap:26px;--s:12px;--to:translateY(calc(-100% - var(--gap)))}
+  main{max-width:560px;padding:14px 14px 16px}
+  .heads{font-size:16px;padding-bottom:10px;line-height:1.15}
+  .heads p+p{padding-left:26px}
+  .top{font-size:17px;padding:12px 16px 10px;border-radius:20px 20px 0 0}
+  .end{height:16px;border-radius:0 0 20px 20px}
+  .r{display:grid;grid-template-columns:26px minmax(0,1fr);align-content:center;align-items:start;row-gap:6px;min-height:124px}
+  .s2{min-height:208px}
+  .a{padding:0 13px;gap:7px;font-size:14px}
+  .times{flex-direction:column;font-size:18px;margin:0 -7px}
+  .times li{padding:1px 7px}
+  .sum{font-size:28px}
+  .pay{font-size:15px;padding:8px 13px}
+  .code{height:36px}
+  .w{margin-top:calc(var(--h)/2 - 1px)}
+  .b{padding:0 10px 0 17px;row-gap:1px}
+  .b::before{width:6px;height:26px;top:calc(50% - 13px)}
+  .b b{font-size:18px}
+  .b em{font-size:15px}
+  .b span{font-size:13.5px}
+  .s1 .b{
+    width:calc(100% - 32px);margin:0;
+    box-shadow:4px 0 0 var(--bg),16px 0 0 var(--c),20px 0 0 var(--bg),32px 0 0 var(--c);
+  }
+  .s2 .b em{font-size:25px}
+  .track{flex-direction:column}
+  .d+.d::before{left:calc(50% - 10px);top:-22px;width:20px;height:18px;transform:rotate(90deg)}
+  .n,.s2 .n{grid-column:2;padding:0;max-width:none;font-size:14px;line-height:1.2}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .w::before{animation:go 4s linear infinite}
+  .w::after{animation:back 4s linear infinite}
+  .s2 .w::before,.s2 .w::after{animation-delay:-1s}
+  .s3 .w::before,.s3 .w::after{animation-delay:-2.6s}
+  .s4 .w::before,.s4 .w::after{animation-delay:-.5s}
+  .s2 .w{animation:dim 14s linear infinite}
+  .old{animation:old 14s linear infinite}
+  .new{animation:new 14s ease-in-out infinite}
+}
+@keyframes go{
+  0%{left:0px;opacity:0}6%,44%{opacity:1}
+  50%,100%{left:calc(100% - var(--s));opacity:0}
+}
+@keyframes back{
+  0%,50%{left:calc(100% - var(--s));opacity:0}56%,94%{opacity:1}
+  100%{left:0px;opacity:0}
+}
+@keyframes dim{0%,18%{opacity:1}24%,52%{opacity:.2}56%,88%{opacity:1}92%,94%{opacity:.2}98%,100%{opacity:1}}
+@keyframes old{0%,18%{opacity:1}24%,93%{opacity:0}98%,100%{opacity:1}}
+@keyframes new{
+  0%,26%{transform:none;opacity:1}
+  54%,88%{transform:var(--to);opacity:1}
+  92%{transform:var(--to);opacity:0}
+  92.1%{transform:none;opacity:0}
+  97%,100%{transform:none;opacity:1}
+}
+</style>
+</head>
+<body>
+<main aria-label="A ferry booking app that looks like one screen. Each part of the screen is run by its own separate service, and one of them is being replaced while the others keep working.">
+  <div class="heads"><p>Ines sees one app</p><p>Four small services run it</p></div>
+  <div class="top">Nattholm Line</div>
+
+  <section class="r s1">
+    <div class="a"><p>Tonight to Korrin</p><ul class="times"><li>20:15</li><li>22:40</li><li>23:55</li></ul></div>
+    <i class="w"></i>
+    <div class="b"><b>Sailings</b><em>v31</em><span>finds departures</span></div>
+    <p class="n">Busy tonight, so it alone runs three copies</p>
+  </section>
+
+  <section class="r s2">
+    <div class="a"><p>Your cabin: 214</p>
+      <svg viewBox="0 0 312 72" role="img" aria-label="Deck plan with one cabin chosen">
+        <defs><pattern id="p" x="14" y="11" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M1 1h20v20H1z" fill="#ffd9cb" stroke="#13232f" stroke-width="2"/></pattern></defs>
+        <path d="M2 2H238Q292 12 309 36Q292 60 238 70H2Z" fill="none" stroke="#13232f" stroke-width="3"/>
+        <path d="M14 11h224v50H14z" fill="url(#p)"/>
+        <path d="M154 39h22v22h-22z" fill="#13232f"/>
+      </svg>
+    </div>
+    <i class="w"></i>
+    <div class="track">
+      <div class="d"><div class="b old"><b>Cabins</b><em>v8</em><span>knows what is free</span></div></div>
+      <div class="d"><div class="b new"><b>Cabins</b><em>v9</em><span>knows what is free</span></div></div>
+    </div>
+    <p class="n">Only this one is being replaced</p>
+  </section>
+
+  <section class="r s3">
+    <div class="a"><div class="sum">€86 <span class="pay">Pay</span></div></div>
+    <i class="w"></i>
+    <div class="b"><b>Payment</b><em>v14</em><span>takes the money</span></div>
+    <p class="n">Untouched, running for 41 days</p>
+  </section>
+
+  <section class="r s4">
+    <div class="a"><p>Gate 3, boards 22:10</p><div class="code"></div></div>
+    <i class="w"></i>
+    <div class="b"><b>Boarding</b><em>v3</em><span>issues the pass</span></div>
+    <p class="n">Untouched, running for 12 days</p>
+  </section>
+
+  <div class="end"></div>
+</main>
+</body>
+</html>

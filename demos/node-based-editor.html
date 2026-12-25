@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vapourloom: Rain on a Cedar Porch</title>
+<style id="core">
+.node-based-editor {
+  --oil: #f5bd3f; --spirit: #5fd0d6; --mist: #ff7a5c; --tint: #a3d16a; --glass: #efe8d8; /* one colour per type */
+  --canvas: #0b0d0f; --dot: #3a4248; --grid: 22px; /* dotted ground and its spacing */
+  --panel: #14171a; --node: #1d2226; --line: #353c42; --text: #ecede8; --muted: #a0a8a6; --ink: #14171a;
+  --speed: 1.6s; /* time a bead takes to move one step */
+  --height: 640px; /* height of the whole editor */
+  --w: 180px; --head: 40px; --row: 32px; --pad: 8px; /* box metrics: port centre = y + head + pad + row / 2 */
+  display: grid; grid-template: minmax(0, 1fr) / 176px minmax(0, 1fr) 264px; height: var(--height);
+  background: var(--panel); color: var(--text); color-scheme: dark; font: 500 14px/1.4 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.node-based-editor * { box-sizing: border-box; margin: 0; padding: 0; list-style: none; }
+.node-based-editor :is([data-type=oil], [data-in=oil], [data-out=oil]) { --c: var(--oil); --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 1S3 7 3 10a5 5 0 0 0 10 0C13 7 8 1 8 1z'/></svg>"); }
+.node-based-editor :is([data-type=spirit], [data-in=spirit], [data-out=spirit]) { --c: var(--spirit); --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5.5 1h5v1.6h-1V6l4 7a1.3 1.3 0 0 1-1.2 2H3.7a1.3 1.3 0 0 1-1.2-2l4-7V2.600h-1z'/></svg>"); }
+.node-based-editor :is([data-type=mist], [data-in=mist], [data-out=mist]) { --c: var(--mist); --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 2h14l-5 6.500V15l-4-2.500v-4z'/></svg>"); }
+.node-based-editor [data-type=glass] { --c: var(--glass); --icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M6 1h4v3H6zM5 5h6a3 3 0 0 1 3 3v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a3 3 0 0 1 3-3z'/></svg>"); }
+.node-based-editor :is([data-in=tint], [data-out=tint]) { --c: var(--tint); }
+
+/* canvas, wires */
+.node-based-editor__canvas { display: grid; overflow: auto; background: radial-gradient(circle, var(--dot) 1.4px, #0000 1.8px) 0 0 / var(--grid) var(--grid) local var(--canvas); }
+.node-based-editor__stage { position: relative; width: 800px; height: 600px; margin: auto; }
+.node-based-editor__wires { position: absolute; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; pointer-events: none; }
+.node-based-editor__wires use:nth-of-type(1) { stroke-width: 14; opacity: .17; }
+.node-based-editor__wires use:nth-of-type(2) { stroke-width: 3.5; }
+.node-based-editor__wires use:nth-of-type(3) { stroke-width: 8; stroke-dasharray: .01 27.99; animation: node-based-editor-flow var(--speed) linear infinite; }
+.node-based-editor__narrow { display: none; }
+@keyframes node-based-editor-flow { to { stroke-dashoffset: -28; } }
+
+/* boxes, ports */
+.node-based-editor__node { position: absolute; left: calc(var(--x) * 1px); top: calc(var(--y) * 1px); width: var(--w); border-radius: 12px; background: var(--node); box-shadow: 0 0 0 1px var(--line), 0 16px 32px #000a; }
+.node-based-editor__node h3 { display: flex; align-items: center; gap: 8px; height: var(--head); padding: 0 12px; border-radius: 12px 12px 0 0; background: var(--c); color: var(--ink); font-size: 15px; white-space: nowrap; }
+.node-based-editor__node ul { padding: var(--pad) 0; }
+.node-based-editor__node li { display: flex; font-size: 13px; line-height: var(--row); }
+.node-based-editor__node span { position: relative; padding: 0 15px; pointer-events: none; }
+.node-based-editor__node span::before { content: ""; position: absolute; left: -7px; top: calc(50% - 7px); width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--canvas), 0 0 14px 2px var(--c); }
+.node-based-editor__node [data-out] { margin-left: auto; }
+.node-based-editor__node [data-out]::before { left: auto; right: -7px; }
+.node-based-editor__node p { padding: 0 15px 12px; color: var(--muted); font-size: 12px; line-height: 18px; }
+.node-based-editor__node svg { display: block; height: 120px; margin: auto; padding-bottom: 14px; }
+.node-based-editor__node input { appearance: none; position: absolute; inset: 0; border-radius: 12px; cursor: pointer; outline: 2px solid #0000; outline-offset: 4px; }
+.node-based-editor__node input:hover { outline-color: var(--line); }
+.node-based-editor__node input:checked { outline-color: var(--c); box-shadow: 0 0 44px -6px var(--c); }
+.node-based-editor__node input:focus-visible { outline-color: #fff; }
+
+/* palette, settings */
+.node-based-editor__palette, .node-based-editor__settings { padding: 16px; overflow: auto; }
+.node-based-editor h2 { margin: 18px 0 8px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.node-based-editor h2:first-child { margin-top: 0; }
+.node-based-editor__palette ul { display: grid; gap: 6px; }
+.node-based-editor__palette li, .node-based-editor__settings h3 { display: flex; align-items: center; gap: 20px; height: 38px; padding-left: 11px; border-radius: 8px; background: linear-gradient(90deg, var(--c) 38px, var(--node) 0); font-size: 14px; }
+.node-based-editor :is(h3, [data-type]:is(li))::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--ink); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.node-based-editor__settings section { display: none; gap: 24px; }
+.node-based-editor:has([value=bergamot]:checked) [data-for=bergamot], .node-based-editor:has([value=cedar]:checked) [data-for=cedar],
+.node-based-editor:has([value=spirit]:checked) [data-for=spirit], .node-based-editor:has([value=dilute]:checked) [data-for=dilute],
+.node-based-editor:has([value=bottle]:checked) [data-for=bottle] { display: grid; }
+.node-based-editor__settings label { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.node-based-editor small { color: var(--muted); font-size: 12px; }
+.node-based-editor [type=range] { appearance: none; grid-column: 1 / -1; width: 100%; height: 22px; border-radius: 8px; background: linear-gradient(90deg, var(--line), var(--c)) center / 100% 4px no-repeat; cursor: pointer; }
+.node-based-editor [type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 4px solid var(--panel); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.node-based-editor [type=range]::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border: 4px solid var(--panel); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--c); }
+.node-based-editor fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; min-width: 0; border: 0; }
+.node-based-editor legend { margin-bottom: 8px; }
+.node-based-editor fieldset label { display: block; border-radius: 8px; background: var(--node); line-height: 34px; text-align: center; cursor: pointer; }
+.node-based-editor fieldset input { appearance: none; position: absolute; }
+.node-based-editor fieldset label:has(:checked) { background: var(--c); color: var(--ink); }
+.node-based-editor :is([type=range]:focus-visible, label:has([type=radio]:focus-visible)) { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .node-based-editor { --w: 128px; --head: 34px; --row: 26px; --pad: 6px; height: auto; grid-template: auto / minmax(0, 1fr); }
+  .node-based-editor__palette { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px; }
+  .node-based-editor__palette ul { display: contents; }
+  .node-based-editor__palette li { height: 32px; gap: 14px; padding-left: 7px; background: linear-gradient(90deg, var(--c) 30px, var(--node) 0); font-size: 12px; }
+  .node-based-editor__palette h2, .node-based-editor__node p, .node-based-editor__wide { display: none; }
+  .node-based-editor__narrow { display: inline; }
+  .node-based-editor__stage { width: 360px; height: 392px; }
+  .node-based-editor__node { left: calc(var(--nx) * 1px); top: calc(var(--ny) * 1px); }
+  .node-based-editor__node h3 { padding: 0 10px; font-size: 13px; }
+  .node-based-editor__node svg { height: 84px; padding-bottom: 10px; }
+  .node-based-editor__settings section { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .node-based-editor__wires use { animation: none !important; } }
+</style>
+<style id="scene">
+body { display: grid; grid-template-rows: 56px minmax(0, 1fr); height: 100vh; margin: 0; background: #14171a; color: #ecede8; font: 500 13px/1.3 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; }
+.bar { display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #2a3035; }
+.bar h1 { margin: 0; font: 400 21px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.bar p { margin: 0; color: #a0a8a6; }
+.key { display: flex; gap: 18px; margin: 0 0 0 auto; padding: 0; list-style: none; color: #c3c9c6; }
+.key li::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--k); }
+.live { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.live input { appearance: none; width: 34px; height: 20px; margin: 0; border-radius: 10px; background: radial-gradient(circle at 10px, #ecede8 6px, #0000 6.5px) #3a4248; cursor: pointer; }
+.live input:checked { background: radial-gradient(circle at 24px, #14171a 6px, #0000 6.5px) #ff7a5c; }
+.live input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body:has(.live input:not(:checked)) .node-based-editor__wires use { animation-play-state: paused; }
+.node-based-editor { height: auto; min-height: 0; }
+.node-based-editor__canvas { border-inline: 1px solid #2a3035; }
+@media (max-width: 820px) {
+  body { height: auto; grid-template-rows: 50px auto; }
+  .bar { gap: 12px; padding: 0 12px; }
+  .key { display: none; }
+  .live { margin-left: auto; }
+  .node-based-editor__canvas { border: solid #2a3035; border-width: 1px 0; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Vapourloom</h1>
+  <p>Rain on a cedar porch</p>
+  <ul class="key"><li style="--k:#f5bd3f">Oil</li><li style="--k:#5fd0d6">Spirit</li><li style="--k:#ff7a5c">Mist</li><li style="--k:#a3d16a">Tint</li></ul>
+  <label class="live"><input type="checkbox" checked>Live</label>
+</header>
+<!-- use:start -->
+<div class="node-based-editor">
+  <aside class="node-based-editor__palette" aria-label="Blocks">
+    <h2>Oils</h2>
+    <ul><li data-type="oil">Citrus</li><li data-type="oil">Wood</li><li data-type="oil">Resin</li></ul>
+    <h2>Solvents</h2>
+    <ul><li data-type="spirit">Spirit</li><li data-type="spirit">Water</li></ul>
+    <h2>Process</h2>
+    <ul><li data-type="mist">Dilute</li><li data-type="mist">Blend</li></ul>
+    <h2>Finish</h2>
+    <ul><li data-type="glass">Bottle</li></ul>
+  </aside>
+
+  <div class="node-based-editor__canvas">
+    <div class="node-based-editor__stage">
+      <svg class="node-based-editor__wires" aria-hidden="true">
+        <defs><g id="nbe-wires">
+          <g class="node-based-editor__wide">
+            <path style="stroke:var(--tint)" d="M200 312C370 312 430 356 600 356"/>
+            <path style="stroke:var(--spirit)" d="M200 520C300 520 210 216 310 216"/>
+            <path style="stroke:var(--oil)" d="M200 84C260 84 250 152 310 152M200 280C265 280 245 184 310 184"/>
+            <path style="stroke:var(--mist)" d="M490 152C560 152 530 324 600 324"/>
+          </g>
+          <g class="node-based-editor__narrow">
+            <path style="stroke:var(--tint)" d="M136 209C180 209 172 277 216 277"/>
+            <path style="stroke:var(--spirit)" d="M136 343C196 343 156 131 216 131"/>
+            <path style="stroke:var(--oil)" d="M136 67C176 67 176 79 216 79M136 183C180 183 172 105 216 105"/>
+            <path style="stroke:var(--mist)" d="M344 79C376 79 372 174 330 174H230C188 174 184 251 216 251"/>
+          </g>
+        </g></defs>
+        <use href="#nbe-wires"/><use href="#nbe-wires"/><use href="#nbe-wires"/>
+      </svg>
+
+      <article class="node-based-editor__node" data-type="oil" style="--x:20;--y:20;--nx:8;--ny:14">
+        <input type="radio" name="nbe" value="bergamot" aria-label="Bergamot">
+        <h3>Bergamot</h3>
+        <ul><li><span data-out="oil">Oil</span></li></ul>
+        <p>Cold-pressed peel</p>
+      </article>
+      <article class="node-based-editor__node" data-type="oil" style="--x:20;--y:216;--nx:8;--ny:130">
+        <input type="radio" name="nbe" value="cedar" aria-label="Cedar">
+        <h3>Cedar</h3>
+        <ul><li><span data-out="oil">Oil</span></li><li><span data-out="tint">Tint</span></li></ul>
+        <p>Heartwood, aged dry</p>
+      </article>
+      <article class="node-based-editor__node" data-type="spirit" style="--x:20;--y:456;--nx:8;--ny:290">
+        <input type="radio" name="nbe" value="spirit" aria-label="Grain spirit">
+        <h3>Grain spirit</h3>
+        <ul><li><span data-out="spirit">Spirit</span></li></ul>
+        <p>Neutral, unscented</p>
+      </article>
+      <article class="node-based-editor__node" data-type="mist" style="--x:310;--y:88;--nx:216;--ny:26">
+        <input type="radio" name="nbe" value="dilute" aria-label="Dilute" checked>
+        <h3>Dilute</h3>
+        <ul><li><span data-in="oil">Top</span><span data-out="mist">Mist</span></li><li><span data-in="oil">Base</span></li><li><span data-in="spirit">Solvent</span></li></ul>
+        <p>Thins oil to a fine mist</p>
+      </article>
+      <article class="node-based-editor__node" data-type="glass" style="--x:600;--y:260;--nx:216;--ny:198">
+        <input type="radio" name="nbe" value="bottle" aria-label="Bottle">
+        <h3>Bottle</h3>
+        <ul><li><span data-in="mist">Perfume</span></li><li><span data-in="tint">Tint</span></li></ul>
+        <svg viewBox="0 0 80 98" aria-hidden="true"><path fill="var(--glass)" d="M29 2h22v16H29zM34 20h12v6H34z"/><rect x="6" y="28" width="68" height="66" rx="14" fill="none" stroke="var(--glass)" stroke-width="3"/><path fill="var(--mist)" d="M12 54q14-7 28 0t28 0v26a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z"/></svg>
+      </article>
+    </div>
+  </div>
+
+  <aside class="node-based-editor__settings" aria-label="Settings">
+    <h2>Settings</h2>
+    <section data-type="oil" data-for="bergamot">
+      <h3>Bergamot</h3>
+      <label>Drops<input type="range" value="60"><small>Few</small><small>Many</small></label>
+      <label>Peel<input type="range" value="30"><small>Green</small><small>Ripe</small></label>
+    </section>
+    <section data-type="oil" data-for="cedar">
+      <h3>Cedar</h3>
+      <label>Drops<input type="range" value="40"><small>Few</small><small>Many</small></label>
+      <label>Smoke<input type="range" value="15"><small>Clean</small><small>Charred</small></label>
+    </section>
+    <section data-type="spirit" data-for="spirit">
+      <h3>Grain spirit</h3>
+      <label>Volume<input type="range" value="70"><small>Splash</small><small>Full jar</small></label>
+    </section>
+    <section data-type="mist" data-for="dilute">
+      <h3>Dilute</h3>
+      <label>Strength<input type="range" value="68"><small>Sheer</small><small>Dense</small></label>
+      <label>Stir<input type="range" value="28"><small>Still</small><small>Brisk</small></label>
+      <label>Warmth<input type="range" value="46"><small>Cellar</small><small>Skin</small></label>
+      <fieldset><legend>Method</legend><label><input type="radio" name="nbe-method" checked>Drip</label><label><input type="radio" name="nbe-method">Pour</label><label><input type="radio" name="nbe-method">Spray</label></fieldset>
+    </section>
+    <section data-type="glass" data-for="bottle">
+      <h3>Bottle</h3>
+      <label>Fill<input type="range" value="55"><small>Sample</small><small>Brimful</small></label>
+      <label>Glass<input type="range" value="20"><small>Clear</small><small>Smoked</small></label>
+    </section>
+  </aside>
+</div>
+<!-- use:end -->
+</body>
+</html>

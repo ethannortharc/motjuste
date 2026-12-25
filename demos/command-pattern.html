@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue sheet, Act Two at the Halfmoon</title>
+<style id="scene">
+:root{--ink:#1b2050;--moon:#ffd75e;--off:64px;--rail:18px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+body{display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,34vw);min-height:100vh;background:#dcdff0;color:var(--ink);font:500 18px/1.25 "Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}
+.stage{display:block;width:100%;height:100vh;min-height:640px;background:#2b3270}
+.stage text{font:600 24px var(--mono);fill:#fff}
+.stage .m{fill:var(--moon)}
+.arrow{fill:none;stroke:var(--moon);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.4}
+.arrow.un{opacity:1}
+.hang{transform:translateY(125px)}
+
+.desk{border-left:var(--rail) solid var(--ink);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 0}
+.desk p{font-size:15px;font-weight:600;padding-left:20px}
+.desk p.w{padding-left:calc(var(--off) + 20px);margin-top:6px}
+.slot{position:relative;width:calc(100% - var(--off) - 22px)}
+.slot::before,.slip::before{content:"";position:absolute;left:calc(var(--rail)*-1);width:var(--rail);top:50%;height:24px;margin-top:-12px}
+.slot::before{background:#6d76b8}
+.slip{position:relative;background:var(--c);border-radius:0 8px 8px 0;min-height:60px;padding:0 18px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 #1b205030}
+.slip::before{background:var(--c)}
+.slip b{font-weight:700}
+.slip i{font:500 14px var(--mono);margin-left:auto;white-space:nowrap}
+.wait .slip{transform:translateX(var(--off));border-radius:8px}
+.big .slip{display:block;padding:18px;border-radius:0 10px 10px 0;transform:translateX(calc(var(--off)*.5));box-shadow:0 8px 0 #1b205038}
+.big b{display:block;font-size:26px;line-height:1.1;margin-bottom:14px}
+.row{display:flex;gap:12px;align-items:baseline;padding:9px 10px;margin:4px -8px 0;border-radius:5px;font-size:16px;white-space:nowrap}
+.row code{font:700 16px var(--mono);width:9ch}
+.row.un{background:var(--ink);color:var(--moon)}
+.keys{display:flex;gap:14px;margin:12px 22px 6px var(--off)}
+.keys span{flex:1;text-align:center;font-size:20px;font-weight:700;padding:16px 0;border-radius:10px;background:var(--ink);color:#fff;box-shadow:0 7px 0 #8b92c4}
+.keys .un{background:var(--moon);color:var(--ink);transform:translateY(5px);box-shadow:0 2px 0 #8b92c4}
+
+@media (max-width:800px){
+:root{--off:44px;--rail:16px}
+body{grid-template-columns:minmax(0,1fr);font-size:16px;align-content:start}
+.stage{height:auto;min-height:0;aspect-ratio:800/720}
+.stage text{font-size:28px}
+.desk{gap:7px;padding:10px 0 14px}
+.desk p{font-size:13px;padding-left:14px}
+.desk p.w{padding-left:calc(var(--off) + 14px);margin-top:4px}
+.slot{width:calc(100% - var(--off) - 14px)}
+.slip{min-height:38px;padding:0 14px}
+.slip i{font-size:13px}
+.big .slip{padding:11px 14px 12px}
+.big b{font-size:20px;margin-bottom:5px}
+.row{padding:5px 8px;margin-top:3px;font-size:15px}
+.row code{font-size:15px}
+.keys{margin:5px 14px 4px var(--off)}
+.keys span{font-size:16px;padding:9px 0}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.hang,.big .slip,.row,.keys span,.arrow{animation:12s -7s infinite ease-in-out}
+.hang{animation-name:hang}
+.big .slip{animation-name:plug}
+.row{animation-name:row}
+.keys span{animation-name:key}
+.arrow{animation-name:arrow}
+.row.un,.keys .un,.arrow.un{animation-delay:-13s}
+}
+@keyframes hang{0%,15%,84%,100%{transform:translateY(265px)}34%,65%{transform:none}}
+@keyframes plug{0%,12%,72%,100%{transform:translateX(var(--off))}19%,64%{transform:none}}
+@keyframes row{0%,10%,39%,100%{background:#1b205000;color:var(--ink)}13%,36%{background:var(--ink);color:var(--moon)}}
+@keyframes key{0%,8%,24%,100%{background:var(--ink);color:#fff;transform:none;box-shadow:0 7px 0 #8b92c4}11%,20%{background:var(--moon);color:var(--ink);transform:translateY(5px);box-shadow:0 2px 0 #8b92c4}}
+@keyframes arrow{0%,10%,39%,100%{opacity:.4}14%,35%{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="stage" viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A theatre stage. A paper moon on a rope is raised to 6 metres by execute and lowered back to 1 metre by undo.">
+<defs>
+<pattern id="fold" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="#d8483c" d="M0 0h40v40H0z"/><path fill="#b73433" d="M26 0h14v40H26z"/></pattern>
+<pattern id="val" width="100" height="90" patternUnits="userSpaceOnUse"><path fill="#e65a48" d="M0 0H100V55Q50 110 0 55Z"/><path fill="none" stroke="#ffd75e" stroke-width="4" d="M0 50Q50 105 100 50"/></pattern>
+<pattern id="stars" width="170" height="130" patternUnits="userSpaceOnUse" fill="#aab3ea"><circle cx="30" cy="24" r="2.5"/><circle cx="118" cy="62" r="1.8"/><circle cx="66" cy="104" r="2"/></pattern>
+<pattern id="board" width="800" height="28" patternUnits="userSpaceOnUse" y="610"><path fill="#8a5866" d="M0 0h800v28H0z"/><path fill="#754654" d="M0 0h800v3H0z"/></pattern>
+<path id="drape" fill="url(#fold)" d="M-60 0H130C130 230 105 350 62 425C92 500 98 570 98 640H-60Z"/>
+<path id="arr" d="M298 460V262M284 278l14-16 14 16"/>
+</defs>
+
+<path fill="#2b3270" d="M0 0h800v720H0z"/>
+<path fill="url(#stars)" d="M0 90h800v340H0z"/>
+<path fill="#39428a" d="M-20 520C90 420 190 440 300 480S560 400 660 430 780 470 820 460V640H-20Z"/>
+
+<g transform="translate(400 235)">
+<g class="hang">
+<path stroke="#dfe3ff" stroke-width="3" d="M0-700V-70"/>
+<circle r="78" fill="#ffd75e"/>
+<g fill="#efb93f"><circle cx="-28" cy="-22" r="15"/><circle cx="24" cy="14" r="21"/><circle cx="-24" cy="36" r="9"/><circle cx="30" cy="-38" r="8"/></g>
+</g>
+</g>
+
+<path fill="#1b2050" d="M-20 540C100 470 230 470 340 500S480 490 560 470 760 480 820 500V640H-20Z"/>
+<path fill="url(#board)" d="M0 610h800v110H0z"/>
+
+<g fill="none" stroke="#ffd75e" stroke-width="3" stroke-dasharray="7 9" opacity=".75"><circle cx="400" cy="235" r="86"/><circle cx="400" cy="500" r="86"/></g>
+<use href="#arr" class="arrow"/>
+<g transform="rotate(180 400 361)"><use href="#arr" class="arrow un"/></g>
+<text x="282" y="352" text-anchor="end">execute()</text>
+<text x="518" y="352">undo()</text>
+<text class="m" x="500" y="205">6 m</text>
+<text class="m" x="500" y="535">1 m</text>
+
+<g>
+<path fill="#5b3546" d="M198 590h14v50h-14z"/>
+<path fill="#4fae85" d="M205 398l38 74h-20l34 62h-22l36 66H139l36-66h-22l34-62h-20z"/>
+<path fill="#348a68" d="M205 398l38 74h-20l34 62h-22l36 66h-66z"/>
+<path fill="#1b2050" d="M150 636h110v10H150z"/><circle cx="168" cy="651" r="9" fill="#1b2050"/><circle cx="242" cy="651" r="9" fill="#1b2050"/>
+</g>
+<g>
+<path fill="#7f88c4" d="M661 440h8v200h-8zM642 638h46v10h-46zM651 402h28l8 38h-44zM655 394h20v8h-20z"/>
+<circle cx="665" cy="420" r="40" fill="none" stroke="#f7a546" stroke-width="3" stroke-dasharray="6 8"/>
+</g>
+
+<use href="#drape"/><use href="#drape" transform="translate(800) scale(-1 1)"/>
+<path fill="url(#val)" d="M0 0h800v90H0z"/>
+</svg>
+
+<main class="desk">
+<p>Done</p>
+<div class="slot"><div class="slip" style="--c:#f38673"><b>Open the curtain</b><i>undo: close</i></div></div>
+<div class="slot"><div class="slip" style="--c:#74c8a1"><b>Roll in the tree</b><i>undo: roll out</i></div></div>
+<div class="slot big"><div class="slip" style="--c:#ffd75e"><b>Raise the moon</b>
+<div class="row"><code>execute()</code>save 1 m, rise to 6 m</div>
+<div class="row un"><code>undo()</code>back to saved 1 m</div>
+</div></div>
+<p class="w">Waiting</p>
+<div class="slot wait"><div class="slip" style="--c:#f7a546"><b>Light the lamp</b></div></div>
+<div class="slot wait"><div class="slip" style="--c:#f38673"><b>Close the curtain</b></div></div>
+<div class="keys"><span>Go</span><span class="un">Undo</span></div>
+</main>
+</body>
+</html>

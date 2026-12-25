@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halcombe Mill, winter cloth</title>
+<style id="core">
+.display {
+  /* high-contrast cut, for large sizes only */
+  --display-face: Didot, "Bodoni 72", "Bodoni MT", "Bodoni Moda", "Libre Bodoni",
+    "Sitka Banner", "Noto Serif Display", "Playfair Display", "Times New Roman", serif;
+  /* sturdy partner, for everything small */
+  --display-text-face: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --display-size: clamp(5rem, 30vw, 24rem); /* keep above about 40px */
+  --display-tracking: -.03em;               /* tighter as the size grows */
+  --display-leading: .86;                   /* line height of the large cut */
+  --display-text-size: 1.0625rem;           /* body copy */
+  --display-gap: .75rem;                    /* space between the two */
+
+  display: grid;
+  justify-content: center;
+  gap: var(--display-gap);
+  font-family: var(--display-text-face);
+  font-optical-sizing: auto; /* variable fonts pick the right cut by size */
+}
+.display__title {
+  margin: 0;
+  font: 400 var(--display-size)/var(--display-leading) var(--display-face);
+  letter-spacing: var(--display-tracking);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.display__text {
+  /* copy takes the width of the title above it */
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  columns: 2 17em;
+  column-gap: 2.5em;
+  font: 400 var(--display-text-size)/1.5 var(--display-text-face);
+  letter-spacing: .003em;
+}
+</style>
+<style id="scene">
+:root { --lilac: #cfb6ea; --pale: #eadcf8; --aubergine: #2c0f31; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--aubergine);
+  background: var(--aubergine);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.top {
+  display: grid;
+  align-content: center;
+  padding: 28px 0 30px;
+  background: radial-gradient(90% 120% at 28% 0, #dfccf4, var(--lilac) 60%, #c3a6e2);
+}
+.top > .display { --display-size: min(33vw, 50vh); }
+.small {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--pale);
+}
+.cut {
+  /* both halves get the same treatment, only the typeface differs */
+  --display-size: 132px;
+  display: block;
+  padding: 26px 48px 34px;
+}
+.cut + .cut { border-left: 1px solid #6d4577; }
+.cut p { margin: 0; }
+.label { font-size: 14px; line-height: 1.4; color: #c4a3dc; }
+.cut .glass {
+  width: max-content;
+  font-size: var(--display-size);
+  line-height: 1.02;
+  filter: url(#glass);
+}
+.cut .copy {
+  max-width: 420px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.face { font-family: var(--display-text-face); }
+.ring {
+  position: relative;
+  outline: 1px solid #b58ad3;
+  outline-offset: 3px;
+  border-radius: 9px;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  height: 15px;
+  border-left: 1px solid #b58ad3;
+}
+.defs { position: absolute; }
+@media (max-width: 760px) {
+  .top { padding: 20px 0 22px; }
+  .top > .display { --display-text-size: 15px; --display-gap: 8px; }
+  .small { grid-template-columns: 1fr; }
+  .cut { --display-size: 108px; padding: 16px 24px 20px; }
+  .cut + .cut { border-left: 0; border-top: 1px solid #6d4577; }
+}
+</style>
+</head>
+<body>
+<main class="top">
+<!-- use:start -->
+<article class="display">
+  <h1 class="display__title">Velvet</h1>
+  <p class="display__text">Our winter cloth is dyed four times at the Halcombe mill, then left to rest until the first frost. Aubergine, plum, damson and one pale lilac, sold by the metre until it runs out.</p>
+</article>
+<!-- use:end -->
+</main>
+
+<section class="small" aria-label="Both cuts at 13 pixels">
+  <div class="display cut">
+    <p class="label">Headline cut at 13 px, under a glass</p>
+    <p class="display__title glass" aria-hidden="true">Velvet</p>
+    <p class="display__title copy"><span class="ring">Velvet</span> is woven face to face, two cloths at once, then sliced apart by a running blade. Brush it one way and it darkens; brush it back and the light returns.</p>
+  </div>
+  <div class="display cut">
+    <p class="label">Text cut at 13 px, under a glass</p>
+    <p class="face glass" aria-hidden="true">Velvet</p>
+    <p class="face copy"><span class="ring">Velvet</span> is woven face to face, two cloths at once, then sliced apart by a running blade. Brush it one way and it darkens; brush it back and the light returns.</p>
+  </div>
+</section>
+
+<!-- Soften, then harden: any stroke too thin for a small size drops out. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <filter id="glass" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="2.7"/>
+    <feComponentTransfer><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer>
+  </filter>
+</svg>
+</body>
+</html>

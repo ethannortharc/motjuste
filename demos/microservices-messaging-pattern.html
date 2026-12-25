@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal Lane: the orders that waited for Courier</title>
+<style id="scene">
+:root{--ink:#2a1538;--paper:#d9cfec;--groove:#4a2f5e;--slip:#ffd23f;--leaf:#1f6b4a;--rose:#cf2c5c}
+html,body{margin:0;height:100%;background:var(--paper)}
+body{font-family:"Avenir Next","Segoe UI",Candara,"Noto Sans",system-ui,sans-serif;color:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.d,.m{width:100%;height:100vh;height:100dvh}
+.d{display:block}
+.m{display:none;min-height:700px}
+text{fill:var(--ink);font-weight:600}
+.n{font-weight:700}
+.slab{fill:var(--ink)}
+.gr{fill:var(--groove)}
+.hot{fill:#7d3f7f}
+.pipe{stroke:var(--ink);stroke-width:4;fill:none}
+.on{fill:#f4ecff}
+.ch{fill:#c9b4de;font-size:20px}
+.aw{fill:var(--leaf)}
+
+/* wide layout: positions on the route */
+.d{--s:225px 420px;--i:330px 420px;--m:445px 420px}
+.d .r use{scale:1.2}
+.d .r1{--b:445px 230px;--f:856px 230px;--e:1075px 230px}
+.d .r3{--b:445px 610px;--f:856px 610px;--e:1075px 610px}
+.d .k{--e:1075px 420px}
+.d .k use:nth-child(1){--q:856px 420px}
+.d .k use:nth-child(2){--q:758px 420px}
+.d .k use:nth-child(3){--q:660px 420px}
+.d .k use:nth-child(4){--q:562px 420px}
+.d .cap{fill:var(--slip);font-size:22px}
+.d .sh{font-size:23px}
+
+/* phone layout: same route, top to bottom */
+.m{--s:195px 100px;--i:195px 163px;--m:195px 269px}
+.m .r1{--b:75px 269px;--f:75px 580px;--e:75px 680px}
+.m .r3{--b:315px 269px;--f:315px 580px;--e:315px 680px}
+.m .k{--e:195px 680px}
+.m .k use:nth-child(1){--q:195px 580px}
+.m .k use:nth-child(2){--q:195px 524px}
+.m .k use:nth-child(3){--q:195px 468px}
+.m .k use:nth-child(4){--q:195px 412px}
+.m .cap{font-size:15px;text-anchor:middle}
+.m .sh{font-size:27px}
+
+/* still state: three wait, one is on its way */
+.r use{opacity:0;translate:var(--f)}
+.r use:nth-child(3){opacity:1}
+.k use{translate:var(--q)}
+.k use:nth-child(-n+4){opacity:1}
+.k use:nth-child(4){translate:var(--i)}
+.back{opacity:0}
+
+@media (max-aspect-ratio:1/1),(max-width:700px){.d{display:none}.m{display:block}}
+
+@media (prefers-reduced-motion:no-preference){
+.r use{animation:go 20s calc(var(--d) - 31s) infinite}
+.r use:nth-child(1){--d:0s}
+.r use:nth-child(2){--d:4s}
+.r use:nth-child(3){--d:8s}
+.r use:nth-child(4){--d:12s}
+.r use:nth-child(5){--d:16s}
+.k use:nth-child(n){animation-delay:-11s}
+.k use:nth-child(1){animation-name:q1}
+.k use:nth-child(2){animation-name:q2}
+.k use:nth-child(3){animation-name:q3}
+.k use:nth-child(4){animation-name:q4}
+.k use:nth-child(5){animation-name:q5}
+.sh{animation:shut 20s -11s infinite}
+.wait{animation:wait 20s -11s infinite}
+.back{animation:back 20s -11s infinite}
+}
+@keyframes go{
+0%{translate:var(--s);opacity:0}1%{translate:var(--s);opacity:1}
+7%,8%{translate:var(--m)}12%{translate:var(--b)}18%,21%{translate:var(--f)}
+25%{translate:var(--e);opacity:1}26.5%,100%{translate:var(--e);opacity:0}}
+@keyframes q1{
+0%{translate:var(--s);opacity:0}1%{translate:var(--s);opacity:1}
+7%,8%{translate:var(--m)}14%,76%{translate:var(--q)}
+82%{translate:var(--e);opacity:1}83%,100%{translate:var(--e);opacity:0}}
+@keyframes q2{
+0%,20%{translate:var(--s);opacity:0}21%{translate:var(--s);opacity:1}
+27%,28%{translate:var(--m)}34%,79.5%{translate:var(--q)}
+85.5%{translate:var(--e);opacity:1}86.5%,100%{translate:var(--e);opacity:0}}
+@keyframes q3{
+0%,40%{translate:var(--s);opacity:0}41%{translate:var(--s);opacity:1}
+47%,48%{translate:var(--m)}54%,83%{translate:var(--q)}
+89%{translate:var(--e);opacity:1}90%,100%{translate:var(--e);opacity:0}}
+@keyframes q4{
+0%,60%{translate:var(--s);opacity:0}61%{translate:var(--s);opacity:1}
+67%,68%{translate:var(--m)}74%,86.5%{translate:var(--q)}
+92.5%{translate:var(--e);opacity:1}93.5%,100%{translate:var(--e);opacity:0}}
+@keyframes q5{
+0%,80%{translate:var(--s);opacity:0}81%{translate:var(--s);opacity:1}
+87%,90%{translate:var(--m)}
+96%{translate:var(--e);opacity:1}97%,100%{translate:var(--e);opacity:0}}
+@keyframes shut{0%,73%{translate:0 0}76%,97%{translate:0 -84px}100%{translate:0 0}}
+@keyframes wait{0%,75%{opacity:1}75.5%,98.5%{opacity:0}99%,100%{opacity:1}}
+@keyframes back{0%,75.5%{opacity:0}76%,98%{opacity:1}98.5%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="slat" width="20" height="13" patternUnits="userSpaceOnUse"><path fill="#8d7aa8" d="M0 0h20v13H0z"/><path fill="#6b5788" d="M0 10h20v3H0z"/></pattern>
+<path id="p" fill="#ffd23f" stroke="#2a1538" stroke-width="2" d="M-34-23H23L34-12V23H-34z"/>
+<g id="o1" font-size="24" text-anchor="middle"><use href="#p"/><text class="n" y="9">#41</text></g>
+<g id="o2" font-size="24" text-anchor="middle"><use href="#p"/><text class="n" y="9">#42</text></g>
+<g id="o3" font-size="24" text-anchor="middle"><use href="#p"/><text class="n" y="9">#43</text></g>
+<g id="o4" font-size="24" text-anchor="middle"><use href="#p"/><text class="n" y="9">#44</text></g>
+<g id="o5" font-size="24" text-anchor="middle"><use href="#p"/><text class="n" y="9">#45</text></g>
+<path id="sc" d="M0 0h25v22a12.5 12.5 0 0 1-25 0zm50 0h25v22a12.5 12.5 0 0 1-25 0zm50 0h25v22a12.5 12.5 0 0 1-25 0zm50 0h25v22a12.5 12.5 0 0 1-25 0z"/>
+<path id="w" fill="#fff3c9" stroke="#2a1538" stroke-width="4" d="M-92-42H92V42H-92z"/>
+<g id="a"><use href="#sc" x="-100" y="-62" class="aw"/><use href="#sc" x="-75" y="-62" fill="#fff"/><path fill="#2a1538" d="M-100 40h200v10h-200z"/></g>
+<g id="tu"><path d="M0 40V0M0 34q-12-3-13-17M0 34q12-3 13-17" fill="none" stroke="#1f6b4a" stroke-width="4"/><path fill="#cf2c5c" d="M-11-17l6 6 5-8 5 8 6-6V-3a11 11 0 0 1-22 0z"/></g>
+<g id="flo"><use href="#tu" x="-22" y="6"/><use href="#tu" x="22" y="6"/><use href="#tu"/></g>
+<g id="inv" stroke="#2a1538" stroke-width="3"><path fill="#fff" d="M-19-20H19V34l-6-5-7 5-6-5-6 5-7-5-6 5z"/><path d="M-11-9H11M-11 1H11M-11 11H3"/></g>
+<g id="bik" fill="none" stroke="#2a1538" stroke-width="3.5"><circle cx="-20" cy="22" r="13"/><circle cx="20" cy="22" r="13"/><path d="M-20 22l9-22H13L0 22H-20M0 22l-13-27M-19-6h12M20 22L11-9h9"/></g>
+<g id="til"><path fill="#2a1538" d="M-26 12H26L32 40H-32zM-18-18H18V6H-18z"/><path fill="#ffd23f" d="M-13-13H13V1H-13z"/><path d="M-17 20H17M-19 29H19" stroke="#fff3c9" stroke-width="4" stroke-dasharray="6 5"/></g>
+<g id="shu"><path fill="url(#slat)" d="M-90-40H90V40H-90z"/><path fill="#cf2c5c" d="M-60-14H60V26H-60z"/><text y="14" text-anchor="middle" style="fill:#fff">offline</text></g>
+</defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="Checkout posts flower orders to a broker. Florist and Invoices take theirs at once; Courier is offline, so its orders wait in its channel until it returns.">
+<path class="pipe" d="M280 420h100M900 230h130M900 420h130M900 610h130"/>
+<path class="slab" d="M370 84H910V696H370z"/>
+<path class="gr" d="M400 197h510v66H490v124h420v66H490v124h420v66H400V453h-30v-66h30z"/>
+<path class="hot" d="M490 387h420v66H490z"/>
+<text class="n on" x="400" y="142" font-size="38">Broker</text>
+<text class="ch" x="506" y="183">florist channel</text>
+<text class="ch" x="506" y="373">courier channel</text>
+<text class="ch" x="506" y="563">invoices channel</text>
+<text class="cap wait" x="506" y="485">orders wait until Courier is back</text>
+<text class="cap back" x="506" y="485">Courier is back, catching up</text>
+
+<text class="n" x="40" y="326" font-size="38">Checkout</text>
+<g transform="translate(165 420)scale(1.25)"><use href="#w"/><use href="#til" x="-46"/><use href="#a"/></g>
+<text x="40" y="522" font-size="25">posts the order,</text>
+<text x="40" y="554" font-size="25">doesn’t wait</text>
+
+<g font-size="30">
+<text class="n" x="1020" y="154">Florist</text>
+<text class="n" x="1020" y="344">Courier</text>
+<text class="n" x="1020" y="534">Invoices</text>
+</g>
+<g transform="translate(1120 230)"><use href="#w"/><use href="#flo" x="48"/><use href="#a"/></g>
+<g transform="translate(1120 420)"><use href="#w"/><use href="#bik" x="48"/><svg x="-90" y="-40" width="180" height="80" viewBox="-90 -40 180 80"><use class="sh" href="#shu"/></svg><use href="#a"/></g>
+<g transform="translate(1120 610)"><use href="#w"/><use href="#inv" x="48"/><use href="#a"/></g>
+
+<g class="r r1"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+<g class="r r3"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+<g class="r k"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="Checkout posts flower orders to a broker. Florist and Invoices take theirs at once; Courier is offline, so its orders wait in its channel until it returns.">
+<path class="pipe" d="M195 125v70M75 615v50M195 615v50M315 615v50"/>
+<path class="slab" d="M14 192H376V620H14z"/>
+<path class="gr" d="M155 192h80v48h120v380h-80V298h-40v322h-80V298h-40v322H35V240h120z"/>
+<path class="hot" d="M155 298h80v322h-80z"/>
+<text class="n on" x="35" y="226" font-size="23">Broker</text>
+
+<g class="r r1"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+<g class="r r3"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+<g class="r k"><use href="#o1"/><use href="#o2"/><use href="#o3"/><use href="#o4"/><use href="#o5"/></g>
+
+<text class="n" x="195" y="32" font-size="25" text-anchor="middle">Checkout</text>
+<g transform="translate(195 92)scale(.8)"><use href="#w"/><use href="#til"/><use href="#a"/></g>
+<text x="244" y="157" font-size="15">posts the order,</text>
+<text x="244" y="177" font-size="15">doesn’t wait</text>
+
+<g transform="translate(75 690)scale(.55)"><use href="#w"/><use href="#flo"/><use href="#a"/></g>
+<g transform="translate(195 690)scale(.55)"><use href="#w"/><use href="#bik"/><svg x="-90" y="-40" width="180" height="80" viewBox="-90 -40 180 80"><use class="sh" href="#shu"/></svg><use href="#a"/></g>
+<g transform="translate(315 690)scale(.55)"><use href="#w"/><use href="#inv"/><use href="#a"/></g>
+<g font-size="19" text-anchor="middle">
+<text class="n" x="75" y="742">Florist</text>
+<text class="n" x="195" y="742">Courier</text>
+<text class="n" x="315" y="742">Invoices</text>
+</g>
+<text class="cap wait" x="195" y="774">orders wait until Courier is back</text>
+<text class="cap back" x="195" y="774">Courier is back, catching up</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tallow Press, house sheet 14</title>
+<style id="core">
+.dashes {
+  --dashes-em: 48cqi;       /* drawn length of one em, side-by-side layout */
+  --dashes-type: 4.6cqi;    /* phrase size, side-by-side layout */
+  --dashes-bar: .085em;     /* thickness of every bar */
+  --dashes-gap: .07em;      /* space on each side of a bar, the same for all */
+  --dashes-rise: .2em;      /* height of a bar above the baseline */
+  --dashes-ink: #15120c;
+  --dashes-paper: #e8ad1c;  /* ground behind everything */
+  --dashes-mark: #fff4d4;   /* highlight and measured part of the ruler */
+  --dashes-rest: #fff4d459; /* unmeasured part of the ruler */
+  container-type: inline-size;
+  contain-intrinsic-inline-size: 760px; /* width when the parent shrinks to fit */
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min(86vw, 300px);
+  display: grid;
+  padding: 4px 28px;
+  background: var(--dashes-paper);
+  color: var(--dashes-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Liberation Serif", serif;
+}
+/* widths, as fractions of an em */
+.dashes__row--hyphen { --w: .33333; }
+.dashes__row--en { --w: .5; }
+.dashes__row--em { --w: 1; }
+
+.dashes__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  align-items: center;
+  gap: 5cqi;
+  padding-block: 28px;
+}
+.dashes__row + .dashes__row { border-top: 2px solid; }
+
+/* the bar, drawn large on a ruler divided into twelfths */
+.dashes__rule {
+  --tick: var(--dashes-ink) 0 2px, #0000 2px;
+  position: relative;
+  font-size: var(--dashes-em);
+  width: 1em;
+  height: calc(var(--dashes-bar) + .13em);
+  background:
+    linear-gradient(var(--dashes-ink) 0 0) 0 0 / calc(var(--w) * 1em) var(--dashes-bar),
+    repeating-linear-gradient(90deg, var(--tick) calc(1em / 12)) 0 var(--dashes-bar) / 1em .025em,
+    repeating-linear-gradient(90deg, var(--tick) calc(1em / 6)) 0 var(--dashes-bar) / 1em .045em,
+    linear-gradient(var(--dashes-mark) 0 0) 0 100% / calc(var(--w) * 1em) .13em,
+    linear-gradient(var(--dashes-rest) 0 0) 0 100% / 1em .13em;
+  background-repeat: no-repeat;
+}
+.dashes__size {
+  position: absolute;
+  right: calc((1 - var(--w)) * 100%);
+  bottom: .2em;
+  padding-right: .3em;
+  font-size: .066em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* the same bar at work in a phrase; the real character stays selectable */
+.dashes__phrase {
+  margin: 0;
+  font-size: var(--dashes-type);
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+}
+.dashes__bar {
+  display: inline-block;
+  width: calc(var(--w) * 1em + 2 * var(--dashes-gap));
+  background: var(--dashes-mark);
+  color: #0000;
+}
+.dashes__bar::before {
+  content: "";
+  display: inline-block;
+  width: calc(var(--w) * 1em);
+  height: var(--dashes-bar);
+  margin-inline: var(--dashes-gap);
+  vertical-align: var(--dashes-rise);
+  background: var(--dashes-ink);
+}
+
+@container (max-width: 700px) {
+  .dashes__row {
+    --dashes-em: 100cqi;
+    --dashes-type: 9.7cqi;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  background: #e8ad1c;
+}
+main {
+  display: grid;
+  max-width: 1560px;
+  margin: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.dashes {
+  grid-auto-rows: 1fr;
+  padding: 12px clamp(24px, 5vw, 80px);
+}
+::selection { background: #15120c; color: #e8ad1c; }
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="dashes">
+  <div class="dashes__row dashes__row--hyphen">
+    <div class="dashes__rule"><span class="dashes__size">⅓ em</span></div>
+    <p class="dashes__phrase">well<span class="dashes__bar">-</span>worn boots</p>
+  </div>
+  <div class="dashes__row dashes__row--en">
+    <div class="dashes__rule"><span class="dashes__size">½ em</span></div>
+    <p class="dashes__phrase">pages 14<span class="dashes__bar">–</span>32</p>
+  </div>
+  <div class="dashes__row dashes__row--em">
+    <div class="dashes__rule"><span class="dashes__size">1 em</span></div>
+    <p class="dashes__phrase">she paused<span class="dashes__bar">—</span>then ran</p>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

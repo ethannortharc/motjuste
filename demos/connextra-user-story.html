@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card 14: the last ferry</title>
+<style id="scene">
+:root{--desk:#12383e;--paper:#eff0e5;--ink:#13292d;--who:#a5d5cf;--what:#f3d06a;--why:#ff7040;--out:14px;--stick:54px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--desk);color:var(--ink);display:grid;place-items:center;overflow-x:hidden;
+ font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.stage{position:relative;z-index:0;width:1160px}
+.card{position:relative;width:790px;background:var(--paper);padding-bottom:30px;box-shadow:0 14px 14px -10px rgba(0,0,0,.45)}
+
+/* header: the ferry that is not there yet */
+.top{position:relative;height:98px;overflow:hidden;margin-bottom:20px}
+.top svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.top p{position:absolute;left:36px;bottom:30px;font-size:16px;font-weight:600;letter-spacing:.01em}
+.boat{animation:sail 26s linear -11s infinite}
+@keyframes sail{0%{transform:translate(415px,78px);opacity:0}9%{opacity:1}91%{opacity:1}100%{transform:translate(565px,78px);opacity:0}}
+.lamp{animation:lamp 6s ease-in-out infinite}
+@keyframes lamp{50%{opacity:.55}}
+
+/* the sentence */
+.row{position:relative;display:grid;grid-template-columns:180px 1fr;align-items:center;padding-left:36px}
+.row+.row{margin-top:16px}
+.key{font:700 46px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em;white-space:nowrap}
+.slot{background:var(--desk);padding:8px 0 8px 8px;box-shadow:inset 4px 4px 0 rgba(0,0,0,.4)}
+.strip{display:flex;align-items:stretch;width:calc(100% + var(--stick));background:var(--c);box-shadow:0 3px 5px rgba(0,0,0,.35);
+ animation:fit 12s ease-in-out infinite;animation-delay:var(--d)}
+/* line-height stays above the font's own ascent + descent, so the two lines never touch */
+.strip b{flex:1;font-size:41px;line-height:1.42;font-weight:600;letter-spacing:-.015em;padding:5px 0 7px 20px}
+.strip b span{display:block}
+.strip i{flex:none;width:66px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:19px;border-left:2px dashed rgba(19,41,45,.45)}
+@keyframes fit{0%,20%,100%{transform:none}8%,11%{transform:translateX(var(--out))}}
+.r1{--c:var(--who);--d:1s}
+.r2{--c:var(--what);--d:4s}
+.r3{--c:var(--why);--d:7s}
+
+/* beside each slot */
+.by{position:absolute;left:calc(100% + var(--stick) + 32px);top:50%;transform:translateY(-50%);width:270px;
+ display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;color:#c3d8d4;font-size:15px}
+.by s{justify-self:start;background:#1f4d54;color:var(--c);font-size:21px;font-weight:600;padding:5px 12px 6px;white-space:nowrap;
+ text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#fff;transform:rotate(-2deg)}
+.by s:nth-of-type(2){transform:rotate(1.5deg)}
+.r2 .by,.r3 .by{grid-template-columns:1fr}
+.r3 .by s{color:#ff9a76}
+.r2 q{quotes:none;position:relative;justify-self:start;background:var(--paper);color:var(--ink);font-size:20px;font-weight:600;padding:8px 16px 9px;border-radius:18px;white-space:nowrap}
+.r2 q+q{margin-left:34px;background:#cfe0da}
+.r2 q::before{content:"";position:absolute;left:-7px;top:50%;width:14px;height:14px;margin-top:-7px;background:inherit;transform:rotate(45deg)}
+
+/* the other card */
+.checks{position:relative;z-index:-1;width:752px;margin:-8px 0 0 19px;background:#b7c8c2;padding:30px 20px 19px 18px;
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:16px;line-height:1.5}
+.checks em{font-style:italic;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+
+@media (max-width:1199px){
+ :root{--out:6px;--stick:18px}
+ body{padding:14px 0}
+ .stage{width:calc(100% - 44px);max-width:560px;margin-right:8px}
+ .card{width:100%;padding-bottom:16px}
+ .top{height:66px;margin-bottom:10px}
+ .top p{left:16px;bottom:20px;font-size:14px}
+ .top p span{display:none}
+ .row{grid-template-columns:1fr;padding-left:16px}
+ .row+.row{margin-top:12px}
+ .key{font-size:25px;margin-bottom:4px}
+ .slot{padding:5px 0 5px 5px}
+ .strip b{font-size:22px;line-height:1.42;padding:4px 0 5px 12px}
+ .strip i{width:46px;font-size:14px}
+ .by,.r2 .by,.r3 .by{position:static;transform:none;width:auto;display:flex;flex-wrap:wrap;gap:8px 10px;margin:9px 12px 0 5px;color:var(--ink);font-size:13px}
+ .by s{font-size:15px;padding:3px 9px 4px}
+ .r1 .by span{display:none}
+ .r2 q{font-size:14px;padding:5px 12px 6px;background:#fff}
+ .r2 q+q{margin-left:0;background:#cfe0da}
+ .r2 q::before{left:18px;top:-4px;margin:0;width:11px;height:11px}
+ .checks{width:auto;margin:-8px 10px 0;padding:19px 14px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+ .strip,.lamp,.boat{animation:none}
+ .boat{transform:translate(480px,78px)}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+ <article class="card">
+  <header class="top">
+   <svg viewBox="0 0 790 98" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A late ferry still out on the water while one passenger waits on the pier">
+    <g class="boat">
+     <path d="M0-17H94L83 2H10Z" fill="#13292d"/>
+     <path d="M15-31H75V-17H15ZM27-42H60V-31H27Z" fill="#3c6b70"/>
+     <path d="M44-55H55V-42H44Z" fill="#ff7040"/>
+     <path d="M20-24H72" stroke="#f3d06a" stroke-width="5" stroke-dasharray="6 5"/>
+    </g>
+    <circle class="lamp" cx="735" cy="24" r="17" fill="#f3d06a"/>
+    <g stroke="#13292d" fill="none">
+     <path d="M752 64V20Q752 14 746 14H735V21" stroke-width="3"/>
+     <path d="M694 66H790" stroke-width="6"/>
+     <path d="M702 68V92M732 68V92M762 68V92" stroke-width="4"/>
+     <path d="M0 79H790" stroke-width="2"/>
+     <path d="M300 88h70M430 90h110M600 87h60" stroke="#5f9298" stroke-width="2"/>
+    </g>
+    <circle cx="719" cy="34" r="5" fill="#13292d"/>
+    <path d="M713 41H725L727 55H723V63H715V55H711ZM700 53H709V63H700Z" fill="#13292d"/>
+   </svg>
+   <p>Card 14<span>, Skarrow Ferries</span></p>
+  </header>
+
+  <section class="row r1">
+   <div class="key">As a</div>
+   <div class="slot"><div class="strip"><b><span>foot passenger</span> <span>on the last ferry,</span></b><i>who</i></div></div>
+   <div class="by"><s>user</s><span>too vague</span><s>the system</s><span>not a person</span></div>
+  </section>
+
+  <section class="row r2">
+   <div class="key">I want</div>
+   <div class="slot"><div class="strip"><b><span>to see tonight’s delay</span> <span>before I leave home,</span></b><i>what</i></div></div>
+   <div class="by"><q>How late is late?</q><q>Text or sign?</q></div>
+  </section>
+
+  <section class="row r3">
+   <div class="key">so that</div>
+   <div class="slot"><div class="strip"><b><span>I don’t wait an hour</span> <span>on a freezing pier.</span></b><i>why</i></div></div>
+   <div class="by"><s>I can see the delay</s><span>only repeats the want</span></div>
+  </section>
+ </article>
+
+ <aside class="checks">
+  <span><b>Given</b> the 22:40 is late, <b>when</b> I check, <b>then</b> I see its new time</span>
+  <em>tests go on their own card</em>
+ </aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three runs for Marrow Bay</title>
+<style id="scene">
+:root{--bg:#dde3dd;--ink:#14302d;--good:#0f5148;--bad:#b92c18;--fix:#2239c4;--paper:#fcfdfb;
+--serif:Charter,"Bitstream Charter","Iowan Old Style",Cambria,Georgia,serif;
+--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh}
+main{width:100%;max-width:1440px;height:100vh;min-height:760px;max-height:960px;margin:auto;padding:30px 56px 22px;display:flex;flex-direction:column}
+h1{font:700 40px/1.1 var(--serif);letter-spacing:-.015em;text-wrap:balance}
+.ask{display:flex;flex-wrap:wrap;gap:4px 44px;margin:10px 0 22px;font-size:17px;line-height:1.4}
+.ask b{font-weight:700}
+.board{flex:1;display:grid;grid-template-columns:40% 120px 1fr;grid-template-rows:repeat(3,minmax(196px,1fr))}
+.sheet{grid-area:1/1/4/2;background:var(--paper);box-shadow:0 1px 0 #b4beb6,7px 7px 0 #c9d2ca}
+.links{grid-area:1/2/4/3;width:100%;height:100%;overflow:visible}
+.go,.back,.pulse{fill:none;stroke-width:5;vector-effect:non-scaling-stroke}
+.go{stroke:var(--ink)}
+.back{stroke:url(#turn)}
+.tip{stroke:none;fill:var(--ink)}
+.tipb{stroke:none;fill:var(--fix)}
+.pulse{stroke:#fff;stroke-dasharray:16 600;stroke-dashoffset:17;animation:pass 10s linear infinite backwards}
+@keyframes pass{0%{stroke-dashoffset:17}20%,100%{stroke-dashoffset:-240}}
+
+.brief{position:relative;grid-column:1;font-family:var(--serif)}
+.brief small{display:block;font:600 14px/1.3 var(--sans);margin-bottom:7px}
+.brief span{display:block}
+.first{grid-row:1;padding:24px 28px 0 32px;font-size:20px;line-height:1.5}
+.add{align-self:start;height:calc(100% - 62px);margin:16px 0 0 -16px;padding:8px 20px 8px 48px;background:var(--fix);color:#fff;
+font-size:24px;line-height:1.28;font-weight:700;display:flex;flex-direction:column;justify-content:center}
+.a1{grid-row:2}.a2{grid-row:3}
+
+.run{position:relative;grid-column:3}
+.r1{grid-row:1}.r2{grid-row:2}.r3{grid-row:3}
+.in{position:absolute;left:0;right:0;bottom:calc(25% + 14px)}
+.run h2{font-size:17px;line-height:1.3;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+.run h2 i{font-style:normal;font-weight:500;font-size:14px;width:120px;align-self:end}
+.row{display:flex;gap:20px;align-items:center}
+ol{list-style:none;flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+li{position:relative;height:92px;background:var(--good);color:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+li::before{content:"";position:absolute;left:14%;right:22%;top:14px;height:27px;opacity:.55;background:repeating-linear-gradient(currentColor 0 3px,transparent 3px 12px)}
+.old,.no{background:var(--bad)}
+.old{text-decoration:line-through;text-decoration-thickness:2px}
+.no{background:none;border:3px dashed var(--bad);color:var(--bad);padding-bottom:28px}
+.no::before{display:none}
+.old::after,.no::after{content:"";position:absolute;left:calc(50% - 2.5px);top:100%;width:5px;height:14px;background:var(--bad)}
+.no::after{top:calc(100% + 3px)}
+.score{width:120px;font:700 76px/.9 var(--serif);color:var(--bad);white-space:nowrap}
+.score em{font:600 21px/1 var(--sans);margin-left:7px}
+.r3 .score{color:var(--good)}
+.wire{position:absolute;left:0;top:calc(75% - 2.5px);height:5px;width:calc(100% - 140px);background:var(--bad)}
+.say{position:absolute;left:0;top:calc(75% + 11px);font-size:20px;line-height:1.25;font-weight:700;color:var(--bad)}
+.r3 .say{color:var(--good);top:calc(75% - 2px)}
+
+@media (max-width:959px){
+main{height:auto;min-height:0;max-height:none;max-width:600px;padding:20px 20px 24px}
+h1{font-size:27px}
+.ask{font-size:14px;margin:8px 0 14px;gap:2px 20px}
+.board{display:flex;flex-direction:column;gap:20px}
+.sheet,.links{display:none}
+.brief{height:auto;margin:0;padding:11px 16px 12px}
+.brief small{font-size:13px;margin-bottom:3px}
+.first{background:var(--paper);font-size:17px;line-height:1.38}
+.add{font-size:19px;line-height:1.25}
+.in,.wire,.say{position:static}
+.run h2{font-size:15px;margin-bottom:4px}
+.run h2 i{width:92px;font-size:13px}
+.row{gap:12px}
+ol{gap:5px}
+li{height:58px;font-size:15px;padding-bottom:6px}
+li::before{top:9px;height:15px}
+.no{padding-bottom:14px}
+.old::after,.no::after{height:10px}
+.score{width:92px;font-size:52px}
+.score em{font-size:16px;margin-left:5px}
+.wire{width:calc(100% - 104px);margin-top:9px}
+.say,.r3 .say{font-size:16px;padding:7px 0 2px 14px;border-left:5px solid var(--bad)}
+.r3 .say{border:0;padding-left:0}
+.brief::after,.r1::after,.r2::after{content:"";position:absolute;left:0;top:100%;width:5px;height:20px;background:var(--ink)}
+.r1::after,.r2::after{background:linear-gradient(var(--bad),var(--fix))}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Same agent, same question. Only its brief changes.</h1>
+<div class="ask"><p><b>Asked each time:</b> Can oysters return to Marrow Bay?</p><p><b>Wanted:</b> five usable sources, 2024 or newer</p></div>
+<div class="board">
+<div class="sheet"></div>
+
+<section class="brief first"><small>First brief</small><span>You are a research agent.</span><span>Your tool is web search.</span><span>Plan five searches, then write a report.</span></section>
+
+<section class="run r1"><div class="in"><h2>Run 1 <i>usable sources</i></h2><div class="row"><ol><li>2025</li><li>2024</li><li class="no">–</li><li class="no">–</li><li class="no">–</li></ol><p class="score">2<em>of 5</em></p></div></div><div class="wire"></div><p class="say">It skipped three searches</p></section>
+
+<section class="brief add a1"><small>Added after run 1</small><span>Run every search you plan.</span><span>Never report on one you skipped.</span></section>
+
+<section class="run r2"><div class="in"><h2>Run 2 <i>usable sources</i></h2><div class="row"><ol><li>2025</li><li>2024</li><li>2026</li><li class="old">2011</li><li class="old">2009</li></ol><p class="score">3<em>of 5</em></p></div></div><div class="wire"></div><p class="say">It trusted outdated pages</p></section>
+
+<section class="brief add a2"><small>Added after run 2</small><span>Today is 3 March 2026.</span><span>Cite nothing older than 2024.</span></section>
+
+<section class="run r3"><div class="in"><h2>Run 3 <i>usable sources</i></h2><div class="row"><ol><li>2025</li><li>2024</li><li>2026</li><li>2025</li><li>2026</li></ol><p class="score">5<em>of 5</em></p></div></div><p class="say">It did what was wanted ✓</p></section>
+
+<svg class="links" viewBox="0 0 120 600" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="turn" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#b92c18"/><stop offset=".9" stop-color="#2239c4"/></linearGradient>
+<path id="tr" class="tip" d="M94 79L111 90L94 101Z"/><path id="tl" class="tipb" d="M20 228L2 240L20 252Z"/></defs>
+<path class="go" d="M0 90H96"/><path class="go" d="M0 290H96"/><path class="go" d="M0 490H96"/>
+<path class="back" d="M121 150H104C40 150 84 240 18 240"/><path class="back" d="M121 350H104C40 350 84 440 18 440"/>
+<path class="pulse" d="M0 90H96"/>
+<path class="pulse" style="animation-delay:2s" d="M121 150H104C40 150 84 240 18 240"/>
+<path class="pulse" style="animation-delay:4s" d="M0 290H96"/>
+<path class="pulse" style="animation-delay:6s" d="M121 350H104C40 350 84 440 18 440"/>
+<path class="pulse" style="animation-delay:8s" d="M0 490H96"/>
+<use href="#tr"/><use href="#tr" y="200"/><use href="#tr" y="400"/><use href="#tl"/><use href="#tl" y="200"/>
+</svg>
+</div>
+</main>
+</body>
+</html>

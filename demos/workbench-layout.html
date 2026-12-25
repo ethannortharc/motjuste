@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Purlgrid: Fernlight Yoke</title>
+<style id="core">
+.workbench-layout{
+  --left:232px;      /* starting width of the left dock */
+  --right:248px;     /* starting width of the right dock */
+  --bottom:172px;    /* starting height of the bottom dock */
+  --gap:5px;         /* divider thickness */
+  --tab:32px;        /* tab strip height */
+  --chrome:#141518;  /* dividers and top bar */
+  --strip:#1d1f23;   /* behind inactive tabs */
+  --panel:#282a30;   /* panel surface */
+  --text:#e2e3e7; --muted:#a3a6af;
+  --accent:#f06595;  /* active tab, live divider */
+  --status:#ad2858;  /* status bar */
+  --drop:#3d9bff;    /* drop zone, focus ring */
+  display:grid;position:relative;height:100vh;height:100dvh;overflow:hidden;
+  grid-template:"bar bar bar" auto "left centre right" minmax(0,1fr) "status status status" auto / auto minmax(0,1fr) auto;
+  background:var(--chrome);color:var(--text);color-scheme:dark;font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.workbench-layout *{box-sizing:border-box}
+.workbench-layout :focus-visible{outline:2px solid var(--drop);outline-offset:-2px}
+.workbench-layout__bar,.workbench-layout__status{display:flex;align-items:center;gap:16px;height:38px;padding:0 12px;white-space:nowrap}
+.workbench-layout__bar{grid-area:bar}
+.workbench-layout__status{grid-area:status;height:26px;background:var(--status);color:#fff;font-size:12px}
+.workbench-layout__status>:last-child,.workbench-layout__toggles{margin-left:auto}
+
+/* regions */
+.workbench-layout__centre{grid-area:centre;display:grid;grid-template-rows:auto minmax(0,1fr);container-type:size}
+.workbench-layout__dock,.workbench-layout__editor{position:relative;overflow:clip}
+.workbench-layout__dock--left{grid-area:left}
+.workbench-layout__dock--right{grid-area:right}
+.workbench-layout__slots{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--gap)}
+.workbench-layout__dock--left>.workbench-layout__slots{right:var(--gap)}
+.workbench-layout__dock--right>.workbench-layout__slots{left:var(--gap)}
+.workbench-layout__editor>.workbench-layout__slots{bottom:var(--gap)}
+
+/* dividers: a native resize corner, stretched along the whole edge */
+.workbench-layout__sizer{display:block;overflow:hidden;opacity:0;transform-origin:0 0;resize:horizontal;
+  width:var(--left);min-width:160px;max-width:30vw;height:16px;transform:scaleY(200) translateY(-4px)}
+.workbench-layout__dock--right>.workbench-layout__sizer{width:var(--right);direction:rtl}
+.workbench-layout__editor>.workbench-layout__sizer{resize:vertical;width:16px;min-width:0;transform:scaleX(200) translateX(-4px);
+  height:calc(100cqh - var(--bottom));min-height:120px;max-height:calc(100cqh - 90px)}
+.workbench-layout__dock::after,.workbench-layout__editor::after{content:"";position:absolute;pointer-events:none;
+  background:linear-gradient(var(--muted) 0 0) center/var(--grip,2px 34px) no-repeat}
+.workbench-layout__dock--left::after{inset:0 0 0 auto;width:var(--gap)}
+.workbench-layout__dock--right::after{inset:0 auto 0 0;width:var(--gap)}
+.workbench-layout__editor::after{inset:auto 0 0;height:var(--gap);--grip:34px 2px}
+.workbench-layout :has(>.workbench-layout__sizer:hover)::after{background-color:var(--accent)}
+
+/* a panel: tab, page, tab, page … */
+.workbench-layout__panel{flex:1;min-height:0;min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;background:linear-gradient(var(--strip) var(--tab),var(--panel) 0)}
+.workbench-layout__tab{position:relative;display:flex;align-items:center;height:var(--tab);padding:0 12px;color:var(--muted);white-space:nowrap}
+.workbench-layout__tab:hover{color:var(--text)}
+.workbench-layout__tab:has(:checked){color:var(--text);background:var(--panel);box-shadow:inset 0 2px var(--accent)}
+.workbench-layout__tab input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.workbench-layout__page{order:1;width:100%;height:calc(100% - var(--tab));overflow:auto;scrollbar-width:thin}
+.workbench-layout__tab:not(:has(:checked))+.workbench-layout__page{display:none}
+.workbench-layout__page>svg{display:block;width:100%;height:100%}
+.workbench-layout__list{margin:0;padding:4px 0;list-style:none}
+.workbench-layout__list li{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 12px}
+.workbench-layout__list li[aria-current]{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.workbench-layout__list b{min-width:16px;text-align:center;color:var(--accent)}
+.workbench-layout__list i{width:16px;height:16px;border-radius:4px}
+.workbench-layout__list span{margin-left:auto;color:var(--muted)}
+
+/* docking: a panel in the hand and the place it will land */
+.workbench-layout__panel--floating{position:absolute;z-index:2;right:122px;bottom:212px;width:224px;height:168px;overflow:hidden;border-radius:7px;box-shadow:0 0 0 1px var(--drop),0 18px 44px #000a}
+.workbench-layout__drop{flex:1;display:grid;place-items:end center;padding:12px;border:2px solid var(--drop);background:color-mix(in srgb,var(--drop) 34%,var(--strip));color:#e3f0ff}
+
+/* show and hide docks */
+.workbench-layout__toggles{display:flex;gap:10px}
+.workbench-layout__toggles input{appearance:none;width:22px;height:17px;margin:0;border:1.5px solid var(--muted);border-radius:3px;cursor:pointer;background:linear-gradient(var(--muted) 0 0) 0 100%/0 0 no-repeat}
+.workbench-layout__toggles :checked{background-size:7px 100%}
+.workbench-layout__toggles [name=bottom]:checked{background-size:100% 6px}
+.workbench-layout__toggles [name=right]{background-position:100% 0}
+.workbench-layout:has([name=left]:not(:checked)) .workbench-layout__dock--left,
+.workbench-layout:has([name=bottom]:not(:checked)) .workbench-layout__dock--bottom,
+.workbench-layout:has([name=right]:not(:checked)) :is(.workbench-layout__dock--right,.workbench-layout__panel--floating){display:none}
+.workbench-layout:has([name=bottom]:not(:checked)) .workbench-layout__editor>.workbench-layout__sizer{height:100cqh!important;max-height:none}
+
+@media (max-width:640px){
+  .workbench-layout{--bottom:133px;grid-template:"bar" auto "centre" minmax(0,1fr) "left" auto "right" auto "status" auto / minmax(0,1fr)}
+  .workbench-layout__dock--left{height:144px}
+  .workbench-layout__dock--right{height:165px}
+  .workbench-layout :is(.workbench-layout__dock--left,.workbench-layout__dock--right)>.workbench-layout__sizer{display:none}
+  .workbench-layout :is(.workbench-layout__dock--left,.workbench-layout__dock--right)>.workbench-layout__slots{inset:var(--gap) 0 0;flex-direction:row}
+  .workbench-layout :is(.workbench-layout__dock--left,.workbench-layout__dock--right)::after{inset:0 0 auto;width:auto;height:var(--gap);--grip:34px 2px}
+  .workbench-layout__panel--floating{right:62px;bottom:62px;width:160px;height:104px}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#141518}
+.workbench-layout__bar strong{display:flex;align-items:center;gap:9px;font-size:14px}
+.workbench-layout__bar strong::before{content:"";width:18px;height:18px;border-radius:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 4l5 5 5-5M4 9l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") #d13a6f}
+.workbench-layout__bar strong+span{color:var(--muted)}
+.workbench-layout__dock--right .workbench-layout__page{background:radial-gradient(circle at 50% 45%,#40434c,#282a30 72%)}
+.workbench-layout__panel--floating::after{content:"";position:absolute;left:62%;top:7px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2l14 7.500-6 1.800L8 17.500z' fill='%23fff' stroke='%23141518' stroke-width='1.500' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){
+  .workbench-layout__panel--floating{animation:carry 6s ease-in-out infinite alternate}
+  .workbench-layout__drop{animation:ready 3s ease-in-out infinite alternate}
+}
+@keyframes carry{to{transform:translate(12px,-6px)}}
+@keyframes ready{to{background-color:color-mix(in srgb,var(--drop) 50%,var(--strip))}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="pg-motif" width="16" height="24" patternUnits="userSpaceOnUse" patternTransform="scale(18)">
+    <path fill="#efe5d5" d="M0 0h16v24H0z"/><path fill="#47233f" d="M0 18h16v5H0z"/>
+    <g transform="translate(0 .5)" fill="none" stroke="#c62f62" shape-rendering="crispEdges">
+      <path stroke-dasharray="1 1" d="M0 0h16"/>
+      <path d="M5 2h1M11 2h1M5 3h2M10 3h2M5 4h3M9 4h3M5 5h3M9 5h3M1 6h4M6 6h2M9 6h2M12 6h4M2 7h4M7 7h1M9 7h1M11 7h4M3 8h4M10 8h4M3 10h4M10 10h4M2 11h4M7 11h1M9 11h1M11 11h4M1 12h4M6 12h2M9 12h2M12 12h4M5 13h3M9 13h3M5 14h3M9 14h3M5 15h2M10 15h2M5 16h1M11 16h1"/>
+      <path stroke="#56857a" d="M0 2h1M0 3h2M15 3h1M0 4h1M0 8h1M0 9h2M15 9h1M0 10h1M0 14h1M0 15h2M15 15h1M0 16h1"/>
+      <path stroke="#efe5d5" stroke-dasharray="1 3" d="M0 19h16M2 21h14"/><path stroke="#efe5d5" stroke-dasharray="1 1" d="M1 20h15"/>
+    </g>
+  </pattern>
+  <pattern id="pg-small" href="#pg-motif" patternTransform="scale(3.2)"/>
+  <pattern id="pg-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path fill="none" stroke="#1d1f23" stroke-opacity=".22" d="M18 0v72M36 0v72M54 0v72M0 18h72M0 36h72M0 54h72"/><path fill="none" stroke="#1d1f23" stroke-opacity=".5" stroke-width="2" d="M0 0h72M0 0v72"/></pattern>
+  <pattern id="pg-knit" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".6" d="M0 0l1.6 2.4L3.200 0"/></pattern>
+  <path id="pg-jumper" d="M78 22Q100 34 122 22L150 36Q160 42 166 58L190 128 168 136 144 84V168H56V84L32 136 10 128 34 58Q40 42 50 36Z"/>
+</defs></svg>
+
+<div class="workbench-layout">
+  <header class="workbench-layout__bar"><strong>Purlgrid</strong><span>Fernlight Yoke</span>
+    <div class="workbench-layout__toggles">
+      <input type="checkbox" name="left" aria-label="Left panels" title="Left panels" checked>
+      <input type="checkbox" name="bottom" aria-label="Bottom panels" title="Bottom panels" checked>
+      <input type="checkbox" name="right" aria-label="Right panels" title="Right panels" checked>
+    </div>
+  </header>
+
+  <aside class="workbench-layout__dock workbench-layout__dock--left" aria-label="Materials">
+    <i class="workbench-layout__sizer" title="Drag to resize"></i>
+    <div class="workbench-layout__slots">
+      <section class="workbench-layout__panel">
+        <label class="workbench-layout__tab"><input type="radio" name="wb-a" checked>Yarn</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list">
+          <li aria-current="true"><i style="background:#c62f62"></i>Bramble<span>180 g</span></li>
+          <li><i style="background:#efe5d5"></i>Oat<span>320 g</span></li>
+          <li><i style="background:#6b3860"></i>Damson<span>95 g</span></li>
+          <li><i style="background:#56857a"></i>Moss<span>60 g</span></li>
+          <li><i style="background:#c9793f"></i>Rust<span>40 g</span></li>
+          <li><i style="background:#8d9bab"></i>Fog<span>25 g</span></li>
+        </ul></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-a">Stash</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list"><li>Bramble<span>2 skeins</span></li><li>Oat<span>5 skeins</span></li></ul></div>
+      </section>
+      <section class="workbench-layout__panel">
+        <label class="workbench-layout__tab"><input type="radio" name="wb-b" checked>Stitches</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list">
+          <li aria-current="true"><b>|</b>Knit<span>k</span></li>
+          <li><b>–</b>Purl<span>p</span></li>
+          <li><b>○</b>Yarn over<span>yo</span></li>
+          <li><b>/</b>Lean right<span>k2tog</span></li>
+          <li><b>\</b>Lean left<span>ssk</span></li>
+          <li><b>V</b>Slip<span>sl</span></li>
+        </ul></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-b">Cables</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list"><li>Cross front<span>2/2</span></li><li>Cross back<span>2/2</span></li></ul></div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="workbench-layout__centre">
+    <div class="workbench-layout__editor">
+      <i class="workbench-layout__sizer" title="Drag to resize"></i>
+      <div class="workbench-layout__slots"><section class="workbench-layout__panel">
+        <label class="workbench-layout__tab"><input type="radio" name="wb-c" checked>Yoke chart</label>
+        <div class="workbench-layout__page"><svg role="img" aria-label="Star motif chart, row 48 selected">
+          <svg x="50%" y="50%" overflow="visible">
+            <rect x="-50%" y="-50%" width="100%" height="100%" fill="url(#pg-motif)"/>
+            <rect x="-50%" y="-50%" width="100%" height="100%" fill="url(#pg-grid)"/>
+            <rect x="-50%" width="100%" height="18" fill="#fff" fill-opacity=".2" stroke="#141518" stroke-width="3"/>
+          </svg>
+          <rect width="40" height="100%" fill="#1d1f23"/>
+          <svg y="50%" overflow="visible" fill="#a3a6af" font-size="12" text-anchor="middle">
+            <path fill="#ad2858" d="M0-3h40l8 12-8 12H0z"/><text x="20" y="13" fill="#fff" font-weight="700">48</text>
+            <text x="20" y="-203">60</text><text x="20" y="-131">56</text><text x="20" y="-59">52</text>
+            <text x="20" y="85">44</text><text x="20" y="157">40</text><text x="20" y="229">36</text>
+          </svg>
+        </svg></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-c">Cuff chart</label>
+        <div class="workbench-layout__page"><svg role="img" aria-label="Cuff motif, small scale"><rect width="100%" height="100%" fill="url(#pg-small)"/></svg></div>
+      </section></div>
+    </div>
+    <section class="workbench-layout__dock workbench-layout__dock--bottom" aria-label="Notes">
+      <div class="workbench-layout__slots"><div class="workbench-layout__panel">
+        <label class="workbench-layout__tab"><input type="radio" name="wb-d" checked>Row notes</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list">
+          <li><b>47</b>Oat, knit plain<span>done</span></li>
+          <li aria-current="true"><b>48</b>k1 Bramble, k1 Oat, repeat 56 times<span>now</span></li>
+          <li><b>49</b>Oat, knit plain<span>next</span></li>
+          <li><b>50</b>Join Damson, knit plain</li>
+        </ul></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-d">Colour changes</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list"><li><b>50</b>Oat to Damson</li><li><b>55</b>Damson to Oat</li></ul></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-d">History</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list"><li>Mirrored star motif<span>13:58</span></li><li>Added Moss<span>13:41</span></li></ul></div>
+      </div></div>
+    </section>
+  </main>
+
+  <aside class="workbench-layout__dock workbench-layout__dock--right" aria-label="Output">
+    <i class="workbench-layout__sizer" title="Drag to resize"></i>
+    <div class="workbench-layout__slots">
+      <section class="workbench-layout__panel">
+        <label class="workbench-layout__tab"><input type="radio" name="wb-e" checked>Preview</label>
+        <div class="workbench-layout__page"><svg viewBox="0 6 200 180" role="img" aria-label="Finished jumper">
+          <use href="#pg-jumper" fill="url(#pg-small)"/><use href="#pg-jumper" fill="url(#pg-knit)"/>
+          <path fill="none" stroke="#47233f" stroke-width="7" d="M78 22Q100 34 122 22M56 165h88M11 125l22 8M189 125l-22 8"/>
+        </svg></div>
+        <label class="workbench-layout__tab"><input type="radio" name="wb-e">Repeat</label>
+        <div class="workbench-layout__page"><ul class="workbench-layout__list"><li>Motif width<span>16</span></li><li>Motif height<span>24</span></li><li>Repeats<span>7</span></li></ul></div>
+      </section>
+      <div class="workbench-layout__drop">Dock below Preview</div>
+    </div>
+  </aside>
+
+  <section class="workbench-layout__panel workbench-layout__panel--floating">
+    <label class="workbench-layout__tab"><input type="radio" name="wb-f" checked>Gauge</label>
+    <div class="workbench-layout__page"><ul class="workbench-layout__list"><li>Stitches<span>22</span></li><li>Rows<span>30</span></li><li>Needle<span>3.5 mm</span></li><li>Swatch<span>10 cm</span></li></ul></div>
+  </section>
+
+  <footer class="workbench-layout__status"><span>Row 48, 112 stitches</span><span>Zoom 100%</span><span>Saved 14:02</span></footer>
+</div>
+<!-- use:end -->
+</body>
+</html>

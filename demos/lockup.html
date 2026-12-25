@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fernwater Kayak Rental: sign sheet</title>
+<style id="core">
+.lockup {
+  --lockup-x: 12px;            /* the one unit: change it and the whole thing scales */
+  --lockup-mark: 4;            /* symbol height, in x */
+  --lockup-name: 3;            /* name height, in x */
+  --lockup-gap: 1;             /* space between them, in x */
+  --lockup-mark-color: #3f8f5a;
+  --lockup-name-color: #0a4245;
+
+  display: inline-flex;
+  flex: none;                  /* never squeezed by its container */
+  align-items: flex-end;       /* both parts stand on one baseline */
+  gap: calc(var(--lockup-gap) * var(--lockup-x));
+}
+/* Crop each SVG's viewBox to its artwork, so the measures are true. */
+.lockup__mark,
+.lockup__name {
+  display: block;
+  flex: none;
+  width: auto;
+}
+.lockup__mark {
+  height: calc(var(--lockup-mark) * var(--lockup-x));
+  color: var(--lockup-mark-color);
+}
+.lockup__name {
+  height: calc(var(--lockup-name) * var(--lockup-x));
+  color: var(--lockup-name-color);
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #0a4245;
+  background: #f0efe3;
+}
+.field {
+  --teal: #0a4245;
+  --x: min(3.2vw, 6.4vh);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 36px 56px;
+  overflow: hidden;
+  background: var(--teal);
+  color: #f6f3e6;
+}
+.field header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 32px; }
+h1 { font-size: 20px; font-weight: 600; letter-spacing: -.005em; }
+.field header p { color: #bcd2cb; }
+
+.plate {
+  position: relative;
+  display: flex;
+  place-self: center;
+  margin: calc(2 * var(--x)) 0 calc(1.8 * var(--x));
+}
+.plate .lockup {
+  --lockup-x: var(--x);
+  --lockup-mark-color: #b4da85;
+  --lockup-name-color: #f6f3e6;
+}
+.guides {
+  position: absolute;
+  left: calc(-4 * var(--x));
+  top: calc(-2 * var(--x));
+  width: calc(31 * var(--x));
+  height: calc(8 * var(--x));
+  pointer-events: none;
+}
+.guides path { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.note {
+  position: absolute;
+  left: calc(var(--l) * var(--x));
+  top: calc(var(--t) * var(--x));
+  transform: translate(-50%, -50%);
+  padding: 0 6px;
+  background: var(--teal);
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.note--gap { transform: translate(-50%, -100%); }
+.note--base { transform: translateY(-100%); padding: 0 0 4px; font-weight: 500; }
+
+.uses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px 24px;
+  padding: 36px 56px 34px;
+  list-style: none;
+}
+.uses p { margin-top: 14px; line-height: 1.35; font-size: 14px; }
+.uses b { display: block; font-weight: 600; }
+.uses li:nth-child(1) .lockup { --lockup-x: 14px; }
+.uses li:nth-child(2) .lockup { --lockup-x: 8px; }
+.uses li:nth-child(3) .lockup { --lockup-x: 5px; }
+
+.wrong { position: relative; display: flex; justify-content: center; padding: 14px 24px 26px; background: #e4e1cf; }
+.wrong .lockup { --lockup-x: 9px; --lockup-mark: 5.8; --lockup-gap: 2.2; }
+.wrong .lockup__mark { transform: translateY(12px) rotate(-11deg); }
+.wrong > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wrong > svg path { stroke: #d2432a; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.uses li:last-child b { color: #b23118; }
+
+@media (max-width: 700px) {
+  .field { --x: 3.6vw; padding: 24px 18px 12px; }
+  .note { font-size: 12px; padding: 0 3px; }
+  .note--base { display: none; }
+  .uses { padding: 28px 18px 24px; gap: 24px 20px; }
+  .uses li:first-child, .uses li:last-child { flex: 1 0 100%; }
+}
+</style>
+</head>
+<body>
+<main class="field">
+  <header>
+    <h1>Fernwater Kayak Rental</h1>
+    <p>x is one quarter of the symbol</p>
+  </header>
+  <div class="plate">
+<!-- use:start -->
+<span class="lockup" role="img" aria-label="Fernwater">
+  <svg class="lockup__mark" viewBox="0 0 80 80" aria-hidden="true">
+    <mask id="lockup-cut">
+      <path fill="#fff" d="M0 0h80v80H0z"/>
+      <path fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" d="M10 70 46 34M18 37V62H43M32 19V48H61"/>
+      <path transform="translate(42 38) rotate(-45)" d="M0 0C8-9 20-9 29-8Q35-7 35 0T29 8C20 9 8 9 0 0Z"/>
+    </mask>
+    <path id="lockup-mark" fill="currentColor" mask="url(#lockup-cut)" d="M0 80V36A36 36 0 0 1 36 0H80V44A36 36 0 0 1 44 80Z"/>
+  </svg>
+  <svg class="lockup__name" viewBox="0 0 360 60" aria-hidden="true">
+    <path id="lockup-name" fill="none" stroke="currentColor" stroke-width="9" d="M10 60V16.500a12 12 0 0 1 12-12h5M0 24.500H25
+      M33.500 40h31a15.500 15.500 0 1 0-7.300 13.150
+      M82.500 60V20m0 15.500a11 11 0 0 1 11-11h4
+      M111 60V20m0 18a13.500 13.500 0 0 1 27 0V60
+      M159 20V45a10.500 10.500 0 0 0 21 0V20m0 25a10.500 10.500 0 0 0 21 0V20
+      M250 60V20m0 20a15.500 15.500 0 1 0-31 0 15.500 15.500 0 0 0 31 0
+      M260.500 24.500H285M270 7V45.500a10 10 0 0 0 10 10h5
+      M295.500 40h31a15.500 15.500 0 1 0-7.300 13.150
+      M344.500 60V20m0 15.500a11 11 0 0 1 11-11h4.500"/>
+  </svg>
+</span>
+<!-- use:end -->
+    <svg class="guides" viewBox="-4 -2 31 8" aria-hidden="true">
+      <pattern id="unit" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1M0 0V1" opacity=".3"/></pattern>
+      <path d="M0 0H23V4H0z" style="fill:url(#unit);stroke:none"/>
+      <path d="M4 0h1v4H4z" style="fill:#fff;stroke:none" opacity=".2"/>
+      <path opacity=".6" d="M-1.400 0H5M5 1H24.400M5 2H24.400M0-.500V5.500M4-.700V5.500M5-.700V5.500M23 .500V5.500"/>
+      <path opacity=".9" d="M-4 4H27M-1 0V4M24 1V4M0 5.100H23"/>
+    </svg>
+    <span class="note note--gap" style="--l:4.5;--t:-.85">Gap, always x</span>
+    <span class="note" style="--l:-1;--t:2">4x</span>
+    <span class="note" style="--l:24;--t:1.5">x</span>
+    <span class="note" style="--l:24;--t:3">2x</span>
+    <span class="note" style="--l:2;--t:5.1">4x</span>
+    <span class="note" style="--l:4.5;--t:5.1">x</span>
+    <span class="note" style="--l:14;--t:5.1">18x</span>
+    <span class="note note--base" style="--l:24.7;--t:4">Baseline</span>
+  </div>
+</main>
+<ul class="uses">
+  <li>
+    <span class="lockup" role="img" aria-label="Fernwater"><svg class="lockup__mark" viewBox="0 0 80 80"><use href="#lockup-mark"/></svg><svg class="lockup__name" viewBox="0 0 360 60"><use href="#lockup-name"/></svg></span>
+    <p><b>Shed door</b>x = 14 px</p>
+  </li>
+  <li>
+    <span class="lockup" role="img" aria-label="Fernwater"><svg class="lockup__mark" viewBox="0 0 80 80"><use href="#lockup-mark"/></svg><svg class="lockup__name" viewBox="0 0 360 60"><use href="#lockup-name"/></svg></span>
+    <p><b>Life vest</b>x = 8 px</p>
+  </li>
+  <li>
+    <span class="lockup" role="img" aria-label="Fernwater"><svg class="lockup__mark" viewBox="0 0 80 80"><use href="#lockup-mark"/></svg><svg class="lockup__name" viewBox="0 0 360 60"><use href="#lockup-name"/></svg></span>
+    <p><b>Key tag</b>x = 5 px</p>
+  </li>
+  <li>
+    <div class="wrong">
+      <span class="lockup" role="img" aria-label="Fernwater, set incorrectly"><svg class="lockup__mark" viewBox="0 0 80 80"><use href="#lockup-mark"/></svg><svg class="lockup__name" viewBox="0 0 360 60"><use href="#lockup-name"/></svg></span>
+      <svg viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 10 10M10 0 0 10"/></svg>
+    </div>
+    <p><b>Never like this</b>Symbol 5.8x, gap 2.2x, off the line</p>
+  </li>
+</ul>
+</body>
+</html>

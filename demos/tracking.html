@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Vane Station</title>
+<style id="core">
+.tracking {
+  --tracking-ink: #182a38;                  /* letters and values */
+  --tracking-bar: rgb(242 82 58 / .58);     /* bars between the letters */
+  --tracking-rest: .08em;                   /* bar width at 0: the room glyphs bring themselves */
+  --tracking-gap: 3.5rem;                   /* space between lines */
+  container-type: inline-size;
+  display: grid;
+  gap: var(--tracking-gap);
+  color: var(--tracking-ink);
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+}
+
+/* Set --tracking on each line, always with a unit (0em, not 0). */
+.tracking__line {
+  --tracking: 0em;
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  margin: 0;
+}
+.tracking__word {
+  isolation: isolate;
+  font-size: 11.6cqi;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: var(--tracking);
+  margin-inline-end: calc(var(--tracking) * -1);   /* trims the space after the last letter */
+}
+
+/* The bar stands on the baseline and its margins cancel its width, so it never moves a letter. */
+.tracking__word span:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  position: relative;
+  z-index: -1;
+  width: calc(var(--tracking) + var(--tracking-rest));
+  height: .92em;
+  margin-inline: calc(var(--tracking) * -1 - var(--tracking-rest) / 2) calc(var(--tracking-rest) / -2);
+  vertical-align: -.1em;
+  background: var(--tracking-bar);
+}
+.tracking__value {
+  font-size: clamp(1rem, 2.4cqi, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 800px) {
+  .tracking__line { display: flex; align-items: baseline; gap: 1.5rem; }
+  .tracking__word { font-size: 10.4cqi; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(24px, 5vw, 64px);
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  gap: 48px;
+  color: #182a38;
+  font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(70% 34% at 88% 16%, rgb(240 245 246 / .75), transparent),
+    radial-gradient(80% 26% at 8% 62%, rgb(232 239 242 / .6), transparent),
+    radial-gradient(90% 30% at 80% 96%, rgb(126 149 165 / .5), transparent),
+    linear-gradient(#a9bac6, #c3cfd6 55%, #a7b8c4);
+}
+main { align-self: center; }
+.tracking { --tracking-gap: 4rem; }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.notice {
+  margin: 0;
+  font-size: clamp(2.875rem, 4.6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.station {
+  margin: 0;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="tracking">
+  <p class="tracking__line" style="--tracking:-.05em">
+    <span class="tracking__word" role="img" aria-label="Lighthouse"><span>L</span><span>I</span><span>G</span><span>H</span><span>T</span><span>H</span><span>O</span><span>U</span><span>S</span><span>E</span></span>
+    <span class="tracking__value">−0.05em</span>
+  </p>
+  <p class="tracking__line" style="--tracking:0em">
+    <span class="tracking__word" role="img" aria-label="Lighthouse"><span>L</span><span>I</span><span>G</span><span>H</span><span>T</span><span>H</span><span>O</span><span>U</span><span>S</span><span>E</span></span>
+    <span class="tracking__value">0</span>
+  </p>
+  <p class="tracking__line" style="--tracking:.2em">
+    <span class="tracking__word" role="img" aria-label="Lighthouse"><span>L</span><span>I</span><span>G</span><span>H</span><span>T</span><span>H</span><span>O</span><span>U</span><span>S</span><span>E</span></span>
+    <span class="tracking__value">+0.2em</span>
+  </p>
+</div>
+<!-- use:end -->
+</main>
+<footer>
+  <p class="notice">Lit from dusk to clear.</p>
+  <p class="station">Skerry Vane Station<br>Fog watch, all night</p>
+</footer>
+</body>
+</html>

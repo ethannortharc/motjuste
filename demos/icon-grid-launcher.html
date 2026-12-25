@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pocket Burrow</title>
+<style id="core">
+.icon-grid-launcher{
+  --cols:4;            /* icons per row */
+  --icon:72px;         /* icon size */
+  --row-gap:20px;      /* space between rows */
+  --label:13px;        /* label size */
+  --ink:#3b2358;       /* labels and dots */
+  --badge:#d9143f;     /* badge colour */
+  --slide:.6s;         /* page change after picking a dot */
+  --loop:12s;          /* full cycle of the --auto variant */
+  --wallpaper:linear-gradient(160deg,#ffdcc2,#f6cfe0 50%,#cdc0f7);
+  --shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 50C0 4 4 0 50 0s50 4 50 50-4 50-50 50S0 96 0 50'/%3E%3C/svg%3E"); /* icon outline */
+  --page:0;
+  box-sizing:border-box;width:min(100%,440px);padding:12px 0 6px;border-radius:36px;
+  background:var(--wallpaper);color:var(--ink);
+  font:600 var(--label)/1.4 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+}
+.icon-grid-launcher__view{overflow:hidden;overflow:clip}
+.icon-grid-launcher__track{display:flex;translate:calc(var(--page)*-100%)}
+.icon-grid-launcher__page{
+  flex:0 0 100%;box-sizing:border-box;margin:0;padding:12px 8px 8px;list-style:none;
+  display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:var(--row-gap) 0;
+  place-content:start stretch;justify-items:center;visibility:hidden;
+}
+.icon-grid-launcher__page button{
+  position:relative;display:grid;grid-template-columns:var(--icon);gap:10px;justify-items:center;
+  padding:0;border:0;border-radius:20px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer;
+}
+.icon-grid-launcher__page svg,.icon-grid-launcher__page button::before{
+  box-sizing:border-box;width:var(--icon);height:var(--icon);mask:var(--shape) center/100% 100% no-repeat;
+}
+.icon-grid-launcher__page svg{
+  position:relative;padding:calc(var(--icon)*.21);color:var(--c);
+  background:linear-gradient(#ffffff40,#fff0 60%) var(--c);
+  fill:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:translate .15s;
+}
+.icon-grid-launcher__page button::before{ /* thick lower edge */
+  content:"";position:absolute;top:calc(var(--icon)*.06);left:0;
+  background:linear-gradient(#3b235859,#3b235859) var(--c);
+}
+.icon-grid-launcher__page [data-badge]::after{
+  content:attr(data-badge);position:absolute;top:-8px;right:-9px;box-sizing:border-box;
+  min-width:26px;padding:0 7px;border-radius:13px;background:var(--badge);color:#fff;
+  font-size:13px;font-weight:700;line-height:26px;text-align:center;
+}
+.icon-grid-launcher__page button:hover svg{translate:0 -3px}
+.icon-grid-launcher__page button:active svg{translate:0 4px}
+.icon-grid-launcher :focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.icon-grid-launcher__dots{display:flex;justify-content:center}
+.icon-grid-launcher__dots input{
+  appearance:none;box-sizing:border-box;width:32px;height:36px;margin:0;padding:12px 10px;
+  border-radius:16px/18px;background:var(--ink) content-box;opacity:.35;cursor:pointer;
+}
+.icon-grid-launcher__dots :checked,
+.icon-grid-launcher:not(:has(:checked)) .icon-grid-launcher__dots :first-child{opacity:1;scale:1.2}
+/* one pair of rules per extra page */
+.icon-grid-launcher:has(.icon-grid-launcher__dots :nth-child(2):checked){--page:1}
+.icon-grid-launcher:not(:has(.icon-grid-launcher__dots :nth-child(n+2):checked)) .icon-grid-launcher__page:first-child,
+.icon-grid-launcher:has(.icon-grid-launcher__dots :nth-child(2):checked) .icon-grid-launcher__page:nth-child(2){visibility:visible}
+@media (prefers-reduced-motion:no-preference){
+  .icon-grid-launcher__track,.icon-grid-launcher__page,.icon-grid-launcher__dots input{transition:var(--slide) ease-in-out;transition-property:translate,visibility,opacity,scale}
+  /* --auto turns between two pages until a dot is picked or a key is used */
+  .icon-grid-launcher--auto:not(:has(:checked,:focus-visible)) .icon-grid-launcher__page{visibility:visible}
+  .icon-grid-launcher--auto:not(:has(:checked,:focus-visible)) .icon-grid-launcher__track{animation:icon-grid-launcher-slide var(--loop) ease-in-out infinite}
+  .icon-grid-launcher--auto:not(:has(:checked,:focus-visible)) .icon-grid-launcher__dots input{animation:icon-grid-launcher-dot var(--loop) ease-in-out infinite}
+  .icon-grid-launcher--auto .icon-grid-launcher__dots input:nth-child(2){animation-delay:calc(var(--loop)/-2)!important}
+}
+@keyframes icon-grid-launcher-slide{0%,42%,to{translate:0}50%,92%{translate:-100%}}
+@keyframes icon-grid-launcher-dot{0%,42%,to{opacity:1;scale:1.2}50%,92%{opacity:.35;scale:1}}
+</style>
+<style id="scene">
+body{
+  margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;
+  background:
+    radial-gradient(55% 42% at 12% 108%,#b99be8 99.7%,#b99be800),
+    radial-gradient(70% 50% at 88% 114%,#cbb0f0 99.7%,#cbb0f000),
+    linear-gradient(165deg,#ffe3cc,#fbd3d9 50%,#d8cbfa);
+}
+.device{
+  position:relative;box-sizing:border-box;width:min(980px,100% - 32px);padding:28px 18px;
+  display:grid;grid-template-columns:150px minmax(0,1fr) 150px;place-items:center;
+  border-radius:150px;background:linear-gradient(#7a56b8,#5a3b94);
+  box-shadow:inset 0 3px #a585dc,inset 0 -10px #472c79,0 28px 50px -18px #4a2a7a99;
+}
+.device::after{ /* speaker */
+  content:"";position:absolute;right:61px;bottom:150px;width:64px;height:48px;
+  background:radial-gradient(circle,#3a2266 3.5px,#3a226600 4px) 0 0/16px 16px;
+}
+.screen{
+  width:100%;overflow:hidden;border-radius:52px;box-shadow:0 0 0 9px #2c1a48;
+  background:linear-gradient(160deg,#ffdcc2,#f8d0dc 48%,#cbbdf8);
+}
+.status{
+  display:flex;justify-content:space-between;margin:0;padding:16px 36px 0;color:#3b2358;
+  font:700 15px/22px ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
+}
+.screen .icon-grid-launcher{
+  --wallpaper:none;--icon:clamp(56px,12vh,96px);--row-gap:clamp(8px,2.2vh,18px);--label:15px;
+  width:100%;padding:4px 10px 6px;border-radius:0;
+}
+.control{width:108px;filter:drop-shadow(0 6px #3a2266)}
+@media (max-width:900px){
+  .device{width:min(430px,100% - 20px);grid-template-columns:1fr 1fr;row-gap:22px;padding:20px 20px 24px;border-radius:56px 56px 84px 84px}
+  .device::after{right:calc(50% - 32px);bottom:42px}
+  .screen{grid-area:1/1/auto/span 2;border-radius:38px}
+  .status{padding:14px 24px 0;font-size:14px}
+  .screen .icon-grid-launcher{--icon:clamp(48px,min(16.5vw,8.2vh),66px);--row-gap:16px;--label:clamp(12px,3.3vw,13px);padding-inline:0}
+  .control{width:96px}
+}
+</style>
+</head>
+<body>
+<main class="device">
+<svg class="control" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 20v60M20 50h60" stroke="#ffe9d6" stroke-width="32" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#e9c9bd"/></svg>
+<div class="screen">
+<p class="status"><span>Pocket Burrow</span><span>7:42</span></p>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="igl-compass" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path fill="currentColor" d="M35 13 28 28 13 35 20 20z"/><circle cx="24" cy="24" r="2.5"/></symbol>
+<symbol id="igl-bug" viewBox="0 0 48 48"><path stroke="#fff" d="M6 17l8 5M42 17l-8 5M4 30h40M8 43l8-5M40 43l-8-5"/><path d="M15 13a9 9 0 0 1 18 0z"/><ellipse cx="24" cy="30" rx="13" ry="15"/><path stroke="currentColor" d="M24 17v26"/><path stroke="currentColor" stroke-width="5" d="M17.500 26h.01M30.500 26h.01M18 35h.01M30 35h.01"/></symbol>
+<symbol id="igl-torch" viewBox="0 0 48 48"><path stroke="#fff" d="M24 3v6M10 5l3 5M38 5l-3 5"/><path d="M11 15h26l-7 11v17a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V26z"/><path stroke="currentColor" d="M24 30v5"/></symbol>
+<symbol id="igl-tides" viewBox="0 0 48 48"><path fill="none" stroke="#fff" stroke-width="5" d="M4 13q5-7 10 0t10 0 10 0 10 0M4 25q5-7 10 0t10 0 10 0 10 0M4 37q5-7 10 0t10 0 10 0 10 0"/></symbol>
+<symbol id="igl-map" viewBox="0 0 48 48"><path d="M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5z"/><path stroke="currentColor" d="M17 6v31M31 11v31"/></symbol>
+<symbol id="igl-bird" viewBox="0 0 48 48"><path d="M5 22l9-5a11 11 0 0 1 21 3s4 4 9 4c-2 11-10 17-20 17-9 0-14-6-12-15z"/><path fill="none" stroke="currentColor" d="M20 28c3 5 9 5 13 1"/><circle cx="22" cy="17" r="2.500" fill="currentColor"/></symbol>
+<symbol id="igl-star" viewBox="0 0 48 48"><path stroke="#fff" d="M24 5l6 12 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z"/></symbol>
+<symbol id="igl-cloud" viewBox="0 0 48 48"><path d="M14 39a10 10 0 0 1-1-20 13 13 0 0 1 24 3 9 9 0 0 1-2 17z"/><path stroke="currentColor" stroke-width="5" d="M19 28h.01M30 28h.01"/></symbol>
+<symbol id="igl-gem" viewBox="0 0 48 48"><path d="M14 7h20l10 13-20 22L4 20z"/><path fill="none" stroke="currentColor" stroke-width="2.500" d="M6 20h36M24 39l-8-19 5-12M24 39l8-19-5-12"/></symbol>
+<symbol id="igl-camera" viewBox="0 0 48 48"><path d="M17 8h14l3 6h6a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4h6z"/><circle cx="24" cy="26" r="8.500" fill="currentColor"/><circle cx="24" cy="26" r="4"/></symbol>
+<symbol id="igl-leaf" viewBox="0 0 48 48"><path stroke="#fff" d="M5 43l8-9"/><path d="M42 6C18 6 6 16 8 34c14 8 32-2 34-28z"/><path stroke="currentColor" d="M15 33l15-15"/></symbol>
+<symbol id="igl-fire" viewBox="0 0 48 48"><path d="M25 3c2 9 14 13 14 26a15 15 0 0 1-30 0c0-6 3-10 5-13 1 3 3 5 5 5 2-6 2-12 6-18z"/><path fill="currentColor" d="M24 39a6 6 0 0 1-6-6c0-4 4-5 6-9 2 4 6 5 6 9a6 6 0 0 1-6 6z"/></symbol>
+<symbol id="igl-paw" viewBox="0 0 48 48"><path stroke="#fff" stroke-width="9" d="M8 21v2M18 10v3M30 10v3M40 21v2"/><path d="M24 22c7 0 14 10 14 15 0 8-9 5-14 5s-14 3-14-5c0-5 7-15 14-15z"/></symbol>
+<symbol id="igl-radio" viewBox="0 0 48 48"><path stroke="#fff" stroke-width="5" d="M16 16V5"/><rect x="11" y="14" width="26" height="31" rx="4"/><path stroke="currentColor" d="M18 34h12M18 40h12"/><path fill="currentColor" d="M17 20h14v8H17z"/></symbol>
+<symbol id="igl-book" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="5"/><path stroke="currentColor" d="M16 4v40M24 15h8M24 23h8"/></symbol>
+<symbol id="igl-den" viewBox="0 0 48 48"><path d="M24 4 3 23h6v18a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V23h6z"/><path fill="currentColor" d="M18 44V33a6 6 0 0 1 12 0v11z"/></symbol>
+<symbol id="igl-fish" viewBox="0 0 48 48"><path d="M3 24c6-12 21-14 31-3l10-8v22l-10-8C24 38 9 36 3 24z"/><circle cx="14" cy="22" r="2.500" fill="currentColor"/></symbol>
+<symbol id="igl-fungi" viewBox="0 0 48 48"><path d="M4 25a20 20 0 0 1 40 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM18 31h12l2 11a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z"/><path stroke="currentColor" stroke-width="6" d="M15 20h.01M26 13h.01M34 21h.01"/></symbol>
+<symbol id="igl-moon" viewBox="0 0 48 48"><path d="M41 30A18 18 0 1 1 20 7a15 15 0 0 0 21 23z"/></symbol>
+<symbol id="igl-aid" viewBox="0 0 48 48"><path stroke="#fff" stroke-width="13" d="M24 11v26M11 24h26"/></symbol>
+</svg>
+<div class="icon-grid-launcher icon-grid-launcher--auto">
+<div class="icon-grid-launcher__view"><div class="icon-grid-launcher__track">
+<ul class="icon-grid-launcher__page">
+<li style="--c:#ff5d7d"><button><svg><use href="#igl-compass"/></svg>Compass</button></li>
+<li style="--c:#4fb548"><button data-badge="3"><svg><use href="#igl-bug"/></svg>Bug Log</button></li>
+<li style="--c:#f5a800"><button><svg><use href="#igl-torch"/></svg>Torch</button></li>
+<li style="--c:#2b9df0"><button><svg><use href="#igl-tides"/></svg>Tides</button></li>
+<li style="--c:#12ad92"><button><svg><use href="#igl-map"/></svg>Trail Map</button></li>
+<li style="--c:#ff8238"><button><svg><use href="#igl-bird"/></svg>Bird Calls</button></li>
+<li style="--c:#5f68ec"><button data-badge="New"><svg><use href="#igl-star"/></svg>Star Chart</button></li>
+<li style="--c:#ee5dba"><button><svg><use href="#igl-cloud"/></svg>Cloud Spy</button></li>
+<li style="--c:#9a5cf0"><button><svg><use href="#igl-gem"/></svg>Rock Box</button></li>
+<li style="--c:#2b9df0"><button><svg><use href="#igl-camera"/></svg>Snapper</button></li>
+<li style="--c:#4fb548"><button><svg><use href="#igl-leaf"/></svg>Leaf Press</button></li>
+<li style="--c:#ff5d7d"><button><svg><use href="#igl-fire"/></svg>Campfire</button></li>
+<li style="--c:#f5a800"><button><svg><use href="#igl-paw"/></svg>Tracks</button></li>
+<li style="--c:#ee5dba"><button><svg><use href="#igl-book"/></svg>Journal</button></li>
+<li style="--c:#12ad92"><button data-badge="5"><svg><use href="#igl-radio"/></svg>Walkie</button></li>
+<li style="--c:#ff8238"><button><svg><use href="#igl-den"/></svg>My Den</button></li>
+</ul>
+<ul class="icon-grid-launcher__page">
+<li style="--c:#12ad92"><button><svg><use href="#igl-fish"/></svg>Pond Life</button></li>
+<li style="--c:#ff5d7d"><button data-badge="2"><svg><use href="#igl-fungi"/></svg>Fungi</button></li>
+<li style="--c:#5f68ec"><button><svg><use href="#igl-moon"/></svg>Moons</button></li>
+<li style="--c:#ff8238"><button><svg><use href="#igl-aid"/></svg>First Aid</button></li>
+</ul>
+</div></div>
+<div class="icon-grid-launcher__dots" role="radiogroup" aria-label="Pages"><input type="radio" name="igl-page" aria-label="Page 1"><input type="radio" name="igl-page" aria-label="Page 2"></div>
+</div>
+<!-- use:end -->
+</div>
+<svg class="control" viewBox="0 0 100 100" aria-hidden="true"><circle cx="72" cy="30" r="22" fill="#ffc53d"/><circle cx="28" cy="70" r="22" fill="#ff7d9c"/></svg>
+</main>
+</body>
+</html>

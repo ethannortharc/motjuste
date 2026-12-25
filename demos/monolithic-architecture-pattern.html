@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Island Ferry, release 42</title>
+<style id="scene">
+:root{--sea:#cddcd8;--ink:#17393b;--deep:#1f4a4d;--cream:#fff0d2;--seam:#561a10;--sun:#ffd23f;--mint:#93ecd6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea)}
+body{overflow:hidden}
+svg.pic{display:block;width:100vw;height:100vh;height:100svh;overflow:visible;
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;fill:var(--ink)}
+.tall{display:none!important}
+
+/* the block, cut open */
+.m path{stroke:var(--seam);stroke-width:3;stroke-linejoin:round}
+.m path:nth-child(1){fill:#87301d}
+.m path:nth-child(2){fill:#a33e26}
+.m path:nth-child(3){fill:#93361f}
+.m path:nth-child(4){fill:#9b3a23}
+.m path:nth-child(5){fill:#ad4329}
+.top{fill:#cf6a4a}
+.side{fill:#6b2415}
+.base{fill:var(--seam)}
+.names{fill:var(--cream);font-size:32px}
+.call{fill:#ffdcae;font:500 17px ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.pid{fill:var(--cream);font-size:30px;text-anchor:middle}
+.bars{stroke:#d98a6c;stroke-width:7;stroke-linecap:round;fill:none}
+.new{stroke:var(--mint)}
+.mint{fill:var(--mint);font-size:16px;text-anchor:end}
+
+/* server */
+.p1{fill:#3f7073}
+.p2{fill:var(--deep)}
+.p3{fill:#12302f}
+.host{fill:#e4efec;font-size:22px;text-anchor:middle}
+.led{fill:var(--mint)}
+
+/* lifting gear */
+.rope{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.lug{fill:var(--sea);stroke:var(--ink);stroke-width:5}
+.big{font-size:30px}
+.mid{font-size:26px}
+.sm{font-size:21px;font-weight:500}
+
+/* the order */
+.in,.out,.dot{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.in{stroke:var(--cream);stroke-width:5;opacity:.62}
+.out{stroke:var(--ink);stroke-width:5}
+.dot{stroke-dasharray:.01 300;stroke-dashoffset:-47;animation:run 16s linear -5s infinite}
+.d1{stroke:var(--seam);stroke-width:36}
+.d2{stroke:var(--sun);stroke-width:26}
+.lift{animation:lift 16s ease-in-out -5s infinite}
+
+.tall .names{font-size:20px}
+.tall .call{font-size:13px}
+.tall .pid{font-size:20px}
+.tall .bars{stroke-width:4}
+.tall .mint{font-size:13px}
+.tall .host{font-size:16px}
+.tall .big{font-size:20px}
+.tall .mid{font-size:16px}
+.tall .sm{font-size:14px}
+.tall .rope,.tall .lug{stroke-width:3.5}
+.tall .in,.tall .out{stroke-width:4}
+.tall .d1{stroke-width:24}
+.tall .d2{stroke-width:17}
+.tall .m path{stroke-width:2}
+.tall .lift{animation-name:lift2}
+
+@keyframes run{
+  0%{stroke-dashoffset:0;opacity:1}
+  70%,72%{stroke-dashoffset:-100;opacity:1}
+  75%{stroke-dashoffset:-100;opacity:0}
+  76%,97%{stroke-dashoffset:0;opacity:0}
+  100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes lift{0%,75%,96%,100%{transform:translateY(0)}82%,89%{transform:translateY(-24px)}}
+@keyframes lift2{0%,75%,96%,100%{transform:translateY(0)}82%,89%{transform:translateY(-14px)}}
+
+@media (max-aspect-ratio:1/1),(max-width:700px){
+  .wide{display:none!important}
+  .tall{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){.dot,.lift{animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry booking app drawn as one solid block. Timetable, Seats, Fares, Payment and Tickets are dovetailed together inside one process. An order passes through all of them, and a crane lifts the whole block for each release.">
+  <path class="p1" d="M150 716L200 656H1150L1110 716Z"/>
+  <path class="p2" d="M150 716H1110V768H150Z"/>
+  <path class="p3" d="M1110 716L1150 656V708L1110 768ZM250 690L280 665H1060L1030 690Z"/>
+  <text class="host" x="640" y="750">one server</text>
+  <g class="led"><circle cx="182" cy="742" r="6"/><circle cx="204" cy="742" r="6"/></g>
+
+  <text class="mid" x="40" y="238">Order in</text>
+  <text class="sm" x="40" y="267">2 seats, 09:40</text>
+  <text class="mid" x="1086" y="267">Ticket out</text>
+  <path class="out" d="M44 300H250M1062 300H1236M1222 286L1236 300L1222 314"/>
+
+  <g class="lift">
+    <path class="top" d="M250 190L280 165H1060L1030 190Z"/>
+    <path class="side" d="M1030 190L1060 165V665L1030 690Z"/>
+    <path class="base" d="M249 610H1031V690H249Z"/>
+    <g class="m">
+      <path d="M790 190H1030V620H790Z"/>
+      <path d="M510 190H790V274L824 260V340L790 326V400H510Z"/>
+      <path d="M510 400H624L610 366H690L676 400H790V444L824 430V510L790 496V620H510Z"/>
+      <path d="M250 380H510V514L544 500V580L510 566V620H250Z"/>
+      <path d="M250 190H510V224L544 210V290L510 276V380H356L370 414H290L304 380H250Z"/>
+    </g>
+    <path class="in" d="M250 300H330V540H650V300H1060"/>
+    <g class="names">
+      <text x="274" y="246">Timetable</text>
+      <text x="358" y="474">Seats</text>
+      <text x="674" y="462">Fares</text>
+      <text x="566" y="246">Payment</text>
+      <text x="850" y="246">Tickets</text>
+    </g>
+    <g class="call">
+      <text x="354" y="350">hold()</text>
+      <text x="358" y="588">price()</text>
+      <text x="554" y="462">charge()</text>
+      <text x="694" y="348">issue()</text>
+    </g>
+    <path class="bars" d="M680 492H756M692 509H740M692 543H764M680 560H716"/>
+    <path class="bars new" d="M692 526H768"/>
+    <text class="mint" x="774" y="596">1 line changed</text>
+    <g transform="rotate(-5 930 470)">
+      <path fill="#fff0d2" d="M856 416H1004V456A12 12 0 0 0 1004 480V520H856V480A12 12 0 0 0 856 456Z"/>
+      <text x="876" y="466" font-size="34">09:40</text>
+      <text x="876" y="498" font-size="20">2 seats</text>
+    </g>
+    <text class="pid" x="640" y="666">one process, pid 4127</text>
+
+    <path class="rope" d="M640 -900V58M370 178L640 96L910 178"/>
+    <circle class="lug" cx="640" cy="78" r="18"/>
+    <circle class="lug" cx="370" cy="178" r="8"/><circle class="lug" cx="910" cy="178" r="8"/>
+    <text class="big" x="690" y="56">Release 42</text>
+    <text class="sm" x="690" y="84">one file, the whole app</text>
+  </g>
+
+  <path class="dot d1" pathLength="100" d="M44 300H330V540H650V300H1236"/>
+  <path class="dot d2" pathLength="100" d="M44 300H330V540H650V300H1236"/>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A ferry booking app drawn as one solid block with five dovetailed parts in one process, lifted whole for each release.">
+  <path class="p1" d="M14 690L30 642H366L352 690Z"/>
+  <path class="p2" d="M14 690H352V734H14Z"/>
+  <path class="p3" d="M352 690L366 642V686L352 734ZM30 655L44 643H344L330 655Z"/>
+  <text class="host" x="183" y="718">one server</text>
+  <g class="led"><circle cx="32" cy="712" r="4"/><circle cx="46" cy="712" r="4"/></g>
+
+  <text class="mid" x="8" y="140">Order in</text>
+  <text class="sm" x="8" y="159">2 seats, 09:40</text>
+  <text class="mid" x="384" y="780" text-anchor="end">Ticket out</text>
+  <path class="out" d="M16 180V270H30M345 555H376V748M368 740L376 748L384 740"/>
+
+  <g class="lift">
+    <path class="top" d="M30 185L44 173H344L330 185Z"/>
+    <path class="side" d="M330 185L344 173V643L330 655Z"/>
+    <path class="base" d="M29 595H331V655H29Z"/>
+    <g class="m">
+      <path d="M30 485H330V605H30Z"/>
+      <path d="M30 335H180V485H123L130 507H80L87 485H30Z"/>
+      <path d="M180 335H330V485H288L295 507H245L252 485H180V428L158 435V385L180 392Z"/>
+      <path d="M180 185H330V335H273L280 357H230L237 335H180Z"/>
+      <path d="M30 185H180V252L202 245V295L180 288V335H93L100 357H50L57 335H30Z"/>
+    </g>
+    <path class="in" d="M30 270H255V410H105V555H344"/>
+    <g class="names">
+      <text x="42" y="222">Timetable</text>
+      <text x="206" y="222">Seats</text>
+      <text x="267" y="392">Fares</text>
+      <text x="42" y="380">Payment</text>
+      <text x="150" y="526">Tickets</text>
+    </g>
+    <g class="call">
+      <text x="42" y="304">hold()</text>
+      <text x="190" y="312">price()</text>
+      <text x="188" y="438">charge()</text>
+      <text x="40" y="448">issue()</text>
+    </g>
+    <path class="bars" d="M270 414H308M276 424H300M276 444H316"/>
+    <path class="bars new" d="M276 434H318"/>
+    <text class="mint" x="320" y="470">1 line changed</text>
+    <text class="pid" x="180" y="637">one process, pid 4127</text>
+
+    <path class="rope" d="M190 -900V66M120 178L190 92L260 178"/>
+    <circle class="lug" cx="190" cy="79" r="12"/>
+    <circle class="lug" cx="120" cy="178" r="5"/><circle class="lug" cx="260" cy="178" r="5"/>
+    <text class="big" x="216" y="46">Release 42</text>
+    <text class="sm" x="216" y="67">one file, the whole app</text>
+  </g>
+
+  <path class="dot d1" pathLength="100" d="M16 180V270H255V410H105V555H376V748"/>
+  <path class="dot d2" pathLength="100" d="M16 180V270H255V410H105V555H376V748"/>
+</svg>
+
+</body>
+</html>

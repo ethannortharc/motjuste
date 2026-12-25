@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pull up a piece</title>
+<style id="core">
+.corporate-memphis {
+  /* flat palette */
+  --cm-coral: #ff6f61;
+  --cm-butter: #ffd566;
+  --cm-peri: #7886f6;
+  --cm-pale: #c5ccff;
+  --cm-mist: #eef0ff;
+  --cm-ink: #2a2a78;
+  /* one figure: change these to recast it */
+  --cm-skin: #459af6;
+  --cm-skin-far: #3380db;        /* limb on the far side */
+  --cm-top: var(--cm-butter);
+  --cm-trousers: var(--cm-ink);
+  --cm-trousers-far: #3f40a0;
+  --cm-shoe: var(--cm-coral);
+  --cm-hair: var(--cm-ink);
+  /* proportions: fat limbs, thin wrists and ankles */
+  --cm-arm: 36px;
+  --cm-sleeve: 54px;
+  --cm-leg: 78px;
+  --cm-body: 92px;
+}
+.corporate-memphis--lilac {
+  --cm-skin: #cfa9ff; --cm-skin-far: #b88cf2;
+  --cm-top: var(--cm-coral); --cm-shoe: var(--cm-ink);
+  --cm-trousers: var(--cm-butter); --cm-trousers-far: #f6bd45;
+}
+.corporate-memphis--violet {
+  --cm-skin: #8b64ea; --cm-skin-far: #7450cf;
+  --cm-top: var(--cm-ink); --cm-shoe: var(--cm-butter); --cm-hair: var(--cm-butter);
+  --cm-trousers: var(--cm-coral); --cm-trousers-far: #e95a55;
+}
+.corporate-memphis__far { --cm-skin: var(--cm-skin-far); --cm-trousers: var(--cm-trousers-far); }
+
+/* every limb is one bendy path, drawn twice: skin, then cloth over its first part.
+   Give both paths pathLength="100" so the dash is a percentage. */
+.corporate-memphis :is(.corporate-memphis__arm, .corporate-memphis__sleeve, .corporate-memphis__ankle,
+  .corporate-memphis__trouser, .corporate-memphis__torso, .corporate-memphis__neck) { fill: none; }
+.corporate-memphis__arm { stroke: var(--cm-skin); stroke-width: var(--cm-arm); stroke-linecap: round; }
+.corporate-memphis__sleeve { stroke: var(--cm-top); stroke-width: var(--cm-sleeve); stroke-dasharray: 48 100; }
+.corporate-memphis__ankle { stroke: var(--cm-skin); stroke-width: 28px; stroke-linecap: round; }
+.corporate-memphis__trouser { stroke: var(--cm-trousers); stroke-width: var(--cm-leg); stroke-dasharray: 84 100; }
+.corporate-memphis__torso { stroke: var(--cm-top); stroke-width: var(--cm-body); stroke-linecap: round; }
+.corporate-memphis__torso--dots { stroke: url(#cm-dots) var(--cm-top); }
+.corporate-memphis__neck { stroke: var(--cm-skin); stroke-width: 20px; stroke-linecap: round; }
+.corporate-memphis__hand { fill: var(--cm-skin); stroke: var(--cm-skin); stroke-width: 12px; stroke-linecap: round; }
+.corporate-memphis__head { fill: var(--cm-skin); }
+.corporate-memphis__face { fill: none; stroke: var(--cm-ink); stroke-width: 3px; stroke-linecap: round; }
+.corporate-memphis__hair { fill: var(--cm-hair); }
+.corporate-memphis__shoe { fill: var(--cm-shoe); }
+
+/* flat fills for props, plants and shapes */
+.corporate-memphis__coral { fill: var(--cm-coral); }
+.corporate-memphis__butter { fill: var(--cm-butter); }
+.corporate-memphis__peri { fill: var(--cm-peri); }
+.corporate-memphis__pale { fill: var(--cm-pale); }
+.corporate-memphis__mist { fill: var(--cm-mist); }
+.corporate-memphis__ink { fill: var(--cm-ink); }
+.corporate-memphis__piece { stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.corporate-memphis__vein { fill: none; stroke: #fff; stroke-width: 4px; stroke-linecap: round; }
+</style>
+<style id="scene">
+body { margin: 0; background: #fff; }
+.board { display: block; background: #fff; overflow: hidden; }
+.board text { font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", "Segoe UI", system-ui, sans-serif; fill: var(--cm-ink); }
+.board .title { font-size: 60px; font-weight: 800; letter-spacing: -1.5px; }
+.board .sub { font-size: 20px; font-weight: 500; }
+.fern { fill: none; stroke: var(--cm-peri); stroke-width: 22px; stroke-linecap: round; stroke-linejoin: round; }
+.line { fill: none; stroke-width: 8px; stroke-linecap: round; }
+</style>
+</head>
+<body>
+<svg class="corporate-memphis board" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <path id="fern" d="M-62-104 0-60 62-104M-60-168 0-120 60-168M-48-226 0-180 48-226M-30-280 0-240 30-280M0 0V-300"/>
+  </defs>
+
+  <!-- backdrop -->
+  <path class="corporate-memphis__mist" d="M300 720C180 560 330 440 440 330C560 200 620 230 760 130C900 30 1120 60 1190 220C1250 360 1290 560 1230 720Z"/>
+  <circle class="corporate-memphis__butter" cx="1196" cy="150" r="68"/>
+  <path class="line" stroke="#7886f6" d="M930 54q12-22 24 0t24 0 24 0 24 0"/>
+  <circle class="line" stroke="#ff6f61" cx="176" cy="312" r="13"/>
+  <path class="corporate-memphis__peri" d="M372 206l34 10-26 24Z"/>
+  <use href="#cm-leaf" class="corporate-memphis__pale" transform="translate(1232 720)rotate(5)scale(1.75)"/>
+  <use href="#cm-leaf" class="corporate-memphis__pale" transform="translate(120 720)rotate(-14)scale(1.2)"/>
+  <use href="#fern" class="fern" transform="translate(172 720)rotate(9)scale(.72)"/>
+  <use href="#cm-leaf" class="corporate-memphis__ink" transform="translate(44 720)rotate(-12)scale(.68)"/>
+  <use href="#fern" class="fern" transform="translate(1044 720)rotate(-4)scale(.54)"/>
+  <path class="line" style="stroke:var(--cm-ink);stroke-width:4px" d="M36 721H1244"/>
+
+  <!-- copy -->
+  <text class="title" x="70" y="106">Pull up</text>
+  <text class="title" x="70" y="191">a piece.</text>
+  <text class="sub" x="73" y="243">Everyone brings a corner.</text>
+  <g class="corporate-memphis__pale">
+    <circle cx="612" cy="764" r="6"/><rect class="corporate-memphis__coral" x="630" y="758" width="34" height="12" rx="6"/><circle cx="682" cy="764" r="6"/>
+  </g>
+
+  <!-- the jigsaw so far -->
+  <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__butter" x="740" y="550"/>
+  <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__coral" x="570" y="550"/>
+  <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__peri" x="400" y="550"/>
+  <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__butter" x="400" y="380"/>
+
+  <!-- floating figure -->
+  <g class="corporate-memphis corporate-memphis--lilac">
+    <g class="corporate-memphis__far">
+      <path class="corporate-memphis__arm" pathLength="100" d="M775 140C930 130 930 260 810 300"/>
+      <path class="corporate-memphis__sleeve" pathLength="100" d="M775 140C930 130 930 260 810 300"/>
+      <path class="corporate-memphis__ankle" pathLength="100" d="M655 138C600 240 540 200 470 240"/>
+      <path class="corporate-memphis__trouser" pathLength="100" d="M655 138C600 240 540 200 470 240"/>
+      <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(470 240)rotate(92)"/>
+    </g>
+    <path class="corporate-memphis__ankle" pathLength="100" d="M658 135C590 60 520 150 425 108"/>
+    <path class="corporate-memphis__trouser" pathLength="100" d="M658 135C590 60 520 150 425 108"/>
+    <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(425 108)rotate(112)"/>
+    <path class="corporate-memphis__torso" d="M662 135Q712 112 765 135"/>
+    <path class="corporate-memphis__neck" d="M790 112 830 82"/>
+    <g transform="translate(840 72)rotate(14)">
+      <use href="#cm-head" class="corporate-memphis__head"/>
+      <path class="corporate-memphis__hair" d="M16-16C4-12-6-6-6 8C-12 30-50 26-62 8C-40 14-34-4-26-14C-16-36 16-36 16-16Z"/>
+    </g>
+    <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__peri" transform="translate(625 282)rotate(8 85 85)"/>
+    <path class="corporate-memphis__arm" pathLength="100" d="M755 145C690 230 570 220 620 302"/>
+    <path class="corporate-memphis__sleeve" pathLength="100" d="M755 145C690 230 570 220 620 302"/>
+    <use href="#cm-hand" class="corporate-memphis__hand" transform="translate(620 302)rotate(25)"/>
+    <use href="#cm-hand" class="corporate-memphis__hand corporate-memphis__far" transform="translate(812 300)rotate(152)scale(1 -1)"/>
+  </g>
+
+  <!-- lunging figure with a phone -->
+  <g class="corporate-memphis corporate-memphis--violet">
+    <g class="corporate-memphis__far">
+      <path class="corporate-memphis__arm" pathLength="100" d="M262 405C190 330 62 560 78 428"/>
+      <path class="corporate-memphis__sleeve" pathLength="100" d="M262 405C190 330 62 560 78 428"/>
+      <g transform="rotate(-8 78 370)">
+        <rect class="corporate-memphis__ink" x="46" y="316" width="64" height="106" rx="12"/>
+        <rect class="corporate-memphis__mist" x="53" y="325" width="50" height="88" rx="6"/>
+        <use href="#cm-piece" class="corporate-memphis__coral" transform="translate(62 344)scale(.15)"/>
+      </g>
+      <use href="#cm-hand" class="corporate-memphis__hand" transform="translate(78 430)rotate(-84)"/>
+      <path class="corporate-memphis__ankle" pathLength="100" d="M210 483C175 610 120 560 60 668"/>
+      <path class="corporate-memphis__trouser" pathLength="100" d="M210 483C175 610 120 560 60 668"/>
+      <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(60 668)rotate(35)"/>
+    </g>
+    <path class="corporate-memphis__ankle" pathLength="100" d="M213 483C320 410 372 560 345 692"/>
+    <path class="corporate-memphis__trouser" pathLength="100" d="M213 483C320 410 372 560 345 692"/>
+    <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(345 692)"/>
+    <path class="corporate-memphis__torso" d="M214 480Q240 428 276 416"/>
+    <path class="corporate-memphis__neck" d="M296 388 322 346"/>
+    <g class="corporate-memphis__hair" transform="translate(328 330)rotate(10)">
+      <use href="#cm-head" class="corporate-memphis__head"/>
+      <use href="#cm-hair"/>
+      <circle cx="-24" cy="-22" r="12"/>
+    </g>
+    <path class="corporate-memphis__arm" pathLength="100" d="M282 412C290 560 350 560 408 432"/>
+    <path class="corporate-memphis__sleeve" pathLength="100" d="M282 412C290 560 350 560 408 432"/>
+    <use href="#cm-hand" class="corporate-memphis__hand" transform="translate(408 432)rotate(-38)"/>
+  </g>
+
+  <!-- use:start -->
+  <svg class="corporate-memphis" x="860" y="90" width="420" height="650" viewBox="0 0 420 650" role="img" aria-label="Blue figure carrying a giant puzzle piece">
+    <defs>
+      <pattern id="cm-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path class="corporate-memphis__butter" d="M0 0H22V22H0Z"/>
+        <circle class="corporate-memphis__coral" cx="11" cy="11" r="4"/>
+      </pattern>
+      <path id="cm-piece" d="M0 0H68a28 28 0 1 1 34 0H170V68a28 28 0 1 1 0 34V170H102a28 28 0 1 0-34 0H0V102a28 28 0 1 0 0-34Z"/>
+      <path id="cm-shoe" d="M-17-8H15C18 6 40 7 52 13C61 18 61 28 55 28H-19C-23 18-21 4-17-8Z"/>
+      <path id="cm-hair" d="M-22 4C-30-30 0-38 14-30C28-28 26-14 16-14C4-14-4-12-8 0C-10 8-18 12-22 4Z"/>
+      <g id="cm-hand"><circle r="12"/><path d="M6-10 46-15M6-4 52-4M6 4 50 7M6 10 42 17M2-8 18-32"/></g>
+      <g id="cm-head"><ellipse rx="21" ry="25"/><path class="corporate-memphis__face" d="M4 9q6 6 12 0M10-4v2"/></g>
+      <g id="cm-leaf"><path d="M0 0C-70-60-70-180 0-260C70-180 70-60 0 0Z"/><path class="corporate-memphis__vein" d="M0-14V-216M-30-104 0-70 30-104M-30-154 0-120 30-154"/></g>
+    </defs>
+    <circle class="corporate-memphis__mist" cx="215" cy="330" r="200"/>
+    <use href="#cm-leaf" class="corporate-memphis__peri" transform="translate(346 630)rotate(4)scale(.9)"/>
+    <g class="corporate-memphis__far">
+      <path class="corporate-memphis__ankle" pathLength="100" d="M218 450C250 560 300 500 352 578"/>
+      <path class="corporate-memphis__trouser" pathLength="100" d="M218 450C250 560 300 500 352 578"/>
+      <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(352 578)scale(-1 1)rotate(35)"/>
+    </g>
+    <path class="corporate-memphis__ankle" pathLength="100" d="M208 450C90 400 20 480 66 602"/>
+    <path class="corporate-memphis__trouser" pathLength="100" d="M208 450C90 400 20 480 66 602"/>
+    <use href="#cm-shoe" class="corporate-memphis__shoe" transform="translate(66 602)scale(-1 1)"/>
+    <use href="#cm-piece" class="corporate-memphis__piece corporate-memphis__coral" transform="translate(125 60)rotate(-6 85 85)"/>
+    <path class="corporate-memphis__arm" pathLength="100" d="M190 380C90 440 10 330 114 252"/>
+    <path class="corporate-memphis__sleeve" pathLength="100" d="M190 380C90 440 10 330 114 252"/>
+    <path class="corporate-memphis__arm" pathLength="100" d="M238 380C350 450 420 320 322 238"/>
+    <path class="corporate-memphis__sleeve" pathLength="100" d="M238 380C350 450 420 320 322 238"/>
+    <use href="#cm-hand" class="corporate-memphis__hand" transform="translate(116 250)rotate(-42)"/>
+    <use href="#cm-hand" class="corporate-memphis__hand" transform="translate(320 236)rotate(-138)scale(1 -1)"/>
+    <path class="corporate-memphis__torso corporate-memphis__torso--dots" d="M214 388Q222 420 213 448"/>
+    <path class="corporate-memphis__neck" d="M211 346 207 318"/>
+    <g transform="translate(204 300)scale(-1 1)">
+      <use href="#cm-head" class="corporate-memphis__head"/>
+      <use href="#cm-hair" class="corporate-memphis__hair"/>
+    </g>
+  </svg>
+  <!-- use:end -->
+</svg>
+</body>
+</html>

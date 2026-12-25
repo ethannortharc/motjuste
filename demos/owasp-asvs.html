@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prescription portal, checked to Level 2</title>
+<style id="scene">
+:root{--ink:#0e3b34;--mint:#d3e6d9;--paper:#f9fdf9;--rule:#a9c8b6;--soft:#3b5b53;--hot:#c5184e}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--mint);color:var(--ink);font:16px/1.32 "Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding:28px 44px 30px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-size:40px;line-height:1.08;letter-spacing:-.02em;font-weight:700}
+header p{font-size:17px;margin-top:6px}
+.sum{white-space:nowrap;font-size:22px;font-weight:600;margin:0}
+.sum b{color:var(--hot);margin-left:16px}
+main{flex:1;display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr)) 60px 290px;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto minmax(0,.86fr)}
+.h{grid-row:1;font-size:18px;font-weight:600;padding:8px 18px 10px;align-self:end;line-height:1.2}
+.h b{margin-right:5px}
+.k{grid-column:1;padding-left:0;padding-right:8px;font-size:14px;font-weight:500}
+.a{grid-column:2;--ch:"Authentication"}
+.b{grid-column:3;--ch:"Session management"}
+.c{grid-column:4;--ch:"Authorization"}
+.r1{grid-row:2}.r2{grid-row:3}.r3{grid-row:5}
+
+.lv{grid-column:1;background:var(--ink);color:#fff;padding:16px 14px;display:flex;flex-direction:column;font-size:15px;line-height:1.2}
+.lv b{font-size:68px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.lv span{margin-top:auto}
+.lv.r3{background:none;color:var(--soft);border:1px dashed #6f9384;border-width:0 0 1px 1px}
+.lv.r3 b{font-weight:400}
+
+.q{background:var(--paper);border:solid var(--rule);border-width:1px 1px 0 0;padding:15px 16px 12px 18px;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;justify-content:space-between;gap:10px 6px}
+.q>b{font-size:40px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.q p{flex:0 0 100%;font-size:17px}
+.v{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:600}
+.v svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:4.5}
+.q.r3{background:none;color:var(--soft);border:1px dashed #6f9384;border-width:0 1px 1px 0}
+.q.r3>b{font-weight:400}
+.q.r3 .v{font-weight:500;font-size:14px}
+.q.bad{background:var(--hot);color:#fff;border:0;margin:-8px -8px -8px -6px;padding:20px 18px 16px 22px;position:relative;z-index:2}
+.bad>b{font-size:54px}
+.bad p{font-size:19px;font-weight:500}
+
+.bar{grid-row:4;grid-column:1/5;background:var(--ink);color:#fff;font-size:18px;font-weight:600;padding:0 14px 11px;line-height:1.3;padding-top:10px}
+
+.sh{grid-column:6;padding-left:0}
+.s{grid-column:6;background:#fff;border-left:7px solid var(--hot);margin:9px 0;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;position:relative}
+.s.r1{margin-top:0;margin-bottom:0}
+.s i{font-style:normal;font-size:15px;font-weight:600}
+.s b{color:var(--hot);font-size:25px;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s p{font-size:16px}
+
+.t{grid-column:5;position:relative}
+.t::before,.t::after,.s::before,.s::after{position:absolute;animation:run 1.8s linear infinite}
+.t::before,.t::after{content:""}
+.t::before,.s::before{left:32px;top:0;bottom:0;width:4px;background:linear-gradient(var(--hot) 66%,transparent 0) 0 0/4px 15px;--to:0 15px}
+.t::after,.s::after{left:32px;right:0;top:calc(50% - 2px);height:4px;background:linear-gradient(90deg,var(--hot) 66%,transparent 0) 0 0/15px 4px;--to:15px 0}
+.t.r1::before{top:50%}
+.t.r1::after{left:0}
+.t.r3::before{bottom:50%}
+.t.r4{grid-row:4}
+.t.r4::after{display:none}
+@keyframes run{to{background-position:var(--to)}}
+
+@media(max-width:1079px){
+body{padding:18px 14px 24px;gap:14px;max-width:640px;margin:auto}
+header{display:block}
+h1{font-size:28px}
+header p{font-size:15px}
+.sum{font-size:18px;margin-top:8px}
+main{flex:none;grid-template-columns:54px minmax(0,1fr);grid-template-rows:none}
+.h,.t{display:none}
+.r1,.r2,.r3{grid-row:auto}
+.lv{padding:10px 8px;font-size:14px;align-items:center;grid-row:span 3}
+.lv.r1{grid-row:span 6}
+.lv b{font-size:42px}
+.lv span{writing-mode:vertical-rl;margin:8px 0 auto;white-space:nowrap}
+.q,.s{grid-column:2}
+.q{display:grid;grid-template-columns:62px minmax(0,1fr) 54px;gap:8px;padding:9px 6px 9px 10px;align-items:center;min-height:66px}
+.q>b{font-size:23px}
+.q p{font-size:15px;line-height:1.25;order:0}
+.q p::before{content:var(--ch);display:block;font-size:12px;opacity:.9}
+.v{order:1;flex-direction:column;gap:0;font-size:13px;text-align:center;line-height:1.15}
+.v svg{width:22px;height:22px}
+.q.r3 .v{font-size:13px}
+.q.bad{margin:0;padding:12px 6px 12px 10px}
+.bad>b{font-size:26px}
+.bad p{font-size:16px}
+.s,.s.r1{margin:8px 0 0 34px;padding:8px 10px;gap:0;border-left-width:5px}
+.s.z{margin-bottom:10px}
+.s i,.s p{font-size:14px}
+.s b{font-size:19px}
+.s::before,.s::after{content:""}
+.s::before{left:-25px;top:-8px}
+.s.z::before{bottom:50%}
+.s::after{left:-25px;right:auto;width:21px}
+.bar{grid-row:auto;grid-column:1/-1;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+.t::before,.t::after,.s::before,.s::after{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="y" viewBox="0 0 28 28"><path d="M4 15l7 7L24 6"/></symbol>
+<symbol id="n" viewBox="0 0 28 28"><path d="M5 5l18 18M23 5L5 23"/></symbol>
+</svg>
+<header>
+<div>
+<h1>Repeat-prescription portal</h1>
+<p>Fennimoor Pharmacy, checked against requirements v5.0.0</p>
+</div>
+<p class="sum">5 pass <b>1 fails</b></p>
+</header>
+<main>
+<div class="h k">3 of 17 chapters</div>
+<div class="h a"><b>6</b> Authentication</div>
+<div class="h b"><b>7</b> Session management</div>
+<div class="h c"><b>8</b> Authorization</div>
+<div class="h sh">One ID, three documents</div>
+
+<div class="lv r1">Level <b>1</b><span>Baseline</span></div>
+<div class="q a r1"><b>6.2.1</b><span class="v"><svg aria-hidden="true"><use href="#y"/></svg>Pass</span><p>Verify that passwords have at least 8 characters.</p></div>
+<div class="q b r1"><b>7.4.1</b><span class="v"><svg aria-hidden="true"><use href="#y"/></svg>Pass</span><p>Verify that signing out ends the session.</p></div>
+<div class="q c r1 bad"><b>8.2.2</b><span class="v"><svg aria-hidden="true"><use href="#n"/></svg>Fail</span><p>Verify that patients can open only their own prescriptions.</p></div>
+
+<div class="s r1"><i>Pentest finding</i><b>v5.0.0-8.2.2</b><p>Ana opened Ben’s prescription by editing the link.</p></div>
+<div class="s r2"><i>Backlog item</i><b>v5.0.0-8.2.2</b><p>Check the owner before loading a prescription.</p></div>
+<div class="s r3 z"><i>Test case</i><b>v5.0.0-8.2.2</b><p>As Ana, request Ben’s prescription. Expect a refusal.</p></div>
+
+<div class="lv r2">Level <b>2</b><span>Sensitive data</span></div>
+<div class="q a r2"><b>6.3.3</b><span class="v"><svg aria-hidden="true"><use href="#y"/></svg>Pass</span><p>Verify that signing in needs a second factor.</p></div>
+<div class="q b r2"><b>7.3.1</b><span class="v"><svg aria-hidden="true"><use href="#y"/></svg>Pass</span><p>Verify that an idle session times out.</p></div>
+<div class="q c r2"><b>8.2.3</b><span class="v"><svg aria-hidden="true"><use href="#y"/></svg>Pass</span><p>Verify that patients cannot edit the dosage field.</p></div>
+
+<div class="bar">The portal holds health data, so it is checked to Level 2</div>
+
+<div class="lv r3">Level <b>3</b><span>High assurance</span></div>
+<div class="q a r3"><b>6.3.5</b><span class="v">Not checked</span><p>Verify that patients are told of suspicious sign-ins.</p></div>
+<div class="q b r3"><b>7.5.3</b><span class="v">Not checked</span><p>Verify that sensitive orders ask for sign-in again.</p></div>
+<div class="q c r3"><b>8.2.4</b><span class="v">Not checked</span><p>Verify that access adapts to place, time and device.</p></div>
+
+<div class="t r1"></div><div class="t r2"></div><div class="t r4"></div><div class="t r3"></div>
+</main>
+</body>
+</html>

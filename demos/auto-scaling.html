@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friday at Forno Basilio</title>
+<style id="scene">
+:root{--bg:#e6ecd2;--basil:#1d5a43;--new:#7fc24c;--tom:#e23b22;--ink:#14342a;--T:28s;--d:-16.6s}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.25}
+main{height:100vh;min-height:620px;padding:34px 48px 32px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap}
+h1{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.key{display:flex;gap:26px;font-size:17px;font-weight:500}
+.key span{display:flex;align-items:center;gap:9px}
+.key span::before{content:"";width:30px;height:6px;border-radius:3px;background:var(--tom)}
+.key span+span::before{width:26px;height:18px;border-radius:0;background:radial-gradient(circle at 78% 50%,var(--new) 2px,transparent 2.6px),var(--basil)}
+.stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:22px}
+
+/* the rule */
+.rule{position:absolute;z-index:4;left:0;top:min(212px,27vh);width:44%}
+.top{position:relative;height:25px;font-weight:600}
+.top b{position:absolute;top:0;transform:translateX(-50%)}
+.track{position:relative;height:24px;background:#cbd6b1}
+.track i{position:absolute;left:0;top:0;bottom:0;width:94%;background:var(--tom);animation:load var(--T) ease-in-out var(--d) infinite}
+.track::before,.track::after{content:"";position:absolute;z-index:1;top:-3px;bottom:-14px;width:3px;margin-left:-1.5px;background:var(--ink);left:40%}
+.track::after{left:70%}
+.zones{display:grid;grid-template-columns:40fr 30fr 30fr;padding-top:4px;text-align:center;font-weight:600}
+.zones span::before{content:"";display:block;height:10px;margin-bottom:6px;background:var(--basil)}
+.zones span:first-child::before{background:var(--hatch)}
+.zones span:last-child::before{background:var(--new)}
+
+/* the evening */
+.plot{--hatch:0;position:relative;flex:1;min-height:0;margin-bottom:30px;border-bottom:3px solid var(--ink)}
+.stage{--hatch:repeating-linear-gradient(135deg,#1d5a4399 0 1.5px,transparent 1.5px 6px)}
+.plot{--hatch:inherit}
+.count{position:absolute;z-index:4;left:0;top:0;display:flex;align-items:flex-end;gap:18px;font-size:27px;font-weight:600;line-height:1.1;color:var(--basil)}
+.count div{font-size:min(200px,25vh);font-weight:800;line-height:.9;height:.9em;overflow:hidden;font-variant-numeric:lining-nums tabular-nums;margin-left:-.04em}
+.count div span{display:block;transform:translateY(-57.143%);animation:count var(--T) steps(14) var(--d) infinite}
+.count p{padding-bottom:.75em}
+ul{list-style:none;display:flex;height:100%}
+li{position:relative;flex:1;--a:0;--r:0}
+li::before,li b,li s{content:"";position:absolute;left:4%;right:4%;bottom:0;height:calc(var(--k)/9*100%);
+ background:radial-gradient(circle at 82% 55%,var(--led,#7fc24c) 2.5px,transparent 3.2px),radial-gradient(circle at 66% 55%,var(--led,#7fc24c) 2.5px,transparent 3.2px),linear-gradient(var(--bg) 4px,var(--c,var(--basil)) 4px);
+ background-size:100% calc(100%/var(--k))}
+li b{--c:var(--new);--led:var(--basil);bottom:calc(var(--k)/9*100%);height:calc(var(--a)/9*100%);background-size:100% calc(100%/var(--a))}
+li s{bottom:calc(var(--k)/9*100%);height:calc(var(--r)/9*100%);background:linear-gradient(var(--bg) 4px,transparent 4px),repeating-linear-gradient(135deg,#1d5a4399 0 1.5px,transparent 1.5px 6px);background-size:100% calc(100%/var(--r)),auto}
+li em{position:absolute;z-index:4;left:0;right:0;bottom:calc((var(--k) + var(--a) + var(--r))/9*100%);text-align:center;font-style:normal;font-weight:800;font-size:22px;line-height:1.2}
+li time{position:absolute;left:0;right:0;top:calc(100% + 9px);text-align:center;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+li time::after{content:":00"}
+.veil{position:absolute;z-index:2;top:0;bottom:0;right:0;left:60.7%;background:var(--bg);opacity:.58;animation:go var(--T) linear var(--d) infinite,veil var(--T) linear var(--d) infinite}
+.plot svg{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible}
+path{fill:none;stroke:var(--tom);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+path:first-child{stroke:var(--bg);stroke-width:12}
+.now{position:absolute;z-index:5;bottom:0;left:60.7%;height:52.2%;width:0;animation:go var(--T) linear var(--d) infinite,ride var(--T) linear var(--d) infinite}
+.now::before{content:"";position:absolute;left:-1.5px;width:3px;top:0;bottom:0;background:var(--bg)}
+.now::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--tom);border:5px solid var(--bg);box-shadow:0 0 0 3px var(--tom)}
+
+@keyframes go{0%{left:0}100%{left:100%}}
+@keyframes veil{0%{opacity:0}4%,100%{opacity:.58}}
+@keyframes count{0%{transform:none}100%{transform:translateY(-100%)}}
+@keyframes ride{0%,100%{height:9.4%}3.57%{height:10%}10.71%{height:17.8%}17.86%{height:18.9%}25%{height:12.2%}32.14%{height:11.1%}39.29%{height:14.4%}46.43%{height:20%}53.57%{height:32.2%}60.71%{height:52.2%}67.86%{height:58.9%}75%{height:34.4%}82.14%{height:21.1%}89.29%{height:12.2%}96.43%{height:10%}}
+@keyframes load{0%,100%{width:45%}7.14%{width:80%}10%{width:53%}14.29%{width:57%}21.43%{width:37%}24.29%{width:55%}28.57%{width:50%}35.71%{width:65%}42.86%{width:90%}45.71%{width:60%}50%{width:97%}52.86%{width:58%}57.14%{width:94%}60%{width:59%}64.29%{width:66%}71.43%{width:39%}74.29%{width:62%}78.57%{width:38%}81.43%{width:63%}85.71%{width:37%}88.57%{width:55%}92.86%{width:45%}}
+
+@media (max-width:760px){
+ main{padding:20px 16px 14px}
+ h1{font-size:21px}
+ .key{font-size:15px;gap:20px}
+ .stage{margin-top:18px}
+ .rule{position:relative;top:0;width:100%;font-size:14px}
+ .top{height:22px}
+ .plot{margin-top:20px;margin-bottom:26px}
+ .count{display:block;font-size:19px}
+ .count div{font-size:min(132px,18vh)}
+ .count p{padding:4px 0 0}
+ li em{font-size:16px}
+ li time{font-size:13px;top:calc(100% + 7px)}
+ li time::after{content:none}
+ li::before,li b{--led:transparent}
+ path{stroke-width:4.5}
+ path:first-child{stroke-width:9}
+ .now::after{left:-10px;top:-10px;width:20px;height:20px;border-width:4px}
+}
+@media (prefers-reduced-motion:reduce){
+ .track i,.count div span,.veil,.now{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Friday at Forno Basilio</h1>
+<div class="key"><span>pizza orders</span><span>one server</span></div>
+</header>
+<div class="stage">
+<div class="rule">
+<div class="top">Processor load<b style="left:40%">40%</b><b style="left:70%">70%</b></div>
+<div class="track"><i></i></div>
+<div class="zones"><span>remove servers</span><span>keep</span><span>add servers</span></div>
+</div>
+<div class="plot">
+<div class="count"><div aria-hidden="true"><span>2<br>3<br>3<br>2<br>2<br>2<br>3<br>5<br>8<br>8<br>5<br>3<br>2<br>2</span></div><p>servers running</p></div>
+<ul>
+<li style="--k:2"><time>11</time></li>
+<li style="--k:2;--a:1"><b></b><em>+1</em><time>12</time></li>
+<li style="--k:3"><time>13</time></li>
+<li style="--k:2;--r:1"><s></s><em>−1</em><time>14</time></li>
+<li style="--k:2"><time>15</time></li>
+<li style="--k:2"><time>16</time></li>
+<li style="--k:2;--a:1"><b></b><em>+1</em><time>17</time></li>
+<li style="--k:3;--a:2"><b></b><em>+2</em><time>18</time></li>
+<li style="--k:5;--a:3"><b></b><em>+3</em><time>19</time></li>
+<li style="--k:8"><time>20</time></li>
+<li style="--k:5;--r:3"><s></s><em>−3</em><time>21</time></li>
+<li style="--k:3;--r:2"><s></s><em>−2</em><time>22</time></li>
+<li style="--k:2;--r:1"><s></s><em>−1</em><time>23</time></li>
+<li style="--k:2"><time>24</time></li>
+</ul>
+<div class="veil"></div>
+<svg viewBox="0 0 14 9" preserveAspectRatio="none" role="img" aria-label="Orders rise to a peak at 20:00 and fall again; the number of servers follows them up and down">
+<path d="M0 8.15C.2 8.15 .3 8.15 .5 8.1S1.17 7.53 1.5 7.4 2.17 7.27 2.5 7.3 3.17 7.8 3.5 7.9 4.17 8.03 4.5 8 5.17 7.83 5.5 7.7 6.17 7.47 6.5 7.2 7.17 6.58 7.5 6.1 8.17 4.7 8.5 4.3 9.17 3.6 9.5 3.7 10.17 5.33 10.5 5.9 11.17 6.77 11.5 7.1 12.17 7.73 12.5 7.9 13.17 8.05 13.5 8.1L14 8.15"/>
+<path d="M0 8.15C.2 8.15 .3 8.15 .5 8.1S1.17 7.53 1.5 7.4 2.17 7.27 2.5 7.3 3.17 7.8 3.5 7.9 4.17 8.03 4.5 8 5.17 7.83 5.5 7.7 6.17 7.47 6.5 7.2 7.17 6.58 7.5 6.1 8.17 4.7 8.5 4.3 9.17 3.6 9.5 3.7 10.17 5.33 10.5 5.9 11.17 6.77 11.5 7.1 12.17 7.73 12.5 7.9 13.17 8.05 13.5 8.1L14 8.15"/>
+</svg>
+<div class="now"></div>
+</div>
+</div>
+</main>
+</body>
+</html>

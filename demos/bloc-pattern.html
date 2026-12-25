@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat 7A on the night ferry</title>
+<style id="scene">
+:root{--ink:#0d3a42;--fog:#d9e6e2;--red:#d3361d;--sun:#ffc22b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fog)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-weight:600}
+.view{display:block;width:100%;height:100vh;min-height:520px}
+.defs{position:absolute;width:0;height:0}
+#phone{display:none}
+@media (max-width:820px){#wide{display:none}#phone{display:block}}
+
+text{fill:var(--ink)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+.mid{text-anchor:middle}
+.dark{fill:var(--ink)}
+.slab{fill:#fff}
+.sun{fill:var(--sun)}
+.pale,.rule text{fill:#eef6f3}
+.redtext{fill:#b92a13}
+.rail{fill:none;stroke-width:8}
+.in{stroke:var(--red);marker-end:url(#mr)}
+.out{stroke:var(--sun);marker-end:url(#my)}
+.slim{stroke-width:6}
+.stub{stroke:#eef6f3;stroke-width:4}
+.div{stroke:var(--fog);stroke-width:3}
+.open{fill:#fff;stroke:var(--ink);stroke-width:3.5}
+.gone{fill:#b5c8c4}
+.mine{fill:var(--sun);stroke:var(--ink);stroke-width:3.5}
+
+/* what shows after the tap (n) and before it (f) */
+.n{visibility:visible;animation:swap 12s linear infinite}
+.f{visibility:hidden;animation:swap 12s linear infinite}
+.core.n{animation-delay:-1.02s}
+.core.f{animation-delay:-7.02s}
+.ui.n{animation-delay:-10.92s}
+.ui.f{animation-delay:-4.92s}
+@keyframes swap{0%,49.99%{visibility:visible}50%,99.99%{visibility:hidden}100%{visibility:visible}}
+
+.rule{animation:rule 12s linear -1.2s infinite}
+.rule.b{opacity:.5;animation-delay:-7.2s}
+@keyframes rule{0%,48%{opacity:1}50%,98%{opacity:.5}100%{opacity:1}}
+
+.event{transform:translate(var(--x),var(--k));animation:rise 6s linear -4.2s infinite}
+@keyframes rise{
+0%{transform:translate(var(--x),var(--a)) scale(0)}
+6%,9%{transform:translate(var(--x),var(--a)) scale(1)}
+42%{transform:translate(var(--x),var(--y)) scale(1)}
+49%{transform:translate(var(--e),var(--y)) scale(1)}
+52%{transform:translate(var(--e),var(--y)) scale(0)}
+52.1%,100%{transform:translate(var(--x),var(--a)) scale(0)}}
+
+.state{transform:translate(var(--x),var(--k));animation:drop 6s linear -4.2s infinite}
+@keyframes drop{
+0%,54%{transform:translate(var(--x),var(--a))}
+80%{transform:translate(var(--x),var(--y))}
+88%,100%{transform:translate(var(--e),var(--z))}}
+
+.flash{fill:var(--sun);opacity:0;animation:flash 6s linear -4.2s infinite}
+@keyframes flash{0%,87%{opacity:0}89%{opacity:.5}100%{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){.n,.f,.rule,.event,.state,.flash{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="mr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d3361d"/></marker>
+<marker id="my" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffc22b"/></marker>
+<g id="seat"><rect width="84" height="92" rx="16"/><path d="M18 77H66" stroke="#0d3a42" stroke-width="6" stroke-linecap="round"/></g>
+<g id="taken"><rect width="84" height="92" rx="16" class="gone"/></g>
+<g id="seats" font-size="25" class="mid">
+<use href="#seat" class="open"/>
+<g class="ui n"><use href="#seat" class="mine"/></g>
+<use href="#taken" x="100"/><use href="#taken" x="200"/>
+<use href="#seat" x="300" class="open"/>
+<use href="#taken" y="108"/>
+<use href="#seat" x="100" y="108" class="open"/><use href="#seat" x="200" y="108" class="open"/>
+<use href="#taken" x="300" y="108"/>
+<text x="42" y="50">7A</text><text x="342" y="50">7D</text><text x="142" y="158">8B</text><text x="242" y="158">8C</text>
+</g>
+<g id="count">
+<g font-size="170" font-weight="700" text-anchor="end"><text class="ui n">3</text><text class="ui f">4</text></g>
+<g font-size="38"><text x="16" y="-52">seats</text><text x="16" y="-8">left</text></g>
+</g>
+<g id="pay" font-size="34" class="mid">
+<g class="ui n"><rect x="-165" y="-48" width="330" height="96" rx="48" class="dark"/><text y="12" class="pale">Pay for 7A</text></g>
+<g class="ui f"><rect x="-165" y="-48" width="330" height="96" rx="48" fill="none" stroke="#6f8f8d" stroke-width="3" stroke-dasharray="9 8"/><text y="12">Pick a seat</text></g>
+</g>
+<g id="tap" class="mid"><circle r="27" fill="#d3361d" stroke="#fff" stroke-width="4"/><text y="8" font-size="22" style="fill:#fff">7A</text></g>
+<g id="tile" class="mid mono" font-size="32"><rect x="-27" y="-27" width="54" height="54" rx="9" fill="#ffc22b" stroke="#0d3a42" stroke-width="4"/><text y="11" class="core n">3</text><text y="11" class="core f">4</text></g>
+</defs>
+</svg>
+
+<svg id="wide" class="view" viewBox="0 0 1280 800" role="img" aria-label="A tap on ferry seat 7A rises as an event into the logic, which changes one state; that state drops to the seat map, the counter and the pay button together.">
+<rect x="-3000" y="-3000" width="9000" height="3395" class="dark"/>
+<path class="rail out" d="M402 280V486"/><path class="rail out" d="M650 280V486"/><path class="rail out" d="M1035 280V486"/>
+<g class="state" style="--x:402px;--e:402px;--a:230px;--y:470px;--z:544px;--k:395px"><use href="#tile"/></g>
+<g class="state" style="--x:650px;--e:650px;--a:230px;--y:470px;--z:544px;--k:395px"><use href="#tile"/></g>
+<g class="state" style="--x:1035px;--e:1035px;--a:230px;--y:470px;--z:544px;--k:395px"><use href="#tile"/></g>
+
+<g class="rule" font-size="40"><path class="stub" d="M380 122V172"/><text x="262" y="102">free? hold it</text></g>
+<g class="rule b" font-size="40"><path class="stub" d="M845 122V172"/><text x="700" y="102">held? release it</text></g>
+
+<rect x="260" y="170" width="970" height="120" rx="12" class="sun"/>
+<text x="292" y="239" font-size="27">the one state</text>
+<g class="mono" font-size="46">
+<text x="540" y="246" class="core n">held: 7A</text><text x="540" y="246" class="core f">held: none</text>
+<text x="960" y="246" class="core n">free: 3</text><text x="960" y="246" class="core f">free: 4</text>
+</g>
+<g class="mid" font-size="24"><text x="843" y="377" class="pale">Logic draws nothing</text><text x="843" y="430">Screen decides nothing</text></g>
+
+<rect x="40" y="500" width="1200" height="250" rx="20" class="slab"/>
+<rect x="40" y="500" width="430" height="250" rx="20" class="flash"/><rect x="470" y="500" width="360" height="250" class="flash"/><rect x="830" y="500" width="410" height="250" rx="20" class="flash"/>
+<path class="div" d="M470 520V730M830 520V730"/>
+<use href="#seats" x="60" y="525"/>
+<use href="#count" x="642" y="685"/>
+<use href="#pay" x="1035" y="625"/>
+
+<path class="rail in" d="M102 525V102a14 14 0 0 1 14-14H232"/>
+<text x="140" y="438" font-size="24" class="redtext">event</text>
+<text x="140" y="468" font-size="23" class="redtext mono">SeatTapped(7A)</text>
+<g class="event" style="--x:102px;--e:225px;--a:571px;--y:88px;--k:300px"><use href="#tap"/></g>
+</svg>
+
+<svg id="phone" class="view" viewBox="0 0 390 800" role="img" aria-label="A tap on ferry seat 7A rises as an event into the logic, which changes one state; that state flows to the seat map, the counter and the pay button together.">
+<rect x="-3000" y="-3000" width="9000" height="3305" class="dark"/>
+<path class="rail slim out" d="M350 240V466a12 12 0 0 1-12 12H326"/><path class="rail slim out" d="M350 240V600a12 12 0 0 1-12 12H326"/><path class="rail slim out" d="M350 240V712a12 12 0 0 1-12 12H326"/>
+<g class="state" style="--x:350px;--e:284px;--a:195px;--y:724px;--z:724px;--k:668px"><use href="#tile" transform="scale(.62)"/></g>
+<g class="state" style="--x:350px;--e:284px;--a:195px;--y:612px;--z:612px;--k:545px"><use href="#tile" transform="scale(.62)"/></g>
+<g class="state" style="--x:350px;--e:284px;--a:195px;--y:478px;--z:478px;--k:345px"><use href="#tile" transform="scale(.62)"/></g>
+
+<g class="rule" font-size="25"><text x="114" y="68">free? hold it</text></g>
+<g class="rule b" font-size="25"><text x="114" y="108">held? release it</text></g>
+
+<rect x="100" y="136" width="274" height="114" rx="10" class="sun"/>
+<text x="116" y="162" font-size="16">the one state</text>
+<g class="mono" font-size="28">
+<text x="116" y="199" class="core n">held: 7A</text><text x="116" y="199" class="core f">held: none</text>
+<text x="116" y="235" class="core n">free: 3</text><text x="116" y="235" class="core f">free: 4</text>
+</g>
+<g font-size="17"><text x="100" y="290" class="pale">Logic draws nothing</text><text x="100" y="332">Screen decides nothing</text></g>
+
+<rect x="16" y="392" width="296" height="392" rx="16" class="slab"/>
+<rect x="16" y="392" width="296" height="168" rx="16" class="flash"/><rect x="16" y="560" width="296" height="104" class="flash"/><rect x="16" y="664" width="296" height="120" rx="16" class="flash"/>
+<path class="div" d="M32 560H296M32 664H296"/>
+<use href="#seats" transform="translate(30 408) scale(.7)"/>
+<use href="#count" transform="translate(160 648) scale(.6)"/>
+<use href="#pay" transform="translate(164 724) scale(.75)"/>
+
+<path class="rail slim in" d="M59 408V92a12 12 0 0 1 12-12H92"/>
+<text x="86" y="372" font-size="16" class="redtext mono">SeatTapped(7A)</text>
+<g class="event" style="--x:59px;--e:88px;--a:440px;--y:80px;--k:230px"><use href="#tap" transform="scale(.66)"/></g>
+</svg>
+</body>
+</html>

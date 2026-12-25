@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostrel Variable: one case holds every weight</title>
+<style id="core">
+@property --file-size-t { syntax: "<number>"; inherits: true; initial-value: 1; }
+.file-size {
+  --max: 250;            /* kB at the end of the dial and of a full-width bar */
+  --unit: clamp(1.15px, min(.11vw, .18vh), 1.9px); /* block height per kB */
+  --loop: 7s;            /* one download cycle */
+  --ink: #2a1a45;        /* scale body and text */
+  --face: #fbf9ff;       /* dial face */
+  --heavy: #ff6b4a;      /* separate files, overload zone */
+  --light: #0b6e57;      /* the single packed file */
+  display: grid; grid-template-columns: 1fr 1fr; align-items: end;
+  gap: clamp(14px, 9vw - 24px, 104px);
+  color: var(--ink); font: 500 clamp(13px, 1.3vw, 19px)/1.2 system-ui, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif;
+  animation: file-size-load var(--loop) linear -2s infinite;
+}
+.file-size * { box-sizing: border-box; margin: 0; }
+/* Set --total (kB) on each scale: needle, springs and bar all follow it */
+.file-size__scale { --tone: var(--heavy); --part: calc(var(--total) / var(--max)); min-width: 0; }
+.file-size__scale--light { --tone: var(--light); }
+.file-size__load {
+  display: flex; flex-direction: column; gap: 2px; padding: 0; list-style: none;
+  animation: file-size-press 1.7s ease-in-out infinite alternate;
+}
+.file-size__load::after { content: ""; height: 11px; border-radius: 6px; background: var(--ink); }
+/* Set --kb on each file: its height is its weight */
+.file-size__file {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  height: calc(var(--kb) * var(--unit)); margin-inline: 3% 5%; padding-inline: .65em;
+  border-radius: 6px; background: var(--heavy); white-space: nowrap;
+}
+.file-size__file:nth-child(even) { margin-inline: 5% 3%; }
+.file-size__file--serif { background: #ffa18a; font-family: Charter, "Iowan Old Style", Georgia, serif; }
+.file-size__file--mono { background: #ffd3c7; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.file-size__file span { font: 500 1em/1.2 system-ui, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+.file-size__file--variable { flex-wrap: wrap; align-content: center; margin-inline: 4%; background: var(--light); color: #fff; }
+.file-size__file--variable::before { /* handle */
+  content: ""; position: absolute; bottom: 100%; left: 50%; width: 4.4em; height: 1.1em; translate: -50%;
+  border: 5px solid var(--light); border-bottom: 0; border-radius: .7em .7em 0 0;
+}
+.file-size__file strong { flex: 0 0 100%; font-weight: 700; }
+.file-size__file i { font: normal var(--w) 1.35em/1.1 system-ui, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif; margin-right: .1em; }
+.file-size__file i:last-child { font-style: italic; }
+.file-size__body {
+  --spring: calc(44px * (1 - var(--part) * .7));
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 1.2em;
+  width: 86%; margin: var(--spring) auto 0; padding: clamp(10px, 1.25vw, 20px) 10px;
+  border-radius: 20px 20px 8px 8px; background: var(--ink); color: #fff;
+}
+.file-size__body::before { /* springs: the coils tighten under load */
+  content: ""; position: absolute; bottom: 100%; left: 14%; right: 14%; height: var(--spring);
+  --coil: linear-gradient(var(--ink) 50%, #0000 0);
+  background: var(--coil) left / 22% 20% repeat-y, var(--coil) right / 22% 20% repeat-y;
+}
+.file-size__dial { width: clamp(78px, 10vw, 150px); }
+.file-size__needle {
+  fill: var(--ink); transform-origin: 50% 50%; transform: rotate(calc(var(--part) * 240deg - 120deg));
+  animation: file-size-tremble 1.7s ease-in-out infinite alternate;
+}
+.file-size__total { min-width: 2.9em; font-size: clamp(28px, 4.2vw, 64px); line-height: 1; font-weight: 750; letter-spacing: -.03em; text-align: center; }
+.file-size__total small { font-size: .5em; font-weight: 500; letter-spacing: 0; }
+.file-size__bar {
+  width: calc(var(--part) * 100%); height: clamp(13px, 1.3vw, 20px); margin-top: clamp(16px, 1.8vw, 28px);
+  overflow: hidden; border-radius: 99px; background: color-mix(in srgb, var(--tone) 32%, #fff);
+}
+.file-size__bar::before {
+  content: ""; display: block; height: 100%; border-radius: inherit; background: var(--tone);
+  width: calc(min(1, var(--file-size-t, 1) * var(--max) / var(--total)) * 100%);
+}
+.file-size__time { margin-top: .5em; }
+.file-size__time b { font-size: 1.9em; line-height: 1.15; letter-spacing: -.02em; }
+.file-size__time span { display: block; }
+@keyframes file-size-load { from { --file-size-t: 0; } 70%, to { --file-size-t: 1; } }
+@keyframes file-size-press { to { translate: 0 calc(var(--part) * 2.5px); } }
+@keyframes file-size-tremble { to { rotate: calc(var(--part) * 5deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .file-size, .file-size__load, .file-size__needle { animation: none; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  background: #e2d9f6; color: #2a1a45;
+  font-family: system-ui, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif;
+}
+main {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(14px, 9vw - 24px, 104px);
+  box-sizing: border-box; width: min(87.5vw, 1400px); padding: 28px 0;
+}
+main > .file-size { grid-area: 1 / 1 / 2 / 3; }
+header { grid-area: 1 / 2; align-self: start; }
+h1 { margin: 0; font-size: clamp(2rem, min(4.4vw, 7.2vh), 5rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 200; text-wrap: balance; }
+h1 span:nth-child(2) { font-weight: 350; }
+h1 span:nth-child(3) { font-weight: 500; }
+h1 span:nth-child(4) { font-weight: 700; }
+h1 span:nth-child(5) { font-weight: 900; }
+header p { margin: .8em 0 0; max-width: 25em; font-size: clamp(15px, 1.4vw, 21px); line-height: 1.4; }
+.note { grid-column: 1 / 3; margin: 14px 0 0; font-size: 13px; color: #5b4a7c; }
+@media (max-width: 820px) {
+  main { display: block; width: auto; justify-self: stretch; padding: 18px 16px 14px; }
+  header { margin-bottom: 18px; }
+  h1 { font-size: clamp(2.1rem, 9.4vw, 3.6rem); }
+  header p { margin-top: 8px; }
+  .note { margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><span>One</span> <span>case</span> <span>holds</span> <span>every</span> <span>weight</span></h1>
+  <p>Ostrel Variable runs from Light to Black, italics included, on a single download.</p>
+</header>
+<!-- use:start -->
+<div class="file-size">
+  <section class="file-size__scale" style="--total:240" aria-label="Eight separate files">
+    <ul class="file-size__load">
+      <li class="file-size__file file-size__file--mono" style="--kb:26">Tarn Mono <span>26 kB</span></li>
+      <li class="file-size__file file-size__file--serif" style="--kb:32;font-weight:400">Pell Regular <span>32 kB</span></li>
+      <li class="file-size__file file-size__file--serif" style="--kb:34;font-style:italic">Pell Italic <span>34 kB</span></li>
+      <li class="file-size__file file-size__file--serif" style="--kb:32;font-weight:700">Pell Bold <span>32 kB</span></li>
+      <li class="file-size__file" style="--kb:28;font-weight:300">Ostrel Light <span>28 kB</span></li>
+      <li class="file-size__file" style="--kb:28;font-weight:400">Ostrel Regular <span>28 kB</span></li>
+      <li class="file-size__file" style="--kb:30;font-style:italic">Ostrel Italic <span>30 kB</span></li>
+      <li class="file-size__file" style="--kb:30;font-weight:800">Ostrel Bold <span>30 kB</span></li>
+    </ul>
+    <div class="file-size__body">
+      <svg class="file-size__dial" viewBox="0 0 100 100" aria-hidden="true">
+        <g id="file-size-dial" fill="none" stroke-width="9">
+          <circle cx="50" cy="50" r="49" fill="#fbf9ff"/>
+          <path d="M15.36 70A40 40 0 1 1 84.64 70" pathLength="100" stroke="#ff6b4a" stroke-dasharray="0 79 21 100"/>
+          <path d="M15.36 70A40 40 0 1 1 84.64 70" pathLength="100" stroke="#2a1a45" stroke-dasharray="1 8.9"/>
+        </g>
+        <path class="file-size__needle" d="M45 50 50 13 55 50A5 5 0 0 1 45 50z"/>
+      </svg>
+      <strong class="file-size__total">240 <small>kB</small></strong>
+    </div>
+    <div class="file-size__bar"></div>
+    <p class="file-size__time"><b>1.2 s</b> to load <span>8 files, 3 typefaces</span></p>
+  </section>
+  <section class="file-size__scale file-size__scale--light" style="--total:48" aria-label="One variable file">
+    <ul class="file-size__load">
+      <li class="file-size__file file-size__file--variable" style="--kb:48">
+        <strong>Variable, 1 file</strong>
+        <span aria-hidden="true"><i style="--w:200">a</i><i style="--w:400">a</i><i style="--w:600">a</i><i style="--w:800">a</i><i style="--w:900">a</i><i style="--w:500">a</i></span>
+        <span>48 kB</span>
+      </li>
+    </ul>
+    <div class="file-size__body">
+      <svg class="file-size__dial" viewBox="0 0 100 100" aria-hidden="true">
+        <use href="#file-size-dial"/>
+        <path class="file-size__needle" d="M45 50 50 13 55 50A5 5 0 0 1 45 50z"/>
+      </svg>
+      <strong class="file-size__total">48 <small>kB</small></strong>
+    </div>
+    <div class="file-size__bar"></div>
+    <p class="file-size__time"><b>0.24 s</b> to load <span>1 file, 1 typeface</span></p>
+  </section>
+</div>
+<!-- use:end -->
+<p class="note">Illustrative totals, timed at 1.6 Mbps</p>
+</main>
+</body>
+</html>

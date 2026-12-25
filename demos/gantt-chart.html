@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hull 14 build plan, Tarn Boatworks</title>
+<style id="core">
+.gantt-chart {
+  --days: 84;                          /* length of the time axis */
+  --today: 44.5;                       /* day the vertical line stands on */
+  --names: clamp(92px, 16vw, 200px);   /* width of the task column */
+  --row: 46px;                         /* height of one task row */
+  --bar: calc(var(--row) * .54);       /* thickness of a bar */
+  --pad: 16px;                         /* margin around the chart */
+  --paper: #16437e;                    /* background */
+  --ink: #eef4fb;                      /* text, outlines, arrows, diamonds */
+  --line: rgb(238 244 251 / .2);       /* grid lines */
+  --fill: #ffb52e;                     /* finished part of a bar */
+  --rest: #2f62a6;                     /* unfinished part of a bar */
+  --now: #ff9a86;                      /* today line */
+  position: relative;
+  padding: 56px 0 28px var(--names);
+  border: var(--pad) solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font: clamp(14px, 1.4vw, 18px)/1.2 Bahnschrift, "DIN Alternate", "Roboto Condensed", "Avenir Next", sans-serif;
+}
+.gantt-chart *, .gantt-chart ::before { box-sizing: border-box; }
+.gantt-chart ol { margin: 0; padding: 0; list-style: none; }
+
+/* time scale: months above, weeks below; the week borders are the grid */
+.gantt-chart__months { position: absolute; inset: 0 0 auto var(--names); }
+.gantt-chart__months li {
+  position: absolute; left: calc(100% * var(--from) / var(--days));
+  height: 22px; padding-left: 5px; border-left: 1px solid var(--ink);
+}
+.gantt-chart__weeks { position: absolute; inset: 28px 0 28px var(--names); display: flex; border-right: 1px solid var(--line); }
+.gantt-chart__weeks li { flex: 1 1 0; min-width: 0; padding: 5px 0 0 4px; border-left: 1px solid var(--line); font-size: max(12px, .78em); }
+
+/* one row per task: --from and --to are days, --done is progress */
+.gantt-chart__tasks { position: relative; isolation: isolate; }
+.gantt-chart__task { --thick: var(--bar); --inset: 10px; position: relative; height: var(--row); }
+.gantt-chart__task, .gantt-chart__name { box-shadow: inset 0 1px var(--line); }
+.gantt-chart__name {
+  position: absolute; top: 0; right: 100%; width: var(--names); height: 100%;
+  display: flex; align-items: center; justify-content: space-between; padding-right: 16px; white-space: nowrap;
+}
+.gantt-chart__name small { font-size: 13px; opacity: .75; }
+.gantt-chart__task::before {
+  content: ""; position: absolute; top: calc(50% - var(--thick) / 2); height: var(--thick);
+  left: calc(100% * var(--from) / var(--days));
+  width: calc(100% * (var(--to) - var(--from)) / var(--days));
+  border: 1.5px solid var(--ink); border-radius: 3px;
+  background: linear-gradient(90deg, var(--fill) var(--done, 0%), transparent 0),
+    repeating-linear-gradient(-45deg, var(--line) 0 1.5px, transparent 1.5px 7px), var(--rest);
+  background-origin: border-box;
+}
+.gantt-chart__task--milestone { --thick: calc(var(--bar) * 1.25); --inset: 1px; }
+.gantt-chart__task--milestone::before {
+  width: var(--thick); margin-left: calc(var(--thick) / -2);
+  border: 0; border-radius: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* arrow into this task: --after is the day the earlier task ends, --up how many rows above it is */
+.gantt-chart__link {
+  position: absolute; z-index: -1;
+  left: calc(100% * var(--after) / var(--days));
+  width: calc(100% * (var(--from) - var(--after)) / var(--days) + var(--inset));
+  bottom: calc(50% + var(--thick) / 2 + 1px);
+  height: calc(var(--row) * var(--up) - var(--thick) / 2);
+  border: solid var(--ink); border-width: 2px 2px 0 0; border-top-right-radius: 6px;
+}
+.gantt-chart__link::after {
+  content: ""; position: absolute; right: -6px; bottom: 0; width: 10px; height: 9px;
+  background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.gantt-chart__today {
+  position: absolute; inset: 28px auto 0 calc(var(--names) + (100% - var(--names)) * var(--today) / var(--days));
+  display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 0;
+  transform: translateX(-50%); color: var(--now); font-size: max(13px, .85em); white-space: nowrap; pointer-events: none;
+}
+.gantt-chart__today::before { content: ""; flex: 1; width: 2.5px; background: currentColor; }
+@media (max-width: 600px) { .gantt-chart__name small { display: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: #eef4fb;
+  background: #16437e radial-gradient(120% 90% at 70% 0, #1d5092, #123a70) fixed;
+  font: 16px/1.4 Bahnschrift, "DIN Alternate", "Roboto Condensed", "Avenir Next", sans-serif;
+}
+body::before { content: ""; position: fixed; inset: 12px; border: 1px solid rgb(238 244 251 / .35); pointer-events: none; }
+.sheet {
+  min-height: 100vh; max-width: 1560px; margin: auto; padding: 28px 48px;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 18px;
+}
+.sheet .gantt-chart { --pad: 0px; --paper: transparent; --row: clamp(38px, calc((100vh - 330px) / 10), 72px); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+h1 { margin: 0 0 8px; font-size: clamp(27px, 3.5vw, 46px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+.head p { margin: 0; color: #c3d6ef; }
+.boat { flex: none; width: 360px; height: 108px; fill: none; stroke: #eef4fb; stroke-width: 1.5; }
+.boat .thin { stroke-width: 1; opacity: .55; }
+.boat text { fill: #eef4fb; stroke: none; font-size: 14px; text-anchor: middle; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; font-size: 14px; line-height: 20px; color: #dbe7f6; }
+.key span { display: flex; align-items: center; gap: 8px; }
+.key span::before { content: ""; width: 24px; height: 12px; border: 1.5px solid #eef4fb; border-radius: 2px; background: var(--c); }
+.key .point::before { width: 14px; height: 14px; border: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.key b { margin-left: auto; font-weight: inherit; }
+@media (max-width: 900px) { .boat { display: none; } }
+@media (max-width: 600px) {
+  body::before { display: none; }
+  .sheet { padding: 18px 18px 18px 16px; gap: 16px; }
+  .sheet .gantt-chart { --row: clamp(38px, calc((100vh - 350px) / 10), 56px); }
+  .head p { font-size: 14px; }
+  .key { gap: 4px 18px; }
+  .key b { margin: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="head">
+    <div>
+      <h1>Twelve weeks to the water</h1>
+      <p>Tarn Boatworks, Hull 14. A ten-foot rowing boat, larch on oak, spring 2027.</p>
+    </div>
+    <svg class="boat" viewBox="0 0 360 108" role="img" aria-label="Side view of a small rowing boat, ten feet long">
+      <path class="thin" stroke-dasharray="5 4" d="M100 8V84M160 8V84M220 8V84M280 8V84"/>
+      <path class="thin" stroke-dasharray="14 4 2 4" d="M0 58H360"/>
+      <path d="M12 12C90 42 230 46 344 18L326 66 300 76 62 74C30 66 14 40 12 12ZM15 31C90 57 230 61 338 35M25 50C95 67 225 71 331 52"/>
+      <path class="thin" d="M12 88V104M344 88V104M12 96H152M204 96H344"/>
+      <text x="178" y="101">10 ft</text>
+    </svg>
+  </header>
+
+  <!-- use:start -->
+  <section class="gantt-chart" aria-label="Build plan, March to May">
+    <ol class="gantt-chart__months">
+      <li style="--from:0">March</li><li style="--from:31">April</li><li style="--from:61">May</li>
+    </ol>
+    <ol class="gantt-chart__weeks">
+      <li>1</li><li>8</li><li>15</li><li>22</li><li>29</li><li>5</li><li>12</li><li>19</li><li>26</li><li>3</li><li>10</li><li>17</li>
+    </ol>
+    <ol class="gantt-chart__tasks">
+      <li class="gantt-chart__task" style="--from:0;--to:12;--done:100%"><span class="gantt-chart__name">Lofting <small>2 wk</small></span></li>
+      <li class="gantt-chart__task" style="--from:14;--to:19;--done:100%"><span class="gantt-chart__name">Backbone <small>1 wk</small></span><i class="gantt-chart__link" style="--after:12;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:21;--to:33;--done:100%"><span class="gantt-chart__name">Frames <small>2 wk</small></span><i class="gantt-chart__link" style="--after:19;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:35;--to:54;--done:42%"><span class="gantt-chart__name">Planking <small>3 wk</small></span><i class="gantt-chart__link" style="--after:33;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:56;--to:61"><span class="gantt-chart__name">Caulking <small>1 wk</small></span><i class="gantt-chart__link" style="--after:54;--up:1"></i></li>
+      <li class="gantt-chart__task gantt-chart__task--milestone" style="--from:61.5"><span class="gantt-chart__name">Hull Turned <small>1 May</small></span><i class="gantt-chart__link" style="--after:61;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:63;--to:68"><span class="gantt-chart__name">Thwarts <small>1 wk</small></span><i class="gantt-chart__link" style="--after:61.5;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:70;--to:81"><span class="gantt-chart__name">Varnish <small>2 wk</small></span><i class="gantt-chart__link" style="--after:68;--up:1"></i></li>
+      <li class="gantt-chart__task" style="--from:42;--to:61;--done:10%"><span class="gantt-chart__name">Oars <small>3 wk</small></span></li>
+      <li class="gantt-chart__task gantt-chart__task--milestone" style="--from:82.5"><span class="gantt-chart__name">Launch Day <small>22 May</small></span><i class="gantt-chart__link" style="--after:81;--up:2"></i><i class="gantt-chart__link" style="--after:61;--up:1"></i></li>
+    </ol>
+    <p class="gantt-chart__today">Today, 14 April</p>
+  </section>
+  <!-- use:end -->
+
+  <p class="key">
+    <span style="--c:#ffb52e">Done</span>
+    <span style="--c:#2f62a6">Still to do</span>
+    <span class="point" style="--c:#eef4fb">Milestone</span>
+    <b>Next: turn the hull, Saturday 1 May</b>
+  </p>
+</main>
+</body>
+</html>

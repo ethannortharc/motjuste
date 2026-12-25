@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kayak 14 comes back late</title>
+<style id="scene">
+:root{
+  --bg:#17463c;--deep:#0c2e28;--fog:#f3f6f0;--ink:#10322b;--go:#ff7440;--dim:#24594d;--soft:#cfe4da;--edge:#6da392;
+  --t:56px;--g:14px;--h:40px;--r:92px;--w:26px;--x:24px;--p:46px;--e:14px;--kh:44px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:grid;align-items:center;background:var(--bg);color:var(--fog);
+  font:13px/1.3 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif
+}
+main{
+  width:100%;max-width:620px;margin:auto;padding:14px;display:grid;
+  grid-template-columns:minmax(0,1fr) 124px;gap:20px var(--w);align-items:start
+}
+ol{list-style:none}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+
+/* one request, one procedure, one result */
+.p{position:relative}
+.p::before{
+  content:"";position:absolute;z-index:1;left:calc(var(--x) - 2.5px);width:5px;
+  top:calc(var(--t)/2);bottom:calc(var(--t)/2);background:var(--go)
+}
+.tag{
+  position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;
+  width:max-content;max-width:100%;height:var(--t);padding:0 12px 0 var(--p);white-space:nowrap;
+  background:var(--go);color:var(--ink);font-size:18px;font-weight:700;line-height:1.15
+}
+.tag small{font-size:12px;font-weight:600}
+.p section{margin:var(--g) 0;background:var(--fog);color:var(--ink)}
+.p code{display:flex;align-items:center;height:var(--h);padding-left:var(--p);font-size:16px;font-weight:600}
+.p li{position:relative;height:var(--r);padding-left:var(--p);display:flex;flex-direction:column;justify-content:center}
+.p li::before{
+  content:"";position:absolute;z-index:2;left:calc(var(--x) - 8px);top:calc(50% - 8px);
+  width:16px;height:16px;border-radius:50%;background:var(--fog);border:4px solid var(--go)
+}
+.m b{font-size:25px;line-height:1.15;letter-spacing:-.01em}
+.m li{animation:on 12s -8.26s infinite}
+.m li:nth-child(2){animation-delay:-5.98s}
+.m li:nth-child(3){animation-delay:-4.06s}
+.m li:nth-child(4){animation-delay:-1.5s;background:#ffd9c7}
+
+.boat{
+  position:absolute;z-index:2;left:calc(var(--x) - var(--kh)*.2);top:calc(var(--t) + var(--g) + var(--h) - var(--kh)/2);
+  width:calc(var(--kh)*.4);height:var(--kh);
+  transform:translateY(calc(var(--r)*3.5));animation:go 12s -9.7s ease-in-out infinite
+}
+
+/* wires to the tables */
+.m i{position:absolute;left:100%;top:calc(50% - 2px);width:var(--w);height:4px;background:var(--go)}
+.m i::before{
+  content:"";position:absolute;left:0;top:-7px;width:13px;height:18px;background:var(--go);
+  clip-path:polygon(0 50%,100% 0,100% 100%)
+}
+.m i.out::before{left:auto;right:0;clip-path:polygon(100% 50%,0 0,0 100%)}
+.m i::after{
+  content:"";position:absolute;top:-4px;left:0;width:12px;height:12px;border-radius:50%;
+  background:var(--fog);opacity:0;animation:in 12s -9.7s infinite
+}
+.m i.out::after{animation-name:out}
+
+/* the database: rows and nothing else */
+.db{
+  position:relative;margin-top:calc(var(--t) + var(--g));height:calc(var(--h) + var(--r)*4);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:calc(var(--e)*2 + 8px) 8px calc(var(--e) + 8px);
+  background:var(--deep);border:3px solid var(--edge);border-radius:50%/var(--e)
+}
+.cap{
+  position:absolute;left:-3px;right:-3px;top:-3px;height:calc(var(--e)*2);display:grid;place-items:center;
+  background:var(--dim);border:3px solid var(--edge);border-radius:50%;font-size:12px;line-height:1;font-weight:600
+}
+table{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:700;font-size:1.15em;padding-bottom:2px}
+th{font-weight:400;color:#a9cdbf}
+th,td{text-align:left;padding:3px 0;border-bottom:1px solid #2f6456}
+th:last-child,td:last-child{text-align:right}
+th:first-child{padding-right:5px}
+.k td{font-weight:700;color:#ff9a72}
+.k span{display:inline-block;padding:0 3px;background:var(--go);color:var(--ink);animation:put 12s -9.7s infinite}
+.db p{text-align:center;color:#a9cdbf;font-style:italic}
+
+/* the neighbours: other requests, other procedures */
+.os{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.o{--t:40px;--g:10px;--h:30px;--x:15px;--p:30px}
+.o::before{background:var(--edge);width:3px;left:calc(var(--x) - 1.5px)}
+.o .tag{width:100%;padding-right:6px;background:#3b7566;color:#fff;font-size:14px;font-weight:600}
+.o section{background:var(--dim);color:var(--soft);padding-bottom:8px}
+.o code{font-size:13px;font-weight:400}
+.o ol{display:flex;gap:9px;padding-left:var(--p)}
+.o li{height:auto;padding:0;font-weight:600}
+.o li::before{display:none}
+
+@media(min-width:1000px){
+  :root{--t:84px;--g:18px;--h:66px;--r:clamp(100px,14vh,150px);--w:88px;--x:48px;--p:88px;--e:25px;--kh:70px}
+  body{font-size:19px}
+  main{max-width:1280px;padding:20px 44px;grid-template-columns:336px minmax(0,1fr) 280px}
+  .os{order:-1;grid-column:auto;gap:24px}
+  .m{margin-left:-40px}
+  .tag{font-size:32px;padding-right:32px}
+  .tag small{font-size:15px}
+  .p code{font-size:25px}
+  .p li::before{left:calc(var(--x) - 11px);top:calc(50% - 11px);width:22px;height:22px;border-width:5px}
+  .m b{font-size:42px}
+  .m i::before{width:20px;height:26px;top:-11px}
+  .m i::after{width:18px;height:18px;top:-7px}
+  .db{padding-left:22px;padding-right:22px}
+  .cap{font-size:16px}
+  table{font-size:18px}
+  th{font-size:15px}
+  th,td{padding:5px 0}
+  .db p{font-size:17px}
+  .o{--t:84px;--g:18px;--h:66px;--x:20px;--p:40px}
+  .o .tag{font-size:17px}
+  .p.o code{font-size:13px}
+  .o ol{display:block;padding:0}
+  .o li{height:var(--r);padding-left:var(--p);font-size:21px}
+  .o section{padding:0}
+  .o li::before{display:block;left:calc(var(--x) - 7px);top:calc(50% - 7px);width:14px;height:14px;border:3px solid var(--edge);background:var(--dim)}
+}
+
+@keyframes go{
+  0%,4%{transform:translateY(calc(var(--h)*-1 - var(--g) - var(--t)/2))}
+  12%,26%{transform:translateY(calc(var(--r)*.5))}
+  32%,42%{transform:translateY(calc(var(--r)*1.5))}
+  48%,60%{transform:translateY(calc(var(--r)*2.5))}
+  66%,82%{transform:translateY(calc(var(--r)*3.5))}
+  91%,100%{transform:translateY(calc(var(--r)*4 + var(--g) + var(--t)/2))}
+}
+@keyframes on{0%,13%{background:#ffd9c7}17%,96%{background:#f3f6f0}100%{background:#ffd9c7}}
+@keyframes in{0%,13%{left:calc(100% - 18px);opacity:0}15%{left:calc(100% - 18px);opacity:1}23%{left:0;opacity:1}25%,100%{left:0;opacity:0}}
+@keyframes out{0%,67%{left:0;opacity:0}69%{left:0;opacity:1}76%{left:calc(100% - 18px);opacity:1}78%,100%{left:calc(100% - 18px);opacity:0}}
+@keyframes put{0%,76%{opacity:0}79%,98%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main aria-label="A kayak rental desk: the request to return kayak 14 runs down one procedure that reads, checks, calculates and writes, and comes out as 18 euros to pay">
+  <article class="p m">
+    <p class="tag"><small>request, 17:00</small>Return kayak 14</p>
+    <section>
+      <code>returnKayak()</code>
+      <ol>
+        <li><b>Read</b>rental 14, due 15:00<i></i></li>
+        <li><b>Check</b>not returned yet ✓</li>
+        <li><b>Calculate</b>2 h late × €9 = €18</li>
+        <li><b>Write</b>back 17:00, charge €18<i class="out"></i></li>
+      </ol>
+    </section>
+    <p class="tag"><small>result</small>€18 to pay</p>
+    <svg class="boat" viewBox="0 0 28 70" aria-hidden="true">
+      <path d="M14 1C27 20 27 50 14 69C1 50 1 20 14 1Z" fill="#ff7440" stroke="#10322b" stroke-width="2"/>
+      <ellipse cx="14" cy="37" rx="5" ry="10" fill="#10322b"/>
+      <path d="M14 9v11M14 54v7" stroke="#10322b" stroke-width="2"/>
+    </svg>
+  </article>
+
+  <aside class="db">
+    <div class="cap">database</div>
+    <table>
+      <caption>rentals</caption>
+      <tr><th>kayak</th><th>due</th><th>back</th></tr>
+      <tr><td>12</td><td>14:00</td><td>13:50</td></tr>
+      <tr class="k"><td>14</td><td>15:00</td><td><span>17:00</span></td></tr>
+      <tr><td>15</td><td>18:00</td><td>–</td></tr>
+    </table>
+    <p>plain rows,<br>no rules</p>
+    <table>
+      <caption>charges</caption>
+      <tr><th>kayak</th><th>fee</th></tr>
+      <tr><td>8</td><td>€9</td></tr>
+      <tr class="k"><td>14</td><td><span>€18</span></td></tr>
+    </table>
+  </aside>
+
+  <div class="os">
+    <article class="p o">
+      <p class="tag">Reserve kayak 9</p>
+      <section><code>reserveKayak()</code><ol><li>Read</li><li>Check</li><li>Write</li></ol></section>
+      <p class="tag">Held for Friday</p>
+    </article>
+    <article class="p o">
+      <p class="tag">Rent kayak 3</p>
+      <section><code>rentKayak()</code><ol><li>Read</li><li>Check</li><li>Write</li></ol></section>
+      <p class="tag">Due at 18:00</p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

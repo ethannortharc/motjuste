@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erg Selhane, days 8 and 9</title>
+<style id="core">
+.full-bleed {
+  --width: 30rem;       /* widest the page gets; use 100% for a whole screen */
+  --ratio: 3 / 4;       /* page shape */
+  --margin: 1.75em;     /* held by the text, ignored by the picture */
+  --zoom: 1.3;          /* 1 = whole picture, higher = tighter crop */
+  --focus: 20% 60%;     /* point the crop closes in on */
+  --ink: #fff1d9;       /* text over the picture */
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: var(--width);
+  aspect-ratio: var(--ratio);
+  padding: var(--margin);
+  color: var(--ink);
+  font: 500 2rem/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+/* Works on an <img> or an inline <svg>: pinned to all four edges */
+.full-bleed__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(var(--zoom));
+  transform-origin: var(--focus);
+}
+
+.full-bleed__text { margin: 0; }
+
+.full-bleed__note {
+  display: block;
+  margin-bottom: .6em;
+  font: 500 max(12px, .44em)/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #b9b8b4; }
+
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5vw;
+}
+
+.plate {
+  --m: 11.667cqi;
+  position: relative;
+  flex: none;
+  width: max(240px, min(42vw, (100vh - 128px) * .75));
+  container-type: inline-size;
+  color: #2a1510;
+  box-shadow: 0 1px 2px #2a151033, 0 18px 36px -14px #2a151066;
+}
+.plate .full-bleed { --width: 100%; font-size: 6.667cqi; }
+
+.framed {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 4;
+  padding: var(--m);
+  background: #fff;
+  font: 500 6.667cqi/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.framed svg { display: block; flex: 1 1 0; min-height: 0; width: 100%; }
+.framed p { margin: .6em 0 0; }
+.framed small {
+  display: block;
+  margin-bottom: .6em;
+  font: 500 max(12px, .44em)/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Proof marks: one arrow in each margin band */
+.marks { position: absolute; inset: 0; pointer-events: none; }
+.marks svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--m);
+  height: calc(var(--m) * .2667);
+  fill: currentColor;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+}
+.marks svg:nth-child(1) { left: calc(var(--m) / 2); }
+.marks svg:nth-child(2) { top: calc(var(--m) / 2); --r: 90deg; }
+.marks svg:nth-child(3) { left: calc(100% - var(--m) / 2); --r: 180deg; }
+.marks svg:nth-child(4) { top: calc(100% - var(--m) / 2); --r: -90deg; }
+.marks--edge svg:nth-child(4) { color: #fff1d9; }
+.marks span {
+  position: absolute;
+  left: calc(50% + 2.9cqi);
+  top: calc(var(--m) / 2);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font: 600 max(12px, 2.8cqi)/1 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+
+@media (max-width: 700px) {
+  main { flex-direction: column; gap: 24px; }
+  .plate { width: max(230px, min(72vw, (100vh - 72px) * .375)); align-self: flex-start; }
+  .plate + .plate { align-self: flex-end; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="span" viewBox="0 0 60 16"><path d="M0 8 13 1V6.5H47V1L60 8 47 15V9.500H13V15Z"/></symbol>
+  <symbol id="out" viewBox="0 0 60 16"><path d="M0 8 13 1V6.500H48V9.500H13V15Z"/></symbol>
+</svg>
+<main>
+  <section class="plate">
+    <article class="framed">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Three walkers on a dune crest under a low sun"><use href="#full-bleed-dunes"/></svg>
+      <p><small>Day 8, Erg Selhane</small>From the well,<br>an hour before dusk.</p>
+    </article>
+    <div class="marks" aria-hidden="true">
+      <svg><use href="#span"/></svg><svg><use href="#span"/></svg><svg><use href="#span"/></svg><svg><use href="#span"/></svg>
+      <span>14 mm</span>
+    </div>
+  </section>
+
+  <section class="plate">
+<!-- use:start -->
+<article class="full-bleed">
+  <svg class="full-bleed__media" viewBox="0 0 400 500" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Three walkers on a dune crest, the sun cut by the page edge">
+    <defs>
+      <linearGradient id="full-bleed-sky" x2="0" y2="1"><stop stop-color="#f08a35"/><stop offset="1" stop-color="#ffcf87"/></linearGradient>
+      <linearGradient id="full-bleed-lit" x2="0" y2="1"><stop stop-color="#f07f2e"/><stop offset=".6" stop-color="#d95a1b"/></linearGradient>
+      <linearGradient id="full-bleed-near" x2="0" y2="1"><stop stop-color="#83260f"/><stop offset="1" stop-color="#561409"/></linearGradient>
+    </defs>
+    <g id="full-bleed-dunes">
+      <path fill="url(#full-bleed-sky)" d="M0 0H400V240H0Z"/>
+      <circle cx="296" cy="164" r="64" fill="#fff3d2"/>
+      <path fill="#f39a4b" d="M0 214C60 196 110 190 160 206S300 232 400 196V500H0Z"/>
+      <path fill="url(#full-bleed-lit)" d="M0 330C50 310 100 262 150 236 200 262 300 300 400 292V500H0Z"/>
+      <path fill="#b03f17" d="M150 236C158 270 118 296 140 336 164 380 110 410 96 500H0V330C50 310 100 262 150 236Z"/>
+      <path fill="#e2681f" d="M190 420C250 390 300 330 360 312 380 320 392 324 400 326V500H150Z"/>
+      <path fill="#9c3414" d="M360 312C352 350 318 362 322 400L250 500H150L190 420C250 390 300 330 360 312Z"/>
+      <path fill="url(#full-bleed-near)" d="M0 350C90 316 180 330 260 356S360 392 400 378V500H0Z"/>
+      <path fill="none" stroke="#a23a17" stroke-opacity=".45" d="M0 366c90-34 180-20 260 6s100 36 140 22M0 388c90-34 180-20 260 6s100 36 140 22M0 414c90-34 180-20 260 6s100 36 140 22M0 444c90-34 180-20 260 6s100 36 140 22"/>
+      <g fill="#3a0d06">
+        <path id="full-bleed-walker" d="M181 339 183.500 326Q184 322 186.500 322T189.500 326L192 340ZM184 318.500a2.700 2.700 0 1 0 5.400 0a2.700 2.700 0 1 0-5.400 0"/>
+        <use href="#full-bleed-walker" x="25" y="5"/>
+        <use href="#full-bleed-walker" x="47" y="11"/>
+      </g>
+    </g>
+  </svg>
+  <p class="full-bleed__text"><small class="full-bleed__note">Day 9, Erg Selhane</small>We walked until<br>the wind gave out.</p>
+</article>
+<!-- use:end -->
+    <div class="marks marks--edge" aria-hidden="true">
+      <svg><use href="#out"/></svg><svg><use href="#out"/></svg><svg><use href="#out"/></svg><svg><use href="#out"/></svg>
+      <span>0 mm</span>
+    </div>
+  </section>
+</main>
+</body>
+</html>

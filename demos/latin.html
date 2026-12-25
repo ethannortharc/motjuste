@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quay Street Station, lettered wall</title>
+<style id="core">
+.latin {
+  --latin-tile: 120px;        /* tile height, letters scale with it */
+  --latin-tile-narrow: 72px;  /* tile height in a narrow container */
+  --latin-gap: 4px;           /* grout width */
+  --latin-grout: #241f1b;     /* grout colour */
+  --latin-green: #14473a;     /* A to Z tiles, plain letterforms */
+  --latin-cream: #f4ead3;     /* tiles for letters with a mark */
+  --latin-red: #a93a28;       /* marks, and tiles for extra letters */
+  --latin-font: Arial, "Liberation Sans", "Helvetica Neue", sans-serif; /* needs wide coverage */
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--latin-gap);
+  padding: var(--latin-gap);
+  background: var(--latin-grout);
+  font: 400 13px/1.2 var(--latin-font);
+  -webkit-font-smoothing: antialiased;
+}
+.latin__row {
+  --h: var(--latin-tile);
+  --n: 13;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--latin-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.latin__row li {
+  --glaze: transparent;
+  box-sizing: border-box;
+  flex: 1 1 calc(100% / var(--n) - var(--latin-gap));
+  height: var(--h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  color: var(--latin-green);
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / .2), transparent 40%, rgb(0 0 0 / .1)),
+    linear-gradient(var(--glaze), var(--glaze)) var(--latin-cream);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .22);
+}
+/* uneven firing: a few tiles come out lighter or darker */
+.latin__row li:nth-child(5n + 2) { --glaze: rgb(0 0 0 / .07); }
+.latin__row li:nth-child(7n + 4) { --glaze: rgb(255 255 255 / .07); }
+
+.latin__row--basic li {
+  background-color: var(--latin-green);
+  color: var(--latin-cream);
+  font-size: calc(var(--h) * .6);
+  font-weight: 700;
+  line-height: 1;
+}
+.latin__row li.latin__extra { background-color: var(--latin-red); color: var(--latin-cream); }
+
+/* the full letter is red; its plain base sits on top, so only the mark stays red */
+.latin__row b { position: relative; font-size: calc(var(--h) * .56); line-height: 1.12; }
+.latin__row b[data-base] { color: var(--latin-red); }
+.latin__row b[data-base]::after {
+  content: attr(data-base);
+  position: absolute;
+  inset: 0 auto auto 0;
+  color: var(--latin-green);
+}
+/* narrow: 26 tiles fall into full rows of 7-6-7-6 and 4-5-4-4-5-4 */
+@container (max-width: 900px) {
+  .latin__row { --h: var(--latin-tile-narrow); --n: 4; }
+  .latin__row li:is(:nth-child(13n+5), :nth-child(13n+6), :nth-child(13n+7), :nth-child(13n+8), :nth-child(13n+9)) { --n: 5; }
+  .latin__row--basic li:nth-child(n) { --n: 7; }
+  .latin__row--basic li:is(:nth-child(13n+8), :nth-child(13n+9), :nth-child(13n+10), :nth-child(13n+11), :nth-child(13n+12), :nth-child(13n)) { --n: 6; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  background: #241f1b;
+  font: 14px/1.4 Arial, "Liberation Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.latin { --latin-tile: clamp(100px, calc((100vh - 288px) / 4), 190px); }
+.strip {
+  display: grid;
+  grid-template-columns: 5fr 5fr 3fr;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+.plate {
+  --ink: #14473a;
+  --mark: #a93a28;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 24px;
+  border-radius: 3px;
+  color: var(--ink);
+  background: linear-gradient(170deg, rgb(255 255 255 / .16), transparent 40%, rgb(0 0 0 / .08)) #f4ead3;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 3px rgb(0 0 0 / .22);
+}
+.plate--full { --ink: #f4ead3; background-color: #14473a; }
+.plate p, .plate dl, .plate dd { margin: 0; }
+.plate__head { display: flex; justify-content: space-between; gap: 16px; }
+.plate__head strong { font-size: 15px; }
+.word { font-size: clamp(50px, 6.2vw, 104px); line-height: 1.2; white-space: nowrap; }
+.serif .word, .serif dd { font-family: Georgia, "Times New Roman", serif; }
+.plate--full .word, .plate--full dd { font-weight: 700; }
+.plate dl { display: flex; gap: 32px; }
+.plate dt { font-size: 13px; }
+.plate dd { font-size: 24px; line-height: 1.3; white-space: nowrap; }
+.plate i {
+  display: inline-block;
+  box-sizing: border-box;
+  width: .5em;
+  height: .74em;
+  margin: 0 .05em;
+  border: max(1.5px, .045em) solid var(--mark);
+}
+.notice { --ink: #f4ead3; background-color: #a93a28; padding: 10px; }
+.notice div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+.notice strong { font-size: 30px; line-height: 1.05; }
+.notice p { font-size: 15px; }
+.notice p:last-child { margin-top: auto; font-size: 13px; }
+@media (max-width: 908px) {
+  .strip { grid-template-columns: minmax(0, 1fr); }
+  .plate { gap: 14px; padding: 20px; }
+  .word { font-size: min(16vw, 92px); }
+  .plate dl { gap: 28px; }
+  .notice { padding: 10px; }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="latin">
+  <ul class="latin__row latin__row--basic" aria-label="A to Z">
+    <li>A<li>B<li>C<li>D<li>E<li>F<li>G<li>H<li>I<li>J<li>K<li>L<li>M
+    <li>N<li>O<li>P<li>Q<li>R<li>S<li>T<li>U<li>V<li>W<li>X<li>Y<li>Z
+  </ul>
+  <ul class="latin__row" aria-label="Accented and extra letters">
+    <li><b data-base="e">é</b>French
+    <li class="latin__extra"><b>ß</b>German
+    <li><b data-base="n">ñ</b>Spanish
+    <li class="latin__extra"><b>ł</b>Polish
+    <li><b data-base="g">ğ</b>Turkish
+    <li><b data-base="a">å</b>Swedish
+    <li class="latin__extra"><b>ø</b>Norwegian
+    <li><b data-base="o">ő</b>Hungarian
+    <li><b data-base="c">č</b>Czech
+    <li class="latin__extra"><b>þ</b>Icelandic
+    <li><b data-base="a">ã</b>Portuguese
+    <li><b data-base="c">ç</b>Catalan
+    <li><b data-base="e">ế</b>Vietnamese
+    <li><b data-base="t">ț</b>Romanian
+    <li><b data-base="s">ş</b>Kurdish
+    <li class="latin__extra"><b>æ</b>Danish
+    <li><b data-base="u">ų</b>Lithuanian
+    <li><b data-base="w">ŵ</b>Welsh
+    <li class="latin__extra"><b>ħ</b>Maltese
+    <li><b data-base="z">ž</b>Slovenian
+    <li><b data-base="o">õ</b>Estonian
+    <li class="latin__extra"><b>đ</b>Croatian
+    <li><b data-base="a">ā</b>Māori
+    <li><b data-base="n">ņ</b>Latvian
+    <li class="latin__extra"><b>ə</b>Azerbaijani
+    <li><b data-base="e">ẹ</b>Yoruba
+  </ul>
+</div>
+<!-- use:end -->
+<main class="strip">
+  <section class="plate serif" aria-label="Pell Antiqua sample">
+    <p class="plate__head"><strong>Pell Antiqua</strong><span>95 glyphs</span></p>
+    <p class="word" role="img" aria-label="Tiếng Việt with two letters missing">Ti<i></i>ng Vi<i></i>t</p>
+    <dl>
+      <div><dt>English</dt><dd>light</dd></div>
+      <div><dt>Polish</dt><dd><i></i>wiat<i></i>o</dd></div>
+      <div><dt>Turkish</dt><dd><i></i><i></i><i></i>k</dd></div>
+    </dl>
+  </section>
+  <section class="plate plate--full" aria-label="Corrin Grotesk sample">
+    <p class="plate__head"><strong>Corrin Grotesk</strong><span>1,120 glyphs</span></p>
+    <p class="word" lang="vi">Tiếng Việt</p>
+    <dl>
+      <div><dt>English</dt><dd>light</dd></div>
+      <div><dt>Polish</dt><dd lang="pl">światło</dd></div>
+      <div><dt>Turkish</dt><dd lang="tr">ışık</dd></div>
+    </dl>
+  </section>
+  <section class="plate notice" aria-label="Notice">
+    <div>
+      <strong>Lorem ipsum</strong>
+      <p>Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+      <p>Final wording to follow</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

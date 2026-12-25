@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The harbour desk looks it up first</title>
+<style id="scene">
+:root{--ink:#10263a;--mist:#c8dcdc;--sun:#ffc928;--coral:#ff7d5e;--paper:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mist)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100vw;height:100vh;height:100dvh;overflow:visible}
+.tall{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink);font-weight:500}
+.b{font-weight:700}
+.w{fill:#fff}
+.m{text-anchor:middle}
+.pale{fill:#dcebee;font-size:15px}
+.ink{fill:var(--ink)}
+.paper{fill:var(--paper)}
+.sun{fill:var(--sun)}
+.coral{fill:var(--coral)}
+.ask{fill:var(--paper);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.shade{fill:#10263a;opacity:.16}
+.line{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11;animation:run 1.3s linear infinite}
+.band{fill:none;stroke-width:24}
+.band.s,.thread.s{stroke:var(--sun)}
+.band.c,.thread.c{stroke:var(--coral)}
+.slip{fill:none;stroke:#fff;stroke-width:13;stroke-dasharray:22 68;animation:slip 4s linear infinite}
+.thread{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:14 12;animation:thread 2s linear infinite}
+.sweep{fill:#fff;opacity:.3;animation:sweep 9s ease-in-out infinite alternate}
+@keyframes run{to{stroke-dashoffset:-12}}
+@keyframes slip{to{stroke-dashoffset:-90}}
+@keyframes thread{to{stroke-dashoffset:-26}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(1180px)}}
+.tall .sweep{animation-name:sweep2}
+@keyframes sweep2{from{transform:translateX(0)}to{transform:translateX(640px)}}
+@media (prefers-reduced-motion:reduce){
+.line,.slip,.thread,.sweep{animation:none}
+.sweep{display:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="books" x="0" y="575" width="240" height="180" patternUnits="userSpaceOnUse">
+<path fill="#10263a" d="M0 36h240v144H0z"/>
+<path fill="#2b5a73" d="M0 10h34v170H0zM106 20h22v160h-22z"/>
+<path fill="#4b8095" d="M36 30h24v150H36zM170 35h26v145h-26z"/>
+<path fill="#1f4a62" d="M62 0h42v180H62z"/>
+<path fill="#3a6f88" d="M130 8h38v172h-38z"/>
+<path fill="#28566f" d="M198 2h40v178h-40z"/>
+<path fill="#c8dcdc" opacity=".5" d="M0 24h34v3H0zM36 46h24v3H36zM106 34h22v3h-22zM106 40h22v3h-22zM130 22h38v3h-38zM170 50h26v3h-26z"/>
+</pattern>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="7" cy="7" r="1.6" fill="#47647c"/>
+</pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+<path d="M0 0L10 5L0 10z" fill="#10263a"/>
+</marker>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A question about the last boat is used to pull two papers from a harbour shelf. The question and both papers are read together by a language model, whose answer uses a fact from each paper.">
+<!-- shelf -->
+<rect x="-2400" y="575" width="6240" height="181" fill="url(#books)"/>
+<rect class="sweep" x="20" y="575" width="60" height="180"/>
+<rect class="ink" x="-2400" y="755" width="6240" height="2400"/>
+<g class="spines">
+<text class="pale" transform="translate(88 738) rotate(-90)">Tide tables</text>
+<text class="pale" transform="translate(223 738) rotate(-90)">Fares</text>
+<text class="pale" transform="translate(568 738) rotate(-90)">Crew rota</text>
+<text class="pale" transform="translate(703 738) rotate(-90)">Fuel log</text>
+<text class="pale" transform="translate(808 738) rotate(-90)">Lost property</text>
+<text class="pale" transform="translate(943 738) rotate(-90)">Moorings</text>
+<text class="pale" transform="translate(1048 738) rotate(-90)">Weather log</text>
+<text class="pale" transform="translate(1183 738) rotate(-90)">Dogs on board</text>
+</g>
+<text class="w b" x="36" y="785" font-size="20">Harbour papers</text>
+
+<!-- the question, going two ways -->
+<path class="line" d="M150 216V545H381" marker-end="url(#tip)"/>
+<text class="b" x="168" y="396" font-size="23">Look it up</text>
+<path class="line" d="M308 128H464" marker-end="url(#tip)"/>
+<path class="ask" d="M36 40H306V218H92L62 246V218H36z"/>
+<g font-size="27"><text class="b" x="58" y="77">When is the</text><text class="b" x="58" y="117">last boat back</text><text class="b" x="58" y="157">from Orsey</text><text class="b" x="58" y="197">on Sunday?</text></g>
+
+<!-- what the model reads -->
+<rect class="shade" x="458" y="54" width="340" height="442"/>
+<rect class="paper" x="450" y="44" width="340" height="442"/>
+<text x="470" y="75" font-size="17">The model reads</text>
+<path class="line" d="M452 128H464" marker-end="url(#tip)"/>
+<rect class="ask" x="472" y="92" width="296" height="72"/>
+<g font-size="19"><text class="b" x="486" y="121">When is the last boat</text><text class="b" x="486" y="149">back from Orsey on Sunday?</text></g>
+
+<!-- papers pulled from the shelf -->
+<path class="band s" d="M345 520V249H472"/>
+<path class="slip" d="M345 505V249H470"/>
+<path class="band c" d="M405 540V399H472"/>
+<path class="slip" d="M405 525V399H470"/>
+<rect class="sun" x="325" y="505" width="40" height="250"/>
+<rect class="coral" x="385" y="525" width="40" height="230"/>
+<text class="b" font-size="19" transform="translate(352 740) rotate(-90)">1&#160; Winter timetable</text>
+<text class="b" font-size="19" transform="translate(412 740) rotate(-90)">2&#160; Pier notice</text>
+<rect class="paper" x="425" y="528" width="118" height="34"/>
+<text class="b m" x="484" y="551" font-size="18">New today</text>
+
+<rect class="sun" x="470" y="182" width="300" height="134"/>
+<text x="488" y="212" font-size="17">1&#160; Winter timetable</text>
+<g font-size="24"><text class="b" x="488" y="251">Sundays: last boat</text><text class="b" x="488" y="287">from Orsey 17:20</text></g>
+<rect class="coral" x="470" y="332" width="300" height="134"/>
+<text x="488" y="362" font-size="17">2&#160; Pier notice</text>
+<g font-size="24"><text class="b" x="488" y="401">Orsey pier shut.</text><text class="b" x="488" y="437">Board at Tarn Quay.</text></g>
+
+<!-- answer -->
+<rect class="shade" x="930" y="70" width="328" height="408"/>
+<rect class="paper" x="930" y="60" width="320" height="408"/>
+<text x="958" y="122" font-size="25">The last boat is at</text>
+<rect class="sun" x="958" y="146" width="216" height="90"/>
+<text class="b" x="974" y="215" font-size="66">17:20</text>
+<text class="b" x="1184" y="164" font-size="20">1</text>
+<text x="958" y="278" font-size="25">and it leaves from</text>
+<rect class="coral" x="958" y="302" width="266" height="86"/>
+<text class="b" x="972" y="361" font-size="46">Tarn Quay</text>
+<text class="b" x="1231" y="320" font-size="20">2</text>
+<text x="958" y="432" font-size="25">Orsey pier is shut.</text>
+
+<!-- model -->
+<rect class="ink" x="790" y="24" width="140" height="484"/>
+<rect x="798" y="112" width="126" height="322" fill="url(#dots)"/>
+<path class="thread" d="M794 128C860 128 860 114 926 114"/>
+<path class="thread s" d="M794 249C860 249 860 191 926 191"/>
+<path class="thread c" d="M794 399C860 399 860 345 926 345"/>
+<g class="m"><text class="w b" x="860" y="58" font-size="23">Language</text><text class="w b" x="860" y="91" font-size="23">model</text><text class="w" x="860" y="462" font-size="18">not</text><text class="w" x="860" y="488" font-size="18">retrained</text></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A question pulls two papers from a harbour shelf. A language model reads the question and papers together, and its answer uses a fact from each paper.">
+<!-- question -->
+<path class="line" d="M103 86V106" marker-end="url(#tip)"/>
+<path class="line" d="M269 86V106" marker-end="url(#tip)"/>
+<text class="b m" x="186" y="111" font-size="15">Look it up</text>
+<path class="ask" d="M14 14H380V84H50L32 100V84H14z"/>
+<g font-size="20"><text class="b" x="30" y="42">When is the last boat back</text><text class="b" x="30" y="71">from Orsey on Sunday?</text></g>
+
+<!-- shelf -->
+<g transform="translate(14 -157.5) scale(.5)">
+<rect y="575" width="688" height="181" fill="url(#books)"/>
+<rect class="sweep" y="575" width="46" height="180"/>
+</g>
+<rect class="ink" x="14" y="220" width="344" height="26"/>
+
+<!-- sheet -->
+<rect class="shade" x="20" y="268" width="344" height="180"/>
+<rect class="paper" x="14" y="262" width="344" height="186"/>
+<path class="band s" d="M103 218V282"/>
+<path class="slip" d="M103 220V280"/>
+<path class="band c" d="M269 218V282"/>
+<path class="slip" d="M269 220V280"/>
+<rect class="sun" x="86" y="114" width="34" height="106"/>
+<rect class="coral" x="252" y="114" width="34" height="106"/>
+<text class="b m" x="103" y="174" font-size="20">1</text>
+<text class="b m" x="269" y="174" font-size="20">2</text>
+<text class="w b m" x="186" y="238" font-size="14">Harbour papers</text>
+<rect class="paper" x="286" y="102" width="76" height="22"/>
+<text class="b m" x="324" y="118" font-size="13">New today</text>
+
+<rect class="sun" x="24" y="278" width="158" height="98"/>
+<text x="34" y="296" font-size="13">1&#160; Winter timetable</text>
+<g font-size="15"><text class="b" x="34" y="319">Sundays: last</text><text class="b" x="34" y="341">boat from Orsey</text><text class="b" x="34" y="363">17:20</text></g>
+<rect class="coral" x="190" y="278" width="158" height="98"/>
+<text x="200" y="296" font-size="13">2&#160; Pier notice</text>
+<g font-size="15"><text class="b" x="200" y="319">Orsey pier shut.</text><text class="b" x="200" y="341">Board at</text><text class="b" x="200" y="363">Tarn Quay.</text></g>
+<path class="line" d="M371 86V411H353" marker-end="url(#tip)"/>
+<rect class="ask" x="25" y="386" width="322" height="50" style="stroke-width:3"/>
+<g font-size="15"><text class="b" x="36" y="405">When is the last boat back</text><text class="b" x="36" y="427">from Orsey on Sunday?</text></g>
+
+<!-- answer -->
+<rect class="shade" x="20" y="520" width="362" height="272"/>
+<rect class="paper" x="14" y="514" width="362" height="272"/>
+<text x="34" y="549" font-size="19">The last boat is at</text>
+<rect class="sun" x="34" y="562" width="182" height="70"/>
+<text class="b" x="46" y="616" font-size="54">17:20</text>
+<text class="b" x="224" y="577" font-size="17">1</text>
+<text x="34" y="660" font-size="19">and it leaves from</text>
+<rect class="coral" x="34" y="673" width="252" height="66"/>
+<text class="b" x="46" y="721" font-size="43">Tarn Quay</text>
+<text class="b" x="294" y="688" font-size="17">2</text>
+<text x="34" y="767" font-size="19">Orsey pier is shut.</text>
+
+<!-- model -->
+<rect class="ink" x="8" y="446" width="374" height="70"/>
+<rect x="280" y="448" width="98" height="66" fill="url(#dots)"/>
+<path class="thread" d="M34 450V513"/>
+<path class="thread s" d="M50 450V513"/>
+<path class="thread c" d="M66 450V513"/>
+<text class="w b" x="90" y="475" font-size="21">Language model</text>
+<text class="w" x="90" y="502" font-size="15">not retrained</text>
+</svg>
+</body>
+</html>

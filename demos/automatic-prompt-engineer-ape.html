@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five guesses at a flower order</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#2b1533;--red:#ff5b4a;--green:#1d6a4b;--violet:#5c3b8f}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#e7e3f0;color:var(--ink);font:16px/1.35 "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{width:1200px;display:grid;grid-template-columns:240px 210px 750px}
+h2{font-size:16px;font-weight:600;line-height:1.3}
+main>section>h2,.head{height:78px;padding-bottom:16px;display:flex;align-items:flex-end}
+.write h2{padding:0 12px 16px 18px}
+svg{display:block;overflow:visible}
+.slips{height:590px;display:flex;flex-direction:column;justify-content:center;gap:30px}
+.slip{height:120px;background:#fff;padding:0 18px;display:flex;flex-direction:column;justify-content:center;gap:10px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.slip i{font:23px/1.2 "Bradley Hand","Segoe Print","Marker Felt",cursive;color:var(--violet);white-space:nowrap}
+.slip b{font-size:17px;font-weight:600;white-space:nowrap}
+.l{fill:none;stroke:#a797bd;stroke-width:2}
+.win-l{fill:none;stroke:var(--red);stroke-width:5}
+.p{fill:none;stroke:var(--violet);stroke-width:7;stroke-dasharray:7 200;stroke-dashoffset:12;animation:go 9s linear infinite backwards}
+.p2{animation-delay:1.5s}
+@keyframes go{0%{stroke-dashoffset:12}17%,100%{stroke-dashoffset:-112}}
+.node{fill:var(--violet)}
+.node+text{fill:#fff;font-size:16px;font-weight:600;text-anchor:middle}
+.drop{display:none}
+.rows{position:relative}
+.row,.head{display:grid;grid-template-columns:minmax(0,1fr) 46px 340px 96px;align-items:center}
+.head{align-items:end}
+.head :nth-child(1){padding-left:20px}
+.head :nth-child(2){grid-column:3;padding-left:16px}
+.row{height:100px;--c:#ae82bd;--s:#6b957b;--d:#a79db8}
+.row p{padding:0 16px 0 20px;font:20px/1.3 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.row svg{grid-column:3;margin-left:16px;width:308px;border-bottom:2px solid var(--d)}
+.score{text-align:center;font-size:30px;font-weight:600;line-height:1;white-space:nowrap}
+.score small{font-size:15px;font-weight:500}
+.win{height:190px;background:var(--ink);color:#fff;--c:var(--red);--s:#74c596;--d:#8d74a0}
+.win p{font-size:27px;line-height:1.24}
+.win .score{font-size:58px}
+.win .score small{font-size:17px}
+.kept{display:block;width:62px;margin:12px auto 0;padding:6px 0;background:var(--red);color:var(--ink);font-size:16px;font-weight:700;animation:kept 9s ease-in-out infinite}
+@keyframes kept{0%,62%,90%,100%{transform:none}70%,80%{transform:scale(1.16)}}
+.bar{position:absolute;right:436px;bottom:0;width:46px;height:590px;background:var(--green);color:#fff;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;letter-spacing:.02em}
+.bar span{display:none}
+.row use{animation:test 9s ease-in-out infinite backwards;animation-delay:calc(3s + var(--i,0)*.17s)}
+.row use:nth-child(2){--i:1}.row use:nth-child(3){--i:2}.row use:nth-child(4){--i:3}.row use:nth-child(5){--i:4}.row use:nth-child(6){--i:5}.row use:nth-child(7){--i:6}.row use:nth-child(8){--i:7}.row use:nth-child(9){--i:8}.row use:nth-child(10){--i:9}
+@keyframes test{0%,12%,100%{transform:none}5%{transform:translateY(-7px)}}
+@media (max-width:1239px){
+body{align-items:flex-start;padding:14px 20px}
+main{width:100%;max-width:520px;grid-template-columns:minmax(0,1fr)}
+main>section>h2{height:auto;padding:0 0 7px;font-size:15px}
+.slips{height:auto;gap:5px}
+.slip{height:34px;flex-direction:row;align-items:center;justify-content:space-between;padding:0 18px 0 12px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.slip i{font-size:17px}.slip b{font-size:15px}
+.write{display:flex;align-items:center;gap:14px;padding-left:10px}
+.write h2{order:2;padding:0!important}
+.fan,.head{display:none}
+.drop{display:block;flex:none}
+.node+text{font-size:13px}
+.rows{display:flex;flex-direction:column}
+.bar{order:-1;position:static;width:auto;height:34px;writing-mode:horizontal-tb;font-size:14px;letter-spacing:0}
+.bar span{display:inline;white-space:pre}
+.row{height:auto;grid-template-columns:minmax(0,1fr) 84px;padding:7px 0 6px 12px}
+.row p{grid-column:1/3;padding:0 10px 0 0;font-size:16px}
+.row svg{grid-column:1;margin:0;width:100%;max-width:210px}
+.score{font-size:24px}
+.win{padding:12px 0 14px 12px}
+.win p{font-size:20px;padding-bottom:4px}
+.win svg{max-width:240px}
+.win .score{font-size:46px}
+.win .score small{font-size:15px}
+.kept{margin-top:8px;font-size:15px;padding:4px 0}
+}
+@media (prefers-reduced-motion:reduce){.p,.kept,.row use{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="c" d="M6 7L11 12L15 4L19 12L24 7V18A9 9 0 0 1 6 18Z" style="fill:var(--c)"/>
+<g id="t"><path d="M15 59V26" style="stroke:var(--s);stroke-width:2.4"/><path d="M15 55Q5 50 5 37Q14 42 15 55" style="fill:var(--s)"/><use href="#c" style="animation:none"/></g>
+<g id="w"><path d="M15 109V36" style="stroke:var(--s);stroke-width:2.6"/><path d="M15 102Q3 92 4 69Q14 78 15 102" style="fill:var(--s)"/><path d="M4 12L10 18L15 7L20 18L26 12V26A11 11 0 0 1 4 26Z" style="fill:var(--c)"/></g>
+<g id="d"><path d="M15 59V36Q15 23 20 24Q23 25 23 32" style="fill:none;stroke:var(--d);stroke-width:2.2"/><path d="M29.500 44L26 40.500L23 46L20 40.500L16.500 44V36A6.500 6 0 0 1 29.500 36Z" style="fill:var(--d)"/></g>
+<g id="in"><path pathLength="100" d="M0 145C50 145 45 280 92 295"/><path pathLength="100" d="M0 295H92"/><path pathLength="100" d="M0 445C50 445 45 310 92 295"/></g>
+<g id="out"><path pathLength="100" d="M92 295C160 270 120 50 210 50"/><path pathLength="100" d="M92 295C155 280 140 150 210 150"/><path pathLength="100" d="M92 295C155 310 140 440 210 440"/><path pathLength="100" d="M92 295C160 320 120 540 210 540"/></g>
+</defs></svg>
+<main aria-label="From three finished flower orders, a model guesses five instructions. A target model tries each on ten new orders, and the instruction with nine right answers is kept.">
+<section>
+<h2>Orders already done right</h2>
+<div class="slips">
+<div class="slip"><i>3 dz tulip thu</i><b>→ 36 tulips, Thursday</b></div>
+<div class="slip"><i>½ dz iris sat</i><b>→ 6 irises, Saturday</b></div>
+<div class="slip"><i>2 dz rose mon</i><b>→ 24 roses, Monday</b></div>
+</div>
+</section>
+<section class="write">
+<h2>A model guesses which instruction led to them</h2>
+<svg class="fan" width="210" height="590" viewBox="0 0 210 590" aria-hidden="true">
+<use href="#in" class="l"/><use href="#out" class="l"/><path class="win-l" d="M92 295H210"/>
+<use href="#in" class="p"/><use href="#out" class="p p2"/><path class="p p2" pathLength="100" d="M92 295H210"/>
+<circle class="node" cx="92" cy="295" r="48"/><text x="92" y="291">Writer<tspan x="92" dy="20">model</tspan></text>
+</svg>
+<svg class="drop" width="68" height="92" viewBox="0 0 68 92" aria-hidden="true">
+<path class="l" d="M34 0V92"/><path class="p" pathLength="100" d="M34 0V46"/><path class="p p2" pathLength="100" d="M34 46V92"/>
+<circle class="node" cx="34" cy="46" r="31"/><text x="34" y="43">Writer<tspan x="34" dy="16">model</tspan></text>
+</svg>
+</section>
+<section class="rows">
+<div class="head"><h2>Its five guesses</h2><h2>Tried on 10 new orders:<br>a bloom is a right answer</h2></div>
+<div class="row"><p>Fix the spelling.</p>
+<svg viewBox="0 0 300 60" aria-hidden="true"><use href="#t"/><use href="#t" x="30"/><use href="#d" x="60"/><use href="#d" x="90"/><use href="#d" x="120"/><use href="#d" x="150"/><use href="#d" x="180"/><use href="#d" x="210"/><use href="#d" x="240"/><use href="#d" x="270"/></svg>
+<div class="score">2<small>/10</small></div></div>
+<div class="row"><p>Turn dozens into numbers.</p>
+<svg viewBox="0 0 300 60" aria-hidden="true"><use href="#t"/><use href="#t" x="30"/><use href="#t" x="60"/><use href="#t" x="90"/><use href="#d" x="120"/><use href="#d" x="150"/><use href="#d" x="180"/><use href="#d" x="210"/><use href="#d" x="240"/><use href="#d" x="270"/></svg>
+<div class="score">4<small>/10</small></div></div>
+<div class="row win"><p>Write the full count, the flower and the whole weekday.</p>
+<svg viewBox="0 0 300 110" aria-hidden="true"><use href="#w"/><use href="#w" x="30"/><use href="#w" x="60"/><use href="#w" x="90"/><use href="#w" x="120"/><use href="#w" x="150"/><use href="#w" x="180"/><use href="#w" x="210"/><use href="#w" x="240"/><use href="#d" x="270" y="50"/></svg>
+<div class="score">9<small>/10</small><span class="kept">Kept</span></div></div>
+<div class="row"><p>Write out every short word.</p>
+<svg viewBox="0 0 300 60" aria-hidden="true"><use href="#t"/><use href="#t" x="30"/><use href="#t" x="60"/><use href="#t" x="90"/><use href="#t" x="120"/><use href="#d" x="150"/><use href="#d" x="180"/><use href="#d" x="210"/><use href="#d" x="240"/><use href="#d" x="270"/></svg>
+<div class="score">5<small>/10</small></div></div>
+<div class="row"><p>Make the note polite.</p>
+<svg viewBox="0 0 300 60" aria-hidden="true"><use href="#t"/><use href="#d" x="30"/><use href="#d" x="60"/><use href="#d" x="90"/><use href="#d" x="120"/><use href="#d" x="150"/><use href="#d" x="180"/><use href="#d" x="210"/><use href="#d" x="240"/><use href="#d" x="270"/></svg>
+<div class="score">1<small>/10</small></div></div>
+<div class="bar">Target model<span> tries each on 10 new orders</span></div>
+</section>
+</main>
+</body>
+</html>

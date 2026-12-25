@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidewick Ferries: the requirements cabinet</title>
+<style id="scene">
+:root{
+  --wall:#cfdde1;--case:#143b47;--front:#24606f;--edge:#3b7c8b;--dark:#0a242d;
+  --paper:#f6faf9;--ink:#10303a;--soft:#3d5b64;--buoy:#ffc62e;--buoy2:#c98f0a;--steel:#b4c9ce;
+  --sign:"DIN Alternate","Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  --text:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wall)}
+body{
+  height:100vh;min-height:720px;padding:0 28px 30px;
+  display:grid;grid-template-rows:auto minmax(0,1fr);
+  background:var(--wall);color:var(--ink);font:500 14px/1.36 var(--text);
+}
+ol,ul{list-style:none}
+h1,h2,h3,.n,strong{font-family:var(--sign);font-weight:700}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 2px 14px}
+h1{font-size:31px;line-height:1.1}
+.twin{display:flex;align-items:center;gap:12px;line-height:1.25}
+.twin b{display:block;font-family:var(--sign);font-size:16px}
+.twin span:first-child{text-align:right}
+.twin svg{width:65px;height:42px;flex:none;overflow:visible}
+
+.case{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:10px;padding:14px;background:var(--case);border-radius:4px;
+  box-shadow:0 12px 0 -2px var(--dark);
+}
+
+/* a closed drawer with its label card */
+.d{
+  display:flex;flex-direction:column;min-width:0;padding:10px 10px 9px;
+  background:var(--front);border-top:2px solid var(--edge);border-radius:3px;
+}
+.d>div{flex:1;background:var(--paper);border-radius:2px;padding:9px 12px 10px}
+.d::after,.pull{
+  content:"";display:block;flex:none;width:62px;height:14px;margin:9px auto 0;
+  background:var(--steel);border-radius:3px 3px 31px 31px/3px 3px 14px 14px;
+}
+.n{display:block;font-size:30px;line-height:1;color:var(--front)}
+.d h2{font-size:18px;line-height:1.15;margin:2px 0 7px}
+.d p{color:var(--soft)}
+.d p b{color:var(--ink)}
+
+/* drawer left empty on purpose */
+.none>div{background:none;border:1px solid var(--edge);color:#fff}
+.none .n,.none p{color:#c4dbe0}
+
+/* backlog */
+.log li{padding:3px 7px;margin:0 -7px 1px;border-radius:2px}
+.log li:first-child{background:var(--buoy)}
+
+.flow{display:flex;gap:17px;margin-top:12px}
+.flow li{position:relative;border:2px solid var(--front);padding:3px 7px;font-weight:600}
+.flow li+li::before{content:"";position:absolute;right:calc(100% + 2px);top:50%;width:17px;height:2px;margin-top:-1px;background:var(--front)}
+
+.track{display:flex;justify-content:space-between;border-top:3px solid var(--front);margin-top:14px}
+.track li{position:relative;padding-top:9px;line-height:1.25;color:var(--soft);font-size:13px}
+.track li::before{content:"";position:absolute;left:0;top:-8px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--front)}
+.track li:first-child::before{background:var(--front)}
+.track b{display:block;color:var(--ink)}
+
+/* the open drawer */
+.open{grid-column:1/3;grid-row:2/4;display:flex;flex-direction:column;min-width:0;position:relative;background:var(--dark);border-radius:3px}
+.open::before{
+  content:"";position:absolute;inset:0;background:var(--buoy2);
+  clip-path:polygon(0 100%,0 82%,20px 0,26px 0,14px 100%,calc(100% - 14px) 100%,calc(100% - 26px) 0,calc(100% - 20px) 0,100% 82%,100% 100%);
+}
+.cards{position:relative;flex:1;display:flex;gap:9px;padding:28px 24px 0;min-height:0}
+.cards li{
+  flex:1 1 0;min-width:0;display:flex;flex-direction:column;margin-bottom:-26px;padding:12px 11px 36px;
+  background:var(--paper);border-top:7px solid var(--buoy);border-radius:3px 3px 0 0;
+}
+.cards li:first-child{transform:translateY(-16px)}
+.cards h3{font-size:18px;line-height:1.12;margin-bottom:7px}
+.cards p{color:var(--soft)}
+.cards strong{margin-top:auto;font-size:60px;line-height:1;white-space:nowrap}
+.cards small{font-size:19px;margin-left:4px}
+.face{
+  position:relative;z-index:1;margin:0 -8px -10px;padding:14px 22px 12px;
+  background:var(--buoy);border-top:4px solid #ffe08a;border-radius:3px;
+  box-shadow:0 14px 18px -4px rgba(5,22,28,.6),0 -3px 8px rgba(5,22,28,.35);
+}
+.face>div{display:flex;align-items:center;gap:16px}
+.face .n{font-size:76px;line-height:.95;color:var(--ink)}
+.face h2{font-size:32px;line-height:1.05}
+.face p{font-size:16px;font-weight:600;margin-top:4px}
+.pull{width:120px;height:17px;background:var(--ink)}
+
+/* each story lights up while its quality card rises */
+@media (prefers-reduced-motion:no-preference){
+  .cards li{animation:rise 15s ease-in-out infinite}
+  .log li{animation:lit 15s ease-in-out infinite}
+  .cards li:nth-child(1),.log li:nth-child(1){animation-delay:-1.2s}
+  .cards li:nth-child(2),.log li:nth-child(2){animation-delay:-11.2s}
+  .cards li:nth-child(3),.log li:nth-child(3){animation-delay:-6.2s}
+}
+@keyframes rise{0%,37%,100%{transform:none}5%,32%{transform:translateY(-16px)}}
+@keyframes lit{0%,37%,100%{background-color:rgba(255,198,46,0)}5%,32%{background-color:rgba(255,198,46,1)}}
+
+@media (max-width:900px){
+  body{display:block;height:auto;min-height:0;padding:0 12px 28px;font-size:13px}
+  header{flex-direction:column;align-items:flex-start;gap:9px;padding:14px 2px 12px}
+  h1{font-size:23px}
+  .twin{gap:9px}
+  .twin b{font-size:14px}
+  .twin svg{width:47px;height:30px}
+  .case{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:8px;padding:10px}
+  .d{padding:7px 7px 6px}
+  .d>div{padding:7px 9px 8px}
+  .d::after{height:10px;width:48px;margin-top:6px}
+  .d .n{font-size:22px}
+  .d h2{font-size:16px;margin-bottom:4px}
+  .log{grid-column:2;grid-row:2/4}
+  .log li{padding:6px 7px;margin-bottom:4px}
+  .flow{margin:8px 0 2px}
+  .flow li{padding:2px 5px}
+  .open{grid-column:1/3;grid-row:4;margin-bottom:10px}
+  .cards{padding:24px 9px 0;gap:6px}
+  .cards li{padding:9px 8px 34px}
+  .cards h3{font-size:16px}
+  .cards strong{font-size:42px;padding-top:10px}
+  .cards small{font-size:15px;margin-left:3px}
+  .face{margin:0 -6px -4px;padding:10px 14px}
+  .face>div{gap:12px}
+  .face .n{font-size:52px}
+  .face h2{font-size:24px}
+  .face p{font-size:13px}
+  .pull{height:13px;width:96px;margin-top:7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tidewick Ferries: tickets by phone</h1>
+  <div class="twin">
+    <span><b>Requirements</b>what and why</span>
+    <svg viewBox="0 0 50 32" aria-hidden="true">
+      <defs><path id="grid" d="M0 0H50V32H0ZM0 10.7H50M20 21.3H50M10 0V10.7M20 0V32M30 0V32M40 0V32" stroke="#143b47" stroke-width="1.6"/></defs>
+      <path d="M0 10.7H20V32H0Z" fill="#ffc62e"/><use href="#grid" fill="none"/>
+    </svg>
+    <svg viewBox="0 0 50 32" aria-hidden="true">
+      <path d="M0 0H50V32H0ZM0 10.7H50M0 21.3H50M8.3 0V32M16.7 0V32M25 0V32M33.3 0V32M41.7 0V32" fill="none" stroke="#143b47" stroke-width="0"/>
+      <use href="#grid" fill="#9fb8bf"/>
+    </svg>
+    <span><b>Architecture</b>how, in a twin cabinet</span>
+  </div>
+</header>
+
+<main class="case">
+  <section class="d"><div><span class="n">01</span><h2>Business Goals</h2><p>No more paper queue on the pier by summer</p></div></section>
+  <section class="d"><div><span class="n">02</span><h2>Stakeholders</h2><p>Passengers, deck crew, harbour office</p></div></section>
+  <section class="d"><div><span class="n">03</span><h2>Scope</h2><p><b>In:</b> tickets, alerts</p><p><b>Out:</b> freight, café</p></div></section>
+  <section class="d log"><div><span class="n">04</span><h2>Product Backlog</h2>
+    <ul><li>Show my ticket</li><li>Sailing alerts</li><li>Buy a ticket</li></ul></div></section>
+  <section class="d"><div><span class="n">05</span><h2>Supporting Models</h2>
+    <ol class="flow"><li>Buy</li><li>Scan</li><li>Sail</li></ol></div></section>
+
+  <section class="open">
+    <ul class="cards">
+      <li><h3>Show my ticket</h3><p>No signal on the pier. It still opens within</p><strong>2<small>sec</small></strong></li>
+      <li><h3>Sailing alerts</h3><p>Storm cancels a trip. All booked riders know within</p><strong>60<small>sec</small></strong></li>
+      <li><h3>Buy a ticket</h3><p>First visit, cold fingers. Done in at most</p><strong>4<small>taps</small></strong></li>
+    </ul>
+    <div class="face">
+      <div><span class="n">06</span><div><h2>Quality Requirements</h2><p>How well each backlog item must work</p></div></div>
+      <i class="pull"></i>
+    </div>
+  </section>
+
+  <section class="d"><div><span class="n">07</span><h2>Constraints</h2><p>Must run on the crew’s old handhelds</p></div></section>
+  <section class="d"><div><span class="n">08</span><h2>Domain Terminology</h2><p><b>Sailing:</b> one crossing, one way</p></div></section>
+  <section class="d none"><div><span class="n">09</span><h2>Assets</h2><p>Not needed here, left empty</p></div></section>
+  <section class="d"><div><span class="n">10</span><h2>Teams</h2><p>Four people, one room above the ticket hall</p></div></section>
+  <section class="d"><div><span class="n">11</span><h2>Roadmap</h2>
+    <ol class="track"><li><b>Mar</b>1 pier</li><li><b>May</b>3 piers</li><li><b>Jul</b>all 9</li></ol></div></section>
+  <section class="d"><div><span class="n">12</span><h2>Risks / Assumptions</h2><p><b>Risk:</b> storms in launch week</p><p><b>Assumed:</b> riders carry phones</p></div></section>
+</main>
+</body>
+</html>

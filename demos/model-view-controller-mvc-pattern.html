@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat C4 at the Lantern Row</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--wine:#4b1020;--rose:#efc4bd;--sun:#ffd02e;--pine:#124a42;--paper:#fff7ec;--mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+body{background:var(--rose);color:var(--wine);font:17px/1.35 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;max-width:1400px;margin:auto;padding:36px 44px;display:grid;align-content:center;grid-template-columns:1.3fr 132px 256px 132px 1fr;grid-template-rows:590px}
+
+/* the three parts */
+section{display:grid;grid-template:84px 1fr 76px/minmax(0,1fr);min-width:0}
+h2{font:700 38px/1 Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif;letter-spacing:-.02em;padding:26px 24px 0}
+.note{padding:4px 24px 0;text-wrap:balance}
+.view{background:var(--wine);color:var(--rose);border-radius:30px}
+.ctl{background:var(--pine);color:var(--paper);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.ctl h2,.ctl .note{padding-left:20px;padding-right:12px}
+.model{background:var(--paper)}
+
+/* view: a picture of the seats */
+.view .body{padding:0 24px;display:grid;gap:9px;align-content:center}
+.show{text-align:center;font-size:16px}
+.stage{height:18px;width:74%;margin:0 auto 4px;border-top:5px solid var(--rose);border-radius:50%/100% 100% 0 0}
+.seats{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:18px repeat(6,1fr);gap:9px;align-items:center;text-align:center}
+.row b{font:600 15px/1 var(--mono)}
+.row i{height:48px;border-radius:13px 13px 6px 6px;background:#e39f9c;position:relative;font-style:normal}
+.row:nth-child(1) i:nth-child(n+4):nth-child(-n+5),
+.row:nth-child(2) i:nth-child(3),.row:nth-child(2) i:nth-child(6),
+.row:nth-child(3) i:nth-child(3),.row:nth-child(3) i:nth-child(4),.row:nth-child(3) i:nth-child(7),
+.row:nth-child(4) i:nth-child(6),.row:nth-child(5) i:nth-child(2){background:#74293c}
+.row:nth-child(3) b,.nums b:nth-child(5){color:var(--sun)}
+.row .c4{background:none;z-index:2}
+.c4::before,.c4::after{content:"C4";position:absolute;inset:-5px;display:grid;place-items:center;border:4px solid var(--sun);border-radius:16px 16px 8px 8px;font:700 21px/1 var(--mono);color:var(--sun);background:var(--wine)}
+.c4::after{background:var(--sun);color:var(--wine);animation:drawn 14s -5s infinite}
+.c4 svg{position:absolute;z-index:3;left:84%;top:80%;width:32px;height:40px;transform-origin:0 0;animation:press 14s -5s infinite}
+
+/* model: the same seats as plain data, and the rules */
+.model .body{padding:0 24px;font:16px/1.3 var(--mono);display:flex;flex-direction:column;justify-content:center;gap:24px}
+table{border-collapse:collapse;width:100%;border-top:3px solid}
+td{height:38px;padding:0 12px;border-bottom:1px solid #d9b9ae}
+td:last-child{text-align:right}
+.hit td{background:var(--sun);font-weight:700;animation:mark 14s -5s infinite}
+.hit td:first-child{box-shadow:inset 6px 0 var(--wine)}
+.flip{display:inline-grid}
+.flip>*{grid-area:1/1}
+.was{opacity:0;animation:was 14s -5s infinite}
+.now{animation:now 14s -5s infinite}
+.rules{list-style:none;border-left:3px solid;padding-left:14px;display:grid;gap:8px}
+
+/* wires and what travels on them */
+.lane{display:grid;grid-template-rows:1fr 1fr;padding:84px 0 76px}
+.ctl .body{display:grid;grid-template-rows:1fr 1fr}
+.w{position:relative;--a:0px,0px;--b:106px,0px;--m:50px,0px}
+.ctl .w{--b:230px,0px}
+.w::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:currentColor}
+.lane .w::after{content:"";position:absolute;top:50%;margin-top:-9px;width:14px;height:18px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.go::after{right:0}
+.back::after{left:0;transform:scaleX(-1)}
+.w b{position:absolute;left:0;right:0;bottom:calc(50% + 20px);text-align:center;font:600 16px/1.25 var(--mono)}
+.ctl .w b{font-size:20px}
+.w em{display:block;font:700 30px/1.2 Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif}
+.w i{position:absolute;z-index:2;left:0;top:50%;margin-top:-13px;width:26px;height:26px;background:var(--sun);border:3px solid var(--wine);border-radius:9px 9px 5px 5px;transform:translate(var(--m));animation:leg 14s linear infinite backwards}
+.back i{animation-direction:normal;animation-name:leg-back}
+.ctl .w i{opacity:0}
+.l1 .go i{animation-delay:-4.3s}
+.ctl .go i{animation-delay:-2.9s}
+.l2 .go i{animation-delay:-1.5s}
+.l2 .back i{animation-delay:1s}
+.ctl .back i{animation-delay:2.4s}
+.l1 .back i{animation-delay:3.8s}
+
+@keyframes leg{0%{opacity:0;transform:translate(var(--a))}.4%,9.6%{opacity:1}10%{opacity:0;transform:translate(var(--b))}100%{opacity:0;transform:translate(var(--b))}}
+@keyframes leg-back{0%{opacity:0;transform:translate(var(--b))}.4%,9.6%{opacity:1}10%{opacity:0;transform:translate(var(--a))}100%{opacity:0;transform:translate(var(--a))}}
+@keyframes was{0%,35%{opacity:1}36%,98%{opacity:0}100%{opacity:1}}
+@keyframes now{0%,36%{opacity:0}37%,97%{opacity:1}98%,100%{opacity:0}}
+@keyframes mark{0%,35%{background:#ffd02e00}37%,97%{background:#ffd02e}100%{background:#ffd02e00}}
+@keyframes drawn{0%,72%{opacity:0}74%,97%{opacity:1}100%{opacity:0}}
+@keyframes press{0%,6%,100%{transform:none}3%{transform:scale(.8)}}
+
+@media (max-width:1080px){
+main{max-width:520px;padding:12px;grid-template:auto/minmax(0,1fr)}
+section{grid-template:auto auto/auto 1fr}
+h2,.ctl h2{font-size:26px;padding:14px 0 10px 16px}
+.note,.ctl .note{grid-area:1/2;text-align:right;font-size:13.5px;padding:0 16px 0 8px;align-self:center}
+.body{grid-column:1/3;grid-row:2}
+.view{border-radius:20px}
+.view .body{padding:0 16px 12px;gap:6px}
+.show{font-size:14px}
+.stage{height:12px;border-top-width:4px;margin-bottom:0}
+.seats{gap:7px}
+.row b{font-size:13px}
+.row i{height:27px;border-radius:9px 9px 4px 4px}
+.row:nth-child(5){display:none}
+.c4::before,.c4::after{inset:-4px;border-width:3px;border-radius:11px 11px 6px 6px;font-size:16px}
+.c4 svg{width:24px;height:30px}
+.lane{height:62px;padding:0;grid-template:1fr/1fr 1fr}
+.ctl .body{grid-template:48px/1fr 1fr;padding-bottom:0}
+.w{--b:0px,36px;--m:0px,16px}
+.ctl .w{--b:0px,22px}
+.w::before{left:26px;right:auto;top:0;bottom:0;width:3px;height:auto;margin:0}
+.lane .w::after{left:20.5px;right:auto;margin:0}
+.lane .go::after{top:auto;bottom:-2px;transform:rotate(90deg)}
+.lane .back::after{top:-2px;transform:rotate(-90deg)}
+.w b,.ctl .w b{left:50px;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;font-size:14px}
+.ctl .w b{font-size:16px}
+.w em{display:inline;font-size:19px;margin-right:7px}
+.w i{left:14.5px;top:0;margin:0}
+.model .body{flex-direction:row;align-items:center;gap:18px;padding:0 16px 14px;font-size:14px}
+table{flex:1;width:auto}
+.rules{flex:1.1;padding-left:10px}
+td{height:23px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="view">
+<h2>View</h2>
+<div class="body">
+<p class="show">Lantern Row, Sat 20:00</p>
+<div class="stage"></div>
+<div class="seats">
+<div class="row"><b>A</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row"><b>B</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row"><b>C</b><i></i><i></i><i></i><i class="c4"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M3 3v28l7-6 5 12 6-3-5-11h10z" fill="#fff7ec" stroke="#4b1020" stroke-width="3" stroke-linejoin="round"/></svg></i><i></i><i></i></div>
+<div class="row"><b>D</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row"><b>E</b><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row nums"><b></b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b></div>
+</div>
+</div>
+<p class="note">Only draws. Knows no rules.</p>
+</section>
+
+<div class="lane l1">
+<p class="w go"><b><em>1</em>tap C4</b><i></i></p>
+<p class="w back"><b><em>4</em>draw seats</b><i></i></p>
+</div>
+
+<section class="ctl">
+<h2>Controller</h2>
+<div class="body">
+<p class="w go"><b>tap → hold</b><i></i></p>
+<p class="w back"><b>draw ← held</b><i></i></p>
+</div>
+<p class="note">Takes input. Goes between.</p>
+</section>
+
+<div class="lane l2">
+<p class="w go"><b><em>2</em>hold(C4)</b><i></i></p>
+<p class="w back"><b><em>3</em>C4 is held</b><i></i></p>
+</div>
+
+<section class="model">
+<h2>Model</h2>
+<div class="body">
+<table>
+<tr><td>C1</td><td>free</td></tr>
+<tr><td>C2</td><td>sold</td></tr>
+<tr><td>C3</td><td>sold</td></tr>
+<tr class="hit"><td>C4</td><td><span class="flip"><span class="was" aria-hidden="true">free</span><span class="now">held</span></span></td></tr>
+<tr><td>C5</td><td>free</td></tr>
+<tr><td>C6</td><td>sold</td></tr>
+</table>
+<ul class="rules"><li>hold only if free</li><li>sold stays sold</li></ul>
+</div>
+<p class="note">Data and rules. Knows no screen.</p>
+</section>
+</main>
+</body>
+</html>

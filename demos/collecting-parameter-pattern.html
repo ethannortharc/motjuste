@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marigold, surveyed before launch</title>
+<style id="scene">
+:root{--ink:#12303d;--sea:#c6dfdc;--e:#b3261e;--r:#1f3f98;--h:#0a5f46;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+--x:calc(min(1240px,100vw - 40px)/5);--y:0px;--sw:180px;--sh:240px;--lh:36px;--hd:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font-family:var(--serif)}
+main{min-height:100vh;display:grid;align-content:center;justify-content:center;padding:16px 0}
+.boat{display:block;width:calc(var(--x)*3);margin:0 auto 18px;overflow:visible}
+.boat text{font:16px var(--serif);fill:var(--ink)}
+.boat .nm{font-size:23px;font-style:italic}
+.boat circle{stroke:#fff;stroke-width:3}
+.e{color:var(--e)}.r{color:var(--r)}.h{color:var(--h)}
+circle{fill:currentColor}
+
+.stops{position:relative;display:grid;grid-template-columns:repeat(5,var(--x))}
+.stops::before{content:"";position:absolute;top:43px;left:calc(var(--x)/2);width:calc(var(--x)*4);height:3px;background:var(--ink)}
+.lab{position:relative;height:44px;text-align:center}
+.lab code{display:block;font:700 20px/24px var(--mono);white-space:nowrap}
+.end code{font-size:17px}
+.lab p{position:absolute;bottom:calc(100% + 22px);left:16px;right:8px;font-size:31px;line-height:1.12}
+.slot{position:relative;height:var(--sh);width:var(--sw);margin:0 auto}
+.ghost{height:100%;padding-top:var(--hd);background:var(--sea);outline:2px dashed #6f9a9c;outline-offset:-2px}
+.ghost>*{display:block;height:var(--lh);opacity:.35;background:linear-gradient(currentColor,currentColor) 16px 60%/58% 7px no-repeat}
+.ghost>:nth-child(even){background-size:44% 7px}
+.ghost>b{opacity:1}
+.ghost>:nth-child(-n+2){color:var(--e)}
+.ghost>:nth-child(3){color:var(--r)}
+.ghost>:nth-child(n+4){color:var(--h)}
+.call .slot::before,.call .slot::after{content:"";position:absolute;top:-8px;bottom:-8px;width:17px}
+.call .slot::before{right:calc(100% + 3px);border-left:7px solid;border-radius:100% 0 0 100%/50% 0 0 50%}
+.call .slot::after{left:calc(100% + 3px);border-right:7px solid;border-radius:0 100% 100% 0/0 50% 50% 0}
+
+.sheet{position:absolute;z-index:2;top:44px;left:calc((var(--x) - var(--sw))/2);width:var(--sw);height:var(--sh);
+background:#fff;box-shadow:0 2px 0 #12303d40,0 12px 22px #12303d4d;transform:translate(calc(var(--x)*4),calc(var(--y)*4))}
+.sheet::before{content:"";position:absolute;top:-8px;left:50%;width:46px;height:17px;margin-left:-23px;background:var(--ink);border-radius:4px}
+.sheet h1{height:var(--hd);padding:14px 16px 0;font:700 18px/30px var(--mono)}
+.sheet ol{list-style:none}
+.sheet li{height:var(--lh);margin:0 14px;border-top:1px solid #c3d3d3;font-size:19px;line-height:calc(var(--lh) - 1px)}
+.sheet span{display:block;white-space:nowrap}
+.sheet span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:currentColor}
+
+.caller{margin:16px calc(var(--x)/2) 0;height:24px;border:3px solid var(--ink);border-top:0}
+.who{margin-top:9px;text-align:center;font-size:19px}
+.who code{font:700 17px var(--mono)}
+
+@media (max-width:1139px){
+:root{--x:0px;--y:122px;--sw:184px;--sh:110px;--lh:17px;--hd:21px}
+main{padding:10px 0}
+.boat{width:320px;margin-bottom:8px}
+.boat text,.caller,.who{display:none}
+.stops{width:min(366px,100vw - 16px);grid-template-columns:none;grid-auto-rows:var(--y)}
+.stops::before{top:60px;left:auto;right:112px;width:3px;height:488px}
+.stop{display:flex;align-items:center;justify-content:space-between}
+.lab{height:auto;flex:1;text-align:right;padding-right:24px}
+.lab code{font-size:14px;line-height:20px}
+.end .lab{padding-right:12px}.end code{font-size:13px}
+.lab p{position:static;font-size:17px;margin-bottom:4px}
+.slot{flex:none;margin:0 21px 0 0}
+.call .slot::before,.call .slot::after{top:0;bottom:0;width:14px;border-width:0 5px}
+.call .slot::before{border-right:0}.call .slot::after{border-left:0}
+.ghost>*,.ghost>:nth-child(even){background-size:52% 5px}
+.sheet{top:6px;left:auto;right:21px}
+.sheet::before{top:-5px;height:10px;width:34px;margin-left:-17px}
+.sheet h1{padding:3px 12px 0;font-size:13px;line-height:17px}
+.sheet li{margin:0 12px;font-size:13.5px}
+.sheet span::before{width:8px;height:8px;margin-right:7px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.sheet{animation:pass 16s ease-in-out infinite}
+.sheet span{animation:l1 16s linear infinite}
+li:nth-child(2) span{animation-name:l2}
+li:nth-child(3) span{animation-name:l3}
+li:nth-child(4) span{animation-name:l4}
+li:nth-child(5) span{animation-name:l5}
+}
+@keyframes pass{
+0%{opacity:0;transform:translate(0,0)}
+2%,6%{opacity:1;transform:translate(0,0)}
+12%,27%{transform:translate(var(--x),var(--y))}
+33%,44%{transform:translate(calc(var(--x)*2),calc(var(--y)*2))}
+50%,65%{transform:translate(calc(var(--x)*3),calc(var(--y)*3))}
+71%,97%{opacity:1;transform:translate(calc(var(--x)*4),calc(var(--y)*4))}
+99%,100%{opacity:0;transform:translate(calc(var(--x)*4),calc(var(--y)*4))}}
+@keyframes l1{0%,14%{opacity:0;transform:translateX(10px)}16%,99%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes l2{0%,19%{opacity:0;transform:translateX(10px)}21%,99%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes l3{0%,36%{opacity:0;transform:translateX(10px)}38%,99%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes l4{0%,53%{opacity:0;transform:translateX(10px)}55%,99%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes l5{0%,58%{opacity:0;transform:translateX(10px)}60%,99%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+</head>
+<body>
+<main>
+<svg class="boat" viewBox="0 0 720 302" role="img" aria-label="A sailing boat on stands with five faults marked: two in the engine, one in the rigging, two in the hull">
+<g fill="none" stroke="#12303d" stroke-width="2.5">
+<path d="M52 186 360 16 682 164"/>
+<path d="M0 299H720" stroke-width="4"/>
+<path d="M232 250 212 298M232 250l20 48M520 250l-20 48M520 250l20 48" stroke-width="5"/>
+</g>
+<path d="M300 256H440L418 291H322ZM74 222 68 284H100L114 246Z" fill="#12303d"/>
+<path d="M248 196 276 158H432L474 192Z" fill="#fff"/>
+<path d="M296 168h34v13h-40zM344 168h34v13h-34zM392 168h34l12 13h-46z" fill="#12303d"/>
+<path d="M48 186Q360 205 684 164Q640 240 520 258L200 262Q90 258 48 186Z" fill="#f2a93b"/>
+<path d="M48 186Q360 205 684 164" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M360 160V12" stroke="#12303d" stroke-width="7"/>
+<path d="M356 138 190 144" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+<path d="M360 148 184 154" stroke="#12303d" stroke-width="5"/>
+<rect x="118" y="201" width="68" height="36" rx="6" fill="#12303d"/>
+<path d="M126 229v-14h8v-6h26v6h8v14z" fill="#c6dfdc"/>
+<path d="M138 214v10M147 214v10M156 214v10" stroke="#12303d" stroke-width="3"/>
+<g class="e"><circle cx="178" cy="210" r="9"/><circle cx="178" cy="236" r="9"/></g>
+<circle class="r" cx="440" cy="53" r="9"/>
+<g class="h"><circle cx="540" cy="228" r="9"/><circle cx="625" cy="195" r="9"/></g>
+<text x="196" y="216">loose belt</text><text x="196" y="242">oil leak</text>
+<text x="458" y="46">frayed stay</text>
+<text x="524" y="233" text-anchor="end">soft plank</text><text x="609" y="200" text-anchor="end">open seam</text>
+<text class="nm" x="362" y="238" text-anchor="middle">Marigold</text>
+</svg>
+
+<div class="stops">
+<div class="stop"><div class="lab"><p>Is Marigold fit to launch?</p><code>snags = []</code></div><div class="slot"><div class="ghost"></div></div></div>
+<div class="stop call e"><div class="lab"><code>checkEngine</code></div><div class="slot"><div class="ghost"><b></b><b></b></div></div></div>
+<div class="stop call r"><div class="lab"><code>checkRigging</code></div><div class="slot"><div class="ghost"><i></i><i></i><b></b></div></div></div>
+<div class="stop call h"><div class="lab"><code>checkHull</code></div><div class="slot"><div class="ghost"><i></i><i></i><i></i><b></b><b></b></div></div></div>
+<div class="stop end"><div class="lab"><p>Not yet. Five things to fix.</p><code>snags.length → 5</code></div><div class="slot"><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="sheet"><h1>snags</h1><ol>
+<li><span class="e">loose belt</span></li>
+<li><span class="e">oil leak</span></li>
+<li><span class="r">frayed stay</span></li>
+<li><span class="h">soft plank</span></li>
+<li><span class="h">open seam</span></li>
+</ol></div>
+</div>
+<div class="caller"></div>
+<p class="who"><code>survey()</code> makes one list and reads that same list</p>
+</main>
+</body>
+</html>

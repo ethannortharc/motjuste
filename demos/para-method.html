@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes for an old boat called Pintail</title>
+<style id="scene">
+:root{--u:max(1vh,7px);--ink:#17313b;--sky:#e9f0ef;--red:#c93820;
+--px:14vw;--py:calc(22*var(--u) - 66px);--ex:66vw;--ey:calc(39*var(--u));--sw:17vw;--sh:76px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sky);color:var(--ink);font-family:"Gill Sans","Gill Sans Nova",Candara,"Trebuchet MS",Calibri,sans-serif;line-height:1.2}
+ul{list-style:none}
+.scene{position:relative;width:100%;height:calc(100*var(--u));overflow:hidden}
+.case,h1,.key{position:absolute;z-index:4}
+.case{left:3vw;top:28px;display:flex;align-items:center;gap:12px;font-size:19px}
+.case svg{width:44px;height:40px}
+h1{right:3vw;top:28px;font-size:clamp(28px,3.4vw,54px);font-weight:600;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
+.key{right:3vw;top:92px;font-size:17px;display:flex;align-items:center;gap:8px}
+.sail{width:15px;height:18px;flex:none}
+
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.route path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route .tall{display:none}
+.slot,.slip{position:absolute;left:var(--px);top:var(--py);width:var(--sw);height:var(--sh);padding:11px 14px;border-radius:4px;font-size:15px}
+.slot{z-index:1;border:2px dashed #7d979d;background:var(--sky);color:#48626a}
+.slot span{display:block}
+.slot.to{transform:translate(var(--ex),var(--ey))}
+.tip{position:absolute;z-index:2;left:calc(88.5vw - 7px);top:calc(61*var(--u) - 79px);border:7px solid transparent;border-top:10px solid var(--ink);border-bottom:0}
+.slip{z-index:2;background:#fff;box-shadow:0 5px 16px #17313b40;animation:go 14s infinite}
+.slip b{display:block;font-size:20px;font-weight:600;line-height:1.15}
+.slip i{font-style:normal;color:var(--red);font-weight:600}
+
+section{position:absolute;bottom:0;z-index:3;border-radius:0 14px 0 0;padding:24px 1.7vw 0}
+h2{font-weight:600;line-height:1;letter-spacing:-.01em}
+section p{margin-top:7px;font-size:17px}
+section ul{margin-top:20px}
+li{display:flex;align-items:center;gap:9px}
+li em{font-style:normal;margin-left:auto;white-space:nowrap}
+
+.p{left:0;width:32.1vw;top:calc(22*var(--u));background:var(--red);color:#fff;padding:28px 3vw 0}
+.p h2{font-size:clamp(46px,4.8vw,76px)}
+.p p{font-size:20px}
+.p li{flex-wrap:wrap;background:#fff;color:var(--ink);border-radius:4px;padding:18px 18px 20px;margin-bottom:14px;font-size:21px}
+.p em{color:var(--red);font-weight:600}
+.p li::after{content:"";flex:0 0 100%;height:7px;margin-top:5px;background:linear-gradient(var(--red),var(--red)) 0/var(--w) 100% no-repeat #ecd9d4}
+
+.a{left:32vw;width:25.1vw;top:calc(37*var(--u));background:#1d5570;color:#fff}
+.a h2{font-size:clamp(36px,3.7vw,58px)}
+.a li{padding:16px 0;border-top:1px solid #6d95a8;font-size:18px}
+.a em{font-size:16px;color:#cfe3ea}
+.loop{width:20px;height:20px;flex:none;fill:none;stroke:#cfe3ea;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.r{left:57vw;width:22.1vw;top:calc(49*var(--u));background:#9bc3ba}
+.r h2{font-size:clamp(31px,3.1vw,50px)}
+.r li{padding:9px 0;font-size:17px}
+
+.z{left:79vw;width:21vw;top:calc(61*var(--u));background:#c5d0d0;color:#3d5157;border-radius:0}
+.z h2{font-size:clamp(28px,2.7vw,44px)}
+.z li{padding:7px 0;font-size:16px}
+
+@keyframes go{
+0%,14%{transform:none;opacity:1;animation-timing-function:ease-in}
+22%{transform:translate(15.5vw,0);animation-timing-function:linear}
+29%{transform:translate(35.2vw,calc(1.5*var(--u)));animation-timing-function:linear}
+35%{transform:translate(51.2vw,calc(7.7*var(--u)));animation-timing-function:linear}
+40%{transform:translate(62vw,calc(19.6*var(--u)));animation-timing-function:ease-out}
+48%,92%{transform:translate(66vw,calc(39*var(--u)));opacity:1}
+95%{transform:translate(66vw,calc(39*var(--u)));opacity:0}
+95.1%{transform:none;opacity:0}
+99%{transform:none;opacity:1}
+}
+@keyframes down{
+0%,14%{transform:none;opacity:1;animation-timing-function:ease-in}
+33%{transform:translate(0,calc(47*var(--u)));animation-timing-function:linear}
+38%{transform:translate(-7.5vw,calc(55*var(--u)));animation-timing-function:ease-out}
+47%,92%{transform:translate(-15vw,calc(68*var(--u)));opacity:1}
+95%{transform:translate(-15vw,calc(68*var(--u)));opacity:0}
+95.1%{transform:none;opacity:0}
+99%{transform:none;opacity:1}
+}
+
+@media (max-width:860px){
+:root{--u:max(1vh,8px);--px:calc(71vw - 8px);--py:calc(15.5*var(--u) + 12px);--ex:-15vw;--ey:calc(68*var(--u));--sw:27vw;--sh:60px}
+.case{left:14px;top:12px;font-size:15px;gap:8px}
+.case svg{width:28px;height:25px}
+h1{left:14px;right:auto;top:43px;font-size:min(6.4vw,40px)}
+.key{left:14px;right:auto;top:calc(15.5*var(--u) - 34px);font-size:14px}
+.sail{width:12px;height:15px}
+.route .wide{display:none}
+.route .tall{display:inline}
+.slot,.slip{padding:10px 4px 0 15px;font-size:13px}
+.slip b{font-size:16px}
+.slip{animation-name:down}
+.tip{left:calc(67.4vw - 7px);top:calc(83.5*var(--u) + 1px)}
+section,.p{left:0;bottom:auto;padding:12px 14px 0;border-radius:0 8px 0 0}
+section p,.p p{font-size:14px;margin-top:3px}
+section ul{margin-top:8px}
+.p{width:71vw;height:calc(30.1*var(--u))}
+.p h2{font-size:32px}
+.p li{padding:8px 10px 9px;margin-bottom:6px;font-size:15px;gap:6px}
+.p li::after{height:4px;margin-top:0}
+.p em{font-size:14px}
+.a{width:66vw;top:calc(45.5*var(--u));height:calc(19.6*var(--u))}
+.a h2{font-size:27px}
+.a li{padding:4px 0;font-size:15px;gap:7px}
+.a em{font-size:14px}
+.loop{width:15px;height:15px}
+.r{width:61vw;top:calc(65*var(--u));height:calc(18.6*var(--u))}
+.r h2{font-size:25px}
+.r li,.z li{padding:2px 0;font-size:15px}
+.z{width:56vw;top:calc(83.5*var(--u));height:calc(16.5*var(--u))}
+.z h2{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+.slip{animation:none;transform:translate(var(--ex),var(--ey))}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s" viewBox="0 0 15 18"><path d="M3 1.5V16.5H13.5Z" fill="#ffc531" stroke="#17313b" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="l" viewBox="0 0 20 20"><path d="M17 10a7 7 0 1 1-2.2-5.1M15.5 1.5V5.3H11.7"/></symbol>
+</svg>
+<main class="scene">
+<div class="case">
+<svg viewBox="0 0 44 40" aria-hidden="true"><path d="M21 2V28" stroke="#17313b" stroke-width="2"/><path d="M23.500 4V25H38Z" fill="#fff" stroke="#17313b" stroke-width="1.500" stroke-linejoin="round"/><path d="M18.500 9V25H8Z" fill="#ffc531" stroke="#17313b" stroke-width="1.500" stroke-linejoin="round"/><path d="M2 28H42C40 35 36 38 30 38H13C7 38 4 34 2 28Z" fill="#c93820"/></svg>
+<span>Pintail, an old wooden boat</span>
+</div>
+<h1>How soon will I act on it?</h1>
+<div class="key"><svg class="sail" aria-hidden="true"><use href="#s"/></svg>Sails: one topic, four places</div>
+
+<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path class="wide" d="M31.500 18.500H38C66 18.500 88.500 26 88.500 52"/>
+<path class="tall" d="M82.400 25V68C82.400 77 67.400 74 67.400 83.500"/>
+</svg>
+<div class="slot"><span>finished,</span><span>so it moves</span></div>
+<div class="slot to"></div>
+<div class="tip"></div>
+<div class="slip"><b>New mast</b><i>✓ done 3 May</i></div>
+
+<section class="p">
+<h2>Projects</h2><p>now, with an end date</p>
+<ul>
+<li style="--w:75%"><svg class="sail" aria-hidden="true"><use href="#s"/></svg>Mend the torn jib<em>by 9 May</em></li>
+<li style="--w:40%">Rebuild the rudder<em>by 24 May</em></li>
+<li style="--w:12%">Relaunch<em>by 14 June</em></li>
+</ul>
+</section>
+<section class="a">
+<h2>Areas</h2><p>always, no end date</p>
+<ul>
+<li><svg class="loop" aria-hidden="true"><use href="#l"/></svg>Sails, ropes<svg class="sail" aria-hidden="true"><use href="#s"/></svg><em>no frays</em></li>
+<li><svg class="loop" aria-hidden="true"><use href="#l"/></svg>Safety kit<em>in date</em></li>
+<li><svg class="loop" aria-hidden="true"><use href="#l"/></svg>Mooring fees<em>paid up</em></li>
+</ul>
+</section>
+<section class="r">
+<h2>Resources</h2><p>maybe, if I get curious</p>
+<ul>
+<li><svg class="sail" aria-hidden="true"><use href="#s"/></svg>How old sails were cut</li>
+<li>Knots worth knowing</li>
+<li>Tide and weather lore</li>
+</ul>
+</section>
+<section class="z">
+<h2>Archive</h2><p>not any more</p>
+<ul>
+<li><svg class="sail" aria-hidden="true"><use href="#s"/></svg>Old sail quotes<em>used</em></li>
+<li>Racing club<em>left</em></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

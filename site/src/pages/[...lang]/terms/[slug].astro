@@ -1,0 +1,7 @@
+---
+import Term from "../../../components/Term.astro";
+import { LANGS } from "../../../lib/i18n";
+import { allTerms } from "../../../lib/terms";
+export const getStaticPaths = async () => (await allTerms()).flatMap((term) => LANGS.map((lang) => ({ params: { lang: lang === "zh" ? "zh" : undefined, slug: term.slug }, props: { lang, term } })));
+---
+<Term {...Astro.props} />

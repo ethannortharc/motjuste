@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Haldi Primer, Sheet 1</title>
+<style id="core">
+.abugidas-alphasyllabary {
+  --consonant: #221d63;  /* main letter */
+  --vowel: #c8260f;      /* attached sign */
+  --paper: #f6bf3a;      /* must be the flat colour behind the forms */
+  --size: 6rem;          /* size of one written unit */
+  --split: .14em;        /* how far the letter pulls away from its sign */
+  --loop: 12s;           /* one full round of splitting and joining */
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem;
+  margin: 0; padding: 1.5rem; list-style: none;
+  background: var(--paper); color: var(--consonant);
+}
+.abugidas-alphasyllabary__unit { display: grid; justify-items: center; }
+
+/* The real text is the whole unit, in the vowel colour.
+   ::before blanks out its consonant, ::after lays the consonant back on top. */
+.abugidas-alphasyllabary__form {
+  --x: -1; --y: 0;       /* direction the consonant moves: sign sits after it */
+  position: relative; white-space: nowrap; color: var(--vowel);
+  font: 600 var(--size)/1.4 "Kohinoor Devanagari", "Noto Sans Devanagari", "Nirmala UI", "Devanagari Sangam MN", Mangal, sans-serif;
+  -webkit-text-stroke: .018em currentcolor;
+}
+.abugidas-alphasyllabary__form--before { --x: 1; }
+.abugidas-alphasyllabary__form--below { --x: 0; --y: -1; }
+.abugidas-alphasyllabary__form--above { --x: 0; --y: 1; }
+.abugidas-alphasyllabary__form--bare { color: var(--consonant); }
+
+.abugidas-alphasyllabary__form[data-base]::before,
+.abugidas-alphasyllabary__form[data-base]::after {
+  content: attr(data-base);
+  content: attr(data-base) / "";
+  position: absolute; top: 0; left: 0;
+  color: var(--paper);
+  -webkit-text-stroke: .03em currentcolor;
+}
+.abugidas-alphasyllabary__form[data-base]::after {
+  color: var(--consonant);
+  animation: abugidas-alphasyllabary-split var(--loop) ease-in-out infinite;
+  animation-delay: calc(var(--loop) * (var(--n, 1) - 5) / 5);
+}
+.abugidas-alphasyllabary__form--before[data-base]::before,
+.abugidas-alphasyllabary__form--before[data-base]::after { left: auto; right: 0; }
+
+.abugidas-alphasyllabary__sound {
+  font: 600 max(16px, calc(var(--size) * .24))/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+  letter-spacing: .02em;
+}
+.abugidas-alphasyllabary__sound i { font-style: normal; color: var(--vowel); }
+
+@keyframes abugidas-alphasyllabary-split {
+  0%, 62%, 100% { transform: none; }
+  72%, 88% { transform: translate(calc(var(--split) * var(--x)), calc(var(--split) * var(--y))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abugidas-alphasyllabary__form[data-base]::after { animation: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6bf3a; color: #221d63; }
+.sheet { --u: min(1vw, 1.6vh); position: relative; width: calc(var(--u) * 100); height: calc(var(--u) * 62.5); }
+.sheet ul { position: absolute; inset: 0; display: block; padding: 0; --size: calc(var(--u) * 11.8); }
+.sheet li { position: absolute; left: var(--px); top: var(--py); transform: translate(-50%, -50%); }
+/* the big letter's whole line box (1.4 x size) has to stay inside the sheet */
+.sheet li:nth-child(1) { --px: 50%; --py: 60.5%; --size: calc(var(--u) * 34); }
+.sheet li:nth-child(2) { --px: 13.5%; --py: 65%; }
+.sheet li:nth-child(3) { --px: 22%; --py: 25.5%; }
+.sheet li:nth-child(4) { --px: 50%; --py: 17.5%; }
+.sheet li:nth-child(5) { --px: 78%; --py: 25.5%; }
+.sheet li:nth-child(6) { --px: 86.5%; --py: 65%; }
+.sheet li:first-child span:last-child {
+  position: absolute; left: 50%; top: calc(var(--size) * 1.07); transform: translateX(-50%);
+  font-size: calc(var(--size) * .115);
+}
+.rays { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #221d63; stroke-width: .28; stroke-linecap: round; }
+.rays--tall { display: none; stroke-width: .7; }
+.foot {
+  position: absolute; inset: auto calc(var(--u) * 3) calc(var(--u) * 2.4); margin: 0;
+  display: flex; justify-content: space-between;
+  font: 500 max(14px, calc(var(--u) * 1.3))/1.3 "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+}
+.foot h1 { font: inherit; margin: 0; }
+
+@media (max-aspect-ratio: 4/5) {
+  .sheet { --u: min(1vw, 100vh / 205); height: calc(var(--u) * 205); }
+  .sheet ul { --size: calc(var(--u) * 29); }
+  .sheet li:nth-child(1) { --py: 49%; --size: calc(var(--u) * 66); }
+  .sheet li:nth-child(2) { --px: 26%; --py: 19.5%; }
+  .sheet li:nth-child(3) { --px: 74%; --py: 19.5%; }
+  .sheet li:nth-child(4) { --px: 18%; --py: 76.5%; }
+  .sheet li:nth-child(5) { --px: 50%; --py: 81%; }
+  .sheet li:nth-child(6) { --px: 82%; --py: 76.5%; }
+  .rays { display: none; }
+  .rays--tall { display: block; }
+  .foot { inset: auto calc(var(--u) * 5) calc(var(--u) * 3); }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<!-- use:start -->
+<ul class="abugidas-alphasyllabary" lang="hi">
+  <li class="abugidas-alphasyllabary__unit">
+    <span class="abugidas-alphasyllabary__form abugidas-alphasyllabary__form--bare">क</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">ka</span>
+  </li>
+  <li class="abugidas-alphasyllabary__unit" style="--n:1">
+    <span class="abugidas-alphasyllabary__form abugidas-alphasyllabary__form--before" data-base="क">कि</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">k<i>i</i></span>
+  </li>
+  <li class="abugidas-alphasyllabary__unit" style="--n:2">
+    <span class="abugidas-alphasyllabary__form" data-base="क">की</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">k<i>ī</i></span>
+  </li>
+  <li class="abugidas-alphasyllabary__unit" style="--n:3">
+    <span class="abugidas-alphasyllabary__form abugidas-alphasyllabary__form--below" data-base="क">कु</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">k<i>u</i></span>
+  </li>
+  <li class="abugidas-alphasyllabary__unit" style="--n:4">
+    <span class="abugidas-alphasyllabary__form abugidas-alphasyllabary__form--above" data-base="क">के</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">k<i>e</i></span>
+  </li>
+  <li class="abugidas-alphasyllabary__unit" style="--n:5">
+    <span class="abugidas-alphasyllabary__form" data-base="क">को</span>
+    <span class="abugidas-alphasyllabary__sound" lang="hi-Latn">k<i>o</i></span>
+  </li>
+</ul>
+<!-- use:end -->
+<svg class="rays" viewBox="0 0 100 62.5" aria-hidden="true"><path d="M31 39h-4M34.5 25l-3-2.5M50 25.2v-3M65.5 25l3-2.5M69 39h4"/></svg>
+<svg class="rays rays--tall" viewBox="0 0 100 205" aria-hidden="true"><path d="M39 73l-3-5.5M61 73l3-5.5M31 126l-4 5M50 137v5M69 126l4 5"/></svg>
+<div class="foot"><h1>The Haldi Primer</h1><span>Sheet 1 of 33</span></div>
+</main>
+</body>
+</html>

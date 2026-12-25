@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beet seeds, second turn</title>
+<style id="scene">
+:root{--ink:#3a0b22;--hot:#c2185b;--leaf:#1f6b3f;--bg:#dce9db;--sheet:#f8fbf5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+.defs{position:absolute;width:0;height:0}
+main{display:grid;width:100%;max-width:1280px;height:100vh;height:100dvh;min-height:760px;max-height:860px;padding:40px 48px;grid-template-columns:320px 1fr 320px;grid-template-rows:1fr 1fr}
+h1{grid-area:1/2;text-align:center;font-size:24px;line-height:1.3;font-weight:600}
+h1 span{display:block}
+section svg{display:block;width:100%;height:auto;margin:10px 0 8px}
+h2{font-size:64px;line-height:.95;font-weight:800;letter-spacing:-.025em}
+section p{font-size:17px;line-height:1.4}
+.p{grid-area:1/1}
+.d{grid-area:1/3}
+.c{grid-area:2/3;align-self:end}
+.a{grid-area:2/1;align-self:end}
+.again{grid-area:1/1/3/2;place-self:center end;text-align:right;width:190px;font-size:19px;line-height:1.3;font-weight:700;color:var(--hot)}
+.ring{grid-area:1/2/3/3;place-self:center;position:relative;width:520px;height:520px}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.disc{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:var(--sheet);display:grid;grid-template-rows:1fr auto auto auto 1fr}
+.disc>p{text-align:center;font-size:16px;padding-top:10px}
+.disc>p:first-child{align-self:end;font-size:20px;font-weight:700;padding:0 0 8px}
+.row{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 15%}
+.row div{font-size:21px;line-height:1.2;font-weight:700}
+.row small{display:block;font-size:15px;font-weight:500}
+.row>b{font-size:42px;line-height:1;font-weight:800}
+.no{color:#74485c}
+.no s{text-decoration-thickness:2px}
+.yes{background:var(--leaf);color:#fff}
+.nx{color:var(--hot)}
+/* resting state: the token sits on Act, about to feed the next Plan */
+.tok{transform-origin:260px 260px;transform:rotate(270deg)}
+.up{transform-origin:90.3px 90.3px;transform:rotate(-270deg)}
+.a h2{color:var(--hot)}
+@media (prefers-reduced-motion:no-preference){
+.tok{animation:go 20s ease-in-out infinite}
+.up{animation:level 20s ease-in-out infinite}
+h2{animation:lit 20s linear infinite}
+.d h2{animation-delay:-15s}
+.c h2{animation-delay:-10s}
+.a h2{animation-delay:-5s}
+}
+@keyframes go{0%,17%{transform:rotate(0deg)}25%,42%{transform:rotate(90deg)}50%,67%{transform:rotate(180deg)}75%,92%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+@keyframes level{0%,17%{transform:rotate(0deg)}25%,42%{transform:rotate(-90deg)}50%,67%{transform:rotate(-180deg)}75%,92%{transform:rotate(-270deg)}100%{transform:rotate(-360deg)}}
+@keyframes lit{0%,18%{color:var(--hot)}24%,95%{color:var(--ink)}100%{color:var(--hot)}}
+@media (min-width:1700px) and (min-height:1060px){main{height:800px;zoom:1.3}}
+@media (max-width:1179px){
+main{max-width:620px;height:auto;min-height:100vh;min-height:100dvh;max-height:none;padding:14px 16px;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;column-gap:20px;row-gap:8px;align-content:space-between}
+h1{grid-area:1/1/2/3;font-size:17px;line-height:1.25}
+.p{grid-area:2/1}
+.d{grid-area:2/2}
+.ring{grid-area:3/1/4/3;width:300px;height:300px}
+.a{grid-area:4/1;align-self:start}
+.c{grid-area:4/2;align-self:start}
+.again{display:none}
+h2{font-size:32px}
+section svg{margin:5px 0 4px}
+section p{font-size:13px;line-height:1.3}
+.disc>p{font-size:12px;padding-top:5px}
+.disc>p:first-child{font-size:13px;padding:0 0 3px}
+.row{height:46px}
+.row div{font-size:14px}
+.row small{font-size:12px}
+.row>b{font-size:25px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="lv" d="M18 18C17 10 11 7 5 8C6 16 12 20 18 18ZM18 18C19 10 25 7 31 8C30 16 24 20 18 18Z"/>
+<g id="sp"><path d="M18 30V17" stroke="#ff5c9a" stroke-width="3.5" stroke-linecap="round"/><use href="#lv" fill="#86d46c"/></g>
+<pattern id="live" width="36" height="36" patternUnits="userSpaceOnUse"><use href="#sp"/></pattern>
+<pattern id="ghost" width="36" height="36" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f0d3e0" stroke-width="1.6" stroke-dasharray="3 2"><path d="M18 30V18"/><use href="#lv"/></g></pattern>
+<pattern id="seed" width="36" height="36" patternUnits="userSpaceOnUse"><ellipse cx="18" cy="21" rx="4" ry="3" fill="#a5728a"/></pattern>
+<pattern id="idle" width="49" height="54" patternUnits="userSpaceOnUse"><rect width="43" height="48" rx="5" fill="#b3c9b3"/></pattern>
+<g id="one"><rect width="43" height="48" rx="5" fill="#3a0b22"/><use href="#sp" transform="translate(3.5 6)"/></g>
+<pattern id="all" width="49" height="54" patternUnits="userSpaceOnUse"><use href="#one"/></pattern>
+<g id="tray"><rect width="288" height="108" rx="8" fill="#3a0b22"/></g>
+<path id="line" d="M216 -8V116" stroke="#ff4f93" stroke-width="4" stroke-dasharray="9 5"/>
+<g id="arc"><path d="M118.9 65.8A240 240 0 0 1 369 46.2" fill="none" stroke="currentColor" stroke-width="22"/><path d="M379.9 24.8L399.4 64.6L358.1 67.6Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="90.3" cy="90.3" r="12" fill="currentColor"/></g>
+</defs>
+</svg>
+<main>
+<h1><span>Only 13 of 24 beet seeds sprout.</span> <span>What would help?</span></h1>
+
+<section class="p">
+<h2>Plan</h2>
+<svg viewBox="-2 -8 298 124" role="img" aria-label="A tray with 18 of 24 sprouts drawn in as a prediction"><use href="#tray"/><rect width="216" height="108" fill="url(#ghost)"/><rect x="216" width="72" height="108" fill="url(#seed)"/><use href="#line"/></svg>
+<p>Soak the seeds overnight and <b>18 of 24</b> should sprout.</p>
+</section>
+
+<section class="d">
+<h2>Do</h2>
+<svg viewBox="-2 -8 298 124" role="img" aria-label="Twelve trays, only one of them in the trial"><rect width="294" height="108" fill="url(#idle)"/><use href="#one" x="98"/></svg>
+<p>Try it on <b>one tray</b>. Leave the other 11 alone.</p>
+</section>
+
+<div class="ring">
+<svg viewBox="0 0 520 520" aria-hidden="true">
+<g color="#3a0b22"><use href="#arc"/><use href="#arc" transform="rotate(90 260 260)"/><use href="#arc" transform="rotate(180 260 260)"/></g>
+<g color="#c2185b"><use href="#arc" transform="rotate(270 260 260)"/></g>
+<g class="tok"><g class="up"><circle cx="90.3" cy="90.3" r="29" fill="#3a0b22" stroke="#f8fbf5" stroke-width="5"/><use href="#sp" transform="translate(70.5 69) scale(1.1)"/></g></g>
+</svg>
+<div class="disc">
+<p>Sowing sheet</p>
+<div class="row no"><div><s>Sow deeper</s><small>Turn 1, dropped</small></div><b>11</b></div>
+<div class="row yes"><div>Soak overnight<small>Turn 2, kept</small></div><b>20</b></div>
+<div class="row nx"><div>Warm the bench<small>Turn 3, next</small></div><b>?</b></div>
+<p>sprouts out of 24</p>
+</div>
+</div>
+
+<section class="c">
+<h2>Check</h2>
+<svg viewBox="-2 -8 298 124" role="img" aria-label="The trial tray with 20 sprouts, two past the expected line"><use href="#tray"/><rect width="216" height="108" fill="url(#live)"/><rect x="216" width="36" height="72" fill="url(#live)"/><path d="M216 72h36V0h36v108h-72z" fill="url(#seed)"/><use href="#line"/></svg>
+<p>Expected 18, <b>got 20</b>. Two past the line.</p>
+</section>
+
+<section class="a">
+<h2>Act</h2>
+<svg viewBox="-2 -8 298 124" role="img" aria-label="All twelve trays now sown the new way"><rect width="294" height="108" fill="url(#all)"/></svg>
+<p>It worked, so <b>all 12 trays</b> get soaked. If not: drop or adjust it.</p>
+</section>
+
+<p class="again">The next turn starts from 20, not 13</p>
+</main>
+</body>
+</html>

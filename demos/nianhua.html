@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新春门上一对</title>
+<style id="core">
+.nianhua{
+  --red:#e8222b;            /* the five flat inks */
+  --yellow:#ffc71c;
+  --green:#189a4e;
+  --purple:#8b2d9b;
+  --pink:#ff86a0;
+  --skin:#ffdccf;
+  --black:#17110f;          /* key block */
+  --paper:#fbf0d9;
+  --cloth:var(--purple);    /* the child's clothes */
+  --width:5px;              /* outline weight */
+  --slip:6px,4px;           /* how far the colours miss the lines */
+  --red-slip:-3px,3px;      /* extra miss of the red block */
+  --green-slip:2px,-2px;    /* extra miss of the green block */
+  --line:none; --k:0;       /* switched on by the key pass */
+  display:block; width:100%; max-width:536px; height:auto; isolation:isolate;
+  stroke-width:var(--width); stroke-linejoin:round; stroke-linecap:round; /* inherited by every shape */
+}
+.nianhua--red{--cloth:var(--red)}
+.nianhua__paper{fill:var(--paper)}
+
+/* The same drawing is printed twice: colours first, then black on top.
+   In the key pass every fill is white, which multiply makes clear. */
+.nianhua__inks,.nianhua__key{mix-blend-mode:multiply}
+.nianhua__inks{transform:translate(var(--slip)); filter:url(#nianhua-grain)}
+.nianhua__key{
+  --red:#fff; --yellow:#fff; --green:#fff; --purple:#fff; --pink:#fff; --skin:#fff; --cloth:#fff;
+  --red-slip:0px,0px; --green-slip:0px,0px;
+  --line:var(--black); --k:1;
+  filter:url(#nianhua-cut);
+}
+.nianhua__red{fill:var(--red); stroke:var(--line); transform:translate(var(--red-slip))}
+.nianhua__green{fill:var(--green); stroke:var(--line); transform:translate(var(--green-slip))}
+.nianhua__yellow{fill:var(--yellow); stroke:var(--line)}
+.nianhua__purple{fill:var(--purple); stroke:var(--line)}
+.nianhua__pink{fill:var(--pink); stroke:var(--line)}
+.nianhua__skin{fill:var(--skin); stroke:var(--line)}
+.nianhua__cloth{fill:var(--cloth); stroke:var(--line)}
+.nianhua__white{fill:#fff; stroke:var(--line)}
+.nianhua__solid{fill:var(--line)}                              /* solid black */
+.nianhua__cut{fill:none; stroke:var(--line); stroke-width:3.4px} /* fine line */
+.nianhua__tint{stroke:none; opacity:calc(1 - var(--k))}        /* colour, no outline; keep after the inks */
+.nianhua__scales{fill:url(#nianhua-scales); opacity:var(--k)}
+.nianhua__rim{fill:none}
+.nianhua__word{fill:var(--line); font:700 46px "Kaiti SC",STKaiti,KaiTi,"Noto Serif CJK SC","Songti SC",serif; text-anchor:middle}
+</style>
+<style id="scene">
+body{margin:0}
+.door{position:relative;width:1280px;height:800px;overflow:hidden;background:#3a6a58}
+.door__wood{position:absolute;inset:0}
+.leaf{position:absolute;top:56px;width:510px;filter:drop-shadow(0 2px 1px #0a1a1488) drop-shadow(0 9px 9px #0a1a1477)}
+.leaf--l{left:76px;transform:rotate(-.5deg)}
+.leaf--r{left:694px;transform:rotate(.4deg)}
+</style>
+</head>
+<body>
+<div class="door">
+<svg class="door__wood" viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+  <defs>
+    <pattern id="plank" width="103" height="800" patternUnits="userSpaceOnUse" x="22">
+      <path d="M0 0H103V800H0Z" fill="#3f7561"/><path d="M52 0H103V800H52Z" fill="#3a6d5a"/>
+      <path d="M1.5 0V800" stroke="#142c24" stroke-width="3"/><path d="M4.5 0V800" stroke="#6d9f88" stroke-width="1.5"/>
+    </pattern>
+    <filter id="streak" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".11 .004" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .15 0 0 0 0 .12 3 0 0 0 -1.35"/></filter>
+    <filter id="chip" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".034 .009" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 .56 0 0 0 0 .43 0 0 0 0 .31 12 0 0 0 -7.5"/></filter>
+    <radialGradient id="brass" cx=".38" cy=".3" r=".8"><stop stop-color="#ffe7a0"/><stop offset=".45" stop-color="#c8923a"/><stop offset="1" stop-color="#5a3714"/></radialGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#06120e" stop-opacity=".45"/><stop offset=".2" stop-color="#06120e" stop-opacity="0"/><stop offset=".8" stop-color="#06120e" stop-opacity="0"/><stop offset="1" stop-color="#06120e" stop-opacity=".4"/></linearGradient>
+    <g id="ring"><circle cy="4" r="20" fill="#0a1a14" opacity=".5"/><circle r="19" fill="url(#brass)"/><circle r="9" fill="url(#brass)" stroke="#5a3714" stroke-width="1.5"/><circle cy="27" r="17" fill="none" stroke="#3b230c" stroke-width="8"/><circle cy="26" r="17" fill="none" stroke="#d9a548" stroke-width="5"/></g>
+  </defs>
+  <path d="M0 0H1280V800H0Z" fill="url(#plank)"/>
+  <path d="M0 0H1280V800H0Z" filter="url(#streak)" opacity=".7"/>
+  <path d="M0 0H1280V800H0Z" filter="url(#chip)" opacity=".75"/>
+  <path d="M0 0H1280V800H0Z" fill="url(#shade)"/>
+  <path d="M640 0V800" stroke="#0b1a15" stroke-width="8"/><path d="M646 0V800" stroke="#7aa892" stroke-width="2" opacity=".6"/>
+  <path d="M0 0H1280V800H1256V24H24V800H0Z" fill="#6b231d"/><path d="M24 800V24H1256V800" fill="none" stroke="#260b08" stroke-width="5"/>
+  <use href="#ring" x="613" y="392"/><use href="#ring" x="668" y="392"/>
+</svg>
+
+<div class="leaf leaf--l">
+<!-- use:start -->
+<svg class="nianhua" viewBox="-268 -16 536 722" role="img" aria-label="胖娃娃抱着大红鲤鱼">
+  <defs>
+    <filter id="nianhua-grain"><feTurbulence type="fractalNoise" baseFrequency=".3 .012" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.65"/><feComposite in="SourceGraphic" operator="in"/></filter>
+    <filter id="nianhua-cut"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <pattern id="nianhua-scales" width="28" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-90)"><path d="M0 0a14 12 0 0 0 28 0M-14 12a14 12 0 0 0 28 0a14 12 0 0 0 28 0M-14-12a14 12 0 0 0 28 0a14 12 0 0 0 28 0" fill="none" stroke="#17110f" style="stroke-width:3px"/></pattern>
+    <rect id="nianhua-rim" x="-228" y="22" width="456" height="646"/>
+
+    <g id="nianhua-behind">
+      <path class="nianhua__green" d="M155 250C170 320 188 400 176 480L186 480C200 400 180 320 166 250Z"/>
+      <g transform="translate(160 215)">
+        <path class="nianhua__purple" d="M0 36C-30 36-48 16-50-8C-28-8-8 10 0 36C8 10 28-8 50-8C48 16 30 36 0 36Z"/>
+        <path class="nianhua__purple" d="M0 36C-30 14-36-16-28-38C-8-26 2 4 0 36C-2 4 8-26 28-38C36-16 30 14 0 36Z"/>
+        <path class="nianhua__pink" d="M0 36C-22 12-20-24 0-46C20-24 22 12 0 36Z"/>
+        <path class="nianhua__yellow" d="M-22 34Q0 54 22 34Q0 24-22 34Z"/>
+      </g>
+      <path class="nianhua__green" d="M150 462Q178 456 188 478Q208 494 203 524Q210 552 198 576Q190 606 164 614Q130 620 100 600Q80 560 90 500Q110 466 150 462Z"/>
+      <path class="nianhua__cut" d="M138 545L174 476M138 545L198 512M138 545L200 560M138 545L176 604"/>
+      <path class="nianhua__red" d="M70 598C100 590 140 596 160 618C168 634 150 642 128 642H72C62 630 62 610 70 598Z"/>
+      <path class="nianhua__cloth" d="M0 474C60 470 140 496 146 556C148 590 120 606 92 604C60 602 20 590 0 560Z"/>
+      <circle class="nianhua__yellow" cx="74" cy="560" r="9"/><circle class="nianhua__yellow" cx="116" cy="545" r="9"/>
+      <path class="nianhua__yellow" d="M58 588C84 604 110 606 136 592L132 611C108 622 82 620 56 607Z"/>
+      <path class="nianhua__red" d="M84 146C100 126 124 132 136 150C122 152 118 166 104 166C96 160 88 156 84 146Z"/>
+      <circle class="nianhua__skin" cx="92" cy="206" r="18"/><path class="nianhua__cut" d="M96 197Q104 206 96 215"/>
+    </g>
+    <g id="nianhua-before">
+      <circle class="nianhua__solid" cx="76" cy="124" r="28"/>
+      <circle class="nianhua__pink nianhua__tint" cx="54" cy="250" r="21"/>
+      <path class="nianhua__cut" d="M16 203Q38 187 62 201M18 225Q38 205 63 224M25 230Q40 237 56 230"/>
+      <circle class="nianhua__solid" cx="40" cy="222" r="8"/>
+    </g>
+    <g id="nianhua-child">
+      <g class="nianhua__rim">
+        <use href="#nianhua-rim" style="stroke:var(--line);stroke-width:36px"/>
+        <use href="#nianhua-rim" style="stroke:var(--red);stroke-width:28px"/>
+        <use href="#nianhua-rim" style="stroke:var(--line);stroke-width:22px" stroke-dasharray="0 38"/>
+        <use href="#nianhua-rim" style="stroke:var(--yellow);stroke-width:15px" stroke-dasharray="0 38"/>
+        <use href="#nianhua-rim" style="stroke:var(--green);stroke-width:15px" stroke-dasharray="0 76"/>
+      </g>
+      <path class="nianhua__red" d="M0 84C-8 76-12 70-12 62C-26 68-34 80-40 86C-44 76-56 72-68 78C-70 62-60 48-40 46C-28 44-18 48-10 54L-8 44L0 50L8 44L10 54C18 48 28 44 40 46C60 48 70 62 68 78C56 72 44 76 40 86C34 80 26 68 12 62C12 70 8 76 0 84Z"/>
+      <circle class="nianhua__yellow" cx="-165" cy="92" r="35"/><circle class="nianhua__yellow" cx="165" cy="92" r="35"/>
+      <use href="#nianhua-behind"/><use href="#nianhua-behind" transform="scale(-1 1)"/>
+      <path class="nianhua__yellow" d="M-52 612C-40 622-24 622-20 612C-18 592 18 592 20 612C24 622 40 622 52 612C50 638 34 643 0 643C-34 643-50 638-52 612Z"/>
+      <path class="nianhua__skin" d="M-66 292C-92 340-92 420-84 474H84C92 420 92 340 66 292Z"/>
+      <path class="nianhua__cloth" d="M-42 296C-30 318 30 318 42 296C54 334 84 356 86 400C90 460 50 500 0 520C-50 500-90 460-86 400C-84 356-54 334-42 296Z"/>
+      <path class="nianhua__yellow" d="M-52 288C-40 340 40 340 52 288H36C28 322-28 322-36 288ZM-22 328Q0 336 22 328L25 345Q0 368-25 345Z"/>
+      <path class="nianhua__skin" d="M0 128C52 128 80 158 82 200C98 214 96 250 74 262C56 290 28 298 0 298C-28 298-56 290-74 262C-96 250-98 214-82 200C-80 158-52 128 0 128Z"/>
+      <use href="#nianhua-before"/><use href="#nianhua-before" transform="scale(-1 1)"/>
+      <path class="nianhua__solid" d="M0 110C34 110 54 134 51 158C34 172 14 160 0 176C-14 160-34 172-51 158C-54 134-34 110 0 110Z"/>
+      <path class="nianhua__red" d="M-18 262Q-8 255 0 259Q8 255 18 262Q0 282-18 262Z" style="stroke-width:3.4px"/>
+      <path class="nianhua__cut" d="M-10 243Q-6 251 0 249Q6 251 10 243"/>
+    </g>
+    <g id="nianhua-arm">
+      <path class="nianhua__skin" d="M62 294C104 296 136 326 128 366C124 392 108 424 84 436C66 444 50 432 56 416C62 400 84 386 84 366C84 352 74 342 58 338"/>
+      <path class="nianhua__cut" d="M66 437Q64 426 73 419M80 436Q78 426 87 420"/>
+      <path class="nianhua__yellow" d="M81 374Q102 390 127 376L120 395Q98 404 73 391Z"/>
+    </g>
+    <path id="nianhua-carp" d="M-198 384C-196 344-164 322-128 344C-92 386-50 402 0 402C56 402 104 384 134 344L168 368C144 452 82 524 0 526C-84 528-160 490-190 428C-196 416-202 404-198 384Z"/>
+
+    <g id="nianhua-fish">
+      <use href="#nianhua-child"/>
+      <text class="nianhua__word" x="165" y="108">有</text><text class="nianhua__word" x="-165" y="108">余</text>
+      <path class="nianhua__yellow" d="M132 348C136 318 128 288 114 266C146 266 164 282 172 304C184 297 196 297 205 303C203 336 190 358 168 370Z"/>
+      <path class="nianhua__cut" d="M146 346C150 326 148 304 141 286M160 354C172 342 184 328 191 315"/>
+      <path class="nianhua__green" d="M-88 384Q-62 352-40 374Q-14 354 4 378Q30 358 44 380Q66 366 82 388C50 408-50 408-88 384Z"/>
+      <path class="nianhua__green" d="M-110 500C-118 540-100 562-72 572C-66 548-58 536-40 520ZM56 508C70 540 90 550 114 548C108 524 110 500 106 478Z"/>
+      <use class="nianhua__red" href="#nianhua-carp"/><use class="nianhua__scales" href="#nianhua-carp"/>
+      <path class="nianhua__yellow" d="M-152 477C-108 512-52 527 0 526C82 524 144 452 168 368C138 440 76 492 0 494C-60 496-110 490-152 477Z"/>
+      <path class="nianhua__yellow" d="M-198 384C-196 344-164 322-128 344C-100 384-112 446-152 477C-170 462-182 446-190 428C-196 416-202 404-198 384Z"/>
+      <path class="nianhua__green" d="M-128 344C-100 384-112 446-152 477C-132 446-124 400-140 341Z"/>
+      <circle class="nianhua__white" cx="-162" cy="376" r="15"/><circle class="nianhua__solid" cx="-163" cy="375" r="8"/>
+      <path class="nianhua__cut" d="M-196 404Q-178 402-168 416M-189 424Q-204 440-196 458M-178 440Q-188 458-176 472"/>
+      <use href="#nianhua-arm"/><use href="#nianhua-arm" transform="scale(-1 1)"/>
+    </g>
+  </defs>
+  <path class="nianhua__paper" d="M-264-11L-90-13L264-10L262 300L265 701L40 703L-263 700L-265 340Z"/>
+  <use class="nianhua__inks" href="#nianhua-fish"/>
+  <use class="nianhua__key" href="#nianhua-fish"/>
+</svg>
+<!-- use:end -->
+</div>
+
+<div class="leaf leaf--r">
+<svg class="nianhua nianhua--red" viewBox="-268 -16 536 722" role="img" aria-label="胖娃娃捧着大莲花">
+  <defs>
+    <g id="side">
+      <g transform="translate(173 352)">
+        <path class="nianhua__green" d="M0 34C14 28 28 34 33 48C18 56 6 50 0 34C-6 50-18 56-33 48C-28 34-14 28 0 34Z"/>
+        <path class="nianhua__yellow" d="M0-40C12-28 34-14 33 12C31 32 13 40 0 36C-13 40-31 32-33 12C-34-14-12-28 0-40Z"/>
+        <path class="nianhua__red nianhua__tint" d="M0-38C12-28 24-18 30-5Q0 10-30-5C-24-18-12-28 0-38Z"/>
+        <path class="nianhua__cut" d="M0-38C-12-10-9 14 0 34"/>
+      </g>
+      <path class="nianhua__skin" d="M62 294C112 296 150 336 142 392C136 436 90 472 40 476C18 478 10 456 28 448C60 440 92 420 98 384C98 358 82 344 58 338"/>
+      <path class="nianhua__yellow" d="M91 398Q112 416 139 407L128 427Q104 432 80 418Z"/>
+    </g>
+    <g id="lotus">
+      <use href="#nianhua-child"/>
+      <text class="nianhua__word" x="165" y="108">连</text><text class="nianhua__word" x="-165" y="108">年</text>
+      <path class="nianhua__green" d="M0 484C40 466 92 482 104 520Q92 528 84 548Q64 542 50 562Q26 552 0 572Q-26 552-50 562Q-64 542-84 548Q-92 528-104 520C-92 482-40 466 0 484Z"/>
+      <path class="nianhua__cut" d="M0 490V566M0 490L48 556M0 490L82 542M0 490L-48 556M0 490L-82 542"/>
+      <use href="#side"/><use href="#side" transform="scale(-1 1)"/>
+      <path class="nianhua__pink" d="M0 456C-60 462-108 430-118 380C-70 376-20 410 0 456C20 410 70 376 118 380C108 430 60 462 0 456Z"/>
+      <path class="nianhua__red nianhua__tint" d="M-116 382C-112 404-100 420-84 432Q-80 404-94 382ZM116 382C112 404 100 420 84 432Q80 404 94 382Z"/>
+      <path class="nianhua__pink" d="M0 456C-66 436-96 390-88 342C-44 352-8 400 0 456C8 400 44 352 88 342C96 390 66 436 0 456Z"/>
+      <path class="nianhua__red nianhua__tint" d="M-86 344C-90 366-86 390-74 408Q-54 380-64 350ZM86 344C90 366 86 390 74 408Q54 380 64 350Z"/>
+      <path class="nianhua__pink" d="M0 456C-44 420-58 372-42 328C-12 346 4 400 0 456C-4 400 12 346 42 328C58 372 44 420 0 456Z"/>
+      <path class="nianhua__red nianhua__tint" d="M-41 330C-50 350-50 370-44 388Q-24 366-24 340ZM41 330C50 350 50 370 44 388Q24 366 24 340Z"/>
+      <path class="nianhua__pink" d="M0 456C-34 412-30 356 0 318C30 356 34 412 0 456Z"/>
+      <path class="nianhua__red nianhua__tint" d="M0 320C-14 336-20 354-22 372Q0 352 22 372C20 354 14 336 0 320Z"/>
+      <path class="nianhua__cut" d="M0 446V384M-9 432Q-15 412-13 392M9 432Q15 412 13 392"/>
+      <path class="nianhua__yellow" d="M-26 450Q0 438 26 450Q18 470 0 470Q-18 470-26 450Z"/>
+    </g>
+  </defs>
+  <path class="nianhua__paper" d="M-263-12L80-10L265-13L263 360L264 700L-60 702L-265 700L-262 250Z"/>
+  <use class="nianhua__inks" href="#lotus"/>
+  <use class="nianhua__key" href="#lotus"/>
+</svg>
+</div>
+</div>
+</body>
+</html>

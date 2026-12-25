@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thistledown Seeds: a loan request on its way in and back out</title>
+<style id="scene">
+:root{--ink:#12291f;--bg:#e6eee3;--red:#b2321a;--log:#ffc64a;--auth:#ff8b6c;--zip:#8cc4ee;--wood:#1c5244}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+main{height:100vh;overflow:hidden}
+svg{display:block;width:100%;height:100%;overflow:visible;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink)}
+#defs{position:absolute;width:0;height:0}
+#m{display:none}
+text{fill:var(--ink);font-size:20px;font-weight:500}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.nm{font-size:38px;font-weight:700}
+.hd{font-size:30px;font-weight:700}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+text.no{fill:var(--red);font-weight:700}
+.lane{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lane.no{stroke:var(--red);stroke-width:6}
+.glass{fill:currentColor;mix-blend-mode:multiply}
+.rim{fill:var(--ink);opacity:.45}
+.hook{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.free{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:10 9;opacity:.6}
+.floor{fill:#c9d8c6}
+.bar{fill:var(--ink)}
+.log{color:var(--log)}.auth{color:var(--auth)}.zip{color:var(--zip)}
+
+.k,.b,.q,.a,.z,.s1,.s2,.s3{animation:good 20s ease-in-out var(--d) infinite}
+.b{animation-name:bad}
+.q{animation-name:req}
+.a{animation-name:res}
+.z{animation-name:squeeze}
+.s1{animation-name:st1}
+.s2{animation-name:st2}
+.s3{animation-name:st3}
+#m .k{animation-name:goodm}
+#m .b{animation-name:badm}
+
+@keyframes good{
+0%{transform:translate(55px,330px);opacity:0}2%{opacity:1}
+8%,10%{transform:translate(285px,330px)}
+15%,18%{transform:translate(480px,330px)}
+23%,24%{transform:translate(675px,330px)}
+34%{transform:translate(1125px,330px)}
+46%{transform:translate(1125px,560px)}
+57%,61%{transform:translate(675px,560px)}
+66%,67%{transform:translate(480px,560px)}
+72%,75%{transform:translate(285px,560px)}
+82%{opacity:1}
+84%,100%{transform:translate(55px,560px);opacity:0}}
+@keyframes bad{
+0%{transform:translate(55px,330px);opacity:0}2%{opacity:1}
+8%,10%{transform:translate(285px,330px)}
+15%,20%{transform:translate(480px,330px)}
+22%{transform:translate(512px,387px)}
+24%{transform:translate(480px,445px)}
+29%,30%{transform:translate(285px,445px)}
+38%{opacity:1}
+40%,100%{transform:translate(55px,445px);opacity:0}}
+@keyframes goodm{
+0%{transform:translate(200px,84px);opacity:0}2%{opacity:1}
+8%,10%{transform:translate(200px,155px)}
+15%,18%{transform:translate(200px,277px)}
+23%,24%{transform:translate(200px,399px)}
+34%{transform:translate(200px,650px)}
+46%{transform:translate(325px,650px)}
+57%,61%{transform:translate(325px,392px)}
+66%,67%{transform:translate(325px,270px)}
+72%,75%{transform:translate(325px,148px)}
+82%{opacity:1}
+84%,100%{transform:translate(325px,84px);opacity:0}}
+@keyframes badm{
+0%{transform:translate(200px,84px);opacity:0}2%{opacity:1}
+8%,10%{transform:translate(200px,155px)}
+15%,20%{transform:translate(200px,268px)}
+22%{transform:translate(229px,293px)}
+24%{transform:translate(258px,268px)}
+29%,30%{transform:translate(258px,152px)}
+38%{opacity:1}
+40%,100%{transform:translate(258px,84px);opacity:0}}
+@keyframes req{0%,39%{opacity:1}40%,100%{opacity:0}}
+@keyframes res{0%,39%{opacity:0}40%,100%{opacity:1}}
+@keyframes squeeze{0%,57%{transform:scale(1.25)}61%,100%{transform:scale(.8)}}
+@keyframes st1{0%,8%{opacity:0}10%,100%{opacity:1}}
+@keyframes st2{0%,15%{opacity:0}18%,100%{opacity:1}}
+@keyframes st3{0%,57%{opacity:0}61%,100%{opacity:1}}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+main{min-height:660px}
+#w{display:none}
+#m{display:block}
+#m text{font-size:15px}
+#m .nm{font-size:24px}
+#m .hd{font-size:18px}
+#m .lane{stroke-width:3}
+#m .lane.no{stroke-width:4.5}
+#m .hook{stroke-width:3}
+#m .free{stroke-width:2;stroke-dasharray:7 6}
+}
+@media (prefers-reduced-motion:reduce){
+.k,.b,.q,.a,.z,.s1,.s2,.s3{animation-play-state:paused!important}
+}
+</style>
+</head>
+<body>
+<svg id="defs" aria-hidden="true">
+<defs>
+<pattern id="dr" width="57.5" height="50" patternUnits="userSpaceOnUse" patternTransform="translate(1010 190)">
+<rect width="57.5" height="50" fill="#1c5244"/>
+<rect x="4" y="4" width="49.5" height="42" rx="2" fill="#2a6a58"/>
+<circle cx="28.7" cy="25" r="4.5" fill="#ffc64a"/>
+</pattern>
+<pattern id="dm" width="43" height="36" patternUnits="userSpaceOnUse" patternTransform="translate(28 560)">
+<rect width="43" height="36" fill="#1c5244"/>
+<rect x="3" y="3" width="37" height="30" rx="2" fill="#2a6a58"/>
+<circle cx="21.5" cy="18" r="3.4" fill="#ffc64a"/>
+</pattern>
+<g id="pane">
+<rect class="glass" y="170" width="140" height="520"/>
+<path class="rim" d="M0 170l-9 5v520l9-5z"/>
+<path class="hook" d="M70 122v52"/>
+</g>
+<g id="slab">
+<rect class="glass" width="344" height="100"/>
+<path class="rim" d="M0 100h344l-4 6H-4z"/>
+<path class="hook" d="M-13 50H4"/>
+</g>
+<g id="rq" stroke="#12291f" stroke-width="3">
+<rect x="-20" y="-24" width="40" height="48" rx="3" fill="#fff"/>
+<path d="M-20-13H20" fill="none"/>
+<path d="M0-8c7 5 7 10 0 14c-7-4-7-9 0-14z" fill="none" stroke-width="2.5"/>
+</g>
+<g id="rs" stroke="#12291f" stroke-width="3">
+<rect x="-20" y="-24" width="40" height="48" rx="3" fill="#fff"/>
+<path d="M0 8V-8C-13-8-14-17-14-18C-4-18 0-14 0-8C0-14 4-18 14-18C14-17 13-8 0-8" fill="#5fb060" stroke-width="2.5"/>
+</g>
+<g id="rx" stroke="#b2321a" stroke-width="4">
+<rect x="-20" y="-24" width="40" height="48" rx="3" fill="#fff"/>
+<path d="M-9-9L9 9M9-9L-9 9" stroke-width="5" stroke-linecap="round"/>
+</g>
+<circle id="d1" cx="-9" cy="15" r="5.5" fill="#f0a800"/>
+<circle id="d2" cx="9" cy="15" r="5.5" fill="#e4532f"/>
+<rect id="d3" x="-20" y="9" width="40" height="10" fill="#3f8fd0"/>
+</defs>
+</svg>
+
+<main>
+<svg id="w" viewBox="0 0 1280 800" role="img" aria-label="Requests to a seed library travel through hanging panes named Log, Auth and Gzip to a cabinet and back out through the same panes. One request without a token turns around inside Auth.">
+<rect class="floor" x="-3000" y="716" width="7000" height="3000"/>
+<path class="lane" d="M30 330H1000m-13-13l13 13-13 13M1010 560H32m13-13l-13 13 13 13"/>
+<path class="lane no" d="M470 330a57.5 57.5 0 0 1 0 115H34m13-13l-13 13 13 13"/>
+
+<g class="k" style="--d:-5.6s"><g class="q"><use href="#rq"/><use class="s1" href="#d1"/><use class="s2" href="#d2"/></g><g class="a"><g class="z"><use href="#rs"/><use class="s3" href="#d3"/></g></g></g>
+<g class="k" style="--d:-13.9s"><g class="q"><use href="#rq"/><use class="s1" href="#d1"/><use class="s2" href="#d2"/></g><g class="a"><g class="z"><use href="#rs"/><use class="s3" href="#d3"/></g></g></g>
+<g class="b" style="--d:-3.5s"><use href="#rx"/></g>
+
+<path class="hook" d="M260-2000V110M895-2000V110"/>
+<rect class="bar" x="205" y="103" width="750" height="14" rx="7"/>
+
+<g transform="translate(215 0) skewY(-10)"><use class="log" href="#pane"/>
+<text class="nm mid" x="70" y="228">Log</text><text class="mid" x="70" y="282">starts clock</text><text class="mid" x="70" y="638">200, 38 ms</text></g>
+<g transform="translate(410 0) skewY(-10)"><use class="auth" href="#pane"/>
+<text class="nm mid" x="70" y="228">Auth</text><text class="mid" x="70" y="282">checks token</text></g>
+<g transform="translate(605 0) skewY(-10)"><use class="zip" href="#pane"/>
+<text class="nm mid" x="70" y="228">Gzip</text><text class="mid" x="70" y="638">48 → 9 KB</text></g>
+<g transform="translate(800 0) skewY(-10)"><rect class="free" y="170" width="140" height="520"/><path class="hook" d="M70 122v20a8 8 0 1 1-8 8"/>
+<text class="mid" x="70" y="226" style="font-size:26px;font-weight:700">+ add one</text></g>
+
+<text class="mid" x="1125" y="170" style="font-size:22px;font-weight:600">Thistledown Seeds</text>
+<path class="bar" d="M1024 688h22v28h-22zM1204 688h22v28h-22z"/>
+<rect x="1010" y="190" width="230" height="500" fill="url(#dr)" stroke="#12291f" stroke-width="4"/>
+<path class="bar" d="M1008 296h14v68h-14zM1008 526h14v68h-14z"/>
+<rect x="1024" y="388" width="202" height="104" rx="3" fill="#fff" stroke="#12291f" stroke-width="3"/>
+<text class="mid" x="1125" y="434" style="font-size:29px;font-weight:700">LoanServlet</text>
+<text class="mid" x="1125" y="468">only lends seeds</text>
+
+<text class="hd" x="30" y="256">In</text>
+<text class="mono" x="30" y="288">GET /loans/412</text>
+<text class="no" x="30" y="496" style="font-size:24px">401, no token</text>
+<text class="hd" x="30" y="620">Back out</text>
+<text class="mono" x="30" y="650">200, 9 KB</text>
+</svg>
+
+<svg id="m" viewBox="0 0 390 800" role="img" aria-label="Requests to a seed library go down through sheets named Log, Auth and Gzip to a cabinet and back up through the same sheets. One request without a token turns around inside Auth.">
+<rect class="floor" x="-2000" y="776" width="5000" height="2000"/>
+<path class="lane" d="M200 60V550m-8-9l8 9 8-9M325 560V60m-8 9l8-9 8 9"/>
+<path class="lane no" d="M200 264a29 29 0 0 0 58 0V61m-8 9l8-9 8 9"/>
+
+<g class="k" style="--d:-5.6s"><g transform="scale(.75)"><g class="q"><use href="#rq"/><use class="s1" href="#d1"/><use class="s2" href="#d2"/></g><g class="a"><g class="z"><use href="#rs"/><use class="s3" href="#d3"/></g></g></g></g>
+<g class="k" style="--d:-13.9s"><g transform="scale(.75)"><g class="q"><use href="#rq"/><use class="s1" href="#d1"/><use class="s2" href="#d2"/></g><g class="a"><g class="z"><use href="#rs"/><use class="s3" href="#d3"/></g></g></g></g>
+<g class="b" style="--d:-3.5s"><g transform="scale(.75)"><use href="#rx"/></g></g>
+
+<rect class="bar" x="9" y="100" width="8" height="436" rx="4"/>
+<g transform="translate(28 114) skewY(-3)"><use class="log" href="#slab"/>
+<text class="nm" x="14" y="29">Log</text><text x="14" y="63">↓ starts clock</text><text x="14" y="90">↑ 200, 38 ms</text></g>
+<g transform="translate(28 236) skewY(-3)"><use class="auth" href="#slab"/>
+<text class="nm" x="14" y="42">Auth</text><text x="14" y="76">↓ checks token</text></g>
+<g transform="translate(28 358) skewY(-3)"><use class="zip" href="#slab"/>
+<text class="nm" x="14" y="42">Gzip</text><text x="14" y="76">↑ 48 → 9 KB</text></g>
+<g transform="translate(28 482) skewY(-3)"><rect class="free" width="344" height="52"/><path class="hook" d="M-13 26H-3"/>
+<text class="hd" x="14" y="33">+ add one</text></g>
+
+<rect x="28" y="560" width="344" height="216" fill="url(#dm)" stroke="#12291f" stroke-width="3"/>
+<path class="bar" d="M176 558h48v10h-48zM301 558h48v10h-48z"/>
+<rect x="92" y="626" width="216" height="80" rx="3" fill="#fff" stroke="#12291f" stroke-width="2"/>
+<text class="nm mid" x="200" y="662">LoanServlet</text>
+<text class="mid" x="200" y="688">only lends seeds</text>
+
+<text class="hd end" x="212" y="25">In</text>
+<text class="mono end" x="212" y="47">GET /loans/412</text>
+<text class="hd mid" x="292" y="25">Back out</text>
+<text class="mono mid no" x="258" y="47">401</text>
+<text class="mono mid" x="325" y="47">200</text>
+</svg>
+</main>
+</body>
+</html>

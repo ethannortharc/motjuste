@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hushfold, 23:48</title>
+<style id="core">
+.dark-mode-oled{
+  --bg:#000;          /* unlit pixels: keep this pure black */
+  --tint-1:#0f0f13;   /* resting card, one faint step up */
+  --tint-2:#1a1a20;   /* active card and ring track */
+  --tint-3:#30303a;   /* switch track */
+  --text:#fff;        /* main copy */
+  --muted:#a3a3b0;    /* second line, still 8:1 on black */
+  --action:#c8ff3e;   /* the one thing to press */
+  --accent:#ae9bff;   /* progress and "on" */
+  --size:16px;        /* scales the whole screen */
+  --radius:2em;       /* outer corner */
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;place-content:center;
+  gap:2.2em 3.6em;padding:1.5em;border-radius:var(--radius);
+  background:var(--bg);color:var(--text);color-scheme:dark;
+  font:400 var(--size)/1.35 ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+}
+.dark-mode-oled *{box-sizing:border-box;margin:0}
+.dark-mode-oled small{display:block;font-size:.85em;color:var(--muted)}
+.dark-mode-oled input{appearance:none;-webkit-appearance:none;font:inherit;flex:none;cursor:pointer}
+.dark-mode-oled input::before{content:"";display:block}
+.dark-mode-oled :focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+.dark-mode-oled__ring{position:relative;flex:none;width:16em;height:16em;display:grid;place-content:center;text-align:center}
+.dark-mode-oled__ring svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:var(--tint-2);stroke-width:5}
+.dark-mode-oled__ring circle + circle{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:var(--value,50) 100}
+.dark-mode-oled__ring b{font-size:5.8em;font-weight:300;line-height:1;letter-spacing:-.04em}
+.dark-mode-oled__ring small{font-size:1em}
+
+.dark-mode-oled__panel{flex:1 1 min(100%,20em);max-width:34em;display:grid;gap:1.6em}
+.dark-mode-oled__title{font-size:2.7em;font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.dark-mode-oled__controls{display:flex;align-items:center;gap:1.1em}
+.dark-mode-oled__play{width:4.4em;height:4.4em;border-radius:50%;display:grid;place-content:center;background:var(--action)}
+.dark-mode-oled__play::before{width:1.4em;height:1.6em;margin-left:.3em;background:var(--bg);clip-path:polygon(0 0,100% 50%,0 100%)}
+.dark-mode-oled__play:checked::before{margin:0;clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,67% 0,100% 0,100% 100%,67% 100%,67% 0)}
+
+.dark-mode-oled__cards{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.dark-mode-oled__card{display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.8em .9em;border-radius:1.1em;background:var(--tint-1);color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.dark-mode-oled__card:has(:checked){background:var(--tint-2);color:var(--text)}
+.dark-mode-oled__card input{width:2.1em;height:1.25em;padding:.2em;border-radius:1em;background:var(--tint-3)}
+.dark-mode-oled__card input::before{width:.85em;height:.85em;border-radius:50%;background:var(--muted);transition:transform .2s}
+.dark-mode-oled__card input:checked::before{background:var(--accent);transform:translateX(.85em)}
+
+@media (prefers-reduced-motion:no-preference){
+  .dark-mode-oled:has(.dark-mode-oled__play:checked) circle + circle{animation:dark-mode-oled-breathe 4s ease-in-out infinite alternate}
+}
+@keyframes dark-mode-oled-breathe{to{stroke-opacity:.5}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:10px;overflow-x:hidden;
+  background:
+    repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 1px 4px),
+    repeating-linear-gradient(90deg,#00000012 0 1px,#0000 1px 4px),
+    linear-gradient(155deg,#3b3c41,#2a2b2f 55%,#212226)}
+.phone{position:relative;display:grid;width:min(390px,100%);min-height:min(780px,calc(100dvh - 20px));padding:11px;border-radius:52px;
+  background:#000;border:2px solid #5c5d63;border-color:#77787e #55565c #3d3e43 #66676d;
+  box-shadow:0 2px 3px #0008,0 18px 30px -8px #0009,0 50px 70px -20px #0009}
+.phone .dark-mode-oled{--radius:40px}
+.camera{position:absolute;z-index:1;top:19px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#090a10;border:2px solid #17181d}
+.keys,.cable{display:none}
+@media (min-width:1100px){
+  .phone{--w:min(1140px,calc(100vw - 100px));width:var(--w);min-height:600px;padding:13px;border-radius:70px}
+  .phone .dark-mode-oled{--size:20px;--radius:56px;padding:2em}
+  .camera{top:50%;left:25px;margin:-7px 0 0;width:15px;height:15px}
+  .keys{display:block;position:absolute;top:-6px;left:190px;width:74px;height:4px;border-radius:3px 3px 0 0;background:#6b6c72;box-shadow:90px 0 #6b6c72,230px 0 #6b6c72}
+  /* runs from the phone's edge exactly to the window's edge */
+  .cable{display:block;position:absolute;top:50%;left:calc(100% + 2px);width:calc((100vw - var(--w)) / 2);height:12px;margin-top:-6px;
+    background:linear-gradient(#5a5b61,#404146 45%,#2b2c30);box-shadow:0 10px 10px -2px #0007}
+  .cable::before{content:"";position:absolute;left:0;top:-6px;width:34px;height:24px;border-radius:0 7px 7px 0;background:linear-gradient(#6a6b71,#4a4b50 45%,#323338)}
+}
+</style>
+</head>
+<body>
+<main class="phone">
+<i class="keys"></i><i class="cable"></i><i class="camera"></i>
+<!-- use:start -->
+<section class="dark-mode-oled">
+  <div class="dark-mode-oled__ring" style="--value:63">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="57"/>
+      <circle cx="60" cy="60" r="57" pathLength="100"/>
+    </svg>
+    <b>38</b><small>min left</small>
+  </div>
+  <div class="dark-mode-oled__panel">
+    <div>
+      <h1 class="dark-mode-oled__title">Rain on Tin</h1>
+      <small>A slow storm, one valley over</small>
+    </div>
+    <div class="dark-mode-oled__controls">
+      <input class="dark-mode-oled__play" type="checkbox" aria-label="Play">
+      <p>Fades out at 00:26<small>Alarm set for 06:45</small></p>
+    </div>
+    <div class="dark-mode-oled__cards" role="group" aria-label="Sounds in this mix">
+      <label class="dark-mode-oled__card"><span>Rain<small>Steady</small></span><input type="checkbox" checked></label>
+      <label class="dark-mode-oled__card"><span>Thunder<small>Far off</small></span><input type="checkbox" checked></label>
+      <label class="dark-mode-oled__card"><span>Stove<small>Low crackle</small></span><input type="checkbox"></label>
+      <label class="dark-mode-oled__card"><span>Owls<small>Rarely</small></span><input type="checkbox"></label>
+    </div>
+  </div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

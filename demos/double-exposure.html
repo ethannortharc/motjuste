@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What the Forest Keeps</title>
+<style id="core">
+.double-exposure {
+  --paper: #eef2ef;        /* light ground both images dissolve into */
+  --subject: #17313a;      /* dark tone of the silhouette */
+  --second: #06211f;       /* darkest tone of the inner image */
+  --sky: #5f8a90;          /* mid tone: sky, hills, water shade */
+  --mist: #e6efe9;         /* lightest tone of the inner image */
+  --spill: #42716f;        /* inner image where it leaves the silhouette */
+  --spill-opacity: .85;    /* how strongly it carries on outside */
+  --blend: screen;         /* how the inner image exposes onto the subject */
+  display: block;
+  width: 100%;
+  height: auto;
+  background: radial-gradient(circle at 52% 42%, #fafcfa, var(--paper) 70%);
+}
+/* the inner image again, outside the outline, faded by its mask */
+.double-exposure__spill {
+  fill: var(--spill);
+  opacity: var(--spill-opacity);
+  mix-blend-mode: multiply;
+}
+.double-exposure__wash { fill: var(--sky); opacity: .2; }
+/* the silhouette: its soft mask holds everything within */
+.double-exposure__subject { isolation: isolate; }
+.double-exposure__tone { fill: var(--subject); }
+.double-exposure__fur { fill: none; stroke: var(--mist); stroke-width: 1.6; opacity: .26; }
+/* the second exposure: light parts show, dark parts sink into the subject */
+.double-exposure__second { fill: var(--second); mix-blend-mode: var(--blend); }
+.double-exposure__hills { fill: var(--sky); opacity: .8; }
+.double-exposure__light { fill: var(--mist); }
+.double-exposure__far { opacity: .5; }
+/* a little of the first image kept on top */
+.double-exposure__glow { fill: var(--mist); opacity: .3; }
+.double-exposure__detail { fill: #071318; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  color: #24434a;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.board h1 {
+  position: absolute;
+  left: 72px;
+  top: 62px;
+  margin: 0;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.015em;
+}
+.board p {
+  position: absolute;
+  right: 72px;
+  bottom: 40px;
+  margin: 0;
+  font-size: 17px;
+  font-style: italic;
+  color: #4a686c;
+}
+</style>
+</head>
+<body>
+<main class="board">
+<!-- use:start -->
+<svg class="double-exposure" viewBox="0 0 1280 800" role="img" aria-label="A bear in profile with a pine valley, a river and birds inside it">
+  <defs>
+    <filter id="de-rough" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation=".6"/>
+    </filter>
+    <filter id="de-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+
+    <radialGradient id="de-thin" gradientUnits="userSpaceOnUse" cx="560" cy="220" r="300"><stop stop-color="#d4d4d4"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    <linearGradient id="de-toward-head" gradientUnits="userSpaceOnUse" x1="800" y1="430" x2="950" y2="390"><stop stop-color="#fff"/><stop offset="1" stop-color="#1c1c1c"/></linearGradient>
+    <radialGradient id="de-out" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(560 280) scale(430 300)"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <linearGradient id="de-sky" x2="0" y2="1"><stop offset=".25" style="stop-color:var(--sky)"/><stop offset=".85" style="stop-color:var(--mist)"/></linearGradient>
+    <linearGradient id="de-ground" x2="0" y2="1"><stop style="stop-color:var(--sky)"/><stop offset=".5" style="stop-color:var(--second)"/></linearGradient>
+    <linearGradient id="de-mist" x2="0" y2="1"><stop style="stop-color:var(--mist);stop-opacity:0"/><stop offset=".65" style="stop-color:var(--mist);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--mist);stop-opacity:0"/></linearGradient>
+    <radialGradient id="de-shade"><stop style="stop-color:var(--subject);stop-opacity:.42"/><stop offset="1" style="stop-color:var(--subject);stop-opacity:0"/></radialGradient>
+
+    <path id="de-pine" d="M0 0L2 14 8 26 3 25 6 38 15 52 6 50 9 64 22 82 9 78 13 94 29 114 12 110 17 128 36 150 15 146 20 164 42 190 17 184 24 204 48 230 20 225 26 244 52 270 22 266 5 270 5 300-5 300-5 268-24 272-55 278-26 250-20 232-45 240-24 212-16 192-40 198-20 172-13 152-34 160-16 134-10 116-27 122-12 98-8 82-20 88-9 66-5 52-13 57-6 40-2 27-7 31-2 14Z"/>
+    <path id="de-bird" d="M-15-5Q-6-10 0 0 6-10 15-5 6-5 0 4-6-5-15-5Z"/>
+    <pattern id="de-row" width="90" height="90" patternUnits="userSpaceOnUse">
+      <use href="#de-pine" transform="translate(16 24)scale(.22)"/><use href="#de-pine" transform="translate(42 6)scale(.28)"/><use href="#de-pine" transform="translate(71 31)scale(.2)"/>
+    </pattern>
+    <pattern id="de-fur" width="46" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path class="double-exposure__fur" style="opacity:1" d="M18 4q-8 2-13 9M40 2q-8 3-12 10M28 19q-8 2-13 10M45 21q-7 2-10 8"/>
+    </pattern>
+
+    <!-- trees and birds: used once inside the outline, once outside -->
+    <g id="de-wild" filter="url(#de-rough)">
+      <g opacity=".5">
+        <use href="#de-pine" transform="translate(232 252)scale(1.05)"/>
+        <use href="#de-pine" transform="translate(362 212)scale(1.1)"/>
+        <use href="#de-pine" transform="translate(438 236)"/>
+        <use href="#de-pine" transform="translate(530 246)scale(.9)"/>
+        <use href="#de-pine" transform="translate(742 172)scale(1.15)"/>
+        <use href="#de-pine" transform="translate(810 140)scale(1.2)"/>
+      </g>
+      <use href="#de-pine" transform="translate(312 190)scale(1.4)"/>
+      <use href="#de-pine" transform="translate(403 122)scale(-1.65 1.65)"/>
+      <use href="#de-pine" transform="translate(480 190)scale(1.2)"/>
+      <use href="#de-pine" transform="translate(712 194)scale(-1.02 1.02)"/>
+      <use href="#de-pine" transform="translate(772 58)scale(1.7)"/>
+      <use href="#de-pine" transform="translate(840 172)scale(-1.35 1.35)"/>
+      <use href="#de-bird" transform="translate(598 334)scale(.7)"/>
+      <use href="#de-bird" transform="translate(566 304)scale(.85)"/>
+      <use href="#de-bird" transform="translate(634 212)rotate(-8)scale(1.1)"/>
+      <use href="#de-bird" transform="translate(586 172)rotate(6)scale(1.4)"/>
+      <use href="#de-bird" transform="translate(662 146)scale(.95)"/>
+      <use href="#de-bird" transform="translate(616 104)rotate(-10)scale(1.25)"/>
+      <use href="#de-bird" transform="translate(546 92)scale(.9)"/>
+    </g>
+
+    <mask id="de-bear" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800">
+      <path filter="url(#de-rough)" fill="url(#de-thin)" stroke="url(#de-thin)" stroke-width="9" stroke-dasharray="2 3 4 2 3 5" d="M264 420C260 350 300 292 380 274 450 260 520 278 590 274 650 270 680 232 750 226 800 222 832 240 862 254 860 226 878 206 902 212 922 218 928 240 920 258 944 266 964 284 978 308 990 326 1022 330 1052 343 1070 350 1077 366 1070 379 1066 388 1059 390 1053 393 1047 406 1030 413 1010 415 980 420 960 432 940 447 918 466 908 490 902 520 894 560 898 604 904 640 906 660 922 668 940 677 953 684 953 702 940 702L816 702C804 692 808 670 806 650 804 620 798 596 786 572 778 600 764 626 752 648 748 664 762 670 774 680 782 690 780 702 770 702L662 702C652 692 656 672 662 654 674 620 676 590 668 556 620 572 570 570 530 556 534 590 528 620 530 644 534 662 552 668 566 678 576 688 574 702 562 702L446 702C434 692 438 668 440 648 440 620 430 600 412 580 396 604 372 622 356 644 350 660 362 670 374 680 382 690 380 702 368 702L262 702C250 692 256 670 260 650 268 616 282 590 276 546 268 506 262 466 264 420Z"/>
+    </mask>
+    <mask id="de-inner" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800"><path fill="url(#de-toward-head)" d="M0 0H1280V800H0Z"/></mask>
+    <mask id="de-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800"><path fill="url(#de-out)" d="M0 0H1280V800H0Z"/></mask>
+  </defs>
+
+  <ellipse cx="620" cy="704" rx="470" ry="24" fill="url(#de-shade)"/>
+
+  <g class="double-exposure__spill" mask="url(#de-fade)">
+    <path class="double-exposure__wash" d="M0 0H1280V800H0Z"/>
+    <use href="#de-wild"/>
+  </g>
+
+  <g class="double-exposure__subject" mask="url(#de-bear)">
+    <path class="double-exposure__tone" d="M0 0H1280V800H0Z"/>
+    <path class="double-exposure__fur" style="stroke:none;fill:url(#de-fur)" filter="url(#de-rough)" d="M240 190H1100V720H240Z"/>
+    <g class="double-exposure__second" mask="url(#de-inner)">
+      <path fill="url(#de-sky)" d="M200 200H1100V490H200Z"/>
+      <path class="double-exposure__hills" d="M200 440L300 380 360 410 470 330 540 388 582 346 640 300 700 352 760 318 860 400 1100 350V500H200Z"/>
+      <path class="double-exposure__light" opacity=".8" d="M640 300L594 337 616 332 626 348 642 328 662 342 684 338Z"/>
+      <rect class="double-exposure__far" width="860" height="90" fill="url(#de-row)" transform="translate(240 402)"/>
+      <path fill="url(#de-mist)" d="M200 370H1100V500H200Z"/>
+      <path fill="url(#de-ground)" d="M200 476C340 466 480 492 610 484 740 476 900 484 1100 470V730H200Z"/>
+      <path class="double-exposure__light" d="M604 486C650 492 690 500 668 514 640 530 560 532 566 556 572 584 664 586 684 618 696 650 682 680 676 720L726 720C738 680 744 640 728 606 700 572 640 566 640 550 642 536 730 524 722 504 716 490 650 486 612 484Z"/>
+      <use href="#de-wild"/>
+    </g>
+    <g class="double-exposure__glow" filter="url(#de-soft)">
+      <ellipse cx="1010" cy="370" rx="40" ry="20"/><ellipse cx="944" cy="312" rx="26" ry="15"/><ellipse cx="895" cy="240" rx="12" ry="14"/><ellipse cx="926" cy="392" rx="26" ry="34" opacity=".6"/>
+    </g>
+    <g class="double-exposure__detail">
+      <ellipse cx="961" cy="331" rx="6.5" ry="5.5"/><ellipse cx="1064" cy="361" rx="15" ry="13"/>
+      <path d="M1056 390Q1026 401 988 398 1026 406 1056 393Z"/>
+      <circle class="double-exposure__light" cx="963" cy="329" r="1.8"/>
+    </g>
+  </g>
+</svg>
+<!-- use:end -->
+<h1>What the<br>forest keeps</h1>
+<p>Plate 7, first snowmelt</p>
+</main>
+</body>
+</html>

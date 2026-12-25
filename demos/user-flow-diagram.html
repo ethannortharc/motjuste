@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nightshelf: borrow a telescope</title>
+<style id="core">
+.user-flow-diagram{
+  --ufd-ink:#1f2660;       /* lines, text, goal */
+  --ufd-paper:#fff;        /* screen fill */
+  --ufd-tint:#dcd4f6;      /* screen title bars */
+  --ufd-choice:#ff7d66;    /* decision diamond */
+  --ufd-stroke:2.5px;      /* line weight */
+  --ufd-width:1240px;      /* widest the diagram may grow */
+  container-type:inline-size;max-width:var(--ufd-width);margin-inline:auto;
+  color:var(--ufd-ink);font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-weight:600;line-height:1.2}
+/* narrow: runs top to bottom, the branch sits to the right */
+.user-flow-diagram__steps{
+  --size:min(38cqi,140px);--tall:calc(var(--size)*.84);--bar:28px;--pill:40px;
+  --across:min(24cqi,90px);--down:28px;
+  --t:calc(var(--ufd-stroke)/2);--edge:calc(100% + var(--ufd-stroke));--neck:calc(100% - 12px);
+  --arrow-down:polygon(calc(50% - var(--t)) 0,calc(50% + var(--t)) 0,calc(50% + var(--t)) var(--neck),100% var(--neck),50% 100%,0 var(--neck),calc(50% - var(--t)) var(--neck));
+  --arrow-right:polygon(0 calc(50% - var(--t)),var(--neck) calc(50% - var(--t)),var(--neck) 0,100% 50%,var(--neck) 100%,var(--neck) calc(50% + var(--t)),0 calc(50% + var(--t)));
+  display:grid;grid-template-columns:repeat(2,var(--size));gap:var(--down) var(--across);
+  justify-content:center;align-items:center;margin:0;padding:0;list-style:none;font-size:14px}
+.user-flow-diagram__step{position:relative;box-sizing:border-box;grid-column:1;display:grid;place-items:center;text-align:center;border:var(--ufd-stroke) solid transparent}
+/* every step draws the arrow that leads into it */
+.user-flow-diagram__step::before{content:"";position:absolute;background:var(--ufd-ink);inset:auto auto var(--edge) calc(50% - 7px);width:14px;height:var(--down);clip-path:var(--arrow-down)}
+.user-flow-diagram__step--start,.user-flow-diagram__step--goal{height:var(--pill);border-color:var(--ufd-ink);border-radius:99px;background:var(--ufd-paper)}
+.user-flow-diagram__step--start::before{content:none}
+.user-flow-diagram__step--goal{color:var(--ufd-paper);background:var(--ufd-ink);box-shadow:inset 0 0 0 2px var(--ufd-ink),inset 0 0 0 4px var(--ufd-paper)}
+.user-flow-diagram__step--screen{height:var(--tall);grid-template-rows:var(--bar) minmax(0,1fr);place-items:stretch;border-color:var(--ufd-ink);border-radius:12px;background:var(--ufd-paper)}
+.user-flow-diagram__title{display:grid;place-content:center;font-weight:600;background:var(--ufd-tint);border-bottom:var(--ufd-stroke) solid;border-radius:9px 9px 0 0}
+.user-flow-diagram__step svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.user-flow-diagram__step--choice{height:var(--size);padding-inline:17%;isolation:isolate;font-size:1.1em;font-weight:700}
+.user-flow-diagram__step--choice::after{content:"";position:absolute;z-index:-1;inset:0;margin:auto;box-sizing:border-box;width:calc(var(--size)*.72);height:calc(var(--size)*.72);rotate:45deg;background:var(--ufd-choice);border:var(--ufd-stroke) solid var(--ufd-ink);border-radius:6px}
+.user-flow-diagram__label{position:absolute;inset:auto auto var(--edge) calc(50% + 14px);line-height:var(--down);font-size:1.15em;font-weight:700}
+/* the branch: --at is the position of the decision it leaves */
+.user-flow-diagram__step--branch{grid-area:var(--at,4)/2}
+.user-flow-diagram__step--branch::before{inset:auto var(--edge) calc(50% - 7px) auto;width:var(--across);height:14px;clip-path:var(--arrow-right)}
+.user-flow-diagram__step--branch .user-flow-diagram__label{inset:auto var(--edge) calc(50% + 10px) auto;width:var(--across);line-height:1.2}
+.user-flow-diagram__loop{position:absolute;box-sizing:border-box;inset:auto calc(50% - var(--t)) var(--edge) auto;width:calc(var(--across) + var(--size)/2 - 12px);height:calc(var(--size)/2 + var(--down));padding:9px 10px;border:dashed var(--ufd-ink);border-width:var(--ufd-stroke) var(--ufd-stroke) 0 0;border-radius:0 16px 0 0;font-size:.95em}
+.user-flow-diagram__loop::after{content:"";position:absolute;background:var(--ufd-ink);right:100%;top:calc(-7px - var(--t));width:12px;height:14px;clip-path:polygon(100% 0,100% 100%,0 50%)}
+/* wide: runs left to right, the branch drops below */
+@container (min-width:900px){
+  .user-flow-diagram__steps{--size:13.3cqi;--tall:calc(var(--size)*1.55);--bar:38px;--pill:72px;--across:5.4cqi;--down:72px;--drop:calc(var(--down) + (var(--tall) - var(--size))/2);
+    grid-template-columns:9.7cqi repeat(4,var(--size)) 9.7cqi;font-size:clamp(13px,1.35cqi,16px)}
+  .user-flow-diagram__step{grid-area:1/auto}
+  .user-flow-diagram__step::before{inset:auto var(--edge) calc(50% - 7px) auto;width:var(--across);height:14px;clip-path:var(--arrow-right)}
+  .user-flow-diagram__label{inset:auto var(--edge) calc(50% + 10px) auto;width:var(--across);line-height:1.2}
+  .user-flow-diagram__step--branch{grid-area:2/var(--at,4)}
+  .user-flow-diagram__step--branch::before{inset:auto auto var(--edge) calc(50% - 7px);width:14px;height:var(--drop);clip-path:var(--arrow-down)}
+  .user-flow-diagram__step--branch .user-flow-diagram__label{inset:auto auto var(--edge) calc(50% + 14px);width:auto;line-height:var(--drop)}
+  .user-flow-diagram__loop{inset:auto var(--edge) calc(50% - var(--t)) auto;width:calc(var(--across) + var(--size)/2 + var(--t));height:calc(var(--tall)/2 + var(--down) - 12px);display:grid;align-content:end;border-width:0 0 var(--ufd-stroke) var(--ufd-stroke);border-radius:0 0 0 16px}
+  .user-flow-diagram__loop::after{inset:auto auto 100% calc(-7px - var(--t));width:14px;height:12px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#ebe6fa;color:#1f2660;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.scene{box-sizing:border-box;min-height:100vh;max-width:390px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;row-gap:18px}
+.scene h1{margin:0;font-size:27px;line-height:1.08;font-weight:700;letter-spacing:-.02em;text-align:center}
+.scene .user-flow-diagram{grid-area:2/1;width:100%}
+.scene p{grid-area:2/1;place-self:end;width:47%;margin:0;font-size:14px;line-height:1.45;font-weight:500}
+@media (min-width:1000px){
+  .scene{max-width:1320px;padding:40px}
+  .scene .user-flow-diagram,.scene h1,.scene p{grid-area:1/1}
+  .scene h1{place-self:end start;width:34%;font-size:clamp(42px,4.6vw,60px);line-height:1;letter-spacing:-.035em;text-align:left}
+  .scene p{width:28.4%;font-size:16px;line-height:1.5}
+}
+</style>
+</head>
+<body>
+<main class="scene">
+<h1>Borrow a telescope</h1>
+<!-- use:start -->
+<div class="user-flow-diagram">
+  <ol class="user-flow-diagram__steps">
+    <li class="user-flow-diagram__step user-flow-diagram__step--start">Open app</li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--screen">
+      <b class="user-flow-diagram__title">Browse scopes</b>
+      <svg viewBox="0 0 156 206" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <rect x="12" y="11" width="132" height="23" rx="11.5"/><circle cx="26" cy="21.500" r="4"/><path d="m29 25 3 3"/>
+        <g id="ufd-row"><rect x="12" y="46" width="36" height="36" rx="6" fill="currentColor" fill-opacity=".12"/><circle cx="30" cy="64" r="9"/><path d="M60 56h80M60 72h48" stroke-width="5" opacity=".3"/></g>
+        <use href="#ufd-row" y="52"/><use href="#ufd-row" y="104"/>
+      </svg>
+    </li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--screen">
+      <b class="user-flow-diagram__title">Scope details</b>
+      <svg viewBox="0 0 156 206" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <rect x="12" y="12" width="132" height="76" rx="8" fill="currentColor" fill-opacity=".12" stroke="none"/>
+        <path d="M76 50 62 80M78 50v30M80 50l14 30M34 24v8M30 28h8M124 62v6M121 65h6"/>
+        <g transform="rotate(-24 78 44)" fill="#fff"><path d="M46 40h-9v8h9"/><rect x="46" y="36" width="46" height="16" rx="2"/><rect x="92" y="32" width="17" height="24" rx="3"/></g>
+        <path d="M15 108h110M15 124h126M15 140h72" stroke-width="5" opacity=".3"/>
+        <rect x="12" y="162" width="132" height="28" rx="8" fill="currentColor"/>
+      </svg>
+    </li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--choice">Is it available?</li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--screen user-flow-diagram__step--branch" style="--at:4">
+      <span class="user-flow-diagram__label">No</span>
+      <b class="user-flow-diagram__title">Join waitlist</b>
+      <svg viewBox="0 0 156 206" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <circle cx="78" cy="49" r="37" fill="currentColor" fill-opacity=".12" stroke="none"/>
+        <path d="M58 62c7-6 5-14 6-22a14 14 0 0 1 28 0c1 8-1 16 6 22z" fill="#fff"/><path d="M72 68a6 6 0 0 0 12 0M78 26v-5"/>
+        <path d="M27 110h102M45 126h66" stroke-width="5" opacity=".3"/>
+        <rect x="12" y="162" width="132" height="28" rx="8"/><path d="M58 176h40" stroke-width="5"/>
+      </svg>
+      <span class="user-flow-diagram__loop">Back on the shelf</span>
+    </li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--screen">
+      <span class="user-flow-diagram__label">Yes</span>
+      <b class="user-flow-diagram__title">Choose pickup</b>
+      <svg viewBox="0 0 156 206" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <path d="M15 24h126M15 50h126M15 76h126" stroke-width="18" stroke-dasharray="18 9" stroke-linecap="butt" opacity=".2"/>
+        <rect x="96" y="41" width="18" height="18" rx="3" fill="currentColor"/>
+        <rect x="12" y="106" width="60" height="32" rx="8"/><rect x="84" y="106" width="60" height="32" rx="8" fill="currentColor" fill-opacity=".2"/>
+        <path d="M28 122h28M100 122h28" stroke-width="5"/>
+        <rect x="12" y="162" width="132" height="28" rx="8" fill="currentColor"/>
+      </svg>
+    </li>
+    <li class="user-flow-diagram__step user-flow-diagram__step--goal">Pickup booked</li>
+  </ol>
+</div>
+<!-- use:end -->
+<p>Nightshelf lends seven scopes from the Quarry Lane library. Bring your card and keep one for a week.</p>
+</main>
+</body>
+</html>

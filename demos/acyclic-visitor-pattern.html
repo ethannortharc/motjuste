@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bramblewick Nursery: the Tuesday round</title>
+<style id="scene">
+:root{--wall:#f3cfd0;--plum:#3b1530;--n:88px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--plum);font-family:Seravek,"Gill Sans Nova","Gill Sans",Ubuntu,Calibri,sans-serif}
+main{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px;height:100vh;min-height:660px;overflow:hidden}
+h2{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+p{font-size:18px;line-height:1.4}
+.w{--c:#2a62f0;--t:#fff;--d:-3s}
+.p{--c:#f4b81c;--t:#2a0d22;--d:-15s}
+.r{--c:#f0683c;--t:#2a0d22;--d:-9s}
+
+.stage{display:flex;flex-direction:column;min-width:0;min-height:0;padding:34px 48px 36px;overflow:hidden}
+.plants,.plank,.comb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plants{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);margin-top:10px}
+.plants>div{display:flex;flex-direction:column;min-height:0;min-width:0}
+.plants svg{display:block;flex:1 1 0;min-height:0;width:100%}
+.tags{display:grid;height:42px;justify-items:center;align-items:center}
+.t{grid-area:1/1;background:var(--c);color:var(--t);font-size:23px;line-height:1;padding:8px 14px;border-radius:4px;white-space:nowrap;opacity:0;animation:tag 18s var(--d) infinite ease-out}
+.t.w{opacity:1}
+.dm{animation:dim 18s var(--d) infinite linear}
+.dm.w{opacity:.35}
+
+.plank{background:var(--plum);height:120px;border-radius:5px 5px 0 0}
+.plank div{position:relative;text-align:center;color:#ffe6e2;font:600 17px/20px ui-monospace,Menlo,Consolas,monospace;padding-top:10px}
+.plank div::after{content:"\2193";display:block;line-height:22px}
+.plank svg{position:absolute;left:50%;bottom:-1px;width:var(--n);height:calc(var(--n)*2/3);margin-left:calc(var(--n)/-2);fill:var(--wall)}
+
+.dock{position:relative;height:118px;margin-top:3px}
+.comb{position:absolute;left:0;right:0;top:0;height:58px;background:var(--c);color:var(--t);border-radius:0 0 8px 8px;opacity:0;animation:dock 18s var(--d) infinite ease-in-out}
+.comb.w{opacity:1}
+.comb div{position:relative;text-align:center;font:600 17px/54px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.comb em{font:italic 19px/54px Seravek,"Gill Sans Nova","Gill Sans",Ubuntu,Calibri,sans-serif}
+.comb svg{--w:calc(var(--n) - 12px);position:absolute;left:50%;bottom:calc(100% - 1px);width:var(--w);height:calc(var(--w)*2/3);margin-left:calc(var(--w)/-2);fill:var(--c);color:var(--t)}
+.comb strong{position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);background:var(--c);font-size:34px;line-height:1;padding:6px 38px 18px;border-radius:0 0 26px 26px;white-space:nowrap}
+
+.rack{background:var(--plum);color:#ffe6e2;padding:34px 32px;display:flex;flex-direction:column}
+ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:26px;font-weight:700;line-height:1.1}
+li svg{display:block;width:100%;fill:var(--c);stroke:var(--c);stroke-width:3;stroke-linejoin:round;animation:off 18s var(--d) infinite linear}
+li.w svg{fill-opacity:0}
+li b{background:#fff3ea;color:var(--plum);font-size:17px;padding:5px 10px;transform:rotate(-4deg);white-space:nowrap}
+
+@keyframes dock{0%{opacity:0;transform:translateY(52px)}2%{opacity:1}6%,29%{opacity:1;transform:none}32.5%,100%{opacity:0;transform:translateY(52px)}}
+@keyframes tag{0%,6%{opacity:0;transform:translateY(22px)}9%,28.5%{opacity:1;transform:none}31%,100%{opacity:0;transform:none}}
+@keyframes dim{0%,4%{opacity:1}8%,29%{opacity:.35}32%,100%{opacity:1}}
+@keyframes off{0%{fill-opacity:1}4%,30%{fill-opacity:0}33%,100%{fill-opacity:1}}
+
+@media (max-width:800px){
+:root{--n:60px}
+main{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+h2{font-size:22px}p{font-size:15px}
+.stage{padding:18px 14px 16px}
+.tags{height:32px}.t{font-size:15px;padding:6px 9px}
+.plank{height:88px}
+.plank div{font-size:12px;line-height:16px;padding-top:8px}
+.plank div::after{line-height:18px}
+.dock{height:86px}.comb{height:42px}
+.comb div{font-size:12px;line-height:40px}.comb em{font-size:14px;line-height:40px}
+.comb strong{font-size:24px;padding:4px 26px 13px}
+.rack{padding:16px 14px 18px}
+ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+li{font-size:16px;align-content:start;gap:7px}li b{font-size:13px;padding:3px 7px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<path id="tri" d="M0 48 36 0 72 48Z"/>
+<path id="dome" d="M0 48V36a36 36 0 0 1 72 0V48Z"/>
+<path id="sq" d="M4 48V3H68V48Z"/>
+<path id="up" d="M36 42V23m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.5"/>
+<g id="pot"><path d="M60 190H140L132 260H68Z" fill="#fff3ea"/><path d="M52 178H148V198H52Z" fill="#fffaf5"/><path d="M59 198H141L140.300 204H59.700Z" fill="#e2b3b3"/></g>
+<clipPath id="lens"><path d="M0 0C-24-46-34-108-36-154C2-124 22-60 0 0Z"/></clipPath>
+<g id="fr" fill="none"><path clip-path="url(#lens)" d="M0 0C0-60-8-110-36-154" stroke="#2c8f5f" stroke-width="54" stroke-dasharray="6.500 3"/><path d="M0 0C0-60-8-110-36-154" stroke="#125039" stroke-width="3"/></g>
+<g id="half"><use href="#fr" transform="rotate(-68) scale(.62)"/><use href="#fr" transform="rotate(-38) scale(.8)"/><use href="#fr" transform="rotate(-8)"/></g>
+<ellipse id="pe" cy="-13" rx="8.500" ry="12.500"/>
+<g id="fl" fill="#c3247b"><use href="#pe"/><use href="#pe" transform="rotate(72)"/><use href="#pe" transform="rotate(144)"/><use href="#pe" transform="rotate(216)"/><use href="#pe" transform="rotate(288)"/><circle r="6" fill="#ffd45c"/></g>
+<path id="lf" d="M100 184C74 142 28 140 8 166C40 176 72 194 100 184Z"/>
+</defs>
+</svg>
+<main>
+<section class="stage">
+<h2>Plants: untouched since March</h2>
+<p>Each knows only its own notch</p>
+<div class="plants">
+<div><div class="tags"><b class="t p">€9</b><b class="t r">14 cm pot</b></div>
+<svg class="dm w" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Cactus">
+<g fill="none" stroke="#17694a" stroke-linecap="round" stroke-linejoin="round"><path d="M100 186V62" stroke-width="54"/><path d="M96 142H46V104M104 122H156V78" stroke-width="27"/></g>
+<path d="M86 176V56M100 176V46M114 176V56M46 134V100M156 114V74" fill="none" stroke="#8fd3a6" stroke-width="3" stroke-dasharray="3 9"/>
+<use href="#fl" transform="translate(100 32) scale(.8)"/>
+<use href="#pot"/><use href="#tri" transform="translate(80 213) scale(.55)" fill="#3b1530"/></svg></div>
+<div><div class="tags"><b class="t w">300 ml</b><b class="t p">€14</b><b class="t r">18 cm pot</b></div>
+<svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Fern">
+<use href="#half" transform="translate(100 184)"/><use href="#half" transform="translate(100 184) scale(-1 1)"/>
+<use href="#pot"/><use href="#dome" transform="translate(80 213) scale(.55)" fill="#3b1530"/></svg></div>
+<div><div class="tags"><b class="t w">80 ml</b><b class="t p">€32</b></div>
+<svg class="dm r" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Orchid">
+<path d="M100 184C78 130 74 52 126 42C150 38 166 52 172 78" fill="none" stroke="#17694a" stroke-width="5"/>
+<use href="#lf" fill="#17694a"/><use href="#lf" transform="matrix(-1 0 0 1 200 0)" fill="#2c8f5f"/>
+<use href="#fl" transform="translate(82 104)"/><use href="#fl" transform="translate(92 60) rotate(20)"/><use href="#fl" transform="translate(134 40) rotate(-14)"/><use href="#fl" transform="translate(170 78) rotate(30)"/>
+<use href="#pot"/><use href="#sq" transform="translate(80 213) scale(.55)" fill="#3b1530"/></svg></div>
+</div>
+<div class="plank">
+<div>CactusVisitor<svg viewBox="0 0 72 48" aria-hidden="true"><use href="#tri"/></svg></div>
+<div>FernVisitor<svg viewBox="0 0 72 48" aria-hidden="true"><use href="#dome"/></svg></div>
+<div>OrchidVisitor<svg viewBox="0 0 72 48" aria-hidden="true"><use href="#sq"/></svg></div>
+</div>
+<div class="dock">
+<div class="comb w"><div><em>skips cactus</em></div>
+<div><svg viewBox="0 0 72 48"><use href="#dome"/><use href="#up"/></svg>visit(fern)</div>
+<div><svg viewBox="0 0 72 48"><use href="#sq"/><use href="#up"/></svg>visit(orchid)</div><strong>Watering</strong></div>
+<div class="comb p"><div><svg viewBox="0 0 72 48"><use href="#tri"/><use href="#up"/></svg>visit(cactus)</div>
+<div><svg viewBox="0 0 72 48"><use href="#dome"/><use href="#up"/></svg>visit(fern)</div>
+<div><svg viewBox="0 0 72 48"><use href="#sq"/><use href="#up"/></svg>visit(orchid)</div><strong>Pricing</strong></div>
+<div class="comb r"><div><svg viewBox="0 0 72 48"><use href="#tri"/><use href="#up"/></svg>visit(cactus)</div>
+<div><svg viewBox="0 0 72 48"><use href="#dome"/><use href="#up"/></svg>visit(fern)</div>
+<div><em>skips orchid</em></div><strong>Repotting</strong></div>
+</div>
+</section>
+<aside class="rack">
+<h2>Jobs: add one any day</h2>
+<p>Each brings only the teeth it needs</p>
+<ul>
+<li class="w"><svg viewBox="0 0 240 48" aria-hidden="true"><path d="M2 24H102V20a18 18 0 0 1 36 0V24H182V4H218V24H238V46H2Z"/></svg>Watering</li>
+<li class="p"><svg viewBox="0 0 240 48" aria-hidden="true"><path d="M2 24H22L40 3 58 24H102V20a18 18 0 0 1 36 0V24H182V4H218V24H238V46H2Z"/></svg>Pricing</li>
+<li class="r"><svg viewBox="0 0 240 48" aria-hidden="true"><path d="M2 24H22L40 3 58 24H102V20a18 18 0 0 1 36 0V24H238V46H2Z"/></svg>Repotting <b>new today</b></li>
+</ul>
+</aside>
+</main>
+</body>
+</html>

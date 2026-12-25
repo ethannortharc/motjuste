@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hushfall sleep settings</title>
+<style id="core">
+.soft-ui-evolution{
+  --sue-surface:#f4f0fb;      /* card face, a touch lighter than the page */
+  --sue-well:#dcd3ec;         /* recessed tracks */
+  --sue-ink:#2c1a47;          /* main text */
+  --sue-muted:#5a4878;        /* secondary text, still 7:1 */
+  --sue-edge:#ab9fca;         /* hairline around cards */
+  --sue-edge-strong:#8273a6;  /* hairline around controls, 3:1 or better */
+  --sue-accent:#5b2fd0;       /* primary action, on state, focus ring */
+  --sue-on-accent:#fff;       /* text on the accent */
+  --sue-shade:58 36 96;       /* shadow tint, as r g b */
+  --sue-radius:26px;          /* card corner */
+  --sue-size:18px;            /* base text size, everything scales with it */
+  --sue-raise:0 1px 2px rgb(var(--sue-shade)/.18),6px 12px 26px rgb(var(--sue-shade)/.17),-5px -5px 14px rgb(255 255 255/.75);
+  --sue-raise-sm:0 1px 2px rgb(var(--sue-shade)/.16),2px 5px 10px rgb(var(--sue-shade)/.12),-2px -2px 6px #fff;
+  --sue-press:inset 1px 2px 4px rgb(var(--sue-shade)/.22);
+  box-sizing:border-box;display:grid;gap:1em;max-width:520px;margin:0;padding:1.6em;
+  font:500 var(--sue-size)/1.3 ui-rounded,"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  color:var(--sue-ink);background:var(--sue-surface);
+  border:1px solid var(--sue-edge);border-radius:var(--sue-radius);box-shadow:var(--sue-raise);
+}
+.soft-ui-evolution *,.soft-ui-evolution ::before{box-sizing:border-box}
+.soft-ui-evolution__title{margin:0;font-size:1.5em;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.soft-ui-evolution__note{display:block;margin:.15em 0 0;font-size:.85em;color:var(--sue-muted)}
+.soft-ui-evolution__row{
+  display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.85em 1.1em;font-weight:600;cursor:pointer;
+  background:var(--sue-surface);border:1px solid var(--sue-edge);border-radius:calc(var(--sue-radius)*.65);box-shadow:var(--sue-raise-sm);
+}
+.soft-ui-evolution__row .soft-ui-evolution__note{font-weight:500}
+.soft-ui-evolution__switch{
+  appearance:none;-webkit-appearance:none;flex:none;display:grid;align-items:center;width:3.2em;height:1.8em;margin:0;padding:0 .2em;
+  font:inherit;cursor:pointer;background:var(--sue-well);border:1px solid var(--sue-edge-strong);border-radius:2em;box-shadow:var(--sue-press);
+}
+.soft-ui-evolution__switch::before{
+  content:"";width:1.3em;height:1.3em;border-radius:50%;background:var(--sue-surface);
+  border:1px solid var(--sue-edge-strong);box-shadow:0 1px 3px rgb(var(--sue-shade)/.3);
+}
+.soft-ui-evolution__switch:checked{background:var(--sue-accent);border-color:var(--sue-accent)}
+.soft-ui-evolution__switch:checked::before{transform:translateX(calc(1.5em - 2px));border-color:transparent}
+.soft-ui-evolution__choice{min-width:0;margin:0;padding:0;border:0}
+.soft-ui-evolution__choice legend{padding:0;margin-bottom:.45em;font-weight:600}
+.soft-ui-evolution__track{display:flex;gap:4px;padding:4px;background:var(--sue-well);border:1px solid var(--sue-edge-strong);border-radius:calc(var(--sue-radius)*.65);box-shadow:var(--sue-press)}
+.soft-ui-evolution__option{position:relative;flex:1;padding:.55em .3em;text-align:center;border:1px solid transparent;border-radius:calc(var(--sue-radius)*.5);cursor:pointer}
+.soft-ui-evolution__option input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.soft-ui-evolution__option:has(:checked){font-weight:700;background:var(--sue-surface);border-color:var(--sue-edge-strong);box-shadow:0 2px 5px rgb(var(--sue-shade)/.2)}
+.soft-ui-evolution__actions{display:flex;flex-wrap:wrap;gap:.8em;margin-top:.2em}
+.soft-ui-evolution__button{
+  flex:1 1 auto;padding:.8em 1.3em;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--sue-ink);
+  background:var(--sue-surface);border:1px solid var(--sue-edge-strong);border-radius:calc(var(--sue-radius)*.65);box-shadow:var(--sue-raise-sm);
+}
+.soft-ui-evolution__button--primary{flex-grow:2;font-weight:700;color:var(--sue-on-accent);background:var(--sue-accent);border-color:var(--sue-accent)}
+.soft-ui-evolution__button:hover,.soft-ui-evolution__row:hover{border-color:var(--sue-ink)}
+.soft-ui-evolution__button:active{box-shadow:var(--sue-press)}
+/* Focus: a solid ring with a gap and a halo. --focus previews it until something is really focused. */
+.soft-ui-evolution__switch:focus-visible{outline:0}
+.soft-ui-evolution__button:focus-visible,
+.soft-ui-evolution__option:has(:focus-visible),
+.soft-ui-evolution__row:has(:focus-visible),
+.soft-ui-evolution:not(:has(:focus-visible)) .soft-ui-evolution__row--focus{
+  outline:4px solid var(--sue-accent);outline-offset:3px;
+  box-shadow:0 0 0 3px #fff,0 0 0 12px color-mix(in srgb,var(--sue-accent) 20%,transparent);
+}
+@media (prefers-reduced-motion:no-preference){
+  .soft-ui-evolution__switch,.soft-ui-evolution__switch::before,.soft-ui-evolution__button{transition:.2s ease-out}
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-content:center;grid-template-columns:minmax(0,1214px);padding:28px 32px;
+  color:#2c1a47;font:500 16px/1.35 ui-rounded,"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(60% 70% at 30% 10%,#efeaf8,transparent),#e2daf0;
+}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+h1{margin:0;font-size:40px;line-height:1.15;letter-spacing:-.02em}
+.mark{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700}
+.mark svg{width:26px;fill:#5b2fd0}
+main{display:grid;grid-template-columns:380fr 520fr 250fr;gap:32px}
+main>form{grid-area:1/2}
+.night{grid-area:1/1;align-content:space-between}
+.dial{border:1px solid var(--sue-edge);border-radius:50%;box-shadow:var(--sue-raise)}
+.dial svg{display:block;width:100%}
+.dial text{text-anchor:middle;fill:var(--sue-ink);font-weight:700}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+.times div{display:block;cursor:auto;border-color:var(--sue-edge)}
+.times dt{font-size:15px;font-weight:500;color:var(--sue-muted)}
+.times dd{margin:0;font-size:25px;font-weight:700;font-variant-numeric:tabular-nums}
+figure{margin:0;align-self:end}
+figcaption{margin:0 0 18px 4px;color:#5a4878;font-size:15px}
+figcaption b{display:block;color:#2c1a47;font-size:18px}
+.toast{inset:auto 0 28px;margin:0 auto;padding:14px 24px;border:0;border-radius:16px;background:#2c1a47;color:#fff;font-weight:600;box-shadow:0 12px 30px rgb(58 36 96/.35)}
+@media (max-width:1179px){
+  body{padding:20px 16px 32px;grid-template-columns:minmax(0,520px)}
+  header{margin-bottom:18px}
+  h1{font-size:28px}
+  .mark{font-size:17px}
+  main{grid-template-columns:minmax(0,1fr);gap:28px}
+  main>form,.night{grid-area:auto}
+  .soft-ui-evolution{--sue-size:16px}
+  figure{width:264px;justify-self:center}
+}
+/* the retired card: same markup, washed-out values */
+.old{
+  --sue-size:15px;--sue-surface:#e4ddf1;--sue-well:#dfd7ed;--sue-ink:#c3b8da;--sue-muted:#cbc1df;
+  --sue-edge:transparent;--sue-edge-strong:transparent;--sue-accent:#dcd3eb;--sue-on-accent:#c0b5d8;
+  --sue-raise:12px 12px 26px #cbc1de,-10px -10px 24px #f6f2fc;
+  --sue-raise-sm:5px 5px 11px #d0c7e2,-5px -5px 11px #f1ecf9;
+  --sue-press:inset 3px 3px 6px #d0c7e2,inset -3px -3px 6px #f1ecf9;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sleep settings</h1>
+  <span class="mark"><svg viewBox="-9 -9 18 18" aria-hidden="true"><path id="moon" d="M4-5a7 7 0 1 0 2 8a6 6 0 0 1-2-8z"/></svg>Hushfall</span>
+</header>
+<main>
+<!-- use:start -->
+<form class="soft-ui-evolution" autocomplete="off" aria-label="Tonight">
+  <div>
+    <h2 class="soft-ui-evolution__title">Tonight</h2>
+    <p class="soft-ui-evolution__note">Starts when you put the phone down</p>
+  </div>
+  <label class="soft-ui-evolution__row">
+    <span>Smart alarm <small class="soft-ui-evolution__note">Wakes you in light sleep</small></span>
+    <input class="soft-ui-evolution__switch" type="checkbox" role="switch" checked>
+  </label>
+  <label class="soft-ui-evolution__row soft-ui-evolution__row--focus">
+    <span>Quiet hours <small class="soft-ui-evolution__note">Silences calls until 06:45</small></span>
+    <input class="soft-ui-evolution__switch" type="checkbox" role="switch" checked>
+  </label>
+  <label class="soft-ui-evolution__row">
+    <span>Snore log <small class="soft-ui-evolution__note">Keeps sound on this phone</small></span>
+    <input class="soft-ui-evolution__switch" type="checkbox" role="switch">
+  </label>
+  <fieldset class="soft-ui-evolution__choice">
+    <legend>Wake window</legend>
+    <div class="soft-ui-evolution__track">
+      <label class="soft-ui-evolution__option"><input type="radio" name="window">10 min</label>
+      <label class="soft-ui-evolution__option"><input type="radio" name="window" checked>20 min</label>
+      <label class="soft-ui-evolution__option"><input type="radio" name="window">30 min</label>
+    </div>
+  </fieldset>
+  <div class="soft-ui-evolution__actions">
+    <button class="soft-ui-evolution__button soft-ui-evolution__button--primary" type="button" popovertarget="saved">Save for tonight</button>
+    <button class="soft-ui-evolution__button" type="reset">Reset</button>
+  </div>
+</form>
+<!-- use:end -->
+
+<section class="soft-ui-evolution night">
+  <div>
+    <h2 class="soft-ui-evolution__title">Your night</h2>
+    <p class="soft-ui-evolution__note">Half an hour longer than last week</p>
+  </div>
+  <div class="dial">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Eight hours in bed, from 22:45 to 06:45">
+      <defs><linearGradient id="dusk"><stop stop-color="#7759b8"/><stop offset="1" stop-color="#2c1a47"/></linearGradient></defs>
+      <g fill="none">
+        <circle cx="150" cy="150" r="118" stroke="#8273a6" stroke-width="32"/>
+        <circle cx="150" cy="150" r="118" stroke="#dcd3ec" stroke-width="30"/>
+        <circle cx="150" cy="150" r="118" stroke="url(#dusk)" stroke-width="22" stroke-linecap="round" pathLength="360" stroke-dasharray="240 120" transform="rotate(232.5 150 150)"/>
+        <circle cx="150" cy="150" r="91" stroke="#8273a6" stroke-width="7" stroke-dasharray="2 45.65" stroke-dashoffset="1"/>
+      </g>
+      <g transform="translate(78.2 56.4)"><circle r="15" fill="#fff" stroke="#2c1a47" stroke-width="2"/><use href="#moon" fill="#2c1a47"/></g>
+      <g transform="translate(104.8 259)"><circle r="15" fill="#fff" stroke="#2c1a47" stroke-width="2"/><circle r="4.5" fill="#c4621a"/><circle r="8" fill="none" stroke="#c4621a" stroke-width="2.5" stroke-dasharray="2 4.28"/></g>
+      <g font-size="15"><text x="150" y="85">12</text><text x="225" y="155">3</text><text x="150" y="227">6</text><text x="75" y="155">9</text></g>
+      <text x="150" y="162" font-size="58">8<tspan font-size="28" dx="4">h</tspan></text>
+      <text x="150" y="186" font-size="16" style="font-weight:500">in bed</text>
+    </svg>
+  </div>
+  <dl class="times">
+    <div class="soft-ui-evolution__row"><dt>Lights out</dt><dd>22:45</dd></div>
+    <div class="soft-ui-evolution__row"><dt>Up at</dt><dd>06:45</dd></div>
+  </dl>
+</section>
+
+<figure>
+  <figcaption><b>Last year’s panel</b>Retired in March</figcaption>
+  <div class="soft-ui-evolution old" inert>
+    <div>
+      <p class="soft-ui-evolution__title">Tonight</p>
+      <p class="soft-ui-evolution__note">Starts at 22:45</p>
+    </div>
+    <label class="soft-ui-evolution__row">Smart alarm <input class="soft-ui-evolution__switch" type="checkbox" checked></label>
+    <label class="soft-ui-evolution__row">Quiet hours <input class="soft-ui-evolution__switch" type="checkbox" checked></label>
+    <div class="soft-ui-evolution__actions">
+      <button class="soft-ui-evolution__button soft-ui-evolution__button--primary" type="button">Save for tonight</button>
+      <button class="soft-ui-evolution__button" type="button">Reset</button>
+    </div>
+  </div>
+</figure>
+</main>
+<div class="toast" id="saved" popover role="status">Saved. Sleep well.</div>
+</body>
+</html>

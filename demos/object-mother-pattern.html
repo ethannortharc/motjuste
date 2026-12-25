@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varn Ferry: test tickets</title>
+<style id="scene">
+:root{--ink:#10323a;--bg:#cfe0dd;--card:#f8fcfb;--mist:#c5d8d5;--ok:#1c7a58}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.scene{width:100%;height:100vh}
+.wide{min-height:620px}
+.tall{display:none;min-height:780px}
+text{fill:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:17px}
+.code,.name,.title{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.y{color:#f7c83f}.r{color:#f4845f}.v{color:#c5b2f2}
+.ink{fill:var(--ink)}
+.card{fill:var(--card)}
+.lip{fill:#5d8288}
+.back{fill:var(--bg)}
+.wire{fill:none;stroke:currentColor;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.tick{fill:none;stroke:var(--ok);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.title{font-size:36px;font-weight:700;fill:#fff}
+.name{font-size:32px;font-weight:700;fill:currentColor}
+.set{fill:var(--mist)}
+.hot{fill:currentColor;font-weight:700}
+.head{font-size:20px;font-weight:700}
+.test{font-size:18px;font-weight:700}
+.code{font-size:16px}
+.day{font-size:20px;font-weight:800}
+.up{--s:-1;--e:76px}
+.dn{--s:1;--e:140px}
+.wide .go{transform:translate(178px,calc(var(--s)*42px));animation:lane 7s linear infinite}
+.tall .go{transform:translate(0,var(--e));animation:drop 7s ease-in-out infinite}
+.out{animation:print 7s ease-in-out infinite}
+.r .go,.r .out{animation-delay:-4.7s}
+.v .go,.v .out{animation-delay:-2.4s}
+@keyframes lane{
+0%,8%{transform:translate(0,0);animation-timing-function:ease-in}
+26%{transform:translate(90px,0)}
+42%{transform:translate(170px,calc(var(--s)*42px));animation-timing-function:ease-out}
+66%,100%{transform:translate(288px,calc(var(--s)*42px))}}
+@keyframes drop{0%,8%{transform:translate(0,0)}60%,100%{transform:translate(0,var(--e))}}
+@keyframes print{0%,100%{transform:translate(-12px,0)}12%,82%{transform:translate(0,0)}}
+.tall text{font-size:13px}
+.tall .title{font-size:27px}
+.tall .name{font-size:20px}
+.tall .test{font-size:15px}
+.tall .tick{stroke-width:3}
+@media (max-width:979px),(max-aspect-ratio:11/10){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.scene .go,.scene .out{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="perf" d="M71 9V48" fill="none" stroke="#10323a" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="3 3"/>
+<path id="shape" fill="currentColor" d="M4 0H66a5 5 0 0 0 10 0H96a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H76a5 5 0 0 0-10 0H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4Z"/>
+<path id="boat" class="ink" d="M13 32H55L48 43H20ZM23 22H43V30H23ZM34 13H40V20H34Z"/>
+<g id="a0"><use href="#shape"/><use href="#perf"/><path d="M79 14V42M83.500 14V42M88 14V42M93 14V42" stroke="#10323a" stroke-width="2.200"/></g>
+<g id="b0"><use href="#shape"/><use href="#perf"/><path d="M79 21L92 35M92 21L79 35" stroke="#10323a" stroke-width="4" stroke-linecap="round"/></g>
+<g id="c0"><path fill="currentColor" fill-rule="evenodd" d="M4 0H66a5 5 0 0 0 10 0H96a4 4 0 0 1 4 4V52a4 4 0 0 1-4 4H76a5 5 0 0 0-10 0H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4ZM85.500 20a8 8 0 1 0 .01 0Z"/><use href="#perf"/></g>
+<g id="a"><use href="#a0"/><use href="#boat"/></g>
+<g id="b"><use href="#b0"/><use href="#boat"/></g>
+<g id="c"><use href="#c0"/><use href="#boat"/></g>
+<g id="W">
+<path class="wire" d="M640 0H690L770-42H870M690 0L770 42H870"/>
+<rect class="card" x="880" y="-78" width="352" height="72" rx="6"/>
+<rect class="card" x="880" y="6" width="352" height="72" rx="6"/>
+<path class="tick" d="M1192-42l8 8 14-17M1192 42l8 8 14-17"/>
+</g>
+<g id="T">
+<rect class="card" x="44" y="86" width="336" height="56" rx="5"/>
+<rect class="card" x="44" y="150" width="336" height="56" rx="5"/>
+<path class="wire" d="M320 50V178"/>
+<path class="tick" d="M57 114l5 5 9-11M57 178l5 5 9-11"/>
+</g>
+</defs>
+</svg>
+
+<svg class="scene wide" viewBox="0 0 1280 800" role="img" aria-label="A ticket machine named TicketMother issues valid, expired and used ferry tickets. Six short tests each receive a ready-made ticket from it.">
+<text class="head" x="846" y="150">Six tests, one line of setup each</text>
+
+<g class="y" transform="translate(0 270)">
+<use href="#W"/>
+<use href="#a" transform="translate(846 -65.500) scale(.84)"/><use href="#a" transform="translate(846 18.500) scale(.84)"/>
+<g class="go up"><use href="#a" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="go dn"><use href="#a" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="out"><use href="#a0" transform="translate(396 -73) scale(2.600)"/>
+<text x="432" y="-28">Varn to Holm</text><text class="day" x="432" y="6">TODAY</text><text x="432" y="38">seat 14C</text></g>
+<text class="test" x="950" y="-48">opens the gate</text><text class="code" x="950" y="-23">TicketMother.valid()</text>
+<text class="test" x="950" y="36">counts one passenger</text><text class="code" x="950" y="61">TicketMother.valid()</text>
+</g>
+
+<g class="r" transform="translate(0 450)">
+<use href="#W"/>
+<use href="#b" transform="translate(846 -65.500) scale(.84)"/><use href="#b" transform="translate(846 18.500) scale(.84)"/>
+<g class="go up"><use href="#b" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="go dn"><use href="#b" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="out"><use href="#b0" transform="translate(396 -73) scale(2.600)"/>
+<text x="432" y="-28">Varn to Holm</text><text class="day" x="432" y="6">YESTERDAY</text><text x="432" y="38">seat 14C</text></g>
+<text class="test" x="950" y="-48">keeps the gate shut</text><text class="code" x="950" y="-23">TicketMother.expired()</text>
+<text class="test" x="950" y="36">offers the next sailing</text><text class="code" x="950" y="61">TicketMother.expired()</text>
+</g>
+
+<g class="v" transform="translate(0 630)">
+<use href="#W"/>
+<use href="#c" transform="translate(846 -65.500) scale(.84)"/><use href="#c" transform="translate(846 18.500) scale(.84)"/>
+<g class="go up"><use href="#c" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="go dn"><use href="#c" transform="translate(558 -23.500) scale(.84)"/></g>
+<g class="out"><circle class="back" cx="618.300" cy="0" r="23"/><use href="#c0" transform="translate(396 -73) scale(2.600)"/>
+<text x="432" y="-28">Varn to Holm</text><text class="day" x="432" y="6">TODAY</text><text x="432" y="38">seat 14C</text></g>
+<text class="test" x="950" y="-48">rejects a second scan</text><text class="code" x="950" y="-23">TicketMother.used()</text>
+<text class="test" x="950" y="36">alerts the crew</text><text class="code" x="950" y="61">TicketMother.used()</text>
+</g>
+
+<path class="ink" d="M66 60H392a18 18 0 0 1 18 18V728H424V746H34V728H48V78a18 18 0 0 1 18-18Z"/>
+<path class="lip" d="M398 188h12v164h-12zM398 368h12v164h-12zM398 548h12v164h-12z"/>
+<path d="M80 180H378M80 360H378M80 540H378" stroke="#3a5f66" stroke-width="2"/>
+<text class="title" x="80" y="122">TicketMother</text>
+<text class="set" x="80" y="152">The only place a ticket is built</text>
+<g class="y" transform="translate(80 270)"><text class="name" y="-20">valid()</text><text class="set" y="14">sails today</text><text class="set" y="40">not scanned</text></g>
+<g class="r" transform="translate(80 450)"><text class="name" y="-20">expired()</text><text class="hot" y="14">sails yesterday</text><text class="set" y="40">not scanned</text></g>
+<g class="v" transform="translate(80 630)"><text class="name" y="-20">used()</text><text class="set" y="14">sails today</text><text class="hot" y="40">scanned 09:40</text></g>
+</svg>
+
+<svg class="scene tall" viewBox="0 -12 390 800" role="img" aria-label="A ticket machine named TicketMother issues valid, expired and used ferry tickets. Six short tests each receive a ready-made ticket from it.">
+<g class="y" transform="translate(0 96)">
+<use href="#T"/>
+<use href="#a" transform="translate(295 100) scale(.5)"/><use href="#a" transform="translate(295 164) scale(.5)"/>
+<g class="go up"><use href="#a" transform="translate(295 24) scale(.5)"/></g>
+<g class="go dn"><use href="#a" transform="translate(295 24) scale(.5)"/></g>
+<g class="out"><use href="#a" transform="translate(262 6) scale(1.150)"/></g>
+<text class="test" x="84" y="110">opens the gate</text><text class="code" x="84" y="130">TicketMother.valid()</text>
+<text class="test" x="84" y="174">counts one passenger</text><text class="code" x="84" y="194">TicketMother.valid()</text>
+</g>
+<g class="r" transform="translate(0 326)">
+<use href="#T"/>
+<use href="#b" transform="translate(295 100) scale(.5)"/><use href="#b" transform="translate(295 164) scale(.5)"/>
+<g class="go up"><use href="#b" transform="translate(295 24) scale(.5)"/></g>
+<g class="go dn"><use href="#b" transform="translate(295 24) scale(.5)"/></g>
+<g class="out"><use href="#b" transform="translate(262 6) scale(1.150)"/></g>
+<text class="test" x="84" y="110">keeps the gate shut</text><text class="code" x="84" y="130">TicketMother.expired()</text>
+<text class="test" x="84" y="174">offers the next sailing</text><text class="code" x="84" y="194">TicketMother.expired()</text>
+</g>
+<g class="v" transform="translate(0 556)">
+<use href="#T"/>
+<use href="#c" transform="translate(295 100) scale(.5)"/><use href="#c" transform="translate(295 164) scale(.5)"/>
+<g class="go up"><use href="#c" transform="translate(295 24) scale(.5)"/></g>
+<g class="go dn"><use href="#c" transform="translate(295 24) scale(.5)"/></g>
+<g class="out"><circle class="back" cx="360.300" cy="38.200" r="10.500"/><use href="#c" transform="translate(262 6) scale(1.150)"/></g>
+<text class="test" x="84" y="110">rejects a second scan</text><text class="code" x="84" y="130">TicketMother.used()</text>
+<text class="test" x="84" y="174">alerts the crew</text><text class="code" x="84" y="194">TicketMother.used()</text>
+</g>
+<path class="ink" d="M22 14H368a12 12 0 0 1 12 12V88H270V172H30V326H270V402H30V556H270V632H10V26a12 12 0 0 1 12-12Z"/>
+<path class="lip" d="M263 100h7v68h-7zM263 330h7v68h-7zM263 560h7v68h-7z"/>
+<text class="title" x="28" y="50">TicketMother</text>
+<text class="set" x="28" y="72">The only place a ticket is built</text>
+<g class="y" transform="translate(28 96)"><text class="name" y="34">valid()</text><text class="set" y="58">sails today</text><text class="set" x="116" y="58">not scanned</text></g>
+<g class="r" transform="translate(28 326)"><text class="name" y="34">expired()</text><text class="hot" y="58">sails yesterday</text><text class="set" x="116" y="58">not scanned</text></g>
+<g class="v" transform="translate(28 556)"><text class="name" y="34">used()</text><text class="set" y="58">sails today</text><text class="hot" x="116" y="58">scanned 09:40</text></g>
+</svg>
+</body>
+</html>

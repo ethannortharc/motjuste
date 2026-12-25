@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Shores and an Island</title>
+<style id="core">
+.rag {
+  --rag-land: #f6e3b4;   /* behind the words: its end is the rag */
+  --rag-ink: #17304a;    /* text */
+  --rag-near: #8fd0d6;   /* first line that follows the rag */
+  --rag-far: #4fa9bd;    /* second line that follows the rag */
+  --rag-step: 13px;      /* distance between those lines */
+  --rag-air: .85em;      /* space between the last word and the edge */
+  --rag-leading: 1.52;
+  margin: 0;
+  color: var(--rag-ink);
+  line-height: var(--rag-leading);
+  text-align: left;      /* lines start together, end apart */
+  text-wrap: pretty;     /* no single word left on the last line */
+  hyphens: manual;       /* a rag comes from whole words */
+  filter: drop-shadow(var(--rag-step) 0 0 var(--rag-near)) drop-shadow(var(--rag-step) 0 0 var(--rag-far));
+}
+/* the outer span paints a strip behind each line, the inner one keeps the letters above the next strip */
+.rag > span {
+  padding: .3em var(--rag-air) .3em 0;
+  background: var(--rag-land);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.rag > span > span { position: relative; }
+
+.rag--left {
+  text-align: right;
+  filter: drop-shadow(calc(var(--rag-step) * -1) 0 0 var(--rag-near)) drop-shadow(calc(var(--rag-step) * -1) 0 0 var(--rag-far));
+}
+.rag--left > span { padding: .3em 0 .3em var(--rag-air); }
+
+.rag--both {
+  text-align: center;
+  text-wrap: balance;
+  filter: drop-shadow(var(--rag-step) 0 0 var(--rag-near)) drop-shadow(calc(var(--rag-step) * -1) 0 0 var(--rag-near));
+}
+.rag--both > span { padding: .3em var(--rag-air); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: #1f7f9c; font: 500 clamp(17px, min(2vw, 3.2vh), 42px) "Gill Sans", "Gill Sans Nova", "Avenir Next", "Segoe UI", sans-serif; }
+main { position: relative; min-height: 100vh; display: grid; grid-template-columns: 39% 1fr 34%; }
+.shore { align-self: start; margin-top: 12vh; overflow-y: clip; }
+/* the land goes on to the edge of the page */
+.shore .rag { border: 0 solid var(--rag-land); }
+.shore--west .rag { border-left-width: 1.5em; }
+.shore--east { margin-top: 33vh; }
+.shore--east .rag { border-right-width: 1.5em; }
+.isle { align-self: end; padding: 0 1.3em 8vh; }
+.rag b { display: inline-block; margin-inline: 0 -.5em; padding: .26em .5em .1em 0; background: var(--rag-land); font-size: 1.7em; font-weight: 600; letter-spacing: -.01em; line-height: 1; }
+.rag--left b { margin-inline: -.5em 0; padding-inline: .5em 0; }
+.rag--both b { margin-inline: -.5em; padding-inline: .5em; }
+.boat { position: absolute; left: 57%; top: 9vh; width: clamp(92px, 11.5vw, 210px); height: auto; }
+@media (max-width: 799px) {
+  body { font-size: 17px; }
+  main { grid-template-columns: 1fr; gap: 52px; align-content: center; padding: 44px 0; }
+  .shore, .shore--east { margin-top: 0; }
+  .shore--west { margin-right: 15%; } .shore--east { margin-left: 15%; }
+  .isle { padding: 0 34px; order: 1; } .shore--east { order: 2; }
+  .boat { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+  <div class="shore shore--west">
+    <p class="rag"><span><span><b>Ragged right</b><br>All the lines start together at one edge, and each one stops where its last word happens to end. The other side runs in and out like a shore. A good rag moves by a little on every line; one deep bay or one long point, and the eye goes there instead of reading&nbsp;on.</span></span></p>
+  </div>
+  <div class="isle">
+    <p class="rag rag--both"><span><span><b>Two rags</b><br>Centred lines leave both of their sides loose, like an&nbsp;island.</span></span></p>
+  </div>
+  <div class="shore shore--east">
+    <p class="rag rag--left"><span><span><b>Ragged left</b><br>Now the lines end together and their beginnings wander. It suits a caption or a few short lines. In a long text the eye has to look for every new&nbsp;start.</span></span></p>
+  </div>
+<!-- use:end -->
+  <svg class="boat" viewBox="0 0 160 130" aria-hidden="true">
+    <path fill="#f6e3b4" d="M76 8v78H28zM84 22v64h40z"/>
+    <path fill="#e4572e" d="M16 94h128l-17 22H33z"/>
+    <path fill="none" stroke="#8fd0d6" stroke-width="5" stroke-linecap="round" d="M4 125c9-6 17-6 26 0s17 6 26 0 17-6 26 0 17 6 26 0 17-6 26 0 13 5 20 2"/>
+  </svg>
+</main>
+</body>
+</html>

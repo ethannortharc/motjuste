@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carnelian, from keys to ink</title>
+<style id="core">
+.shaping {
+  --shaping-ground: #24101f; /* panel */
+  --shaping-box: #381c31;    /* boxes around the typed characters */
+  --shaping-ink: #f8ecdc;    /* letters */
+  --shaping-accent: #f5a623; /* arrows and vowel marks */
+  --shaping-quiet: #c9adbd;  /* notes and tags */
+  --shaping-label: 12rem;    /* width of the label column */
+  --shaping-font: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", "Times New Roman", serif;
+  container-type: inline-size;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--shaping-ground);
+  color: var(--shaping-ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+/* --u is 1/600 of the drawing's width: columns, word and arrows all share it */
+.shaping__row {
+  --side: var(--shaping-label);
+  --u: calc((100cqi - var(--side)) / 600);
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  align-items: center;
+}
+.shaping__row + .shaping__row { margin-top: .4rem; }
+.shaping__label { margin: 0; }
+.shaping__label strong { display: block; margin-bottom: .2rem; font: 1.4rem/1.2 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; }
+.shaping__label small { display: block; font-size: .8125rem; color: var(--shaping-quiet); }
+.shaping__label b { font-weight: 600; color: var(--shaping-ink); }
+
+.shaping__cells { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; }
+.shaping__cell { margin: 0 calc(4 * var(--u)); padding-bottom: .4rem; font: max(calc(40 * var(--u)), 1.75rem)/1.6 var(--shaping-font); }
+.shaping__cells--typed .shaping__cell { background: var(--shaping-box); border-radius: 4px; }
+.shaping__cell--mark { color: var(--shaping-accent); }
+.shaping__cell code { display: block; direction: ltr; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--shaping-quiet); }
+
+.shaping__arrows { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--shaping-accent); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.shaping__arrows path { vector-effect: non-scaling-stroke; }
+
+.shaping__stage { position: relative; padding-top: calc(56 * var(--u)); }
+.shaping__stage .shaping__arrows { position: absolute; top: 0; left: 0; }
+.shaping__word { position: relative; display: flex; justify-content: center; align-items: baseline; height: 1.27em; margin: 0; font: calc(150 * var(--u))/.5 var(--shaping-font); }
+.shaping__word::before { content: ""; height: .85em; } /* pins the baseline, whatever the font */
+/* each glyph sits in a slot --w em wide; its joining stroke is cut at the slot's edge and meets the next */
+.shaping__glyph { display: grid; grid-template-columns: 100%; justify-items: center; align-items: baseline; width: calc(var(--w) * 1em); white-space: nowrap; clip-path: inset(-1em -.5px); -webkit-text-stroke: 1px var(--shaping-ink); }
+.shaping__glyph:first-child { justify-items: start; clip-path: inset(-1em -1em -1em -.5px); }
+.shaping__glyph:last-child { justify-items: end; clip-path: inset(-1em -.5px -1em -1em); }
+/* the bare letter covers the marked one, so only the vowel mark keeps the accent */
+.shaping__glyph > *, .shaping__glyph::after { grid-area: 1 / 1; }
+.shaping__glyph[data-base] > * { color: var(--shaping-accent); -webkit-text-stroke: 0; }
+.shaping__glyph[data-base]::after { content: attr(data-base); }
+
+@container (max-width: 40rem) {
+  .shaping__row { --side: 0px; grid-template-columns: minmax(0, 1fr); row-gap: .5rem; }
+  .shaping__row + .shaping__row { margin-top: 1.25rem; }
+  .shaping__label { display: grid; grid-template-columns: 8.5rem 1fr; }
+  .shaping__label strong { grid-row: span 2; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; justify-items: center; align-content: center; padding: 1.25rem 1rem; background: #24101f; color: #f8ecdc; }
+main { width: 100%; max-width: max(36rem, 124vh); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; margin-bottom: 1.4rem; padding-bottom: .9rem; border-bottom: 1px solid #5b3551; }
+h1 { margin: 0; font: 400 clamp(1.45rem, 3vw, 2.1rem)/1.15 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; letter-spacing: -.01em; }
+header p { margin: 0; font: .9375rem/1.4 system-ui, sans-serif; color: #c9adbd; }
+main .shaping { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Six characters in, one word out</h1>
+  <p><i>ʿAqīq</i>, Arabic for carnelian</p>
+</header>
+<!-- use:start -->
+<figure class="shaping">
+  <div class="shaping__row">
+    <p class="shaping__label"><strong>characters</strong><small><b>text</b> six, as typed</small><small><b>font</b> your system’s Arabic</small></p>
+    <div class="shaping__cells shaping__cells--typed" lang="ar" dir="rtl">
+      <div class="shaping__cell">ع<code>U+0639</code></div>
+      <div class="shaping__cell shaping__cell--mark">◌َ<code>U+064E</code></div>
+      <div class="shaping__cell">ق<code>U+0642</code></div>
+      <div class="shaping__cell shaping__cell--mark">◌ِ<code>U+0650</code></div>
+      <div class="shaping__cell">ي<code>U+064A</code></div>
+      <div class="shaping__cell">ق<code>U+0642</code></div>
+    </div>
+  </div>
+  <div class="shaping__row">
+    <p class="shaping__label"><strong>substitution</strong><small><b>engine</b> checks neighbours</small><small><b>font</b> offers joined forms</small></p>
+    <div>
+      <svg class="shaping__arrows" viewBox="0 0 600 30" aria-hidden="true"><path d="M50 3v23m-4-5 4 5 4-5M150 3v23m-4-5 4 5 4-5M250 3v23m-4-5 4 5 4-5M350 3v23m-4-5 4 5 4-5M450 3v23m-4-5 4 5 4-5M550 3v23m-4-5 4 5 4-5"/></svg>
+      <div class="shaping__cells" lang="ar" dir="rtl">
+        <div class="shaping__cell">عـ<code>init</code></div>
+        <div class="shaping__cell shaping__cell--mark">◌َ<code>kept</code></div>
+        <div class="shaping__cell">ـقـ<code>medi</code></div>
+        <div class="shaping__cell shaping__cell--mark">◌ِ<code>kept</code></div>
+        <div class="shaping__cell">ـيـ<code>medi</code></div>
+        <div class="shaping__cell">ـق<code>fina</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="shaping__row">
+    <p class="shaping__label"><strong>positioning</strong><small><b>font</b> sets the anchors</small><small><b>engine</b> moves the vowels</small></p>
+    <div class="shaping__stage">
+      <svg class="shaping__arrows" viewBox="0 0 600 246" aria-hidden="true"><path d="M550 4C550 100 566 152 516 152m6-4-6 4 6 4M450 4C450 32 466 30 466 58m-4-5 4 5 4-5M350 4C350 40 358 36 358 72m-4-5 4 5 4-5M250 4C250 76 312 94 312 156S310 214 332 214m-6-4 6 4-6 4M150 4C150 64 271 44 271 118m-4-5 4 5 4-5M50 4C50 60 184 40 184 92m-4-5 4 5 4-5"/></svg>
+      <p class="shaping__word" lang="ar" dir="rtl" role="img" aria-label="عَقِيق">
+        <span class="shaping__glyph" style="--w:.64" data-base="عـــ"><span>عَـــ</span></span>
+        <span class="shaping__glyph" style="--w:.66" data-base="ـــقـــ"><span>ـــقِـــ</span></span>
+        <span class="shaping__glyph" style="--w:.5"><span>ـــيـــ</span></span>
+        <span class="shaping__glyph" style="--w:.92"><span>ـــق</span></span>
+      </p>
+    </div>
+  </div>
+</figure>
+<!-- use:end -->
+</main>
+</body>
+</html>

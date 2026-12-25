@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Ferries: fares puts itself on the board</title>
+<style id="scene">
+:root{--ink:#0f2522;--sun:#ffc21a;--sea:#b9d2cf;--panel:#f3f8f5;--chalk:#e8f0ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea)}
+body{overflow:hidden;font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:100vh;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide{--d:206px;font-size:28px;font-weight:500}
+.tall{--d:132px;display:none;font-size:15px;font-weight:500}
+.big{font-size:42px;font-weight:600}
+.big-s{font-size:19px;font-weight:600}
+.board{fill:url(#felt);stroke:var(--ink);stroke-width:14}
+.tall .board{stroke-width:8}
+.chalk{fill:var(--chalk)}
+.head{fill:#9dbdb6;letter-spacing:.06em}
+.panel{fill:var(--panel)}
+.strip{fill:var(--sun);stroke:var(--ink);stroke-width:3}
+.strip-s{fill:var(--sun);stroke:var(--ink);stroke-width:2}
+.slot{fill:none;stroke:#7fa39b;stroke-width:3;stroke-dasharray:10 8}
+.tall .slot{stroke-width:2;stroke-dasharray:6 5}
+.wire{fill:none;stroke:var(--ink);stroke-width:4;marker-end:url(#tip)}
+.tall .wire{stroke-width:2.5}
+.num{fill:var(--panel);font-weight:700;text-anchor:middle}
+.wide .num{font-size:22px}
+.tall .num{font-size:14px}
+.mid{text-anchor:middle}
+.name{font-weight:700}
+.dot{fill:none;stroke:var(--ink);stroke-width:20;stroke-linecap:round;stroke-dasharray:.01 200;stroke-dashoffset:-50}
+.dot.in{stroke:var(--sun);stroke-width:14}
+.dot.out{stroke-width:22}
+.dot.run{stroke-width:16;stroke-dasharray:.01 24.99;stroke-dashoffset:12}
+.tall .dot{stroke-width:13}
+.tall .dot.in{stroke-width:9}
+.tall .dot.out{stroke-width:14}
+.tall .dot.run{stroke-width:11}
+@media (max-width:700px),(max-aspect-ratio:9/10){
+.wide{display:none}
+.tall{display:block}
+}
+@media (prefers-reduced-motion:no-preference){
+.fly{animation:post 10s -1.2s infinite cubic-bezier(.45,0,.3,1)}
+.ask{animation:ask 10s -1.2s infinite linear}
+.ans{animation:ans 10s -1.2s infinite linear}
+.know{animation:know 10s -1.2s infinite linear}
+.call{animation:call 10s -1.2s infinite linear}
+.dot.run{animation:run 1.5s infinite linear}
+}
+@keyframes post{
+0%,4%{transform:translateY(var(--d));opacity:1}
+24%,94%{transform:translateY(0);opacity:1}
+97%{transform:translateY(0);opacity:0}
+97.1%{transform:translateY(var(--d));opacity:0}
+100%{transform:translateY(var(--d));opacity:1}
+}
+@keyframes ask{
+0%,28%{stroke-dashoffset:0;opacity:0}
+29%{stroke-dashoffset:0;opacity:1}
+38%{stroke-dashoffset:-100;opacity:1}
+39%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes ans{
+0%,40%{stroke-dashoffset:0;opacity:0}
+41%{stroke-dashoffset:0;opacity:1}
+50%{stroke-dashoffset:-100;opacity:1}
+51%,100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes know{0%,50%{opacity:0}52%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes call{0%,54%{opacity:0}56%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes run{from{stroke-dashoffset:25}to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="felt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1b3a35"/><rect width="8" height="2" fill="#15302c"/></pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f2522"/></marker>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="The fares service starts and posts its name and address on the registry board. Checkout reads the address there and calls fares directly.">
+<defs>
+<g id="ws"><rect class="strip" width="620" height="72"/><g class="big"><text x="24" y="51">fares</text><text x="290" y="51">10.0.4.17:8080</text></g></g>
+</defs>
+<text class="name" x="968" y="84">Skerry Ferries</text>
+<text x="968" y="120">booking system</text>
+
+<path class="wire" d="M388 562V487"/>
+<path class="wire" d="M968 402H730"/>
+<path class="wire" d="M728 426H966"/>
+<path class="wire" d="M968 618H730"/>
+<path class="dot ask" pathLength="100" d="M968 402H728"/>
+<path class="dot out ans" pathLength="100" d="M728 426H968"/>
+<path class="dot in ans" pathLength="100" d="M728 426H968"/>
+<g class="call"><path class="dot run" pathLength="100" d="M968 618H728"/></g>
+
+<circle cx="762" cy="326" r="17"/><text class="num" x="762" y="334">2</text>
+<text x="790" y="336">asks for</text><text x="790" y="370">fares</text>
+<circle cx="762" cy="546" r="17"/><text class="num" x="762" y="554">3</text>
+<text x="790" y="556">calls it</text><text x="790" y="590">directly</text>
+
+<rect class="board" x="55" y="55" width="666" height="422"/>
+<text class="head" x="102" y="112">Registry</text>
+<g class="big chalk">
+<text x="102" y="187">berths</text><text x="368" y="187">10.0.4.9:8080</text>
+<text x="102" y="267">weather</text><text x="368" y="267">10.0.7.22:9000</text>
+<text x="102" y="347">tickets</text><text x="368" y="347">10.0.5.3:8080</text>
+</g>
+<rect class="slot" x="78" y="376" width="620" height="72"/>
+
+<rect class="panel" x="48" y="562" width="680" height="190"/>
+<use href="#ws" x="78" y="582"/>
+<circle cx="96" cy="702" r="17"/><text class="num" x="96" y="710">1</text>
+<text x="126" y="712">Starts, posts its own address</text>
+
+<rect class="panel" x="968" y="340" width="264" height="412"/>
+<text class="big" x="988" y="428">checkout</text>
+<text x="988" y="558">fares is at</text>
+<rect class="slot" x="984" y="582" width="232" height="72"/>
+<g class="know"><rect class="strip" x="984" y="582" width="232" height="72"/><text class="mid name" x="1100" y="628">10.0.4.17:8080</text></g>
+<text x="988" y="712" font-size="26">never hardcoded</text>
+
+<g class="fly"><use href="#ws" x="78" y="376"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 764" role="img" aria-label="The fares service starts and posts its name and address on the registry board. Checkout reads the address there and calls fares directly.">
+<defs>
+<g id="ts"><rect class="strip-s" width="262" height="46"/><g class="big-s"><text x="12" y="30">fares</text><text x="112" y="30">10.0.4.17:8080</text></g></g>
+</defs>
+<text x="16" y="30"><tspan class="name">Skerry Ferries</tspan> booking system</text>
+
+<path class="wire" d="M161 372V318"/>
+<path class="wire" d="M356 566V266H308"/>
+<path class="wire" d="M306 286H336V564"/>
+<path class="wire" d="M60 566V484"/>
+<path class="dot ask" pathLength="100" d="M356 566V266H306"/>
+<path class="dot out ans" pathLength="100" d="M306 286H336V566"/>
+<path class="dot in ans" pathLength="100" d="M306 286H336V566"/>
+<g class="call"><path class="dot run" pathLength="100" d="M60 566V482"/></g>
+
+<circle cx="328" cy="190" r="11"/><text class="num" x="328" y="195">2</text>
+<text x="317" y="222">asks for</text><text x="317" y="241">fares</text>
+<circle cx="92" cy="524" r="11"/><text class="num" x="92" y="529">3</text>
+<text x="111" y="529">calls it directly</text>
+
+<rect class="board" x="20" y="50" width="282" height="262"/>
+<text class="head" x="42" y="81">Registry</text>
+<g class="big-s chalk">
+<text x="42" y="126">berths</text><text x="142" y="126">10.0.4.9:8080</text>
+<text x="42" y="178">weather</text><text x="142" y="178">10.0.7.22:9000</text>
+<text x="42" y="230">tickets</text><text x="142" y="230">10.0.5.3:8080</text>
+</g>
+<rect class="slot" x="30" y="252" width="262" height="46"/>
+
+<rect class="panel" x="16" y="372" width="290" height="110"/>
+<use href="#ts" x="30" y="384"/>
+<circle cx="42" cy="456" r="11"/><text class="num" x="42" y="461">1</text>
+<text x="61" y="461">Starts, posts its own address</text>
+
+<rect class="panel" x="16" y="566" width="358" height="180"/>
+<text class="big-s" x="32" y="600">checkout</text>
+<text x="32" y="638">fares is at</text>
+<rect class="slot" x="32" y="650" width="200" height="46"/>
+<g class="know"><rect class="strip-s" x="32" y="650" width="200" height="46"/><text class="mid big-s" x="132" y="680">10.0.4.17:8080</text></g>
+<text x="32" y="724">never hardcoded</text>
+
+<g class="fly"><use href="#ts" x="30" y="252"/></g>
+</svg>
+</body>
+</html>

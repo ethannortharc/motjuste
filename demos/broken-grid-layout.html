@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmarsh Kiln: winter firing</title>
+<style id="core">
+.broken-grid-layout {
+  --cols: 12;            /* columns between the two page margins */
+  --shift: .5;           /* how far pieces slip off a line, in columns (0 = back in order) */
+  --edge: clamp(1.25rem, 3.75vw, 4rem); /* page margin */
+  --height: 46rem;       /* height of the whole composition */
+  --title: 15.9cqi;      /* headline size, relative to the layout width */
+  --indent: 2;           /* columns the second headline line steps in */
+  --run: 4;              /* columns from that line's start to the block's line */
+  --paper: #e4e8e6;
+  --ink: #14161c;
+  --panel: #dc9582;
+  --block: #1d3ccc;
+  --on-block: #f6f1ea;   /* headline colour where it crosses the block */
+  --guide: rgb(255 255 255 / .17); /* column guides; transparent hides them */
+  --col: calc((100cqi - 2 * var(--edge)) / var(--cols));
+
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--edge) repeat(var(--cols), minmax(0, 1fr)) var(--edge);
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  block-size: var(--height);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.47 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.broken-grid-layout::after { /* the order that everything else departs from */
+  content: "";
+  grid-area: 1 / 2 / -1 / -2;
+  border-right: 1px solid var(--guide);
+  background: repeating-linear-gradient(90deg, var(--guide) 0 1px, transparent 1px calc(100% / var(--cols)));
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.broken-grid-layout > * { margin: 0; }
+.broken-grid-layout svg { display: block; width: 100%; height: 100%; }
+
+.broken-grid-layout__panel {
+  grid-area: 1 / 5 / 14 / 9;
+  margin-right: calc(var(--col) * var(--shift) * -1);
+  background: var(--panel);
+}
+.broken-grid-layout__block {
+  grid-area: 9 / 8 / 15 / -1;
+  margin-left: calc(var(--col) * var(--shift));
+  background: var(--block);
+}
+.broken-grid-layout__title { /* hangs on the block's top edge: one line above, one across */
+  grid-area: 9 / 2 / -1 / -1;
+  z-index: 1;
+  align-self: start;
+  margin-top: -.98em;
+  font-size: min(var(--title), calc(var(--height) * .255));
+  font-weight: 700;
+  line-height: .94;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.broken-grid-layout__title span { /* changes colour exactly at the block's edge */
+  display: block;
+  margin-left: calc(var(--col) * var(--indent));
+  padding-bottom: .12em;
+  background: linear-gradient(90deg, var(--ink) calc(var(--col) * (var(--run) + var(--shift))), var(--on-block) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.broken-grid-layout__inset { grid-area: 13 / 12 / 16 / 14; z-index: 1; background: var(--ink); }
+.broken-grid-layout__note { grid-area: 1 / 2 / 16 / 5; z-index: 1; align-self: end; max-width: 17.5rem; padding-right: 1rem; }
+.broken-grid-layout__note--high { grid-area: 5 / 10 / 9 / 14; align-self: start; }
+
+@media (max-width: 40rem) {
+  .broken-grid-layout { --cols: 6; --title: 18.4cqi; --indent: 1; --run: 2; font-size: .9375rem; }
+  .broken-grid-layout__panel { grid-area: 2 / 4 / 11 / 7; }
+  .broken-grid-layout__block { grid-area: 8 / 5 / 13 / -1; }
+  .broken-grid-layout__title { grid-row-start: 8; }
+  .broken-grid-layout__inset { grid-area: 12 / 6 / 15 / 8; }
+  .broken-grid-layout__note { grid-column: 2 / 6; }
+  .broken-grid-layout__note--high { grid-area: 3 / 2 / 8 / 4; padding-right: .75rem; }
+}
+</style>
+<style id="scene">
+body { margin: 0; position: relative; background: #e4e8e6; }
+.broken-grid-layout { --height: max(100svh, 40rem); }
+.broken-grid-layout a, .top a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.broken-grid-layout a { display: inline-block; margin-top: .7em; font-weight: 700; }
+.broken-grid-layout a:hover, .top a:hover { color: #1d3ccc; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid #1d3ccc; outline-offset: 4px; }
+.top {
+  --edge: clamp(1.25rem, 3.75vw, 4rem);
+  position: absolute; z-index: 2; inset: 0 0 auto;
+  padding: 1.6rem var(--edge);
+  color: #14161c;
+  font: 1.0625rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.top a { text-decoration: none; }
+.top > a { font-weight: 700; letter-spacing: -.01em; }
+.top nav {
+  position: absolute; top: 1.6rem;
+  left: calc(var(--edge) + (100% - 2 * var(--edge)) * 8 / 12);
+  display: flex; gap: 1.6rem;
+}
+@media (max-width: 40rem) {
+  .top { padding-block: .85rem; font-size: .9375rem; }
+  .top nav { top: .85rem; left: auto; right: var(--edge); gap: 1rem; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#home">Saltmarsh Kiln</a>
+  <nav aria-label="Main"><a href="#pots">Pots</a><a href="#classes">Classes</a><a href="#visit">Visit</a></nav>
+</header>
+<main id="home">
+<!-- use:start -->
+<section class="broken-grid-layout">
+  <figure class="broken-grid-layout__panel">
+    <svg viewBox="0 0 444 650" preserveAspectRatio="xMinYMax slice" role="img" aria-label="Tall pink stoneware vase with one handle">
+      <defs>
+        <linearGradient id="bgl-clay"><stop stop-color="#e9b5a4"/><stop offset=".28" stop-color="#f9dccf"/><stop offset=".62" stop-color="#e2a390"/><stop offset="1" stop-color="#b4614d"/></linearGradient>
+        <pattern id="bgl-rings" width="444" height="13" patternUnits="userSpaceOnUse"><path d="M0 6Q180 12 444 6" fill="none" stroke="#8d3f2e" stroke-opacity=".16" stroke-width="1.5"/></pattern>
+        <path id="bgl-vase" d="M136 96C150 130 152 165 146 205 138 262 65 300 65 400 65 500 122 560 126 614H234C238 560 295 500 295 400 295 300 222 262 214 205 208 165 210 130 224 96Z"/>
+      </defs>
+      <path d="M0 574H444V650H0Z" fill="#c67a67"/>
+      <ellipse cx="250" cy="614" rx="150" ry="13" fill="#8d3f2e" opacity=".45"/>
+      <path d="M152 138C84 122 66 214 116 290" fill="none" stroke="#efc3b3" stroke-width="17"/>
+      <use href="#bgl-vase" fill="url(#bgl-clay)"/>
+      <use href="#bgl-vase" fill="url(#bgl-rings)"/>
+      <ellipse cx="180" cy="96" rx="44" ry="9" fill="#8d3f2e" stroke="#f9dccf" stroke-width="4"/>
+    </svg>
+  </figure>
+  <div class="broken-grid-layout__block">
+    <svg viewBox="0 0 590 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#3f62ea" stroke-width="2">
+        <circle cx="400" cy="130" r="250" fill="#2546da" stroke-width="7"/>
+        <circle cx="400" cy="130" r="226"/><circle cx="400" cy="130" r="150" fill="#1d3ccc" stroke-width="5"/>
+        <circle cx="400" cy="130" r="104"/><circle cx="400" cy="130" r="58"/>
+      </g>
+    </svg>
+  </div>
+  <h1 class="broken-grid-layout__title">Thrown <span>off centre</span></h1>
+  <figure class="broken-grid-layout__inset">
+    <svg viewBox="0 0 200 150" role="img" aria-label="White porcelain bowl with a blue band">
+      <path d="M32 48H168C166 94 136 110 122 113V122H78V113C64 110 34 94 32 48Z" fill="#f6f1ea"/>
+      <path d="M34 64H166Q164 74 160 82H40Q36 74 34 64Z" fill="#3f62ea"/>
+      <ellipse cx="100" cy="48" rx="68" ry="8" fill="#c9cfd0"/>
+    </svg>
+  </figure>
+  <p class="broken-grid-layout__note broken-grid-layout__note--high">Floor vase, 62 cm<br>Raw pink stoneware</p>
+  <div class="broken-grid-layout__note">Small-batch stoneware from a one-room pottery on the estuary. Every pot leans a little. We keep the ones that lean well.<br><a href="#pots">See the winter firing</a></div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

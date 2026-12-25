@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One ferry ticket, five small apps</title>
+<style id="scene">
+:root{--sea:#0e3f43;--ink:#0b2f33;--sun:#ffcb2e;--foam:#f7f3e8;--lost:#ff8f70}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",Verdana,sans-serif}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.w,.m{width:100%;height:100vh;height:100svh}
+.m{display:none}
+text{fill:var(--foam);font-size:20px}
+.c{text-anchor:middle}.e{text-anchor:end}
+.d text,.d{fill:var(--ink)}
+.n text{fill:var(--ink);text-anchor:middle;font-weight:700;font-size:22px}
+.n .b{font-size:32px}
+.n .s{font:500 22px ui-monospace,Menlo,Consolas,monospace}
+.b{font-weight:700}
+.big{font-size:25px}
+.t{font-size:18px}
+.px{font-size:18px;font-weight:700;fill:var(--ink);text-anchor:middle;letter-spacing:.06em}
+.ring{fill:var(--sea);stroke:var(--sun)}
+.edge{fill:none;stroke:var(--sun);stroke-width:5}
+.go{stroke-width:9}
+.bad{stroke:var(--lost);stroke-width:5;fill:none}
+.gone{stroke:var(--lost);stroke-width:4;stroke-dasharray:3 12;stroke-linecap:round;opacity:.65}
+.x{stroke:var(--lost);stroke-width:8;stroke-linecap:round;fill:none}
+.ok{stroke:var(--sun);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.lost{fill:var(--lost)}
+.won{fill:var(--sun)}
+.rule{fill:none;stroke:#a9cfcb;stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 11;animation:drip 1.6s linear infinite}
+.li{stroke:var(--foam);stroke-width:2}
+.ld{stroke:var(--ink);stroke-width:2}
+.gl{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.p g{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5));animation:run 6s linear infinite}
+.p g:nth-child(2){animation-delay:-2.2s}
+.p g:nth-child(3){animation-delay:-4.1s}
+.p g:nth-child(4){animation-delay:-1.2s}
+.p g:nth-child(5){animation-delay:-3.3s}
+.p g:nth-child(6){animation-delay:-5s}
+.try1{transform:translate(var(--x),var(--y));animation:one 8s ease-in-out infinite}
+.try2{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5));animation:two 8s ease-in-out infinite}
+.hit{animation:hit 8s ease-out infinite}
+@keyframes drip{to{stroke-dashoffset:-11.1}}
+@keyframes run{from{transform:translate(0,0)}85%,to{transform:translate(var(--x),var(--y))}}
+@keyframes one{0%{transform:translate(0,0);opacity:1}26%{transform:translate(var(--x),var(--y));opacity:1}34%,to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes two{0%,36%{transform:translate(0,0)}86%,to{transform:translate(var(--x),var(--y))}}
+@keyframes hit{0%,24%{transform:scale(1)}30%{transform:scale(1.45)}42%,to{transform:scale(1)}}
+@media (max-width:899px){
+.w{display:none}.m{display:block}
+.m text{font-size:18px}
+.m .n text{font-size:15px}
+.m .n .b{font-size:20px}
+.m .n .s{font-size:15px}
+.m .t{font-size:15px}
+.m .hd{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="a1" d="M-138 0A138 138 0 0 0 138 0"/>
+<path id="a2" d="M-79 0A79 79 0 0 0 79 0"/>
+<g id="r1"><circle class="ring" r="132" stroke-width="36"/><text class="px" style="font-size:23px"><textPath href="#a1" startOffset="50%">proxy</textPath></text></g>
+<g id="r2"><circle class="ring" r="74" stroke-width="28"/><text class="px" style="font-size:18px"><textPath href="#a2" startOffset="50%">proxy</textPath></text></g>
+<circle id="r3" class="ring" r="45" stroke-width="14"/>
+<path id="hex" fill="#f7f3e8" d="M-102 0L-51-88H51L102 0 51 88H-51z"/>
+<circle id="disc" fill="#b9e0e6" r="102"/>
+<path id="oct" fill="#d5e6bd" d="M-22-52H22L52-22V22L22 52H-22L-52 22V-22z"/>
+<path id="hut" fill="#efd0e2" d="M0-54L51-14 34 46H-34L-51-14z"/>
+<path id="tic" fill="#f7f3e8" d="M-49-31H-9A9 9 0 0 0 9-31H49V31H9A9 9 0 0 0-9 31H-49z"/>
+<g id="lock"><rect x="-6.5" y="-2" width="13" height="10" rx="1.5" fill="#0b2f33"/><path d="M-4-2v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#0b2f33" stroke-width="2.4"/></g>
+<g id="k"><circle r="14" fill="#f7f3e8" stroke="#0e3f43" stroke-width="3"/><use href="#lock"/></g>
+<path id="again" class="gl" d="M8 3A8.5 8.5 0 1 1 6-6M7-11V-5H1"/>
+<path id="clock" class="gl" d="M9 0A9 9 0 1 1-9 0 9 9 0 0 1 9 0M0-5V0L4 2"/>
+<path id="cross" class="x" d="M-12-12L12 12M12-12L-12 12"/>
+</defs></svg>
+
+<svg class="w" viewBox="0 0 1280 800" role="img" aria-label="Five ferry booking apps, each wrapped in the same proxy ring. A payment call is lost once, and the proxy sends it again, locked and timed.">
+<path class="rule" d="M132 108V300M320 108V580M640 108V250M960 108V580M1148 108V300"/>
+<path class="edge" d="M320 580L132 300 640 250 1148 300 960 580 640 250z"/>
+<path class="bad" d="M440 542H655"/><path class="gone" d="M702 542H840"/>
+<path class="edge go" d="M440 618H840"/>
+<g class="p">
+<g style="--x:177px;--y:-182px"><use href="#k" x="412" y="485"/></g>
+<g style="--x:177px;--y:182px"><use href="#k" x="691" y="303"/></g>
+<g style="--x:73px;--y:109px"><use href="#k" x="173" y="361"/></g>
+<g style="--x:73px;--y:-109px"><use href="#k" x="1034" y="470"/></g>
+<g style="--x:-360px;--y:36px"><use href="#k" x="566" y="257"/></g>
+<g style="--x:360px;--y:36px"><use href="#k" x="714" y="257"/></g>
+</g>
+<g class="try1" style="--x:190px;--y:0px"><use href="#k" transform="translate(446 542) scale(1.25)"/></g>
+<g class="try2" style="--x:388px;--y:0px"><use href="#k" transform="translate(446 618) scale(1.25)"/></g>
+<g transform="translate(674 542)"><g class="hit"><use href="#cross"/></g></g>
+
+<rect x="44" y="40" width="1192" height="68" fill="#ffcb2e"/>
+<g class="d"><text class="b" x="70" y="83" style="font-size:27px">Same rules for every proxy</text>
+<use href="#lock" transform="translate(500 73) scale(1.3)"/><text class="big" x="522" y="82">lock every call</text>
+<use href="#again" x="756" y="75"/><text class="big" x="778" y="82">retry if lost</text>
+<use href="#clock" x="990" y="74"/><text class="big" x="1012" y="82">time every call</text></g>
+
+<use href="#r1" x="320" y="580"/><use href="#r1" x="960" y="580"/>
+<use href="#r2" x="132" y="300"/><use href="#r2" x="640" y="250"/><use href="#r2" x="1148" y="300"/>
+<use href="#hex" x="320" y="580"/><use href="#disc" x="960" y="580"/>
+<use href="#oct" x="132" y="300"/><use href="#hut" x="640" y="250"/><use href="#tic" x="1148" y="300"/>
+<g class="n">
+<text class="b" x="320" y="574">Booking</text><text class="s" x="320" y="610">pay €48</text>
+<text class="b" x="960" y="574">Payment</text><text class="s" x="960" y="610">pay €48</text>
+<text x="132" y="307">Weather</text><text x="640" y="257">Cabins</text><text x="1148" y="307">Tickets</text>
+</g>
+
+<text class="big lost c" x="640" y="508">1st try: lost</text>
+<path class="ok" d="M541 655l7 8 13-17"/><text class="big won" x="574" y="664">2nd try: 38 ms</text>
+<text class="t" x="530" y="410">9 ms</text><text class="t e" x="750" y="410">12 ms</text>
+<text class="t e" x="178" y="425">6 ms</text><text class="t" x="1102" y="425">8 ms</text>
+<text class="t c" x="440" y="244">4 ms</text><text class="t c" x="840" y="244">11 ms</text>
+
+<path class="li" d="M158 580H170M1110 580H1122"/><path class="ld" d="M170 580H234M1092 580H1110"/>
+<circle class="d" cx="234" cy="580" r="4"/><circle class="d" cx="1092" cy="580" r="4"/>
+<text class="e" x="150" y="575">app code,</text><text class="e" x="150" y="599">unchanged</text>
+<text x="1130" y="575">same proxy</text><text x="1130" y="599">on every app</text>
+<text class="c" x="640" y="762" style="font-size:22px">One ferry ticket, five small apps</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="Five ferry booking apps, each wrapped in the same proxy ring. A payment call is lost once, and the proxy sends it again, locked and timed.">
+<path class="rule" d="M78 104V185M185 104V325M318 104V185M14 104V640H185M377 104V735H318"/>
+<path class="edge" d="M185 325L78 185H318L185 325M318 185V735L185 640"/>
+<path class="bad" d="M157 390V470"/><path class="gone" d="M157 512V575"/>
+<path class="edge go" d="M213 390V575"/>
+<g class="p">
+<g style="--x:35px;--y:45px"><use href="#k" transform="translate(105 221) scale(.8)"/></g>
+<g style="--x:51px;--y:-53px"><use href="#k" transform="translate(236 271) scale(.8)"/></g>
+<g style="--x:-150px;--y:0px"><use href="#k" transform="translate(273 185) scale(.8)"/></g>
+<g style="--x:0px;--y:460px"><use href="#k" transform="translate(318 230) scale(.8)"/></g>
+<g style="--x:36px;--y:26px"><use href="#k" transform="translate(245 683) scale(.8)"/></g>
+</g>
+<g class="try1" style="--x:0px;--y:66px"><use href="#k" x="157" y="393"/></g>
+<g class="try2" style="--x:0px;--y:178px"><use href="#k" x="213" y="393"/></g>
+<g transform="translate(157 488)"><g class="hit"><use href="#cross" transform="scale(.8)"/></g></g>
+
+<rect x="6" y="16" width="378" height="88" fill="#ffcb2e"/>
+<g class="d"><text class="b c hd" x="195" y="49">Same rules for every proxy</text>
+<use href="#lock" x="66" y="78"/><text x="82" y="84">lock</text>
+<use href="#again" x="168" y="79"/><text x="185" y="84">retry</text>
+<use href="#clock" x="276" y="78"/><text x="293" y="84">time</text></g>
+
+<use href="#r2" x="185" y="325"/><use href="#r2" x="185" y="640"/>
+<use href="#r3" x="78" y="185"/><use href="#r3" x="318" y="185"/><use href="#r3" x="318" y="735"/>
+<use href="#hex" transform="translate(185 325) scale(.54)"/><use href="#disc" transform="translate(185 640) scale(.53)"/>
+<use href="#oct" transform="translate(78 185) scale(.67)"/><use href="#hut" transform="translate(318 185) scale(.67)"/><use href="#tic" transform="translate(318 735) scale(.67)"/>
+<g class="n">
+<text class="b" x="185" y="324">Booking</text><text class="s" x="185" y="346">pay €48</text>
+<text class="b" x="185" y="639">Payment</text><text class="s" x="185" y="661">pay €48</text>
+<text x="78" y="190">Weather</text><text x="318" y="190">Cabins</text><text x="318" y="740">Tickets</text>
+</g>
+
+<text class="lost e" x="130" y="482">1st try</text><text class="lost e" x="130" y="504">lost</text>
+<text class="won" x="238" y="482">2nd try</text><text class="won" x="238" y="504">38 ms</text>
+<path class="ok" d="M241 524l6 7 11-14"/>
+<text class="t" x="208" y="167">4 ms</text><text class="t" x="333" y="430">11 ms</text>
+<path class="ld" d="M153 673L134 713"/><path class="li" d="M134 713L122 739"/><circle class="d" cx="153" cy="673" r="3"/>
+<text x="26" y="760">app code, unchanged</text>
+</svg>
+</body>
+</html>

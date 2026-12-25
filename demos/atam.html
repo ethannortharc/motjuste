@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Ferries: cabin booking design review</title>
+<style id="scene">
+:root{--ink:#10263b;--sea:#d5e3e6;--band:#eef5f6;--sun:#ffcd2e;--met:#08706a;--miss:#c02c1a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sea);color:var(--ink);font:500 17px/1.32 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{display:grid;min-height:100vh;max-width:1480px;margin:auto;padding:32px 40px;gap:10px 14px;
+grid-template-columns:minmax(0,470fr) minmax(0,185fr) minmax(0,185fr) minmax(0,330fr);
+grid-template-rows:auto repeat(4,minmax(96px,1fr)) auto}
+h1{font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-.02em;max-width:9.5em}
+h2,h3{font-weight:700;line-height:1.18}
+.root{grid-area:1/1;padding-top:12px}
+.root p{margin-top:8px}
+
+/* columns: the design decisions */
+.band{background:var(--band);grid-row:1/7}
+.k1{grid-column:2}.k2{grid-column:3}.k3{grid-column:4}
+.band.k3{background:var(--sun)}
+.head{grid-row:1;padding:16px 14px 6px}
+.head small{display:block;font-size:14px;margin-bottom:4px}
+.head h2{font-size:18px}
+.head.k3{padding:16px 20px 8px}
+.head.k3 h2{font-size:25px}
+.dial{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;white-space:nowrap}
+.track{flex:1;height:26px;border-radius:13px;background:var(--ink);position:relative}
+.track i{position:absolute;top:4px;left:calc(100% - 40px);width:36px;height:18px;border-radius:9px;background:var(--sun);animation:knob 11s ease-in-out infinite}
+
+/* rows: the goals, as a tree */
+.trunk{grid-column:1;grid-row:2/5;width:3px;margin:0 0 0 6px;background:var(--ink)}
+.goal{grid-column:1;position:relative;padding:0 46px 0 46px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.goal:before{content:"";position:absolute;left:6px;top:calc(50% - 1px);width:28px;height:3px;background:var(--ink)}
+.g4:after{content:"";position:absolute;left:6px;top:-10px;height:calc(50% + 11px);width:3px;background:var(--ink)}
+.goal h3{font-size:22px}
+.goal h3 span{font-size:14px;font-weight:500;margin-left:6px;white-space:nowrap}
+.g1{grid-row:2}.g2{grid-row:3}.g3{grid-row:4}.g4{grid-row:5}
+.wire{height:3px;background:var(--ink);align-self:center;margin:0 30px 0 -44px}
+.wire.g1,.wire.g2{grid-column:2/5}.wire.g3{grid-column:2}.wire.g4{grid-column:2/4}
+
+/* crossings: what the decision does to the goal */
+.cell{display:grid;align-items:center;margin:0 10px;padding:8px 12px;background:var(--met);color:#fff;font-size:15px}
+.cell>span{grid-area:1/1}
+.cell b{display:block;font-size:25px;line-height:1.1;letter-spacing:-.01em}
+.cell.k3{margin:0 14px;padding:8px 18px;font-size:17px}
+.cell.k3 b{font-size:38px}
+.cell.g1{animation:sink 11s infinite}
+.cell.g2{background:var(--miss);animation:lift 11s infinite}
+.a{animation:a 11s infinite}
+.b{opacity:0;animation:b 11s infinite}
+
+/* findings */
+.find{grid-row:6;padding:8px 14px 16px;font-size:15px}
+.find h2{font-size:19px;margin-bottom:3px}
+.find.k3{grid-row:4/7;padding:14px 20px 16px;font-size:19px;display:flex;flex-direction:column}
+.find.k3 h2{font-size:56px;line-height:.98;letter-spacing:-.035em;margin-bottom:12px}
+.risk{margin-top:auto;padding-top:10px;border-top:3px solid var(--ink);font-weight:700;font-size:17px}
+
+@keyframes knob{0%,42%{left:calc(100% - 40px)}50%,92%{left:4px}100%{left:calc(100% - 40px)}}
+@keyframes sink{0%,43%{background:var(--met)}49%,93%{background:var(--miss)}99%,100%{background:var(--met)}}
+@keyframes lift{0%,43%{background:var(--miss)}49%,93%{background:var(--met)}99%,100%{background:var(--miss)}}
+@keyframes a{0%,42%{opacity:1}46%,96%{opacity:0}100%{opacity:1}}
+@keyframes b{0%,46%{opacity:0}50%,92%{opacity:1}96%,100%{opacity:0}}
+
+@media(max-width:940px){
+body{font-size:13px}
+main{padding:14px 16px;gap:6px 14px;max-width:640px;grid-template-columns:minmax(0,165fr) minmax(0,179fr);grid-template-rows:auto}
+h1{font-size:23px;max-width:none}
+.root{grid-area:1/1/2/3;padding:0 0 4px}
+.root p{margin-top:2px;font-size:14px}
+.k1,.k2,.k3{grid-column:2}
+.head small{display:none}
+.band.k3{grid-row:2/6}.band.k1{grid-row:6/9}.band.k2{grid-row:9/12}
+.head,.head.k3{padding:8px 10px 0}
+.head.k3{grid-row:2}.head.k1{grid-row:6}.head.k2{grid-row:9}
+.head h2{font-size:14px}.head.k3 h2{font-size:18px}
+.dial{gap:7px;margin-top:7px;font-size:14px}
+.trunk{grid-row:2/9}
+.goal{padding:0 4px 0 24px}
+.goal:before{width:13px}
+.g4:after{top:-6px;height:calc(50% + 7px)}
+.goal h3{font-size:16px}
+.goal h3 span{display:block;margin:0;font-size:12px}
+.goal.g1,.wire.g1,.cell.g1{grid-row:3}
+.goal.g2,.wire.g2,.cell.g2{grid-row:4}
+.goal.g3,.wire.g3{grid-row:6/9}.cell.g3{grid-row:7}
+.goal.g4,.wire.g4{grid-row:9/12}.cell.g4{grid-row:10}
+.wire.wire{grid-column:2;margin:0 30px 0 -14px}
+.cell,.cell.k3{margin:0 8px;padding:5px 10px;font-size:13px}
+.cell b{font-size:19px}.cell.k3 b{font-size:25px}
+.find,.find.k3{padding:0 10px 8px;font-size:13px}
+.find.k3{grid-row:5;padding-top:4px}
+.find.k1{grid-row:8}.find.k2{grid-row:11}
+.find h2{font-size:15px;margin:0}
+.find.k3 h2{font-size:23px;line-height:1.1;margin-bottom:3px}
+.risk{margin-top:6px;padding-top:4px;border-top-width:2px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,.cell,.track i{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<i class="band k1"></i><i class="band k2"></i><i class="band k3"></i>
+
+<header class="root"><h1>Skerry Ferries cabin booking</h1><p>Design review, before building</p></header>
+
+<i class="trunk"></i>
+<i class="wire g1"></i><i class="wire g2"></i><i class="wire g3"></i><i class="wire g4"></i>
+
+<section class="goal g1"><h3>Speed <span>vital, hard</span></h3><p>Free cabins shown within 1 s on a holiday Friday</p></section>
+<section class="goal g2"><h3>Correctness <span>vital, hard</span></h3><p>Two people tap the last cabin, only one gets it</p></section>
+<section class="goal g3"><h3>Uptime <span>vital, medium</span></h3><p>Main server dies, booking is back within 30 s</p></section>
+<section class="goal g4"><h3>Change <span>useful, easy</span></h3><p>A new port goes on sale within 2 days</p></section>
+
+<div class="head k1"><small>Decision</small><h2>Standby server in a second port</h2></div>
+<div class="head k2"><small>Decision</small><h2>Ports kept as data, not code</h2></div>
+<div class="head k3"><small>Decision</small><h2>Cache the list of free cabins</h2>
+<div class="dial"><span>0 s</span><span class="track"><i></i></span><span>60 s</span></div></div>
+
+<div class="cell k3 g1"><span class="a"><b>0.4 s</b>goal met</span><span class="b" aria-hidden="true"><b>6 s</b>goal missed</span></div>
+<div class="cell k3 g2"><span class="a"><b>Sold twice</b>goal missed</span><span class="b" aria-hidden="true"><b>Sold once</b>goal met</span></div>
+<div class="cell k1 g3"><span><b>20 s</b>goal met</span></div>
+<div class="cell k2 g4"><span><b>3 hours</b>goal met</span></div>
+
+<div class="find k1"><h2>Sensitivity point</h2><p>Uptime hangs on this alone</p></div>
+<div class="find k2"><h2>Non-risk</h2><p>Safe, with room to spare</p></div>
+<div class="find k3"><h2>Tradeoff point</h2><p>One setting, two goals, opposite results</p><p class="risk">Risk: settle before building</p></div>
+</main>
+</body>
+</html>

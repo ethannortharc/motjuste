@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wibb clears the toaster</title>
+<style id="core">
+.squash-and-stretch {
+  --size: clamp(2.5rem, 10vw, 7rem); /* resting size of the body */
+  --hop: 6.4;       /* hop length, in bodies */
+  --rise: 2.9;      /* hop height, in bodies */
+  --squash: 1.7;    /* width on impact; height becomes 1 / this */
+  --stretch: 1.4;   /* length at speed; width becomes 1 / this */
+  --time: 2.2s;     /* one hop */
+  --fill: #a2e60c;  /* moving body */
+  --still: #d3f57f; /* frozen poses */
+  --edge: #5f9606;  /* outline and shade */
+
+  /* every pose is n by 1/n, so the area never changes */
+  --flat: var(--squash) calc(1 / var(--squash));
+  --long: calc(1 / var(--stretch)) var(--stretch);
+  --mid: calc(2 / (1 + var(--stretch))) calc((1 + var(--stretch)) / 2);
+  --slope: calc(var(--hop) / var(--rise));
+  position: relative;
+  font-size: var(--size);
+  width: calc((var(--hop) + var(--squash)) * 1em);
+  height: calc((var(--rise) + 1) * 1em);
+}
+/* A frame is frozen at --at (0 to 1 along the hop); --live plays. */
+.squash-and-stretch__frame {
+  --at: 0;
+  --play: paused;
+  position: absolute;
+  bottom: 0;
+  left: calc((var(--squash) - 1) * .5em);
+  width: 1em;
+  height: 1em;
+}
+.squash-and-stretch__frame:not(.squash-and-stretch__frame--live) { --fill: var(--still); }
+.squash-and-stretch__frame--live { --play: running; }
+.squash-and-stretch__body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.squash-and-stretch__frame--live::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -.06em;
+  height: .15em;
+  border-radius: 50%;
+  background: rgb(40 20 90 / .32);
+}
+.squash-and-stretch__frame,
+.squash-and-stretch__body,
+.squash-and-stretch__frame--live::before {
+  animation: squash-and-stretch-travel var(--time) linear calc(var(--at) * var(--time) * -1) infinite alternate var(--play);
+}
+.squash-and-stretch__body { animation-name: squash-and-stretch-pose; }
+.squash-and-stretch__frame--live::before { animation-name: squash-and-stretch-shadow; }
+
+@keyframes squash-and-stretch-travel {
+  0%, 15% { translate: 0; }
+  85%, 100% { translate: calc(var(--hop) * 1em); }
+}
+@keyframes squash-and-stretch-pose { /* rotate keeps the long axis on the path */
+  0%, 100% { translate: 0 calc((1 - 1 / var(--squash)) * .5em); rotate: 0deg; scale: var(--flat); animation-timing-function: ease-in; }
+  8%, 92% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+  15% { translate: 0 calc((1 - var(--stretch)) * .5em); rotate: atan(var(--slope) / 4); scale: var(--long); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  25% { rotate: atan(var(--slope) / 2.86); scale: var(--long); }
+  36% { rotate: atan(var(--slope) / 1.6); scale: var(--mid); }
+  50% { translate: 0 calc(var(--rise) * -1em); rotate: 0deg; scale: 1 1; animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  64% { rotate: atan(var(--slope) / -1.6); scale: var(--mid); }
+  75% { rotate: atan(var(--slope) / -2.86); scale: var(--long); }
+  85% { translate: 0 calc((1 - var(--stretch)) * .5em); rotate: atan(var(--slope) / -4); scale: var(--long); }
+}
+@keyframes squash-and-stretch-shadow {
+  0%, 100% { scale: 1.75 1; opacity: 1; }
+  15%, 85% { scale: .8 1; opacity: .8; }
+  50% { scale: .5 .7; opacity: .35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .squash-and-stretch__frame--live { --play: paused; --at: 1; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; color: #2c1a5e; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif; }
+.kitchen {
+  display: grid;
+  grid-template: 1fr 56px auto / 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    linear-gradient(rgb(255 255 255 / .3) 2px, transparent 2px) 50% 0 / 80px 80px,
+    linear-gradient(90deg, rgb(255 255 255 / .3) 2px, transparent 2px) 50% 0 / 80px 80px,
+    #c6b4f4;
+}
+.counter { grid-area: 2 / 1; margin-top: -34px; background: linear-gradient(#d9ccfb, #ece4ff); }
+.kitchen .squash-and-stretch { --size: min(10.4vw, 16.4vh); grid-area: 1 / 1; place-self: end center; }
+
+.arc {
+  position: absolute; left: .85em; top: .5em;
+  width: calc(var(--hop) * 1em); height: calc((var(--rise) - .2) * 1em);
+  overflow: visible; fill: none; stroke: #5534a8; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 11;
+}
+.toaster { position: absolute; left: 50%; bottom: 12px; width: 1.9em; translate: -50%; }
+.box {
+  inset: calc(50% - var(--h) * .5em - 6px) calc(50% - var(--w) * .5em - 6px);
+  width: auto; height: auto;
+  border: 1.5px solid #2c1a5e;
+  scale: 1 !important;
+}
+.size { position: absolute; margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.size span { display: inline-block; margin: 0 .3em; }
+.size--long { right: calc(100% - var(--size) * var(--x, 1.42)); bottom: calc(var(--size) * var(--y, 2.42)); text-align: right; }
+.size--long span { display: block; }
+.size--round { left: 0; right: 0; bottom: calc(100% + 12px); text-align: center; }
+.size--flat { right: 0; top: calc(100% + 13px); min-width: calc(var(--size) * 1.7); text-align: center; }
+
+.front {
+  grid-area: 3 / 1;
+  display: grid; grid-template-columns: 1fr 150px 1fr; align-items: center; gap: 32px;
+  padding: 34px max(32px, 8.5vw) 40px;
+  border-top: 16px solid #a78ce8;
+  background: #5335ab; color: #fff;
+}
+.front::before { content: ""; order: 1; height: 12px; border-radius: 6px; background: #c6b4f4; box-shadow: 0 5px 0 #3f2690; }
+h1 { margin: 0; font-size: clamp(30px, 3vw, 44px); line-height: 1.08; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+.front p { order: 2; margin: 0; justify-self: end; font-size: 17px; line-height: 1.45; color: #e6dcff; }
+
+@media (max-width: 640px) {
+  .kitchen .squash-and-stretch { --size: min(14.4vw, 7.6vh); --hop: 4.7; --rise: 6.2; }
+  .size { font-size: 13px; }
+  .size--long { --x: 1.15; --y: 4.15; }
+  .front { grid-template-columns: 1fr; gap: 14px; padding: 22px 24px 30px; }
+  .front::before { order: -1; width: 110px; justify-self: center; margin-bottom: 8px; }
+  .front p { justify-self: start; font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="kitchen">
+  <div class="counter"></div>
+
+  <div class="squash-and-stretch">
+    <svg class="toaster" viewBox="0 0 190 150" aria-hidden="true">
+      <path d="M50 70V32q-14-24 12-28h56q26 4 12 28v38z" fill="#f7deae" stroke="#c98f4e" stroke-width="6"/>
+      <path d="M34 134h22v14H34zM124 134h22v14h-22z" fill="#3f2690"/>
+      <rect x="164" y="74" width="24" height="12" rx="6" fill="#3f2690"/>
+      <rect x="10" y="46" width="160" height="94" rx="28" fill="#7d5dd6"/>
+      <path d="M38 46h104q28 0 28 28H10q0-28 28-28z" fill="#9b80e6"/>
+      <circle cx="136" cy="108" r="12" fill="#c6b4f4"/><path d="M136 108v-9" stroke="#3f2690" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 98h62M36 114h62" stroke="#6243bd" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50-100 100 100" vector-effect="non-scaling-stroke"/></svg>
+    <i class="squash-and-stretch__frame" style="--at:.25"><b class="squash-and-stretch__body box" style="--w:.714;--h:1.4"></b></i>
+    <i class="squash-and-stretch__frame" style="--at:.5"><b class="squash-and-stretch__body box" style="--w:1;--h:1"></b></i>
+    <i class="squash-and-stretch__frame" style="--at:1"><b class="squash-and-stretch__body box" style="--w:1.7;--h:.588"></b></i>
+    <p class="size size--long"><span>0.71 wide</span><span>1.40 tall</span></p>
+    <p class="size size--round"><span>1.00 wide</span><span>1.00 tall</span></p>
+    <p class="size size--flat"><span>1.70 wide</span><span>0.59 tall</span></p>
+  </div>
+
+  <!-- use:start -->
+  <div class="squash-and-stretch" role="img" aria-label="A green jelly hopping: flat on the ground, long in flight, round at the top">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="jelly" viewBox="-50 -50 100 100" overflow="visible">
+        <path d="M0-49C31-49 49-27 49 4 49 36 35 49 0 49S-49 36-49 4C-49-27-31-49 0-49Z" style="fill:var(--fill);stroke:var(--edge);stroke-width:2.5"/>
+        <path d="M46 6C46 35 32 46 0 46S-46 35-46 6C-40 28-26 35 0 35S40 28 46 6Z" style="fill:var(--edge);opacity:.3"/>
+        <path d="M-34-12Q-29-32-11-38" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+        <g fill="#1c2a08"><ellipse cx="-15" cy="-3" rx="6.5" ry="8.5"/><ellipse cx="17" cy="-3" rx="6.5" ry="8.5"/></g>
+        <g fill="#fff"><circle cx="-13" cy="-6" r="2.4"/><circle cx="19" cy="-6" r="2.4"/></g>
+        <path d="M-6 13Q1 20 8 13" fill="none" stroke="#1c2a08" stroke-width="3.5" stroke-linecap="round"/>
+      </symbol>
+    </svg>
+    <!-- frozen poses: remove them to keep only the moving one -->
+    <i class="squash-and-stretch__frame" style="--at:0"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:.25"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:.36"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:.5"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:.64"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:.75"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame" style="--at:1"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+    <i class="squash-and-stretch__frame squash-and-stretch__frame--live"><svg class="squash-and-stretch__body"><use href="#jelly"/></svg></i>
+  </div>
+  <!-- use:end -->
+
+  <header class="front">
+    <h1>Wibb clears the toaster</h1>
+    <p>Breakfast Shift, scene 4<br>One hop in seven key poses</p>
+  </header>
+</main>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Salt Road, Late August</title>
+<style id="core">
+.abstract-expressionism{
+  --linen:#b99f77;   /* raw cloth left showing between the paint */
+  --ink:#16120f;     /* black enamel */
+  --cream:#f3e8d1;   /* house-paint white */
+  --rust:#a8431d;    /* earth red */
+  --slate:#62787a;   /* rare cool accent */
+  --load:3.2px;      /* paint on the stick: thinnest width of a throw */
+  --shift:0px;       /* slides the swells and pools along a throw */
+  display:block;
+  max-width:100%;
+  height:auto;
+  background:var(--linen);
+  isolation:isolate;
+}
+/* one coat of paint: wobble, surface tension, relief, cast shadow */
+.abstract-expressionism__coat{filter:url(#ae-impasto)}
+.abstract-expressionism__coat--ink{color:var(--ink)}
+.abstract-expressionism__coat--cream{color:var(--cream)}
+.abstract-expressionism__coat--rust{color:var(--rust)}
+/* a throw: the same line four times, each wider and shorter, so it swells and pools */
+.abstract-expressionism__throw{
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:var(--load);
+}
+.abstract-expressionism__throw>:nth-child(2){
+  stroke-width:calc(var(--load)*2.2);
+  stroke-dasharray:150 90 60 210 240 130;
+  stroke-dashoffset:var(--shift);
+}
+.abstract-expressionism__throw>:nth-child(3){
+  stroke-width:calc(var(--load)*3.6);
+  stroke-dasharray:90 135 30 265 160 200;
+  stroke-dashoffset:calc(var(--shift) - 30px);
+}
+.abstract-expressionism__throw>:nth-child(4){
+  stroke-width:calc(var(--load)*5.4);
+  stroke-dasharray:30 510 40 300;
+  stroke-dashoffset:calc(var(--shift) - 60px);
+}
+/* noise-made layers: thin skeins, flicked drops, fine mist, soaked-in stain */
+.abstract-expressionism__web{fill:currentColor;filter:url(#ae-web-f)}
+.abstract-expressionism__spatter{fill:currentColor;filter:url(#ae-spatter-f)}
+.abstract-expressionism__mist{fill:currentColor;filter:url(#ae-mist-f)}
+.abstract-expressionism__stain{fill:var(--ink);opacity:.55;filter:url(#ae-stain-f);mix-blend-mode:multiply}
+</style>
+<style id="scene">
+body{margin:0}
+.room{
+  position:relative;width:1280px;height:800px;overflow:hidden;
+  background:
+    radial-gradient(760px 420px at 50% 0,#fffaf0cc,#fffaf000),
+    linear-gradient(#ddd7cc,#cfc8bb 82%);
+}
+.room__floor{
+  position:absolute;inset:650px 0 0;
+  background:
+    radial-gradient(660px 90px at 50% 0,#3a2a1c8c,#3a2a1c00),
+    linear-gradient(#8d8479,#a79e92 45%,#8b8277);
+  box-shadow:inset 0 5px 0 #37302a,inset 0 14px 14px -6px #2a211a80;
+}
+.room__work{
+  position:absolute;left:60px;top:48px;width:1160px;height:540px;
+  box-shadow:0 1px 0 1px #6d5a3e,0 5px 5px #2b201566,0 26px 34px -4px #2b201573,0 50px 60px #2b20152e;
+}
+.room__work::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(#fff6e01f,#fff6e000 40%,#1a100624);
+}
+.room__bench{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div class="room" role="img" aria-label="A wall-sized canvas of tangled black, cream and rust paint, with a small wooden bench in front of it">
+<div class="room__floor"></div>
+<div class="room__work">
+<!-- use:start -->
+<svg class="abstract-expressionism" viewBox="0 0 1160 540" width="1160" height="540" aria-hidden="true">
+<defs>
+  <filter id="ae-impasto" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1200" height="580" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".017" numOctaves="4" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.5"/>
+    <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 12 -4" result="p"/>
+    <feGaussianBlur stdDeviation="1.8" result="b"/>
+    <feComposite in="b" in2="n" operator="arithmetic" k1="1.1" k2=".4" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="7" diffuseConstant="1.36" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="45"/></feDiffuseLighting>
+    <feComposite in="p" in2="l" operator="arithmetic" k1="1" result="d"/>
+    <feSpecularLighting in="h" surfaceScale="7" specularConstant=".6" specularExponent="38" lighting-color="#fff4e0"><feDistantLight azimuth="235" elevation="45"/></feSpecularLighting>
+    <feComposite in2="p" operator="in" result="s"/>
+    <feMerge><feMergeNode in="d"/><feMergeNode in="s"/></feMerge>
+    <feDropShadow dx="1.5" dy="2.5" stdDeviation="1.4" flood-color="#1a0f06" flood-opacity=".55"/>
+  </filter>
+  <filter id="ae-web-f" x="0" y="0" width="1" height="1">
+    <feTurbulence type="turbulence" baseFrequency=".007 .011" numOctaves="1" seed="21"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30 1.4" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <filter id="ae-spatter-f" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency=".075" numOctaves="2" seed="5" result="f"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".008" numOctaves="2" seed="9" result="c"/>
+    <feComposite in="f" in2="c" operator="arithmetic" k2=".6" k3=".3"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 30 -17.6" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <filter id="ae-mist-f" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="2" seed="3"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 18 -13.5" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <filter id="ae-stain-f" x="0" y="0" width="1" height="1">
+    <feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="5" seed="12"/>
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.5" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <pattern id="ae-linen" width="6" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 1.5h3M3 4.5h3" stroke="#fff3d6" stroke-opacity=".28"/>
+    <path d="M1.5 3v3M4.5 0v3" stroke="#3b2a16" stroke-opacity=".3"/>
+  </pattern>
+  <path id="ae-p1" d="M-30 120C90-40 200 40 170 190S10 330 120 420S330 380 300 240S190 60 330 50S520 210 440 330S300 520 460 500S640 330 600 190S480 20 640 40S800 240 720 360S620 540 780 490S960 300 880 180S790 10 930 60S1100 230 1010 340S930 530 1070 470S1130 250 1200 200"/>
+  <path id="ae-p2" d="M-20 460C160 500 260 260 420 300S480 420 390 410S340 250 520 180S860 160 900 60S760-10 740 110S900 330 1040 290S1190 120 1080 110S940 260 1000 420S860 560 700 470S560 300 620 270S760 330 660 400S240 540 130 400S60 180 200 120S330 170 260 230S60 260-30 200"/>
+  <path id="ae-p3" d="M60-20C40 90 130 150 90 230S-10 300 40 340S190 300 210 360S120 470 200 500S340 440 360 350S290 230 370 180S500 240 520 130S430 40 540 10S690 60 660 160S560 250 640 300S800 230 830 300S730 420 800 460S960 400 950 300S880 170 980 130S1120 170 1100 260S1010 380 1100 430S1180 480 1130 560"/>
+  <path id="ae-p4" d="M-20 60Q300 10 560 250T1180 470M-20 380Q260 180 640 120T1190 40M180 560C260 300 300 200 290-20M700 560C650 380 860 260 840-20M1000 560C960 400 1120 200 1060-20M420-20C400 160 560 340 500 560"/>
+  <g id="ae-a" class="abstract-expressionism__throw"><use href="#ae-p1"/><use href="#ae-p1"/><use href="#ae-p1"/><use href="#ae-p1"/></g>
+  <g id="ae-b" class="abstract-expressionism__throw"><use href="#ae-p2"/><use href="#ae-p2"/><use href="#ae-p2"/><use href="#ae-p2"/></g>
+  <g id="ae-c" class="abstract-expressionism__throw"><use href="#ae-p3"/><use href="#ae-p3"/><use href="#ae-p3"/><use href="#ae-p3"/></g>
+  <g id="ae-d" class="abstract-expressionism__throw"><use href="#ae-p4"/><use href="#ae-p4"/><use href="#ae-p4"/><use href="#ae-p4"/></g>
+  <rect id="ae-web" class="abstract-expressionism__web" x="-40" y="-40" width="1240" height="620"/>
+  <rect id="ae-spatter" class="abstract-expressionism__spatter" x="-40" y="-40" width="1240" height="620"/>
+  <rect id="ae-mist" class="abstract-expressionism__mist" width="1160" height="540"/>
+</defs>
+<rect width="1160" height="540" fill="url(#ae-linen)"/>
+<rect class="abstract-expressionism__stain" width="1160" height="540"/>
+<g class="abstract-expressionism__coat abstract-expressionism__coat--ink">
+  <use href="#ae-web"/>
+  <use href="#ae-a" style="--load:2.8px"/>
+  <use href="#ae-d" transform="matrix(-1 0 0 1 1160 0)" style="--shift:210px"/>
+</g>
+<g class="abstract-expressionism__coat abstract-expressionism__coat--rust">
+  <use href="#ae-spatter" transform="matrix(-1 0 0 1 1160 0)"/>
+  <use href="#ae-b" transform="matrix(1 0 0 -1 0 540)" style="--load:3.6px"/>
+  <use href="#ae-c" transform="rotate(180 580 270)" style="--shift:330px"/>
+  <use href="#ae-a" transform="translate(-70 130) rotate(-6) scale(1.12 .8)" style="--load:2.4px;--shift:500px"/>
+</g>
+<g class="abstract-expressionism__coat abstract-expressionism__coat--cream">
+  <use href="#ae-web" transform="rotate(180 580 270)"/>
+  <use href="#ae-a" transform="matrix(1 0 0 -1 40 550)" style="--load:3.8px;--shift:140px"/>
+  <use href="#ae-d" transform="translate(60 -30)" style="--load:3px;--shift:420px"/>
+  <use href="#ae-c" transform="translate(-60 -50) scale(1.1 1.2)" style="--load:2.6px;--shift:640px"/>
+</g>
+<use href="#ae-mist" color="#f3e8d1"/>
+<g class="abstract-expressionism__coat abstract-expressionism__coat--ink">
+  <use href="#ae-spatter"/>
+  <use href="#ae-b" style="--load:4.8px;--shift:90px"/>
+  <use href="#ae-c" transform="matrix(-1 0 0 1 1150 0)" style="--load:4.2px;--shift:560px"/>
+  <use href="#ae-d" transform="translate(-50 20) rotate(3)" style="--load:3.4px;--shift:700px"/>
+</g>
+<g class="abstract-expressionism__coat abstract-expressionism__coat--cream">
+  <use href="#ae-spatter" transform="rotate(180 580 270)"/>
+  <use href="#ae-d" transform="translate(1210 30) scale(-1 .9)" style="--load:2.2px;--shift:300px;color:var(--slate)"/>
+  <use href="#ae-a" transform="translate(1190 -20) scale(-1 1.1)" style="--load:2.8px;--shift:760px;color:var(--rust)"/>
+  <use href="#ae-b" transform="rotate(180 580 270)" style="--load:3.1px;--shift:380px"/>
+</g>
+<use href="#ae-mist" transform="rotate(180 580 270)" color="#16120f"/>
+</svg>
+<!-- use:end -->
+</div>
+<svg class="room__bench" viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+  <defs>
+    <filter id="soft" x="-20%" y="-150%" width="140%" height="400%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".014 .42" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 .2 0 0 0 0 .1 0 0 0 0 .04 0 0 0 3 -1.25"/>
+      <feComposite in2="SourceAlpha" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>
+    <linearGradient id="oak" x2="0" y2="1"><stop stop-color="#a87245"/><stop offset="1" stop-color="#7a4c2a"/></linearGradient>
+    <linearGradient id="leg" x2="0" y2="1"><stop stop-color="#4d2f1a"/><stop offset=".5" stop-color="#7d4f2d"/><stop offset="1" stop-color="#6a4125"/></linearGradient>
+  </defs>
+  <path d="M300 656L130 800M640 656V800M980 656L1150 800" stroke="#5b5248" stroke-opacity=".4" fill="none"/>
+  <path d="M762 736H978L1012 758H740z" fill="#1d140d" opacity=".62" filter="url(#soft)"/>
+  <g filter="url(#grain)">
+    <path d="M792 695h9v43h-9zM939 695h9v43h-9z" fill="#4a2e1a"/>
+    <path d="M784 712h172v7H784z" fill="#5d3a21"/>
+    <path d="M771 695h15v55h-15zM954 695h15v55h-15z" fill="url(#leg)"/>
+    <path d="M765 671H975L992 684H748z" fill="#cf9c68"/>
+    <path d="M748 684H992v13H748z" fill="url(#oak)"/>
+  </g>
+  <path d="M748 684.500H992" stroke="#efc998" stroke-opacity=".7"/>
+</svg>
+</div>
+</body>
+</html>

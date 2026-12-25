@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Meridian, lobby elevation</title>
+<style id="core">
+.art-deco {
+  --art-deco-night: #040b09;   /* black lacquer */
+  --art-deco-jewel: #0c5442;   /* rich field color: emerald, sapphire, oxblood */
+  --art-deco-light: #fdebb9;   /* metal, highlight */
+  --art-deco-gold: #d6a64d;    /* metal, body */
+  --art-deco-deep: #8a5c22;    /* metal, shadow */
+  --art-deco-line: 2px;        /* thin inlay lines */
+  --art-deco-band: 24px;       /* full width of the stepped outline */
+  --art-deco-ray: 5px;         /* ray thickness, out of every 10 */
+  display: block;
+  fill: none;
+  stroke-miterlimit: 9;
+}
+/* gradient stops, so the metal follows the palette */
+.art-deco__s-light { stop-color: var(--art-deco-light); }
+.art-deco__s-gold  { stop-color: var(--art-deco-gold); }
+.art-deco__s-deep  { stop-color: var(--art-deco-deep); }
+.art-deco__s-jewel { stop-color: var(--art-deco-jewel); }
+.art-deco__s-night { stop-color: var(--art-deco-night); }
+/* surfaces */
+.art-deco__night    { fill: var(--art-deco-night); }
+.art-deco__jewel    { fill: url(#ad-jewel); }
+.art-deco__gold     { fill: url(#ad-gold); }
+.art-deco__chevrons { fill: url(#ad-chevrons); }
+.art-deco__flutes   { fill: url(#ad-flutes); }
+/* linework */
+.art-deco__line { stroke: url(#ad-gold); stroke-width: var(--art-deco-line); }
+/* any arc with a pathLength becomes a sunburst; its stroke-width is the ray length */
+.art-deco__rays {
+  stroke: url(#ad-sun);
+  stroke-dasharray: var(--art-deco-ray) calc(10px - var(--art-deco-ray));
+  stroke-dashoffset: calc(var(--art-deco-ray) / 2);
+}
+.art-deco__beads {
+  stroke: url(#ad-gold);
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-dasharray: .01px 9.99px;
+}
+/* one path, stacked four times, gives the parallel stepped lines */
+.art-deco__step use { stroke: url(#ad-gold); stroke-width: var(--art-deco-band); }
+.art-deco__step use:nth-child(even) { stroke: var(--art-deco-night); }
+.art-deco__step use:nth-child(2) { stroke-width: calc(var(--art-deco-band) * .76); }
+.art-deco__step use:nth-child(3) { stroke-width: calc(var(--art-deco-band) * .5); }
+.art-deco__step use:nth-child(4) { stroke-width: calc(var(--art-deco-band) * .18); }
+/* drawn capitals: gold stroke, then a dark inline */
+.art-deco__letters { stroke: url(#ad-gold); stroke-width: 10px; }
+.art-deco__letters + .art-deco__letters { stroke: var(--art-deco-night); stroke-width: 1.8px; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #04110e; }
+.board > svg { position: absolute; top: 0; left: 0; }
+.board > svg + svg { left: 320px; }
+.wall-rays { stroke: #1c8064; opacity: .3; }
+.dim { opacity: .5; }
+.floor-rays { opacity: .34; }
+.bay { --art-deco-band: 15px; }
+.sign {
+  font: 500 27px Futura, "Century Gothic", "Avenir Next", "URW Gothic", "Trebuchet MS", sans-serif;
+  letter-spacing: 9px;
+  text-anchor: middle;
+  fill: #fdebb9;
+}
+</style>
+</head>
+<body>
+<div class="board">
+<svg class="art-deco" viewBox="-640 0 1280 800" width="1280" height="800" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#f3cd78" stop-opacity=".5"/><stop offset="1" stop-color="#f3cd78" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lamp"><stop stop-color="#fffdf0"/><stop offset=".55" stop-color="#fbe2a0"/><stop offset="1" stop-color="#c98f3c"/></radialGradient>
+    <path id="bay" d="M-100 720V270H-76V232H-50V200H-24V176H24V200H50V232H76V270H100V720"/>
+    <clipPath id="bay-clip"><use href="#bay"/></clipPath>
+  </defs>
+  <rect class="art-deco__jewel" x="-640" width="1280" height="800"/>
+  <circle class="art-deco__rays wall-rays" cy="300" r="400" stroke-width="800" pathLength="360"/>
+  <ellipse cy="300" rx="520" ry="400" fill="url(#glow)"/>
+  <path class="art-deco__line" d="M-640 60H640M-640 68H640M-640 76H640"/>
+  <path class="art-deco__night art-deco__line" d="M-650 684H650V720H-650ZM-650 692H650"/>
+
+  <g id="side">
+    <rect class="art-deco__night" x="594" width="46" height="720"/>
+    <rect class="art-deco__flutes art-deco__line" x="594" y="-4" width="50" height="724"/>
+    <g class="bay" transform="translate(454 0)">
+      <use href="#bay" class="art-deco__jewel"/>
+      <g clip-path="url(#bay-clip)">
+        <g transform="translate(0 342)"><path class="art-deco__rays dim" pathLength="180" stroke-width="100" d="M-130 0A130 130 0 0 1 130 0"/></g>
+        <rect class="art-deco__night" x="-100" y="342" width="200" height="378"/>
+      </g>
+      <use href="#ad-fan" transform="translate(0 342) scale(.86)"/>
+      <path class="art-deco__line" d="M-100 343H100M-100 402H100M-100 408H100"/>
+      <ellipse cy="560" rx="96" ry="150" fill="url(#glow)"/>
+      <path fill="url(#lamp)" d="M-8 436H8V684H-8ZM14 468H30V652H14ZM-30 468H-14V652H-30ZM36 500H52V620H36ZM-52 500H-36V620H-52Z"/>
+      <path class="art-deco__gold" d="M-62 546H62V552H-62ZM-62 556H62V564H-62ZM-62 568H62V574H-62Z"/>
+      <g class="art-deco__step"><use href="#bay"/><use href="#bay"/><use href="#bay"/><use href="#bay"/></g>
+    </g>
+  </g>
+  <use href="#side" transform="scale(-1 1)"/>
+  <text class="sign" x="-449.500" y="382">WEST</text>
+  <text class="sign" x="458.500" y="382">EAST</text>
+
+  <svg x="-640" y="720" width="1280" height="80" viewBox="-640 720 1280 80">
+    <rect class="art-deco__night" x="-640" y="720" width="1280" height="80"/>
+    <g transform="translate(0 610)"><circle class="art-deco__rays floor-rays" r="400" stroke-width="800" pathLength="360"/></g>
+    <path class="art-deco__line" d="M-640 721H640"/>
+    <path class="art-deco__night art-deco__line" d="M-366 739H366V758H-366ZM-336 721H336V739H-336Z"/>
+  </svg>
+</svg>
+
+<!-- use:start -->
+<svg class="art-deco" viewBox="-320 0 640 720" width="640" height="720" role="img" aria-label="The Meridian">
+  <defs>
+    <linearGradient id="ad-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="180" spreadMethod="reflect"><stop class="art-deco__s-light"/><stop class="art-deco__s-gold" offset=".5"/><stop class="art-deco__s-deep" offset="1"/></linearGradient>
+    <radialGradient id="ad-sun" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="310"><stop class="art-deco__s-light" offset=".1"/><stop class="art-deco__s-gold" offset=".55"/><stop class="art-deco__s-deep" offset="1"/></radialGradient>
+    <linearGradient id="ad-jewel" x2="0" y2="1"><stop class="art-deco__s-jewel"/><stop class="art-deco__s-night" offset="1"/></linearGradient>
+    <pattern id="ad-chevrons" width="200" height="46" patternUnits="userSpaceOnUse" patternTransform="skewY(40)"><path class="art-deco__gold" d="M0 4H200V12H0ZM0 20H200V22H0ZM0 30H200V32H0Z"/></pattern>
+    <pattern id="ad-flutes" width="12" height="800" patternUnits="userSpaceOnUse"><path class="art-deco__gold" d="M3 0H5V800H3Z"/></pattern>
+    <path id="ad-step" d="M-300 720V290H-250V210H-200V140H-140V84H-84V44H-34V14H34V44H84V84H140V140H200V210H250V290H300V720"/>
+    <clipPath id="ad-clip"><use href="#ad-step"/></clipPath>
+    <symbol id="ad-word" viewBox="0 0 392 76"><path d="M5 80V0L28 46L51 0V80M105 5H77V71H105M77 46H101M125 80V5H134a21.500 21.500 0 0 1 0 43H125M136 48L155 80M181 0V76M207 5H213a33 33 0 0 1 0 66H207ZM270 0V76M290 80L312 0L334 80M297 54H327M353 80V0L387 76V-4"/></symbol>
+    <g id="ad-fan">
+      <path class="art-deco__night art-deco__line" d="M-90 0A90 90 0 0 1 90 0Z"/>
+      <path class="art-deco__rays" pathLength="120" stroke-width="42" d="M-54 0A54 54 0 0 1 54 0"/>
+      <path class="art-deco__beads" pathLength="120" d="M-82 0A82 82 0 0 1 82 0"/>
+      <path class="art-deco__gold" d="M-24 0A24 24 0 0 1 24 0Z"/>
+    </g>
+    <g id="ad-half">
+      <rect class="art-deco__jewel" x="2" y="434" width="156" height="286"/>
+      <rect class="art-deco__chevrons art-deco__line" x="3" y="434" width="155" height="290"/>
+      <rect class="art-deco__night" x="3" y="686" width="155" height="34"/>
+      <rect class="art-deco__flutes art-deco__line" x="3" y="686" width="155" height="40"/>
+      <path class="art-deco__flutes art-deco__line" d="M172 720V436H208V476H246V516H284V720"/>
+      <path class="art-deco__line" d="M216 424V468H254V508H288M224 424V460H262V500H288"/>
+    </g>
+  </defs>
+  <use href="#ad-step" class="art-deco__jewel"/>
+  <g clip-path="url(#ad-clip)">
+    <g transform="translate(0 300)">
+      <path class="art-deco__rays" pathLength="180" stroke-width="196" d="M-206 0A206 206 0 0 1 206 0"/>
+      <path class="art-deco__night art-deco__line" d="M-108 0A108 108 0 0 1 108 0M-99 0A99 99 0 0 1 99 0"/>
+    </g>
+    <rect class="art-deco__night" x="-300" y="300" width="600" height="420"/>
+  </g>
+  <use href="#ad-fan" y="300"/>
+  <path class="art-deco__line" d="M-300 301H300M-300 307H300M-300 418H300M-300 424H300"/>
+  <use class="art-deco__letters" href="#ad-word" x="-235" y="317" width="470" height="91"/>
+  <use class="art-deco__letters" href="#ad-word" x="-235" y="317" width="470" height="91"/>
+  <use href="#ad-half"/>
+  <use href="#ad-half" transform="scale(-1 1)"/>
+  <g transform="translate(0 562)">
+    <circle class="art-deco__night art-deco__line" r="62"/>
+    <circle class="art-deco__line" r="56"/>
+    <circle class="art-deco__rays" r="35" stroke-width="32" pathLength="240"/>
+    <circle class="art-deco__gold" r="13"/>
+  </g>
+  <rect class="art-deco__night" x="-2" y="435" width="4" height="285"/>
+  <g class="art-deco__step"><use href="#ad-step"/><use href="#ad-step"/><use href="#ad-step"/><use href="#ad-step"/></g>
+</svg>
+<!-- use:end -->
+</div>
+</body>
+</html>

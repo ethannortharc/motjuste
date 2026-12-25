@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Tawnymere Reading Society</title>
+<style id="core">
+.academia-scholarly-mobile{
+  --mahogany:#31110b;  /* ground */
+  --oak:#b27d43;       /* selected tab; the others are a darker cut of it */
+  --parchment:#ead8b0; /* pages and light text */
+  --brass:#d3a658;     /* headings, rules, frames, initials */
+  --ink:#2a140b;       /* text and engraving lines */
+  --vignette:.82;      /* edge darkness, 0 to 1 */
+  --pace:1.4s;         /* length of every eased change */
+  --height:780px;      /* screen height; the arch takes the spare room */
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:14px;justify-items:center;
+  width:100%;max-width:430px;height:var(--height);min-height:680px;padding:16px 18px 0;
+  color:var(--parchment);
+  background:repeating-linear-gradient(91deg,#0000 0 5px,#0003 6px 7px,#0000 8px 13px) var(--mahogany);
+  font:16px/1.5 "Hoefler Text",Baskerville,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+/* lamplight behind, vignette in front */
+.academia-scholarly-mobile::before,.academia-scholarly-mobile::after{content:"";position:absolute;inset:0;pointer-events:none}
+.academia-scholarly-mobile::before{z-index:-1;background:radial-gradient(ellipse at 50% 30%,#a8541fb0,#0000 62%);animation:academia-lamp 7s ease-in-out infinite alternate}
+.academia-scholarly-mobile::after{z-index:1;background:radial-gradient(ellipse at 50% 45%,#0000 52%,rgb(12 3 1/var(--vignette)))}
+.academia-scholarly-mobile__crest{margin:0;color:var(--brass);font-size:15px;font-variant:small-caps;letter-spacing:.1em;text-align:center}
+/* library-window frame: holds an svg or an img */
+.academia-scholarly-mobile__arch{position:relative;overflow:hidden;box-sizing:border-box;height:100%;aspect-ratio:240/290;margin:0;border:2px solid var(--brass);border-radius:999px 999px 0 0;background:#d9be87;color:var(--ink);box-shadow:0 0 0 4px var(--mahogany),0 0 0 5px var(--brass),0 14px 34px 6px #0009}
+.academia-scholarly-mobile__arch>*{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.35)}
+.academia-scholarly-mobile__arch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#0000 42%,#1f0a04c9)}
+.academia-scholarly-mobile__lid{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:academia-blink 9s ease-in-out infinite}
+/* chapters share one cell and cross-fade */
+.academia-scholarly-mobile__leaf{grid-area:3/1;width:100%;text-align:center;opacity:0;visibility:hidden;transition:opacity var(--pace) ease-in-out,visibility var(--pace)}
+.academia-scholarly-mobile:has(label:nth-of-type(1) :checked) section:nth-of-type(1),
+.academia-scholarly-mobile:has(label:nth-of-type(2) :checked) section:nth-of-type(2),
+.academia-scholarly-mobile:has(label:nth-of-type(3) :checked) section:nth-of-type(3){opacity:1;visibility:visible}
+.academia-scholarly-mobile__leaf h2{margin:0;color:var(--brass);font-size:44px;font-weight:400;line-height:1;letter-spacing:.02em;text-shadow:0 2px 3px #000a}
+.academia-scholarly-mobile__leaf h2+p{margin:4px 0 0;font-style:italic}
+.academia-scholarly-mobile__leaf h2+p::after{content:"";display:block;height:3px;margin:8px 0 12px;border:solid;border-width:1px 0;border-image:linear-gradient(90deg,#0000,var(--brass) 30% 70%,#0000) 1}
+.academia-scholarly-mobile__page{padding:18px 20px 10px;color:var(--ink);text-align:left;background:radial-gradient(ellipse at 50% 40%,#f3e5c2,var(--parchment) 55%,#bf965b);outline:1px solid #8a5a2e80;outline-offset:-7px;box-shadow:0 8px 24px #0008}
+.academia-scholarly-mobile__page p{margin:0}
+.academia-scholarly-mobile__page small{display:block;margin-top:4px;font-size:13px;font-style:italic;text-align:center}
+.academia-scholarly-mobile__cap{float:left;display:grid;place-items:center;box-sizing:border-box;width:70px;height:70px;margin:2px 10px 0 0;font-size:58px;line-height:1;color:var(--brass);background:var(--mahogany);border:1px solid var(--mahogany);box-shadow:inset 0 0 0 3px var(--mahogany),inset 0 0 0 4px var(--brass)}
+/* oak tabs */
+.academia-scholarly-mobile__tabs{grid-row:4;position:relative;z-index:2;display:flex;gap:6px;width:100%}
+.academia-scholarly-mobile__tabs label{position:relative;flex:1;display:grid;padding:11px 4px 14px;text-align:center;cursor:pointer;color:var(--parchment);background:repeating-linear-gradient(88deg,#0000 0 6px,#0002 7px 8px,#0000 9px 15px) #57321a;border:1px solid var(--brass);border-bottom:0;border-radius:50% 50% 0 0/42% 42% 0 0;transform:translateY(7px);transition:var(--pace) ease-in-out;transition-property:background-color,color,transform}
+.academia-scholarly-mobile__tabs label:hover{background-color:#6d4223}
+.academia-scholarly-mobile__tabs label:has(:checked){color:#1d0b05;background-color:var(--oak);transform:none}
+.academia-scholarly-mobile__tabs label:has(:focus-visible){outline:2px solid var(--parchment);outline-offset:-6px}
+.academia-scholarly-mobile__tabs input{position:absolute;opacity:0;pointer-events:none}
+.academia-scholarly-mobile__tabs b{font-size:22px;font-weight:400;line-height:1.1}
+.academia-scholarly-mobile__tabs i{font-size:14px;line-height:1.3}
+@keyframes academia-lamp{from{opacity:.5}to{opacity:1}}
+@keyframes academia-blink{0%,87%,100%{transform:scaleY(0)}93%,94%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.academia-scholarly-mobile,.academia-scholarly-mobile *,.academia-scholarly-mobile::before{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#1c0905}
+main{position:relative;display:grid;place-items:center;min-height:100vh;min-height:100dvh;overflow:hidden;background:repeating-linear-gradient(90deg,#0000 0 9px,#0002 10px 12px,#0000 13px 22px),linear-gradient(#4a1c11,#2c0f09)}
+.wall{position:absolute;inset:0;width:100%;height:100%}
+main::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 46%,#c26a2a4d,#0000 48%),radial-gradient(ellipse at 50% 46%,#0000 38%,#0b0201eb 96%)}
+.phone{position:relative;z-index:2;box-sizing:border-box;width:404px;padding:10px;border-radius:44px;background:linear-gradient(120deg,#6a2418,#260b07 45%,#4d180f);box-shadow:0 0 0 2px #b98c45,0 0 0 5px #1c0805,0 30px 80px 10px #000d}
+.phone .academia-scholarly-mobile{--height:clamp(680px,100dvh - 56px,800px);border-radius:34px}
+@media (max-width:700px){
+  .wall{display:none}
+  .phone{width:100%;padding:0;border-radius:0;box-shadow:none}
+  .phone .academia-scholarly-mobile{--height:100dvh;max-width:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="wall" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<clipPath id="bay"><path d="M55 800V245a165 165 0 0 1 330 0V800z"/></clipPath>
+<g id="row" stroke="#140604" stroke-width="1.5">
+<path fill="#74261b" d="M0 150v-120h24v120zM72 150v-112h20v112zM212 150v-130h18v130zM276 150v-126h28v126zM380 150v-126h20v126z"/>
+<path fill="#7d5029" d="M24 150v-104h18v104zM108 150v-122h30v122zM230 150v-116h28v116zM326 150v-120h24v120zM430 150v-122h20v122z"/>
+<path fill="#3a452c" d="M42 150v-128h30v128zM138 150v-122h22v122zM160 150v-122h22v122zM258 150v-100h18v100zM350 150v-104h30v104zM450 150v-108h30v108z"/>
+<path fill="#a07b44" d="M92 150v-98h16v98zM182 150v-108h30v108zM304 150v-112h22v112zM400 150v-114h30v114z"/>
+<path id="gilt" fill="none" stroke="#d3a658" d="M3 56h18M45 48h24M75 56h14M111 60h24M141 48h16M163 48h16M215 44h12M233 62h22M279 50h22M329 58h18M353 66h24M383 50h14M433 56h14M453 62h24"/>
+<use href="#gilt" y="5"/><use href="#gilt" y="74"/>
+<path fill="#6b3d1d" d="M0 150h480v12H0z"/>
+</g>
+<g id="case">
+<g clip-path="url(#bay)"><path fill="#120503" d="M55 80h330v720H55z"/><use href="#row" x="-20" y="82"/><use href="#row" x="50" y="244"/><use href="#row" x="-70" y="406"/><use href="#row" x="20" y="568"/><use href="#row" x="-45" y="730"/></g>
+<path fill="none" stroke="#7a4722" stroke-width="16" d="M55 810V245a165 165 0 0 1 330 0V810"/>
+<path fill="none" stroke="#d3a658" stroke-width="2" d="M45 810V245a175 175 0 0 1 350 0V810M64 810V245a156 156 0 0 1 312 0V810"/>
+</g>
+</defs>
+<use href="#case"/><use href="#case" transform="matrix(-1 0 0 1 1280 0)"/>
+</svg>
+<div class="phone">
+<!-- use:start -->
+<article class="academia-scholarly-mobile">
+<p class="academia-scholarly-mobile__crest">The Tawnymere Reading Society</p>
+<figure class="academia-scholarly-mobile__arch">
+<svg viewBox="0 0 240 290" fill="none" stroke="currentColor" role="img" aria-label="Engraving of an owl perched on a stack of books">
+<defs>
+<pattern id="asm-down" width="12" height="10" patternUnits="userSpaceOnUse"><path stroke="#d8bd85" d="M0 0Q6 10 12 0M-6 5Q0 15 6 5M6 5Q12 15 18 5"/></pattern>
+<pattern id="asm-fleck" width="10" height="9" patternUnits="userSpaceOnUse"><path stroke-width="1.6" d="M0 1l5 5 5-5"/></pattern>
+<g id="asm-book" stroke="#d8bd85"><rect width="140" height="26" rx="3" fill="currentColor"/><path d="M14 0v26M19 0v26M121 0v26M126 0v26M50 10h40M56 16h28"/></g>
+<g id="asm-half">
+<path fill="currentColor" stroke="#d8bd85" d="M82 116C66 144 70 182 96 203C100 176 98 142 82 116ZM80 134C76 156 82 178 92 194M84 132C88 154 90 172 93 186"/>
+<circle cx="102" cy="96" r="19" fill="#ecd9ac"/><circle cx="102" cy="96" r="14" stroke-width="8" pathLength="28" stroke-dasharray=".35 .65"/>
+<circle cx="103" cy="96" r="9" fill="#c98f35" stroke-width="2"/><circle cx="103" cy="96" r="4" fill="currentColor"/>
+<path stroke="#c98f35" stroke-width="4" stroke-linecap="round" d="M104 203v7M110 203v8M116 203v7"/>
+</g>
+</defs>
+<circle cx="120" cy="118" r="147" stroke-width="134" pathLength="120" stroke-dasharray=".5 .5"/>
+<circle cx="120" cy="118" r="80" fill="#f0dfb4" stroke-width="2"/><circle cx="120" cy="118" r="75" stroke-width=".7"/>
+<path id="asm-owl" fill="currentColor" d="M120 72C108 72 100 68 86 54C84 72 82 82 82 94C82 104 84 110 80 122C70 150 76 188 100 208H140C164 188 170 150 160 122C156 110 158 104 158 94C158 82 156 72 154 54C140 68 132 72 120 72Z"/>
+<path fill="url(#asm-down)" d="M84 70h72v50l6 30-22 56h-40l-22-56 6-30z" stroke="none"/>
+<path id="asm-breast" fill="#ecd9ac" d="M120 114C100 116 94 150 101 182Q120 206 139 182C146 150 140 116 120 114Z"/><use href="#asm-breast" style="display:none"/>
+<path fill="url(#asm-fleck)" stroke="none" d="M120 118C102 120 97 150 104 180Q120 200 136 180C143 150 138 120 120 118Z"/>
+<use href="#asm-book" transform="translate(60 208) scale(.86 .88)"/>
+<path fill="#ecd9ac" d="M50 235h140v18H50zM50 239.500h140M50 244h140M50 248.500h140"/><path fill="currentColor" d="M46 231h148v4H46zM46 253h148v4H46z"/>
+<use href="#asm-book" transform="translate(36 257) scale(1.2 .96)"/>
+<use href="#asm-half"/><use href="#asm-half" transform="matrix(-1 0 0 1 240 0)"/>
+<path fill="currentColor" stroke="#d8bd85" d="M88 61Q112 74 120 96Q128 74 152 61Q136 73 120 73Q104 73 88 61Z"/>
+<path fill="#c98f35" stroke-width="1.500" d="M120 97l6 9-6 13-6-13z"/>
+<path class="academia-scholarly-mobile__lid" fill="#b0905c" d="M93 96a10 10 0 0 1 20 0a10 10 0 0 1-20 0zM127 96a10 10 0 0 1 20 0a10 10 0 0 1-20 0z"/>
+<circle cx="218" cy="210" r="17" fill="#f0dfb4" stroke="none"/><path fill="#c98f35" d="M218 196C210 208 211 219 218 219C225 219 226 208 218 196Z"/><path fill="#ecd9ac" d="M211 222h14v60h-14zM215 226v52"/>
+<path fill="#ecd9ac" d="M20 258C8 230 10 200 30 176C38 206 34 234 20 258ZQ20 214 30 176M20 236l-6-10M21 222l-7-10M22 230l9-10M24 214l9-10"/>
+<path fill="currentColor" stroke="#d8bd85" d="M8 282v-14q0-4 5-5v-6h14v6q5 1 5 5v14z"/><path fill="currentColor" d="M0 282h240v8H0z"/>
+</svg>
+</figure>
+<section class="academia-scholarly-mobile__leaf"><h2>Chapter III</h2><p>The Fern Between Two Sermons</p>
+<div class="academia-scholarly-mobile__page"><p><span class="academia-scholarly-mobile__cap">R</span>ain kept us at the long oak tables until the lamps were lit. Somebody had pressed a fern between two sermons, and beside it, in a careful hand, stood a list of every book not yet returned.</p><small>xxxi</small></div></section>
+<section class="academia-scholarly-mobile__leaf"><h2>Chapter IV</h2><p>The Owl Is Given the Keys</p>
+<div class="academia-scholarly-mobile__page"><p><span class="academia-scholarly-mobile__cap">A</span>t dusk the porter hung his ring of keys beside the owl, who had read more than any of us and slept rather less. We climbed to the gallery by one candle, and found the almanac open, its margin still wet with ink.</p><small>xlvii</small></div></section>
+<section class="academia-scholarly-mobile__leaf"><h2>Chapter V</h2><p>A Lantern on the North Stair</p>
+<div class="academia-scholarly-mobile__page"><p><span class="academia-scholarly-mobile__cap">N</span>obody owned to the lantern. The dust had been disturbed as far as the seventh shelf, and no further, and there we found the missing volume, warm as a loaf and shelved exactly where it belonged.</p><small>lxii</small></div></section>
+<div class="academia-scholarly-mobile__tabs" role="radiogroup" aria-label="Chapters">
+<label><input type="radio" name="asm-chapter"><b>III</b><i>Fern</i></label>
+<label><input type="radio" name="asm-chapter" checked><b>IV</b><i>Keys</i></label>
+<label><input type="radio" name="asm-chapter"><b>V</b><i>Lantern</i></label>
+</div>
+</article>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

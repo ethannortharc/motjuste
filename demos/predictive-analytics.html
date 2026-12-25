@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnmere Reservoir: June outlook</title>
+<style id="core">
+.predictive-analytics{
+  --pa-ink:#12305a;      /* recorded line, text */
+  --pa-future:#08767d;   /* forecast line, range, chosen scenario */
+  --pa-alert:#c03a1a;    /* anomaly */
+  --pa-muted:#4d637b;    /* axis, scenarios not chosen */
+  --pa-ground:#e2edf6;   /* background, seen behind the past */
+  --pa-ahead:#fff;       /* background of the time still to come */
+  --pa-today:42;         /* where today sits, 0-100 across */
+  --pa-height:330px;     /* least height of the chart */
+  --pa-dash:12 7;        /* forecast dash and gap, px */
+  container-type:inline-size;display:grid;grid-template-rows:auto 1fr auto;padding:20px;
+  background:var(--pa-ground);color:var(--pa-ink);
+  font:500 14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.predictive-analytics *{box-sizing:border-box}
+/* data-case marks whatever belongs to one scenario; the checked radio turns it on */
+.predictive-analytics [data-case]{--on:0;--seen:hidden}
+.predictive-analytics:has([value=dry]:checked) [data-case=dry],
+.predictive-analytics:has([value=typical]:checked) [data-case=typical],
+.predictive-analytics:has([value=wet]:checked) [data-case=wet]{--on:1;--seen:visible}
+.predictive-analytics__head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 32px}
+.predictive-analytics__answers{display:grid;flex:1}
+.predictive-analytics__answers p{grid-area:1/1;margin:0;font-size:15px;color:var(--pa-muted);opacity:var(--on);visibility:var(--seen);transition:opacity .35s}
+.predictive-analytics__answers strong{display:block;margin-bottom:4px;font-size:clamp(23px,2.8cqi,35px);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--pa-ink)}
+.predictive-analytics__switch{display:flex;align-items:center;padding:4px;border-radius:12px;background:var(--pa-ahead);color:var(--pa-muted)}
+.predictive-analytics__switch>span{padding:0 12px}
+.predictive-analytics__switch label{position:relative;flex:1;padding:9px 18px;border-radius:9px;font-size:16px;font-weight:600;text-align:center;color:var(--pa-ink);cursor:pointer;transition:background .25s}
+.predictive-analytics__switch label:hover{background:var(--pa-ground)}
+.predictive-analytics__switch label:has(:checked){background:var(--pa-future);color:#fff}
+.predictive-analytics__switch label:has(:focus-visible){outline:3px solid var(--pa-ink);outline-offset:2px}
+.predictive-analytics__switch input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+/* The plot is 100 x 100 units: --x and --y place labels on the same grid as the paths */
+.predictive-analytics__plot{position:relative;min-height:var(--pa-height);margin:46px 58px 28px 34px;font-size:12.5px;line-height:1.25;white-space:nowrap;
+  background:linear-gradient(90deg,transparent calc(var(--pa-today)*1%),var(--pa-ahead) 0)}
+.predictive-analytics__plot>*{position:absolute;left:calc(var(--x,0)*1%);top:calc(var(--y,0)*1%)}
+.predictive-analytics__plot svg{width:100%;height:100%;overflow:visible}
+.predictive-analytics__plot path{fill:none;stroke:var(--pa-ink);stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.predictive-analytics__plot .predictive-analytics__grid{stroke-opacity:.13}
+.predictive-analytics__plot .predictive-analytics__expected{stroke-width:2;stroke-dasharray:2 4;stroke-opacity:.55}
+.predictive-analytics__plot .predictive-analytics__past{stroke-width:3.5}
+.predictive-analytics__plot .predictive-analytics__band{fill:var(--pa-future);fill-opacity:.19;stroke:none;opacity:var(--on);transition:opacity .35s}
+.predictive-analytics__plot .predictive-analytics__line{stroke:var(--pa-future);stroke-dasharray:var(--pa-dash);stroke-width:calc(1.5px + 2.5px*var(--on));opacity:calc(.5 + .5*var(--on));transition:opacity .35s,stroke-width .35s}
+.predictive-analytics__y{left:auto!important;right:calc(100% + 7px);translate:0 -50%;color:var(--pa-muted)}
+.predictive-analytics__x{margin-top:8px;translate:-50% 0;color:var(--pa-muted)}
+.predictive-analytics__era{bottom:calc(100% + 9px);top:auto!important;font-weight:600}
+.predictive-analytics__era+.predictive-analytics__era{margin-left:54px;color:var(--pa-future)}
+.predictive-analytics__today{bottom:0;top:0!important;width:2px;margin-left:-1px;background:var(--pa-ink)}
+.predictive-analytics__today b{position:absolute;bottom:100%;left:1px;translate:-50% 0;padding:5px 9px;border-radius:7px;background:var(--pa-ink);color:#fff;font-weight:600}
+.predictive-analytics__today::after,.predictive-analytics__mark::before,.predictive-analytics__end::before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--pa-future);border:2.5px solid #fff}
+.predictive-analytics__today::after{top:calc(var(--y)*1%);left:1px;translate:-50% -50%;background:var(--pa-ink)}
+.predictive-analytics__flag{margin-top:23px;translate:-50% 0;padding:5px 8px;border-radius:7px;background:var(--pa-alert);color:#fff;font-weight:600;text-align:center}
+.predictive-analytics__flag::before{content:"";position:absolute;left:calc(50% - 13px);top:-36px;width:26px;height:26px;border:3px solid var(--pa-alert);border-radius:50%;box-shadow:0 0 0 5px rgb(192 58 26/.16)}
+.predictive-analytics__flag::after{content:"";position:absolute;left:calc(50% - 1px);top:-10px;width:2px;height:11px;background:var(--pa-alert)}
+.predictive-analytics__floor{padding:4px 0 0 6px;color:var(--pa-muted)}
+.predictive-analytics__mark{margin:-30px 0 0 9px;padding:3px 7px;border-radius:6px;background:var(--pa-future);color:#fff;font-weight:600;opacity:var(--on);visibility:var(--seen);transition:opacity .35s}
+.predictive-analytics__mark::before{left:-15.5px;top:23.5px}
+.predictive-analytics__end{left:calc(100% + 12px)!important;translate:0 -50%;color:var(--pa-muted)}
+.predictive-analytics__end b{display:block;font-size:calc(15px + 6px*var(--on));line-height:1.05;font-weight:600;color:color-mix(in srgb,var(--pa-future) calc(var(--on)*100%),var(--pa-muted))}
+.predictive-analytics__end::before{left:-18.5px;top:calc(50% - 6.5px);opacity:var(--on)}
+.predictive-analytics__key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:34px;font-size:13px;color:var(--pa-muted)}
+.predictive-analytics__key span{display:flex;align-items:center;gap:8px}
+.predictive-analytics__key span::before{content:"";width:28px;border-top:3px solid var(--pa-ink)}
+.predictive-analytics__key span:nth-child(2)::before{border-top:2px dotted var(--pa-muted)}
+.predictive-analytics__key span:nth-child(3)::before{border-top:3px dashed var(--pa-future)}
+.predictive-analytics__key span:nth-child(4)::before{height:14px;border:solid rgb(8 118 125/.22);border-width:4px 0;background:rgb(8 118 125/.42)}
+@container (max-width:680px){
+  .predictive-analytics__head{flex-direction:column;align-items:stretch}
+  .predictive-analytics__switch label{padding-inline:8px}
+  .predictive-analytics__flag{width:102px;padding-inline:4px;font-size:12px;white-space:normal}
+  .predictive-analytics__key{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.predictive-analytics *{transition:none!important}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);gap:20px;padding:20px 28px 18px;background:#e2edf6;color:#12305a;font:500 14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding-bottom:12px;border-bottom:1px solid #12305a26;color:#4d637b}
+header svg{width:26px;height:26px}
+h1{margin:0 auto 0 0;font-size:17px;font-weight:600;color:#12305a}
+.predictive-analytics{padding:0}
+.more{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 48px;padding-top:14px;border-top:1px solid #12305a26}
+caption,h2{margin:0;padding:0 0 4px;font-size:14px;font-weight:600;text-align:left}
+table{width:100%;border-collapse:collapse}
+th,td{padding:4px 6px;text-align:right;font-weight:500}
+thead th{font-size:13px;color:#4d637b}
+th:first-child{text-align:left;padding-left:10px;border-radius:7px 0 0 7px}
+td:last-child{border-radius:0 7px 7px 0}
+tbody{font-size:15px;color:#4d637b}
+tbody tr{transition:background .35s}
+body:has([value=dry]:checked) .dry,body:has([value=typical]:checked) .typical,body:has([value=wet]:checked) .wet{background:#fff;color:#08767d}
+body:has([value=dry]:checked) .dry *,body:has([value=typical]:checked) .typical *,body:has([value=wet]:checked) .wet *{font-weight:700}
+tbody .low{color:#c03a1a}
+ul{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:58px 1fr auto;padding:6px 0;border-top:1px solid #12305a1f}
+li:first-child{border:0}
+li b{font-weight:600}
+li:first-child b{color:#c03a1a}
+time{color:#4d637b}
+@media (max-width:760px){
+  body{padding:14px 16px 24px;gap:16px}
+  .more{grid-template-columns:minmax(0,1fr)}
+  th,td{padding-inline:3px}
+  th:first-child{padding-left:6px}
+}
+@media (prefers-reduced-motion:reduce){tbody tr{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#12305a"/><path d="M4 12q4.500-4 9 0t9 0M6 17.500q3.500-3 7 0t7 0" fill="none" stroke="#e2edf6" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>Tarnmere Reservoir</h1>
+  <span>Water level, % of capacity</span>
+</header>
+<main style="display:grid;min-width:0">
+<!-- use:start -->
+<section class="predictive-analytics" aria-label="Water level outlook">
+  <div class="predictive-analytics__head">
+    <div class="predictive-analytics__answers">
+      <p data-case="dry"><strong>Below the 40% floor by 28 September</strong>Could come as early as 26 August. Assumes rain at 70% of average.</p>
+      <p data-case="typical"><strong>Holds above the floor, ending the year at 60%</strong>The low end of the range comes close to 40%. Assumes average rain.</p>
+      <p data-case="wet"><strong>Refills to 88% by the end of December</strong>The high end of the range reaches 98%. Assumes rain at 125% of average.</p>
+    </div>
+    <div class="predictive-analytics__switch" role="radiogroup" aria-label="Scenario">
+      <span>Scenario</span>
+      <label><input type="radio" name="pa-case" value="dry" checked>Dry</label>
+      <label><input type="radio" name="pa-case" value="typical">Typical</label>
+      <label><input type="radio" name="pa-case" value="wet">Wet</label>
+    </div>
+  </div>
+  <div class="predictive-analytics__plot">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Recorded level from January to June, then a forecast to December with a range that widens over time">
+      <path class="predictive-analytics__grid" d="M0 0H100M0 25H100M0 50H100M0 75H100M0 100H100"/>
+      <path d="M0 60H100" stroke-opacity=".5"/>
+      <g data-case="wet">
+        <path class="predictive-analytics__band" d="M42 22C54 17 64 16 74 13S92 3 100 2V30C90 33 82 37 72 35S54 25 42 22"/>
+        <path class="predictive-analytics__band" d="M42 22C54 19 63 20.500 73 18.500S91 8 100 7V21C90 23 82 30.500 72 29.500S54 23.500 42 22"/>
+        <path class="predictive-analytics__line" d="M42 22C54 21 62 25 72 24S90 14 100 12"/>
+      </g>
+      <g data-case="typical">
+        <path class="predictive-analytics__band" d="M42 22C54 19 64 24 74 26S92 24 100 21V59C90 61 82 58 72 50S54 27 42 22"/>
+        <path class="predictive-analytics__band" d="M42 22C54 21 63 28 73 32S91 33.500 100 30.500V49.500C90 52 82 49 72 44S54 25 42 22"/>
+        <path class="predictive-analytics__line" d="M42 22C54 23 62 32 72 38S90 43 100 40"/>
+      </g>
+      <g data-case="dry">
+        <path class="predictive-analytics__band" d="M42 22C54 21 64 34 74 43S92 52 100 50V92C90 92 82 90 72 73S54 30 42 22"/>
+        <path class="predictive-analytics__band" d="M42 22C54 23 63 39 73 50S91 62 100 61V82C90 82 82 80 72 65S54 27.500 42 22"/>
+        <path class="predictive-analytics__line" d="M42 22C54 25 62 44 72 57S90 72 100 72"/>
+      </g>
+      <path class="predictive-analytics__expected" d="M0 36.500C8 33 14 30 20 28S34 22.500 42 21.500"/>
+      <path class="predictive-analytics__past" d="M0 36L2 35L4 35.500L6 33L8 32.200L10 32.800L12 30.500L14 30L16 30.500L18 34L20 38L22 35.500L24 29.500L26 26.500L28 25.200L30 25.500L32 23.500L34 24L36 22L38 22.800L40 21.400L42 22"/>
+    </svg>
+    <span class="predictive-analytics__y" style="--y:0">100%</span>
+    <span class="predictive-analytics__y" style="--y:25">75%</span>
+    <span class="predictive-analytics__y" style="--y:50">50%</span>
+    <span class="predictive-analytics__y" style="--y:75">25%</span>
+    <span class="predictive-analytics__y" style="--y:100">0%</span>
+    <span class="predictive-analytics__x" style="--x:4.200;--y:100">Jan</span>
+    <span class="predictive-analytics__x" style="--x:20.800;--y:100">Mar</span>
+    <span class="predictive-analytics__x" style="--x:37.500;--y:100">May</span>
+    <span class="predictive-analytics__x" style="--x:54.200;--y:100">Jul</span>
+    <span class="predictive-analytics__x" style="--x:70.800;--y:100">Sep</span>
+    <span class="predictive-analytics__x" style="--x:87.500;--y:100">Nov</span>
+    <span class="predictive-analytics__era">Recorded</span>
+    <span class="predictive-analytics__era" style="--x:var(--pa-today)">7-month forecast</span>
+    <span class="predictive-analytics__floor" style="--y:60">40% supply floor</span>
+    <span class="predictive-analytics__today" style="--x:var(--pa-today);--y:22"><b>Today, 2 Jun</b></span>
+    <span class="predictive-analytics__flag" style="--x:20;--y:38">Anomaly: 14% below expected</span>
+    <span class="predictive-analytics__mark" data-case="dry" style="--x:74.400;--y:60">28 Sep</span>
+    <span class="predictive-analytics__end" data-case="wet" style="--y:12">Wet <b>88%</b></span>
+    <span class="predictive-analytics__end" data-case="typical" style="--y:40">Typical <b>60%</b></span>
+    <span class="predictive-analytics__end" data-case="dry" style="--y:72">Dry <b>28%</b></span>
+  </div>
+  <div class="predictive-analytics__key"><span>Recorded</span><span>Expected</span><span>Forecast</span><span>Likely range, 50% and 80%</span></div>
+</section>
+<!-- use:end -->
+</main>
+<div class="more">
+  <table>
+    <caption>Month-end forecast, % of capacity</caption>
+    <thead><tr><th scope="col">Case</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead>
+    <tbody>
+      <tr class="dry"><th scope="row">Dry</th><td>73</td><td>63</td><td>51</td><td class="low">39</td><td class="low">32</td><td class="low">29</td><td class="low">28</td></tr>
+      <tr class="typical"><th scope="row">Typical</th><td>76</td><td>71</td><td>65</td><td>60</td><td>58</td><td>58</td><td>60</td></tr>
+      <tr class="wet"><th scope="row">Wet</th><td>78</td><td>77</td><td>76</td><td>77</td><td>80</td><td>85</td><td>88</td></tr>
+    </tbody>
+  </table>
+  <section>
+    <h2>Readings off their expected value</h2>
+    <ul>
+      <li><time>13 Mar</time>Water level, 62% not 72%<b>14% below</b></li>
+      <li><time>21 Apr</time>Inflow, north gauge<b>8% below</b></li>
+      <li><time>17 May</time>Town demand<b>6% above</b></li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

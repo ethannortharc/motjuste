@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why does this pump stop at 10 ml/h?</title>
+<style id="scene">
+:root{--ink:#12312d;--page:#e4ece8;--seal:#5a2cc0;--stop:#d9431c;--p:300px;--g:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:26px 40px 0}
+h1{font-size:40px;line-height:48px;font-weight:600;letter-spacing:-.02em}
+h1 b{color:var(--seal);font-weight:700;white-space:nowrap}
+header p{font-size:15px}
+code,.log{font-family:ui-monospace,Menlo,Consolas,monospace}
+.chain{position:relative;isolation:isolate;margin:auto 40px;padding:40px 0 14px}
+.zones,.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) var(--g) minmax(0,1fr) var(--g) var(--p)}
+.zones{position:absolute;inset:0}
+.zones span{padding:9px 6px;font-size:16px;line-height:22px;font-weight:600}
+.zones span:first-child{grid-column:span 3}
+.zones span:last-child{background:#c4dad0;padding-left:20px}
+.zones i{width:12px;justify-self:center;background:var(--ink)}
+.row{position:relative}
+article{margin:0 6px;padding:14px;background:linear-gradient(225deg,transparent 13px,#fff 13.5px)}
+h2{font-size:19px;line-height:24px;font-weight:600}
+code{display:block;font-size:13px;line-height:18px}
+.s{display:block;position:relative;z-index:3;width:76px;height:76px;margin:10px 0 12px;border-radius:50%}
+article p{font-size:15px;line-height:20px}
+small{display:block;margin-top:8px;font-size:13px;line-height:18px;color:#41605a}
+.thread{position:absolute;z-index:2;height:4px;background:var(--seal);top:102px;left:58px;right:calc(var(--p) - 60px)}
+.thread b{position:absolute;top:50%;left:60%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--seal);border:4px solid #fff;box-shadow:0 0 0 3px var(--seal)}
+.gate{justify-self:center;width:20px;height:60px;margin-top:74px;background:var(--page);border:solid var(--ink);border-width:6px 0}
+figure{position:relative;z-index:3;padding:9px 0 0 25px}
+figure svg{display:block;width:250px;height:190px}
+figcaption{font-size:15px;line-height:20px;margin-top:9px}
+.two{margin-top:14px}
+.two article{padding:10px 14px 12px}
+.two code{font-size:14px}
+.two .s{width:48px;height:48px;margin:8px 0 0}
+.two .none{background:#fff;border:4px dashed var(--stop)}
+.two .miss{color:#b3320f;font-weight:700}
+.two .thread{top:58px;left:44px;right:calc(var(--p) + var(--g) + (100% - var(--p) - 2*var(--g))/4 - 44px)}
+.two .thread b{left:80%}
+.two .gate{margin-top:30px}
+.two .shut{position:relative;z-index:3;width:60px;height:60px;border:0;border-radius:50%;background:var(--stop);box-shadow:0 0 0 4px var(--page)}
+.shut::after{content:"";position:absolute;left:12px;right:12px;top:24px;height:12px;background:#fff}
+.held{align-self:center;padding-left:25px;font-size:15px;line-height:20px}
+.held b{display:block;font-size:26px;line-height:32px;color:#a42a0a;letter-spacing:-.01em}
+.log{background:var(--ink);color:#e1ece7;padding:15px 40px 17px;font-size:13.5px}
+.log h3{font:600 17px/24px "Avenir Next","Segoe UI",system-ui,sans-serif;margin-bottom:5px}
+.log h3 span{font-weight:400;font-size:15px;color:#a5cabb;margin-left:12px}
+ol{list-style:none}
+li{display:grid;grid-template-columns:130px 126px 270px 1fr;line-height:25px;margin:0 -10px;padding:0 10px}
+time,li i{color:#a5cabb;font-style:normal}
+li:last-child,li:last-child *{color:#ffb79f}
+.one .thread b{animation:run 15s ease-in-out infinite}
+.two .thread b{animation:halt 15s ease-in-out infinite}
+.one .s{animation:ring 15s infinite}
+li:not(:last-child){animation:lit 15s infinite}
+.one article:nth-of-type(2) .s,li:nth-child(2){animation-delay:2.4s!important}
+.one article:nth-of-type(3) .s,li:nth-child(3){animation-delay:4.8s!important}
+.one article:nth-of-type(4) .s,li:nth-child(4){animation-delay:7.2s!important}
+li:nth-child(5){animation-delay:9.6s!important}
+@keyframes run{0%,6%{left:0}16%,22%{left:22%}32%,38%{left:44%}48%,54%{left:72%}66%,100%{left:100%}}
+@keyframes runy{0%,6%{top:0}16%,22%{top:20%}32%,38%{top:40%}48%,54%{top:67%}66%,100%{top:100%}}
+@keyframes halt{0%,6%{left:0}40%,100%{left:86%}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #5a2cc080}10%,100%{box-shadow:0 0 0 14px #5a2cc000}}
+@keyframes lit{0%,12%{background:#2c5d55}18%,100%{background:#2c5d5500}}
+@media(max-width:1080px){
+main{max-width:600px;margin:auto}
+header{display:block;padding:18px 20px 0}
+h1{font-size:28px;line-height:33px}
+header p{font-size:14px;margin-top:3px}
+.chain{margin:12px 20px 18px;padding:0}
+.zones{display:none}
+.one{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.one::before{content:"Development";font-size:14px;line-height:20px;font-weight:600;padding-left:62px}
+.one article{margin:0;padding:8px 10px;display:grid;grid-template-columns:52px auto 1fr;column-gap:8px;align-items:center}
+.one .s{grid-area:1/1/4/2;width:44px;height:44px;margin:0}
+h2{font-size:16px;line-height:20px}
+article p{grid-column:2/4;font-size:14px;line-height:18px}
+small{grid-column:2/4;margin:0;line-height:17px}
+.one .thread{top:62px;bottom:60px;left:30px;right:auto;width:4px;height:auto}
+.one .thread b{left:50%;top:60%;animation-name:runy}
+.one .gate{width:100%;height:24px;margin:0;border:0;background:linear-gradient(90deg,var(--ink) 12px,transparent 12px 52px,var(--ink) 52px)}
+.one .gate::after{content:attr(data-z);display:block;padding-left:62px;font:600 14px/24px "Avenir Next","Segoe UI",system-ui,sans-serif;color:#fff}
+figure{display:flex;align-items:center;gap:14px;padding:0}
+figure svg{width:158px;height:120px;flex:none}
+figcaption{margin:0;font-size:14px}
+.two{margin-top:18px;padding-top:14px;border-top:2px solid var(--ink);grid-template-columns:repeat(4,minmax(0,1fr)) var(--g)}
+.two article{margin:0 3px;padding:6px}
+.two code{font-size:12px}
+.two code span,.two .way{display:none}
+.two .s{width:40px;height:40px;margin-top:4px}
+.two .thread{top:60px;left:29px;right:calc(var(--g) + (100% - var(--g))/4 - 29px)}
+.two .shut{width:48px;height:48px;margin-top:24px}
+.shut::after{left:10px;right:10px;top:19px;height:10px}
+.held{grid-column:1/-1;padding:10px 3px 0}
+.held b{display:inline;font-size:18px;line-height:24px}
+.log{padding:14px 20px 18px;font-size:12px}
+.log h3 span{display:block;margin:0;font-size:14px;line-height:20px}
+li{display:block;line-height:18px;padding-block:4px}
+li i{display:block}
+}
+@media(prefers-reduced-motion:reduce){.one .thread b,.two .thread b,.one .s,li:not(:last-child){animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 76 76"><circle cx="38" cy="38" r="38" fill="#5a2cc0"/><circle cx="38" cy="38" r="31" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2.5 4"/><path d="M24 39l10 10 19-21" fill="none" stroke="#fff" stroke-width="7"/></symbol></svg>
+<main>
+<header><h1>Why does this pump stop at <b>10 ml/h</b>?</h1><p>Vellin bedside pump, children’s ward</p></header>
+<section class="chain">
+<div class="zones" aria-hidden="true"><span>Development</span><i></i><span>Test lab</span><i></i><span>Hospital ward</span></div>
+<div class="row one">
+<article><h2>Requirement</h2><code>R-14</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg><p>Never more than 10 ml/h for a child</p><small>Ines Marl, 3 Mar</small></article>
+<article><h2>Design</h2><code>D-31 for R-14</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg><p>Firmware caps the rate, not the screen</p><small>Tobi Renk, 6 Mar</small></article>
+<article><h2>Code</h2><code>7f3e for D-31</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg><p>rate = min(rate, 10)</p><small>Sana Olt, 11 Mar</small></article>
+<i class="gate" data-z="Test lab"></i>
+<article><h2>Test</h2><code>T-88 for R-14</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg><p>Asked for 14, pump held at 10</p><small>Per Adair, 19 Mar</small></article>
+<i class="gate" data-z="Hospital ward"></i>
+<figure><svg viewBox="0 0 250 190" role="img" aria-label="Pump showing 10 ml/h"><rect width="250" height="190" rx="14" fill="#12312d"/><rect x="16" y="18" width="166" height="106" fill="#e6f7ec"/><text x="25" y="98" font-size="76" font-weight="700" fill="#5a2cc0">10</text><text x="124" y="98" font-size="24" font-weight="600" fill="#12312d">ml/h</text><rect x="198" y="18" width="36" height="154" fill="#2c5d55"/><path d="M216 0v190" stroke="#e6f7ec" stroke-width="7"/><path d="M204 62h24v34h-24z" fill="#a5cabb"/><g fill="#a5cabb"><circle cx="36" cy="154" r="15"/><circle cx="80" cy="154" r="15"/><path d="M112 139h70v30h-70z"/></g></svg><figcaption>Firmware 2.4, released by Juno Kess, 28 Mar</figcaption></figure>
+<i class="thread"><b></b></i>
+</div>
+<div class="row two">
+<article><code>R-15</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg></article>
+<article><code>D-40</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg></article>
+<article><code>9ac1</code><svg class="s" role="img" aria-label="Signed"><use href="#s"/></svg></article>
+<i class="gate way"></i>
+<article><code class="miss">T-52<span> missing</span></code><i class="s none"></i></article>
+<i class="gate shut"></i>
+<p class="held">Night dimming: <b>no test, no entry</b></p>
+<i class="thread"><b></b></i>
+</div>
+</section>
+<section class="log">
+<h3>Audit trail <span>Add only. Never edit, never delete.</span></h3>
+<ol>
+<li><time>03 Mar 09:12</time> <span>Ines Marl</span> <span>wrote requirement R-14</span> <i>Overdose risk in children</i></li>
+<li><time>06 Mar 14:40</time> <span>Tobi Renk</span> <span>approved design D-31</span> <i>Limit must hold if the screen fails</i></li>
+<li><time>11 Mar 10:05</time> <span>Sana Olt</span> <span>merged code 7f3e</span> <i>Builds D-31</i></li>
+<li><time>19 Mar 16:27</time> <span>Per Adair</span> <span>passed test T-88</span> <i>Proves R-14</i></li>
+<li><time>28 Mar 08:00</time> <span>Juno Kess</span> <span>released firmware 2.4</span> <i>R-14, D-31, 7f3e, T-88 all signed</i></li>
+<li><time>28 Mar 08:02</time> <span>Juno Kess</span> <span>held change R-15</span> <i>T-52 has no result</i></li>
+</ol>
+</section>
+</main>
+</body>
+</html>

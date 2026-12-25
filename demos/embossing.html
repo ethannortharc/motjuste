@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tavorel, lid four</title>
+<style id="core">
+/* Draw the die as a height map: black stays flat, white rises most.
+   The filter turns it into light and shade only, so the card shows through. */
+.embossing {
+  --embossing-card: #572849;        /* paper colour, the only colour there is */
+  --embossing-light: #f6c9e4;       /* tint of the lit edge */
+  --embossing-light-strength: .8;   /* 0 to 1, lower for matt stock */
+  --embossing-shade: #14030f;       /* tint of the far edge */
+  --embossing-shade-strength: .88;  /* 0 to 1, higher looks deeper */
+  --embossing-face: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  background:
+    radial-gradient(circle at 15% 5%, #ffffff2b, #fff0 60%),
+    var(--embossing-card);
+}
+.embossing__press { filter: url(#embossing-press); }
+
+/* light and shade, read by the filter */
+.embossing__light {
+  flood-color: var(--embossing-light);
+  flood-opacity: var(--embossing-light-strength);
+}
+.embossing__shade {
+  flood-color: var(--embossing-shade);
+  flood-opacity: var(--embossing-shade-strength);
+}
+
+/* heights */
+.embossing__flat { fill: #000; }
+.embossing__low  { fill: #666; }
+.embossing__high { fill: #fff; }
+.embossing__ridge { fill: none; stroke: #fff; stroke-linecap: round; }
+.embossing__cut   { fill: none; stroke: #4a4a4a; stroke-linecap: round; }
+.embossing__type {
+  fill: #fff;
+  font-family: var(--embossing-face);
+  text-anchor: middle;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.scene {
+  position: relative;
+  display: flex;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 4%, #ffffff30, #fff0 58%),
+    linear-gradient(135deg, #0000 48%, #0a010870),
+    #572849;
+}
+.scene .embossing { flex: none; width: auto; max-width: none; height: 800px; background: none; }
+.shape { fill: url(#dome); stroke: #000; stroke-width: 9; paint-order: stroke; }
+.slip {
+  position: absolute;
+  left: 974px;
+  top: 598px;
+  background: #f3e7da;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px #0007, 7px 10px 22px #0008;
+  font: 14px Georgia, "Iowan Old Style", "Times New Roman", serif;
+  fill: #45203b;
+}
+.slip .rule { fill: none; stroke: #45203b; }
+</style>
+</head>
+<body>
+<div class="scene">
+<!-- use:start -->
+<svg class="embossing" viewBox="0 0 680 800" role="img" aria-label="Oval crest with the letter T raised in plum card">
+  <defs>
+    <filter id="embossing-press" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <!-- grey value to height, with a rounded edge and a soft swell -->
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0"/>
+      <feGaussianBlur stdDeviation="2" result="edge"/>
+      <feGaussianBlur stdDeviation="7" result="body"/>
+      <!-- paper grain, added to the same height so it runs over everything -->
+      <feTurbulence type="fractalNoise" baseFrequency=".3 .38" numOctaves="3" seed="7"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 0" result="grain"/>
+      <feComposite in="edge" in2="body" operator="arithmetic" k2=".5" k3=".36"/>
+      <feComposite in2="grain" operator="arithmetic" k2="1" k3="1" result="height"/>
+      <!-- slope towards the upper left is lit, slope away is shaded -->
+      <feOffset dx="2.5" dy="2.5" result="shift"/>
+      <feComposite in="height" in2="shift" operator="arithmetic" k2="2.2" k3="-2.2" result="lit"/>
+      <feComposite in="shift" in2="height" operator="arithmetic" k2="2.2" k3="-2.2" result="dim"/>
+      <feOffset in="body" dx="10" dy="10"/>
+      <feComposite in2="edge" operator="out"/>
+      <feComposite in2="dim" operator="arithmetic" k2=".5" k3="1" result="dark"/>
+      <feFlood class="embossing__shade"/>
+      <feComposite in2="dark" operator="in" result="shade"/>
+      <feFlood class="embossing__light"/>
+      <feComposite in2="lit" operator="in" result="light"/>
+      <feMerge><feMergeNode in="shade"/><feMergeNode in="light"/></feMerge>
+    </filter>
+    <path id="embossing-over" d="M345 665A205 265 0 0 1 345 135A205 265 0 0 1 345 665"/>
+    <path id="embossing-under" d="M115 400A230 290 0 0 0 575 400"/>
+  </defs>
+  <g class="embossing__press">
+    <rect class="embossing__flat" x="-20" y="-20" width="720" height="840"/>
+    <ellipse class="embossing__low" cx="345" cy="400" rx="270" ry="330"/>
+    <ellipse class="embossing__ridge" cx="345" cy="400" rx="262" ry="322" stroke-width="12"/>
+    <ellipse class="embossing__ridge" cx="345" cy="400" rx="243" ry="303" stroke-width="9" pathLength="100" stroke-dasharray="0 1"/>
+    <g class="embossing__type" font-size="37" font-weight="700" letter-spacing="12">
+      <text><textPath href="#embossing-over" startOffset="50%">TAVOREL COCOA HOUSE</textPath></text>
+      <text><textPath href="#embossing-under" startOffset="50%">• SALT QUAY •</textPath></text>
+    </g>
+    <ellipse class="embossing__flat" cx="345" cy="400" rx="184" ry="244"/>
+    <ellipse class="embossing__ridge" cx="345" cy="400" rx="186" ry="246" stroke-width="9"/>
+    <ellipse cx="345" cy="400" rx="152" ry="212" fill="none" stroke="#777" stroke-width="42" pathLength="90" stroke-dasharray=".45 .55"/>
+    <text class="embossing__type" x="345" y="474" font-size="260">T</text>
+    <g class="embossing__high">
+      <ellipse cx="345" cy="528" rx="25" ry="14"/>
+      <ellipse cx="295" cy="522" rx="16" ry="10"/>
+      <ellipse cx="395" cy="522" rx="16" ry="10"/>
+    </g>
+  </g>
+</svg>
+<!-- use:end -->
+<svg class="embossing" viewBox="680 0 600 800" role="img" aria-label="Cocoa branch with two pods raised in the same card">
+  <defs>
+    <linearGradient id="dome"><stop stop-color="#707070"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#707070"/></linearGradient>
+    <g id="leaf">
+      <path class="shape" d="M0 0C-75-50-80-150 0-240C80-150 75-50 0 0Z"/>
+      <path class="embossing__cut" stroke-width="4" d="M0 0V-220M-38-72Q-24-46 0-35Q24-46 38-72M-46-118Q-30-88 0-75Q30-88 46-118M-41-156Q-26-128 0-115Q26-128 41-156M-28-190Q-18-166 0-155Q18-166 28-190"/>
+    </g>
+    <g id="pod">
+      <path class="embossing__ridge" stroke-width="13" d="M0-12V8"/>
+      <path class="shape" d="M0 0C-34 2-62 48-60 104C-58 156-26 200 0 226C26 200 58 156 60 104C62 48 34 2 0 0Z"/>
+      <path class="embossing__cut" stroke-width="4.5" d="M0 10C-22 60-22 160 0 212C22 160 22 60 0 10C-54 50-54 160 0 212C54 160 54 50 0 10"/>
+    </g>
+  </defs>
+  <g class="embossing__press">
+    <rect class="embossing__flat" x="660" y="-20" width="640" height="840"/>
+    <path class="embossing__ridge" stroke-width="15" d="M704 744C742 610 800 540 890 450S1040 330 1080 250"/>
+    <use href="#leaf" transform="translate(1040 318) rotate(116) scale(.9)"/>
+    <use href="#leaf" transform="translate(1062 285) rotate(78) scale(.76)"/>
+    <use href="#leaf" transform="translate(1080 254) rotate(34)"/>
+    <use href="#leaf" transform="translate(1004 346) rotate(-20) scale(1.14)"/>
+    <use href="#leaf" transform="translate(890 450) rotate(-40) scale(1.08)"/>
+    <use href="#leaf" transform="translate(782 580) rotate(-15) scale(.8)"/>
+    <use href="#leaf" transform="translate(726 690) rotate(100) scale(.85)"/>
+    <use href="#pod" transform="translate(908 450) rotate(8)"/>
+    <use href="#pod" transform="translate(1030 330) rotate(-14)"/>
+  </g>
+</svg>
+<svg class="slip" viewBox="0 0 260 152" width="260" height="152" role="img" aria-label="Side profile of the card lying over its die">
+  <text x="20" y="31">Lid 04</text>
+  <text x="240" y="31" text-anchor="end">0.8 mm</text>
+  <path d="M20 134V100H88C107 100 104 60 120 60H140C156 60 153 100 172 100H240V134Z"/>
+  <path d="M20 92H78C96 92 96 52 114 52H146C164 52 164 92 182 92H240" fill="none" stroke="#a4668f" stroke-width="9"/>
+  <path class="rule" d="M20 87.500H78C92 87.500 92 47.500 114 47.500H146" stroke="#dba9cb" style="stroke:#dba9cb" stroke-width="1.500"/>
+  <path class="rule" stroke-dasharray="2 3" d="M156 47.500H224"/>
+  <path class="rule" d="M218 48V87M214 48H222M214 87H222"/>
+  <text x="20" y="78">card</text>
+  <text x="130" y="122" text-anchor="middle" fill="#f3e7da">die</text>
+</svg>
+</div>
+</body>
+</html>

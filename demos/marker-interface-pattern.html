@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lending Desk at Orrin Hall</title>
+<style id="scene">
+:root{
+  --room:#1c5348;--cut:#0b2b26;--day:#a8d5cb;--tag:#ffcf33;--ink:#0d2521;--pale:#f6f3e8;--stop:#e8472b;
+  --out:240px;--wall:22px;--obj:150px;--start:264px;--fs:17px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:"Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--room);color:var(--pale);font-family:var(--mono)}
+main{display:grid;grid-template-columns:430px minmax(0,1fr);min-height:100vh}
+svg{display:block}
+
+/* the big, empty tag */
+.left{overflow:hidden}
+.hang{position:relative;height:100%;max-height:860px;padding:84px 50px 56px;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.hang::after{content:"";position:absolute;left:50%;top:0;width:4px;height:130px;margin-left:-2px;background:var(--pale);border-radius:2px}
+.big{height:100%;padding:92px 34px 30px;color:var(--ink);
+  background:radial-gradient(circle at 50% 46px,var(--room) 15px,#c99a10 15.5px 21px,var(--tag) 21.5px);
+  clip-path:polygon(24% 0,76% 0,100% 13%,100% 100%,0 100%,0 13%);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
+.big p{font-size:25px;line-height:1.2}
+.big p b{display:block;font-size:46px;letter-spacing:-.02em}
+.void{display:flex;justify-content:space-between;width:100%}
+.void svg{height:250px;width:67px}
+.void svg+svg{transform:scaleX(-1)}
+.big small{font:600 19px/1.3 var(--sans)}
+
+/* the museum in section: three floors, one outer wall */
+.house{position:relative;display:grid;grid-template-rows:auto repeat(3,1fr)}
+.house::before{content:"";position:absolute;inset:0 0 0 auto;width:calc(var(--out) + var(--wall));
+  background:linear-gradient(90deg,var(--cut) var(--wall),var(--day) 0)}
+.sign{position:relative;justify-self:end;margin:18px 18px 12px;padding:9px 14px;background:#fff;color:var(--ink);font-size:18px;font-weight:600;white-space:nowrap;border:3px solid var(--cut)}
+.sign mark{background:var(--tag);color:inherit;padding:2px 0}
+.lane{position:relative;container-type:inline-size;min-height:218px;border-bottom:8px solid var(--cut);display:flex;align-items:center}
+.lane::after{content:"";position:absolute;right:var(--out);bottom:0;width:var(--wall);height:calc(var(--obj) + 12px);background:var(--day)}
+.lane:last-child::after{background:repeating-linear-gradient(var(--stop) 0 13px,#a82a14 13px 16px)}
+.code{font-size:var(--fs);line-height:1.5;padding-left:6px;white-space:nowrap}
+.code b{font-size:1.25em}
+.code span,.code i{display:table;font-style:normal;margin:5px 0;padding:3px 9px 3px 23px}
+.code span{color:var(--ink);font-weight:600;
+  background:radial-gradient(circle at 12px 50%,var(--room) 3.5px,var(--tag) 4px);
+  clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 72%,0 28%)}
+.code i{border:2px dashed #8fb8ab;color:#cfe3da;padding:1px 14px}
+.res{position:absolute;top:14px;right:0;width:var(--out);text-align:center;color:var(--ink);font-size:var(--fs);line-height:1.4}
+.res em{display:block;font:600 1em/1.35 var(--sans)}
+.lane:last-child em{color:#9c1d08}
+
+.it{position:absolute;z-index:2;bottom:0;left:var(--start);width:var(--obj);height:var(--obj);overflow:visible;
+  --d:calc(100cqw - var(--out) - var(--start) + (var(--out) - var(--obj))/2)}
+.vase{transform:translateX(var(--d));animation:leave 12s -5.2s infinite}
+.globe{transform:translateX(calc(var(--d)*.7));animation:leave 12s -11.2s infinite}
+.fresco{left:auto;right:calc(var(--out) + var(--wall) + 2px);animation:push 6s ease-in-out infinite}
+.sw{animation:swing 2.6s ease-in-out infinite alternate}
+
+@keyframes leave{
+  0%{transform:none;opacity:0}
+  5%,12%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  72%,95%{transform:translateX(var(--d));opacity:1}
+  100%{transform:translateX(var(--d));opacity:0}
+}
+@keyframes push{0%,50%,100%{transform:none}72%{transform:translateX(-18px)}}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+
+@media (max-width:900px){
+  :root{--out:108px;--wall:14px;--obj:84px;--start:14px;--fs:13px}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .hang{padding:14px 14px 6px;height:auto;animation:none}
+  .hang::after{left:0;top:50%;width:40px;height:3px;margin:2px 0 0}
+  .big{height:134px;padding:0 20px 0 54px;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-content:center;align-items:center;text-align:left;
+    background:radial-gradient(circle at 26px 50%,var(--room) 8px,#c99a10 8.5px 12px,var(--tag) 12.5px);
+    clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 74%,0 26%)}
+  .big p{font-size:15px}
+  .big p b{font-size:25px}
+  .big small{font-size:13px;grid-row:2;margin-top:6px}
+  .void{grid-area:1/2/3/3;max-width:170px}
+  .void svg{height:100px;width:27px}
+  .sign{font-size:13px;margin:8px 10px;padding:5px 10px;border-width:2px}
+  .lane{min-height:166px;border-width:6px;align-items:flex-start}
+  .code{padding:7px 0 0 14px;line-height:1.35}
+  .code b{font-size:1.1em}
+  .code span,.code i{margin:2px 0}
+  .res{top:8px;font-size:12px}
+  .res em{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.hang,.it,.sw{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="b" d="M17 2C8 2 10 12 10 26V38C10 46 8 50 2 50C8 50 10 54 10 62V74C10 88 8 98 17 98" fill="none" stroke="#0d2521" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="tag">
+      <path d="M0 0V20" stroke="#0d2521" stroke-width="2.5"/>
+      <path d="M-10 12H10L20 23V66H-20V23Z" fill="#ffcf33" stroke="#0d2521" stroke-width="2"/>
+      <circle cy="20" r="3.4" fill="#0d2521"/>
+      <g stroke-width="10"><use href="#b" transform="translate(-14 29) scale(.31)"/><use href="#b" transform="translate(14 29) scale(-.31 .31)"/></g>
+    </g>
+    <g id="dolly">
+      <path d="M8 118H132V126H8Z" fill="#d99a5b"/>
+      <g fill="#0b2b26" stroke="#d99a5b" stroke-width="3"><circle cx="30" cy="132" r="6.5"/><circle cx="110" cy="132" r="6.5"/></g>
+    </g>
+    <clipPath id="v"><path id="vs" d="M55 8H85L80 14C78 26 84 34 96 44C112 58 112 86 98 100C92 107 90 112 90 118H50C50 112 48 107 42 100C28 86 28 58 44 44C56 34 62 26 60 14Z"/></clipPath>
+    <clipPath id="g"><circle cx="66" cy="56" r="40"/></clipPath>
+  </defs>
+</svg>
+<main aria-label="An empty tag called MayTravel. Vase and Globe carry it and may be shipped; Fresco does not, and the call does not compile.">
+  <section class="left">
+    <div class="hang"><div class="big">
+      <p>interface <b>MayTravel</b></p>
+      <div class="void" aria-label="empty braces">
+        <svg viewBox="-3 -4 28 108" stroke-width="7"><use href="#b" stroke-width="7"/></svg>
+        <svg viewBox="-3 -4 28 108" stroke-width="7"><use href="#b" stroke-width="7"/></svg>
+      </div>
+      <small>no methods, just&nbsp;the&nbsp;name</small>
+    </div></div>
+  </section>
+
+  <section class="house">
+    <div class="sign">ship(<mark>MayTravel</mark> item)</div>
+
+    <div class="lane">
+      <div class="code"><b>class Vase</b><span>implements MayTravel</span>{ dust() }</div>
+      <div class="res">ship(vase)<em>compiles</em></div>
+      <svg class="it vase" viewBox="0 0 140 140" aria-hidden="true">
+        <use href="#dolly"/>
+        <use href="#vs" fill="#fffdf6"/>
+        <g clip-path="url(#v)" fill="#2b50c4">
+          <path d="M20 18H120V24H20ZM20 42H120V47H20ZM20 98H120V108H20Z"/>
+          <circle cx="58" cy="72" r="15"/><circle cx="58" cy="72" r="6" fill="#fffdf6"/>
+          <circle cx="32" cy="72" r="6"/><circle cx="84" cy="72" r="6"/>
+        </g>
+        <g transform="translate(84 15) rotate(-14)"><use class="sw" href="#tag"/></g>
+      </svg>
+    </div>
+
+    <div class="lane">
+      <div class="code"><b>class Globe</b><span>implements MayTravel</span>{ dust() }</div>
+      <div class="res">ship(globe)<em>compiles</em></div>
+      <svg class="it globe" viewBox="0 0 140 140" aria-hidden="true">
+        <use href="#dolly"/>
+        <path d="M66 100V112M42 115H90" stroke="#fffdf6" stroke-width="7"/>
+        <circle cx="66" cy="56" r="40" fill="#2b50c4"/>
+        <path clip-path="url(#g)" fill="#f2b8a8" d="M30 34C40 14 62 14 68 24C72 34 56 36 54 46C50 58 34 54 26 50ZM56 60C70 54 82 62 78 74C74 84 68 98 60 92C54 84 48 66 56 60ZM84 30C96 28 108 40 106 52C96 56 84 44 84 30Z"/>
+        <path d="M66 9A47 47 0 0 1 66 103" fill="none" stroke="#fffdf6" stroke-width="5"/>
+        <g transform="translate(99 23) rotate(-6)"><use class="sw" href="#tag"/></g>
+      </svg>
+    </div>
+
+    <div class="lane">
+      <div class="code"><b>class Fresco</b><i>no tag</i>{ dust() }</div>
+      <div class="res">ship(fresco)<em>won’t compile</em></div>
+      <svg class="it fresco" viewBox="0 0 140 140" aria-hidden="true">
+        <use href="#dolly"/>
+        <path d="M14 16L60 8L100 13L128 19L124 59L130 89L122 118H18L12 80L17 48Z" fill="#efe4d2"/>
+        <path d="M34 108V58A36 36 0 0 1 106 58V108Z" fill="#f2b8a8"/>
+        <circle cx="82" cy="52" r="11" fill="#fffdf6"/>
+        <path d="M34 84C48 64 62 70 72 84C84 74 96 76 106 86V108H34Z" fill="#2b50c4"/>
+        <path d="M34 98C56 88 84 92 106 100V108H34Z" fill="#1c5348"/>
+        <path d="M100 13L92 30L99 42L90 56M12 80L28 84L33 94" fill="none" stroke="#8d7a66" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+</main>
+</body>
+</html>

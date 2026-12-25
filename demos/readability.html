@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening the Hive, Draft and Final</title>
+<style id="core">
+.readability{
+  --face:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif; /* sturdy, tall x-height */
+  --size:1.25rem;      /* text size on narrow screens */
+  --size-wide:1.5rem;  /* text size on wide screens */
+  --weight:400;        /* regular: neither thin nor bold */
+  --tracking:.006em;   /* a touch of air between letters */
+  --leading:1.6;       /* line height */
+  --measure:21.5em;    /* line length, about 46 characters */
+  --ink:#2a1b08;       /* text colour */
+  --mark:#2344a6;      /* colour of marks and notes */
+  --tint:#2344a62b;    /* x-height band */
+  --notes:9.5rem;      /* width of the note column */
+  --beam:linear-gradient(var(--mark) 0 0) 50%/1px 100% no-repeat,linear-gradient(var(--mark) 0 0) top/100% 1px no-repeat,linear-gradient(var(--mark) 0 0) bottom/100% 1px no-repeat;
+  position:relative;display:grid;gap:0 2rem;anchor-scope:all;
+  font:var(--weight) var(--size)/var(--leading) var(--face);
+  letter-spacing:var(--tracking);color:var(--ink);
+}
+.readability__title{grid-column:1/-1;margin:0 0 .5em;font-size:2em;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.readability__text{margin:0;max-width:var(--measure);text-wrap:pretty}
+/* band from baseline to x-height on the first line, in any typeface */
+.readability__text::before{content:"";display:inline-block;width:100%;height:1ex;margin-right:-100%;background:var(--tint);box-shadow:0 -1px var(--mark),0 1px var(--mark);anchor-name:--x-height}
+.readability__mark{white-space:nowrap;border-bottom:1px solid var(--mark)}
+.readability__mark--weight{border-bottom-width:3px}
+.readability__mark--spacing,.readability__mark--leading{border:0}
+.readability__mark--spacing i{font-style:normal;outline:1px solid #2344a680}
+/* measures one line, baseline to baseline */
+.readability__mark--leading::after{content:"";display:inline-block;width:.5em;height:calc(var(--leading)*1em);margin:calc(var(--leading)*-1em) 0 0 .4em;background:var(--beam);anchor-name:--leading}
+.readability__notes{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1rem;font:13px/1.35 system-ui,sans-serif;letter-spacing:0;color:var(--mark)}
+.readability__notes li{display:grid;grid-template-columns:1.1rem 1fr;gap:.6rem;pointer-events:none}
+.readability__notes b{display:block;font-size:14px;font-weight:650}
+.readability__notes li::before{content:"";box-sizing:border-box;height:1.1rem;border:0 solid var(--mark)}
+@media (max-width:47.99rem){ /* notes become a small key under the text */
+  .readability__notes li:nth-child(1)::before{height:.7rem;margin-top:.2rem;background:var(--tint);border-width:1px 0}
+  .readability__notes li:nth-child(2)::before{background:repeating-linear-gradient(90deg,var(--mark) 0 1px,#0000 1px 5.5px)}
+  .readability__notes li:nth-child(3)::before{border-bottom-width:3px}
+  .readability__notes li:nth-child(4)::before{border-bottom-width:1px}
+  .readability__notes li:nth-child(5)::before{width:.7rem;background:var(--beam)}
+}
+@media (min-width:48rem){
+  .readability{font-size:var(--size-wide);grid-template-columns:minmax(0,var(--measure)) var(--notes);max-width:calc(var(--measure) + var(--notes) + 2rem)}
+  .readability__notes{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+  .readability__notes li{margin-left:-2rem;grid-template-columns:1fr var(--notes);gap:0}
+  .readability__notes li::before{height:0;margin-right:.5rem;border-top:1px dashed}
+  .readability__notes span{margin-top:-.7em}
+  @supports (top:anchor(bottom)){ /* each note finds its own mark */
+    .readability__notes li{position:absolute;top:anchor(bottom);left:anchor(right);right:0;margin:0}
+  }
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:37.5% 1fr;background:#fbe8b4}
+section{position:relative;padding:16vh 44px 40px 48px}
+.label{margin:0 0 22px;font:15px/1.3 system-ui,sans-serif;color:#6b4a12}
+.draft{padding-inline:28px;background:#f1cf7c;overflow:hidden}
+.draft .label{color:#573a0a}
+.draft h2,.draft__text{font-family:"Gill Sans","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;font-weight:200;color:#654a1c}
+.draft h2{margin:0 0 10px;font-size:23px;line-height:1;letter-spacing:-.05em}
+.draft__text{margin:0;font-size:14px;line-height:1;letter-spacing:-.045em;text-align:justify}
+.comb{position:absolute;left:0;bottom:0;width:480px;height:236px;fill:#e5ac3c;stroke:#d3952b;stroke-width:2}
+.comb .open{fill:none}
+.comb .rich{fill:#d08a1d}
+@media (max-width:1099px){
+  body{display:block}
+  section{padding:40px}
+  .comb{display:none}
+}
+@media (max-width:600px){
+  section{padding:26px 20px 32px}
+  .label{margin-bottom:14px}
+}
+</style>
+</head>
+<body>
+<section class="draft">
+  <p class="label">First draft</p>
+  <h2>Concerning the Inspection of the Colony</h2>
+  <p class="draft__text">It is to be recommended that inspection of the colony be undertaken exclusively upon such afternoons as are characterised by both elevated temperature and the absence of appreciable wind, the greater proportion of the foraging population being at that time absent from the hive, and that the keeper, having been positioned laterally with respect to, and at no juncture anterior to, the entrance aperture, should effect the introduction of a modest quantity of smoke, subsequent to which an interval of not less than one minute is to be observed prior to the gradual removal of the cover; whereupon, in the event that agitation of the occupants is not perceived, the procedure may be continued, it being understood that, should an increase in audible activity be remarked, closure is to be effected without delay and the undertaking deferred until the day following, and that in no circumstances are stores to be depleted below the quantity requisite for overwintering, this being reckoned at approximately ten frames in a condition of completeness.</p>
+  <svg class="comb" viewBox="0 0 480 236" aria-hidden="true">
+    <defs><path id="cell" d="M0-32 27.7-16V16L0 32-27.7 16V-16Z"/></defs>
+    <g class="open"><use href="#cell" x="31" y="50"/><use href="#cell" x="125" y="104"/><use href="#cell" x="218" y="158"/><use href="#cell" x="374" y="212"/><use href="#cell" x="312" y="212"/></g>
+    <use href="#cell" y="104"/><use href="#cell" x="94" y="158"/><use href="#cell" x="156" y="158"/><use href="#cell" y="212"/><use href="#cell" x="125" y="212"/><use href="#cell" x="249" y="212"/>
+    <g class="rich"><use href="#cell" x="62" y="104"/><use href="#cell" x="31" y="158"/><use href="#cell" x="62" y="212"/><use href="#cell" x="187" y="212"/></g>
+  </svg>
+</section>
+<section>
+  <p class="label">Final page</p>
+<!-- use:start -->
+<article class="readability">
+  <h2 class="readability__title">Opening the hive</h2>
+  <p class="readability__text">Visit your bees on a warm, still afternoon, when most of them are out looking for flowers. Stand beside the <span class="readability__mark readability__mark--spacing" style="anchor-name:--spacing"><i>h</i><i>i</i><i>v</i><i>e</i></span>, never in front of the door. Puff a little smoke, wait a minute, then lift the lid <span class="readability__mark readability__mark--weight" style="anchor-name:--weight">slowly</span>. If the bees stay calm, carry on. If they grow loud, close up and try again <span class="readability__mark" style="anchor-name:--words">tomorrow</span>. Always leave them enough honey for the winter: about ten full <span class="readability__mark readability__mark--leading">frames.</span></p>
+  <ol class="readability__notes">
+    <li style="position-anchor:--x-height"><span><b>x-height</b>Tall small letters</span></li>
+    <li style="position-anchor:--spacing"><span><b>Letter spacing</b>A little air</span></li>
+    <li style="position-anchor:--weight"><span><b>Weight</b>Regular, not light</span></li>
+    <li style="position-anchor:--words"><span><b>Plain words</b>Short sentences</span></li>
+    <li style="position-anchor:--leading"><span><b>Line height</b>1.6 times the size</span></li>
+  </ol>
+</article>
+<!-- use:end -->
+</section>
+</body>
+</html>

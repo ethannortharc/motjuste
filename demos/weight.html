@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orrin Quarry specimen sheet</title>
+<style id="core">
+.weight {
+  /* a family that really has all nine cuts; the first match wins */
+  --weight-font: system-ui, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --weight-size: clamp(2.5rem, 11vw, 5.5rem); /* size of every word */
+  --weight-leading: .9;                       /* distance between steps */
+  --weight-margin: 6.5rem;                    /* column for the numbers */
+  --weight-key: #a03520;                      /* colour of the key steps */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--weight-font);
+  font-synthesis: none; /* never fake a cut the family lacks */
+}
+
+/* --w on each step sets the strokes and prints the number */
+.weight__step {
+  display: grid;
+  grid-template-columns: var(--weight-margin) 1fr;
+  align-items: center;
+  counter-reset: weight var(--w);
+}
+.weight__word {
+  font-size: var(--weight-size);
+  font-weight: var(--w);
+  line-height: var(--weight-leading);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.weight__name {
+  font-size: .8125rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.weight__name::before {
+  content: counter(weight);
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.weight__step--key { color: var(--weight-key); }
+.weight__step--key .weight__name,
+.weight__step--key .weight__name::before { font-weight: 700; }
+</style>
+<style id="scene">
+@property --at { syntax: "<integer>"; inherits: true; initial-value: 550; }
+
+* { box-sizing: border-box; }
+body {
+  --brick: #a03520;
+  margin: 0;
+  background: #dfe0de;
+  color: #1a1b1c;
+  font-family: system-ui, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.sheet {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, min(42vw, 68vh));
+  justify-content: space-between;
+  align-content: center;
+}
+.sheet .weight { --weight-size: min(6.9vw, 11vh); }
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 10px 0 8px;
+}
+
+/* magnified letters */
+.stems { display: block; width: 100%; height: auto; overflow: visible; }
+.stems .mark { fill: none; stroke: var(--brick); stroke-width: 2.5; }
+.stems text { font-size: 24px; font-weight: 500; fill: var(--brick); }
+
+/* one letter travelling along the axis */
+.axis {
+  --at: 550;
+  position: relative;
+  margin: 0 1.6rem;
+  padding-top: 88px;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  animation: travel 9s -3.4s ease-in-out infinite alternate;
+}
+@keyframes travel { from { --at: 100; } to { --at: 900; } }
+.axis__letter {
+  position: absolute;
+  top: 0;
+  left: calc((var(--at) - 100) / 8 * 1%);
+  transform: translateX(-50%);
+  font-size: 76px;
+  line-height: 60px;
+  height: 80px;
+  font-weight: var(--at);
+  text-align: center;
+}
+.axis__letter::after {
+  counter-reset: at var(--at);
+  content: counter(at);
+  display: block;
+  font-size: 1rem;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--brick);
+}
+.axis__line {
+  height: 9px;
+  border-top: 1px solid;
+  background: linear-gradient(90deg, currentColor 1px, transparent 0) 0 0 / calc((100% - 1px) / 8) 9px repeat-x;
+}
+.axis__ends { position: relative; height: 22px; }
+.axis__ends span { position: absolute; top: 4px; left: var(--x); transform: translateX(-50%); }
+
+/* the steps at work in a notice */
+.notice {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: baseline;
+  row-gap: 8px;
+}
+.notice > span { font-size: .8125rem; line-height: 1.5rem; color: #595a59; font-variant-numeric: tabular-nums; }
+.notice h2, .notice h3, .notice p { margin: 0; }
+.notice h2 { font-size: 1.875rem; font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.notice h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.notice p { font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.notice strong { font-weight: 700; }
+.notice .foot { font-size: .875rem; font-weight: 300; }
+
+@media (max-width: 1000px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); padding: 28px 20px 36px; row-gap: 44px; }
+  .sheet .weight { --weight-size: 12.2vw; --weight-margin: 4.75rem; }
+  .side { gap: 44px; padding: 0; }
+  .notice h2 { font-size: 1.625rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .axis { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<!-- use:start -->
+<ol class="weight">
+  <li class="weight__step" style="--w:100"><span class="weight__name">Thin</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:200"><span class="weight__name">Extralight</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:300"><span class="weight__name">Light</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step weight__step--key" style="--w:400"><span class="weight__name">Regular</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:500"><span class="weight__name">Medium</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:600"><span class="weight__name">Semibold</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step weight__step--key" style="--w:700"><span class="weight__name">Bold</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:800"><span class="weight__name">Extrabold</span><span class="weight__word">Sandstone</span></li>
+  <li class="weight__step" style="--w:900"><span class="weight__name">Black</span><span class="weight__word">Sandstone</span></li>
+</ol>
+<!-- use:end -->
+<div class="side">
+  <svg class="stems" viewBox="-1 -6 602 262" role="img" aria-label="The letter n enlarged at 100, 400 and 900, with a bracket measuring each stem">
+    <g fill="currentColor">
+      <path d="M0 0H6V44C16 16 40-4 75-4C116-4 138 22 138 68V200H132V69C132 24 112 2 75 2C35 2 6 32 6 78V200H0Z"/>
+      <path transform="translate(188)" d="M0 0H28V32C38 10 58-4 88-4C131-4 156 22 156 72V200H126V78C126 40 109 22 81 22C50 22 30 44 30 82V200H0Z"/>
+      <path transform="translate(394)" d="M0 0H66V30C78 8 98-5 128-5C178-5 206 26 206 80V200H136V92C136 64 126 50 104 50C83 50 70 66 70 92V200H0Z"/>
+    </g>
+    <path class="mark" d="M0 208v14h6v-14M188 208v14h30v-14M394 208v14h70v-14"/>
+    <text x="-1" y="250">100</text><text x="187" y="250">400</text><text x="393" y="250">900</text>
+  </svg>
+
+  <div class="axis" aria-hidden="true">
+    <div class="axis__letter">a</div>
+    <div class="axis__line"></div>
+    <div class="axis__ends"><span style="--x:0%">100</span><span style="--x:37.5%">400</span><span style="--x:75%">700</span><span style="--x:100%">900</span></div>
+  </div>
+
+  <article class="notice">
+    <span>800</span><h2>New slate cut for the harbour steps</h2>
+    <span>600</span><h3>Forty slabs, split by hand</h3>
+    <span>400<br>700</span><p>The first pallets leave Orrin Quarry on Thursday. Every slab is <strong>numbered on the underside</strong> so the masons can lay the run in order.</p>
+    <span>300</span><p class="foot">Posted by the yard office, notice 12</p>
+  </article>
+</div>
+</main>
+</body>
+</html>

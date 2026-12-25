@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tide readings at the Harl Sound flood gate</title>
+<style id="scene">
+:root{--sea:#10343c;--foam:#f7e9cb;--wall:#c23f1b;--calm:#e2ebdf;--ink:#12343a;--clean:#0a6b61;--bad:#ffab8c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+main{min-height:100vh;overflow:hidden;display:flex;justify-content:center}
+svg{display:block;overflow:visible;flex:none}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100vw;height:100vh;--x:290px;--y:0px;--gx:395px;--gy:0px}
+.tall{display:none;width:100%;max-width:560px;height:auto;align-self:flex-start;--x:0px;--y:138px;--gx:0px;--gy:222px}
+@media(max-width:820px){.wide{display:none}.tall{display:block}}
+
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:21px;fill:var(--ink)}
+.tall text{font-size:14px}
+.o text,.w text{fill:var(--foam)}
+.wide .m,.tall .m{font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.wide .m{font-size:26px}.tall .m{font-size:15px}
+.wide .v{font-size:36px;font-weight:600}.tall .v{font-size:19px;font-weight:600}
+.wide .h,.tall .h{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-style:italic}
+.wide .h{font-size:44px}.tall .h{font-size:28px}
+.wide .t,.tall .t{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+.wide .t{font-size:38px}.tall .t{font-size:29px}
+.tall .s{font-size:22px}
+.c{letter-spacing:.14em;font-weight:600}
+.o .r{fill:var(--bad);font-weight:600}
+.e{text-anchor:end}.k{text-anchor:middle}
+
+.sea{fill:var(--sea)}.calm{fill:var(--calm)}.wall{fill:var(--wall)}
+.wave{fill:none;stroke:#5f9296;stroke-width:3;stroke-linecap:round}
+.line{fill:none;stroke:#93b9ab;stroke-width:5}
+.x{stroke:var(--foam);stroke-width:7;stroke-linecap:round}
+.wire{stroke:var(--ink);stroke-width:3;stroke-dasharray:7 5}
+.gate{fill:none;stroke:var(--ink);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.ring{fill:var(--calm);stroke:var(--ink);stroke-width:5}
+
+.g{fill:var(--foam)}
+.b{fill:var(--bad);transform:translate(var(--x),var(--y))}
+.d{fill:none;stroke:var(--clean);stroke-width:28;stroke-linecap:round;stroke-dasharray:.01 200;stroke-dashoffset:170}
+.tall .d{stroke-width:20}
+@media(prefers-reduced-motion:no-preference){
+.g{animation:go 10s linear infinite}
+.b{animation:hit 10s linear infinite}
+.d{animation:run 10s linear infinite}
+.d.z{animation-name:out}
+}
+@keyframes go{0%{transform:none;opacity:0}3%{opacity:1}30%{transform:translate(var(--gx),var(--gy));opacity:1}31%,100%{transform:translate(var(--gx),var(--gy));opacity:0}}
+@keyframes hit{0%{transform:none;opacity:0;fill:var(--foam)}3%{opacity:1}22%{transform:translate(var(--x),var(--y));fill:var(--foam)}25%{transform:translate(calc(var(--x)*.93),calc(var(--y)*.93));fill:var(--bad)}29%,95%{transform:translate(var(--x),var(--y));fill:var(--bad);opacity:1}100%{transform:translate(var(--x),var(--y));fill:var(--bad);opacity:0}}
+@keyframes run{0%,29.9%{stroke-dashoffset:200;opacity:0}30.5%{stroke-dashoffset:200;opacity:1}74%{stroke-dashoffset:100;opacity:1}75%,100%{stroke-dashoffset:100;opacity:0}}
+@keyframes out{0%,74%{stroke-dashoffset:200;opacity:0}75%{stroke-dashoffset:200;opacity:1}88%,96%{stroke-dashoffset:100;opacity:1}100%{stroke-dashoffset:100;opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="w" d="M0 0q10-15 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+<path id="t" d="M-15-4-6-7-3-16 4-8 14-9 9 0 15 9 4 8-2 16-6 7-15 7-9 1z"/>
+<path id="x" d="M-13-13 13 13M13-13-13 13"/>
+<path id="k" d="M-32-18V-2L0 13 32-2V-18"/>
+<g id="r"><path class="wire" d="M-46 0H46"/><circle cx="-46" r="6" fill="#12343a"/><circle cx="46" r="6" fill="#12343a"/></g>
+<pattern id="f" x="502" width="18" height="28" patternUnits="userSpaceOnUse"><path d="M18 0A14 14 0 0 0 18 28" fill="none" stroke="#5f9296" stroke-width="3"/></pattern>
+<pattern id="f2" y="302" width="28" height="18" patternUnits="userSpaceOnUse"><path d="M0 18A14 14 0 0 1 28 18" fill="none" stroke="#5f9296" stroke-width="3"/></pattern>
+</defs>
+</svg>
+<main>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Four raw tide readings reach a barricade. Two are rejected there. Two pass as clean numbers to the flood-gate code, where only an assertion guards them.">
+<rect class="calm" x="700" y="-2000" width="4000" height="5000"/>
+<rect class="wall" x="520" y="-2000" width="200" height="5000"/>
+<rect x="502" y="-1988" width="18" height="4984" fill="url(#f)"/>
+<path class="sea" d="M498 232H620V288H498zM498 482H620V538H498z"/>
+<g class="wave">
+<use href="#w" x="200" y="260"/><use href="#w" x="360" y="260"/><use href="#w" x="520" y="260"/>
+<use href="#w" x="200" y="385"/><use href="#w" x="360" y="385"/>
+<use href="#w" x="200" y="510"/><use href="#w" x="360" y="510"/><use href="#w" x="520" y="510"/>
+<use href="#w" x="200" y="635"/><use href="#w" x="360" y="635"/>
+</g>
+<path class="calm" d="M620 232H722V288H620zM620 482H722V538H620z"/>
+
+<g class="o">
+<text class="c" x="60" y="50">OUTSIDE</text>
+<text class="h" x="60" y="120">Anything washes in</text>
+<text x="60" y="166">tide readings from four buoys</text>
+<text class="m v" x="60" y="272">"2.41"</text>
+<text class="m v" x="60" y="397">"-999"</text>
+<text class="m v" x="60" y="522">"2.38"</text>
+<text class="m v" x="60" y="647">"n/a"</text>
+<text class="r e" x="492" y="430">rejected: out of range</text>
+<text class="r e" x="492" y="680">rejected: not a number</text>
+</g>
+
+<g class="w">
+<text class="t k" x="620" y="86">Barricade</text>
+<text class="k" x="620" y="134">a number?</text>
+<text class="k" x="620" y="166">0 to 9 m?</text>
+<text class="k" x="620" y="726">none valid?</text>
+<text class="k" x="620" y="758">gate shuts</text>
+</g>
+<g class="x"><use href="#x" x="620" y="385"/><use href="#x" x="620" y="635"/></g>
+
+<text class="c" x="770" y="50">INSIDE</text>
+<text class="h" x="770" y="120">Already checked</text>
+<text x="770" y="166">flood-gate control, no re-checks</text>
+<g class="line">
+<path d="M620 260H800C880 260 870 385 950 385H1170Q1200 385 1200 415V690"/>
+<path d="M620 510H800C880 510 870 385 950 385"/>
+</g>
+<text class="m v" x="745" y="238">2.41</text>
+<text class="m v" x="745" y="488">2.38</text>
+<use href="#r" transform="translate(1030 385)rotate(90)"/>
+<text class="m k" x="1030" y="318">assert levels</text>
+<text class="k" x="1036" y="466">trips only on our own bug</text>
+<text class="m e" x="1166" y="569">highest(levels)</text>
+<text class="m e" x="1146" y="708">set_gate(2.41)</text>
+<use class="gate" href="#k" x="1200" y="704"/>
+<path class="d" pathLength="100" d="M620 260H800C880 260 870 385 950 385H1170Q1200 385 1200 415V560"/>
+<path class="d" pathLength="100" d="M620 510H800C880 510 870 385 950 385H1170Q1200 385 1200 415V560"/>
+<path class="d z" pathLength="100" d="M1200 560V680"/>
+<circle class="ring" cx="1200" cy="560" r="17"/>
+
+<g class="g"><use href="#t" x="215" y="260"/><use href="#t" x="215" y="510"/></g>
+<g class="b"><use href="#t" x="215" y="385"/><use href="#t" x="215" y="635"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Four raw tide readings reach a barricade. Two are rejected there. Two pass as clean numbers to the flood-gate code, where only an assertion guards them.">
+<rect class="calm" x="-2000" y="460" width="5000" height="4000"/>
+<rect class="wall" x="-2000" y="320" width="5000" height="150"/>
+<rect x="-1988" y="302" width="4984" height="18" fill="url(#f2)"/>
+<path class="sea" d="M24 298H66V395H24zM324 298H366V395H324z"/>
+<g class="wave">
+<use href="#w" transform="translate(45 160)rotate(90)"/><use href="#w" transform="translate(45 320)rotate(90)"/>
+<use href="#w" transform="translate(145 160)rotate(90)"/><use href="#w" transform="translate(245 160)rotate(90)"/>
+<use href="#w" transform="translate(345 160)rotate(90)"/><use href="#w" transform="translate(345 320)rotate(90)"/>
+</g>
+<path class="calm" d="M24 395H66V484H24zM324 395H366V484H324z"/>
+
+<g class="o">
+<text class="c" x="20" y="22">OUTSIDE</text>
+<text class="h" x="20" y="60">Anything washes in</text>
+<text x="20" y="88">tide readings from four buoys</text>
+<text class="m v k" x="45" y="128">"2.41"</text>
+<text class="m v k" x="145" y="128">"-999"</text>
+<text class="m v k" x="245" y="128">"n/a"</text>
+<text class="m v k" x="345" y="128">"2.38"</text>
+<text class="r k" x="143" y="149">out of range</text>
+<text class="r k" x="245" y="149">not a number</text>
+</g>
+
+<g class="w">
+<text class="k" x="195" y="346">rejected</text>
+<text class="t k" x="195" y="391">Barricade</text>
+<text class="k" x="195" y="421">a number? 0 to 9 m?</text>
+<text class="k" x="195" y="447">none valid? gate shuts</text>
+</g>
+<g class="x"><use href="#x" transform="translate(145 343)scale(.65)"/><use href="#x" transform="translate(245 343)scale(.65)"/></g>
+
+<g class="line">
+<path d="M45 395V540C45 590 195 560 195 605V745"/>
+<path d="M345 395V540C345 590 195 560 195 605"/>
+</g>
+<text class="m v" x="64" y="495">2.41</text>
+<text class="m v e" x="326" y="495">2.38</text>
+<text class="c k" x="195" y="489">INSIDE</text>
+<text class="h s k" x="195" y="521">Already checked</text>
+<text class="k" x="195" y="547">flood gate, no re-checks</text>
+<use href="#r" transform="translate(195 635)scale(.65)"/>
+<text class="m" x="238" y="631">assert levels</text>
+<text x="238" y="653">trips on our bug</text>
+<text class="m" x="222" y="700">highest(levels)</text>
+<text class="m" x="230" y="762">set_gate(2.41)</text>
+<use class="gate" href="#k" transform="translate(195 758)scale(.7)"/>
+<path class="d" pathLength="100" d="M45 395V540C45 590 195 560 195 605V695"/>
+<path class="d" pathLength="100" d="M345 395V540C345 590 195 560 195 605V695"/>
+<path class="d z" pathLength="100" d="M195 695V742"/>
+<circle class="ring" cx="195" cy="695" r="13"/>
+
+<g class="g"><use href="#t" transform="translate(45 172)scale(.8)"/><use href="#t" transform="translate(345 172)scale(.8)"/></g>
+<g class="b"><use href="#t" transform="translate(145 170)scale(.8)"/><use href="#t" transform="translate(245 170)scale(.8)"/></g>
+</svg>
+</main>
+</body>
+</html>

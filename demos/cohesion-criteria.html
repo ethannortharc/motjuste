@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven modules from a ferry office, graded</title>
+<style id="scene">
+:root{--ink:#0f3438;--mist:#d8e4e2;--panel:#f7fbf9;--glue:#ff6b1a;
+--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--mist);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+main{--h:max(100vh,760px);--base:204px;--x:calc((var(--h) - 400px)/6);position:relative;height:var(--h)}
+header{position:absolute;left:20px;top:28px}
+h1{font-size:56px;line-height:1.22;letter-spacing:-.025em;font-weight:700}
+h1 span{display:block;white-space:nowrap}
+header p{font-size:17px;line-height:1.4;margin-top:10px}
+header p+p{margin-top:4px}
+i{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:var(--ink);margin-right:.4em;vertical-align:-.06em}
+i.g{background:var(--glue);margin-left:1.1em}
+ol{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);height:100%}
+li{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.mod{padding-left:20px}
+.mod b{display:block;font:600 13px/18px var(--mono)}
+svg{display:block;width:154px;height:auto}
+.step{height:calc(var(--base) + var(--x)*var(--i));flex:none;background:var(--ink);color:#fff;
+padding:9px 6px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;
+background-image:repeating-linear-gradient(to top,#ffffff38 0 1px,transparent 1px var(--x));
+background-size:100% calc(100% - var(--base));background-repeat:no-repeat}
+li+li .step{border-left:1px solid #ffffff38}
+.step strong{font-size:56px;line-height:50px;font-weight:700;letter-spacing:-.03em}
+h2{font-size:16px;line-height:20px;font-weight:600}
+em{display:block;font-style:normal;font-weight:700;font-size:20px;line-height:26px;color:#ff9350}
+li:first-child em{color:#b9cccb}
+code{display:block;font:13px/18px var(--mono);color:#dbe8e6;white-space:pre}
+
+.box{fill:var(--panel);stroke:var(--ink);stroke-width:2.5}
+.f{fill:var(--ink)}
+.o{fill:var(--glue)}
+.l{fill:none;stroke:var(--glue);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.n{fill:#fff;font:700 20px var(--sans);text-anchor:middle}
+.a1{transform:rotate(-14deg)}.a2{transform:rotate(24deg)}
+.a1,.a2,.beat{transform-box:fill-box;transform-origin:center}
+.lever{transform-origin:80px 122px;transform:rotate(-40deg)}
+.pick{--dim:.25}.pick .turn+.turn{opacity:.25}
+.order{--dim:.6}
+.whole{transform-origin:80px 82px}
+
+@media (prefers-reduced-motion:no-preference){
+.a1{animation:wob 7s ease-in-out infinite alternate}
+.a2{animation:wob2 11s ease-in-out infinite alternate}
+.lever{animation:lever 9s ease-in-out infinite}
+.turn{animation:turn 9s ease-in-out infinite}
+.turn:nth-of-type(2){animation-delay:-6s}
+.turn:nth-of-type(3){animation-delay:-3s}
+.beat{animation:beat 4s ease-in-out infinite}
+.flow{animation:flow 3s linear infinite}
+.whole{animation:spin 40s linear infinite}
+}
+@keyframes wob{to{transform:rotate(12deg)}}
+@keyframes wob2{to{transform:rotate(-20deg)}}
+@keyframes lever{0%,28%,100%{transform:rotate(-40deg)}34%,61%{transform:rotate(0)}67%,94%{transform:rotate(40deg)}}
+@keyframes turn{0%,28%,100%{opacity:1}34%,94%{opacity:var(--dim)}}
+@keyframes beat{0%,55%,100%{transform:scale(1)}75%{transform:scale(1.22)}}
+@keyframes flow{to{stroke-dashoffset:-50}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:1180px){
+main{height:auto;min-height:100vh;display:flex;flex-direction:column}
+header{position:static;padding:11px 14px 9px}
+h1{font-size:27px}
+header p{font-size:13px;line-height:18px;margin-top:4px}
+header p+p{margin-top:0}
+ol{flex:1;height:auto;grid-template-columns:100%;grid-auto-rows:minmax(95px,1fr)}
+li{flex-direction:row-reverse;justify-content:flex-end}
+.mod{padding-left:7px;align-self:center}
+.mod b{font-size:12px;line-height:15px}
+svg{width:98px}
+.step{height:auto;width:calc(178px + (100% - 292px)*var(--i)/6);background-image:none;
+flex-direction:row;justify-content:flex-start;align-items:center;padding:4px 4px 4px 14px}
+li+li .step{border-left:0;border-top:1px solid #ffffff38}
+.step strong{font-size:42px;line-height:1;width:34px;flex:none}
+h2{font-size:15px;line-height:18px}
+em{font-size:16px;line-height:19px}
+code{font-size:12px;line-height:15px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0" aria-hidden="true"><defs>
+<rect id="m" class="box" x="1.5" y="23.5" width="157" height="117"/>
+<circle id="c" class="f" r="14"/>
+<path id="arr" class="l" style="stroke-width:4" d="M-8 0H7M1-6l6 6-6 6"/>
+</defs></svg>
+<main>
+<header>
+<h1><span>What holds these</span> <span>functions together?</span></h1>
+<p>Ferry office code: seven modules, graded 1 to 7</p>
+<p><i></i>a function <i class="g"></i>what holds them</p>
+</header>
+<ol>
+<li style="--i:0">
+<div class="mod"><b>misc.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<path class="f a1" d="M18 66l16-29 16 29z"/><rect class="f a2" x="114" y="48" width="25" height="25"/>
+<circle cx="64" cy="117" r="10" fill="none" stroke="#0f3438" stroke-width="7"/></svg></div>
+<div class="step"><strong>1</strong><div><h2>Coincidental</h2><em>Nothing</em><code>vatRate()
+blowHorn()
+parseDate()</code></div></div></li>
+
+<li style="--i:1">
+<div class="mod"><b>print.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<g class="pick"><g class="turn"><use href="#c" x="34" y="67"/></g><g class="turn"><use href="#c" x="80" y="50"/></g><g class="turn"><use href="#c" x="126" y="67"/></g></g>
+<path class="l lever" d="M80 122V76"/><circle class="o" cx="80" cy="122" r="10"/></svg></div>
+<div class="step"><strong>2</strong><div><h2>Logical</h2><em>A flag</em><code>"ticket"
+"menu"
+"tides"</code></div></div></li>
+
+<li style="--i:2">
+<div class="mod"><b>startup.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<circle class="l" cx="80" cy="62" r="25"/><path class="l" style="stroke-width:5" d="M80 48V73"/>
+<circle class="f beat" cx="34" cy="117" r="13"/><circle class="f beat" cx="80" cy="117" r="13"/><circle class="f beat" cx="126" cy="117" r="13"/></svg></div>
+<div class="step"><strong>3</strong><div><h2>Temporal</h2><em>The clock</em><code>lightsOn()
+loadTides()
+startRadio()</code></div></div></li>
+
+<li style="--i:3">
+<div class="mod"><b>depart.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<g class="order"><g class="turn"><circle class="f" cx="30" cy="52" r="16"/><text class="n" x="30" y="59">1</text></g>
+<g class="turn"><circle class="f" cx="80" cy="82" r="16"/><text class="n" x="80" y="89">2</text></g>
+<g class="turn"><circle class="f" cx="130" cy="112" r="16"/><text class="n" x="130" y="119">3</text></g></g>
+<use href="#arr" transform="translate(55 67) rotate(31)"/><use href="#arr" transform="translate(105 97) rotate(31)"/></svg></div>
+<div class="step"><strong>4</strong><div><h2>Procedural</h2><em>The order</em><code>countHeads()
+raiseRamp()
+writeLog()</code></div></div></li>
+
+<li style="--i:4">
+<div class="mod"><b>booking.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<path class="l" style="stroke-width:8" d="M28 47L80 75L132 47M80 75V120"/>
+<rect class="o" x="54" y="55" width="52" height="40"/><path d="M61 68H99M61 81H99" stroke="#fff" stroke-width="4"/>
+<use href="#c" x="28" y="47"/><use href="#c" x="132" y="47"/><use href="#c" x="80" y="121"/></svg></div>
+<div class="step"><strong>5</strong><div><h2>Communicational</h2><em>The data</em><code>check(booking)
+format(booking)
+archive(booking)</code></div></div></li>
+
+<li style="--i:5">
+<div class="mod"><b>boarding.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<path d="M3 82H157" stroke="#ff6b1a" stroke-width="24"/>
+<circle class="f" cx="30" cy="82" r="19"/><circle class="f" cx="80" cy="82" r="19"/><circle class="f" cx="130" cy="82" r="19"/>
+<path class="flow" d="M5 82H155" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 50"/></svg></div>
+<div class="step"><strong>6</strong><div><h2>Sequential</h2><em>The output</em><code>scan() → code
+find(code) → seat
+issue(seat)</code></div></div></li>
+
+<li style="--i:6">
+<div class="mod"><b>fare.ts</b><svg viewBox="0 22 160 120" aria-hidden="true"><use href="#m"/>
+<g class="whole"><circle class="o" cx="80" cy="82" r="51"/>
+<path d="M80 82V30M80 82L125 108M80 82L35 108" stroke="#f7fbf9" stroke-width="3.5"/></g></svg></div>
+<div class="step"><strong>7</strong><div><h2>Functional</h2><em>The task</em><code>  distance()
+× season()
+− discount()</code></div></div></li>
+</ol>
+</main>
+</body>
+</html>

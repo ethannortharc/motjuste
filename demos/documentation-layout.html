@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attaching the sensor | Aerolark field manual</title>
+<style id="core">
+@property --reading { syntax: "<number>"; inherits: true; initial-value: 0; }
+.documentation-layout {
+  --accent: #6733dd;   /* current page, outline marker */
+  --tint: #f2edfd;     /* current page and callout background */
+  --ink: #1b1730;      /* text, code background */
+  --muted: #5f5a73;    /* secondary text */
+  --line: #e5e1ee;     /* hairlines */
+  --measure: 36rem;    /* longest line of text */
+  --top: 0px;          /* height of a sticky header above */
+  --reading: 0;        /* section marked in the outline, from 0 */
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: #fff; color: var(--ink);
+  font: .9375rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transition: --reading .35s;
+}
+.documentation-layout * { box-sizing: border-box; }
+.documentation-layout :where(ul, h1, h2, p, pre) { margin: 0; padding: 0; list-style: none; }
+.documentation-layout a { color: inherit; text-decoration: none; }
+.documentation-layout :is(a, summary, label:has(:focus-visible)):is(:focus-visible, label) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The marked section: the one jumped to, or the one under the pointer */
+.documentation-layout:has(section:nth-of-type(2):target) { --reading: 1; }
+.documentation-layout:has(section:nth-of-type(3):target) { --reading: 2; }
+.documentation-layout:has(section:nth-of-type(4):target) { --reading: 3; }
+.documentation-layout:has(section:nth-of-type(1):hover) { --reading: 0; }
+.documentation-layout:has(section:nth-of-type(2):hover) { --reading: 1; }
+.documentation-layout:has(section:nth-of-type(3):hover) { --reading: 2; }
+.documentation-layout:has(section:nth-of-type(4):hover) { --reading: 3; }
+.documentation-layout :is(section, li) { --i: 0; --on: max(0, 1 - max(var(--reading) - var(--i), var(--i) - var(--reading))); }
+.documentation-layout :is(section, li):nth-of-type(2) { --i: 1; }
+.documentation-layout :is(section, li):nth-of-type(3) { --i: 2; }
+.documentation-layout :is(section, li):nth-of-type(4) { --i: 3; }
+
+/* Left: page tree */
+.documentation-layout__tree, .documentation-layout__outline { padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .875rem; }
+.documentation-layout__tree :is(summary, label) { display: flex; align-items: center; justify-content: space-between; padding: .3rem .25rem; font-weight: 600; cursor: pointer; border-radius: .375rem; }
+.documentation-layout__tree summary::-webkit-details-marker { display: none; }
+.documentation-layout__tree :is(summary::after, input) { content: ""; appearance: none; width: .45rem; height: .45rem; margin: 0 .25rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; border-radius: 0; outline: 0; rotate: -45deg; transition: rotate .2s; }
+.documentation-layout__tree :is([open] > summary::after, input:checked) { rotate: 45deg; }
+.documentation-layout__tree [open] > summary::after { rotate: 45deg; }
+.documentation-layout__tree summary::after { content: ""; width: .45rem; height: .45rem; margin: 0 .25rem; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; rotate: -45deg; transition: rotate .2s; }
+.documentation-layout__tree ul { margin: .1rem 0 .9rem .3rem; padding-left: .5rem; border-left: 1px solid var(--line); }
+.documentation-layout__tree a { display: block; padding: .3rem .7rem; border-radius: .375rem; color: var(--muted); }
+.documentation-layout__tree a:hover { color: var(--ink); }
+.documentation-layout__tree a[aria-current] { background: var(--tint); color: var(--accent); font-weight: 600; }
+
+/* Right: outline of this page */
+.documentation-layout__outline p { margin-bottom: .5rem; font-weight: 600; }
+.documentation-layout__outline ul { display: grid; grid-template-columns: 1fr 1fr; }
+.documentation-layout__outline a { position: relative; display: block; overflow: hidden; padding: .3rem 0 .3rem .9rem; box-shadow: inset 2px 0 var(--line); color: color-mix(in srgb, var(--accent) calc(var(--on) * 100%), var(--muted)); }
+.documentation-layout__outline a::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); translate: 0 calc((var(--reading) - var(--i)) * 100%); }
+
+/* Middle: article */
+.documentation-layout__article { width: 100%; max-width: calc(var(--measure) + 5rem); margin-inline: auto; padding: 1.75rem 1.25rem 1.5rem; }
+.documentation-layout h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.025em; }
+.documentation-layout h1 + p { margin-top: .35rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.documentation-layout section { margin-top: 1.5rem; scroll-margin-top: calc(var(--top) + 1rem); }
+.documentation-layout h2 { position: relative; margin-bottom: .25rem; font-size: 1.125rem; line-height: 1.35; letter-spacing: -.01em; }
+.documentation-layout h2::before { content: ""; position: absolute; inset: .15em auto .15em -.9rem; width: 3px; border-radius: 2px; background: var(--accent); scale: 1 var(--on); }
+.documentation-layout__code { margin-top: .65rem !important; padding: .85rem 1rem !important; overflow-x: auto; border-radius: .5rem; background: var(--ink); color: #f1eefa; font: .8125rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.documentation-layout__code b { color: #c2a6ff; font-weight: 400; }
+.documentation-layout__code i { color: #a39dbd; font-style: normal; }
+.documentation-layout__callout { display: flex; gap: .75rem; margin-top: .65rem; padding: .65rem 1rem; border-radius: .5rem; background: var(--tint); font-size: .875rem; line-height: 1.5; }
+.documentation-layout__callout svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--accent); }
+.documentation-layout__pager { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+.documentation-layout__pager a { padding: .5rem .9rem; border: 1px solid var(--line); border-radius: .5rem; font-weight: 600; line-height: 1.45; }
+.documentation-layout__pager a:hover { border-color: var(--accent); color: var(--accent); }
+.documentation-layout__pager a:last-child { text-align: right; }
+.documentation-layout__pager small { display: block; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+
+@media (max-width: 55.99rem) {
+  .documentation-layout__tree:not(:has(:checked)) details { display: none; }
+}
+@media (min-width: 56rem) {
+  .documentation-layout { grid-template-columns: 16rem minmax(0, 1fr) 14rem; }
+  .documentation-layout > * { grid-row: 1; }
+  .documentation-layout__tree, .documentation-layout__outline { position: sticky; top: var(--top); height: calc(100vh - var(--top)); overflow: auto; padding-block: 1.75rem; border: 0; }
+  .documentation-layout__tree { border-right: 1px solid var(--line); }
+  .documentation-layout__tree label { display: none; }
+  .documentation-layout__outline { grid-column: 3; }
+  .documentation-layout__outline ul { grid-template-columns: 1fr; }
+  .documentation-layout__article { grid-column: 2; padding-inline: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .documentation-layout, .documentation-layout * { transition: none !important; } }
+</style>
+<style id="scene">
+body { position: relative; margin: 0; background: #fff; }
+.site { position: sticky; top: 0; z-index: 1; box-sizing: border-box; height: 52px; display: flex; align-items: center; gap: 1.25rem; padding: 0 1.5rem; border-bottom: 1px solid #e5e1ee; background: #fff; color: #5f5a73; font: .875rem/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.site a { color: inherit; text-decoration: none; }
+.site a:hover { color: #6733dd; }
+.site a:focus-visible { outline: 2px solid #6733dd; outline-offset: 3px; }
+.site a:first-child { display: flex; align-items: center; gap: .5rem; margin-right: auto; color: #1b1730; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; }
+.site + .documentation-layout { --top: 52px; }
+.rig { display: none; position: absolute; right: 2.75rem; bottom: 1.5rem; pointer-events: none; fill: none; stroke: #b7b0cb; stroke-width: 1.25; }
+.rig text { fill: #5f5a73; stroke: none; font: 12px ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (min-width: 56rem) and (min-height: 44rem) { .rig { display: block; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .documentation-layout:not(:has(section:is(:hover, :target))) { animation: read 14s ease-in-out infinite; }
+}
+@keyframes read {
+  0%, 21% { --reading: 0; }
+  25%, 46% { --reading: 1; }
+  50%, 71% { --reading: 2; }
+  75%, 96% { --reading: 3; }
+  100% { --reading: 0; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a href="#"><svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1c5 0 8 3.600 8 7.500 0 4.500-4 7-6 9.500H8c-2-2.500-6-5-6-9.500C2 4.600 5 1 10 1z" fill="#6733dd"/><path d="M7.500 20.500h5v3h-5z" fill="#1b1730"/></svg>Aerolark</a>
+  <a href="#">Parts list</a>
+  <a href="#">Flight log</a>
+</header>
+<!-- use:start -->
+<div class="documentation-layout">
+  <nav class="documentation-layout__tree" aria-label="All pages">
+    <label>All pages <input type="checkbox"></label>
+    <details open><summary>Getting started</summary>
+      <ul>
+        <li><a href="#">Unpacking the kit</a></li>
+        <li><a href="#">Charging the battery</a></li>
+        <li><a href="#">Pairing the receiver</a></li>
+      </ul>
+    </details>
+    <details open><summary>Assembly</summary>
+      <ul>
+        <li><a href="#">Filling the balloon</a></li>
+        <li><a href="#">Tying the load line</a></li>
+        <li><a href="#" aria-current="page">Attaching the sensor</a></li>
+        <li><a href="#">Packing the parachute</a></li>
+      </ul>
+    </details>
+    <details open><summary>Flight</summary>
+      <ul>
+        <li><a href="#">Choosing a launch site</a></li>
+        <li><a href="#">Reading the wind</a></li>
+        <li><a href="#">Letting go</a></li>
+      </ul>
+    </details>
+    <details><summary>Recovery</summary>
+      <ul>
+        <li><a href="#">Following the track</a></li>
+        <li><a href="#">Saving the data</a></li>
+      </ul>
+    </details>
+  </nav>
+
+  <nav class="documentation-layout__outline" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#bracket">Fit the bracket</a></li>
+      <li><a href="#lead">Connect the lead</a></li>
+      <li><a href="#check">Check the reading</a></li>
+      <li><a href="#housing">Close the housing</a></li>
+    </ul>
+  </nav>
+
+  <article class="documentation-layout__article">
+    <h1>Attaching the sensor</h1>
+    <p>Hang the S2 probe on the load line and confirm it reports.</p>
+    <section id="bracket">
+      <h2>Fit the bracket</h2>
+      <p>Slide the bracket onto the load line, 40 cm below the balloon neck, and turn the thumbscrew until it stops. The probe should hang clear of the parachute.</p>
+    </section>
+    <section id="lead">
+      <h2>Connect the lead</h2>
+      <p>Push the grey lead into port 2 until the collar clicks.</p>
+      <div class="documentation-layout__callout" role="note">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.500 18.500 17h-17zM10 8v4M10 14.500v.1"/></svg>
+        <p><strong>Discharge yourself first.</strong> Touch the filling valve before you plug in. A static spark from the latex can wipe the calibration.</p>
+      </div>
+    </section>
+    <section id="check">
+      <h2>Check the reading</h2>
+      <p>Set your ground height, then ask the probe for a temperature.</p>
+      <pre class="documentation-layout__code"><code><b>from</b> aerolark <b>import</b> Probe
+probe = Probe(port=<b>2</b>)
+probe.zero(altitude=<b>240</b>)  <i># metres</i>
+print(probe.temp)  <i># 18.4 °C</i></code></pre>
+    </section>
+    <section id="housing">
+      <h2>Close the housing</h2>
+      <p>Press the gasket flat all the way round, then shut both latches.</p>
+    </section>
+    <nav class="documentation-layout__pager" aria-label="Previous and next page">
+      <a href="#" rel="prev"><small>← Previous</small>Tying the load line</a>
+      <a href="#" rel="next"><small>Next →</small>Packing the parachute</a>
+    </nav>
+  </article>
+</div>
+<!-- use:end -->
+<svg class="rig" width="160" height="300" viewBox="0 0 160 300" aria-hidden="true">
+  <path d="M64 12c34 0 52 26 52 52 0 32-30 52-46 66H58C42 116 12 96 12 64 12 38 30 12 64 12zM64 12c-22 24-20 88-6 118M64 12c22 24 20 88 6 118M64 130v98M40 252c0-32 48-32 48 0zM40 252l24 26 24-26M54 278h20v16H54zM42 133v38M38 133h8M38 171h8"/>
+  <path d="M80 187h14" stroke="#6733dd"/>
+  <rect x="52" y="172" width="24" height="30" rx="4" fill="#6733dd" stroke="none"/>
+  <path d="M58 180h12M58 186h12" stroke="#fff"/>
+  <text x="34" y="156" text-anchor="end">40 cm</text>
+  <text x="99" y="191">S2 probe</text>
+</svg>
+</body>
+</html>

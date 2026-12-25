@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two pens, one letter</title>
+<style id="core">
+.axis {
+  --axis-size: 14rem;      /* height of the letter */
+  --axis-ratio: 1;         /* width ÷ height */
+  --axis-tilt: -28deg;     /* lean of the pen; 0deg is upright */
+  --axis-thick: 24%;       /* heaviest part of the stroke */
+  --axis-thin: 3%;         /* lightest part of the stroke */
+  --axis-over: 10%;        /* how far the line runs past the letter */
+  --axis-ink: #1c1a1b;     /* letter colour */
+  --axis-line: #dc3220;    /* line colour */
+  position: relative;
+  display: inline-block;
+  height: var(--axis-size);
+  width: calc(var(--axis-size) * var(--axis-ratio));
+  margin: calc(var(--axis-size) * .15);
+}
+/* the letter: a disc with a see-through elliptical counter */
+.axis::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    calc(50% - var(--axis-thick)) calc(50% - var(--axis-thin)) at 50% 50%,
+    transparent calc(100% - 1px), var(--axis-ink) 100%);
+  transform: rotate(var(--axis-tilt));
+}
+/* the line through its two thinnest points */
+.axis::after {
+  --w: max(2px, calc(var(--axis-size) * .008));
+  content: "";
+  position: absolute;
+  top: calc(var(--axis-over) * -1);
+  bottom: calc(var(--axis-over) * -1);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  background: var(--axis-line);
+  transform: rotate(var(--axis-tilt));
+}
+.axis--upright {
+  --axis-tilt: 0deg;
+  --axis-ratio: .9;
+  --axis-thick: 27%;
+  --axis-thin: 1.6%;
+}
+.axis--even {
+  --axis-thick: 13%;
+  --axis-thin: 13%;
+}
+.axis--even::after { content: none; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f5eedd;
+  color: #1c1a1b;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.stage {
+  --u: max(7px, min(1vw, 1.6vh));
+  --s: calc(var(--u) * 30);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--s) calc(var(--s) * .9) 1fr;
+  grid-template-rows: var(--s) auto;
+  column-gap: calc(var(--u) * 7);
+  align-items: end;
+  align-content: start;
+  width: calc(var(--u) * 100);
+  height: calc(var(--u) * 62.5);
+  padding: calc(var(--u) * 19) calc(var(--u) * 4) 0 calc(var(--u) * 12);
+}
+/* x-height and baseline */
+.stage::before {
+  content: "";
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: stretch;
+  margin: calc(var(--s) * .012) -100vw;
+  border: solid #d3c7aa;
+  border-width: 1px 0;
+}
+.stage > :is(span, svg) { grid-row: 1; }
+.stage > p { grid-row: 2; align-self: start; }
+.stage > :is(span, svg, p):nth-of-type(1) { grid-column: 1; }
+.stage > :is(span, svg, p):nth-of-type(2) { grid-column: 2; }
+.stage > :is(span, svg, p):nth-of-type(3) { grid-column: 3; }
+.stage .axis { --axis-size: var(--s); margin: 0; }
+.stage .axis--even { --axis-size: calc(var(--u) * 9); }
+.pen {
+  position: relative;
+  justify-self: center;
+  width: var(--s);
+  height: var(--s);
+  overflow: visible;
+}
+.pen text { font-size: 8px; font-style: italic; fill: #c92a19; }
+h1 {
+  position: absolute;
+  left: calc(var(--u) * 76);
+  top: calc(var(--u) * 4.4);
+  margin: 0;
+  font-size: calc(var(--u) * 4.1);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+p {
+  margin: calc(var(--u) * 4) 0 0;
+  font-size: max(13px, calc(var(--u) * 1.25));
+  line-height: 1.4;
+  color: #5f5646;
+}
+b {
+  display: block;
+  font-size: 1.36em;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #1c1a1b;
+}
+@media (max-width: 720px) {
+  .page { place-items: start center; }
+  .stage {
+    --s: 42vw;
+    grid-template-columns: var(--s) calc(var(--s) * .9);
+    grid-template-rows: var(--s) auto auto;
+    column-gap: 0;
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    padding: 270px 20px 44px;
+  }
+  h1 { left: 24px; top: 28px; font-size: 32px; }
+  p { margin-top: 30px; font-size: 14px; }
+  .stage > .axis--even.axis--even {
+    --axis-size: 27vw;
+    grid-area: 3 / 1;
+    justify-self: center;
+    margin-top: 60px;
+  }
+  .stage > p:nth-of-type(3) { grid-area: 3 / 2; align-self: center; margin-top: 60px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="stage">
+  <h1>Two pens,<br>one letter</h1>
+
+  <!-- use:start -->
+  <span class="axis" role="img" aria-label="Letter o with a slanted contrast"></span>
+  <span class="axis axis--upright" role="img" aria-label="Letter o with a vertical contrast"></span>
+  <span class="axis axis--even" role="img" aria-label="Letter o with an even stroke"></span>
+  <!-- use:end -->
+
+  <svg class="pen" viewBox="-50 -50 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="lacquer">
+        <stop stop-color="#1d3b48"/><stop offset=".28" stop-color="#4d7888"/>
+        <stop offset=".42" stop-color="#2b5161"/><stop offset="1" stop-color="#132a35"/>
+      </linearGradient>
+      <linearGradient id="brass">
+        <stop stop-color="#94682a"/><stop offset=".3" stop-color="#ecca82"/>
+        <stop offset=".55" stop-color="#be8e41"/><stop offset="1" stop-color="#76501d"/>
+      </linearGradient>
+      <linearGradient id="steel">
+        <stop stop-color="#a3a8a8"/><stop offset=".3" stop-color="#dfe1dd"/>
+        <stop offset=".5" stop-color="#b9bdbb"/><stop offset=".5" stop-color="#969c9d"/>
+        <stop offset="1" stop-color="#737a7d"/>
+      </linearGradient>
+      <g id="holder">
+        <path fill="url(#lacquer)" d="M-6.5-87C-9-94-9.5-101-9.5-110L-6-440H6L9.5-110C9.5-101 9-94 6.5-87Z"/>
+        <path fill="url(#brass)" d="M-7.5-77H7.5L7-89H-7Z"/>
+        <path stroke="#76501d" stroke-width=".6" d="M-7.4-79.5H7.4M-7.1-86.5H7.1"/>
+      </g>
+    </defs>
+    <path d="M0-37V37" stroke="#8b7f66" stroke-width=".6" stroke-dasharray="2 1.8"/>
+    <path d="M0 26A26 26 0 0 0 12.2 22.96" fill="none" stroke="#dc3220" stroke-width=".8"/>
+    <g transform="rotate(-28)">
+      <path fill="url(#steel)" d="M-12-50.6H12L8-66C7-70 6.6-73 6.6-78H-6.6C-6.6-73-7-70-8-66Z"/>
+      <path fill="#1c1a1b" d="M-12-50.6H12L11-54.6Q0-56.4-11-54.6Z"/>
+      <path stroke="#1c1a1b" stroke-width=".5" d="M0-54V-68"/>
+      <circle cy="-69" r="1.5" fill="#1c1a1b"/>
+      <use href="#holder"/>
+    </g>
+    <text x="32" y="56">28°</text>
+  </svg>
+
+  <svg class="pen" viewBox="-50 -50 100 100" aria-hidden="true">
+    <path fill="url(#steel)" d="M0-50.4C1.2-58 7-62 7-71L6.6-78H-6.6L-7-71C-7-62-1.2-58 0-50.4Z"/>
+    <path fill="#1c1a1b" d="M0-50.4C.5-54 2-56.6 3.4-59Q0-60.6-3.4-59C-2-56.6-.5-54 0-50.4Z"/>
+    <path stroke="#1c1a1b" stroke-width=".5" d="M0-58V-69"/>
+    <circle cy="-70" r="1.5" fill="#1c1a1b"/>
+    <use href="#holder"/>
+    <text x="4" y="60">0°</text>
+  </svg>
+
+  <p><b>Broad nib</b>Edge held flat at one angle</p>
+  <p><b>Pointed nib</b>Fine point, opened by pressure</p>
+  <p><b>No visible axis</b>Even stroke all round</p>
+</div>
+</main>
+</body>
+</html>

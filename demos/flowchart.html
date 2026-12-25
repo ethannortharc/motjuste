@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Is the sourdough ready? – Rise Room</title>
+<style id="core">
+.flowchart{
+  --line:#17110e;      /* outlines, arrows, labels */
+  --paper:#fffcf4;     /* step fill, text on dark shapes */
+  --accent:#cf311d;    /* question fill */
+  --stroke:4px;        /* outline and arrow thickness */
+  --head:20px;         /* arrowhead size */
+  --gap:30px;          /* arrow length between shapes */
+  --step:62px;         /* height of steps and capsules */
+  --ask:172px;         /* height of the diamond */
+  --width:280px;       /* widest a shape may get */
+  --loop:76px;         /* how far the return line swings out */
+  --loop-from:5;       /* row of the diamond */
+  --loop-to:3;         /* row the return line goes back to */
+  display:grid;grid-template-columns:minmax(0,var(--width)) var(--loop);
+  row-gap:var(--gap);justify-content:center;
+  margin:0;padding:0;list-style:none;color:var(--line);
+  font:700 19px/1.15 Futura,"Avenir Next","Century Gothic","Trebuchet MS",Arial,sans-serif;
+}
+.flowchart__cap,.flowchart__step,.flowchart__ask{
+  position:relative;grid-column:1;box-sizing:border-box;
+  display:grid;place-items:center;text-align:center;text-wrap:balance;
+  height:var(--step);padding-inline:12px;
+}
+.flowchart__step{background:var(--paper);box-shadow:inset 0 0 0 var(--stroke) var(--line)}
+.flowchart__cap{
+  justify-self:center;width:62%;border-radius:99em;
+  background:var(--line);color:var(--paper);
+}
+/* Diamond: one gradient per quarter, so the outline stays even at any proportion */
+.flowchart__ask{
+  --edge:transparent calc(50% - .5px),var(--line) calc(50% + .5px),
+    var(--line) calc(50% + var(--stroke)),var(--accent) calc(50% + var(--stroke) + 1px);
+  height:var(--ask);padding-inline:27%;color:var(--paper);font-size:1.4em;line-height:1.05;
+  background:
+    linear-gradient(to bottom right,var(--edge)) 0 0,
+    linear-gradient(to bottom left,var(--edge)) 100% 0,
+    linear-gradient(to top right,var(--edge)) 0 100%,
+    linear-gradient(to top left,var(--edge)) 100% 100%;
+  background-size:calc(50% + .5px) calc(50% + .5px);background-repeat:no-repeat;
+}
+/* Arrow into every shape but the first */
+.flowchart>:not(:first-child,.flowchart__loop)::before{
+  --a:calc(50% - var(--stroke)/2);--b:calc(50% + var(--stroke)/2);--c:calc(100% - var(--head)*.85);
+  content:"";position:absolute;bottom:100%;left:calc(50% - var(--head)/2);
+  width:var(--head);height:var(--gap);background:var(--line);
+  clip-path:polygon(var(--a) 0,var(--b) 0,var(--b) var(--c),100% var(--c),50% 100%,0 var(--c),var(--a) var(--c));
+}
+/* Return line: from the diamond's side, up, and back into an earlier step */
+.flowchart__loop{
+  position:relative;grid-column:2;grid-row:var(--loop-to)/calc(var(--loop-from) + 1);
+  margin-block:calc((var(--step) - var(--stroke))/2) calc((var(--ask) - var(--stroke))/2);
+  border:var(--stroke) solid var(--line);border-left:0;
+}
+.flowchart__loop::before{
+  content:"";position:absolute;left:0;top:calc((var(--stroke) + var(--head))/-2);
+  width:calc(var(--head)*.85);height:var(--head);background:var(--line);
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+.flowchart__label{
+  position:absolute;bottom:100%;left:calc(50% + var(--head));
+  color:var(--line);font-size:1.15em;line-height:var(--gap);
+}
+.flowchart__loop .flowchart__label{bottom:2px;left:0;right:0;text-align:center}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  --u:clamp(6.5px,min(1vh,.625vw),12px);
+  --ink:#17110e;--cream:#fff0d4;--tomato:#cf311d;
+  margin:0;min-height:100vh;display:grid;
+  grid-template:auto 1fr/46% 1fr;
+  background:var(--tomato);color:var(--cream);
+  font:500 calc(var(--u)*2.5)/1.4 Futura,"Avenir Next","Century Gothic","Trebuchet MS",Arial,sans-serif;
+}
+.intro{padding:calc(var(--u)*5.5) calc(var(--u)*6) 0}
+.school{display:flex;justify-content:space-between;margin:0;padding-bottom:calc(var(--u)*1.2);border-bottom:4px solid var(--ink)}
+.school b{font-weight:700}
+h1{margin:calc(var(--u)*4) 0 calc(var(--u)*2.5);font-size:calc(var(--u)*10.5);line-height:.96;letter-spacing:-.025em;font-weight:700}
+.intro p:last-child{margin:0;max-width:25em}
+.sheet{
+  grid-area:1/2/3/3;display:grid;align-content:center;
+  padding:calc(var(--u)*3);background:var(--cream);border-left:5px solid var(--ink);
+}
+.glasses{align-self:end;padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*4)}
+.glasses svg{display:block;width:calc(var(--u)*51);max-width:100%;height:auto;overflow:visible}
+.glasses text{font-size:26px;font-weight:700;text-anchor:middle;fill:var(--cream)}
+@media (min-width:821px){
+  .sheet .flowchart{
+    --step:calc(var(--u)*8.5);--ask:calc(var(--u)*24.5);--gap:calc(var(--u)*4.5);
+    --width:calc(var(--u)*48);--loop:calc(var(--u)*16);--head:calc(var(--u)*2.75);
+    font-size:calc(var(--u)*3.1);
+  }
+}
+@media (max-width:820px){
+  body{display:block;font-size:17px}
+  .intro{padding:14px 20px 16px}
+  .school{padding-bottom:6px;border-width:3px}
+  h1{margin:12px 0 0;font-size:min(9.6vw,56px);line-height:1}
+  .intro p:last-child{display:none}
+  .sheet{padding:20px;border:solid var(--ink);border-width:4px 0}
+  .glasses{padding:32px 20px 28px}
+  .glasses svg{width:340px;margin:auto}
+}
+</style>
+</head>
+<body>
+<header class="intro">
+  <p class="school"><b>Rise Room</b> <span>Baking school</span></p>
+  <h1>Is the sourdough ready?</h1>
+  <p>Keep a glass of cool water by the jar. A ripe starter will tell you itself.</p>
+</header>
+
+<main class="sheet">
+<!-- use:start -->
+<ol class="flowchart">
+  <li class="flowchart__cap">Start</li>
+  <li class="flowchart__step">Feed the starter</li>
+  <li class="flowchart__step">Wait 1 hour</li>
+  <li class="flowchart__step">Drop a spoonful in water</li>
+  <li class="flowchart__ask">Does it float?</li>
+  <li class="flowchart__loop"><b class="flowchart__label">No</b></li>
+  <li class="flowchart__cap"><b class="flowchart__label">Yes</b>Bake</li>
+</ol>
+<!-- use:end -->
+</main>
+
+<div class="glasses">
+  <svg viewBox="0 0 450 256" role="img" aria-label="Two glasses of water. In the first the dough has sunk, in the second it floats.">
+    <defs>
+      <g id="glass" stroke="#17110e" stroke-width="5" stroke-linejoin="round">
+        <path fill="#fff0d4" d="M18.3 62 33 198Q35 208 44 208H156Q165 208 167 198L181.7 62Z"/>
+        <path fill="none" d="M12 4 33 198Q35 208 44 208H156Q165 208 167 198L188 4Z"/>
+      </g>
+      <g id="dough" stroke="#17110e" stroke-width="5">
+        <path fill="#f3b765" d="M-46 8C-50-14-26-30-4-27 20-33 48-16 46 6 46 24 22 27 0 26-24 28-43 24-46 8Z"/>
+        <g fill="#fff0d4" stroke-width="3.5"><circle cx="-20" cy="-5" r="6"/><circle cx="6" cy="8" r="4.5"/><circle cx="22" cy="-8" r="7"/></g>
+      </g>
+    </defs>
+    <use href="#glass"/><use href="#dough" x="100" y="179"/>
+    <use href="#glass" x="250"/><use href="#dough" x="350" y="58"/>
+    <text x="100" y="246">Not yet</text><text x="350" y="246">Ready</text>
+  </svg>
+</div>
+</body>
+</html>

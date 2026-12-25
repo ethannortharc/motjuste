@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marrow Lane Bakehouse: Saturday orders</title>
+<style id="core">
+.stagger-list {
+  --stagger-list-step: 40;       /* ms between rows: 20-40 for long lists, never over 100 */
+  --stagger-list-duration: 300;  /* ms each row takes: 250-350 */
+  --stagger-list-shift: 8px;     /* how far below its place a row starts */
+  --stagger-list-last: 12;       /* rows after this one wait no longer than it does */
+  --stagger-list-row: 44px;      /* row height */
+  --stagger-list-gap: 6px;       /* space between rows */
+  --stagger-list-paper: #fff5e8; /* row colour */
+  --stagger-list-ink: #35140c;   /* text colour */
+  --stagger-list-accent: #b93a16;/* number colour */
+  display: grid;
+  gap: var(--stagger-list-gap);
+  max-width: 28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--stagger-list-ink);
+  font: 600 1rem/1.2 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+/* --i is the row's place among the rows now on the page, from 0 */
+.stagger-list__item {
+  --start: calc(min(var(--i, 0), var(--stagger-list-last)) * var(--stagger-list-step));
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  box-sizing: border-box;
+  min-height: var(--stagger-list-row);
+  padding: 0 .9em;
+  border-radius: 10px;
+  background: var(--stagger-list-paper);
+  animation: stagger-list-in calc(var(--stagger-list-duration) * 1ms) calc(var(--start) * 1ms) cubic-bezier(.2, .7, .3, 1) backwards;
+}
+.stagger-list__count { min-width: 2ch; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--stagger-list-accent); }
+.stagger-list__note { margin-left: auto; font-size: .875em; font-variant-numeric: tabular-nums; }
+@keyframes stagger-list-in { from { opacity: 0; translate: 0 var(--stagger-list-shift); } }
+
+/* Optional: loops at a tenth of the speed. Remove --slowmo for the real, one-time entrance. */
+@property --stagger-list-clock { syntax: "<integer>"; inherits: true; initial-value: 420; }
+.stagger-list--slowmo { animation: stagger-list-clock 8s -2.5s linear infinite; }
+.stagger-list--slowmo .stagger-list__item {
+  --left: clamp(0, 1 - (var(--stagger-list-clock) - var(--start)) / var(--stagger-list-duration), 1);
+  animation: none;
+  opacity: calc(1 - var(--left));
+  translate: 0 calc(var(--left) * var(--stagger-list-shift));
+}
+@keyframes stagger-list-clock {
+  0%, 100% { --stagger-list-clock: 160; }
+  72.5% { --stagger-list-clock: 740; }
+  82% { --stagger-list-clock: 740; animation-timing-function: ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stagger-list, .stagger-list__item { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffcda6; color: #35140c; font: 600 1rem/1.35 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif; }
+.page {
+  --row: 46px; --gap: 6px; --cols: 420px minmax(0, 1fr); --between: 28px;
+  display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 60px; align-content: center;
+  max-width: 1320px; min-height: 100vh; margin: auto; padding: 32px 48px;
+  animation: stagger-list-clock 8s -2.5s linear infinite;
+}
+.intro { display: flex; flex-direction: column; align-items: flex-start; }
+h1 { margin: 0; font-size: 56px; line-height: .98; font-weight: 800; letter-spacing: -.03em; }
+.intro p { margin: 18px 0 0; max-width: 22ch; }
+.loaf { width: 216px; margin: auto 0; }
+.readout { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout::before { counter-reset: ms var(--stagger-list-clock); content: counter(ms) " ms"; }
+.speed { display: flex; margin-top: 18px; padding: 4px; border-radius: 14px; background: #35140c1c; font-size: 14px; }
+.speed label { position: relative; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
+.speed input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.speed label:hover { background: #fff5e866; }
+.speed label:has(:checked) { background: #35140c; color: #fff5e8; }
+.speed label:has(:focus-visible) { outline: 3px solid #b93a16; outline-offset: 2px; }
+
+.sheet { display: grid; grid-template: 32px auto / var(--cols); column-gap: var(--between); }
+.sheet .stagger-list { --stagger-list-row: var(--row); --stagger-list-gap: var(--gap); grid-area: 2 / 1; max-width: none; }
+.axis {
+  grid-area: 1 / 2 / 3 / 3; position: relative; font-size: 13px; line-height: 1;
+  background: repeating-linear-gradient(90deg, #35140c2e 0 1px, #0000 0 calc(100% / 7.4)) 0 100% / 100% calc(100% - 22px) no-repeat;
+}
+.axis i { position: absolute; left: calc(var(--t) / 7.4 * 100%); font-style: normal; }
+.bars { grid-area: 2 / 1 / 3 / 3; display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; counter-reset: s -4; }
+.bars li { display: grid; grid-template-columns: var(--cols); column-gap: var(--between); height: var(--row); counter-increment: s 4; }
+.bars li::before { content: ""; border: 1.5px dashed #35140c4d; border-radius: 10px; }
+.bars li::after {
+  --done: clamp(0, (var(--stagger-list-clock) - var(--i) * 40) / 300, 1);
+  content: "0." counter(s, decimal-leading-zero) "s";
+  align-self: center; width: calc(300 / 740 * 100%); margin-left: calc(var(--i) * 40 / 740 * 100%);
+  padding-left: 9px; border-radius: 7px; font-size: 13px; line-height: 28px; font-variant-numeric: tabular-nums;
+  background: linear-gradient(#f0602f 0 0) 0 / calc(var(--done) * 100%) 100% no-repeat #fff5e8a6;
+}
+.head {
+  grid-area: 2 / 2; position: relative; width: 2px; margin: -6px 0 0 calc(var(--stagger-list-clock) / 740 * (100% - 2px));
+  background: #35140c; pointer-events: none;
+}
+.head::before { content: ""; position: absolute; top: -3px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: inherit; }
+
+@media (max-width: 1000px) {
+  .page { --row: 41px; --gap: 5px; --cols: minmax(0, 1fr) 34%; --between: 8px; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
+  .intro { flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 27px; }
+  .readout { font-size: 22px; }
+  .intro p, .loaf { display: none; }
+  .speed { width: 100%; margin: 0; }
+  .speed label { flex: 1; text-align: center; }
+  .sheet { grid-template-rows: 28px auto; }
+  .sheet .stagger-list { font-size: 15px; }
+  .axis, .bars li::after { font-size: 12px; }
+  .bars li::after { padding-left: 6px; line-height: 24px; }
+}
+@media (max-width: 480px) { .sheet .stagger-list__note { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .page:has(#full:checked), .page:has(#full:checked) .stagger-list { animation: full 3.2s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .page { animation: none; } .speed { display: none; } }
+@keyframes full {
+  0%, 10%, 100% { --stagger-list-clock: 0; }
+  33.1% { --stagger-list-clock: 740; }
+  85% { --stagger-list-clock: 740; animation-timing-function: ease-in-out; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Saturday orders</h1>
+    <p>Twelve trays from Marrow Lane, first pick-up at 6:10.</p>
+    <svg class="loaf" viewBox="0 0 240 134" aria-hidden="true">
+      <defs><path id="cut" d="M58 88C50 60 64 36 90 26c2 24-6 46-32 62Z"/></defs>
+      <path fill="#8f3a17" d="M10 98C10 42 60 12 120 12s110 30 110 86c0 18-14 28-34 28H44c-20 0-34-10-34-28Z"/>
+      <path fill="#cf6a2d" d="M10 92C10 40 60 10 120 10s110 30 110 82c0 16-14 22-34 22H44c-20 0-34-6-34-22Z"/>
+      <g fill="#ffe6c4"><use href="#cut"/><use href="#cut" x="48"/><use href="#cut" x="96"/></g>
+    </svg>
+    <div class="readout" aria-hidden="true"></div>
+    <div class="speed" role="radiogroup" aria-label="Playback speed">
+      <label><input type="radio" name="speed" checked>1/10 speed</label>
+      <label><input type="radio" name="speed" id="full">Full speed</label>
+    </div>
+  </header>
+  <section class="sheet" aria-label="Orders">
+    <div class="axis" aria-hidden="true"><i style="--t:0">0</i><i style="--t:2">0.2</i><i style="--t:4">0.4</i><i style="--t:6">0.6</i></div>
+    <ol class="bars" aria-hidden="true">
+      <li style="--i:0"><li style="--i:1"><li style="--i:2"><li style="--i:3"><li style="--i:4"><li style="--i:5">
+      <li style="--i:6"><li style="--i:7"><li style="--i:8"><li style="--i:9"><li style="--i:10"><li style="--i:11">
+    </ol>
+    <!-- use:start -->
+    <ol class="stagger-list stagger-list--slowmo">
+      <li class="stagger-list__item" style="--i:0"><span class="stagger-list__count">24</span>Cardamom knots<span class="stagger-list__note">6:10</span></li>
+      <li class="stagger-list__item" style="--i:1"><span class="stagger-list__count">6</span>Walnut sourdough<span class="stagger-list__note">6:15</span></li>
+      <li class="stagger-list__item" style="--i:2"><span class="stagger-list__count">12</span>Sesame rings<span class="stagger-list__note">6:20</span></li>
+      <li class="stagger-list__item" style="--i:3"><span class="stagger-list__count">8</span>Rye tin loaves<span class="stagger-list__note">6:30</span></li>
+      <li class="stagger-list__item" style="--i:4"><span class="stagger-list__count">30</span>Butter rolls<span class="stagger-list__note">6:35</span></li>
+      <li class="stagger-list__item" style="--i:5"><span class="stagger-list__count">4</span>Olive ladders<span class="stagger-list__note">6:40</span></li>
+      <li class="stagger-list__item" style="--i:6"><span class="stagger-list__count">18</span>Plum buns<span class="stagger-list__note">6:50</span></li>
+      <li class="stagger-list__item" style="--i:7"><span class="stagger-list__count">10</span>Seeded batons<span class="stagger-list__note">7:00</span></li>
+      <li class="stagger-list__item" style="--i:8"><span class="stagger-list__count">16</span>Honey twists<span class="stagger-list__note">7:05</span></li>
+      <li class="stagger-list__item" style="--i:9"><span class="stagger-list__count">5</span>Potato rounds<span class="stagger-list__note">7:15</span></li>
+      <li class="stagger-list__item" style="--i:10"><span class="stagger-list__count">20</span>Fig scones<span class="stagger-list__note">7:20</span></li>
+      <li class="stagger-list__item" style="--i:11"><span class="stagger-list__count">9</span>Milk braids<span class="stagger-list__note">7:30</span></li>
+    </ol>
+    <!-- use:end -->
+    <div class="head" aria-hidden="true"></div>
+  </section>
+</main>
+</body>
+</html>

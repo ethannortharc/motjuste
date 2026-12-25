@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmarsh Type: the catalogue</title>
+<style id="core">
+.type-foundry {
+  --ground: #f2f5f3;      /* masthead and order bar */
+  --text: #12211f;        /* text on the ground */
+  --pad: 20px;            /* inner margin of every block */
+  --house: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; /* house typeface */
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--ground);
+  color: var(--text);
+  font: 500 16px/1.35 var(--house);
+}
+.type-foundry, .type-foundry * { box-sizing: border-box; }
+.type-foundry :is(h1, h2, p, ul) { margin: 0; padding: 0; }
+
+.type-foundry__masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 12px var(--pad); }
+.type-foundry__sort { flex: none; width: clamp(62px, 7.5cqi, 120px); }
+.type-foundry__masthead h1 { font-size: clamp(2.3rem, 7cqi, 7rem); font-weight: 800; line-height: .95; letter-spacing: -.045em; }
+.type-foundry__masthead p { flex: 1 1 18rem; max-width: 25rem; margin-left: auto; font-size: 17px; }
+
+/* Each release sets: --paper, --ink, --face, --fit (word size, % of tile width),
+   --span (columns of 12) and --styles (fonts in the family) */
+.type-foundry__releases { display: grid; grid-template-columns: 1fr 1fr; list-style: none; counter-reset: tf-families tf-files; }
+.type-foundry__release { grid-column: span 2; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px var(--pad); background: var(--paper); color: var(--ink); }
+.type-foundry__release--narrow { grid-column: span 1; }
+.type-foundry__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
+.type-foundry__row h2 { font-size: 18px; line-height: 22px; letter-spacing: -.01em; }
+.type-foundry__word { container-type: inline-size; margin-block: auto !important; }
+.type-foundry__word span { display: block; font: 400 calc(var(--fit) * 1cqi)/.95 var(--face); white-space: nowrap; }
+.type-foundry__word svg { display: block; width: 100%; fill: currentColor; fill-rule: evenodd; }
+
+.type-foundry__get { position: relative; padding: 5px 11px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 700; line-height: 22px; white-space: nowrap; }
+.type-foundry__get input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.type-foundry__get:hover { box-shadow: 0 0 0 3px var(--ink); }
+.type-foundry__get:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.type-foundry__get:has(:checked) { background: none; color: inherit; }
+.type-foundry__get :checked ~ :nth-child(2),
+.type-foundry__get :not(:checked) ~ :nth-child(3) { display: none; }
+
+/* The order adds itself up from the ticked releases */
+.type-foundry__get :checked { counter-increment: tf-families 1 tf-files var(--styles); }
+.type-foundry__order { display: flex; flex-wrap: wrap; gap: 2px 32px; padding: 14px var(--pad); }
+.type-foundry__families::after { content: counter(tf-families); }
+.type-foundry__files::after { content: counter(tf-files); }
+
+@container (min-width: 760px) {
+  .type-foundry__releases { grid-template-columns: repeat(12, 1fr); }
+  .type-foundry__release { grid-column: span var(--span); }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f2f5f3; }
+.page { min-height: 100vh; min-height: 100dvh; display: grid; }
+.page > * { min-width: 0; }
+@media (max-width: 500px) { .page > * { --pad: 16px; } }
+</style>
+</head>
+<body>
+<div class="page">
+<!-- use:start -->
+<main class="type-foundry">
+  <header class="type-foundry__masthead">
+    <svg class="type-foundry__sort" viewBox="0 0 102 138" aria-hidden="true">
+      <defs><text id="tf-r" transform="matrix(-.54 -.16 -.4 .3 98 30)" x="50" y="84" font-family="Georgia,serif" font-weight="700" font-size="98" text-anchor="middle">R</text></defs>
+      <path fill="#dde5e8" d="M4 44 44 14 98 30 58 60z"/>
+      <path fill="#a9b7be" d="M4 44 58 60V134L4 118z"/>
+      <path fill="#66757e" d="M58 60 98 30V104L58 134z"/>
+      <path fill="#3b484f" d="M4 90 58 106V114L4 98zM72 123.5V115L84 106V114.5z"/>
+      <g fill="#3b484f"><use href="#tf-r"/><use href="#tf-r" y="-1"/><use href="#tf-r" y="-2"/><use href="#tf-r" y="-3"/><use href="#tf-r" y="-4"/></g>
+      <use href="#tf-r" y="-5" fill="#ff5a2b"/>
+    </svg>
+    <h1>Saltmarsh Type</h1>
+    <p>Typefaces drawn, published and licensed by Maren Tidewell, a studio of one on the Wend estuary since 2011.</p>
+  </header>
+
+  <ul class="type-foundry__releases">
+    <li class="type-foundry__release" style="--paper:#1d5a3c;--ink:#d8f26a;--span:5;--styles:14;--fit:27;--face:Didot,'Bodoni 72','Bodoni MT','Playfair Display','Times New Roman','Liberation Serif',serif">
+      <div class="type-foundry__row"><h2>Spartina</h2><span>2026</span></div>
+      <p class="type-foundry__word"><span>Regatta</span></p>
+      <div class="type-foundry__row"><span>14 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Spartina fonts"><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+    <li class="type-foundry__release" style="--paper:#12211f;--ink:#ffb4cc;--span:4;--styles:3">
+      <div class="type-foundry__row"><h2>Slackwater</h2><span>2025</span></div>
+      <p class="type-foundry__word"><svg viewBox="2 -38 412 180" role="img" aria-label="pond">
+        <defs><path id="tf-pond" d="M20 2.5V142M84 52a32 32 0 1 1-64 0a32 32 0 1 1 64 0zM188 52a32 32 0 1 1-64 0a32 32 0 1 1 64 0zM228 2.5V101.5M228 101.5V52a32 32 0 0 1 64 0V101.5M396 52a32 32 0 1 1-64 0a32 32 0 1 1 64 0zM396-38V101.5"/></defs>
+        <g fill="none" stroke="currentColor"><use href="#tf-pond" stroke-width="35"/><use href="#tf-pond" stroke-width="25" style="stroke:var(--paper)"/><use href="#tf-pond" stroke-width="15"/><use href="#tf-pond" stroke-width="5" style="stroke:var(--paper)"/></g>
+      </svg></p>
+      <div class="type-foundry__row"><span>3 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Slackwater fonts"><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+    <li class="type-foundry__release type-foundry__release--narrow" style="--paper:#ff5a2b;--ink:#2a0800;--span:3;--styles:6">
+      <div class="type-foundry__row"><h2>Bittern</h2><span>2023</span></div>
+      <p class="type-foundry__word"><svg viewBox="0 0 205 120" role="img" aria-label="BOOM">
+        <path d="M0 0H30a14 14 0 0 1 14 14V48a11 11 0 0 1-8 11a11 11 0 0 1 8 11V106a14 14 0 0 1-14 14H0zM18 14V52h5a3 3 0 0 0 3-3V17a3 3 0 0 0-3-3zM18 66v40h5a3 3 0 0 0 3-3V69a3 3 0 0 0-3-3zM147 120V0h20l9 62 9-62h20v120h-17V50l-9 58h-6l-9-58v70z"/>
+        <g fill="none" stroke="currentColor" stroke-width="18"><rect x="58" y="9" width="26" height="102" rx="13"/><rect x="107" y="9" width="26" height="102" rx="13"/></g>
+      </svg></p>
+      <div class="type-foundry__row"><span>6 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Bittern fonts"><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+    <li class="type-foundry__release type-foundry__release--narrow" style="--paper:#bfe4f0;--ink:#0c2a52;--span:3;--styles:8;--fit:31;--face:ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+      <div class="type-foundry__row"><h2>Marram Mono</h2><span>2022</span></div>
+      <p class="type-foundry__word"><span>tide_<br>table</span></p>
+      <div class="type-foundry__row"><span>8 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Marram Mono fonts"><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+    <li class="type-foundry__release" style="--paper:#ffd02b;--ink:#1a1400;--span:5;--styles:2">
+      <div class="type-foundry__row"><h2>Groyne</h2><span>2019</span></div>
+      <p class="type-foundry__word"><svg viewBox="0 0 291 100" role="img" aria-label="DUNE">
+        <path d="M0 0h28a50 50 0 0 1 0 100H0zM30 34v32a16 16 0 0 0 0-32zM83 0h30v60a5 5 0 0 0 10 0V0h30v65a35 35 0 0 1-70 0zM158 0h30l12 48V0h28v100h-30l-12-48v48h-28zM233 0h58v30h-30v5h26v30h-26v5h30v30h-58z"/>
+      </svg></p>
+      <div class="type-foundry__row"><span>2 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Groyne fonts"><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+    <li class="type-foundry__release" style="--paper:#bda9f5;--ink:#26104d;--span:4;--styles:10;--fit:28;--face:'Hoefler Text','Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua','Liberation Serif',serif">
+      <div class="type-foundry__row"><h2>Curlew</h2><span>2014</span></div>
+      <p class="type-foundry__word"><span style="font-style:italic">Quaver</span></p>
+      <div class="type-foundry__row"><span>10 styles</span><label class="type-foundry__get"><input type="checkbox" aria-label="Get Curlew fonts" checked><span>Get fonts</span><span>Added ✓</span></label></div>
+    </li>
+  </ul>
+
+  <footer class="type-foundry__order">
+    <p>Families in your order: <b class="type-foundry__families"></b></p>
+    <p>Font files: <b class="type-foundry__files"></b></p>
+    <p>Licensed for desktop, web and app</p>
+  </footer>
+</main>
+<!-- use:end -->
+</div>
+</body>
+</html>

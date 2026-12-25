@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cold room door</title>
+<style id="scene">
+:root{
+  --ice:#dce9e8;--ink:#10343b;--frost:#a5cfd0;--cream:#fffaf0;
+  --rasp:#b8264f;--pist:#b9cf88;--apri:#f4b977;--vani:#f7e6ae;
+  --sans:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ice);color:var(--ink);font-family:var(--sans)}
+main{
+  height:100vh;min-height:560px;max-width:1500px;margin:auto;padding:34px 52px 38px;
+  display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:minmax(0,1fr);gap:60px;
+}
+section{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;min-height:0;min-width:0}
+h2{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+svg{display:block;width:100%;height:100%;min-height:0}
+
+/* fixed part */
+.fix{fill:var(--ink);stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
+.job{fill:var(--rasp);stroke:var(--rasp);stroke-width:8;stroke-linejoin:round}
+.ghost{fill:none;stroke:var(--rasp);stroke-width:3;stroke-dasharray:9 8;stroke-linejoin:round}
+text{font-family:var(--sans);fill:var(--cream)}
+.big{font-size:52px;font-weight:700;letter-spacing:-.01em}
+.small{font-size:30px;font-weight:500}
+.cold{fill:var(--frost)}
+.name{font-family:var(--mono);font-size:33px;fill:var(--frost)}
+.lost{fill:var(--rasp)}
+.strike{font-size:44px;font-weight:600;text-decoration:line-through}
+.run{fill:none;stroke:var(--cream);stroke-width:8}
+.err{stroke:var(--rasp)}
+.node{fill:var(--ink);stroke:var(--cream);stroke-width:7}
+.bang{fill:var(--cream);stroke:var(--rasp);stroke-width:7}
+.x{stroke:var(--rasp);stroke-width:9;stroke-linecap:round}
+
+/* the door */
+.ajar{transform:scaleX(.36) skewY(14deg)}
+.shuts{animation:door 9s ease-in-out infinite}
+.token{fill:var(--vani);stroke:var(--ink);stroke-width:4;animation:walk 9s ease-in-out infinite}
+@keyframes walk{
+  0%{transform:translateY(0);opacity:0;fill:#f7e6ae}
+  4%,12%{transform:translateY(0);opacity:1;fill:#f7e6ae}
+  32%,38%{transform:translateY(262px);fill:#f7e6ae}
+  42%{transform:translateY(262px);fill:#e8577f}
+  58%,94%{transform:translateY(480px);opacity:1;fill:#e8577f}
+  98%,100%{transform:translateY(480px);opacity:0;fill:#e8577f}
+}
+@keyframes door{
+  0%,12%{transform:scaleX(1) skewY(0deg)}
+  20%,56%{transform:scaleX(.36) skewY(14deg)}
+  63%,100%{transform:scaleX(1) skewY(0deg)}
+}
+
+/* jobs waiting their turn */
+ul{list-style:none;display:grid;grid-auto-rows:minmax(0,1fr);gap:22px;min-height:0}
+li{
+  position:relative;border-radius:4px;background:var(--c);padding:16px 14px 16px 28px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+  font-size:33px;line-height:1.15;font-weight:700;letter-spacing:-.01em;
+}
+li::before{
+  content:"";position:absolute;right:calc(100% - 4px);top:50%;width:30px;height:46px;margin-top:-23px;
+  background:var(--c);border-radius:4px 0 0 4px;
+}
+li:nth-child(1){--c:var(--pist)}
+li:nth-child(2){--c:var(--apri)}
+li:nth-child(3){--c:var(--vani)}
+code{font:500 15.5px/1.3 var(--mono);letter-spacing:0}
+
+@media (max-width:900px){
+  main{height:auto;min-height:100vh;padding:16px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:22px}
+  section{gap:10px}
+  h2{font-size:20px}
+  svg{height:auto}
+  ul{margin-left:16px;gap:12px;grid-auto-rows:minmax(82px,1fr)}
+  li{font-size:23px;padding:10px 12px 10px 20px;gap:4px}
+  li::before{width:20px;height:30px;margin-top:-15px}
+  code{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .shuts{animation:none}
+  .token{animation:none;transform:translateY(480px);fill:#e8577f}
+}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>Written once</h2>
+    <svg viewBox="0 0 780 668" preserveAspectRatio="xMinYMin meet" role="img" aria-label="A dark bracket opens the cold room door, holds a job that breaks halfway, and shuts the door all the same.">
+      <defs>
+        <g id="frame"><rect width="74" height="120" fill="#fffaf0" stroke="#a5cfd0" stroke-width="7"/></g>
+        <g id="leaf"><rect width="74" height="120" fill="#5a9ea4" stroke="#a5cfd0" stroke-width="5"/><path d="M58 50V74" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/></g>
+      </defs>
+      <g transform="translate(-16 -16)">
+        <path class="run err" d="M700 370V500"/>
+        <path class="fix" d="M20 20H760V200H130V235H92V315H130V500H760V680H20Z"/>
+        <path class="job" d="M146 216H786V350L735 372L690 352L640 376L560 354L470 380L380 358L290 382L200 360L146 376V301H108V249H146Z"/>
+        <path class="ghost" d="M146 402L200 386L290 408L380 384L470 406L560 380L640 402V484H146Z"/>
+
+        <text class="name" transform="translate(67 350) rotate(-90)" text-anchor="middle">withColdRoom(job)</text>
+
+        <text class="small cold" x="180" y="82">before</text>
+        <text class="big" x="180" y="146">Open the door</text>
+        <text class="small" x="180" y="264">the job you pass in</text>
+        <text class="big" x="180" y="324">Lift crate 4</text>
+        <text class="strike lost" x="180" y="463">Stack it</text>
+        <text class="small lost" x="440" y="461">never runs</text>
+        <text class="small cold" x="180" y="562">after, no matter what</text>
+        <text class="big" x="180" y="626">Shut the door</text>
+
+        <g transform="translate(562 50)"><use href="#frame"/><g class="ajar"><use href="#leaf"/></g></g>
+        <g transform="translate(562 530)"><use href="#frame"/><g class="shuts"><use href="#leaf"/></g></g>
+
+        <path class="run" d="M700 110V350M700 497V590"/>
+        <circle class="node" cx="700" cy="110" r="27"/>
+        <circle class="node" cx="700" cy="590" r="27"/>
+        <circle class="bang" cx="700" cy="372" r="31"/>
+        <path class="x" d="M688 360L712 384M712 360L688 384"/>
+        <circle class="token" cx="700" cy="110" r="16"/>
+      </g>
+    </svg>
+  </section>
+  <section>
+    <h2>Any job slots in</h2>
+    <ul>
+      <li>Count the tubs<code>withColdRoom(countTubs)</code></li>
+      <li>Taste the apricot<code>withColdRoom(tasteApricot)</code></li>
+      <li>Defrost the fan<code>withColdRoom(defrostFan)</code></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

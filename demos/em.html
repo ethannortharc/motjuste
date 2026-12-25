@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capital, set three times</title>
+<style id="core">
+.em {
+  --em-size: 144;                 /* font size in px, whole number, no unit; labels follow it */
+  --em-face: Georgia, "Times New Roman", serif; /* typeface in the square */
+  --em-ink: #14305a;              /* glyph and outline */
+  --em-mark: #b93412;             /* arrows and labels */
+  --em-fill: #f6faff;             /* inside of the square */
+  --em-grid: #cfe0f1;             /* lines inside the square, 8 to the em */
+  --em-base: #4b86c9;             /* baseline */
+
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1em;
+  margin: 1rem 4rem 1rem 1.75rem; /* room for the labels */
+  font: 400 calc(var(--em-size) * 1px)/1 var(--em-face);
+  color: var(--em-ink);
+  counter-reset: em-size var(--em-size);
+}
+/* The square: 1em by 1em, so it is always as large as the type */
+.em__box {
+  display: block;
+  width: 1em;
+  height: 1em;
+  text-align: center;
+  white-space: nowrap;
+  outline: 1.5px solid;
+  background:
+    linear-gradient(var(--em-grid) 1px, transparent 1px) 0 0 / .125em .125em,
+    linear-gradient(90deg, var(--em-grid) 1px, transparent 1px) 0 0 / .125em .125em,
+    var(--em-fill);
+}
+/* Sits on the font's real baseline and takes up no width */
+.em__box::before {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  margin: 0 -1.06em -1px -.14em;
+  border-bottom: 1px solid var(--em-base);
+}
+/* Dimension: extension lines, arrow, label */
+.em__dim {
+  display: grid;
+  grid-template-columns: 1em;
+  justify-items: center;
+  width: 1em;
+  color: var(--em-mark);
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 1px 22px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 1px 22px no-repeat;
+}
+.em__dim::before {
+  content: "";
+  width: 100%;
+  height: 11px;
+  margin-top: 8px;
+  background: currentColor;
+  clip-path: polygon(0 50%, 10px 0, 10px 42%, calc(100% - 10px) 42%, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, calc(100% - 10px) 58%, 10px 58%, 10px 100%);
+}
+.em__dim::after {
+  content: "1em = " counter(em-size) "px";
+  margin-top: 5px;
+  font: 600 calc(14px + .04em)/1.2 ui-monospace, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+/* The same dimension, turned to stand on the right-hand side */
+.em__dim--height {
+  position: absolute;
+  top: 1em;
+  left: 100%;
+  transform: rotate(-90deg);
+  transform-origin: 0 0;
+}
+.em__dim--height::after { content: counter(em-size) "px"; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --ink: #14305a;
+  --pad: 64px;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  color: var(--ink);
+  background:
+    linear-gradient(#b9d0e8 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, #b9d0e8 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(#d0e0f0 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #d0e0f0 1px, transparent 1px) 0 0 / 24px 24px,
+    #e2edf8;
+}
+header {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-width: calc(100vw - 660px);
+  padding: 52px 0 0 var(--pad);
+}
+header p, dt, .stage > i {
+  margin: 0;
+  font: 500 14px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: #3a5a86;
+}
+h1 {
+  margin: 12px 0 0;
+  font: 400 50px/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.stage {
+  grid-area: 1 / 1;
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px var(--pad);
+  overflow: hidden;
+}
+.stage .em { flex: none; }
+/* one baseline drawn right across the sheet */
+.stage .em__box::before { width: 300vw; margin-inline: -150vw; }
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 22px var(--pad) 18px;
+  border-top: 1.5px solid var(--ink);
+  background: #eef5fc;
+}
+.line, .line .em { --em-size: 72; }
+.line {
+  margin: 0;
+  font: 400 calc(var(--em-size) * 1px)/1 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
+}
+.line .em { margin: 0 .14em; }
+dl {
+  display: flex;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  background: #f6faff;
+}
+dl div { padding: 10px 22px 12px 14px; }
+dl div + div { border-left: 1px solid var(--ink); }
+dt { font-size: 12px; }
+dd { margin: 3px 0 0; font: 400 19px/1.2 Georgia, "Times New Roman", serif; white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  body { --pad: 40px; display: block; }
+  header { max-width: none; padding: 32px var(--pad) 12px; }
+  .stage { flex-wrap: wrap; justify-content: flex-start; }
+  .stage > i { display: none; }
+  .stage .em:last-child { --em-size: 288 !important; }
+  footer { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  body { --pad: 20px; }
+  header { padding-top: 24px; }
+  h1 { font-size: 36px; margin-top: 8px; }
+  .stage { padding-block: 8px 20px; row-gap: 24px; }
+  .stage .em { margin: 6px 54px 0 28px; }
+  .stage .em:last-child { margin-left: 2px; }
+  .line, .line .em { --em-size: 48; }
+  dl { width: 100%; }
+  dl div { flex: auto; padding-right: 10px; }
+  dd { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <p>Fennick Lettering Office</p>
+  <h1>Capital, set three times</h1>
+</header>
+<main class="stage">
+  <i>baseline</i>
+  <!-- use:start -->
+  <span class="em" style="--em-size:48">
+    <span class="em__box">M</span>
+    <span class="em__dim"></span>
+    <span class="em__dim em__dim--height"></span>
+  </span>
+  <span class="em" style="--em-size:144">
+    <span class="em__box">M</span>
+    <span class="em__dim"></span>
+    <span class="em__dim em__dim--height"></span>
+  </span>
+  <span class="em" style="--em-size:432">
+    <span class="em__box">M</span>
+    <span class="em__dim"></span>
+    <span class="em__dim em__dim--height"></span>
+  </span>
+  <!-- use:end -->
+</main>
+<footer>
+  <p class="line">Noon<span class="em"><span class="em__box">—</span><span class="em__dim"></span></span>dusk</p>
+  <dl>
+    <div><dt>Drawn</dt><dd>O. Fennick</dd></div>
+    <div><dt>Scale</dt><dd>1 : 1</dd></div>
+    <div><dt>Sheet</dt><dd>4 of 9</dd></div>
+  </dl>
+</footer>
+</body>
+</html>

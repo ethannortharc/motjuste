@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ebbwick: be back before the tide is</title>
+<style id="core">
+.app-store-style-landing{
+  --bg:#f5a583;      /* page colour */
+  --ink:#0b2b36;     /* text, buttons, phone body */
+  --paper:#fff1de;   /* text on dark */
+  --device:340px;    /* width of the big phone */
+  --tilt:-7deg;      /* lean of the big phone */
+  --shot:175px;      /* width of one screenshot card */
+  display:grid;grid-template-columns:calc(var(--device)*1.25) minmax(0,1fr);
+  gap:34px 28px;align-content:center;box-sizing:border-box;padding:30px 0 30px 40px;
+  background:var(--bg);color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Avenir Next",Nunito,"Segoe UI",system-ui,sans-serif;
+}
+.app-store-style-landing *{box-sizing:border-box}
+.app-store-style-landing__copy{padding-right:40px;align-self:end}
+.app-store-style-landing__app{display:flex;align-items:center;gap:14px;margin:0;font-size:15px;line-height:1.3}
+.app-store-style-landing__app svg{width:56px;border-radius:14px}
+.app-store-style-landing__app b{display:block;font-size:21px}
+.app-store-style-landing__title{margin:18px 0 12px;max-width:8em;font-size:clamp(46px,6vw,76px);line-height:.98;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.app-store-style-landing__lead{margin:0;font-size:18px;line-height:1.5;font-weight:500}
+.app-store-style-landing__get{display:flex;flex-wrap:wrap;align-items:center;gap:16px 12px;margin-top:24px}
+.app-store-style-landing__store{display:flex;align-items:center;gap:11px;height:60px;padding:0 20px 0 16px;border-radius:15px;background:var(--ink);color:var(--paper);font-size:21px;line-height:1.1;font-weight:700;letter-spacing:-.01em;white-space:nowrap;text-decoration:none;transition:translate .2s,background .2s}
+.app-store-style-landing__store:hover{translate:0 -3px;background:#0f4653}
+.app-store-style-landing :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.app-store-style-landing__store svg{width:28px;flex:none}
+.app-store-style-landing__store small{display:block;font-size:12px;font-weight:500;letter-spacing:0}
+.app-store-style-landing__rating{display:flex;align-items:center;gap:10px;margin:0 0 0 14px;font-size:14px;font-weight:600;line-height:1.25}
+.app-store-style-landing__rating b{font-size:46px;line-height:1;letter-spacing:-.04em}
+.app-store-style-landing__stars{display:block;font-size:21px;line-height:1.1;letter-spacing:1px;color:transparent;background:linear-gradient(90deg,var(--ink) 95%,#0b2b3640 95%);-webkit-background-clip:text;background-clip:text}
+.app-store-style-landing__device{grid-area:1/1/3/2;place-self:center;width:var(--device);padding:calc(var(--device)*.03);border-radius:calc(var(--device)*.16);background:var(--ink);rotate:var(--tilt);box-shadow:inset 0 0 0 2px #3d6470,-22px 34px 50px -12px #7a2c1a80}
+.app-store-style-landing__device svg{display:block;width:100%;border-radius:calc(var(--device)*.13)}
+.app-store-style-landing__pulse{transform-box:fill-box;transform-origin:center;animation:app-store-style-landing-pulse 3s ease-in-out infinite}
+.app-store-style-landing__shots{display:flex;gap:14px;margin:0;padding:0 24px 14px 0;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
+.app-store-style-landing__shots li{flex:none;width:var(--shot);padding:18px 12px 0;border-radius:24px;overflow:hidden;scroll-snap-align:start;background:#0f5c66;color:var(--paper);text-align:center}
+.app-store-style-landing__shots li:nth-child(5n+2){background:#ffd08a;color:var(--ink)}
+.app-store-style-landing__shots li:nth-child(5n+3){background:#fff8ee;color:var(--ink)}
+.app-store-style-landing__shots li:nth-child(5n+4){background:var(--ink)}
+.app-store-style-landing__shots li:nth-child(5n){background:#93d6ca;color:var(--ink)}
+.app-store-style-landing__shots p{margin:0 12px 14px;height:38px;font-size:15px;line-height:19px;font-weight:700;text-wrap:balance}
+.app-store-style-landing__shots svg{display:block;width:100%;border:solid var(--ink);border-width:4px 4px 0;border-radius:22px 22px 0 0}
+@keyframes app-store-style-landing-pulse{50%{transform:scale(1.7);opacity:.12}}
+@media (max-width:900px){
+  .app-store-style-landing{--device:272px;--shot:160px;grid-template-columns:minmax(0,1fr);padding:24px 0 24px 20px}
+  .app-store-style-landing__copy{padding-right:20px}
+  .app-store-style-landing__device{grid-area:auto;margin:14px 20px 14px 0}
+  .app-store-style-landing__store{gap:8px;padding:0 13px 0 11px;font-size:18px}
+  .app-store-style-landing__store svg{width:24px}
+  .app-store-style-landing__rating{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.app-store-style-landing *{animation:none;transition:none}}
+</style>
+<style id="scene">
+body{margin:0;background:#f29a7b}
+.shore{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#f9bd98,#f39d7d 70%)}
+.shore .app-store-style-landing{min-height:100vh;background:none}
+.shore::before,.shore::after{content:"";position:absolute;z-index:-1}
+.shore::before{width:300px;aspect-ratio:1;right:70px;top:46px;border-radius:50%;background:#ffd7a6}
+.shore::after{left:0;bottom:0;width:calc(100% + 600px);height:470px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='470'%3E%3Cpath fill='%23ec8a6c' d='M0 40Q150 0 300 40T600 40V470H0Z'/%3E%3Cpath fill='%23e47a5d' d='M0 190Q150 230 300 190T600 190V470H0Z'/%3E%3C/svg%3E") repeat-x;animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translateX(-600px)}}
+@media (min-width:1600px) and (min-height:950px){.shore .app-store-style-landing{--device:440px;--shot:262px}}
+@media (max-width:900px){.shore::before{width:190px;right:-60px;top:-40px}}
+@media (prefers-reduced-motion:reduce){.shore::after{animation:none}}
+</style>
+</head>
+<body>
+<main class="shore">
+<!-- use:start -->
+<section class="app-store-style-landing">
+  <div class="app-store-style-landing__copy">
+    <p class="app-store-style-landing__app">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#fff1de" d="M0 0h56v56H0z"/><circle cx="35" cy="25" r="11" fill="#f0724f"/><path fill="#1f9c9c" d="M0 32Q14 18 28 30T56 28V56H0z"/><path fill="#0b2b36" d="M0 43Q14 32 28 42T56 40V56H0z"/></svg>
+      <span><b>Ebbwick</b>Tides and crossings</span>
+    </p>
+    <h1 class="app-store-style-landing__title">Be back before the tide is.</h1>
+    <p class="app-store-style-landing__lead">Tide times, heights and causeway warnings for 4,200 beaches.</p>
+    <div class="app-store-style-landing__get">
+      <a class="app-store-style-landing__store" href="#"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v13m-6-5 6 6 6-6M5 24h18"/></svg><span><small>Download from</small>Orchard</span></a>
+      <a class="app-store-style-landing__store" href="#"><svg viewBox="0 0 28 28" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v18l16-9z"/></svg><span><small>Get it on</small>Playfield</span></a>
+      <p class="app-store-style-landing__rating"><b>4.8</b><span><span class="app-store-style-landing__stars" role="img" aria-label="out of 5 stars">★★★★★</span>12,640 ratings</span></p>
+    </div>
+  </div>
+
+  <div class="app-store-style-landing__device">
+    <svg viewBox="0 0 300 640" fill="#0b2b36" font-size="16" font-weight="700" role="img" aria-label="Gull Harbour tide chart: 3.4 metres and rising until 14:52">
+      <defs>
+        <linearGradient id="asl-sea" x2="0" y2="1"><stop stop-color="#27aaa6"/><stop offset=".45" stop-color="#0f5c66"/><stop offset="1" stop-color="#0b2b36"/></linearGradient>
+        <path id="asl-tide" d="M-79 250C-29 250 7 380 57 380S145 250 195 250 281 380 331 380V640H-79z"/>
+      </defs>
+      <path fill="#fff1de" d="M0 0h300v640H0z"/>
+      <circle cx="262" cy="292" r="40" fill="#f7a987"/>
+      <use href="#asl-tide" fill="url(#asl-sea)"/>
+      <g fill="#fff" opacity=".09"><use href="#asl-tide" y="24"/><use href="#asl-tide" y="54"/></g>
+      <rect x="105" y="16" width="90" height="26" rx="13"/><rect x="246" y="23" width="25" height="13" rx="4"/>
+      <text x="30" y="35">13:00</text>
+      <text x="28" y="74" font-size="18">Gull Harbour</text>
+      <text x="24" y="164" font-size="74" font-weight="800" letter-spacing="-3">3.4<tspan font-size="32" letter-spacing="0" dx="8">m</tspan></text>
+      <text x="28" y="212" fill="#0f5c66">Rising until 14:52</text>
+      <g text-anchor="middle"><text x="195" y="239">4.1 m</text><text x="57" y="358">0.7 m</text>
+        <g fill="#d5efe9"><text x="66" y="448">09</text><text x="132" y="448">12</text><text x="198" y="448">15</text><text x="264" y="448">18</text></g></g>
+      <path d="M153 290V426" stroke="#fff1de" stroke-width="2" stroke-dasharray="3 6"/>
+      <circle class="app-store-style-landing__pulse" cx="153" cy="278" r="16" fill="#f0724f" opacity=".4"/>
+      <circle cx="153" cy="278" r="10" fill="#f0724f" stroke="#fff" stroke-width="4"/>
+      <rect x="16" y="468" width="268" height="138" rx="24" fill="#fff" opacity=".12"/>
+      <g fill="#fff1de" font-size="17"><text x="34" y="502">High</text><text x="34" y="543">Low</text><text x="34" y="584">High</text>
+        <g text-anchor="middle"><text x="150" y="502">14:52</text><text x="150" y="543">21:04</text><text x="150" y="584">03:17</text></g>
+        <g text-anchor="end"><text x="266" y="502">4.1 m</text><text x="266" y="543">0.6 m</text><text x="266" y="584">3.9 m</text></g>
+        <rect x="100" y="621" width="100" height="5" rx="2.5"/></g>
+    </svg>
+  </div>
+
+  <ul class="app-store-style-landing__shots" tabindex="0" aria-label="Screenshots">
+    <li><p>Every beach, by the hour</p>
+      <svg viewBox="0 0 150 275" fill="#0b2b36" font-size="15" font-weight="700"><path fill="#fff1de" d="M0 0h150v275H0z"/>
+        <g fill="#fff"><rect x="10" y="16" width="130" height="54" rx="13"/><rect x="10" y="78" width="130" height="54" rx="13"/><rect x="10" y="140" width="130" height="54" rx="13"/><rect x="10" y="202" width="130" height="54" rx="13"/></g>
+        <g fill="#93d6ca"><rect x="10" y="16" width="108" height="54" rx="13"/><rect x="10" y="78" width="88" height="54" rx="13"/><rect x="10" y="140" width="46" height="54" rx="13"/><rect x="10" y="202" width="30" height="54" rx="13"/></g>
+        <text x="20" y="48">Saltby</text><text x="20" y="110">Nessow</text><text x="20" y="172">Orrin</text><text x="20" y="234">Pellick</text>
+        <g text-anchor="end"><text x="131" y="48">3.4</text><text x="131" y="110">2.9</text><text x="131" y="172">1.2</text><text x="131" y="234">0.8</text></g></svg></li>
+    <li><p>Leave-by alarms</p>
+      <svg viewBox="0 0 150 275" fill="#fff1de" font-size="15" font-weight="700" text-anchor="middle"><path fill="#0b2b36" d="M0 0h150v275H0z"/>
+        <g fill="none" stroke-width="12" stroke-linecap="round"><circle cx="75" cy="88" r="54" stroke="#1d4753"/><circle cx="75" cy="88" r="54" stroke="#27aaa6" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 75 88)"/></g>
+        <text x="75" y="88" font-size="28">1:52</text><text x="75" y="117">to go</text><text x="75" y="184">Leave by 14:10</text>
+        <rect x="45" y="203" width="60" height="34" rx="17" fill="#f0724f"/><circle cx="88" cy="220" r="13"/></svg></li>
+    <li><p>Safe causeway crossings</p>
+      <svg viewBox="0 0 150 275" fill="#0b2b36" font-size="15" font-weight="700" text-anchor="middle"><path fill="#cdebe4" d="M0 0h150v275H0z"/>
+        <text x="75" y="42" font-size="25">Closed</text><text x="75" y="71">until 17:40</text>
+        <path fill="#0f5c66" d="M12 172Q75 84 138 172z"/><path fill="#fff1de" d="M66 130v-17l12-10 12 10v17z"/><path fill="#f0724f" d="m61 115 17-15 17 15z"/>
+        <path fill="#27aaa6" d="M0 160h150v115H0z"/><path d="M75 160C36 192 122 226 72 275" fill="none" stroke="#fff1de" stroke-width="15" stroke-dasharray="16 7" opacity=".65"/></svg></li>
+    <li><p>Wind and swell</p>
+      <svg viewBox="0 0 150 275" fill="#0b2b36" font-size="15" font-weight="700"><path fill="#fff1de" d="M0 0h150v275H0z"/>
+        <text x="15" y="48" font-size="32">1.3 m</text><text x="15" y="80">from the west</text>
+        <g stroke="#27aaa6" stroke-width="14" stroke-linecap="round"><path d="M22 245v-40m21 40v-62m21 62v-84m42 84v-88m21 88v-58"/><path stroke="#f0724f" d="M85 245V126"/></g></svg></li>
+    <li><p>Moon and spring tides</p>
+      <svg viewBox="0 0 150 275" fill="#fff1de" font-size="15" font-weight="700" text-anchor="middle"><path fill="#0b2b36" d="M0 0h150v275H0z"/>
+        <circle cx="75" cy="78" r="44" fill="#1d4753"/><path d="M75 34a44 44 0 0 1 0 88 26 44 0 0 1 0-88"/>
+        <text x="75" y="156" font-size="19">Full moon</text><text x="75" y="183">in 3 days</text>
+        <path fill="#27aaa6" d="M0 218Q37 200 75 218T150 218V275H0z"/><path fill="#0f5c66" d="M0 240Q37 256 75 240T150 240V275H0z"/></svg></li>
+  </ul>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

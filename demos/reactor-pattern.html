@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelpmouth harbour line</title>
+<style id="scene">
+:root{--ink:#17293b;--thread:#b3176a}
+html,body{margin:0;height:100%;overflow:hidden;background:#eef5f6}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",Candara,system-ui,sans-serif;color:var(--ink)}
+svg{display:block;width:100vw;height:100vh;height:100dvh}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+.wide{--e:-130px}
+.tall{--e:-87px}
+text{fill:var(--ink);font-size:18px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.3px}
+.fn{font:700 29px ui-monospace,Menlo,Consolas,monospace}
+.mid text,text.mid{text-anchor:middle}
+.back{fill:var(--thread);font-weight:600}
+.hub text{fill:#fff;text-anchor:middle}
+.hub .big{font-size:32px}
+.hub circle{fill:var(--ink);stroke:var(--thread);stroke-width:9}
+.tall text{font-size:14px}
+.tall .big{font-size:22px}
+.tall .fn{font-size:17px}
+.tall .hub .big{font-size:20px}
+.tall .hub text{font-size:13px}
+.tall .hub circle{stroke-width:6}
+
+.sea1{fill:none;stroke:#dcecf1;stroke-width:640}
+.sea2{fill:none;stroke:#c3dfe9;stroke-width:350}
+.land{fill:#f2dea8;stroke:#c1cd9d;stroke-width:24}
+.tall .sea1{stroke-width:470}
+.tall .sea2{stroke-width:240}
+.tall .land{stroke-width:12}
+
+.lines path{stroke:var(--ink);stroke-width:2;opacity:.42}
+.petals{fill:none;stroke:var(--thread);stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.on{fill:none;stroke:var(--thread);stroke-width:9}
+.h{fill:#fff;stroke:var(--thread);stroke-width:9}
+.m>circle{fill:var(--thread)}
+
+/* one 15 s round: five events, three seconds of the thread each */
+.on,.h,.m,.k,.in{animation:on 15s linear infinite;animation-delay:calc(var(--i)*3s - 16s)}
+.h{animation-name:halo}
+.m{animation-name:trip}
+.k{animation-name:load}
+.in{animation-name:call;animation-delay:calc(var(--i)*3s - 25s)}
+@keyframes on{0%,20%{opacity:1}20.1%,100%{opacity:0}}
+@keyframes halo{0%,7%{opacity:0}8.5%,11.5%{opacity:1}13%,100%{opacity:0}}
+@keyframes load{0%,10%{opacity:1}10.1%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes trip{
+0%{transform:translate(0,0)}
+1.8%{transform:translate(100px,-24px)}
+3.4%{transform:translate(182px,-39px)}
+5%{transform:translate(261px,-49px)}
+7%{transform:translate(367px,-44px)}
+8.5%,11.5%{transform:translate(410px,0)}
+13%{transform:translate(367px,44px)}
+15%{transform:translate(261px,49px)}
+16.6%{transform:translate(182px,39px)}
+18.2%{transform:translate(100px,24px)}
+20%,100%{transform:translate(0,0)}}
+@keyframes call{
+0%{transform:translateX(var(--r))}
+36%,57%{transform:translateX(var(--e))}
+60%,100%{transform:translateX(0)}}
+@media (max-width:820px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.on,.h,.m,.k,.in{animation-play-state:paused}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="b" d="M-6-4H6L10 7H-10zM-1.5-14h3v10h-3zM-13 9h26v3h-26z"/>
+<path id="s" d="M-14 2H14L9 11H-9zM-7-6H5V0H-7zM-1-13h3v6h-3z"/>
+<path id="g" d="M-13 11V-2A13 11 0 0 1 13-2V11H7V-1A7 6 0 0 0-7-1V11z"/>
+<g id="B" fill="#0e7a5f"><circle r="24" fill="#fff" stroke="#0e7a5f" stroke-width="3"/><use href="#b"/></g>
+<g id="S" fill="#1f55a5"><circle r="24" fill="#fff" stroke="#1f55a5" stroke-width="3"/><use href="#s"/></g>
+<g id="G" fill="#bf5200"><circle r="24" fill="#fff" stroke="#bf5200" stroke-width="3"/><use href="#g"/></g>
+<g id="eb" fill="#fff"><circle r="24" fill="#0e7a5f"/><use href="#b"/></g>
+<g id="es" fill="#fff"><circle r="24" fill="#1f55a5"/><use href="#s"/></g>
+<g id="eg" fill="#fff"><circle r="24" fill="#bf5200"/><use href="#g"/></g>
+<path id="p" d="M0 0C150-40 410-90 410 0S150 40 0 0"/>
+<path id="cw" d="M4000-1500H790L760 0C700 110 790 190 720 290S650 480 700 560 640 700 690 800L670 2300H4000z"/>
+<path id="ct" d="M-3000 436H-20C60 416 90 462 150 444S260 424 300 447 370 434 410 428H3400V3000H-3000z"/>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Nine open lines from buoys, ships and a harbour gate lead to one thread, which carries each event to its matching handler and returns to wait.">
+<use href="#cw" class="sea1"/><use href="#cw" class="sea2"/><use href="#cw" class="land"/>
+<g transform="translate(590 400)">
+<g class="lines">
+<g transform="rotate(48)"><path d="M0 0H-330"/><use href="#B" transform="translate(-330) rotate(-48)"/></g>
+<g transform="rotate(36)"><path d="M0 0H-440"/></g>
+<g transform="rotate(24)"><path d="M0 0H-360"/><use href="#B" transform="translate(-360) rotate(-24)"/></g>
+<g transform="rotate(12)"><path d="M0 0H-500"/></g>
+<path d="M0 0H-390"/>
+<g transform="rotate(-12)"><path d="M0 0H-500"/><use href="#S" transform="translate(-500) rotate(12)"/></g>
+<g transform="rotate(-24)"><path d="M0 0H-360"/></g>
+<g transform="rotate(-36)"><path d="M0 0H-470"/><use href="#B" transform="translate(-470) rotate(36)"/></g>
+<g transform="rotate(-48)"><path d="M0 0H-330"/></g>
+</g>
+<g transform="rotate(-24)"><g class="in" style="--i:0;--r:-360px"><use href="#eb" transform="rotate(24) scale(.85)"/></g><use href="#B" transform="translate(-360) rotate(24)"/></g>
+<g transform="rotate(36)"><g class="in" style="--i:1;--r:-440px"><use href="#es" transform="rotate(-36) scale(.85)"/></g><use href="#S" transform="translate(-440) rotate(-36)"/></g>
+<g transform="rotate(12)"><g class="in" style="--i:2;--r:-500px"><use href="#eb" transform="rotate(-12) scale(.85)"/></g><use href="#B" transform="translate(-500) rotate(-12)"/></g>
+<g transform="rotate(-48)"><g class="in" style="--i:3;--r:-330px"><use href="#eg" transform="rotate(48) scale(.85)"/></g><use href="#G" transform="translate(-330) rotate(48)"/></g>
+<g><g class="in" style="--i:4;--r:-390px"><use href="#eb" transform="scale(.85)"/></g><use href="#B" transform="translate(-390)"/></g>
+
+<g class="petals"><use href="#p" transform="rotate(-34)"/><use href="#p"/><use href="#p" transform="rotate(34)"/></g>
+<g style="--i:0"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><use class="k" href="#eb"/></g></g>
+<g style="--i:1" transform="rotate(34)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#es" transform="rotate(-34)"/></g></g></g>
+<g style="--i:2"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><use class="k" href="#eb"/></g></g>
+<g style="--i:3" transform="rotate(-34)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#eg" transform="rotate(34)"/></g></g></g>
+<g style="--i:4"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><use class="k" href="#eb"/></g></g>
+<use href="#eg" transform="translate(340 -229) scale(1.9)"/>
+<use href="#eb" transform="translate(410) scale(1.9)"/>
+<use href="#es" transform="translate(340 229) scale(1.9)"/>
+<g class="hub"><circle r="104"/><text class="big" y="2">one thread</text><text y="31">waits on all nine</text></g>
+</g>
+<text class="big" x="40" y="60">Nine open lines</text><text x="40" y="87">any may call, most are quiet</text>
+<text class="big" x="1005" y="60">Three handlers</text><text x="1005" y="87">each event to its own</text>
+<text class="fn" x="1005" y="168">admit()</text><text x="1005" y="196">opens a new line, 1 ms</text>
+<text class="fn" x="1075" y="397">log()</text><text x="1075" y="425">saves a reading, 2 ms</text>
+<text class="fn" x="1005" y="626">answer()</text><text x="1005" y="654">replies to a ship, 3 ms</text>
+<text class="mid back" x="590" y="545">then straight</text><text class="mid back" x="590" y="568">back to waiting</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Nine open lines lead down to one thread, which carries each event to its matching handler and returns to wait.">
+<use href="#ct" class="sea1"/><use href="#ct" class="sea2"/><use href="#ct" class="land"/>
+<g transform="translate(195 370)">
+<g class="lines">
+<g transform="rotate(34)"><path d="M0 0H-194"/><use href="#B" transform="translate(-194) rotate(-34) scale(.75)"/></g>
+<g transform="rotate(48)"><path d="M0 0H-225"/></g>
+<g transform="rotate(62)"><path d="M0 0H-270"/></g>
+<g transform="rotate(76)"><path d="M0 0H-215"/><use href="#B" transform="translate(-215) rotate(-76) scale(.75)"/></g>
+<g transform="rotate(90)"><path d="M0 0H-270"/></g>
+<g transform="rotate(104)"><path d="M0 0H-215"/><use href="#S" transform="translate(-215) rotate(-104) scale(.75)"/></g>
+<g transform="rotate(118)"><path d="M0 0H-270"/></g>
+<g transform="rotate(132)"><path d="M0 0H-225"/><use href="#B" transform="translate(-225) rotate(-132) scale(.75)"/></g>
+<g transform="rotate(146)"><path d="M0 0H-194"/></g>
+</g>
+<g transform="rotate(90)"><g class="in" style="--i:0;--r:-270px"><use href="#eb" transform="rotate(-90) scale(.65)"/></g><use href="#B" transform="translate(-270) rotate(-90) scale(.75)"/></g>
+<g transform="rotate(62)"><g class="in" style="--i:1;--r:-270px"><use href="#es" transform="rotate(-62) scale(.65)"/></g><use href="#S" transform="translate(-270) rotate(-62) scale(.75)"/></g>
+<g transform="rotate(118)"><g class="in" style="--i:2;--r:-270px"><use href="#eb" transform="rotate(-118) scale(.65)"/></g><use href="#B" transform="translate(-270) rotate(-118) scale(.75)"/></g>
+<g transform="rotate(146)"><g class="in" style="--i:3;--r:-194px"><use href="#eg" transform="rotate(-146) scale(.65)"/></g><use href="#G" transform="translate(-194) rotate(-146) scale(.75)"/></g>
+<g transform="rotate(48)"><g class="in" style="--i:4;--r:-225px"><use href="#eb" transform="rotate(-48) scale(.65)"/></g><use href="#B" transform="translate(-225) rotate(-48) scale(.75)"/></g>
+
+<g transform="scale(.62)">
+<g class="petals"><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(60)"/></g>
+<g style="--i:0" transform="rotate(90)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#eb" transform="rotate(-90)"/></g></g></g>
+<g style="--i:1" transform="rotate(60)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#es" transform="rotate(-60)"/></g></g></g>
+<g style="--i:2" transform="rotate(90)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#eb" transform="rotate(-90)"/></g></g></g>
+<g style="--i:3" transform="rotate(120)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#eg" transform="rotate(-120)"/></g></g></g>
+<g style="--i:4" transform="rotate(90)"><use href="#p" class="on"/><circle class="h" cx="410" r="55"/><g class="m"><circle r="28"/><g class="k"><use href="#eb" transform="rotate(-90)"/></g></g></g>
+<use href="#eg" transform="translate(-205 355) scale(1.9)"/>
+<use href="#eb" transform="translate(0 410) scale(1.9)"/>
+<use href="#es" transform="translate(205 355) scale(1.9)"/>
+</g>
+<g class="hub"><circle r="66"/><text class="big" y="2">one thread</text><text y="22">waits on all nine</text></g>
+</g>
+<g class="mid">
+<text class="big" x="195" y="40">Nine open lines</text><text x="195" y="62">any may call, most are quiet</text>
+<text class="back" x="62" y="388">then back</text><text class="back" x="62" y="406">to waiting</text>
+<text class="fn" x="68" y="648">admit()</text><text x="68" y="667">opens a line</text><text x="68" y="685">1 ms</text>
+<text class="fn" x="195" y="682">log()</text><text x="195" y="701">saves a reading</text><text x="195" y="719">2 ms</text>
+<text class="fn" x="322" y="648">answer()</text><text x="322" y="667">replies to a ship</text><text x="322" y="685">3 ms</text>
+<text class="big" x="195" y="766">Three handlers</text>
+</g>
+</svg>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The lock house asks the river gauge</title>
+<style id="scene">
+html,body{margin:0;height:100%;background:#bfd3a6;overflow:hidden}
+svg{display:block;overflow:visible;font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;fill:#14302e}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh;height:100dvh}
+.tall{display:none}
+.wide{font-size:18px}
+.tall{font-size:14px}
+text{font-weight:500}
+.b{font-weight:700}
+.wide .b{font-size:26px}
+.tall .b{font-size:18px}
+.t{font-weight:700}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.tall .code{font-size:13px}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.river{fill:#0d4656}
+.house{fill:#e3edd3;stroke:#14302e;stroke-width:3}
+.app{fill:#fff;stroke:#14302e;stroke-width:2}
+.help{fill:#ff8b2b}
+.row{fill:#fff1df}
+.lit{fill:none;stroke:#14302e;stroke-width:3;opacity:0;animation:lit 12s linear infinite}
+.net{fill:#a5d0d5}
+.ln{fill:none;stroke:currentColor;stroke-width:5}
+.tall .ln{stroke-width:3.5}
+.ink{color:#14302e}
+.bad{color:#ffab97}
+.ok{color:#d8f58c}
+.bad text,.ok text,.hd{fill:currentColor}
+.dash{stroke-dasharray:12 8}
+.d{fill:#fff;stroke:#14302e;stroke-width:3;opacity:0;animation:go 12s linear infinite}
+.board{fill:#fff;stroke:#14302e;stroke-width:3}
+.lvl{fill:#2b8ea3;opacity:.45}
+@keyframes go{
+0%{opacity:0;transform:translate(0,0)}
+1%{opacity:1}
+9%{opacity:1;transform:translate(var(--x,0),var(--y,0))}
+10%,100%{opacity:0;transform:translate(var(--x,0),var(--y,0))}
+}
+@keyframes lit{0%{opacity:0}2%,17%{opacity:1}19%,100%{opacity:0}}
+@media (max-width:900px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.d,.lit{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="a" d="M0 0L-18-11V11Z"/>
+<path id="x" d="M-12-12L12 12M12-12L-12 12"/>
+<pattern id="w" width="72" height="30" patternUnits="userSpaceOnUse"><path d="M0 15q18-9 36 0t36 0" fill="none" stroke="#1b5b6b" stroke-width="2"/></pattern>
+<pattern id="s" width="56" height="40" y="230" patternUnits="userSpaceOnUse" patternTransform="translate(1036)"><path d="M0 0H26V10H0ZM0 20H15V30H0Z" fill="#14302e"/></pattern>
+<pattern id="s2" width="40" height="24" y="632" patternUnits="userSpaceOnUse" patternTransform="translate(136)"><path d="M0 0H22V6H0ZM0 12H12V18H0Z" fill="#14302e"/></pattern>
+</defs></svg>
+
+<svg class="wide" viewBox="0 -34 1280 800" role="img" aria-label="An old lock gate app asks one question. A helper on the same machine tries the remote river gauge three times across a rough network, logs each try, and hands back one answer.">
+<path id="r" class="river" d="M716-1500V0C716 270 686 530 686 800V2300H1030V800C1030 530 1056 270 1056 0V-1500Z"/>
+<use href="#r" style="fill:url(#w)"/>
+<path d="M716-1500V0C716 270 686 530 686 800V2300H1030V800C1030 530 1056 270 1056 0V-1500Z" fill="url(#w)"/>
+<path class="house" d="M28 640V212L350 96L672 212V640Z"/>
+<text class="m" x="350" y="182">Lock house, one machine</text>
+<text class="b net m" x="876" y="250">Rough network</text>
+
+<g class="ink">
+<path class="ln" d="M282 400H430M444 500H296"/>
+<use class="hd" href="#a" x="444" y="400"/>
+<use class="hd" href="#a" transform="translate(282 500)rotate(180)"/>
+<text class="b m" x="361" y="380">level?</text>
+<text class="b m" x="363" y="480">2.41 m</text>
+</g>
+<g class="bad">
+<path class="ln dash" d="M694 375H846"/>
+<use class="ln" href="#x" x="868" y="375"/>
+<text class="b" x="896" y="384">lost</text>
+<path class="ln" d="M694 455H1018M1030 475H710"/>
+<use class="hd" href="#a" x="1034" y="455"/>
+<use class="hd" href="#a" transform="translate(695 475)rotate(180)"/>
+<text class="b m" x="868" y="437">503</text>
+</g>
+<g class="ok">
+<path class="ln" d="M694 545H1018M1030 567H710"/>
+<use class="hd" href="#a" x="1034" y="545"/>
+<use class="hd" href="#a" transform="translate(695 567)rotate(180)"/>
+<text class="b m" x="868" y="527">2.41 m</text>
+</g>
+
+<circle class="d" cx="282" cy="400" r="10" style="--x:162px"/>
+<circle class="d" cx="694" cy="375" r="10" style="--x:160px;animation-delay:1.3s"/>
+<circle class="d" cx="694" cy="455" r="10" style="--x:336px;animation-delay:3.4s"/>
+<circle class="d" cx="1030" cy="475" r="10" style="--x:-336px;animation-delay:4.5s"/>
+<circle class="d" cx="694" cy="545" r="10" style="--x:336px;animation-delay:7.6s"/>
+<circle class="d" cx="1030" cy="567" r="10" style="--x:-336px;animation-delay:8.7s"/>
+<circle class="d" cx="444" cy="500" r="10" style="--x:-162px;animation-delay:10s"/>
+
+<path class="app" d="M48 330H282V550H48Z"/>
+<text class="b" x="64" y="372">Lock gate app</text>
+<text x="64" y="400">untouched since 2009</text>
+<text class="code" x="64" y="456">h = ask("gauge")</text>
+<text class="code" x="64" y="484">if h &gt; 2.4:</text>
+<text class="code" x="64" y="512">  shut_gate()</text>
+
+<path class="help" d="M444 240H694V604H444Z"/>
+<text class="b" x="458" y="284">Helper</text>
+<text x="458" y="314">retries, times and logs</text>
+<path class="row" d="M456 349H682V401H456ZM456 439H682V491H456ZM456 529H682V581H456Z"/>
+<path class="lit" d="M456 349H682V401H456Z" style="animation-delay:1.3s"/>
+<path class="lit" d="M456 439H682V491H456Z" style="animation-delay:3.4s"/>
+<path class="lit" d="M456 529H682V581H456Z" style="animation-delay:7.6s"/>
+<text class="t" x="468" y="381">Try 1</text><text class="e" x="670" y="381">no answer</text>
+<text class="m" x="569" y="426">wait 1 s</text>
+<text class="t" x="468" y="471">Try 2</text><text class="e" x="670" y="471">too busy</text>
+<text class="m" x="569" y="516">wait 2 s</text>
+<text class="t" x="468" y="561">Try 3</text><text class="e" x="670" y="561">ok in 84 ms</text>
+
+<path class="board" d="M1036 230H1092V640H1036Z"/>
+<path d="M1036 230H1092V640H1036Z" fill="url(#s)"/>
+<path class="lvl" d="M1036 400H1092V640H1036Z"/>
+<path d="M1036 400H1200" stroke="#14302e" stroke-width="3"/>
+<text class="b" x="1108" y="256">River gauge</text>
+<text x="1108" y="286">40 km upstream</text>
+<text x="1108" y="312">shared by 14 locks</text>
+<text class="b" x="1108" y="388">2.41 m</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="An old lock gate app asks one question. Its helper on the same machine tries the river gauge three times and hands back one answer.">
+<path class="river" d="M-1500 430H0C130 430 260 414 390 414H1900V626H390C260 626 130 642 0 642H-1500Z"/>
+<path fill="url(#w)" d="M-1500 430H0C130 430 260 414 390 414H1900V626H390C260 626 130 642 0 642H-1500Z"/>
+<path class="house" d="M12 406V72L195 14L378 72V406Z"/>
+<text class="m" x="195" y="62">Lock house, one machine</text>
+<text class="net" x="14" y="612">Rough network</text>
+
+<g class="ink">
+<path class="ln" d="M130 208V272M260 284V222"/>
+<use class="hd" href="#a" transform="translate(130 284)rotate(90)scale(.75)"/>
+<use class="hd" href="#a" transform="translate(260 209)rotate(-90)scale(.75)"/>
+<text class="b e" x="114" y="252">level?</text>
+<text class="b" x="276" y="252">2.41 m</text>
+</g>
+<g class="bad">
+<path class="ln dash" d="M82 418V500"/>
+<use class="ln" href="#x" transform="translate(82 518)scale(.8)"/>
+<text class="b m" x="82" y="554">lost</text>
+<path class="ln" d="M185 418V618M205 630V430"/>
+<use class="hd" href="#a" transform="translate(185 631)rotate(90)scale(.75)"/>
+<use class="hd" href="#a" transform="translate(205 419)rotate(-90)scale(.75)"/>
+<text class="b e" x="171" y="530">503</text>
+</g>
+<g class="ok">
+<path class="ln" d="M298 418V618M318 630V430"/>
+<use class="hd" href="#a" transform="translate(298 631)rotate(90)scale(.75)"/>
+<use class="hd" href="#a" transform="translate(318 419)rotate(-90)scale(.75)"/>
+<text class="b e" x="285" y="530">2.41 m</text>
+</g>
+
+<circle class="d" cx="130" cy="206" r="7" style="--y:78px"/>
+<circle class="d" cx="82" cy="418" r="7" style="--y:88px;animation-delay:1.3s"/>
+<circle class="d" cx="185" cy="418" r="7" style="--y:212px;animation-delay:3.4s"/>
+<circle class="d" cx="205" cy="630" r="7" style="--y:-212px;animation-delay:4.5s"/>
+<circle class="d" cx="298" cy="418" r="7" style="--y:212px;animation-delay:7.6s"/>
+<circle class="d" cx="318" cy="630" r="7" style="--y:-212px;animation-delay:8.7s"/>
+<circle class="d" cx="260" cy="284" r="7" style="--y:-78px;animation-delay:10s"/>
+
+<path class="app" d="M36 84H354V208H36Z"/>
+<text class="b" x="50" y="110">Lock gate app</text>
+<text x="50" y="131">untouched since 2009</text>
+<text class="code" x="50" y="158">h = ask("gauge")</text>
+<text class="code" x="50" y="176">if h &gt; 2.4:</text>
+<text class="code" x="50" y="194">  shut_gate()</text>
+
+<path class="help" d="M22 284H368V418H22Z"/>
+<text class="b" x="34" y="312">Helper</text>
+<text class="e" x="356" y="311">retries, times and logs</text>
+<path class="row" d="M32 326H132V380H32ZM145 326H245V380H145ZM258 326H358V380H258Z"/>
+<path class="lit" d="M32 326H132V380H32Z" style="animation-delay:1.3s"/>
+<path class="lit" d="M145 326H245V380H145Z" style="animation-delay:3.4s"/>
+<path class="lit" d="M258 326H358V380H258Z" style="animation-delay:7.6s"/>
+<g class="m">
+<text class="t" x="82" y="348">Try 1</text><text x="82" y="368">no answer</text>
+<text class="t" x="195" y="348">Try 2</text><text x="195" y="368">too busy</text>
+<text class="t" x="308" y="348">Try 3</text><text x="308" y="368">ok in 84 ms</text>
+<text x="138" y="402">wait 1 s</text><text x="252" y="402">wait 2 s</text>
+</g>
+
+<path class="board" d="M136 632H366V772H136Z"/>
+<path d="M136 632H176V772H136Z" fill="url(#s2)"/>
+<path class="lvl" d="M136 694H176V772H136Z"/>
+<path d="M136 694H352" stroke="#14302e" stroke-width="2"/>
+<text class="b" x="190" y="660">River gauge</text>
+<text class="t" x="190" y="684">2.41 m</text>
+<text x="190" y="720">40 km upstream</text>
+<text x="190" y="742">shared by 14 locks</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Odette's care board</title>
+<style id="core">
+.bento-grid {
+  --bento-cols: 5;          /* columns in the shared grid */
+  --bento-row: 200px;       /* height of one row */
+  --bento-gap: 16px;        /* one gap, used everywhere */
+  --bento-radius: 28px;     /* card corners */
+  --bento-pad: 22px;        /* space inside a card */
+  --bento-text: 28px;       /* size of a card's main line */
+  --bento-card: #fbf5e6;    /* card colour, can be set per card */
+  --bento-ink: #22382a;     /* text colour, can be set per card */
+  display: grid;
+  grid-template-columns: repeat(var(--bento-cols), minmax(0, 1fr));
+  grid-auto-rows: var(--bento-row);
+  grid-auto-flow: dense;
+  gap: var(--bento-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif;
+}
+.bento-grid__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--bento-pad);
+  overflow: hidden;
+  border-radius: var(--bento-radius);
+  background: var(--bento-card);
+  color: var(--bento-ink);
+}
+.bento-grid__card--wide { grid-column: span 2; }
+.bento-grid__card--tall { grid-row: span 2; }
+.bento-grid__card--big  { grid-area: span 2 / span 2; }
+
+.bento-grid__label,
+.bento-grid__value { position: relative; z-index: 1; margin: 0; font-weight: 500; }
+.bento-grid__label { font-size: 15px; line-height: 1.25; }
+.bento-grid__value { font-size: var(--bento-text); line-height: 1.12; letter-spacing: -.01em; }
+.bento-grid__card--big .bento-grid__value { font-size: calc(var(--bento-text) * 2); line-height: 1; }
+
+/* the drawing takes whatever height the text leaves */
+.bento-grid__art { flex: 1; width: 100%; min-height: 0; margin-top: 12px; overflow: visible; }
+.bento-grid__art--bleed {
+  width: calc(100% + 2 * var(--bento-pad));
+  margin: 0 calc(-1 * var(--bento-pad)) calc(-1 * var(--bento-pad));
+}
+
+@media (max-width: 1000px) {
+  .bento-grid {
+    --bento-cols: 2;
+    --bento-row: clamp(150px, 40vw, 230px);
+    --bento-gap: 12px;
+    --bento-radius: 22px;
+    --bento-pad: 16px;
+    --bento-text: 24px;
+  }
+  /* takes the one spare cell, so two columns still end flush */
+  .bento-grid__card--closer { grid-row: span 2; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #cbd5bf; }
+.board {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: minmax(0, 1440px);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 56px 64px;
+  overflow: hidden;
+}
+.board .bento-grid { position: relative; isolation: isolate; --line: #94a585; }
+
+/* grid lines: centred in every gap, running off the page */
+.board .bento-grid::before,
+.board .bento-grid::after { content: ""; position: absolute; z-index: -1; }
+.board .bento-grid::before {
+  inset: -100vh calc(var(--bento-gap) / -2);
+  background:
+    linear-gradient(var(--line), var(--line)) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / calc(100% / var(--bento-cols)) 100%;
+}
+.board .bento-grid::after {
+  inset: calc(var(--bento-gap) / -2) -100vw;
+  background:
+    linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% calc(var(--bento-row) + var(--bento-gap));
+}
+@media (min-width: 1001px) {
+  .board .bento-grid { --bento-row: clamp(190px, calc((100vh - 146px) / 3), 300px); }
+}
+@media (max-width: 1000px) {
+  .board { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+<main class="board" aria-label="Care board for Odette, a rubber plant">
+<!-- use:start -->
+<ul class="bento-grid" role="list">
+  <li class="bento-grid__card bento-grid__card--big" style="--bento-card:#2f4a38;--bento-ink:#fbf5e6">
+    <h2 class="bento-grid__label">Rubber plant</h2>
+    <p class="bento-grid__value">Odette</p>
+    <svg class="bento-grid__art bento-grid__art--bleed" viewBox="0 0 450 330" preserveAspectRatio="xMaxYMax" aria-hidden="true">
+      <defs>
+        <g id="bento-grid-leaf">
+          <path fill="currentColor" d="M0 0C-34-22-34-70 0-104 34-70 34-22 0 0Z"/>
+          <path opacity=".17" d="M0 0C34-22 34-70 0-104Z"/>
+        </g>
+      </defs>
+      <path fill="#263e2e" d="M-900 296H1400v300H-900z"/>
+      <g color="#56805c">
+        <use href="#bento-grid-leaf" transform="translate(284 122) rotate(32) scale(1.15)"/>
+        <use href="#bento-grid-leaf" transform="translate(284 132) rotate(-30) scale(1.1)"/>
+      </g>
+      <path fill="none" stroke="#a9b98a" stroke-width="7" d="M280 235C276 150 292 80 284 10"/>
+      <g color="#7fa372">
+        <use href="#bento-grid-leaf" transform="translate(281 162) rotate(-100) scale(1.1)"/>
+        <use href="#bento-grid-leaf" transform="translate(283 147) rotate(102) scale(1.15)"/>
+        <use href="#bento-grid-leaf" transform="translate(285 32) rotate(48)"/>
+      </g>
+      <g color="#a3c08b">
+        <use href="#bento-grid-leaf" transform="translate(287 102) rotate(-72) scale(1.25)"/>
+        <use href="#bento-grid-leaf" transform="translate(288 86) rotate(76) scale(1.2)"/>
+        <use href="#bento-grid-leaf" transform="translate(286 42) rotate(-40) scale(.95)"/>
+      </g>
+      <use href="#bento-grid-leaf" color="#e08258" transform="translate(284 16) rotate(5) scale(.36 .92)"/>
+      <path fill="#b44d2d" d="M216 230h128l-14 84H230z"/>
+      <rect x="207" y="212" width="146" height="27" rx="5" fill="#cf6a45"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card bento-grid__card--tall" style="--bento-card:#b44d2d;--bento-ink:#fff6e6">
+    <h2 class="bento-grid__label">Water</h2>
+    <p class="bento-grid__value">Thursday</p>
+    <svg class="bento-grid__art" viewBox="0 0 120 210" preserveAspectRatio="xMidYMax" aria-hidden="true">
+      <path id="bento-grid-drop" fill="#fbe3c8" d="M60 50C60 50 8 118 8 154a52 52 0 0 0 104 0C112 118 60 50 60 50Z"/>
+      <use href="#bento-grid-drop" transform="translate(43 -12) scale(.28)"/>
+      <path fill="none" stroke="#b44d2d" stroke-width="6" stroke-linecap="round" d="M26 156a34 34 0 0 0 26 32"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card bento-grid__card--wide" style="--bento-card:#efb98d">
+    <h2 class="bento-grid__label">Light</h2>
+    <p class="bento-grid__value">Bright, indirect</p>
+    <svg class="bento-grid__art bento-grid__art--bleed" viewBox="0 0 400 120" preserveAspectRatio="xMaxYMax" fill="#fff8e4" aria-hidden="true">
+      <g opacity=".9" fill-opacity=".26">
+        <circle cx="320" cy="30" r="158"/><circle cx="320" cy="30" r="120"/><circle cx="320" cy="30" r="84"/>
+      </g>
+      <circle cx="320" cy="30" r="50"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card">
+    <h2 class="bento-grid__label">Pot</h2>
+    <p class="bento-grid__value">19 cm</p>
+    <svg class="bento-grid__art" viewBox="0 0 120 84" preserveAspectRatio="xMaxYMax" aria-hidden="true">
+      <path fill="none" stroke="#22382a" stroke-width="1.5" d="M38 6H118M38 1v10M118 1v10"/>
+      <path fill="#b44d2d" d="M44 32h68l-8 52H52z"/>
+      <rect x="38" y="18" width="80" height="18" rx="3" fill="#cf6a45"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card bento-grid__card--tall" style="--bento-card:#9fb38d">
+    <h2 class="bento-grid__label">Height</h2>
+    <p class="bento-grid__value">84 cm</p>
+    <svg class="bento-grid__art bento-grid__art--bleed" viewBox="0 0 120 260" preserveAspectRatio="xMidYMax" color="#2f4a38" aria-hidden="true">
+      <path stroke="#22382a" stroke-width="14" stroke-dasharray="1.5 10.5" d="M112 21V270"/>
+      <path stroke="#a8431f" stroke-width="2.5" d="M50 21.5H119"/>
+      <path fill="none" stroke="currentColor" stroke-width="3" d="M50 270C46 180 56 110 50 48"/>
+      <use href="#bento-grid-leaf" transform="translate(50 53) scale(.3)"/>
+      <use href="#bento-grid-leaf" transform="translate(51 82) rotate(50) scale(.42)"/>
+      <use href="#bento-grid-leaf" transform="translate(52 97) rotate(-50) scale(.46)"/>
+      <use href="#bento-grid-leaf" transform="translate(52 137) rotate(58) scale(.5)"/>
+      <use href="#bento-grid-leaf" transform="translate(51 152) rotate(-58) scale(.52)"/>
+      <use href="#bento-grid-leaf" transform="translate(50 197) rotate(62) scale(.55)"/>
+      <use href="#bento-grid-leaf" transform="translate(49 212) rotate(-62) scale(.55)"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card bento-grid__card--wide">
+    <h2 class="bento-grid__label">Feed</h2>
+    <p class="bento-grid__value">March to September</p>
+    <svg class="bento-grid__art" viewBox="0 0 264 60" preserveAspectRatio="xMidYMax" stroke-width="13" stroke-linecap="round" aria-hidden="true">
+      <path stroke="#d5d8bd" d="M11 53h.01M33 53h.01M209 53h.01M231 53h.01M253 53h.01"/>
+      <path stroke="#5d7f56" d="M55 53V38M77 53V27M99 53V15M121 53V8M143 53V8M165 53V19M187 53V35"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card" style="--bento-card:#2f4a38;--bento-ink:#fbf5e6">
+    <h2 class="bento-grid__label">Humidity</h2>
+    <p class="bento-grid__value">55%</p>
+    <svg class="bento-grid__art bento-grid__art--bleed" viewBox="0 0 120 70" preserveAspectRatio="xMidYMax" fill="none" stroke="#a3c08b" stroke-width="5" aria-hidden="true">
+      <path id="bento-grid-wave" d="M-60 16q15-16 30 0t30 0 30 0 30 0 30 0 30 0 30 0"/>
+      <use href="#bento-grid-wave" y="18" opacity=".7"/>
+      <use href="#bento-grid-wave" y="36" opacity=".4"/>
+    </svg>
+  </li>
+
+  <li class="bento-grid__card bento-grid__card--closer" style="--bento-card:#b44d2d;--bento-ink:#fff6e6">
+    <h2 class="bento-grid__label">Every Sunday</h2>
+    <p class="bento-grid__value">¼ turn</p>
+    <svg class="bento-grid__art" viewBox="0 0 100 100" preserveAspectRatio="xMaxYMax" fill="#fbe3c8" aria-hidden="true">
+      <circle cx="50" cy="50" r="50" opacity=".24"/>
+      <path d="M50 50V0a50 50 0 0 1 50 50z"/>
+    </svg>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+</body>
+</html>

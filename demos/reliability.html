@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One night at Skerrow harbour light</title>
+<style id="scene">
+:root{--night:#0f2b33;--sea:#164a50;--idle:#2f6b6e;--lamp:#ffd35c;--foam:#fbf3dc;--hurt:#ff7f5f;--wool:#b8cfc4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+main{height:100vh;height:100dvh;overflow:hidden;background:var(--night)}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova","Avenir Next","Trebuchet MS",sans-serif;fill:var(--foam);font-size:20px}
+.phone{display:none}
+.phone text{font-size:14px}
+.sea{fill:var(--sea)}
+.beam,.on rect{fill:var(--lamp)}
+.idle rect{fill:var(--idle)}
+.gone rect{fill:var(--night);stroke:var(--hurt);stroke-width:2.5;stroke-dasharray:7 6}
+.gone .new{stroke:var(--foam)}
+.x{stroke:var(--hurt);stroke-width:7;stroke-linecap:round;fill:none}
+.a{stroke:var(--foam);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.hand{stroke:var(--lamp);stroke-width:14;fill:none}
+.route{stroke:var(--night);stroke-width:2;fill:none}
+.dot{fill:var(--night);stroke:var(--foam);stroke-width:3}
+.tick{stroke:var(--foam);stroke-width:2;opacity:.6}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+text.d{fill:var(--night)}
+.wide .name{font-size:22px}
+.wide .case{font-size:27px}
+.wide .big{font-size:88px;font-weight:600;letter-spacing:-1px}
+.wide .sub{font-size:26px}
+.phone .name{font-weight:600}
+.phone .case{font-size:18px}
+.phone .big{font-size:37px;font-weight:600}
+.phone .sub{font-size:15px}
+.wood{fill:#d99a63}
+.wool{fill:var(--wool)}
+.cream{fill:var(--foam)}
+.face{fill:#eeb692}
+.wide{--w:1020px;--s:90px;--x:340px}
+.phone{--w:350px;--s:98px;--x:117px}
+.go{transform:translate(var(--x),0)}
+.hop{transform:translate(0,var(--s))}
+@media (max-aspect-ratio:1/1){
+ .wide{display:none}
+ .phone{display:block}
+ main{height:auto;min-height:100vh}
+ .phone{height:100vh;height:100dvh;min-height:min(740px,200vw)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .go{animation:go 18s linear infinite,show 18s linear infinite}
+ .hop{animation:hop 18s linear infinite}
+ .bob{animation:bob 3s ease-in-out infinite alternate}
+}
+@keyframes go{from{transform:translate(0,0)}to{transform:translate(var(--w),0)}}
+@keyframes show{0%,100%{opacity:0}2%,98%{opacity:1}}
+@keyframes hop{
+ 0%,24.7%{transform:translate(0,0)}
+ 25.3%,53.8%{transform:translate(0,var(--s))}
+ 54.4%,83%{transform:translate(0,calc(var(--s)*2))}
+ 83.6%,100%{transform:translate(0,var(--s))}
+}
+@keyframes bob{from{transform:translate(0,0)}to{transform:translate(0,3px)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+ <g id="house">
+  <path fill="#2b4a4c" d="M14 364 38 344 62 340 80 330H152L176 344 204 364z"/>
+  <path class="cream" d="M84 346 94 184H138L148 346z"/>
+  <path fill="#d9573b" d="M92 218H140L142.200 254H89.800zM87.500 290H144.500L146.700 326H85.300z"/>
+  <path class="cream" d="M84 174H148V184H84zM93 135Q116 100 139 135z"/>
+  <path class="beam" d="M100 135H132V174H100z"/>
+  <path d="M116 118V100" stroke="#fbf3dc" stroke-width="4"/>
+ </g>
+ <g id="ship" class="bob"><path class="cream" d="M-32 6-40-15H38L28 6zM-24-31H4V-18H-24zM10-40H13V-15H10z"/><path fill="#d9573b" d="M-16-44H-6V-31H-16z"/></g>
+ <path id="x" class="x" d="M-11-11 11 11M11-11-11 11"/>
+ <path id="a" class="a" d="M-18 0H18M8-10 18 0 8 10"/>
+</defs></svg>
+<main>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A harbour light stays lit from 18:00 to 06:00. Beneath it three computers fail or are swapped one after another, and each time another takes over while the keeper sleeps.">
+ <path class="beam" d="M130 146 3280-145V510L130 164z"/>
+ <use href="#house"/>
+ <text class="case" x="40" y="56">Skerrow harbour light, run by three computers</text>
+ <text class="big d e" x="1240" y="160">Lit all night</text>
+ <text class="sub d e" x="1240" y="234">18:00 to 06:00, no gap</text>
+ <g transform="translate(220 356)"><g class="go"><use href="#ship"/></g></g>
+ <rect class="sea" x="-2000" y="360" width="6000" height="3000"/>
+ <g class="m"><text x="220" y="394">18:00</text><text x="475" y="394">21:00</text><text x="730" y="394">00:00</text><text x="985" y="394">03:00</text><text x="1240" y="394" class="e">06:00</text></g>
+ <path class="tick" d="M221 402v9M475 402v9M730 402v9M985 402v9M1239 402v9"/>
+
+ <text class="name" x="40" y="450">Computer A</text>
+ <text class="name" x="40" y="540">Computer B</text>
+ <text class="name" x="40" y="630">Computer C</text>
+ <text class="name" x="40" y="740">Keeper</text>
+
+ <g class="idle"><rect x="602" y="418" width="638" height="48"/><rect x="220" y="508" width="255" height="48"/><rect x="942" y="508" width="128" height="48"/><rect x="220" y="598" width="552" height="48"/></g>
+ <g class="gone"><rect x="477" y="420" width="123" height="44"/><rect class="new" x="774" y="510" width="166" height="44"/><rect x="1072" y="600" width="166" height="44"/></g>
+ <g class="on"><rect x="220" y="418" width="255" height="48"/><rect x="475" y="508" width="297" height="48"/><rect x="772" y="598" width="298" height="48"/><rect x="1070" y="508" width="170" height="48"/></g>
+ <path class="hand" d="M475 418V556M772 508V646M1070 646V508"/>
+ <path class="route" d="M220 458H475V548H772V638H1070V548H1240"/>
+ <use href="#x" x="541" y="442"/><use href="#a" x="857" y="532"/><use href="#x" x="1158" y="622"/>
+
+ <g class="m">
+  <text class="d" x="346" y="443">works the lamp</text><text class="d" x="623" y="533">takes over</text><text class="d" x="921" y="623">takes over</text><text class="d" x="1158" y="533">takes over</text>
+  <text x="921" y="449">standing by</text><text x="346" y="539">standing by</text><text x="496" y="629">standing by</text>
+ </g>
+ <text x="498" y="492">crashed, restarted itself</text>
+ <text x="796" y="582">swapped for a new machine</text>
+ <text class="e" x="1240" y="673">network cable cut</text>
+
+ <g transform="translate(220 458)"><g class="go"><g class="hop"><circle class="dot" r="7"/></g></g></g>
+
+ <path class="wood" d="M212 698h8v62h-8zM1240 716h8v44h-8zM220 748h1020v6H220z"/>
+ <rect class="cream" x="224" y="726" width="58" height="22" rx="9"/>
+ <circle class="face" cx="256" cy="722" r="13"/>
+ <path class="wool" d="M272 748V728Q272 710 292 710H1222Q1240 710 1240 728V748z"/>
+ <text x="276" y="700">z z z</text>
+ <text class="d m" x="756" y="736">asleep all night, never called</text>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="A harbour light stays lit from 18:00 to 06:00 while the three computers beneath it fail or are swapped, each covering for the other, and the keeper sleeps.">
+ <path class="beam" d="M60 128 1390-85V506L60 140z"/>
+ <use href="#house" transform="translate(-30 20) scale(.7)"/>
+ <text class="case" x="20" y="33">Skerrow harbour light,</text>
+ <text class="case" x="20" y="60">run by three computers</text>
+ <text class="big d e" x="372" y="141">Lit all night</text>
+ <text class="sub d e" x="372" y="178">18:00 to 06:00, no gap</text>
+ <g transform="translate(20 269)"><g class="go"><use href="#ship" transform="scale(.7)"/></g></g>
+ <rect class="sea" x="-2000" y="272" width="6000" height="3000"/>
+ <g class="m"><text x="20" y="297" style="text-anchor:start">18:00</text><text x="107" y="297">21:00</text><text x="195" y="297">00:00</text><text x="282" y="297">03:00</text><text x="370" y="297" class="e">06:00</text></g>
+
+ <text class="name" x="20" y="331">Computer A</text>
+ <text class="name" x="20" y="429">Computer B</text>
+ <text class="name" x="20" y="527">Computer C</text>
+ <text class="name" x="20" y="660">Keeper</text>
+
+ <g class="idle"><rect x="151" y="340" width="219" height="46"/><rect x="20" y="438" width="87" height="46"/><rect x="268" y="438" width="44" height="46"/><rect x="20" y="536" width="190" height="46"/></g>
+ <g class="gone"><rect x="109" y="342" width="41" height="42"/><rect class="new" x="211" y="440" width="56" height="42"/><rect x="313" y="538" width="56" height="42"/></g>
+ <g class="on"><rect x="20" y="340" width="87" height="46"/><rect x="107" y="438" width="103" height="46"/><rect x="210" y="536" width="102" height="46"/><rect x="312" y="438" width="58" height="46"/></g>
+ <path class="hand" style="stroke-width:10" d="M107 340V484M210 438V582M312 582V438"/>
+ <path class="route" d="M20 378H107V476H210V574H312V476H370"/>
+ <use href="#x" transform="translate(131 363) scale(.75)"/><use href="#a" transform="translate(240 461) scale(.8)"/><use href="#x" transform="translate(343 559) scale(.75)"/>
+
+ <g class="m">
+  <text class="d" x="62" y="361">in charge</text><text class="d" x="158" y="459">takes over</text><text class="d" x="261" y="557">takes over</text>
+  <text x="260" y="368">standing by</text><text x="61" y="466">standing by</text><text x="113" y="564">standing by</text>
+ </g>
+ <text x="118" y="331">crashed, restarted itself</text>
+ <text class="e" x="370" y="429">swapped for a new machine</text>
+ <text class="e" x="370" y="604">network cable cut</text>
+
+ <g transform="translate(20 378)"><g class="go"><g class="hop"><circle class="dot" r="6"/></g></g></g>
+
+ <path class="wood" d="M16 674h6v58h-6zM368 690h6v42h-6zM22 720h346v6H22z"/>
+ <rect class="cream" x="25" y="700" width="46" height="20" rx="8"/>
+ <circle class="face" cx="49" cy="696" r="11"/>
+ <path class="wool" d="M62 720V702Q62 686 78 686H354Q368 686 368 702V720z"/>
+ <text x="76" y="676">z z z</text>
+ <text class="d m" x="215" y="708">asleep all night, never called</text>
+</svg>
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shelf that lost a book</title>
+<style id="scene">
+:root{--ink:#113443;--wall:#d3e2e6;--mute:#7fa2af;--hot:#e0371a;--lit:#ffd65c}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;align-content:center;justify-content:center;grid-template-columns:minmax(0,1168px);padding:32px 56px;background:var(--wall);color:var(--ink);font:20px/28px "Gill Sans","Gill Sans MT","Gill Sans Nova",Seravek,Calibri,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%}
+h1{font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-.01em;max-width:18em;text-wrap:balance;margin-bottom:30px}
+h1 em{font-style:normal;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px}
+main{display:grid;grid-template-columns:544px minmax(0,1fr);gap:0 72px}
+section{display:flex;flex-direction:column}
+h2{font-size:20px;line-height:28px;font-weight:400;margin-bottom:12px}
+h2 b{color:#b32407;font-weight:600}
+
+.case{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px;background:#24586b;--r:0}
+.case svg{height:52px;background:#0f2f3d;color:#8db3bf;stroke:currentColor;stroke-width:7;--c:0}
+.case svg:nth-child(3n+1){color:#b7d0d4}
+.case svg:nth-child(5n){color:#6795a5}
+.case svg:nth-child(6n+2){--c:1}
+.case svg:nth-child(6n+3){--c:2}
+.case svg:nth-child(6n+4){--c:3}
+.case svg:nth-child(6n+5){--c:4}
+.case svg:nth-child(6n){--c:5}
+.case svg:nth-child(n+7){--r:6}
+.case svg:nth-child(n+13){--r:12}
+.case svg:nth-child(n+19){--r:18}
+.case svg:nth-child(n+25){--r:24}
+.case svg:nth-child(n+31){--r:30}
+.case svg:nth-child(n+37){--r:36}
+.case svg:nth-child(n+43){--r:42}
+.case use{transform-origin:0 100%;animation:fill 16s ease-in-out infinite;animation-delay:calc((var(--r) + var(--c))*.33s - 16s)}
+.case svg.bad{background:var(--lit);color:#7e8a63}
+.case .bad use{animation:none}
+.case::after{content:"";position:absolute;left:calc(100% - 12px);top:106px;width:84px;height:4px;background:var(--hot)}
+
+.steps{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.io{display:grid;grid-template-columns:43% 16.26% 1fr;line-height:26px;font-size:18px}
+.io b{font-weight:600}
+.io i{font-size:16px;text-align:center;font-style:italic}
+.steps path{fill:none}
+.bk{stroke:var(--mute);stroke-width:24}
+.tw{stroke:var(--hot);stroke-width:24}
+.pl{stroke:var(--ink);stroke-width:4}
+.gh{fill:none;stroke:var(--hot);stroke-width:3;stroke-dasharray:6 5}
+.go{fill:var(--hot);opacity:0;animation:gone 7s ease-in-out infinite}
+.s2 .go{animation-delay:-4.7s}
+.last .go{animation-delay:-2.4s}
+.fl{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 12;animation:flow 1.8s linear infinite}
+.hd{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.last{background:var(--lit);padding:14px 20px 16px}
+.last .tw{stroke-width:64}
+.last .pl{stroke-width:6}
+.bd{stroke:var(--lit);stroke-width:4}
+.why{font-size:29px;line-height:34px;font-weight:600;margin-top:10px}
+
+@keyframes fill{0%{transform:scaleY(0)}5%,96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes gone{0%,22%{opacity:0}40%{opacity:.75}72%,100%{opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-12.1}}
+
+@media(max-width:1159px){
+body{grid-template-columns:minmax(0,620px);padding:28px 24px;font-size:17px}
+main{grid-template-columns:minmax(0,1fr);gap:26px}
+h1{font-size:clamp(31px,7vw,48px);margin-bottom:20px}
+h1 em{text-decoration-thickness:3px;text-underline-offset:5px}
+h2{font-size:17px;line-height:23px;margin-bottom:10px;padding-right:22px}
+.case{gap:5px;padding:8px}
+.case svg{height:clamp(28px,8vw,54px)}
+.case::after{left:calc(100% - 8px);top:calc(13px + 1.5*clamp(28px,8vw,54px));width:19px;height:calc(100% - 1.5*clamp(28px,8vw,54px) + 27px);background:none;border:solid var(--hot);border-width:3px 3px 3px 0}
+.steps{gap:18px}
+.io{font-size:15px;line-height:24px}
+.io i{font-size:14px}
+.last{padding:12px 14px 14px}
+.why{font-size:clamp(21px,4.6vw,28px);line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="a" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-30M17 48v-18M26 48v-38M35 48v-24M44 48v-33"/></symbol>
+<symbol id="b" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-14M17 48v-36M26 48v-27"/></symbol>
+<symbol id="c" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-26M17 48v-40M26 48v-16M35 48v-33M44 48v-21M53 48v-37M62 48v-30"/></symbol>
+<symbol id="d" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-34"/></symbol>
+<symbol id="e" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-35M17 48v-22M26 48v-41M35 48v-28M44 48v-15M53 48v-31"/></symbol>
+<symbol id="f" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-20M17 48v-31M26 48v-39M35 48v-25"/></symbol>
+<symbol id="g" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-29M17 48v-17M26 48v-36M35 48v-23M44 48v-41M53 48v-32M62 48v-20M71 48v-26"/></symbol>
+<symbol id="h" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-24M17 48v-38"/></symbol>
+<symbol id="k" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M8 48v-39M17 48v-19M26 48v-28M35 48v-34M44 48v-13"/></symbol>
+<symbol id="z" viewBox="0 0 80 48" preserveAspectRatio="xMinYMax"><path d="M17 48v-21M26 48v-39M44 48v-15M53 48v-35M62 48v-25"/><path stroke="#e0371a" d="M8 48v-30M35 48v-30"/></symbol>
+<g id="ar"><path class="fl" fill="none" d="M234 46H290"/><path class="hd" fill="none" d="M288 37l10 9-10 9"/></g>
+</svg>
+
+<header>
+<p>The rule</p>
+<h1>For <em>any</em> shelf of books, tidying never loses a book.</h1>
+</header>
+
+<main>
+<section>
+<h2>48 shelves filled at random. <b>One breaks the rule.</b></h2>
+<div class="case" role="img" aria-label="A bookcase of 48 randomly filled shelves, one of them lit up because it lost a book">
+<svg><use href="#c"/></svg><svg><use href="#b"/></svg><svg><use href="#g"/></svg><svg><use href="#a"/></svg><svg><use href="#e"/></svg><svg><use href="#f"/></svg>
+<svg><use href="#k"/></svg><svg><use href="#h"/></svg><svg><use href="#c"/></svg><svg><use href="#e"/></svg><svg><use href="#d"/></svg><svg class="bad"><use href="#z"/></svg>
+<svg><use href="#g"/></svg><svg><use href="#a"/></svg><svg></svg><svg><use href="#f"/></svg><svg><use href="#k"/></svg><svg><use href="#c"/></svg>
+<svg><use href="#b"/></svg><svg><use href="#e"/></svg><svg><use href="#g"/></svg><svg><use href="#h"/></svg><svg><use href="#a"/></svg><svg><use href="#k"/></svg>
+<svg><use href="#f"/></svg><svg><use href="#c"/></svg><svg><use href="#k"/></svg><svg><use href="#d"/></svg><svg><use href="#g"/></svg><svg><use href="#b"/></svg>
+<svg><use href="#e"/></svg><svg><use href="#a"/></svg><svg><use href="#f"/></svg><svg><use href="#c"/></svg><svg><use href="#h"/></svg><svg><use href="#g"/></svg>
+<svg><use href="#k"/></svg><svg><use href="#g"/></svg><svg><use href="#b"/></svg><svg><use href="#e"/></svg><svg><use href="#a"/></svg><svg><use href="#c"/></svg>
+<svg><use href="#a"/></svg><svg><use href="#f"/></svg><svg><use href="#e"/></svg><svg></svg><svg><use href="#c"/></svg><svg><use href="#k"/></svg>
+</div>
+</section>
+
+<section>
+<h2>That one, cut down until only the cause is left</h2>
+<div class="steps">
+<div>
+<p class="io"><span><b>Found:</b> 7 in</span><i>tidy</i><span>6 out</span></p>
+<svg viewBox="0 0 540 84" aria-hidden="true">
+<path class="bk" d="M50 78v-40M78 78v-73M134 78v-28M162 78v-66M190 78v-47M342 78v-28M370 78v-40M398 78v-47M482 78v-66M510 78v-73"/>
+<path class="tw" d="M22 78v-56M106 78v-56M426 78v-56"/>
+<rect class="go" x="443" y="23" width="22" height="54"/><rect class="gh" x="443.500" y="23.500" width="21" height="53"/>
+<path class="pl" d="M0 80H212M320 80H532"/><use href="#ar"/>
+</svg>
+</div>
+<div class="s2">
+<p class="io"><span><b>Smaller:</b> 4 in</span><i>tidy</i><span>3 out</span></p>
+<svg viewBox="0 0 540 84" aria-hidden="true">
+<path class="bk" d="M50 78v-40M78 78v-73M342 78v-40M426 78v-73"/>
+<path class="tw" d="M22 78v-56M106 78v-56M370 78v-56"/>
+<rect class="go" x="387" y="23" width="22" height="54"/><rect class="gh" x="387.500" y="23.500" width="21" height="53"/>
+<path class="pl" d="M0 80H212M320 80H532"/><use href="#ar"/>
+</svg>
+</div>
+<div class="last">
+<p class="io"><span><b>Simplest:</b> 2 in</span><i>tidy</i><span>1 out</span></p>
+<svg viewBox="0 0 540 132" aria-hidden="true">
+<path class="tw" d="M70 126V10M142 126V10M390 126V10"/>
+<path class="bd" d="M38 28h64M38 36h64M38 108h64M110 28h64M110 36h64M110 108h64M358 28h64M358 36h64M358 108h64"/>
+<rect class="go" x="432" y="12" width="60" height="113"/><rect class="gh" x="432" y="12" width="60" height="112"/>
+<path class="pl" d="M0 128H212M320 128H532"/><use href="#ar" y="24"/>
+</svg>
+<p class="why">Two of the same height: one vanishes.</p>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

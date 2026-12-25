@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seal count at Tarrow Bank</title>
+<style id="scene">
+:root{--u:min(100vw/1280,100vh/800);--ink:#16333b;--hot:#ff7350;--red:#d0301a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#dce8e4;display:grid;place-items:center;overflow:hidden;font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif}
+.stage{width:calc(1280*var(--u));height:calc(800*var(--u));overflow:hidden}
+svg{display:block;width:calc(1280*var(--u));height:calc(800*var(--u))}
+text{fill:var(--ink);font-weight:600}
+.m{display:none}
+.lane{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:.1 11}
+.go{font-size:23px;text-anchor:middle}
+
+/* the desk */
+.desk{x:70px;y:26px;width:492px;height:748px;fill:var(--ink)}
+.name{transform:translate(100px,66px);font-size:26px;fill:#fff}
+.job{transform:translate(272px,66px);font-size:20px;font-weight:500;fill:#a9c9c8}
+.photo{transform:translate(100px,92px)}
+.holes{width:432px;height:578px}
+.sum{transform:translate(100px,690px)}
+.sum text{font-size:26px;fill:#fff}
+.sum .strip{font-size:84px;font-weight:700;fill:var(--hot);text-anchor:end;font-variant-numeric:tabular-nums;animation:sum 20s step-end -9s infinite}
+
+/* the four counters */
+.w{transform:translate(934px,calc(40px + var(--r)*193.3px))}
+.w .b{x:-14px;y:-14px;width:168px;height:168px;fill:var(--ink)}
+.w text{font-size:24px;transform:translate(170px,78px)}
+.w:nth-child(4n+1),.t:nth-child(4n+1){--r:0;--d:-9s}
+.w:nth-child(4n+2),.t:nth-child(4n+2){--r:1;--d:-7.9s}
+.w:nth-child(4n+3),.t:nth-child(4n+3){--r:2;--d:-8.5s}
+.w:nth-child(4n+4),.t:nth-child(4n+4){--r:3;--d:-7.3s}
+
+/* the twelve tiles: --h is home in the photo, --w is the counter's bench */
+.t{--c:2;--t:t3;--p:p3;--n:n3;
+ --h:translate(calc(var(--c)*146px),calc(var(--r)*146px));
+ --w:translate(834px,calc(var(--r)*193.3px - 52px));
+ color:#1c2830;transform:var(--h);animation:var(--t) 20s ease-in-out var(--d) infinite}
+.t:nth-child(n+5){--c:1;--t:t2;--p:p2;--n:n2}
+.t:nth-child(n+9){--c:0;--t:t1;--p:p1;--n:n1}
+.p{animation:var(--p) 20s linear var(--d) infinite}
+.p g use{transform:translate(calc(var(--c)*-140px),calc(var(--r)*-140px))}
+.p path{fill:none;stroke:currentColor;stroke-width:8.5;stroke-linecap:round}
+.n{opacity:0;animation:var(--n) 20s linear var(--d) infinite}
+.n text{font-size:48px;font-weight:700;text-anchor:middle}
+
+@keyframes t1{0%,2%{transform:var(--h);color:#1c2830}9%{transform:var(--w);color:#1c2830}20%,22%{transform:var(--w);color:var(--red)}29%,100%{transform:var(--h);color:#1c2830}}
+@keyframes t2{0%,30%{transform:var(--h);color:#1c2830}37%{transform:var(--w);color:#1c2830}48%,50%{transform:var(--w);color:var(--red)}57%,100%{transform:var(--h);color:#1c2830}}
+@keyframes t3{0%,58%{transform:var(--h);color:#1c2830}65%{transform:var(--w);color:#1c2830}76%,78%{transform:var(--w);color:var(--red)}85%,100%{transform:var(--h);color:#1c2830}}
+@keyframes p1{0%,20.5%,100%{opacity:1}22%,98%{opacity:0}}
+@keyframes p2{0%,48.5%,100%{opacity:1}50%,98%{opacity:0}}
+@keyframes p3{0%,76.5%,100%{opacity:1}78%,98%{opacity:0}}
+@keyframes n1{0%,20.5%,100%{opacity:0}22%,98%{opacity:1}}
+@keyframes n2{0%,48.5%,100%{opacity:0}50%,98%{opacity:1}}
+@keyframes n3{0%,76.5%,100%{opacity:0}78%,98%{opacity:1}}
+@keyframes sum{0%{transform:translateY(-1200px)}2%{transform:none}29%{transform:translateY(-100px)}31.5%{transform:translateY(-200px)}34.5%{transform:translateY(-300px)}37.5%{transform:translateY(-400px)}57%{transform:translateY(-500px)}59.5%{transform:translateY(-600px)}62.5%{transform:translateY(-700px)}65.5%{transform:translateY(-800px)}85%{transform:translateY(-900px)}87.5%{transform:translateY(-1000px)}90.5%{transform:translateY(-1100px)}93.5%,100%{transform:translateY(-1200px)}}
+
+/* phone: the photo lies on its side, counters stand below */
+@media (max-aspect-ratio:1/1){
+ :root{--u:min(100vw/390,100vh/800)}
+ .stage{width:calc(390*var(--u))}
+ .d{display:none}.m{display:inline}
+ .go{font-size:16px}
+ .desk{x:10px;y:10px;width:370px;height:351px}
+ .name{transform:translate(25px,42px);font-size:19px}
+ .job{transform:translate(25px,64px);font-size:14px}
+ .sum{transform:translate(204px,23px) scale(.62)}
+ .photo{transform:translate(25px,92px) scale(.588)}
+ .holes{width:578px;height:432px}
+ .w{transform:translate(calc(25px + var(--r)*85.85px),620px) scale(.588)}
+ .w .b{x:-1px;y:-1px;width:142px;height:142px}
+ .w text{text-anchor:middle;transform:translate(70px,178px)}
+ .t{--h:translate(calc(var(--r)*146px),calc(var(--c)*146px));--w:translate(calc(var(--r)*146px),898px)}
+ .p{transform:matrix(0,1,1,0,0,0)}
+}
+/* still frame: two tiles being counted, one going out, one count coming back */
+@media (prefers-reduced-motion:reduce){
+ .t,.p,.n,.sum .strip{animation-play-state:paused}
+ .t:nth-child(4n+2){--d:-6.7s}
+ .t:nth-child(4n+4){--d:-10.7s}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 1280 800" role="img" aria-label="A survey desk cuts one aerial photo into twelve tiles, hands them to four counters working at the same time, and adds up the seal counts they send back.">
+<defs>
+<pattern id="k" width="146" height="146" patternUnits="userSpaceOnUse"><rect x="1.5" y="1.5" width="137" height="137" fill="#1e424b" stroke="#5a858d" stroke-width="2" stroke-dasharray="6 7"/></pattern>
+<clipPath id="q"><rect width="140" height="140"/></clipPath>
+<clipPath id="z"><rect x="-10" width="112" height="80"/></clipPath>
+<path id="sd" d="M250 30C340 20 392 90 372 170C360 225 405 270 398 350C392 430 330 470 300 520C270 556 180 540 150 500C120 455 40 440 34 360C28 290 78 260 70 200C62 120 150 40 250 30Z"/>
+<g id="ph"><rect width="420" height="560" fill="#4a9ca1"/><use href="#sd" fill="none" stroke="#75b9b7" stroke-width="44"/><use href="#sd" fill="#f3dca4" stroke="#e6f3ea" stroke-width="9"/></g>
+<rect id="e" x="-3" y="-3" width="146" height="146" fill="#16333b"/>
+<circle id="o" cx="70" cy="70" r="47" fill="#ff7350"/>
+</defs>
+
+<path class="lane d" d="M562 152L920 118M562 307L920 304M562 462L920 490M562 617L920 676"/>
+<path class="lane m" d="M66 368V614M152 368V614M238 368V614M324 368V614"/>
+<g class="go d"><text x="741" y="42">tiles out →</text><text x="741" y="773">← counts back</text></g>
+<g class="go m"><text x="112" y="771">↓ tiles out</text><text x="274" y="771">↑ counts back</text></g>
+
+<rect class="desk"/>
+<text class="name">Survey desk</text>
+<text class="job">one photo, 12 tiles</text>
+<g class="sum"><g clip-path="url(#z)"><text class="strip" y="66"><tspan x="98">0</tspan><tspan x="98" dy="100">4</tspan><tspan x="98" dy="100">9</tspan><tspan x="98" dy="100">15</tspan><tspan x="98" dy="100">17</tspan><tspan x="98" dy="100">24</tspan><tspan x="98" dy="100">36</tspan><tspan x="98" dy="100">47</tspan><tspan x="98" dy="100">53</tspan><tspan x="98" dy="100">56</tspan><tspan x="98" dy="100">65</tspan><tspan x="98" dy="100">73</tspan><tspan x="98" dy="100">78</tspan></text></g><text x="114" y="66">seals so far</text></g>
+
+<g>
+<g class="w"><rect class="b"/><rect width="140" height="140" fill="url(#k)"/><text>Counter 1</text></g>
+<g class="w"><rect class="b"/><rect width="140" height="140" fill="url(#k)"/><text>Counter 2</text></g>
+<g class="w"><rect class="b"/><rect width="140" height="140" fill="url(#k)"/><text>Counter 3</text></g>
+<g class="w"><rect class="b"/><rect width="140" height="140" fill="url(#k)"/><text>Counter 4</text></g>
+</g>
+
+<g class="photo">
+<rect class="holes" fill="url(#k)"/>
+<g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M22 62l8 5M50 92l9-4M24 118l10 1"/></g><g class="n"><use href="#o"/><text x="70" y="87">3</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M18 22l9 3M54 18l8 6M80 44l3-9M24 58l9-4M56 72l9 3M20 94l8 6M84 86l4 9M56 114l10-2"/></g><g class="n"><use href="#o"/><text x="70" y="87">8</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M20 18l8 5M56 26l9-4M92 20l4 9M26 54l9-3M62 62l8 5M98 58l3-9M20 94l9 4M54 104l9-5M84 92l8 6"/></g><g class="n"><use href="#o"/><text x="70" y="87">9</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M18 20l9 4M52 16l8-5M28 50l9-4M16 78l7 6M100 84l10-3"/></g><g class="n"><use href="#o"/><text x="70" y="87">5</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M22 108l9-5M48 82l8 5M56 118l10 1M84 62l9-4M92 98l3 10M118 78l8 6M122 118l7-7"/></g><g class="n"><use href="#o"/><text x="70" y="87">7</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M18 24l9 3M52 18l8-6M86 28l10 2M120 20l3 9M24 62l8-6M60 56l9 5M100 64l8-5M20 102l10 3M56 96l4 9M88 112l9-4M118 98l8 5"/></g><g class="n"><use href="#o"/><text x="70" y="87">11</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M20 20l8 5M50 30l9-4M84 18l4 9M116 28l9 2M22 58l9-3M56 66l8 5M92 58l9-5M122 64l3 9M18 98l8 6M52 108l9-4M86 96l10 2M116 110l8-6"/></g><g class="n"><use href="#o"/><text x="70" y="87">12</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M28 24l9 4M66 20l8-5M108 30l9 3M52 62l10-2M94 72l8 5M74 98l9-3"/></g><g class="n"><use href="#o"/><text x="70" y="87">6</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M98 128l8-5M122 128l6-9M114 106l9-4M40 62l10 4"/></g><g class="n"><use href="#o"/><text x="70" y="87">4</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M88 22l9 5M116 40l3-10M84 62l10 2M112 74l9-5M78 104l8 6M114 116l10-2"/></g><g class="n"><use href="#o"/><text x="70" y="87">6</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M70 24l9-4M108 34l4 9M62 66l10 3M100 84l8-7M76 116l10 1"/></g><g class="n"><use href="#o"/><text x="70" y="87">5</text></g></g>
+<g class="t"><g class="p"><use href="#e"/><g clip-path="url(#q)"><use href="#ph"/></g><path d="M96 18l10 3M122 38l3-10"/></g><g class="n"><use href="#o"/><text x="70" y="87">2</text></g></g>
+</g>
+</g>
+</svg>
+</div>
+</body>
+</html>

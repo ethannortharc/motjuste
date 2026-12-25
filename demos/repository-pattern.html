@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wheels from the Harrowmere cellar</title>
+<style id="scene">
+:root{--milk:#e7ecf3;--night:#1b2347;--wax:#dd4629;--inner:#ad3219;--deep:#8d2614;--curd:#ffc83d;--cream:#fff4d8;--dim:#8e9bd2}
+html,body{margin:0;background:var(--milk)}
+svg{display:block;width:100%;height:100vh;height:100dvh;font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--night)}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none;min-height:190vw}
+.h{font-weight:700;letter-spacing:-.01em}
+.b{font-weight:700}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mid{text-anchor:middle}
+.lt{fill:var(--cream)}
+.pale{fill:#c3ccf2}
+.night{fill:var(--night)}
+.wax{fill:var(--wax)}
+.inner{fill:var(--inner)}
+.deep{fill:var(--deep)}
+.curd{fill:var(--curd)}
+.rail{stroke:var(--night);fill:none}
+.ripe{color:var(--curd)}
+.young{color:#fff0c4}
+.wide{--d:-356px;--r:-537deg;--sx:30px;--sy:0px}
+.tall{--d:-291px;--r:-439deg;--sx:0px;--sy:16px}
+
+/* wheels roll between shop and rack */
+.out{transform:translate(calc(var(--d)*.62)) rotate(calc(var(--r)*.62));animation:roll 7.5s ease-in-out infinite}
+.r2{animation-delay:-2.2s}
+.in{animation-direction:reverse;animation-delay:-4.6s}
+@keyframes roll{
+0%{transform:translate(0px) rotate(0deg);opacity:0}
+7%{transform:translate(0px) rotate(0deg);opacity:1}
+58%,93%{transform:translate(var(--d)) rotate(var(--r));opacity:1}
+100%{transform:translate(var(--d)) rotate(var(--r));opacity:0}}
+
+/* storage takes turns, 5s each */
+.show{opacity:0;animation:show 15s linear infinite}
+.show.n1{opacity:1}
+.st{color:var(--dim);animation:lit 15s linear infinite}
+.st.n1{color:#fff}
+.n2.n2{animation-delay:-10s}
+.n3.n3{animation-delay:-5s}
+@keyframes show{0%,32.8%{opacity:1}33.2%,99.9%{opacity:0}100%{opacity:1}}
+@keyframes lit{0%,32%{color:#fff}34%,98%{color:#8e9bd2}100%{color:#fff}}
+.cart{animation:swap 5s ease-in-out infinite}
+@keyframes swap{0%,100%{transform:translate(var(--sx),var(--sy))}9%,91%{transform:translate(0px,0px)}}
+
+.st text{fill:currentColor}
+.ico{fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.off{fill:none;stroke:#5564a6;stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.rows path{fill:none;stroke:#b9c7ff;stroke-width:9;stroke-dasharray:20 14;animation:flow 1.7s linear infinite}
+.tall .rows path{stroke-width:7;stroke-dasharray:13 21}
+@keyframes flow{to{stroke-dashoffset:34}}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="w">
+<circle r="36" fill="currentColor" stroke="#d08a10" stroke-width="4"/>
+<g fill="#d08a10" fill-opacity=".62"><circle cx="-13" cy="-12" r="8"/><circle cx="13" cy="-17" r="4.5"/><circle cx="15" cy="9" r="9"/><circle cx="-9" cy="17" r="5.5"/><circle cx="-24" cy="6" r="3"/></g>
+</g>
+<g id="sql" class="ico"><ellipse cy="-38" rx="60" ry="15"/><path d="M-60-38V38A60 15 0 0 0 60 38V-38M-60-13A60 15 0 0 0 60-13M-60 13A60 15 0 0 0 60 13"/></g>
+<g id="api" class="ico"><circle r="53"/><ellipse rx="23" ry="53"/><path d="M-53 0H53M-45-27H45M-45 27H45"/></g>
+<g id="list" class="ico"><path d="M-44-38H-60V38H-44M44-38H60V38H44"/><circle cx="-31" r="11"/><circle r="11"/><circle cx="31" r="11"/></g>
+<text id="q1"><tspan class="b" font-size="1.15em">SqlWheels</tspan><tspan class="m" x="0" dy="1.7em">SELECT …</tspan><tspan class="m" x="0" dy="1.35em">FROM wheel</tspan><tspan class="m" x="0" dy="1.35em">WHERE ripe_on</tspan><tspan class="m" x="1.2em" dy="1.35em">&lt;= $1</tspan></text>
+<text id="q2"><tspan class="b" font-size="1.15em">ApiWheels</tspan><tspan class="m" x="0" dy="1.7em">GET /stock</tspan><tspan class="m" x="0" dy="1.35em">?ripe_before=</tspan><tspan class="m" x="1.2em" dy="1.35em">{date}</tspan></text>
+<text id="q3"><tspan class="b" font-size="1.15em">ListWheels</tspan><tspan class="m" x="0" dy="1.7em">list.filter(w =&gt;</tspan><tspan class="m" x="1.2em" dy="1.35em">w.ripeOn</tspan><tspan class="m" x="1.2em" dy="1.35em">&lt;= date)</tspan></text>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Three pieces of shop code get cheese wheels from one rack. Behind the rack, a swappable part fetches them from a database, an API or a test list.">
+<rect class="night" x="664" y="-3000" width="6000" height="7000"/>
+<g class="h" font-size="36"><text x="48" y="76">Shop code asks</text><text x="48" y="130">for wheels</text>
+<g class="lt"><text x="1030" y="76">Storage can</text><text x="1030" y="130">be swapped</text></g></g>
+
+<path class="off" d="M890 440C970 440 950 240 1050 240M890 440H1054M890 440C970 440 950 640 1050 640"/>
+<g class="rows">
+<g class="show n1"><path d="M890 440C970 440 950 240 1044 240"/></g>
+<g class="show n2"><path d="M890 440H1050"/></g>
+<g class="show n3"><path d="M890 440C970 440 950 640 1044 640"/></g></g>
+
+<g font-size="20" class="mid b">
+<g class="st n1"><use href="#sql" x="1110" y="240"/><text x="1110" y="326">SQL database</text></g>
+<g class="st n2"><use href="#api" x="1110" y="440"/><text x="1110" y="526">Supplier’s API</text></g>
+<g class="st n3"><use href="#list" x="1110" y="640"/><text x="1110" y="714">List for tests</text></g></g>
+
+<g class="cart"><path class="curd" d="M636 376h32v22h-32zM636 482h32v22h-32z"/><path class="deep" d="M664 340h212a14 14 0 0 1 14 14v172a14 14 0 0 1-14 14H664z"/>
+<g class="lt" font-size="18"><g transform="translate(690 384)"><use class="show n1" href="#q1"/><use class="show n2" href="#q2"/><use class="show n3" href="#q3"/></g></g></g>
+<text class="pale" x="690" y="574" font-size="17">Only this part changes</text>
+
+<path class="inner" d="M400 170h264v540H400z"/>
+<path class="wax" d="M388 120h276v60H388zM650 170h14v560h-24v-30h10zM404 700h24v30h-24z"/>
+<text class="lt mid" x="526" y="162"><tspan class="m" font-size="17">interface </tspan><tspan class="b" font-size="34">Wheels</tspan></text>
+<path class="rail" stroke-width="6" d="M48 333H400M48 503H400M48 673H400"/>
+<path class="lt" d="M400 330h264v34H400zM400 500h264v34H400zM400 670h264v34H400z"/>
+<g class="m" font-size="18"><text x="416" y="353">ripeBy(date)</text><text x="416" y="523">find(id)</text><text x="416" y="693">add(wheel)</text></g>
+
+<g class="young"><use href="#w" x="606" y="292"/><use href="#w" x="526" y="462"/><use href="#w" x="526" y="632"/></g>
+<g class="ripe"><use href="#w" x="606" y="462"/><use href="#w" x="606" y="632"/>
+<g transform="translate(446 292)"><use class="out" href="#w"/></g>
+<g transform="translate(526 292)"><use class="out" href="#w"/></g>
+<g transform="translate(446 462)"><use class="out r2" href="#w"/></g></g>
+<g class="young" transform="translate(446 632)"><use class="out in" href="#w"/></g>
+
+<g class="b" font-size="23"><text x="48" y="365">Friday order</text><text x="48" y="535">Rind check</text><text x="48" y="705">New delivery</text></g>
+<g class="m" font-size="19"><text x="48" y="396">wheels.ripeBy(friday)</text><text x="48" y="566">wheels.find(214)</text><text x="48" y="736">wheels.add(wheel)</text></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three pieces of shop code get cheese wheels from one rack. Under the rack, a swappable part fetches them from a database, an API or a test list.">
+<rect class="night" x="-3000" y="446" width="7000" height="6000"/>
+<g class="h" font-size="25"><text x="16" y="44">Shop code asks for wheels</text>
+<g class="lt" font-size="22"><text x="16" y="482">Storage can</text><text x="16" y="516">be swapped</text></g></g>
+<text class="pale" x="16" y="548" font-size="13">Only this part changes</text>
+
+<path class="off" d="M280 566C280 612 68 590 68 642M280 566C280 612 195 590 195 644M280 566C280 612 322 590 322 656"/>
+<g class="rows">
+<g class="show n1"><path d="M280 566C280 612 68 590 68 638"/></g>
+<g class="show n2"><path d="M280 566C280 612 195 590 195 642"/></g>
+<g class="show n3"><path d="M280 566C280 612 322 590 322 654"/></g></g>
+
+<g font-size="13" class="mid b">
+<g class="st n1"><use href="#sql" transform="translate(68 690) scale(.8)"/><text x="68" y="758">SQL database</text></g>
+<g class="st n2"><use href="#api" transform="translate(195 690) scale(.8)"/><text x="195" y="758">Supplier’s API</text></g>
+<g class="st n3"><use href="#list" transform="translate(322 690) scale(.8)"/><text x="322" y="758">List for tests</text></g></g>
+
+<g class="cart"><path class="curd" d="M226 426h20v24h-20zM318 426h20v24h-20z"/><path class="deep" d="M190 446h184v110a10 10 0 0 1-10 10H200a10 10 0 0 1-10-10z"/>
+<g class="lt" font-size="13"><g transform="translate(208 474)"><use class="show n1" href="#q1"/><use class="show n2" href="#q2"/><use class="show n3" href="#q3"/></g></g></g>
+
+<path class="inner" d="M200 110h174v310H200z"/>
+<path class="wax" d="M192 78h182v42H192zM364 110h10v336H200v-30h164z"/>
+<text class="lt mid" x="283" y="107"><tspan class="m" font-size="12">interface </tspan><tspan class="b" font-size="22">Wheels</tspan></text>
+<path class="rail" stroke-width="4" d="M16 202H200M16 298H200M16 394H200"/>
+<path class="lt" d="M200 200h174v24H200zM200 296h174v24H200zM200 392h174v24H200z"/>
+<g class="m" font-size="13"><text x="210" y="216">ripeBy(date)</text><text x="210" y="312">find(id)</text><text x="210" y="408">add(wheel)</text></g>
+
+<g class="young"><use href="#w" transform="translate(330 176) scale(.632)"/><use href="#w" transform="translate(278 272) scale(.632)"/><use href="#w" transform="translate(278 368) scale(.632)"/></g>
+<g class="ripe"><use href="#w" transform="translate(330 272) scale(.632)"/><use href="#w" transform="translate(330 368) scale(.632)"/>
+<g transform="translate(226 176) scale(.632)"><use class="out" href="#w"/></g>
+<g transform="translate(278 176) scale(.632)"><use class="out" href="#w"/></g>
+<g transform="translate(226 272) scale(.632)"><use class="out r2" href="#w"/></g></g>
+<g class="young" transform="translate(226 368) scale(.632)"><use class="out in" href="#w"/></g>
+
+<g class="b" font-size="15"><text x="16" y="220">Friday order</text><text x="16" y="316">Rind check</text><text x="16" y="412">New delivery</text></g>
+<g class="m" font-size="13"><text x="16" y="240">wheels.ripeBy(friday)</text><text x="16" y="336">wheels.find(214)</text><text x="16" y="432">wheels.add(wheel)</text></g>
+</svg>
+</body>
+</html>

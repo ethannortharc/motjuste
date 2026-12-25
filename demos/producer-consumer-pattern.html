@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two trees, one chute, two presses</title>
+<style id="scene">
+:root{--ink:#0f3b33;--sky:#bfe0ee;--or:#ff8420;--ju:#ffb01f}
+html{font-size:min(100vw/128,100vh/80);height:100%;overflow:hidden}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:100%;height:100%;overflow:hidden;background:var(--sky);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+/* the ground spans the window, whatever the stage size */
+body::before{content:"";position:absolute;left:0;right:0;bottom:0;top:calc(50% + 26rem);background:var(--ink)}
+.stage{position:absolute;left:calc(50% - 64rem);top:calc(50% - 40rem);width:128rem;height:80rem;
+--g:10rem;--s:8.8rem}
+.stage>*{position:absolute}
+.leg{width:1rem;top:40rem;height:27rem;background:var(--ink)}
+.l1{left:46rem}.l2{left:82rem}
+
+.tree{color:#2f8a57;left:1.8rem;top:12.8rem;width:18.4rem;height:53.4rem}
+.tb{color:#1f6f4a;left:19.6rem;top:6.6rem;width:20.8rem;height:59.6rem}
+
+.chute{left:39.4rem;top:35.7rem;width:0;height:0;transform:rotate(10deg);--turn:-10deg}
+.chute::before,.chute::after{content:"";position:absolute}
+.chute::before{left:calc(var(--g)*-.5);top:calc(var(--g)*-.5);width:calc(var(--g)*6);height:var(--g);border-radius:calc(var(--g)*.5);
+background:radial-gradient(circle,#2b6a5b calc(var(--s)*.47),transparent calc(var(--s)*.48)) 0 0/var(--g) 100% var(--ink);box-shadow:0 0 0 .9rem var(--ink)}
+.chute::after{left:-31rem;top:4.4rem;width:28rem;height:1.1rem;border-radius:1rem;background:var(--ink)}
+
+/* i = place in the queue, b = the drop from the tree */
+i,b.o{position:absolute;left:0;top:0;z-index:1}
+i{--ax:-12.1rem;--ay:-14.8rem;--lx:-9.5rem;--ox:79.3rem;--oy:-6rem;--ix:81.3rem;--iy:5.3rem;
+transform:translate(calc((5 - var(--i))*var(--g)),0);
+animation:queue 18s cubic-bezier(.4,0,.6,1) calc(var(--i)*3s - 15.3s) infinite}
+i:nth-of-type(odd){--ax:-29rem;--ay:-6.7rem;--lx:-27.8rem;--ox:65rem;--oy:-3.5rem;--ix:67rem;--iy:7.8rem}
+b.o{width:var(--s);height:var(--s);margin:calc(var(--s)/-2);
+--a:translate(calc(var(--ax) - var(--j)*var(--g)),var(--ay)) scale(.4);
+--l:translate(calc(var(--lx) - var(--j)*var(--g)),0);
+animation:e0 18s cubic-bezier(.4,0,.6,1) calc(var(--i)*3s - 15.3s) infinite}
+b.o::before{content:"";position:absolute;inset:0;border-radius:50%;transform:rotate(var(--turn));
+background:radial-gradient(ellipse 17% 8% at 63% 17%,#1f6f4a 97%,transparent),radial-gradient(circle at 30% 32%,#ffc582 9%,transparent 10%),var(--or)}
+i:nth-of-type(2) b{animation-name:e1}
+i:nth-of-type(3) b{animation-name:e2}
+i:nth-of-type(4) b{animation-name:e3}
+i:nth-of-type(5) b{animation-name:e4;transform:var(--l)}
+i:nth-of-type(6) b{animation-name:e5}
+i:nth-of-type(5){transform:none}
+i:nth-of-type(6){transform:translate(var(--ox),var(--oy))}
+
+@keyframes queue{
+0%{transform:translate(calc(var(--g)*5),0)}
+2.8%{transform:translate(var(--ox),var(--oy))}
+4.8%,5%{transform:translate(var(--ix),var(--iy))}
+5.5%,16.67%{transform:translate(0,0)}
+20.5%,33.33%{transform:translate(var(--g),0)}
+37.2%,50%{transform:translate(calc(var(--g)*2),0)}
+53.9%,66.67%{transform:translate(calc(var(--g)*3),0)}
+70.5%,83.33%{transform:translate(calc(var(--g)*4),0)}
+87.2%,to{transform:translate(calc(var(--g)*5),0)}}
+@keyframes e0{0%,4.8%{opacity:1;transform:none}4.9%,47.5%{opacity:0;transform:var(--a)}48.5%{opacity:1}50%{transform:var(--l)}54.2%,to{transform:none}}
+@keyframes e1{0%,4.8%{opacity:1;transform:none}4.9%,39.2%{opacity:0;transform:var(--a)}40.2%{opacity:1}41.7%{transform:var(--l)}45.8%,to{transform:none}}
+@keyframes e2{0%,4.8%{opacity:1;transform:none}4.9%,30.8%{opacity:0;transform:var(--a)}31.8%{opacity:1}33.3%{transform:var(--l)}37.5%,to{transform:none}}
+@keyframes e3{0%,4.8%{opacity:1;transform:none}4.9%,22.5%{opacity:0;transform:var(--a)}23.5%{opacity:1}25%{transform:var(--l)}29.2%,to{transform:none}}
+@keyframes e4{0%,4.8%{opacity:1;transform:none}4.9%,14.2%{opacity:0;transform:var(--a)}15.2%{opacity:1}16.7%{transform:var(--l)}20.8%,to{transform:none}}
+@keyframes e5{0%,4.8%{opacity:1;transform:none}4.9%,5.9%{opacity:0;transform:var(--a)}6.9%{opacity:1}8.4%{transform:var(--l)}12.5%,to{transform:none}}
+
+.press{left:98rem;top:50rem;width:12rem;height:16rem;--d:-3.3s}
+.pb{left:112.5rem;--d:-.3s}
+.juice{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.6);animation:fill 6s linear var(--d) infinite}
+.drip{animation:drip 6s linear var(--d) infinite}
+@keyframes fill{0%,15%{transform:scaleY(0);opacity:1}85%,95%{transform:scaleY(1);opacity:1}to{transform:scaleY(1);opacity:0}}
+@keyframes drip{0%,14%{opacity:0}16%,83%{opacity:1}85%,to{opacity:0}}
+
+.count{left:57rem;top:8rem;font-weight:800;font-size:17rem;line-height:1;height:1em;width:.64em;overflow:hidden;text-align:center;font-variant-numeric:tabular-nums}
+.count span{display:block;transform:translateY(-2em);animation:level 18s step-end -5.55s infinite}
+@keyframes level{0%,12.5%,79.17%{transform:translateY(-1em)}
+8.33%,16.67%,29.17%,62.5%{transform:translateY(-2em)}
+25%,33.33%,45.83%{transform:translateY(-3em)}
+41.67%{transform:translateY(-4em)}
+95.83%,to{transform:translateY(0)}}
+.of{left:69rem;top:14.2rem;font-size:max(13px,3.4rem);font-weight:600;line-height:1.1}
+
+.tag{font:700 max(13px,2.4rem)/1 ui-monospace,Menlo,Consolas,monospace}
+.put{left:43rem;top:26rem}.take{left:98rem;top:35rem}
+.lab{top:68.6rem;color:#fff;font-size:max(13px,1.9rem);line-height:1.3}
+.lab strong{display:block;font-size:max(15px,3.4rem);line-height:1.15;font-weight:800}
+.t1{left:4rem}.t2{left:46rem}.t3{left:98rem}
+
+@media (max-width:700px),(max-aspect-ratio:1/1){
+html{font-size:min(100vw/39,100vh/80)}
+body::before{top:calc(50% + 37rem)}
+.stage{left:calc(50% - 19.5rem);width:39rem;--g:5.6rem;--s:5rem}
+.leg,.chute::after{display:none}
+.tree{left:1rem;top:3rem;width:12rem;height:16rem;background:linear-gradient(var(--ink),var(--ink)) 50% 100%/50% .5rem no-repeat}
+.tb{left:13.8rem;top:2.8rem;width:12.4rem;height:16.2rem}
+.chute{left:13.5rem;top:24rem;transform:rotate(90deg);--turn:-90deg}
+.chute::before{box-shadow:0 0 0 .5rem var(--ink)}
+i{--ax:-13rem;--ay:-5.5rem;--lx:-5.5rem;--ox:34rem;--oy:-5.5rem;--ix:42rem;--iy:-6.5rem}
+i:nth-of-type(odd){--ax:-13rem;--ay:5.5rem;--lx:-5.5rem;--ox:34rem;--oy:5.5rem;--ix:42rem;--iy:6.5rem}
+.press{left:1rem;top:61rem}.pb{left:14rem}
+.count{left:20.5rem;top:25.5rem;font-size:12rem}
+.of{left:29rem;top:29.6rem;font-size:max(13px,2rem)}
+.tag{font-size:max(13px,1.7rem)}
+.put{left:19rem;top:21.2rem}.take{left:19rem;top:52rem}
+.lab{color:var(--ink);font-size:max(13px,1.5rem)}
+.lab strong{font-size:max(15px,2.2rem)}
+.t1{left:27.5rem;top:6rem;width:11rem}
+.t2{left:21rem;top:39rem;width:17rem}
+.t3{left:27.5rem;top:64rem;width:11rem}
+}
+@media (prefers-reduced-motion:reduce){.stage *,.stage *::before{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="tree">
+<circle cx="100" cy="100" r="100" fill="currentColor"/>
+<path d="M100 700V92M100 158L58 112M100 134L140 94" stroke="#0f3b33" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g fill="#ff8420"><circle cx="46" cy="72" r="15"/><circle cx="104" cy="42" r="15"/><circle cx="160" cy="76" r="15"/><circle cx="146" cy="142" r="15"/><circle cx="52" cy="146" r="15"/></g>
+</g>
+<g id="press">
+<path d="M20 90V160M100 90V160" stroke="#0f3b33" stroke-width="8"/>
+<path d="M4 0H116L106 20V98H14V20Z" fill="#fff"/>
+<circle cx="60" cy="56" r="29" fill="#ff8420"/><circle cx="60" cy="56" r="23" fill="#ffb01f"/>
+<path d="M60 33V79M40 44.500L80 67.500M80 44.500L40 67.500" stroke="#fff" stroke-width="3"/>
+<path d="M53 98H67V107H53Z" fill="#0f3b33"/>
+<path d="M44 113V157H76V113" fill="none" stroke="#0f3b33" stroke-width="3.500"/>
+</g>
+</defs>
+</svg>
+<main class="stage" role="img" aria-label="Two orange trees drop fruit in gusts into a chute with room for six. Two juice presses take oranges from the other end at their own steady pace. Trees and presses never touch.">
+<div class="leg l1"></div><div class="leg l2"></div>
+<svg class="tree" viewBox="0 0 200 700" preserveAspectRatio="xMidYMin slice"><use href="#tree"/></svg>
+<svg class="tree tb" viewBox="0 0 200 700" preserveAspectRatio="xMidYMin slice"><use href="#tree"/></svg>
+<div class="chute">
+<i style="--i:0;--j:2"><b class="o"></b></i>
+<i style="--i:1;--j:2"><b class="o"></b></i>
+<i style="--i:2;--j:1"><b class="o"></b></i>
+<i style="--i:3;--j:1"><b class="o"></b></i>
+<i style="--i:4;--j:0"><b class="o"></b></i>
+<i style="--i:5;--j:0"><b class="o"></b></i>
+</div>
+<svg class="press" viewBox="0 0 120 160"><path class="drip" d="M58 106H62V156H58Z" fill="#ffb01f"/><path class="juice" d="M46 118H74V156H46Z" fill="#ffb01f"/><use href="#press"/></svg>
+<svg class="press pb" viewBox="0 0 120 160"><path class="drip" d="M58 106H62V156H58Z" fill="#ffb01f"/><path class="juice" d="M46 118H74V156H46Z" fill="#ffb01f"/><use href="#press"/></svg>
+<div class="count"><span>2<br>3<br>4<br>5<br>6</span></div>
+<p class="of">of 6<br>waiting</p>
+<p class="tag put">put</p>
+<p class="tag take">take</p>
+<p class="lab t1"><strong>2 trees</strong>drop fruit in gusts</p>
+<p class="lab t2"><strong>1 chute</strong>one in or out at a time</p>
+<p class="lab t3"><strong>2 presses</strong>each takes one every 6 s</p>
+</main>
+</body>
+</html>

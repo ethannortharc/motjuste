@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixed &amp; Flashing, a Sunday letter</title>
+<style id="core">
+.newsletter-content-first {
+  --paper: #fafaf7;        /* page and sticky bar */
+  --ink: #1b1e21;          /* text and field outline */
+  --quiet: #5a6066;        /* dates, notes, summaries */
+  --rule: #d8d9d3;         /* hairlines */
+  --accent: #d4380d;       /* Subscribe buttons, nothing else */
+  --accent-hover: #ad2b07;
+  --measure: 72rem;        /* widest content width */
+  --split: 7fr 5fr;        /* promise and form, issues and proof */
+  --edge: clamp(1.25rem, 5vw, 4rem);  /* side margin and column gap */
+  --serif: "Iowan Old Style", "Palatino Nova", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font: 1rem/1.45 var(--serif); -webkit-text-size-adjust: 100%;
+}
+.newsletter-content-first * { box-sizing: border-box; margin: 0; }
+.newsletter-content-first h2 { font-size: 1.0625rem; line-height: 1.4; }
+.newsletter-content-first__bar, .newsletter-content-first__main {
+  padding-inline: max(var(--edge), (100% - var(--measure)) / 2);
+}
+.newsletter-content-first__bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding-block: .625rem; background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.newsletter-content-first__name { font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.newsletter-content-first__row {
+  display: grid; grid-template-columns: var(--split); column-gap: var(--edge);
+  padding-block: 1.75rem 2rem;
+}
+.newsletter-content-first__row + .newsletter-content-first__row { border-top: 1px solid var(--ink); }
+.newsletter-content-first__row--hero { align-items: end; padding-block: clamp(2.25rem, 7vh, 6rem); }
+.newsletter-content-first__promise {
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem); font-weight: 400;
+  line-height: 1.03; letter-spacing: -.025em; text-wrap: balance;
+}
+.newsletter-content-first__lede { font-size: 1.25rem; margin-bottom: 1.5rem; text-wrap: pretty; }
+
+/* one form, two sizes */
+.newsletter-content-first__form label { display: block; margin-bottom: .4rem; font-weight: 700; }
+.newsletter-content-first__field {
+  display: flex; height: 3.5rem; font-size: 1.125rem;
+  background: #fff; border: 1.5px solid var(--ink); border-radius: 4px;
+}
+.newsletter-content-first__field:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.newsletter-content-first__field input {
+  flex: 1; min-width: 0; padding: 0 .8em; border: 0; outline: 0; background: none; color: inherit; font: inherit;
+}
+.newsletter-content-first__field input::placeholder { color: var(--quiet); opacity: 1; }
+.newsletter-content-first__field button {
+  padding: 0 1.25em; border: 0; border-radius: 2px; background: var(--accent); color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.newsletter-content-first__field button:hover { background: var(--accent-hover); }
+.newsletter-content-first__field button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.newsletter-content-first__form--slim { flex: 0 1 21rem; min-width: 0; }
+.newsletter-content-first__form--slim .newsletter-content-first__field { height: 2.5rem; font-size: 1rem; }
+.newsletter-content-first__form--slim button { padding: 0 .8em; font-size: .9375rem; }
+.newsletter-content-first__note { margin-top: .6rem; color: var(--quiet); }
+.newsletter-content-first__note span + span,
+.newsletter-content-first__form:has(input:valid) .newsletter-content-first__note span:first-child { display: none; }
+.newsletter-content-first__form:has(input:valid) .newsletter-content-first__note span + span { display: inline; }
+
+/* recent issues: each opens to its first lines */
+.newsletter-content-first__issues { list-style: none; padding: 0; margin-top: .5rem; }
+.newsletter-content-first__issues li {
+  display: grid; grid-template-columns: 7.5rem 1fr; padding-block: .8rem; border-top: 1px solid var(--rule);
+}
+.newsletter-content-first__issues li > p { color: var(--quiet); line-height: 1.6; }
+.newsletter-content-first__issues li > p > * { display: block; }
+.newsletter-content-first__issues summary { position: relative; list-style: none; cursor: pointer; color: var(--quiet); }
+.newsletter-content-first__issues summary::-webkit-details-marker { display: none; }
+.newsletter-content-first__issues summary::after { content: "+"; position: absolute; top: 0; right: .25rem; font-size: 1.375rem; line-height: 1.2; }
+.newsletter-content-first__issues [open] summary::after { content: "\2212"; }
+.newsletter-content-first__issues summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.newsletter-content-first__issues h3 { padding-right: 2rem; color: var(--ink); font-size: 1.375rem; font-weight: 400; line-height: 1.25; }
+.newsletter-content-first__issues summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.newsletter-content-first__issues details > p { padding-top: .6rem; max-width: 34em; }
+
+/* social proof and author */
+.newsletter-content-first__quote { margin-top: .75rem; }
+.newsletter-content-first__quote blockquote { font-size: 1.625rem; font-style: italic; line-height: 1.25; text-indent: -.42em; text-wrap: balance; }
+.newsletter-content-first__quote figcaption { margin-top: .5rem; color: var(--quiet); }
+.newsletter-content-first__author {
+  display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: center;
+  margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+}
+.newsletter-content-first__author svg { display: block; width: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 860px) {
+  .newsletter-content-first { --split: minmax(0, 1fr); }
+  .newsletter-content-first__row { row-gap: 1.75rem; }
+  .newsletter-content-first__issues li { grid-template-columns: 1fr; }
+  .newsletter-content-first__issues li > p > * { display: inline; margin-right: .6em; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #fafaf7; }
+::selection { background: #1b1e21; color: #fafaf7; }
+/* the dividing rule keeps the rhythm of a group-flashing light */
+.newsletter-content-first__row + .newsletter-content-first__row {
+  border-top: 0;
+  background: repeating-linear-gradient(90deg,
+    #1b1e21 0 19%, #0000 0 20%, #1b1e21 0 21%, #0000 0 22%,
+    #1b1e21 0 23%, #0000 0 24%, #1b1e21 0 25%) top / 100% 3px no-repeat;
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="newsletter-content-first">
+  <header class="newsletter-content-first__bar">
+    <span class="newsletter-content-first__name">Fixed &amp; Flashing</span>
+    <!-- for real use, give both forms action="/your-endpoint" method="post" -->
+    <form class="newsletter-content-first__form newsletter-content-first__form--slim" method="dialog">
+      <div class="newsletter-content-first__field">
+        <input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email">
+        <button>Subscribe</button>
+      </div>
+    </form>
+  </header>
+
+  <main class="newsletter-content-first__main">
+    <section class="newsletter-content-first__row newsletter-content-first__row--hero">
+      <h1 class="newsletter-content-first__promise">One lighthouse, told properly, every Sunday.</h1>
+      <div>
+        <p class="newsletter-content-first__lede">A nine-minute letter on who built it, who kept it, and what the sea did about it.</p>
+        <form class="newsletter-content-first__form" method="dialog">
+          <label for="ncf-email">Where should we send it?</label>
+          <div class="newsletter-content-first__field">
+            <input id="ncf-email" type="email" name="email" required autocomplete="email" placeholder="you@harbour.example">
+            <button>Subscribe</button>
+          </div>
+          <p class="newsletter-content-first__note" aria-live="polite"><span>Free to read. One click to leave.</span><span>Looks right. Your first letter comes this Sunday.</span></p>
+        </form>
+      </div>
+    </section>
+
+    <div class="newsletter-content-first__row">
+      <section>
+        <h2>Recent letters</h2>
+        <ol class="newsletter-content-first__issues">
+          <li>
+            <p><time datetime="2026-12-20">20 December</time> <span>No. 212</span></p>
+            <details name="ncf-issue">
+              <summary><h3>The keeper who painted fog</h3>Eleven years of weather at Vantry Head, in watercolour.</summary>
+              <p>The logbook for 1894 stops in March. What follows is forty-one small paintings of nothing at all, each one dated, each a slightly different grey.</p>
+            </details>
+          </li>
+          <li>
+            <p><time datetime="2026-12-13">13 December</time> <span>No. 211</span></p>
+            <details name="ncf-issue">
+              <summary><h3>A lamp you could hear</h3>Torvane Rock traded its light for a horn. Nobody slept.</summary>
+              <p>For sixty years the people of Torvane had set their bedtimes by the beam. Then one evening the dark stayed dark, and something under it began to moan.</p>
+            </details>
+          </li>
+          <li>
+            <p><time datetime="2026-12-06">6 December</time> <span>No. 210</span></p>
+            <details name="ncf-issue">
+              <summary><h3>Four hundred and nine steps</h3>What a keeper carries up each night, and what stays below.</summary>
+              <p>Oil, first. Then bread, a clean cloth, a letter you have already read. By the second landing you know which of these you did not need.</p>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <aside>
+        <h2>14,200 readers on 61 coasts</h2>
+        <figure class="newsletter-content-first__quote">
+          <blockquote>“I have never lived near the sea. On Sundays I do.”</blockquote>
+          <figcaption>Ines Tarrow, reader since No. 9</figcaption>
+        </figure>
+        <section class="newsletter-content-first__author">
+          <svg viewBox="0 0 96 96" role="img" aria-label="Line drawing of Tilda Rosk in a knitted hat and round glasses">
+            <path d="M28 36C27 18 37 9 48 9s21 9 20 27M34 38v5m7-5v5m7-5v5m7-5v5m7-5v5"/>
+            <rect x="25" y="36" width="46" height="9" rx="4.5"/>
+            <path d="M30 45v8c0 13 8 21 18 21s18-8 18-21v-8M28 46c-4 8-5 16-2 25 2 3 5 4 8 4M68 46c4 8 5 16 2 25-2 3-5 4-8 4"/>
+            <circle cx="40" cy="54" r="5.5"/><circle cx="56" cy="54" r="5.5"/>
+            <path d="M45.500 53.500q2.500-2 5 0M48 57l-1.500 5h2.500M43 67q5 3 10 0M40 54h.01M56 54h.01"/>
+            <path d="M39 74l-2 6q11 7 22 0l-2-6M37 80C24 82 16 87 13 95M59 80c13 2 21 7 24 15M27 90q21 8 42 0"/>
+          </svg>
+          <div>
+            <h2>Written by Tilda Rosk</h2>
+            <p>Nine winters a relief keeper. Now she writes from a kitchen table in sight of two lights.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+<!-- use:end -->
+</body>
+</html>

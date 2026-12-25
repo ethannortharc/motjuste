@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostrel Pottery, the October firing</title>
+<style id="core">
+.nature-distilled{
+  --nd-cream:#f0e5cf;       /* chalk slip, limestone, lit plaster */
+  --nd-sand:#d9c19c;        /* wall */
+  --nd-clay:#ba8b68;        /* raw clay, wall in shade */
+  --nd-terracotta:#b05e3d;  /* fired clay */
+  --nd-olive:#7b774c;       /* ash glaze */
+  --nd-umber:#46301f;       /* text */
+  --nd-grain:.55;           /* paper grain: 0 smooth, 1 coarse */
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  place-items:end center;
+  min-height:min(100vh,600px);
+  color:var(--nd-umber);
+  /* low light from the left, over brushed limewash, over sand */
+  background:
+    radial-gradient(85% 90% at 20% 12%,var(--nd-cream),transparent 75%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .02' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .89 0 0 0 0 .77 0 0 0 2.6 -1.05'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23w)'/%3E%3C/svg%3E"),
+    linear-gradient(155deg,var(--nd-sand) 35%,var(--nd-clay));
+}
+/* paper grain over everything inside */
+.nature-distilled::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:var(--nd-grain);
+  mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1.9 -.72'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.nature-distilled__still{
+  display:block;
+  width:min(100%,760px);
+  height:auto;
+  overflow:visible;         /* the shelf runs on past the box */
+}
+/* materials: colour here, surface from the SVG filters */
+.nature-distilled__stone{fill:var(--nd-cream);filter:url(#nd-stone)}
+.nature-distilled__clay{
+  color:var(--nd-terracotta);
+  --nd-glaze:var(--nd-cream);
+  filter:url(#nd-clay);
+}
+.nature-distilled__clay--iron{color:var(--nd-sand);--nd-glaze:var(--nd-terracotta)}
+.nature-distilled__clay--olive{color:var(--nd-clay);--nd-glaze:var(--nd-olive)}
+</style>
+<style id="scene">
+body{margin:0;background:#d9c19c;color:#46301f;font:400 1.125rem/1.5 Optima,Candara,"Gill Sans Nova","Segoe UI",sans-serif}
+main{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.nature-distilled{position:absolute;inset:0;min-height:0}
+.nature-distilled__still{position:absolute;right:3vw;bottom:4vh;width:min(56vw,88vh)}
+.sun{position:absolute;left:37%;top:-4%;width:46%;height:60%;opacity:.55;transform:skewY(13deg);filter:blur(8px);
+  background:linear-gradient(90deg,#fff0cd 47%,transparent 47% 52%,#fff0cd 52%);
+  -webkit-mask:linear-gradient(#000 48%,transparent 48% 53%,#000 53%,transparent);mask:linear-gradient(#000 48%,transparent 48% 53%,#000 53%,transparent)}
+.cast{margin:0 -4vw -3vh 0;opacity:.24;filter:brightness(.35) blur(6px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-7px,-4px)}to{transform:translate(9px,6px)}}
+header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:32px 5vw;font-size:.9375rem}
+header b{font-size:1.25rem;font-weight:400;letter-spacing:.01em}
+.words{position:absolute;left:5vw;top:19vh}
+h1{margin:0;max-width:7em;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.04;font-weight:400;letter-spacing:-.015em}
+.words p{margin:1.3rem 0 1.5rem;max-width:21em}
+button{border:0;padding:.7em 1.5em .75em;font:inherit;color:#f6ecd8;background:#96492c;cursor:pointer;
+  border-radius:48% 52% 45% 55%/62% 48% 58% 46%;box-shadow:inset 3px 3px 7px #d98f6a88,inset -4px -5px 9px #4d1f0e77,2px 5px 10px #46301f44;transition:background .4s}
+button:hover{background:#85402a}
+button:focus-visible{outline:2px solid #46301f;outline-offset:5px}
+[popover]{width:min(21rem,76vw);padding:1.6rem 2rem 1.7rem;border:0;color:inherit;background:#f0e5cf;border-radius:22px 30px 18px 34px/30px 20px 36px 22px;box-shadow:0 18px 50px #46301f66}
+[popover]::backdrop{background:#46301f3d}
+ul{margin:0;padding:0;list-style:none}
+li{display:flex;justify-content:space-between;padding:.6rem 0}
+li+li{border-top:1px solid #ba8b6888}
+@media (max-width:760px){
+  main{min-height:740px}
+  .nature-distilled__still{width:112vw;right:-6vw;bottom:2vh}
+  .sun{left:14%;top:24%;width:92%;height:34%}
+  header{padding:22px 24px;font-size:.875rem}
+  .words{left:24px;right:24px;top:76px}
+  h1{font-size:2.6rem}
+  .words p{margin:.75rem 0 1rem;font-size:1rem}
+  button{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.cast{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="nature-distilled">
+  <svg class="nature-distilled__still" viewBox="0 0 640 480" role="img" aria-label="Three hand-thrown clay bowls on a rough limestone shelf">
+    <defs>
+      <filter id="nd-clay" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <!-- uneven rim -->
+        <feTurbulence type="fractalNoise" baseFrequency=".012 .017" numOctaves="2" seed="4" result="wobble"/>
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="17" xChannelSelector="R" yChannelSelector="G" result="form"/>
+        <!-- throwing lines -->
+        <feTurbulence type="fractalNoise" baseFrequency=".01 .085" numOctaves="4" seed="8"/>
+        <feDiffuseLighting surfaceScale="5" diffuseConstant="1.22" lighting-color="#fff5e6"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+        <feBlend in2="form" mode="multiply" result="ridged"/>
+        <!-- iron specks -->
+        <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="2"/>
+        <feColorMatrix values="0 0 0 0 .27 0 0 0 0 .15 0 0 0 0 .08 0 0 0 8 -5.5"/>
+        <feMerge><feMergeNode in="ridged"/><feMergeNode/></feMerge>
+        <feComposite in2="form" operator="in"/>
+      </filter>
+      <filter id="nd-stone" x="0" y="-10%" width="100%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".022 .034" numOctaves="5" seed="11" result="rough"/>
+        <feDisplacementMap in="SourceGraphic" in2="rough" scale="20" xChannelSelector="R" yChannelSelector="G" result="form"/>
+        <feDiffuseLighting in="rough" surfaceScale="8" diffuseConstant="1.22" lighting-color="#fff3df"><feDistantLight azimuth="225" elevation="55"/></feDiffuseLighting>
+        <feBlend in2="form" mode="multiply"/>
+        <feComposite in2="form" operator="in"/>
+      </filter>
+      <radialGradient id="nd-shade" cx=".28" cy=".2" r=".95"><stop stop-color="#ffecc8" stop-opacity=".42"/><stop offset=".36" stop-color="#8a5636" stop-opacity=".04"/><stop offset="1" stop-color="#351a0d" stop-opacity=".8"/></radialGradient>
+      <linearGradient id="nd-well"><stop stop-color="#2f190d" stop-opacity=".78"/><stop offset="1" stop-color="#5a3620" stop-opacity=".2"/></linearGradient>
+      <linearGradient id="nd-face" x2="0" y2="1"><stop stop-color="#7d5a3b" stop-opacity=".42"/><stop offset=".5" stop-color="#4a2f1c" stop-opacity=".66"/></linearGradient>
+      <radialGradient id="nd-cast"><stop stop-color="#2d170c" stop-opacity=".68"/><stop offset=".45" stop-color="#2d170c" stop-opacity=".34"/><stop offset="1" stop-color="#2d170c" stop-opacity="0"/></radialGradient>
+      <pattern id="nd-strokes" width="67" height="27" patternUnits="userSpaceOnUse" patternTransform="rotate(-3)"><path d="M2 5q14-3 31 0M37 12q12 3 25 0M8 21q16 3 27-1" fill="none" stroke="#fff1d6" stroke-opacity=".24" stroke-width="1.8" stroke-linecap="round"/></pattern>
+      <path id="nd-body" d="M-128-128C-126-70-88-22-48-12L-46-2Q0 9 46-2L49-12C92-24 127-72 128-128Z"/>
+      <g id="nd-bowl" fill="currentColor">
+        <use href="#nd-body"/>
+        <path d="M-128-128C-127-108-122-89-114-72Q-84-54-52-66T8-62T60-50T115-73C123-90 128-108 128-128Z" style="fill:var(--nd-glaze)"/>
+        <use href="#nd-body" fill="url(#nd-strokes)"/>
+        <g fill="url(#nd-cast)" opacity=".38"><ellipse cx="-62" cy="-58" rx="15" ry="22" transform="rotate(-24-62-58)"/><ellipse cx="-22" cy="-42" rx="14" ry="21"/><ellipse cx="22" cy="-46" rx="15" ry="22" transform="rotate(14 22-46)"/></g>
+        <use href="#nd-body" fill="url(#nd-shade)"/>
+        <ellipse cy="-128" rx="128" ry="23" style="fill:var(--nd-glaze)" stroke="#fff3dc" stroke-opacity=".45" stroke-width="2"/>
+        <ellipse cx="1" cy="-126" rx="118" ry="17.5" fill="url(#nd-well)"/>
+      </g>
+    </defs>
+    <ellipse cx="370" cy="310" rx="330" ry="130" fill="url(#nd-cast)" opacity=".32"/>
+    <g class="nature-distilled__stone">
+      <path d="M-1200 348H1000V640H-1200Z"/>
+      <path d="M-1200 404Q-500 398 0 405T1000 402V640H-1200Z" fill="url(#nd-face)" stroke="#fff0d2" stroke-opacity=".55" stroke-width="3"/>
+    </g>
+    <g fill="url(#nd-cast)"><ellipse cx="530" cy="368" rx="135" ry="13"/><ellipse cx="318" cy="379" rx="180" ry="18"/><ellipse cx="592" cy="393" rx="78" ry="10"/></g>
+    <g class="nature-distilled__clay nature-distilled__clay--iron"><use href="#nd-bowl" transform="translate(480 367)scale(.8 .74)"/></g>
+    <g class="nature-distilled__clay"><use href="#nd-bowl" transform="translate(255 379)scale(1.06 1.08)"/></g>
+    <g class="nature-distilled__clay nature-distilled__clay--olive"><use href="#nd-bowl" transform="translate(562 392)scale(.46 .6)"/></g>
+  </svg>
+</div>
+<!-- use:end -->
+<div class="sun"></div>
+<svg class="nature-distilled__still cast" viewBox="0 0 640 480" aria-hidden="true"><use href="#branch"/></svg>
+<svg class="nature-distilled__still" viewBox="0 0 640 480" role="img" aria-label="A clay bottle holding a dried olive branch, beside a folded linen cloth">
+  <defs>
+    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="#8f7048" stroke-opacity=".34" stroke-width=".9"/></pattern>
+    <g id="leaf"><path d="M0 0Q15-11 46-3Q21 9 0 0Z"/><path d="M3 0Q20-3 40-3" fill="none" stroke="#efe3bd" stroke-opacity=".45"/></g>
+    <g id="sprig" fill="#77734a">
+      <path d="M0 0Q50-6 104 2" fill="none" stroke="#6b4d34" stroke-width="2.4"/>
+      <use href="#leaf" transform="translate(14-1)rotate(-44)"/>
+      <use href="#leaf" transform="translate(25-2)rotate(38)" fill="#a39b6d"/>
+      <use href="#leaf" transform="translate(46-3)rotate(-33)" fill="#8c8557"/>
+      <use href="#leaf" transform="translate(59-3)rotate(43)"/>
+      <use href="#leaf" transform="translate(78-2)rotate(-27)" fill="#b1a679"/>
+      <use href="#leaf" transform="translate(88-1)rotate(31)" fill="#666440"/>
+      <use href="#leaf" transform="translate(102 2)rotate(3)"/>
+      <path d="M38-2q3 7 2 12" fill="none" stroke="#6b4d34"/><ellipse cx="40" cy="15" rx="5" ry="7" fill="#5b3b2b"/>
+    </g>
+    <g id="branch">
+      <path d="M70 156C74 100 100 40 170 10S300-20 372 22" fill="none" stroke="#6b4d34" stroke-width="4.5" stroke-linecap="round"/>
+      <use href="#sprig" transform="translate(80 107)rotate(-150)scale(.66)"/>
+      <use href="#sprig" transform="translate(106 58)rotate(-114)scale(.8)"/>
+      <use href="#sprig" transform="translate(141 25)rotate(30)scale(.86)"/>
+      <use href="#sprig" transform="translate(170 10)rotate(-60)scale(.9)"/>
+      <use href="#sprig" transform="translate(251-11)rotate(54)scale(.8)"/>
+      <use href="#sprig" transform="translate(251-11)rotate(-34)scale(.86)"/>
+      <use href="#sprig" transform="translate(310-5)rotate(76)scale(.66)"/>
+      <use href="#sprig" transform="translate(372 22)rotate(36)"/>
+    </g>
+    <path id="bottle" d="M-15-236C-12-202-18-186-40-164C-68-136-62-58-44-5Q0 9 44-5C62-58 70-138 40-164C18-186 12-202 17-236Z"/>
+    <path id="drop" d="M318 386Q380 374 462 382L477 407Q481 440 473 467Q430 475 392 467Q350 461 311 469Q303 436 306 409Z"/>
+    <path id="fold" d="M327 377Q384 363 453 373L470 405Q392 395 311 406Z"/>
+  </defs>
+  <ellipse cx="112" cy="390" rx="112" ry="13" fill="url(#nd-cast)"/>
+  <ellipse cx="412" cy="432" rx="112" ry="52" fill="url(#nd-cast)" opacity=".8"/>
+  <g filter="url(#nd-clay)">
+    <g transform="translate(70 391)">
+      <use href="#bottle" fill="#c08a66"/><use href="#bottle" fill="url(#nd-strokes)"/>
+      <path d="M-58-96Q-20-84 14-92T60-94" fill="none" stroke="#f0e5cf" stroke-opacity=".6" stroke-width="7"/>
+      <use href="#bottle" fill="url(#nd-shade)"/>
+      <ellipse cx="1" cy="-236" rx="16" ry="4.6" fill="#3a2114" stroke="#dcb18c" stroke-width="2.4"/>
+    </g>
+    <use href="#branch"/>
+  </g>
+  <g filter="url(#nd-clay)" fill="none">
+    <path d="M312 471Q350 463 392 469T472 469" stroke="#e9dcc0" stroke-width="13" stroke-dasharray="1.7 2.5"/>
+    <use href="#drop" fill="#e8dbc0"/>
+    <path d="M309 443Q350 435 392 443T478 443" stroke="#a9583a" stroke-width="4"/>
+    <path d="M310 451Q350 443 392 451T477 451" stroke="#7b774c" stroke-width="1.8"/>
+    <path d="M338 408Q331 438 341 466M388 404Q396 436 388 466M438 406Q430 438 441 470" stroke="#6b4a2e" stroke-opacity=".2" stroke-width="9"/>
+    <path d="M326 408Q320 438 328 466M374 406Q381 436 374 464M425 406Q418 438 428 470" stroke="#fffaf0" stroke-opacity=".5" stroke-width="6"/>
+    <use href="#drop" fill="url(#weave)"/><use href="#drop" fill="url(#nd-shade)" opacity=".55"/>
+    <use href="#fold" fill="#5a3b24" opacity=".35" y="5"/>
+    <use href="#fold" fill="#f3e9d4"/><use href="#fold" fill="url(#weave)"/>
+    <path d="M330 384Q390 371 456 381" stroke="#7d5a3b" stroke-opacity=".3" stroke-width="2.5"/>
+  </g>
+</svg>
+<header><b>Ostrel Pottery</b><span>Open Thursday to Sunday</span></header>
+<div class="words">
+  <h1>Nine bowls left from the October firing</h1>
+  <p>River clay and ash glaze, thrown by hand. No two rims are alike.</p>
+  <button type="button" popovertarget="nine">See what’s left</button>
+</div>
+<div id="nine" popover>
+  <ul><li><span>Supper bowl, chalk slip</span><span>4</span></li><li><span>Broth bowl, iron red</span><span>3</span></li><li><span>Salt cup, olive ash</span><span>2</span></li></ul>
+</div>
+</main>
+</body>
+</html>

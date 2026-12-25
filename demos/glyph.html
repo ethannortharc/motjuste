@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corvane Display, Drawer 7</title>
+<style id="core">
+.glyph {
+  --glyph-size: clamp(110px, 22vw, 250px); /* height of the em box in each slot */
+  --glyph-ink: #1d2920;                    /* the drawn shape */
+  --glyph-slot: #edf0e3;                   /* slot background */
+  --glyph-label: #fbfbf4;                  /* name strip */
+  --glyph-line: #1d292038;                 /* x-height and baseline */
+  --glyph-gap: 20px;                       /* space between slots */
+  display: grid;
+  grid-template-columns: 124px 1fr 1fr 1.25fr;
+  gap: var(--glyph-gap);
+  align-items: center;
+  color: var(--glyph-ink);
+  font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.glyph__defs { position: absolute; }
+.glyph__chars { margin: 0; }
+.glyph__chars b { display: block; font-size: 54px; font-weight: 400; line-height: 1.2; }
+.glyph__slot {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  background: var(--glyph-slot);
+  border-radius: 3px;
+  box-shadow: inset 0 2px 5px #1d292040, inset 0 0 0 1px #1d29201f, 0 1px 0 #ffffffb0;
+}
+.glyph__slot svg {
+  display: block;
+  width: 100%;
+  height: var(--glyph-size);
+  fill: var(--glyph-ink);
+}
+.glyph__lines {
+  stroke: var(--glyph-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.glyph__slot figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 10px;
+  padding: 6px 10px;
+  background: var(--glyph-label);
+  box-shadow: 0 1px 2px #1d292033;
+  transform: translateY(-10px);
+}
+@media (max-width: 640px) {
+  .glyph { --glyph-gap: 12px; grid-template-columns: 1fr 1fr; font-size: 12px; }
+  .glyph__chars, .glyph__slot:last-child { grid-column: 1 / -1; }
+  .glyph__chars { display: flex; align-items: baseline; gap: 14px; }
+  .glyph__chars b { font-size: 30px; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #1d2920;
+  background: #cfd8c4 radial-gradient(circle at 25% 0, #dfe6d5, transparent 65%) no-repeat;
+}
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 1640px;
+  margin: auto;
+  padding: 30px 48px;
+  display: grid;
+  align-content: center;
+  gap: 26px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 18px;
+  background: repeating-linear-gradient(90deg, #1d292080 0 1px, transparent 1px 10px) 0 100% / 100% 7px no-repeat;
+  font: 17px/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+h1 { margin: 0; font-size: 36px; font-weight: 400; letter-spacing: -.01em; }
+header p { margin: 0; font-style: italic; }
+main .glyph { --glyph-size: max(150px, min(31vh, 22vw)); }
+main .glyph__slot svg { filter: drop-shadow(0 5px 3px #1d292040); }
+
+/* pins, placed on the stem of each letter */
+.glyph__slot::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--pin) * var(--glyph-size));
+  top: calc(.51 * var(--glyph-size));
+  width: calc(.066 * var(--glyph-size));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 34% 28%, #ffd9c6 0 9%, #e4573a 32%, #a52c18 90%);
+  box-shadow: 3px 5px 4px #0009;
+}
+.alts .glyph__slot:nth-of-type(1) { --pin: .084; }
+.alts .glyph__slot:nth-of-type(2) { --pin: .105; }
+.alts .glyph__slot:nth-of-type(3) { --pin: -.073; }
+.liga .glyph__slot:nth-of-type(1) { --pin: -.048; }
+.liga .glyph__slot:nth-of-type(2) { --pin: 0; }
+.liga .glyph__slot:nth-of-type(3) { --pin: -.163; }
+
+/* f + i = fi */
+.liga .glyph__slot + .glyph__slot::before {
+  content: "+";
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--glyph-gap) / -2);
+  top: calc(var(--glyph-size) / 2);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #d5ddca;
+  font-size: 30px;
+  line-height: 42px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+.liga .glyph__slot:last-child::before { content: "="; }
+
+@media (max-width: 640px) {
+  main { padding: 14px 16px; gap: 14px; }
+  header { padding-bottom: 12px; font-size: 14px; }
+  h1 { font-size: 23px; }
+  main .glyph { --glyph-size: 104px; row-gap: 8px; }
+  .liga .glyph__slot + .glyph__slot::before { width: 24px; height: 24px; font-size: 19px; line-height: 24px; }
+  .liga .glyph__slot:last-child::before { left: 50%; top: -8px; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Corvane Display</h1><p>Drawer 7, lowercase</p></header>
+
+<div class="alts">
+<!-- use:start -->
+<section class="glyph">
+  <svg class="glyph__defs" width="0" height="0" aria-hidden="true"><defs>
+    <path id="glyph-lines" class="glyph__lines" d="M-2000 260H3000M-2000 700H3000"/>
+    <path id="glyph-bowl" fill-rule="evenodd" d="M32 480a178 230 0 0 1 356 0a178 230 0 0 1-356 0ZM128 480a100 206 0 0 0 200 0a100 206 0 0 0-200 0Z"/>
+    <g id="glyph-a">
+      <path d="M360 600V395C360 298 305 250 210 250C122 250 60 300 60 362A44 44 0 0 0 148 362C148 338 130 320 112 318C132 288 166 272 204 272C250 272 268 312 268 385V622C272 680 306 708 360 708C404 708 430 684 448 644L434 634C424 652 412 664 394 664C372 664 360 645 360 600Z"/>
+      <path d="M270 432C130 452 36 500 36 598C36 668 84 710 152 710C210 710 254 680 274 622L268 600C256 648 226 674 192 674C154 674 132 642 132 588C132 516 180 472 270 456Z"/>
+    </g>
+    <g id="glyph-a-single">
+      <use href="#glyph-bowl"/>
+      <path d="M300 290L392 254V600C392 645 404 664 426 664C444 664 456 652 466 634L480 644C462 684 436 708 392 708C338 708 304 680 300 622Z"/>
+    </g>
+    <g id="glyph-a-swash" transform="skewX(-12)">
+      <use href="#glyph-bowl"/>
+      <path d="M300 290L392 254V590C392 640 420 666 470 678C540 695 590 730 672 730C760 730 822 690 822 610H838C838 710 770 780 670 780C570 780 500 712 400 708C340 706 304 680 300 622Z"/>
+      <circle cx="798" cy="608" r="40"/>
+    </g>
+  </defs></svg>
+  <p class="glyph__chars"><b>a</b>U+0061</p>
+  <figure class="glyph__slot">
+    <svg viewBox="-188 0 860 860" role="img" aria-label="Double-storey a"><use href="#glyph-lines"/><use href="#glyph-a"/></svg>
+    <figcaption><span>a</span><span>No. 068</span></figcaption>
+  </figure>
+  <figure class="glyph__slot">
+    <svg viewBox="-174 0 860 860" role="img" aria-label="Single-storey a"><use href="#glyph-lines"/><use href="#glyph-a-single"/></svg>
+    <figcaption><span>a.ss01</span><span>No. 412</span></figcaption>
+  </figure>
+  <figure class="glyph__slot">
+    <svg viewBox="-115 0 860 860" role="img" aria-label="Swash a"><use href="#glyph-lines"/><use href="#glyph-a-swash"/></svg>
+    <figcaption><span>a.swsh</span><span>No. 437</span></figcaption>
+  </figure>
+</section>
+<!-- use:end -->
+</div>
+
+<div class="liga">
+<section class="glyph">
+  <p class="glyph__chars"><b>f i</b>U+0066 U+0069</p>
+  <figure class="glyph__slot">
+    <svg viewBox="-213 0 860 860" role="img" aria-label="f"><use href="#glyph-lines"/><path d="M130 682V210C130 108 190 50 282 50C342 50 384 86 384 132A42 42 0 0 1 300 132C300 110 314 94 336 90C322 76 304 70 286 70C240 70 222 112 222 190V682H300V700H56V682ZM50 262H310V284H50Z"/></svg>
+    <figcaption><span>f</span><span>No. 073</span></figcaption>
+  </figure>
+  <figure class="glyph__slot">
+    <svg viewBox="-254 0 860 860" role="img" aria-label="i"><use href="#glyph-lines"/><path d="M60 262H222V682H292V700H60V682H130V284H60Z"/><circle cx="174" cy="128" r="54"/></svg>
+    <figcaption><span>i</span><span>No. 076</span></figcaption>
+  </figure>
+  <figure class="glyph__slot">
+    <svg viewBox="-114 0 860 860" role="img" aria-label="f and i joined in one shape"><use href="#glyph-lines"/><path d="M130 262V220C130 108 214 48 344 48C452 48 520 84 520 138A52 52 0 0 1 416 138C416 112 434 94 456 88C428 74 392 68 352 68C256 68 222 116 222 200V262H512V682H582V700H350V682H420V284H222V682H296V700H56V682H130V284H50V262Z"/></svg>
+    <figcaption><span>f_i</span><span>No. 391</span></figcaption>
+  </figure>
+</section>
+</div>
+</main>
+</body>
+</html>

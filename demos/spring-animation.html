@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pogo Lever</title>
+<style id="core">
+.spring-animation {
+  --height: 320px;      /* size of the whole piece */
+  --duration: 4.8s;     /* pull, release, settle, rest */
+  --loops: infinite;    /* 1 = play once and stay on the target */
+  --knob: #ffd51f;      /* moving part and its ghosts */
+  --rail: #c60c4c;      /* rail and wave */
+  --ink: #4d0a34;       /* target line and details */
+  --light: #fff3e2;     /* target line inside the rail */
+  --pull: calc(var(--height) / 2); /* distance from start to target */
+  display: grid;
+  grid-template-columns: calc(var(--height) * .21) 1fr;
+  gap: calc(var(--height) * .09);
+  height: var(--height);
+}
+.spring-animation__rail, .spring-animation__graph { position: relative; }
+.spring-animation__rail {
+  border-radius: 999px;
+  background: var(--rail);
+  box-shadow: 0 0 0 calc(var(--height) * .02) var(--rail);
+}
+/* the target sits 40% from the top, in the rail and in the graph */
+.spring-animation__rail::before, .spring-animation__graph::after {
+  content: ""; position: absolute; inset: calc(40% - 1.5px) 0 auto;
+  border-top: 3px dashed var(--light);
+}
+.spring-animation__graph::after { border-color: var(--ink); }
+.spring-animation__knob, .spring-animation__ghost, .spring-animation__dot {
+  --size: calc(var(--height) * .18);
+  position: absolute; top: 40%; left: 50%;
+  width: var(--size); height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--knob);
+}
+.spring-animation__knob {
+  background: linear-gradient(var(--ink) 0 0) center / 54% 5px no-repeat, var(--knob);
+  box-shadow: inset 0 0 0 calc(var(--size) * .1) #ffb800, 0 0 0 3px var(--ink);
+}
+/* ghosts: the start, then every turning point */
+.spring-animation__ghost { translate: 0 calc(var(--pull) * var(--at)); box-shadow: inset 0 0 0 2px var(--knob); }
+.spring-animation__ghost:nth-child(1) { --at: 1; opacity: .3; }
+.spring-animation__ghost:nth-child(2) { --at: -.58; opacity: .64; }
+.spring-animation__ghost:nth-child(3) { --at: .34; opacity: .48; }
+.spring-animation__ghost:nth-child(4) { --at: -.2; opacity: .34; }
+.spring-animation__ghost:nth-child(5) { --at: .11; opacity: .22; }
+.spring-animation__graph svg { position: absolute; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
+.spring-animation__graph path { vector-effect: non-scaling-stroke; }
+.spring-animation__guides { stroke: var(--ink); stroke-width: 2.5px; stroke-dasharray: 0 8; opacity: .55; }
+.spring-animation__wave { stroke: var(--rail); stroke-width: calc(var(--height) * .029); }
+.spring-animation__time { position: absolute; inset: 0; z-index: 1; pointer-events: none; animation: spring-animation-time var(--duration) linear var(--loops); }
+.spring-animation__dot { --size: calc(var(--height) * .064); left: 100%; box-shadow: 0 0 0 3px var(--ink); }
+.spring-animation__knob, .spring-animation__dot {
+  animation: spring-animation-settle var(--duration) cubic-bezier(.37, 0, .63, 1) var(--loops);
+}
+/* equal beats of 9%, each swing about .58 of the one before */
+@keyframes spring-animation-settle {
+  0%, 81%, 100% { translate: 0 0; }
+  14%, 18% { translate: 0 var(--pull); }
+  27% { translate: 0 calc(var(--pull) * -.58); }
+  36% { translate: 0 calc(var(--pull) * .34); }
+  45% { translate: 0 calc(var(--pull) * -.2); }
+  54% { translate: 0 calc(var(--pull) * .11); }
+  63% { translate: 0 calc(var(--pull) * -.065); }
+  72% { translate: 0 calc(var(--pull) * .035); }
+}
+@keyframes spring-animation-time {
+  0% { translate: 0; opacity: 1; }
+  4% { translate: 0; opacity: 0; }
+  4.01%, 14% { translate: -100%; opacity: 0; }
+  18% { translate: -100%; opacity: 1; }
+  99%, 100% { translate: 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spring-animation * { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --h: clamp(280px, min(100svh - 250px, 44vw), 760px);
+  margin: 0; min-height: 100svh;
+  background: #ff9fcb; color: #4d0a34;
+  font: 700 20px/1.35 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", Nunito, "Segoe UI", system-ui, sans-serif;
+}
+.awning {
+  height: 52px;
+  background:
+    radial-gradient(circle 32px at 32px 20px, #c60c4c 97%, #0000) 0 0 / 128px 100%,
+    radial-gradient(circle 32px at 96px 20px, #fff3e2 97%, #0000) 0 0 / 128px 100%,
+    linear-gradient(90deg, #c60c4c 50%, #fff3e2 0) 0 0 / 128px 20px repeat-x;
+}
+main { max-width: 1680px; margin: auto; padding: 28px 60px 40px; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: 34px; }
+h1 { margin: 0; font-size: clamp(50px, 6.6vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+header p { margin: 0 0 6px; text-align: right; }
+header span { display: block; }
+.rig { position: relative; height: var(--h); }
+.rig .spring-animation { --height: var(--h); }
+.marks { position: absolute; inset: 0 0 0 calc(var(--h) * .3); font-size: 21px; line-height: 1; font-variant-numeric: tabular-nums; }
+.marks span {
+  position: absolute; translate: -50% -50%;
+  left: calc(var(--x) / 9 * 100%);
+  top: calc(40% + var(--y) * .5% + var(--side) * 1.75em);
+}
+/* on a phone the whole rig turns: the lever slides sideways, time runs down */
+@media (max-width: 760px) {
+  body { --h: min(100vw - 56px, 420px); --long: max(400px, 100svh - 274px); font-size: 17px; }
+  main { padding: 20px 28px 28px; }
+  header { display: block; margin-bottom: 26px; }
+  header p { margin: 8px 0 0; text-align: left; }
+  .stage { position: relative; width: var(--h); height: var(--long); margin: auto; }
+  .rig { position: absolute; top: 0; left: 100%; width: var(--long); transform-origin: 0 0; transform: rotate(90deg); }
+  .marks { font-size: 15px; }
+  .marks span { rotate: -90deg; }
+}
+</style>
+</head>
+<body>
+<div class="awning"></div>
+<main>
+  <header>
+    <h1>Pogo Lever</h1>
+    <p><span>Pull, let go, stand well back.</span><span>£14 at Tock &amp; Mimble</span></p>
+  </header>
+  <div class="stage"><div class="rig">
+<!-- use:start -->
+<div class="spring-animation" role="img" aria-label="A yellow knob is pulled back, released, flies past its mark and swings less and less until it rests on it">
+  <div class="spring-animation__rail">
+    <i class="spring-animation__ghost"></i>
+    <i class="spring-animation__ghost"></i>
+    <i class="spring-animation__ghost"></i>
+    <i class="spring-animation__ghost"></i>
+    <i class="spring-animation__ghost"></i>
+    <b class="spring-animation__knob"></b>
+  </div>
+  <div class="spring-animation__graph">
+    <svg viewBox="0 -80 900 200" preserveAspectRatio="none" aria-hidden="true">
+      <path class="spring-animation__guides" d="M0-58H100M0 34H200M0-20H300M0 11H400"/>
+      <path class="spring-animation__wave" d="M0 100C37 100 63-58 100-58S163 34 200 34S263-20 300-20S363 11 400 11S463-6.5 500-6.5S563 3.5 600 3.5S663 0 700 0H900"/>
+    </svg>
+    <div class="spring-animation__time"><b class="spring-animation__dot"></b></div>
+  </div>
+</div>
+<!-- use:end -->
+    <div class="marks" aria-hidden="true">
+      <span style="--x:1;--y:-58;--side:-1">+58</span>
+      <span style="--x:2;--y:34;--side:1">−34</span>
+      <span style="--x:3;--y:-20;--side:-1">+20</span>
+      <span style="--x:4;--y:11;--side:1">−11</span>
+      <span style="--x:8;--y:0;--side:-1">0</span>
+    </div>
+  </div></div>
+</main>
+</body>
+</html>

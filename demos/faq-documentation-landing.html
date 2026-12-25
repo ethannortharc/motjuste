@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oddfern: what does your plant need?</title>
+<style id="core">
+.faq-documentation-landing{
+  --brand:#2f7040;   /* hero, icons, search button */
+  --deep:#18402a;    /* text and contact panel */
+  --paper:#fff3c4;   /* page */
+  --card:#fffdf4;    /* tiles, open answer */
+  --accent:#ffe078;  /* contact button, focus ring */
+  --width:1120px;    /* content width */
+  --bar:88px;        /* search bar height */
+  --gap:24px;        /* space between sections */
+  --cols:6;          /* topic tiles per row */
+  display:flex;flex-direction:column;gap:var(--gap);padding-bottom:var(--gap);
+  background:var(--paper);color:var(--deep);
+  font:400 17px/1.4 "Avenir Next",Seravek,"Segoe UI",system-ui,sans-serif;
+}
+.faq-documentation-landing *{box-sizing:border-box;margin:0}
+.faq-documentation-landing a{color:inherit;text-decoration:none}
+.faq-documentation-landing :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.faq-documentation-landing svg{flex:none;fill:none;stroke:var(--brand);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.faq-documentation-landing__hero>*,.faq-documentation-landing__topics,.faq-documentation-landing__answers{width:min(var(--width),100% - 40px);margin-inline:auto}
+
+/* The colour stops halfway down the search bar, so the bar sits on the edge */
+.faq-documentation-landing__hero{padding-top:32px;text-align:center;color:#fff;background:linear-gradient(var(--brand) 0 0) top/100% calc(100% - var(--bar)/2) no-repeat}
+.faq-documentation-landing__question{font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.faq-documentation-landing__lead{padding-top:6px;font-size:18px}
+.faq-documentation-landing__search{position:relative;z-index:1;display:flex;align-items:center;gap:16px;height:var(--bar);margin-top:28px;padding:0 12px 0 24px;background:#fff;color:var(--deep);border:4px solid var(--deep);border-radius:22px;box-shadow:0 16px 28px -16px var(--deep)}
+.faq-documentation-landing__search:focus-within{outline:4px solid var(--accent)}
+.faq-documentation-landing__search svg{width:calc(var(--bar)*.42)}
+.faq-documentation-landing__search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:calc(var(--bar)*.3);appearance:none}
+.faq-documentation-landing__search input::placeholder{color:#56705d;opacity:1}
+.faq-documentation-landing__search button{height:calc(100% - 20px);padding:0 calc(var(--bar)*.4);border:0;border-radius:13px;background:var(--brand);color:#fff;font:inherit;font-size:calc(var(--bar)*.24);font-weight:600;cursor:pointer}
+.faq-documentation-landing__search button:hover{background:var(--deep)}
+.faq-documentation-landing__hints{display:none;position:absolute;inset:calc(100% + 10px) 0 auto;padding:10px;list-style:none;text-align:left;background:#fff;border-radius:18px;box-shadow:0 0 0 2px var(--deep),0 24px 40px -16px var(--deep)}
+.faq-documentation-landing__search:focus-within .faq-documentation-landing__hints,.faq-documentation-landing__hints:active{display:block}
+.faq-documentation-landing__hints a{display:block;padding:10px 14px;border-radius:10px}
+.faq-documentation-landing__hints a:is(:hover,:focus-visible){background:var(--paper)}
+
+.faq-documentation-landing__topics{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:14px}
+.faq-documentation-landing__topics a{display:grid;padding:14px 16px;background:var(--card);border-radius:16px;font-weight:600;line-height:1.25}
+.faq-documentation-landing__topics svg{width:40px;margin:0 0 8px -3px}
+.faq-documentation-landing__topics small{font-size:14px;font-weight:400;opacity:.8}
+.faq-documentation-landing__topics a:hover{background:var(--brand);color:#fff}
+.faq-documentation-landing__topics a:hover svg{stroke:var(--accent)}
+
+.faq-documentation-landing__answers{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px}
+.faq-documentation-landing__faq h2{padding:0 16px 6px;font-size:26px;line-height:1.2}
+.faq-documentation-landing__faq details:not([open],:last-child){border-bottom:1px solid #18402a38}
+.faq-documentation-landing__faq details[open]{background:var(--card);border-radius:14px}
+.faq-documentation-landing__faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 16px;font-weight:600;list-style:none;cursor:pointer}
+.faq-documentation-landing__faq summary::-webkit-details-marker{display:none}
+.faq-documentation-landing__faq summary::after{content:"";flex:none;width:24px;height:24px;border-radius:50%;color:var(--brand);background:linear-gradient(currentColor 0 0) center/14px 2.5px no-repeat,linear-gradient(currentColor 0 0) center/2.5px 14px no-repeat}
+.faq-documentation-landing__faq [open] summary::after{color:#fff;background-size:12px 2.5px,0 0;background-color:var(--brand)}
+.faq-documentation-landing__faq p{padding:0 56px 13px 16px;font-size:15.5px;line-height:1.5}
+
+.faq-documentation-landing__contact{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border-radius:22px;background:var(--deep);color:#fff}
+.faq-documentation-landing__contact h2{font-size:40px;line-height:1.1;letter-spacing:-.02em;color:var(--accent)}
+.faq-documentation-landing__contact p{padding-bottom:12px;font-size:18px}
+.faq-documentation-landing__contact a{margin-top:auto;padding:14px 28px;border-radius:14px;background:var(--accent);color:var(--deep);font-size:20px;font-weight:700}
+.faq-documentation-landing__contact a:is(:hover,:focus-visible){background:#fff;outline-color:var(--accent)}
+
+@media (max-width:900px){
+  .faq-documentation-landing{--cols:3}
+  .faq-documentation-landing__answers{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .faq-documentation-landing{--cols:2;--bar:68px}
+  .faq-documentation-landing__hero{text-align:left}
+  .faq-documentation-landing__search{gap:10px;padding:0 8px 0 14px;border-width:3px;border-radius:18px}
+  .faq-documentation-landing__search input{font-size:17px}
+  .faq-documentation-landing__search button{height:calc(100% - 14px);padding:0 15px}
+  .faq-documentation-landing__faq p{padding-right:24px}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;background:#fff3c4}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;height:60px;background:#2f7040;color:#ffe078;font:700 22px/1 "Avenir Next",Seravek,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+.brand svg{width:24px;fill:currentColor}
+.faq-documentation-landing{--gap:clamp(24px,3vh,40px)}
+/* Two houseplants use the search bar as their shelf */
+.faq-documentation-landing__hero{position:relative;isolation:isolate;padding-top:clamp(8px,36vh - 280px,140px)}
+.faq-documentation-landing__hero::before,.faq-documentation-landing__hero::after{content:"";position:absolute;z-index:-1;bottom:var(--bar);width:120px;height:170px;background:center bottom/contain no-repeat}
+.faq-documentation-landing__hero::before{left:calc(max(20px,50% - 560px) + 26px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 170'%3E%3Cpath fill='%236fb556' d='M42 116C28 92 18 62 15 32c20 20 33 52 37 84z'/%3E%3Cpath fill='%23cdea93' d='M68 116c2-32 16-66 36-88 1 32-8 64-24 88z'/%3E%3Cpath fill='%239bd071' d='M50 116C42 80 44 38 56 3c14 35 17 77 12 113z'/%3E%3Cpath fill='none' stroke='%2318402a' stroke-opacity='.45' stroke-width='2' stroke-linecap='round' d='M57 24l2 88M24 54l20 56M95 50l-19 60'/%3E%3Cpath fill='%23ffe078' d='M31 122h58l-7 48H38z'/%3E%3Cpath fill='%23fff3c4' d='M26 110h68v15H26z'/%3E%3C/svg%3E")}
+.faq-documentation-landing__hero::after{right:calc(max(20px,50% - 560px) + 26px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 170'%3E%3Cpath fill='none' stroke='%23cdea93' stroke-width='3' d='M60 118C58 84 44 62 28 48M60 118C62 80 62 50 60 24M60 118c2-34 16-58 34-72M60 118C52 98 38 88 18 86M60 118c6-18 20-28 42-32'/%3E%3Cg fill='%239bd071'%3E%3Ccircle cx='27' cy='46' r='18'/%3E%3Ccircle cx='95' cy='44' r='19'/%3E%3Ccircle cx='60' cy='70' r='15'/%3E%3C/g%3E%3Cg fill='%23cdea93'%3E%3Ccircle cx='60' cy='21' r='19'/%3E%3Ccircle cx='103' cy='86' r='15'/%3E%3C/g%3E%3Ccircle cx='17' cy='86' r='15' fill='%236fb556'/%3E%3Cg fill='%2318402a' fill-opacity='.5'%3E%3Ccircle cx='60' cy='24' r='3'/%3E%3Ccircle cx='28' cy='48' r='3'/%3E%3Ccircle cx='94' cy='46' r='3'/%3E%3Ccircle cx='60' cy='72' r='3'/%3E%3C/g%3E%3Cpath fill='%23fff3c4' d='M26 116h68c0 30-7 54-20 54H46c-13 0-20-24-20-54z'/%3E%3Cpath fill='%23ffe078' d='M28 132h64l-3 14H31z'/%3E%3C/svg%3E")}
+.faq-documentation-landing__contact{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23265a3a' d='M40 160C10 80 70 10 190 10c0 120-70 180-150 150z'/%3E%3Cpath fill='none' stroke='%2318402a' stroke-width='5' stroke-linecap='round' d='M10 190 150 50M70 130V70M70 130h62M104 96V48M104 96h50'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:230px;background-position:right -46px bottom -34px}
+@media (max-width:900px){
+  .faq-documentation-landing__hero::before{display:none}
+  .faq-documentation-landing__hero::after{right:28px;width:92px;height:130px}
+  .faq-documentation-landing__question,.faq-documentation-landing__lead{padding-right:100px}
+  .faq-documentation-landing__hero{text-align:left}
+  .brand{justify-content:flex-start;padding-left:20px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22V12C5 12 2 8 2 3c6 0 9 3 10 7 1-3 4-5 10-5 0 6-3 9-9 9v8z"/></svg>Oddfern</header>
+<!-- use:start -->
+<main class="faq-documentation-landing">
+  <section class="faq-documentation-landing__hero">
+    <h1 class="faq-documentation-landing__question">What does your plant need?</h1>
+    <p class="faq-documentation-landing__lead">Search 86 short guides on care, deliveries and your plan.</p>
+    <!-- For live results, replace method="dialog" with action="/your-search" -->
+    <form class="faq-documentation-landing__search" role="search" method="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10.500a6.500 6.500 0 1 1-13 0 6.500 6.500 0 0 1 13 0zM15.500 15.500 21 21"/></svg>
+      <input type="search" name="q" required autocomplete="off" aria-label="Search the guides" placeholder="Try “yellow leaves”">
+      <button>Search</button>
+      <ul class="faq-documentation-landing__hints">
+        <li><a href="#fdl-leaves">Yellow leaves</a></li>
+        <li><a href="#fdl-delivery">Broken stem on arrival</a></li>
+        <li><a href="#fdl-plan">Skip a month</a></li>
+      </ul>
+    </form>
+  </section>
+  <nav class="faq-documentation-landing__topics" aria-label="Topics">
+    <a href="#fdl-leaves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11zM9 14.500a3 3 0 0 0 3 3"/></svg>Watering <small>18 guides</small></a>
+    <a href="#fdl-light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Light <small>14 guides</small></a>
+    <a href="#fdl-leaves"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18C3 10 9 4 20 4c0 11-6 17-14 14zM3 21 14 10M10 14v-4M10 14h4"/></svg>Leaves &amp; pests <small>22 guides</small></a>
+    <a href="#fdl-pot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14M6.500 11 8 21h8l1.500-10M12 11V6M12 6c0-2 2-4 5-4 0 3-2 4-5 4zM12 8c0-2-2-4-5-4 0 3 2 4 5 4z"/></svg>Repotting <small>11 guides</small></a>
+    <a href="#fdl-delivery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.500 9-5 9 5v9l-9 5-9-5zM3 7.500l9 5 9-5M12 12.500v9M7.500 5l9 5"/></svg>Deliveries <small>9 guides</small></a>
+    <a href="#fdl-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16V20H4zM4 10.500h16M8 3v4.500M16 3v4.500M9 15.500l2 2 4-4"/></svg>Your plan <small>12 guides</small></a>
+  </nav>
+  <div class="faq-documentation-landing__answers">
+    <section class="faq-documentation-landing__faq">
+      <h2>Asked most this week</h2>
+      <details name="fdl" open><summary>Why are the leaves turning yellow?</summary><p id="fdl-leaves">Usually too much water. Let the top 3 cm of soil dry out, empty the saucer, and new growth should come in green.</p></details>
+      <details name="fdl"><summary>Can it live in a dim room?</summary><p id="fdl-light">Snake plants and most ferns can. Anything with patterned leaves wants to be within two metres of a window.</p></details>
+      <details name="fdl"><summary>When should I move it to a bigger pot?</summary><p id="fdl-pot">When roots show at the drainage holes, ideally in spring. Go up one size only, about 3 cm wider.</p></details>
+      <details name="fdl"><summary>What if a stem arrives broken?</summary><p id="fdl-delivery">Keep the plant and send us a photo within seven days. We’ll put a replacement in your next box.</p></details>
+      <details name="fdl"><summary>Can I skip a month?</summary><p id="fdl-plan">Yes. Open your plan and choose “Skip next box” before the 20th. You won’t be charged for that month.</p></details>
+    </section>
+    <aside class="faq-documentation-landing__contact">
+      <h2>Still stuck?</h2>
+      <p>Send a photo of the patient. A grower will write back within one working day.</p>
+      <a href="mailto:growers@oddfern.example">Contact us</a>
+    </aside>
+  </div>
+</main>
+<!-- use:end -->
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two notes on the fridge</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1b2c36;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--shout:Impact,Haettenschweiler,"Avenir Next Condensed","Arial Narrow",sans-serif-condensed,sans-serif;--plain:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;--round:"Arial Rounded MT Bold",ui-rounded,"SF Pro Rounded","Trebuchet MS",sans-serif}
+html{background:#a5cdc7}
+body{min-height:100vh;color:var(--ink);font-family:var(--plain);background:#a5cdc7;position:relative;overflow-x:hidden}
+ul,ol{list-style:none}
+main{position:relative;display:grid;gap:16px;padding:16px 12px 20px;max-width:640px;margin:auto}
+.defs{position:absolute;width:0;height:0}
+article{position:relative}
+.pan{position:absolute;overflow:visible;filter:drop-shadow(0 3px 2px #0004)}
+li:nth-child(1){--i:0;--c:#1c5aa6;--p:#d3e5fa;--d:#94c3f6}
+li:nth-child(2){--i:1;--c:#ad2566;--p:#f9d8e6;--d:#f3a0c3}
+li:nth-child(3){--i:2;--c:#25723a;--p:#d2edcf;--d:#93d58f}
+li:nth-child(4){--i:3;--c:#ad4e00;--p:#ffe3b8;--d:#ffbd5e}
+
+/* the shouted note */
+.shout{color:#fff;padding:14px 16px 16px;filter:drop-shadow(0 5px 5px #12343055)}
+.shout::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:conic-gradient(from 20deg at 64% 30%,#0001 0 70deg,#fff1 0 140deg,#0000 0 225deg,#0002 0 290deg,#fff1 0),conic-gradient(from 80deg at 28% 72%,#0000 0 60deg,#0001 0 130deg,#fff1 0 200deg,#0000 0 280deg,#0001 0),#c42d1d;
+ clip-path:polygon(0 1%,9% 0,22% .8%,41% 0,63% 1%,84% .2%,100% 1.2%,99% 14%,100% 31%,98.8% 52%,100% 74%,99% 90%,100% 99%,92% 98%,85% 99.6%,74% 98.2%,66% 100%,53% 98.4%,44% 99.7%,31% 98%,20% 99.8%,11% 98.4%,0 100%,1.2% 80%,0 61%,1% 38%,0 20%)}
+.shout,.calm{isolation:isolate}
+.shout h2{font:400 26px/1 var(--shout);text-transform:uppercase;letter-spacing:.02em}
+.shout ul{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:12px}
+.shout q{quotes:none;display:block;font:400 22px/1.04 var(--shout);text-transform:uppercase;letter-spacing:.012em;text-wrap:balance}
+.shout q span{background:linear-gradient(#36090a,#36090a) no-repeat 0 54%/0 .15em;animation:strike 16s calc(var(--i)*4s - 16s) infinite}
+.shout small{display:block;font-size:14px;font-weight:600;line-height:1.35;margin-top:3px}
+.shout .pan{width:64px;right:14px;top:-6px}
+
+/* the note that can be heard */
+.calm{background:#fcfdfa;padding:16px 14px 18px 58px;box-shadow:0 1px 0 #fff inset,0 2px 3px #12343033,0 12px 24px #12343040}
+.calm h2{font:italic 400 24px/1.1 var(--serif);margin-left:-42px}
+.calm ol{display:grid;gap:15px;margin-top:14px}
+.calm li{position:relative}
+.calm li::before{content:counter(n);counter-increment:n;position:absolute;left:-46px;top:-3px;width:36px;text-align:center;
+ font:900 50px/1 var(--round);color:var(--c);text-shadow:-1px -1px 0 var(--d),1px 2px 0 #0003,2px 5px 5px #0004;
+ animation:lift 16s calc(var(--i)*4s - 16s) infinite}
+.calm ol{counter-reset:n}
+.tag{font-size:13px;line-height:1.35;color:#4a5b64}
+.tag b{color:var(--c);font-size:15px;font-weight:700;margin-right:.4em}
+.say{font:400 clamp(21px,5.5vw,32px)/1.32 var(--serif);margin-top:.12em}
+.say em{font-style:normal;padding:0 .12em;margin:0 -.12em;border-radius:.12em;background:linear-gradient(var(--d),var(--d)) no-repeat 0 0/0 100% var(--p);animation:sweep 16s calc(var(--i)*4s - 16s) infinite}
+.also{font:400 clamp(18px,4.6vw,27px)/1.32 var(--serif);margin-top:.45em}
+.calm .pan{width:78px;right:16px;top:-9px}
+.handle{display:none}
+
+@media (min-width:900px){
+ :root{--u:min(1vw,1.6vh)}
+ body{height:100vh;min-height:0;overflow:hidden}
+ main{height:100vh;max-width:none;padding:0;gap:calc(var(--u)*1.8);grid-template:calc(var(--u)*56.6)/calc(var(--u)*29) calc(var(--u)*60);place-content:center}
+ article{display:flex;flex-direction:column}
+ .shout{padding:calc(var(--u)*2.2) calc(var(--u)*2.2) calc(var(--u)*2);transform:rotate(-1.5deg)}
+ .calm{padding:calc(var(--u)*2.2) calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*8.6);transform:rotate(.4deg)}
+ .shout h2,.calm h2{height:calc(var(--u)*4.4);font-size:calc(var(--u)*3.5)}
+ .calm h2{margin-left:calc(var(--u)*-6)}
+ .shout ul,.calm ol{flex:1;margin:0;gap:0;grid-template:repeat(4,1fr)/1fr}
+ li{align-self:center}
+ .shout q{font-size:calc(var(--u)*3.45)}
+ .shout small{font-size:max(13px,calc(var(--u)*1.55));margin-top:calc(var(--u)*.35)}
+ .calm li::before{font-size:calc(var(--u)*6.6);width:calc(var(--u)*5);left:calc(var(--u)*-6.9);top:50%;margin-top:-.5em}
+ .tag{font-size:max(13px,calc(var(--u)*1.35))}
+ .tag b{font-size:max(14px,calc(var(--u)*1.75))}
+ .say{font-size:calc(var(--u)*2.95);line-height:1.28}
+ .also{font-size:calc(var(--u)*2.4);line-height:1.28;margin-top:calc(var(--u)*.95)}
+ .shout .pan{width:calc(var(--u)*8);right:calc(var(--u)*1.6);top:calc(var(--u)*-1)}
+ .calm .pan{width:calc(var(--u)*10);right:calc(var(--u)*2.4);top:calc(var(--u)*-1.2)}
+ .handle{display:block;position:absolute;right:16px;top:27%;height:46%;width:15px;border-radius:8px;background:linear-gradient(90deg,#f4f8f8,#c3d0d1 45%,#7f9193);box-shadow:-5px 7px 8px #12343044}
+}
+@keyframes lift{0%,25%,100%{transform:none}4%,20%{transform:translateY(-6%) rotate(-7deg) scale(1.12)}}
+@keyframes sweep{0%{background-size:0 100%;background-position:0 0}5%{background-size:100% 100%;background-position:0 0}21%{background-size:100% 100%;background-position:100% 0}26%,100%{background-size:0 100%;background-position:100% 0}}
+@keyframes strike{0%{background-size:0 .15em;background-position:0 54%}5%{background-size:100% .15em;background-position:0 54%}21%{background-size:100% .15em;background-position:100% 54%}26%,100%{background-size:0 .15em;background-position:100% 54%}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><symbol id="pan" viewBox="0 0 120 64" overflow="visible">
+<g transform="rotate(-9 60 32)"><rect x="54" y="26" width="64" height="12" rx="6" fill="#22333c"/><circle cx="111" cy="32" r="2.6" fill="#a5cdc7"/><circle cx="32" cy="32" r="29" fill="#22333c"/><circle cx="32" cy="32" r="23" fill="#3d525c"/><path d="M15 32a17 17 0 0 1 17-17" fill="none" stroke="#8ba0a8" stroke-width="3" stroke-linecap="round"/></g>
+</symbol></svg>
+<main>
+<article class="shout" aria-label="The note as it first came out">
+<svg class="pan" viewBox="0 0 120 64" aria-hidden="true"><use href="#pan"/></svg>
+<h2>Milo!!</h2>
+<ul>
+<li><q><span>You never wash up!</span></q><small>× generalises</small></li>
+<li><q><span>You drive me mad.</span></q><small>× blames</small></li>
+<li><q><span>You’re so selfish.</span></q><small>× labels</small></li>
+<li><q><span>Do them tonight!</span></q><small>× demands</small></li>
+</ul>
+</article>
+<article class="calm" aria-label="The same concern, said in four parts">
+<svg class="pan" viewBox="0 0 120 64" aria-hidden="true"><use href="#pan"/></svg>
+<h2>Dear Milo,</h2>
+<ol>
+<li><p class="tag"><b>Observation</b> what a camera would show</p><p class="say"><em>Three mornings this week</em>, your pans were in the sink at 7.</p></li>
+<li><p class="tag"><b>Feeling</b> mine, not your fault</p><p class="say">I felt <em>tense and tired</em>,</p></li>
+<li><p class="tag"><b>Need</b> one that everyone has</p><p class="say">because I need <em>calm</em> before work.</p></li>
+<li><p class="tag"><b>Request</b> doable, and a no is fine</p><p class="say"><em>Would you wash them before bed?</em></p><p class="also">If not, what could work for you?</p></li>
+</ol>
+</article>
+</main>
+<div class="handle" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ondel armchair | Tarnby Workshop</title>
+<style id="core">
+@property --cos{syntax:"<number>";inherits:true;initial-value:1}
+@property --sin{syntax:"<number>";inherits:true;initial-value:0}
+@property --sway{syntax:"<angle>";inherits:true;initial-value:0deg}
+@property --zoom{syntax:"<integer>";inherits:true;initial-value:100}
+@property --fabric{syntax:"<color>";inherits:true;initial-value:#6f7c40}
+.interactive-3d-configurator{
+  --moss:#6f7c40;--clay:#b9583a;--oat:#d9c9a9;--night:#34466b; /* fabric colours */
+  --walnut:#74472b;--ash:#cda573;--steel:#2b2d31; /* leg colours */
+  --stage:#e2cec9; /* room colour */
+  --ink:#21241d; /* text and button */
+  --price:1480; /* base price, options add to it */
+  --turn:45;--zoom:100; /* view, set by the controls */
+  --fabric:var(--moss);--legs:var(--walnut);--fabric-price:0;--leg-price:0;--leg-height:16;
+  display:grid;grid-template-columns:minmax(0,1fr) 25rem;min-height:36rem;color:var(--ink);background:#fff;
+  font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;transition:--fabric .4s,--zoom .4s}
+/* choices → values */
+.interactive-3d-configurator:has([value=clay]:checked){--fabric:var(--clay);--fabric-price:90}
+.interactive-3d-configurator:has([value=oat]:checked){--fabric:var(--oat);--fabric-price:40}
+.interactive-3d-configurator:has([value=night]:checked){--fabric:var(--night);--fabric-price:140}
+.interactive-3d-configurator:has([value=ash]:checked){--legs:var(--ash);--leg-price:30}
+.interactive-3d-configurator:has([value=steel]:checked){--legs:var(--steel);--leg-price:60;--leg-height:11}
+.interactive-3d-configurator:has([value="0"]:checked){--turn:0}
+.interactive-3d-configurator:has([value="90"]:checked){--turn:90}
+.interactive-3d-configurator:has([value="135"]:checked){--turn:135}
+.interactive-3d-configurator:has([value="180"]:checked){--turn:180}
+.interactive-3d-configurator:has([value="225"]:checked){--turn:225}
+.interactive-3d-configurator:has([value="270"]:checked){--turn:270}
+.interactive-3d-configurator:has([value="315"]:checked){--turn:315}
+.interactive-3d-configurator:has([value="80"]:checked){--zoom:80}
+.interactive-3d-configurator:has([value="130"]:checked){--zoom:130}
+.interactive-3d-configurator:has([value="160"]:checked){--zoom:160}
+/* model: every length is in em, so font-size scales it */
+.interactive-3d-configurator__stage{position:relative;container-type:size;overflow:hidden;min-height:20rem;background:radial-gradient(60% 45% at 50% 72%,#fff9,#fff0),var(--stage)}
+.interactive-3d-configurator__model{position:absolute;left:50%;top:70%;font-size:min(6.4cqw,5.9cqh);transform-style:preserve-3d;
+  --cos:cos(var(--turn)*1deg);--sin:sin(var(--turn)*1deg);--yaw:calc(atan2(var(--sin),var(--cos)) + var(--sway));
+  transform:perspective(34em) translateY(-3.8em) scale(calc(var(--zoom)/100)) rotateX(-20deg) rotateY(var(--yaw)) translateY(3.8em);
+  transition:--cos .6s,--sin .6s;animation:interactive-3d-configurator-sway 7s ease-in-out infinite alternate}
+.interactive-3d-configurator__stage:hover .interactive-3d-configurator__model{animation-play-state:paused}
+@keyframes interactive-3d-configurator-sway{from{--sway:-11deg}to{--sway:8deg}}
+.interactive-3d-configurator__model :is(div,b,i){position:absolute;top:0;left:0;transform-style:preserve-3d}
+.interactive-3d-configurator__model :is(b,i)::before,.interactive-3d-configurator__model :is(b,i)::after{content:"";position:absolute}
+/* b = cylinder: a plane that faces the viewer, plus two discs */
+.interactive-3d-configurator__model b{--x:0em;--y:0em;--z:0em;--tone:var(--fabric);top:auto;bottom:0;left:calc(-1*var(--r));width:calc(2*var(--r));height:var(--h);
+  transform:translate3d(var(--x),calc(-1*var(--y)),var(--z)) rotateY(calc(-1*var(--yaw)));background:linear-gradient(90deg,#0009,#0003 45%,#fff2 76%,#0002),var(--tone)}
+.interactive-3d-configurator__model b::before,.interactive-3d-configurator__model b::after{left:0;width:100%;height:calc(2*var(--r));border-radius:50%;transform:rotateX(90deg)}
+.interactive-3d-configurator__model b::before{top:calc(-1*var(--r));background:radial-gradient(closest-side,#fff3,#fff2 88%,#0001),var(--tone)}
+.interactive-3d-configurator__model b::after{bottom:calc(-1*var(--r));background:inherit}
+/* i = one upholstered rib, outside and inside, lit by its own angle */
+.interactive-3d-configurator__model i{--a:calc(var(--i)*15deg + 75deg);transform:rotateY(var(--a))}
+.interactive-3d-configurator__model i::before{--r:5em;--w:1.34em;--e:.66em;--b:0em;--n:0deg;transform:translateZ(5em)}
+.interactive-3d-configurator__model i::after{--r:4em;--w:1.08em;--e:-.53em;--b:2em;--n:180deg;transform:translateZ(4em) rotateY(180deg)}
+.interactive-3d-configurator__model i::before,.interactive-3d-configurator__model i::after{
+  --dark:calc(.3 - .27*cos(var(--a) + var(--n) + var(--yaw) - 50deg));
+  bottom:var(--b);left:calc(var(--w)/-2);width:var(--w);height:calc(6.8em - var(--b));
+  clip-path:polygon(0 calc(.4*(5em + var(--r)*cos(var(--a)) + var(--e)*sin(var(--a)))),100% calc(.4*(5em + var(--r)*cos(var(--a)) - var(--e)*sin(var(--a)))),100% 100%,0 100%);
+  background:linear-gradient(90deg,#0006,#0000 26%,#fff2 48%,#0000 74%,#0006),linear-gradient(0deg,#0004,#0000 50%),linear-gradient(rgb(0 0 0/var(--dark)) 0 100%),var(--fabric)}
+.interactive-3d-configurator__rim{position:absolute;left:-5.2em;top:-5.2em;width:10.4em;height:10.4em;fill:none;stroke:var(--fabric);stroke-width:1.08;stroke-linecap:round;transform:translateY(-4.8em) matrix3d(1,0,0,0,0,1,0,0,0,.4,1,0,0,0,0,1) rotateX(90deg)}
+.interactive-3d-configurator__body{transform:translateY(calc(var(--leg-height)*-.128em))}
+.interactive-3d-configurator__legs b{--r:.25em;--h:calc(var(--leg-height)*.128em - .07em);--y:.05em;--x:2.55em;--z:2.55em;--tone:var(--legs)}
+.interactive-3d-configurator__legs b:nth-child(even){--x:-2.55em}
+.interactive-3d-configurator__legs b:nth-child(n+3){--z:-2.55em}
+.interactive-3d-configurator__model .interactive-3d-configurator__table{--r:6.8em;--h:.35em;--y:-.35em;--tone:color-mix(in srgb,var(--stage),#fff 50%);background:linear-gradient(90deg,#0004,#0001 60%,#0002),var(--tone)}
+.interactive-3d-configurator__model .interactive-3d-configurator__table::before{transform:rotateX(90deg) rotateZ(calc(-1*var(--yaw)));
+  background:radial-gradient(closest-side,#0007 20%,#0000 78%),radial-gradient(closest-side,var(--tone) 87%,#0000 87.4% 95%,var(--tone) 95.4%),conic-gradient(from 176deg,var(--fabric) 8deg,#0000 0),repeating-conic-gradient(from -.8deg,var(--ink) 0 1.6deg,#0000 0 45deg),repeating-conic-gradient(from -.3deg,#0008 0 .6deg,#0000 0 5deg),var(--tone)}
+.interactive-3d-configurator__model .interactive-3d-configurator__table::after{box-shadow:0 0 2.5em #5a2f2470}
+/* stepper: only the neighbours of the checked radio show, as back and forward buttons */
+.interactive-3d-configurator__tools{position:absolute;inset:auto 1rem 1rem;display:flex;justify-content:center;gap:1rem}
+.interactive-3d-configurator__step{--prev:"←";--next:"→";position:relative;display:grid;grid-template-columns:40px 48px 40px;align-items:center;text-align:center;padding:3px;border-radius:99px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.interactive-3d-configurator__step--zoom{--prev:"−";--next:"+"}
+.interactive-3d-configurator__step>*{grid-row:1}
+.interactive-3d-configurator__step input,.interactive-3d-configurator__flat input{position:absolute;opacity:0;pointer-events:none}
+.interactive-3d-configurator__step span{grid-column:2}
+.interactive-3d-configurator__step label{display:none;place-items:center;height:40px;border-radius:50%;font-size:20px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.interactive-3d-configurator__step label::before{content:var(--go)}
+.interactive-3d-configurator__step label:hover{background:var(--stage)}
+.interactive-3d-configurator__step label:has(+ input:checked),.interactive-3d-configurator__step--loop input:first-of-type:checked ~ label:last-of-type{display:grid;grid-column:1;--go:var(--prev)}
+.interactive-3d-configurator__step input:checked + label + input + label,.interactive-3d-configurator__step--loop:has(input:last-of-type:checked) label:first-of-type{display:grid;grid-column:3;--go:var(--next)}
+.interactive-3d-configurator__angle::before{counter-reset:n var(--turn);content:counter(n) "°"}
+.interactive-3d-configurator__scale::before{counter-reset:n var(--zoom);content:counter(n) "%"}
+/* flat drawing */
+.interactive-3d-configurator__flat{position:absolute;top:1rem;right:1rem;padding:.45rem .9rem;border-radius:99px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.interactive-3d-configurator__drawing{position:absolute;inset:4rem 1rem 1.5rem;text-align:center;font-weight:600}
+.interactive-3d-configurator__drawing svg{display:block;width:100%;height:calc(100% - 2rem);fill:none;stroke:var(--ink);stroke-width:.06}
+.interactive-3d-configurator__drawing g{transform:translateY(calc(var(--leg-height)*-.128px))}
+.interactive-3d-configurator__drawing rect{height:calc(var(--leg-height)*.128px);fill:var(--legs)}
+.interactive-3d-configurator__drawing rect:last-of-type{height:calc((53 + var(--leg-height))*.128px)}
+.interactive-3d-configurator:not(:has(.interactive-3d-configurator__flat :checked)) :is(.interactive-3d-configurator__drawing,.interactive-3d-configurator__flat span + span),
+.interactive-3d-configurator:has(.interactive-3d-configurator__flat :checked) :is(.interactive-3d-configurator__model,.interactive-3d-configurator__tools,.interactive-3d-configurator__flat span:first-of-type){display:none}
+/* panel */
+.interactive-3d-configurator__panel{display:flex;flex-direction:column;gap:1.75rem;padding:2.25rem 2rem 2rem}
+.interactive-3d-configurator__panel :is(h2,p,dl,dd,fieldset){margin:0;padding:0;border:0;min-width:0}
+.interactive-3d-configurator__panel h2{font-size:2.1rem;line-height:1.15;letter-spacing:-.02em}
+.interactive-3d-configurator__panel legend{padding:0 0 .6rem;font-weight:600}
+.interactive-3d-configurator__options{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.7rem}
+.interactive-3d-configurator__options label{display:grid;font-size:13px;line-height:1.3;cursor:pointer}
+.interactive-3d-configurator__options input{appearance:none;-webkit-appearance:none;width:100%;height:3.5rem;margin:0 0 .5rem;border-radius:8px;cursor:pointer;background:repeating-linear-gradient(45deg,#fff2 0 1px,#0000 1px 4px),repeating-linear-gradient(-45deg,#0002 0 1px,#0000 1px 4px),var(--c)}
+.interactive-3d-configurator__options input:checked{outline:2px solid var(--ink);outline-offset:2px}
+.interactive-3d-configurator__options input:checked + span{font-weight:700}
+.interactive-3d-configurator :is(small,dt){font-size:12px;color:#5b6054}
+.interactive-3d-configurator__panel dl{display:flex;justify-content:space-between;font-weight:600}
+.interactive-3d-configurator__height::before{counter-reset:n calc(53 + var(--leg-height));content:counter(n)}
+.interactive-3d-configurator__seat::before{counter-reset:n calc(25 + var(--leg-height));content:counter(n)}
+.interactive-3d-configurator__order{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:auto}
+.interactive-3d-configurator__price{display:block;font-size:1.9rem;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.interactive-3d-configurator__price::before{counter-reset:n calc(var(--price) + var(--fabric-price) + var(--leg-price));content:"€" counter(n)}
+.interactive-3d-configurator button{padding:.95rem 1.6rem;border:0;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.interactive-3d-configurator button:hover{background:#454b3c}
+.interactive-3d-configurator [popover]{padding:1.75rem;border:0;border-radius:16px;box-shadow:0 20px 60px #0005;text-align:center}
+.interactive-3d-configurator [popover] p{margin:0 0 1rem}
+.interactive-3d-configurator :is(input,button):focus-visible,.interactive-3d-configurator :is(.interactive-3d-configurator__step,.interactive-3d-configurator__flat):has(:focus-visible){outline:3px solid #2457d6;outline-offset:2px}
+@media (max-width:800px){
+  .interactive-3d-configurator{grid-template-columns:minmax(0,1fr)}
+  .interactive-3d-configurator__panel{gap:.8rem;padding:.9rem 1rem 0}
+  .interactive-3d-configurator__panel h2{font-size:1.4rem}
+  .interactive-3d-configurator__panel legend{padding-bottom:.35rem}
+  .interactive-3d-configurator__options input{height:2.25rem;margin-bottom:.3rem}
+  .interactive-3d-configurator__order{padding-bottom:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.interactive-3d-configurator,.interactive-3d-configurator__model{animation:none;transition:none}}
+</style>
+<style id="scene">
+body{margin:0;background:#fff;color:#21241d;font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.page{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:60px}
+.bar strong{font-size:1.1rem;letter-spacing:-.01em}
+.bar nav{display:flex;gap:1.75rem}
+.bar a{color:inherit;text-decoration:none}
+.bar a:hover,.bar [aria-current]{text-decoration:underline;text-underline-offset:.4em}
+@media (max-width:800px){.bar{height:44px;padding:0 1rem}.bar a:not([aria-current]){display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar"><strong>Tarnby Workshop</strong><nav aria-label="Main"><a href="#" aria-current="page">Chairs</a><a href="#">Tables</a><a href="#">Fabric samples</a><a href="#">Showroom</a></nav></header>
+<!-- use:start -->
+<section class="interactive-3d-configurator" aria-label="Build your armchair">
+  <div class="interactive-3d-configurator__stage">
+    <div class="interactive-3d-configurator__model" role="img" aria-label="Round armchair on a turntable, in the chosen fabric and legs">
+      <b class="interactive-3d-configurator__table"></b>
+      <div class="interactive-3d-configurator__legs"><b></b><b></b><b></b><b></b></div>
+      <div class="interactive-3d-configurator__body">
+        <b style="--r:4.9em;--h:2em"></b>
+        <b style="--r:3.85em;--h:1.1em;--y:2.04em;--z:.4em"></b>
+        <b style="--r:3.6em;--h:.16em;--y:3.16em;--z:.4em"></b>
+        <b style="--r:.5em;--h:1.95em;--y:2.04em;--x:-4.157em;--z:1.722em"></b>
+        <b style="--r:.5em;--h:1.95em;--y:2.04em;--x:4.157em;--z:1.722em"></b>
+        <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i>
+        <svg class="interactive-3d-configurator__rim" viewBox="-5.2 -5.2 10.4 10.4"><path id="c3d-rim" d="M-4.157 1.722A4.5 4.5 0 1 1 4.157 1.722"/><use href="#c3d-rim" stroke="#fff" stroke-opacity=".1" style="stroke-width:.74"/><use href="#c3d-rim" stroke="#fff" stroke-opacity=".12" style="stroke-width:.4"/></svg>
+      </div>
+    </div>
+    <div class="interactive-3d-configurator__drawing">
+      <svg viewBox="-7 -9.4 14 10.8" role="img" aria-label="Front elevation of the armchair"><g>
+        <rect x="-2.9" width=".5"/><rect x="2.4" width=".5"/>
+        <path fill="var(--fabric)" fill-opacity=".35" d="M-5 0V-4.8A5 2 0 0 1 5-4.8V0Z"/>
+        <path d="M-5-4.8A5 2 0 0 0-4.62-4.04 .5.3 0 0 0-3.7-4.19 4 1.6 0 1 1 3.7-4.19 .5.3 0 0 0 4.62-4.04 5 2 0 0 0 5-4.8M-4.62-4.04V-2M-3.7-4.19V-2M3.7-4.19V-2M4.62-4.04V-2M-5-2H5M-3.7-3.2H3.7M-.52-6.39V-3.2M.52-6.39V-3.2M-1.53-6.28V-3.2M1.53-6.28V-3.2M-2.44-6.07V-3.2M2.44-6.07V-3.2M-3.17-5.77V-3.2M3.17-5.77V-3.2M5.7-6.78h.6"/>
+        <rect x="6" y="-6.78" width=".01"/></g>
+        <path d="M-6.6 0H6.6M-5 .8H5M-5 .5v.6M5 .5v.6"/></svg>
+      78 cm wide, <span class="interactive-3d-configurator__height"></span> cm high
+    </div>
+    <label class="interactive-3d-configurator__flat"><input type="checkbox"><span>View as 2D drawing</span><span>Back to 3D view</span></label>
+    <div class="interactive-3d-configurator__tools">
+      <div class="interactive-3d-configurator__step interactive-3d-configurator__step--loop" role="radiogroup" aria-label="Rotate the chair, in degrees">
+        <input type="radio" name="turn" value="0" id="c3d-0" aria-label="0"><label for="c3d-0"></label>
+        <input type="radio" name="turn" value="45" id="c3d-45" aria-label="45" checked><label for="c3d-45"></label>
+        <input type="radio" name="turn" value="90" id="c3d-90" aria-label="90"><label for="c3d-90"></label>
+        <input type="radio" name="turn" value="135" id="c3d-135" aria-label="135"><label for="c3d-135"></label>
+        <input type="radio" name="turn" value="180" id="c3d-180" aria-label="180"><label for="c3d-180"></label>
+        <input type="radio" name="turn" value="225" id="c3d-225" aria-label="225"><label for="c3d-225"></label>
+        <input type="radio" name="turn" value="270" id="c3d-270" aria-label="270"><label for="c3d-270"></label>
+        <input type="radio" name="turn" value="315" id="c3d-315" aria-label="315"><label for="c3d-315"></label>
+        <span class="interactive-3d-configurator__angle"></span>
+      </div>
+      <div class="interactive-3d-configurator__step interactive-3d-configurator__step--zoom" role="radiogroup" aria-label="Zoom, in percent">
+        <input type="radio" name="zoom" value="80" id="c3d-z1" aria-label="80"><label for="c3d-z1"></label>
+        <input type="radio" name="zoom" value="100" id="c3d-z2" aria-label="100" checked><label for="c3d-z2"></label>
+        <input type="radio" name="zoom" value="130" id="c3d-z3" aria-label="130"><label for="c3d-z3"></label>
+        <input type="radio" name="zoom" value="160" id="c3d-z4" aria-label="160"><label for="c3d-z4"></label>
+        <span class="interactive-3d-configurator__scale"></span>
+      </div>
+    </div>
+  </div>
+  <div class="interactive-3d-configurator__panel">
+    <div><h2>Ondel armchair</h2><p>Ribbed all the way round, sprung seat</p></div>
+    <fieldset><legend>Fabric</legend><div class="interactive-3d-configurator__options">
+      <label style="--c:var(--moss)"><input type="radio" name="fabric" value="moss" checked><span>Moss wool</span><small>Included</small></label>
+      <label style="--c:var(--clay)"><input type="radio" name="fabric" value="clay"><span>Clay twill</span><small>+ €90</small></label>
+      <label style="--c:var(--oat)"><input type="radio" name="fabric" value="oat"><span>Oat linen</span><small>+ €40</small></label>
+      <label style="--c:var(--night)"><input type="radio" name="fabric" value="night"><span>Ink velvet</span><small>+ €140</small></label>
+    </div></fieldset>
+    <fieldset><legend>Legs</legend><div class="interactive-3d-configurator__options">
+      <label style="--c:var(--walnut)"><input type="radio" name="legs" value="walnut" checked><span>Walnut, 16 cm</span><small>Included</small></label>
+      <label style="--c:var(--ash)"><input type="radio" name="legs" value="ash"><span>Ash, 16 cm</span><small>+ €30</small></label>
+      <label style="--c:var(--steel)"><input type="radio" name="legs" value="steel"><span>Steel, 11 cm</span><small>+ €60</small></label>
+    </div></fieldset>
+    <dl><div><dt>Width</dt><dd>78 cm</dd></div><div><dt>Depth</dt><dd>78 cm</dd></div><div><dt>Height</dt><dd class="interactive-3d-configurator__height"> cm</dd></div><div><dt>Seat height</dt><dd class="interactive-3d-configurator__seat"> cm</dd></div></dl>
+    <div class="interactive-3d-configurator__order"><div><span class="interactive-3d-configurator__price"></span><small>Made in six weeks</small></div><button type="button" popovertarget="c3d-added">Add to order</button></div>
+    <div id="c3d-added" popover><p>Your armchair is in the order.</p><button type="button" popovertarget="c3d-added" popovertargetaction="hide">Keep looking</button></div>
+  </div>
+</section>
+<!-- use:end -->
+</div>
+</body>
+</html>

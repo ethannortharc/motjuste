@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shedtalk · Plum Lane</title>
+<style id="core">
+.chat-layout{
+  --chat-sent:#ff8a2b;      /* your bubbles, badges, send button */
+  --chat-received:#bdf0d5;  /* their bubbles, selected chat */
+  --chat-side:#11443a;      /* conversation list background */
+  --chat-panel:#fff;        /* thread background */
+  --chat-ink:#14302a;       /* text */
+  --chat-height:100dvh;     /* height of the whole layout */
+  --chat-list:372px;        /* list width */
+  --chat-strip:96px;        /* list height on phones */
+  --chat-input:88px;        /* input bar height */
+  --chat-radius:23px;       /* bubble rounding */
+  display:grid;height:var(--chat-height);overflow:hidden;
+  grid-template:auto minmax(0,1fr) var(--chat-input)/min(var(--chat-list),42%) minmax(0,1fr);
+  background:var(--chat-side);color:var(--chat-ink);
+  font:500 17px/1.35 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;
+}
+.chat-layout *{box-sizing:border-box;margin:0}
+.chat-layout time{font-size:13px;opacity:.8;white-space:nowrap}
+.chat-layout__pic{grid-row:1/3;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 22%,#0000 23%),radial-gradient(circle at 50% 105%,#fff 28%,#0000 29%),var(--pic,#8fd0f5)}
+
+/* conversation list */
+.chat-layout__list{grid-area:1/1/4/2;display:grid;align-content:start;gap:6px;padding:12px;overflow:auto;list-style:none;color:#fff}
+.chat-layout__list li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:15px 16px;border-radius:26px}
+.chat-layout__list [aria-current]{background:var(--chat-received);color:var(--chat-ink)}
+.chat-layout__list b{align-self:end;font-size:18px}
+.chat-layout__list span{align-self:start;font-size:15px;opacity:.85}
+.chat-layout__list mark{justify-self:end;min-width:26px;padding:0 6px;border-radius:13px;background:var(--chat-sent);color:var(--chat-ink);font-size:14px;font-weight:800;line-height:26px;text-align:center}
+
+/* thread: the reversed column keeps the newest message at the bottom */
+.chat-layout__head{grid-area:1/2;display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:12px 32px;background:var(--chat-panel);border-bottom:2px solid #14302a14;border-radius:30px 0 0;font-size:19px;line-height:1.25}
+.chat-layout__head .chat-layout__pic{width:46px;height:46px}
+.chat-layout__head small{font-size:14px;font-weight:500;opacity:.75}
+.chat-layout__log{grid-area:2/2;display:flex;flex-direction:column-reverse;overflow-y:auto;background:var(--chat-panel)}
+.chat-layout__log ol{display:flex;flex-direction:column;gap:6px;padding:14px 32px;list-style:none}
+.chat-layout__log li{align-self:start;max-width:min(80%,600px);padding:11px 18px;border-radius:var(--chat-radius);border-bottom-left-radius:6px;background:var(--chat-received);overflow-wrap:anywhere}
+.chat-layout__log .chat-layout__sent{align-self:end;border-radius:var(--chat-radius);border-bottom-right-radius:6px;background:var(--chat-sent)}
+.chat-layout__sent+li:not(.chat-layout__sent),.chat-layout__log li:not(.chat-layout__sent)+.chat-layout__sent{margin-top:8px}
+.chat-layout__log time{margin-left:8px}
+.chat-layout__log .chat-layout__date{align-self:stretch;max-width:none;display:flex;align-items:center;gap:14px;padding:5px 0;background:none;font-size:14px}
+.chat-layout__date::before,.chat-layout__date::after{content:"";flex:1;height:2px;background:#14302a14}
+.chat-layout__log .chat-layout__typing{display:flex;gap:7px;padding-block:17px}
+.chat-layout__typing i{width:10px;height:10px;border-radius:50%;background:var(--chat-ink);opacity:.45}
+
+/* input bar, pinned to the bottom edge */
+.chat-layout__input{grid-area:3/2;display:flex;align-items:center;gap:12px;padding:0 32px;background:var(--chat-panel);border-top:2px solid #14302a14}
+.chat-layout__input input{flex:1;min-width:0;height:54px;padding:0 24px;border:2px solid var(--chat-received);border-radius:27px;background:#f1fbf6;color:inherit;font:inherit}
+.chat-layout__input input::placeholder{color:inherit;opacity:.7}
+.chat-layout__input button{flex:none;display:grid;place-items:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:var(--chat-sent);color:inherit;cursor:pointer}
+.chat-layout__input svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chat-layout__input :focus-visible{outline:3px solid var(--chat-side);outline-offset:2px}
+
+@media (max-width:720px){
+  .chat-layout{--chat-input:72px;grid-template:var(--chat-strip) minmax(0,1fr) var(--chat-input)/minmax(0,1fr);font-size:16px}
+  .chat-layout__list{grid-area:1/1;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);gap:2px;padding:4px 8px}
+  .chat-layout__list li{grid-template-columns:1fr;justify-items:center;padding:7px 0;border-radius:18px}
+  .chat-layout__list .chat-layout__pic{grid-row:auto;width:46px;height:46px}
+  .chat-layout__list time,.chat-layout__list span,.chat-layout__head{display:none}
+  .chat-layout__list b{font-size:13px}
+  .chat-layout__list mark{position:absolute;top:3px;right:2px;min-width:22px;font-size:13px;line-height:22px}
+  .chat-layout__log{grid-area:2/1;border-radius:26px 26px 0 0}
+  .chat-layout__log ol{padding:10px 16px}
+  .chat-layout__log li{padding:10px 16px}
+  .chat-layout__input{grid-area:3/1;padding:0 12px;gap:8px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .chat-layout__typing i{animation:chat-layout-typing 1.5s ease-in-out infinite}
+  .chat-layout__typing i:nth-child(2){animation-delay:.2s}
+  .chat-layout__typing i:nth-child(3){animation-delay:.4s}
+  @keyframes chat-layout-typing{30%{opacity:1;transform:translateY(-5px)}60%{opacity:.45;transform:none}}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#11443a;--bar:70px}
+.bar{display:flex;align-items:center;gap:12px;box-sizing:border-box;height:var(--bar);padding:0 32px 0 28px;color:#fff;font:500 16px/1.2 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif}
+.bar h1{margin:0 auto 0 0;font-size:31px;font-weight:900;letter-spacing:-.02em}
+.bar p{margin:0;color:#bdf0d5}
+.bar__logo{width:42px;height:42px}
+.bar__tools{align-self:start;width:170px;height:62px;margin-left:16px}
+.chat-layout{--chat-height:calc(100dvh - var(--bar))}
+/* illustrated neighbours: one sprite, five faces */
+.chat-layout__pic{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 64'><defs><g id='f'><path d='M0 0h64v64H0z' fill='var(--b)'/><path d='M9 66c0-14 9-19 23-19s23 5 23 19z' fill='var(--t)'/><path d='M26 38h12v10a6 6 0 0 1-12 0z' fill='var(--s)'/><rect x='19' y='14' width='26' height='30' rx='13' fill='var(--s)'/><path d='M27 29.5v1M37 29.5v1M27.5 36q4.5 4 9 0' fill='none' stroke='%232a2320' stroke-width='2.6' stroke-linecap='round'/></g></defs><svg width='64' height='64' style='--b:%23ff9d4d;--s:%23f8cfae;--t:%232a8f72'><use href='%23f'/><path d='M20 20C20 8 24 5 32 5s12 3 12 15z' fill='%23ffd45e'/><path d='M20 15h24v5H20z' fill='%23d9482b'/><ellipse cx='32' cy='21' rx='22' ry='4.5' fill='%23ffd45e'/></svg><svg x='64' width='64' height='64' style='--b:%238fd0f5;--s:%23f1bd95;--t:%23d9482b'><use href='%23f'/><path d='M19 29v3a13 13 0 0 0 26 0v-3c-2 4-5 4-13 4s-11 0-13-4zM18 26c0-10 5-15 14-15s14 5 14 15c-5-1-9-3-11-6-4 4-10 6-17 6z' fill='%238a4524'/><path d='M28 37q4 3 8 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/></svg><svg x='128' width='64' height='64' style='--b:%23ffd45e;--s:%23c98757;--t:%237a4fc0'><use href='%23f'/><path d='M15 44V27a17 17 0 0 1 34 0v17h-7V27c-6 0-11-2-14-6-1 4-3 6-6 6v17z' fill='%232b1c22'/></svg><svg x='192' width='64' height='64' style='--b:%23ffb3c1;--s:%238d5535;--t:%23ffd45e'><use href='%23f'/><path d='M19 26a13 13 0 0 1 26 0' fill='none' stroke='%2333201a' stroke-width='13' stroke-linecap='round' stroke-dasharray='0 8.1'/></svg><svg x='256' width='64' height='64' style='--b:%23c9b6f5;--s:%23fbd9c0;--t:%23ff8a2b'><use href='%23f'/><path d='M18 28c0-11 5-16 14-16s14 5 14 16c-5-2-11-4-14-9-3 5-9 7-14 9z' fill='%23c9502a'/><circle cx='32' cy='9' r='6.5' fill='%23c9502a'/></svg></svg>") 0 0/500% 100%}
+li:nth-child(2) .chat-layout__pic{background-position:25% 0}
+li:nth-child(3) .chat-layout__pic{background-position:50% 0}
+li:nth-child(4) .chat-layout__pic{background-position:75% 0}
+li:nth-child(5) .chat-layout__pic{background-position:100% 0}
+/* the wheelbarrow picture inside the last sent bubble */
+.chat-layout__log li:nth-child(7)::before{content:"";display:block;width:250px;max-width:100%;height:96px;margin:3px 0 8px;border-radius:13px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 200 100'><path d='M84 24V10M104 22V6M122 25V13' stroke='%232a8f72' stroke-width='4'/><path d='M78 3l6 5 6-5v9a6 6 0 0 1-12 0zM98-1l6 5 6-5v9a6 6 0 0 1-12 0zM116 6l6 5 6-5v9a6 6 0 0 1-12 0z' fill='%23d9482b'/><path d='M62 30q40-20 78 0z' fill='%236b4028'/><path d='M56 73l28-13h42l46-20M118 60l8 25' fill='none' stroke='%2314302a' stroke-width='5' stroke-linecap='round'/><path d='M52 28h96l-22 33H76z' fill='%232a8f72'/><path d='M160 45l14-6' stroke='%23ff8a2b' stroke-width='9' stroke-linecap='round'/><circle cx='56' cy='73' r='10' fill='%23ffd45e' stroke='%2314302a' stroke-width='6'/></svg>") center/auto 100% no-repeat,linear-gradient(#fff 88%,#a9e06f 0)}
+/* garden at the foot of the list */
+.chat-layout__list{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 372 180'><g fill='%231d5a4d'><path d='M0 142q90-36 190-12t182-14v64H0z'/><path d='M206 66l68-44 68 44v10h-10v60H216V76h-10z'/><circle cx='70' cy='72' r='36'/><circle cx='108' cy='88' r='25'/><path d='M66 80h10v60H66z'/></g><path d='M232 84h34v50h-34zM0 158q190-30 372-6v28H0z' fill='%23174e43'/><path d='M286 86h28v24h-28z' fill='%23ffd45e'/><path d='M300 86v24M286 98h28' stroke='%231d5a4d' stroke-width='3'/></svg>") left bottom/100% auto no-repeat}
+@media (max-width:720px){
+  body{--bar:48px}
+  .bar{padding:0 16px;gap:8px;font-size:14px}
+  .bar h1{font-size:23px}
+  .bar__logo{width:30px;height:30px}
+  .bar__tools{display:none}
+  .chat-layout__list{background:none}
+  .chat-layout__log li:nth-child(7)::before{height:58px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <svg class="bar__logo" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 2 40 15v15a5 5 0 0 1-5 5H18l-9 7v-7H7a5 5 0 0 1-5-5V15z" fill="#ff8a2b"/><path d="M14 35V22a7 7 0 0 1 14 0v13z" fill="#11443a"/><circle cx="24" cy="27" r="1.6" fill="#ffd45e"/></svg>
+  <h1>Shedtalk</h1>
+  <p>Plum Lane tool circle</p>
+  <svg class="bar__tools" viewBox="0 0 170 62" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24-4v36M84-4v44" stroke="#d99a5b"/><path d="M12 31h24v10c0 9-7 14-12 18-5-4-12-9-12-18z" fill="#bdf0d5"/><path d="M66 53V41h36v12M78 41v12M90 41v12" stroke="#ffd45e"/><path d="M144-4v18" stroke="#ff8a2b" stroke-width="10"/><path d="M144 20v10" stroke="#bdf0d5"/><path d="M133 30h22c1 13-5 22-11 29-6-7-12-16-11-29z" fill="#bdf0d5"/></svg>
+</header>
+<main>
+<!-- use:start -->
+<div class="chat-layout">
+  <ul class="chat-layout__list" aria-label="Conversations">
+    <li aria-current="true"><i class="chat-layout__pic" style="--pic:#ff9d4d"></i><b>Marnie</b><time>17:41</time><span>Tyre pumped, all set!</span></li>
+    <li><i class="chat-layout__pic"></i><b>Tobias</b><time>17:20</time><span>Trimmer is charged</span><mark>2</mark></li>
+    <li><i class="chat-layout__pic" style="--pic:#e0a92e"></i><b>Priya</b><time>16:05</time><span>Ladder is on its hook</span><mark>1</mark></li>
+    <li><i class="chat-layout__pic" style="--pic:#f58fa3"></i><b>Cosmo</b><time>14:48</time><span>Rake till Sunday?</span><mark>3</mark></li>
+    <li><i class="chat-layout__pic" style="--pic:#a98cf0"></i><b>Wren</b><time>Tue</time><span>Thanks, lovely!</span></li>
+  </ul>
+  <h2 class="chat-layout__head"><i class="chat-layout__pic" style="--pic:#ff9d4d"></i>Marnie Oakes<small>Number 12, lends a wheelbarrow</small></h2>
+  <div class="chat-layout__log"><ol>
+    <li class="chat-layout__date">Yesterday</li>
+    <li>Is my wheelbarrow enjoying its holiday at yours? <time>16:02</time></li>
+    <li class="chat-layout__sent">Very much. It moved eleven bags of compost! <time>16:10</time></li>
+    <li class="chat-layout__date">Today</li>
+    <li>Ha! Back by Saturday? <time>17:31</time></li>
+    <li class="chat-layout__sent">Rolling it over at six.</li>
+    <li class="chat-layout__sent">Tyre pumped, all set! <time>17:41</time></li>
+    <li class="chat-layout__typing" aria-label="Marnie is typing"><i></i><i></i><i></i></li>
+  </ol></div>
+  <form class="chat-layout__input" method="dialog">
+    <input placeholder="Write a message" aria-label="Write a message" autocomplete="off">
+    <button aria-label="Send"><svg viewBox="0 0 26 26"><path d="M13 22V4M5 12l8-8 8 8"/></svg></button>
+  </form>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

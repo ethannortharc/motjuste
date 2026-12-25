@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Ferries: the deck map, on for some</title>
+<style id="scene">
+:root{--ink:#10303a;--sea:#a8d0c8;--on:#ffc82b;--off:#5b747b;--pale:#edf5f2;--red:#d5412c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh;height:100dvh}
+.wide{min-height:580px}
+.tall{display:none;min-height:680px}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink);font-weight:500}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.code{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+.slab text{fill:#fff}
+.slab .q{fill:#b9d3d3}
+.slab .k{fill:var(--on)}
+.board{fill:var(--pale);stroke:var(--ink);stroke-width:3}
+.s18{font-size:18px}.s22{font-size:22px}.s26{font-size:26px}.s15{font-size:15px}
+
+.w,.c,.y{fill:none}
+.w{stroke:var(--ink);stroke-width:14}
+.c{stroke:#7d969b;stroke-width:6}
+.y{stroke:var(--on);stroke-width:6;stroke-dasharray:15 9;animation:flow 1.6s linear infinite}
+
+/* resting state: the crew has it, everyone else does not */
+.live,.late{opacity:0;animation:lit 12s ease-in-out infinite}
+.late{animation-delay:.45s}
+.knob{animation:slide 12s ease-in-out infinite}
+.logon{opacity:.6;animation:logon 12s ease-in-out infinite}
+.logoff{animation:logoff 12s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes lit{0%,28%{opacity:0}32%,71%{opacity:1}75%,100%{opacity:0}}
+@keyframes slide{0%,28%{transform:translateX(0)}32%,71%{transform:translateX(60px)}75%,100%{transform:translateX(0)}}
+@keyframes logon{0%,28%{opacity:.6}32%,71%{opacity:1}75%,100%{opacity:.6}}
+@keyframes logoff{0%,28%{opacity:1}32%,71%{opacity:.6}75%,100%{opacity:1}}
+
+@media (max-width:880px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.y,.live,.late,.knob,.logon,.logoff{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <pattern id="seats" x="60" y="122" width="46" height="22" patternUnits="userSpaceOnUse">
+      <rect width="15" height="15" rx="4" fill="#3f8f8b"/>
+      <rect x="19" width="15" height="15" rx="4" fill="#3f8f8b"/>
+    </pattern>
+    <rect id="body" width="200" height="280" rx="24" fill="#10303a"/>
+    <g id="row">
+      <path d="M24 0H176" stroke="#b4c1c2" stroke-width="2"/>
+      <circle cx="164" cy="20" r="8" fill="#fff" stroke="#5b747b" stroke-width="2"/>
+    </g>
+
+    <g id="old">
+      <use href="#body"/>
+      <rect x="10" y="10" width="180" height="260" rx="15" fill="#e3e8e7"/>
+      <text class="b m" x="100" y="42" font-size="19">Pick a seat</text>
+      <use href="#row" y="60"/><use href="#row" y="100"/><use href="#row" y="140"/><use href="#row" y="180"/><use href="#row" y="220"/>
+      <circle cx="164" cy="160" r="5" fill="#10303a"/>
+      <g font-size="18">
+        <text x="26" y="86">14A</text><text x="26" y="126">14B</text><text class="b" x="26" y="166">14C</text><text x="26" y="206">14D</text><text x="26" y="246">15A</text>
+      </g>
+    </g>
+
+    <g id="new">
+      <use href="#body"/>
+      <rect x="10" y="10" width="180" height="260" rx="15" fill="#ffc82b"/>
+      <text class="b m" x="100" y="39" font-size="19">Pick a seat</text>
+      <path d="M100 49C136 74 151 104 151 138V249Q151 258 142 258H58Q49 258 49 249V138C49 104 64 74 100 49Z" fill="#fff" stroke="#10303a" stroke-width="3"/>
+      <text class="b m" x="100" y="106" font-size="19">14C</text>
+      <rect x="60" y="122" width="80" height="126" fill="url(#seats)"/>
+      <rect x="103" y="163" width="21" height="21" rx="5" fill="#d5412c" stroke="#10303a" stroke-width="2.5"/>
+    </g>
+
+    <g id="tOff">
+      <rect x="1.5" y="1.5" width="117" height="57" rx="28.5" fill="#5b747b" stroke="#10303a" stroke-width="3"/>
+      <text class="b m" x="83" y="37.500" font-size="22" style="fill:#fff">off</text>
+    </g>
+    <g id="tOn">
+      <rect x="1.5" y="1.5" width="117" height="57" rx="28.5" fill="#ffc82b" stroke="#10303a" stroke-width="3"/>
+      <text class="b m" x="38" y="37.500" font-size="22">on</text>
+    </g>
+    <circle id="knob" cx="30" cy="30" r="21" fill="#fff" stroke="#10303a" stroke-width="3"/>
+    <g id="swOn"><use href="#tOn"/><use href="#knob" x="60"/></g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="One ferry app, build 412, shipped Monday. Switches in an outside flag service decide who sees the new deck map: crew and islanders do, everyone else is switched on and then off again on Thursday.">
+  <text class="b s22" x="64" y="384">What</text>
+  <text class="b s22" x="64" y="411">people see</text>
+
+  <use href="#new" transform="translate(235 112) scale(1.15)"/>
+  <use href="#new" transform="translate(505 112) scale(1.15)"/>
+  <g transform="translate(815 28) scale(1.45)">
+    <use href="#old"/>
+    <g class="late"><use href="#new"/></g>
+  </g>
+
+  <g class="slab">
+    <rect x="40" y="434" width="1200" height="100" fill="#10303a"/>
+    <text class="b s26" x="64" y="480">Build 412</text>
+    <text class="s18 q" x="64" y="508">shipped Monday</text>
+    <text class="code s22" x="250" y="477"><tspan class="k">if (flags.on("deck-map", user))</tspan> return deckMap();</text>
+    <text class="code s22 q" x="250" y="509">return seatList();</text>
+  </g>
+
+  <rect class="board" x="41.500" y="590" width="1197" height="186" rx="10"/>
+  <text class="b s22" x="64" y="652">Flag service</text>
+  <text class="code s22" x="64" y="685">deck-map</text>
+  <text class="s18" x="64" y="716">outside the app</text>
+
+  <path class="w" d="M350 642V534M620 642V534M960 624V534"/>
+  <path class="c" d="M350 642V534M620 642V534M960 624V534"/>
+  <path class="y" d="M350 642V534M620 642V534"/>
+  <g class="live"><path class="y" d="M960 624V534"/></g>
+
+  <use href="#swOn" transform="translate(290 640)"/>
+  <use href="#swOn" transform="translate(560 640)"/>
+  <g transform="translate(855 621) scale(1.75)">
+    <use href="#tOff"/>
+    <g class="live"><use href="#tOn"/></g>
+    <g class="knob"><use href="#knob"/></g>
+  </g>
+  <text class="b s22 m" x="350" y="740">Crew</text>
+  <text class="b s22 m" x="620" y="740">Islanders</text>
+  <text class="b s22 m" x="960" y="759">Everyone else</text>
+
+  <text class="s18" x="1094" y="652">Thursday</text>
+  <text class="b s22 logon" x="1094" y="684">14:02 on</text>
+  <text class="b s22 logoff" x="1094" y="714">14:09 off</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="One ferry app, build 412, shipped Monday. Switches in an outside flag service decide who sees the new deck map: the crew does, everyone else is switched on and then off again on Thursday.">
+  <text class="b s18" x="16" y="42">What people see</text>
+
+  <use href="#new" transform="translate(16 120) scale(.75)"/>
+  <g transform="translate(190 72.400) scale(.92)">
+    <use href="#old"/>
+    <g class="late"><use href="#new"/></g>
+  </g>
+
+  <g class="slab">
+    <rect x="16" y="330" width="358" height="134" fill="#10303a"/>
+    <text class="b s18" x="34" y="360">Build 412</text>
+    <text class="s15 q e" x="356" y="360">shipped Monday</text>
+    <text class="code s15 k" x="34" y="394">if (flags.on("deck-map", user))</text>
+    <text class="code s15" x="52" y="418">return deckMap();</text>
+    <text class="code s15 q" x="34" y="442">return seatList();</text>
+  </g>
+
+  <rect class="board" x="17.500" y="512" width="355" height="272" rx="10"/>
+  <path class="w" d="M91 562V464M282 550V464"/>
+  <path class="c" d="M91 562V464M282 550V464"/>
+  <path class="y" d="M91 562V464"/>
+  <g class="live"><path class="y" d="M282 550V464"/></g>
+
+  <use href="#swOn" transform="translate(34 560) scale(.95)"/>
+  <g transform="translate(201 548) scale(1.35)">
+    <use href="#tOff"/>
+    <g class="live"><use href="#tOn"/></g>
+    <g class="knob"><use href="#knob"/></g>
+  </g>
+  <text class="b s18 m" x="91" y="655">Crew</text>
+  <text class="b s18 m" x="282" y="655">Everyone else</text>
+  <text class="b s15 m logon" x="282" y="680">Thu 14:02 on</text>
+  <text class="b s15 m logoff" x="282" y="702">Thu 14:09 off</text>
+
+  <path d="M34 720H356" stroke="#10303a" stroke-width="1.500"/>
+  <text class="b s18" x="34" y="746">Flag service</text>
+  <text class="s15" x="34" y="768">outside the app</text>
+  <text class="code s18 e" x="356" y="746">deck-map</text>
+</svg>
+</body>
+</html>

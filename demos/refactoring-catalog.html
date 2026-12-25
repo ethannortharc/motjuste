@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three steps on the ferry ticket code</title>
+<style id="scene">
+:root{--fog:#d3e3e8;--sea:#10233f;--ink:#10233f;--blue:#1f62d0;--red:#d8323c;--sun:#ffd02e;--ok:#0a7347;--gap:clamp(26px,3.1vw,42px);--bg:var(--sea)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--fog);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+header,ol{width:calc(100% - 96px);max-width:1340px;margin:0 auto}
+header{padding:32px 0 20px;display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+h1{font-size:clamp(28px,3.3vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.note{flex:none;width:266px;margin-top:6px;padding:12px 16px;border:2px dashed var(--ink);font-size:16px;line-height:1.35}
+.note b{display:block}
+main{position:relative;margin-top:auto}
+.sea{position:absolute;inset:auto 0 0;height:168px;background:var(--sea)}
+.boat{position:absolute;left:0;bottom:164px;width:90px;height:40px;animation:sail 16s linear -7s infinite}
+ol{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);padding-bottom:22px}
+li{position:relative;min-width:0;display:flex;flex-direction:column}
+li+li::before{content:"→";position:absolute;right:100%;top:228px;width:var(--gap);text-align:center;font-size:27px;line-height:1;font-weight:700}
+.h{min-height:84px;margin-bottom:12px}
+.h p{font-size:clamp(13px,1.3vw,17px);line-height:22px;color:#38506a}
+h2{font-size:clamp(17px,1.95vw,26px);line-height:1.13;letter-spacing:-.01em;font-weight:700}
+.code{display:block;width:100%;height:auto}
+.code text{font:600 22px ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;fill:var(--ink)}
+.s{fill:#fff}
+.k{fill:var(--ink)}
+.b,.code .tb{fill:var(--blue)}
+.r,.code .tr{fill:var(--red)}
+.o{fill:none;stroke:var(--ink);stroke-width:2.5}
+.t{margin-top:72px;height:94px;display:flex;background:var(--sun);color:#10233f;overflow:hidden}
+.t p{flex:1;padding:12px 0 0 16px;font-size:clamp(13px,1.35vw,18px);line-height:22px;font-weight:600;white-space:nowrap}
+.t b{display:block;font-size:clamp(28px,3.3vw,43px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.t div{position:relative;flex:none;width:clamp(48px,5.8vw,78px);display:grid;place-items:center;border-left:2px dashed #10233f}
+.t div::before,.t div::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.t div::before{top:-9px}
+.t div::after{bottom:-9px}
+.t svg{width:62%;height:auto;aspect-ratio:1;animation:pass 16s ease-out infinite}
+li:nth-child(1) .t svg{animation-delay:-4.4s}
+li:nth-child(2) .t svg{animation-delay:-.8s}
+li:nth-child(3) .t svg{animation-delay:2.8s}
+li:nth-child(4) .t svg{animation-delay:6.4s}
+.c{padding-top:8px;font-size:clamp(13px,1.25vw,16px);line-height:22px;color:#c9f2dc}
+@keyframes sail{from{transform:translateX(-90px)}to{transform:translateX(100vw)}}
+@keyframes pass{0%,9%,100%{transform:scale(1)}3%{transform:scale(1.32)}}
+@media (max-width:899px){
+:root{--bg:var(--fog)}
+header,ol{width:calc(100% - 32px);max-width:560px}
+header{display:block;padding:18px 0 16px}
+h1{font-size:20px;line-height:1.2}
+.note{width:auto;margin-top:10px;padding:7px 10px;border-width:1.5px;font-size:13px}
+main{margin-top:0}
+.sea,.boat,li+li::before{display:none}
+ol{display:block;padding-bottom:18px}
+li{display:grid;grid-template-columns:minmax(152px,42%) 1fr;grid-template-rows:1fr auto auto;column-gap:16px}
+li+li{margin-top:12px;padding-top:12px;border-top:1.5px solid #10233f40}
+.h{grid-column:2;grid-row:1;min-height:0;margin-bottom:8px}
+.h p{line-height:18px}
+h2{font-size:18px}
+.code{grid-column:1;grid-row:1/4}
+.t{grid-column:2;grid-row:2;margin:0;height:66px}
+.t p{padding:8px 0 0 10px;line-height:18px}
+.c{grid-column:2;grid-row:3;padding-top:4px;line-height:18px;color:#0a5c39;font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){
+.boat,.t svg{animation:none!important}
+.boat{left:35%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="tk"><path class="s" d="M0 0H260V81H0Z"/><path class="k" d="M16 40h150v12H16zM16 59h100v12H16z"/></g>
+<g id="pr"><path class="s" d="M0 0H260V100H0Z"/><path class="b" d="M16 40h4v50h-4zM30 40h90v12H30zM30 59h120v12H30zM30 78h150v12H30z"/></g>
+<g id="dk"><path class="s" d="M0 0H260V100H0Z"/><path class="r" d="M16 40h4v50h-4zM30 40h110v12H30zM30 59h80v12H30zM30 78h130v12H30z"/></g>
+<g id="d2"><circle class="o" cx="219" cy="21" r="6"/><circle class="o" cx="237" cy="21" r="6"/></g>
+<g id="d3"><use href="#d2"/><circle class="o" cx="201" cy="21" r="6"/></g>
+<g id="d4"><use href="#d2"/><use href="#d2" x="-36"/></g>
+<g id="ob"><rect class="k" x="217" y="7" width="28" height="28" rx="4"/><g fill="#ffd02e"><circle cx="226" cy="16" r="3.6"/><circle cx="236" cy="16" r="3.6"/><circle cx="226" cy="26" r="3.6"/><circle cx="236" cy="26" r="3.6"/></g></g>
+<path id="cl" class="s" d="M0 0H260V62H0Z"/>
+<symbol id="ck" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#0a7347"/><path d="M13 25l8 8 14-17" fill="none" stroke="#fff" stroke-width="5.5"/></symbol>
+</defs>
+</svg>
+
+<header>
+<h1>Three named steps change the code.<br>The ticket never changes.</h1>
+<p class="note"><b>Bug found, not fixed here</b>Bikes ride free after 22:00. Noted for later.</p>
+</header>
+
+<main>
+<div class="sea"></div>
+<svg class="boat" viewBox="0 0 90 40" aria-hidden="true"><path fill="#ffd02e" d="M30 0h11v10H30z"/><path fill="#fff" d="M18 9h48l6 14H18z"/><path fill="#10233f" d="M24 13h7v5h-7zM36 13h7v5h-7zM48 13h7v5h-7z"/><path fill="#d8323c" d="M1 22h88l-9 18H11z"/></svg>
+<ol>
+<li>
+<div class="h"><p>Start</p><h2>Ferry ticket code</h2></div>
+<svg class="code" viewBox="0 0 260 300" role="img" aria-label="One long function with price, deck and printing lines mixed together and four parameters">
+<path class="s" d="M0 0H260V300H0Z"/><text x="16" y="28">ticket()</text><use href="#d4"/>
+<path class="k" d="M16 46h150v12H16zM16 263h100v12H16z"/>
+<path class="b" d="M34 77h90v12H34zM70 139h120v12H70zM52 201h150v12H52z"/>
+<path class="r" d="M52 108h110v12H52zM70 170h80v12H70zM34 232h130v12H34z"/>
+</svg>
+<div class="t"><p>Car, deck B<b>€31.00</b></p><div><svg aria-hidden="true"><use href="#ck"/></svg></div></div>
+<p class="c">14 of 14 tests pass</p>
+</li>
+<li>
+<div class="h"><p>Smell: Long Function</p><h2>Extract Function</h2></div>
+<svg class="code" viewBox="0 0 260 300" role="img" aria-label="The same lines sorted into ticket, price and deck functions">
+<use href="#tk"/><text x="16" y="28">ticket()</text><use href="#d4"/>
+<g transform="translate(0 90)"><use href="#pr"/><text class="tb" x="16" y="28">price()</text><use href="#d3"/></g>
+<g transform="translate(0 200)"><use href="#dk"/><text class="tr" x="16" y="28">deck()</text><use href="#d2"/></g>
+</svg>
+<div class="t"><p>Car, deck B<b>€31.00</b></p><div><svg aria-hidden="true"><use href="#ck"/></svg></div></div>
+<p class="c">14 of 14 tests pass</p>
+</li>
+<li>
+<div class="h"><p>Smell: Long Parameter List</p><h2>Introduce Parameter Object</h2></div>
+<svg class="code" viewBox="0 0 260 300" role="img" aria-label="The same three functions, each now taking a single trip object">
+<use href="#tk"/><text x="16" y="28">ticket(trip)</text><use href="#ob"/>
+<g transform="translate(0 90)"><use href="#pr"/><text class="tb" x="16" y="28">price(trip)</text><use href="#ob"/></g>
+<g transform="translate(0 200)"><use href="#dk"/><text class="tr" x="16" y="28">deck(trip)</text><use href="#ob"/></g>
+</svg>
+<div class="t"><p>Car, deck B<b>€31.00</b></p><div><svg aria-hidden="true"><use href="#ck"/></svg></div></div>
+<p class="c">14 of 14 tests pass</p>
+</li>
+<li>
+<div class="h"><p>Smell: Repeated Switches</p><h2>Replace Conditional with Polymorphism</h2></div>
+<svg class="code" viewBox="0 0 260 300" role="img" aria-label="The same lines regrouped into Foot, Bike and Car, each with its own price and deck line">
+<use href="#tk"/><text x="16" y="28">ticket(trip)</text><use href="#ob"/>
+<g transform="translate(0 92)"><use href="#cl"/><text x="16" y="39">Foot</text><path class="b" d="M96 16h90v12H96z"/><path class="r" d="M96 35h110v12H96z"/></g>
+<g transform="translate(0 165)"><use href="#cl"/><text x="16" y="39">Bike</text><path class="b" d="M96 16h120v12H96z"/><path class="r" d="M96 35h80v12H96z"/></g>
+<g transform="translate(0 238)"><use href="#cl"/><text x="16" y="39">Car</text><path class="b" d="M96 16h150v12H96z"/><path class="r" d="M96 35h130v12H96z"/></g>
+</svg>
+<div class="t"><p>Car, deck B<b>€31.00</b></p><div><svg aria-hidden="true"><use href="#ck"/></svg></div></div>
+<p class="c">14 of 14 tests pass</p>
+</li>
+</ol>
+</main>
+</body>
+</html>

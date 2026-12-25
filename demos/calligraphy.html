@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unhurried Hand</title>
+<style id="core">
+.calligraphy {
+  --ink: #2a2029;        /* ink that has dried into the paper */
+  --ink-wet: #15121d;    /* ink of the line being written */
+  --slant: -8deg;        /* one slant shared by every letter */
+  --hair: 2.6;           /* thinnest line the pen can make */
+  --pace: 20s;           /* one full round: write, rest, lift */
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--hair);
+  stroke-linejoin: round;
+}
+/* Paths are bare pen movements. The filter drags a 45-degree nib along them,
+   and that alone makes the thick and thin. */
+.calligraphy__nib { filter: url(#calligraphy-nib); }
+.calligraphy__line {
+  transform: translate(var(--x, 0), var(--y, 0)) skewX(var(--slant));
+}
+.calligraphy__wet {
+  stroke: var(--ink-wet);
+  filter: url(#calligraphy-wet);
+  animation: calligraphy-lift var(--pace) linear calc(var(--pace) * -.56) infinite;
+}
+.calligraphy__live {
+  stroke-dasharray: 1 2; /* the path carries pathLength="1" */
+  animation: calligraphy-write var(--pace) ease-in-out calc(var(--pace) * -.56) infinite;
+}
+@keyframes calligraphy-write {
+  0% { stroke-dashoffset: 1; }
+  38% { stroke-dashoffset: .443; }
+  64%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes calligraphy-lift {
+  0%, 93% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calligraphy__wet, .calligraphy__live { animation: none; }
+}
+/* Safari draws SVG filters anew for every frame: it gets the finished picture, standing still */
+@supports (font: -apple-system-body) {
+  .calligraphy__wet, .calligraphy__live { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #2a1c15; }
+main { position: relative; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; }
+.room { position: absolute; inset: 0; isolation: isolate; will-change: transform; }
+.room svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.room .paper {
+  left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 28px);
+  overflow: visible; filter: drop-shadow(3px 8px 10px #0b0508b0);
+}
+.room .light { mix-blend-mode: multiply; }
+.room .still { display: none; }
+.work { position: relative; width: min(100vw, 142vh); }
+.over { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.guides { fill: none; stroke: #5b5563; stroke-width: .9; opacity: .42; }
+.ladder { stroke: #2a2029; stroke-width: 20.6; stroke-dasharray: 20.6; opacity: .72; fill: none; }
+.track { transform: translate(104px, 416px) skewX(-8deg); }
+.pen {
+  offset-path: path("M40-166C24-173 0-174 0-144V0C10-36 24-88 38-88C46-88 48-80 48-68V-18C48-4 52 1 59-5L95-62C101-76 110-88 122-88H138H122C102-88 90-58 90-28C90-10 94 0 102 0C116 0 130-50 138-88V-18C138-4 142 1 149-5L182-88V0C192-36 206-88 220-88C228-88 230-80 230-68V-18C230-4 234 1 241-5L277-62C283-76 292-88 304-88H320H304C284-88 272-58 272-28C272-10 276 0 284 0C298 0 312-50 320-88V-144C320-174 344-173 360-166C344-173 320-174 320-144V-18C320-2 330 4 346 0C400-14 440-62 510-66C572-69 584-24 524 8C464 40 330 54 200 52C120 51 68 60 74 84C80 110 220 120 350 108C470 97 570 70 628 14C642 0 656-2 664 10");
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  animation: track 20s ease-in-out -11.2s infinite, hold 20s linear -11.2s infinite;
+}
+@keyframes track {
+  0% { offset-distance: 0%; }
+  38% { offset-distance: 55.7%; }
+  64%, 100% { offset-distance: 100%; }
+}
+@keyframes hold {
+  0%, 97%, 100% { opacity: 0; }
+  2%, 93% { opacity: 1; }
+}
+@media (max-aspect-ratio: 1/1) {
+  main { place-items: start center; }
+  .work { margin-top: 17vh; }
+  .room .paper { left: 7px; top: 8px; width: calc(100% - 14px); height: 64%; }
+  .room .still { display: block; top: auto; bottom: 0; height: 33%; }
+}
+@media (prefers-reduced-motion: reduce) { .pen { animation: none; } }
+@supports (font: -apple-system-body) { .pen { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="room" aria-hidden="true">
+    <svg>
+      <filter id="wood" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".004 .085" numOctaves="4" seed="11"/>
+        <feColorMatrix values=".62 0 0 0 -.07 .4 0 0 0 -.05 .28 0 0 0 -.03 0 0 0 0 1"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#wood)"/>
+    </svg>
+    <svg class="paper">
+      <defs>
+        <linearGradient id="sheet" x2="1" y2="1"><stop stop-color="#fbf2de"/><stop offset=".6" stop-color="#efe3cb"/><stop offset="1" stop-color="#d9c9ae"/></linearGradient>
+        <filter id="pulp" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="5" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G" result="p"/>
+          <feDiffuseLighting in="n" surfaceScale="3.6" diffuseConstant="1.24" lighting-color="#fff"><feDistantLight azimuth="212" elevation="53"/></feDiffuseLighting>
+          <feComposite in2="p" operator="arithmetic" k1="1"/>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#sheet)" filter="url(#pulp)"/>
+    </svg>
+    <svg class="still" viewBox="0 0 390 264" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="glass" cx=".35" cy=".3" r=".8"><stop stop-color="#a9b8b4"/><stop offset=".55" stop-color="#42504f"/><stop offset="1" stop-color="#141b1d"/></radialGradient>
+        <radialGradient id="well" cx=".65" cy=".75" r=".8"><stop stop-color="#2c2740"/><stop offset="1" stop-color="#07060c"/></radialGradient>
+      </defs>
+      <ellipse cx="104" cy="152" rx="74" ry="66" fill="#080306" opacity=".6" filter="url(#soft)"/>
+      <circle cx="88" cy="134" r="62" fill="url(#glass)"/>
+      <circle cx="88" cy="134" r="46" fill="#1d2628" stroke="#c9d3cc" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="88" cy="134" r="39" fill="url(#well)"/>
+      <path d="M66 112l14-6 7 13-14 6zm17-7 12-4 7 12-12 5z" fill="#f6ead0" opacity=".6"/>
+      <use href="#pen" transform="translate(172 84) rotate(-65) scale(.62)"/>
+    </svg>
+    <svg class="light" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice">
+      <filter id="haze"><feGaussianBlur stdDeviation="11"/></filter>
+      <path filter="url(#haze)" fill="#565d84" fill-opacity=".46" fill-rule="evenodd" d="M-200-200H1800V1000H-200ZM40-40h380l210 420h-380zm420 0h380l210 420h-380zm420 0h380l210 420h-380zM270 420h380l220 440h-380zm420 0h380l220 440h-380zm420 0h380l220 440h-380z"/>
+    </svg>
+  </div>
+
+  <div class="work">
+    <svg class="over" viewBox="0 0 840 560" aria-hidden="true">
+      <filter id="grit" filterUnits="userSpaceOnUse" x="0" y="0" width="840" height="560">
+        <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <g filter="url(#grit)">
+        <path class="guides" d="M20 101H822M16 204H818M24 313H820M18 416H824"/>
+        <path class="ladder" d="M50 416V313M70.6 395.4V313"/>
+      </g>
+    </svg>
+
+<!-- use:start -->
+<svg class="calligraphy" viewBox="0 0 840 560" role="img" aria-label="unhurried hand">
+  <defs>
+    <filter id="calligraphy-nib" filterUnits="userSpaceOnUse" x="0" y="0" width="840" height="560" color-interpolation-filters="sRGB">
+      <!-- the nib: each step doubles the edge, 1+2+4+8 units along 45 degrees -->
+      <feOffset dx="1" dy="-1"/><feComposite in2="SourceGraphic" result="a"/>
+      <feOffset dx="2" dy="-2"/><feComposite in2="a" result="b"/>
+      <feOffset dx="4" dy="-4"/><feComposite in2="b" result="c"/>
+      <feOffset dx="8" dy="-8"/><feComposite in2="c" result="pen"/>
+      <!-- the hand and the paper: a little wobble, a little tooth -->
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="pen" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="s"/>
+      <!-- the ink: thinner inside, darker where it gathers at the edge -->
+      <feColorMatrix in="n" values="0 0 0 0 .43 0 0 0 0 .29 0 0 0 0 .24 0 0 3.4 0 -1.35"/>
+      <feComposite in2="s" operator="in" result="wash"/>
+      <feGaussianBlur in="s" stdDeviation="2.6" result="f"/>
+      <feComposite in="s" in2="f" operator="out" result="rim"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="wash"/><feMergeNode in="rim"/></feMerge>
+    </filter>
+    <filter id="calligraphy-wet" filterUnits="userSpaceOnUse" x="0" y="200" width="840" height="360" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feSpecularLighting surfaceScale="5" specularConstant=".85" specularExponent="42" lighting-color="#fff1d6"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting>
+      <feComposite in2="SourceAlpha" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+  </defs>
+  <g class="calligraphy__nib">
+    <path class="calligraphy__line" style="--x:40px;--y:204px" d="M-11-78L0-88V-22C0-8 2 0 10 0C24 0 38-52 48-88V-18C48-4 52 1 59-5L92-88V0C102-36 116-88 130-88C138-88 140-80 140-68V-18C140-4 144 1 151-5L163-20M224-166C208-173 184-174 184-144V0C194-36 208-88 222-88C230-88 232-80 232-68V-18C232-4 236 1 243-5L276-88V-22C276-8 278 0 286 0C300 0 314-52 324-88V-18C324-4 328 1 335-5L368-88V0C378-36 390-84 402-87C407-88 411-86 415-81M435-78L446-88V0C456-36 468-84 480-87C485-88 489-86 493-81M513-78L524-88V-18C524-4 528 1 535-5L570-34C588-42 608-58 608-74C608-84 602-88 594-88C576-88 566-58 566-30C566-10 574 0 586 0C598 0 608-10 618-22M520-126l10 10M680-88H664C644-88 632-58 632-28C632-10 636 0 644 0C658 0 672-50 680-88M720-166C704-173 680-174 680-144V-18C680-4 685 1 692-5L708-22"/>
+  </g>
+  <g class="calligraphy__wet"><g class="calligraphy__nib"><g class="calligraphy__line" style="--x:104px;--y:416px">
+    <path class="calligraphy__live" pathLength="1" d="M40-166C24-173 0-174 0-144V0C10-36 24-88 38-88C46-88 48-80 48-68V-18C48-4 52 1 59-5L95-62C101-76 110-88 122-88H138H122C102-88 90-58 90-28C90-10 94 0 102 0C116 0 130-50 138-88V-18C138-4 142 1 149-5L182-88V0C192-36 206-88 220-88C228-88 230-80 230-68V-18C230-4 234 1 241-5L277-62C283-76 292-88 304-88H320H304C284-88 272-58 272-28C272-10 276 0 284 0C298 0 312-50 320-88V-144C320-174 344-173 360-166C344-173 320-174 320-144V-18C320-2 330 4 346 0C400-14 440-62 510-66C572-69 584-24 524 8C464 40 330 54 200 52C120 51 68 60 74 84C80 110 220 120 350 108C470 97 570 70 628 14C642 0 656-2 664 10"/>
+  </g></g></g>
+</svg>
+<!-- use:end -->
+
+    <svg class="over" viewBox="0 0 840 560" aria-hidden="true">
+      <defs>
+        <linearGradient id="steel"><stop stop-color="#55565f"/><stop offset=".3" stop-color="#f4efe4"/><stop offset=".55" stop-color="#9a9aa0"/><stop offset="1" stop-color="#34343c"/></linearGradient>
+        <linearGradient id="brass"><stop stop-color="#6a4a1c"/><stop offset=".28" stop-color="#fbe6a8"/><stop offset=".55" stop-color="#b98a3c"/><stop offset="1" stop-color="#4a2f10"/></linearGradient>
+        <linearGradient id="lacquer"><stop stop-color="#4a1212"/><stop offset=".26" stop-color="#8f2d24"/><stop offset=".33" stop-color="#f0b39a"/><stop offset=".42" stop-color="#85251f"/><stop offset="1" stop-color="#260809"/></linearGradient>
+        <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#1d1422" stop-opacity=".62"/><stop offset=".6" stop-color="#1d1422" stop-opacity=".22"/><stop offset="1" stop-color="#1d1422" stop-opacity="0"/></linearGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <g class="track"><g class="pen"><g transform="skewX(8) rotate(-45)">
+        <path d="M2 2H19L-70 520H-128Z" fill="url(#fade)" filter="url(#soft)"/>
+        <g id="pen">
+          <path d="M-7 97H28C34 150 36 190 30 260C24 420 19 640 16 900H5C2 640-3 420-9 260C-15 190-13 150-7 97Z" fill="url(#lacquer)"/>
+          <path d="M0 0H21L23 30C27 40 28 50 28 62H-7C-7 50-6 40-2 30Z" fill="url(#steel)"/>
+          <path d="M0 0H21L22.600 24C17 31 13 20 8 25C4 29 1 22-1.500 23Z" fill="#17131f"/>
+          <path d="M10.500 0V44" stroke="#17131f" stroke-width="1.200"/>
+          <circle cx="10.500" cy="46" r="3" fill="#17131f"/>
+          <path d="M-8 60Q10 54 29 60V98Q10 103-8 98Z" fill="url(#brass)"/>
+          <path d="M-8 68Q10 63 29 68M-8 90Q10 95 29 90" fill="none" stroke="#4a2f10" stroke-opacity=".7" stroke-width="1.500"/>
+        </g>
+      </g></g></g>
+    </svg>
+  </div>
+</main>
+</body>
+</html>

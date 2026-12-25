@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel locker 14, security review</title>
+<style id="scene">
+:root{--ink:#17233f;--red:#c42a0e;--green:#0d6b52;--sun:#ffc62e;--bg:#dfe6ee;--panel:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px 40px}
+header,.map{width:100%;max-width:1200px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:28px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em}
+.key{display:flex;gap:24px;font-size:16px;font-weight:600;white-space:nowrap}
+.key span::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.45em;background:var(--red)}
+.key .g::before{background:var(--green)}
+.key .z{display:none}
+.key .z::before{background:var(--panel);border:2px dashed var(--ink)}
+.map{position:relative}
+ol{list-style:none;position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:250px repeat(4,auto)}
+li{display:grid;grid-row:span 5;grid-template-rows:subgrid;text-align:center}
+svg{display:block;width:100%;height:200px;align-self:center;overflow:visible}
+svg text{font-size:22px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+svg .w{fill:#fff;font-weight:700}
+.o{fill:#fff;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.r{fill:var(--red)}
+.k{fill:var(--ink)}
+.n{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.zone{position:absolute;left:33.333%;right:16.667%;top:0;height:250px;background:var(--panel);border:3px dashed var(--ink)}
+.zone span{position:absolute;left:16px;top:-14px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;line-height:24px;padding:0 10px}
+.f{position:absolute;top:123px;height:4px;background:linear-gradient(90deg,var(--ink) 60%,transparent 0) 0 0/20px 4px;animation:h 1.6s linear infinite}
+.f::after{content:"";position:absolute;width:16px;height:20px;top:-8px;right:-4px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.f1{left:8.333%;right:30.8%}
+.f2{left:80.8%;right:8.333%;animation-direction:reverse}
+.f2::after{right:auto;left:-4px;transform:scaleX(-1)}
+li b{position:relative;justify-self:center;width:116px;margin-top:32px;padding:8px 0 6px;font-size:116px;line-height:.9;font-weight:800;color:var(--red);animation:look 18s infinite}
+li b::before{content:"";position:absolute;left:50%;bottom:100%;width:4px;height:44px;margin-left:-2px;background:var(--red)}
+li:nth-child(1) b{animation-delay:-18s}
+li:nth-child(2) b{animation-delay:-15s}
+li:nth-child(3) b{animation-delay:-12s}
+li:nth-child(4) b{animation-delay:-9s}
+li:nth-child(5) b{animation-delay:-6s}
+li:nth-child(6) b{animation-delay:-3s}
+h2{font-size:20px;line-height:1.15;color:var(--red);padding:10px 8px 0}
+.t{font-size:16px;line-height:1.35;font-weight:500;padding:8px 12px 18px}
+.d{background:var(--green);color:#fff;font-size:16px;line-height:1.3;font-weight:600;padding:13px 14px;display:grid;place-items:center;border-left:1px solid #5fa491}
+li:first-child .d{border:0}
+@keyframes h{to{background-position:20px 0}}
+@keyframes v{to{background-position:0 20px}}
+@keyframes look{0%,14%,100%{background-color:var(--sun)}17%,97%{background-color:transparent}}
+@media(max-width:900px){
+body{padding:10px 12px}
+header,.map{max-width:560px}
+header{display:block;margin-bottom:8px}
+h1{font-size:18px}
+.key{font-size:12.5px;gap:14px;margin-top:3px}
+.key .z{display:inline}
+ol{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(119px,1fr)}
+li{grid-row:auto;grid-template:auto auto auto/120px 42px 1fr;column-gap:4px;align-content:center;text-align:left;padding-right:8px}
+svg{grid-row:1/4;width:120px;height:118px}
+li b{justify-self:start;width:38px;margin:0;padding:2px 0 0;font-size:38px;line-height:.92;text-align:center}
+li b::before{display:none}
+h2{font-size:17px;padding:0;align-self:center}
+.t{grid-column:2/4;font-size:13.5px;line-height:1.25;padding:4px 0 5px}
+.d{grid-column:2/4;justify-self:start;display:block;font-size:13px;line-height:1.25;padding:3px 8px;border:0}
+.zone{left:0;right:0;top:33.333%;bottom:16.667%;height:auto;border-width:2px}
+.zone span{display:none}
+.f{left:58px;right:auto;width:4px;height:auto;background:linear-gradient(var(--ink) 60%,transparent 0) 0 0/4px 20px;animation-name:v}
+.f::after{width:16px;height:11px;left:-6px;right:auto;top:auto;bottom:-3px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.f1{top:8%;bottom:33%}
+.f2{top:82.8%;bottom:8%}
+.f2::after{left:-6px;top:-3px;bottom:auto;transform:scaleY(-1)}
+}
+@media(prefers-reduced-motion:reduce){.f,li b{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>One parcel locker, six ways to attack it</h1>
+<p class="key"><span>could go wrong</span><span class="g">stops it</span><span class="z">trusted side</span></p>
+</header>
+<main class="map">
+<div class="zone"><span>Trusted side</span></div>
+<div class="f f1"></div>
+<div class="f f2"></div>
+<ol>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="r" d="M46 188c0-46 26-58 62-58s56 12 56 58z"/>
+<circle class="r" cx="122" cy="92" r="36"/>
+<path class="n" d="M84 122v44" stroke-width="6"/>
+<circle class="o" cx="84" cy="90" r="35"/>
+<path class="k" d="M49 90c-2-50 70-52 70 0-10-6-16-12-20-20-12 12-32 18-50 20z"/>
+<circle class="k" cx="73" cy="95" r="4"/><circle class="k" cx="97" cy="95" r="4"/>
+<path class="n" d="M74 107q11 9 22 0"/>
+<circle class="r" cx="84" cy="160" r="12" stroke="#fff" stroke-width="3"/>
+<path class="k" d="M44 4h96v34H96l-10 12-6-12H44z"/>
+<text class="w" x="92" y="29">I’m Ida</text>
+</svg>
+<b>S</b><h2>Spoofing</h2>
+<p class="t">A stranger logs in as Ida.</p>
+<p class="d">One-time code to her phone</p>
+</li>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="o" d="M26 54h148v94H26z"/>
+<text x="96" y="84">Open door</text>
+<text x="62" y="130" style="font-size:36px">14</text>
+<path d="M36 126l52-18" stroke="#c42a0e" stroke-width="6"/>
+<text class="r" x="120" y="131" style="font-size:38px;font-weight:800;fill:#c42a0e">41</text>
+<path class="r" d="M149 126l4-20 30-56 14 8-30 56z" stroke="#fff" stroke-width="3"/>
+</svg>
+<b>T</b><h2>Tampering</h2>
+<p class="t">Door 14 becomes 41 on the way.</p>
+<p class="d">Signed messages</p>
+</li>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="o" d="M36 76h128v112H36z"/>
+<path class="k" d="M36 76h128v12H36z"/>
+<text x="100" y="118">09:12 Ida</text>
+<text x="100" y="146">door 14</text>
+<path class="n" d="M56 166h88" opacity=".3"/>
+<path class="r" d="M22 12h156v42h-42l-14 16-6-16H22z"/>
+<text class="w" x="100" y="41">Wasn’t me!</text>
+</svg>
+<b>R</b><h2>Repudiation</h2>
+<p class="t">Ida takes the parcel, then denies it.</p>
+<p class="d">Sealed log of every opening</p>
+</li>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="o" d="M34 82h132v106H34z"/>
+<text x="100" y="112">Ida, Elm 3</text>
+<text x="100" y="142">Olu, Bay 9</text>
+<text x="100" y="172">Mei, Fir 5</text>
+<path d="M36 121h128M36 151h128" stroke="#17233f" opacity=".3" stroke-width="2"/>
+<path class="r" d="M36 42Q100-18 164 42 100 102 36 42z"/>
+<circle cx="100" cy="42" r="20" fill="#fff"/><circle class="k" cx="100" cy="46" r="11"/>
+</svg>
+<b>I</b><h2>Information disclosure</h2>
+<p class="t">Everyone’s home address leaks.</p>
+<p class="d">Encrypted customer list</p>
+</li>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs>
+<pattern id="p" x="37" y="64" width="42" height="41" patternUnits="userSpaceOnUse"><path d="M0 0h42v41H0z" fill="#ffc62e" stroke="#17233f" stroke-width="4"/><path d="M33 16v10" stroke="#17233f" stroke-width="4"/></pattern>
+<path id="a" class="r" d="M-4 0h8v12h8L0 27-12 12h8z"/>
+</defs>
+<path d="M37 64h126v123H37z" fill="url(#p)" stroke="#17233f" stroke-width="5"/>
+<path class="o" d="M79 105h42v41H79z"/>
+<text x="100" y="133">14</text>
+<use href="#a" x="66" y="2"/><use href="#a" x="100" y="2"/><use href="#a" x="134" y="2"/>
+<use href="#a" x="49" y="32"/><use href="#a" x="83" y="32"/><use href="#a" x="117" y="32"/><use href="#a" x="151" y="32"/>
+</svg>
+<b>D</b><h2>Denial of service</h2>
+<p class="t">A flood of fake codes jams it for all.</p>
+<p class="d">Limit on requests per sender</p>
+</li>
+<li>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<path class="k" d="M42 188c0-46 26-58 58-58s58 12 58 58z"/>
+<circle class="o" cx="100" cy="94" r="35"/>
+<circle class="k" cx="88" cy="96" r="4"/><circle class="k" cx="112" cy="96" r="4"/>
+<path class="n" d="M88 110q12 8 24 0"/>
+<path class="r" d="M62 76l-8-52 26 20 20-32 20 32 26-20-8 52z"/>
+<path class="r" d="M42 144h116v34H42z" stroke="#fff" stroke-width="3"/>
+<text class="w" x="100" y="169">All doors</text>
+</svg>
+<b>E</b><h2>Elevation of privilege</h2>
+<p class="t">A courier’s pass opens every door.</p>
+<p class="d">Rights checked at each door</p>
+</li>
+</ol>
+</main>
+</body>
+</html>

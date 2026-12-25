@@ -1,0 +1,33 @@
+# Vector agent running beside the ferry's containers
+sources:
+  ferry_services:
+    type: docker_logs
+    # Collect: one agent reads the output of every service
+    include_containers: [booking, cabin, payment, mail]
+
+transforms:
+  labelled:
+    type: remap
+    inputs: [ferry_services]
+    source: |
+      # Same shape for all: each line says which service wrote it
+      .service = .container_name
+      fields, err = parse_json(string!(.message))
+      if err == null {
+        . = merge!(., fields)
+      }
+
+sinks:
+  central_log:
+    type: elasticsearch
+    inputs: [labelled]
+    # Store: one place, so the search trace:7c41 covers all four services
+    endpoints: ["http://log-store:9200"]
+    mode: bulk
+    bulk:
+      index: "ferry-logs-%Y.%m.%d"
+    # Keep: lines already read wait on disk if the store is unreachable
+    buffer:
+      type: disk
+      max_size: 268435488
+      when_full: block

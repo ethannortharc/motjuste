@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawer B-27, open for fifteen minutes</title>
+<style id="scene">
+:root{--fog:#d3e3df;--ink:#0c2d35;--sea:#8fbbba;--wall:#12404a;--door:#1e5763;--key:#ffc81e;--no:#ee6a43}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fog)}
+body{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.view{display:block;width:100vw;height:100vh;height:100dvh;overflow:visible}
+.tall{display:none}
+text{fill:var(--ink);font-weight:500}
+.b{font-weight:700}
+.on{fill:var(--fog)}
+.lit{fill:var(--key)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.wide text{font-size:21px}
+.wide .big{font-size:62px;font-weight:700;letter-spacing:-1px}
+.wide .h{font-size:34px;font-weight:700}
+.wide .t{font-size:24px;font-weight:700}
+.tall text{font-size:15px}
+.tall .big{font-size:40px;font-weight:700;letter-spacing:-.5px}
+.tall .h{font-size:22px;font-weight:700}
+.tall .t{font-size:18px;font-weight:700}
+.view .sign{font-size:27px;font-weight:700}
+.sea{fill:var(--sea)}
+.wall{fill:var(--wall)}
+.ink{fill:var(--ink)}
+.gold{fill:var(--key)}
+.red{fill:var(--no)}
+.paper{fill:#fbfdfb}
+.line{fill:none;stroke:var(--ink);stroke-width:3}
+.ask{stroke-dasharray:3 9;stroke-linecap:round}
+.key{fill:var(--key);stroke:var(--ink);stroke-linejoin:round;fill-rule:evenodd}
+.slot{fill:#08222a;stroke:var(--key);stroke-width:6}
+.tick{fill:none;stroke:var(--key);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.wide .hand{--x:-240px;--y:222px}
+.tall .hand{--x:-92px;--y:100px}
+.hand{transform:translate(calc(var(--x)*.5),0)}
+.wide .try{--a:-105px;--b:0px}
+.tall .try{--a:0px;--b:-42px}
+@media (max-width:820px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:no-preference){
+.song{animation:song 7s linear infinite}
+.hand{animation:hand 7s ease-in-out infinite}
+.ask{animation:ask 3s linear infinite}
+.try{animation:try 7s ease-in-out infinite}
+}
+@keyframes song{from{transform:translateX(-240px)}to{transform:translateX(0)}}
+@keyframes ask{to{stroke-dashoffset:-48}}
+@keyframes hand{
+0%{transform:translate(0,0);opacity:0}
+8%{transform:translate(0,0);opacity:1}
+45%{transform:translate(var(--x),0)}
+85%{transform:translate(var(--x),var(--y));opacity:1}
+95%,100%{transform:translate(var(--x),var(--y));opacity:0}
+}
+@keyframes try{
+0%,100%{transform:translate(var(--a),var(--b))}
+40%,60%{transform:translate(0,0)}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="key" d="M84 36H262l8 9-8 9H256v20H240V54H228v26H210V54H84A40 40 0 1 1 84 36ZM36 30a15 15 0 1 0 .1 0Z"/>
+<pattern id="doors" width="144" height="110" patternUnits="userSpaceOnUse">
+<rect width="130" height="96" rx="3" fill="#1e5763"/>
+<path d="M43 20h44v17H43zM65 54a8 8 0 0 1 4 15l3 12H58l3-12a8 8 0 0 1 4-15z" fill="#12404a"/>
+</pattern>
+<pattern id="wave" width="240" height="96" patternUnits="userSpaceOnUse">
+<path d="M6 38V58M18 26V70M30 18V78M42 30V66M54 40V56M66 44V52M78 34V62M90 20V76M102 12V84M114 24V72M126 36V60M138 42V54M150 28V68M162 16V80M174 32V64M186 43V53M198 36V60M210 22V74M222 30V66M234 42V54" stroke="#0c2d35" stroke-width="6" stroke-linecap="round"/>
+</pattern>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0c2d35"/></marker>
+<g id="hut">
+<path class="paper" d="M14 38H156V112H14Z"/>
+<path class="ink" d="M-4 42L85 0L174 42ZM-8 110H178V118H-8Z"/>
+<text class="sign mid" x="85" y="86">App</text>
+</g>
+<g id="boat">
+<path class="line" d="M36 112V22"/>
+<path class="red" d="M36 22L4 33L36 44Z"/>
+<path class="paper" d="M60 50H176V112H60Z"/>
+<path class="ink" d="M52 44H184V54H52ZM74 66H104V88H74ZM116 66H146V88H116ZM186 64H258V112H186Z"/>
+<circle class="gold" cx="207" cy="87" r="11"/><circle class="gold" cx="237" cy="87" r="11"/>
+<circle class="ink" cx="207" cy="87" r="4"/><circle class="ink" cx="237" cy="87" r="4"/>
+<path class="ink" d="M-4 110H284L248 205H40Z"/>
+<path d="M8 128H275L270 140H14Z" fill="#fbfdfb"/>
+</g>
+</defs>
+</svg>
+
+<svg class="view wide" viewBox="0 0 1280 800" role="img" aria-label="A boat asks the app for permission, gets one signed key, and sends 4 GB of whale song straight into drawer B-27 of the store. The app carries nothing. A caller without a key is refused.">
+<rect class="sea" x="-3000" y="566" width="3860" height="3000"/>
+<g transform="translate(80 662)"><path d="M0 40C30 0 110-5 160 25C180 36 195 30 205 10C215 20 228 20 240 12C236 40 215 55 195 55C160 85 40 90 0 40Z" fill="#5a9396"/><circle class="ink" cx="36" cy="38" r="4"/></g>
+<path class="line" d="M190 580V636"/><circle class="ink" cx="190" cy="638" r="7"/>
+
+<path class="line ask" d="M165 414V130H448" marker-end="url(#tip)"/>
+<path class="line" d="M455 165H215V414" marker-end="url(#tip)"/>
+<text x="180" y="112">may I upload?</text>
+<text x="272" y="210">one signed key</text>
+<use href="#hut" x="474" y="82"/>
+<text class="big" x="668" y="142">0 GB</text>
+<text x="670" y="196">passes through</text>
+
+<path class="line" d="M530 382C560 408 585 404 607 389"/>
+<path class="paper" d="M375 328H525L547 350V414L525 436H375Z"/>
+<circle class="ink" cx="530" cy="382" r="5"/>
+<text class="t" x="392" y="358">B-27 only</text>
+<text x="392" y="389">write only</text>
+<text x="392" y="420">15 minutes</text>
+<use href="#key" class="key" stroke-width="4" transform="translate(565 340) scale(1.1)"/>
+
+<rect class="wall" x="850" y="-3000" width="5000" height="7000"/>
+<g transform="translate(890 12)"><rect x="-10" y="-2200" width="4000" height="5500" fill="url(#doors)"/></g>
+<path class="wall" d="M880 115H1174V225H880ZM856 335H1174V445H856Z"/>
+<text class="h on" x="892" y="163">Store</text>
+<text class="on" x="892" y="204">public access off</text>
+<path class="tick" d="M894 390L905 402L926 376"/>
+<text class="on" x="942" y="397">key checked</text>
+<path class="gold" d="M849 346H861V450H849Z"/>
+<rect class="slot" x="852" y="446" width="312" height="108"/>
+<text class="h lit" x="1058" y="512">B-27</text>
+<svg x="300" y="452" width="740" height="96">
+<rect class="gold" width="740" height="96"/>
+<rect class="song" width="1000" height="96" fill="url(#wave)"/>
+</svg>
+<use href="#boat" x="60" y="380"/>
+<text class="big" x="398" y="622">4 GB</text>
+<text x="400" y="675">of whale song, sent direct</text>
+
+<text class="end" x="650" y="727">no key: refused</text>
+<path class="line ask" d="M668 720H836"/>
+<path class="red" d="M842 684H850V756H842Z"/>
+<g class="try"><rect class="red" x="784" y="698" width="56" height="44"/><text class="t mid" x="812" y="729">?</text></g>
+
+<g transform="translate(455 165)"><g class="hand"><use href="#key" class="key" stroke-width="10" transform="translate(-40 -13.5) scale(.3)"/></g></g>
+</svg>
+
+<svg class="view tall" viewBox="0 0 390 800" role="img" aria-label="A boat gets one signed key from the app and sends 4 GB of whale song straight down into drawer B-27 of the store. A caller without a key is refused.">
+<rect class="sea" x="-3000" y="300" width="7000" height="3000"/>
+<path class="line ask" d="M75 206V70H203" marker-end="url(#tip)"/>
+<path class="line" d="M204 100H112V206" marker-end="url(#tip)"/>
+<text x="66" y="52">may I upload?</text>
+<text x="148" y="160">signed key</text>
+<use href="#hut" transform="translate(218 40) scale(.8)"/>
+<text class="big mid" x="290" y="176">0 GB</text>
+<text class="mid" x="290" y="212">passes through</text>
+
+<text class="big" x="155" y="346">4 GB</text>
+<text x="156" y="382">of whale song, sent direct</text>
+<path class="line" d="M260 442C235 452 212 440 190 423"/>
+<path class="paper" d="M265 400H376V486H265L248 469V417Z"/>
+<circle class="ink" cx="260" cy="442" r="4"/>
+<text class="t" x="273" y="424">B-27 only</text>
+<text x="273" y="449">write only</text>
+<text x="273" y="473">15 minutes</text>
+<use href="#key" class="key" stroke-width="4.5" transform="translate(224 395) rotate(90) scale(.75)"/>
+
+<rect class="wall" x="-3000" y="585" width="7000" height="3000"/>
+<g transform="translate(60 600) scale(.62)"><rect x="-4320" y="0" width="9000" height="4000" fill="url(#doors)"/></g>
+<path class="wall" d="M145 590H323V732H145Z"/>
+<path class="tick" d="M156 630L164 639L179 620"/>
+<text class="on" x="191" y="635">key checked</text>
+<text class="h on" x="154" y="688">Store</text>
+<text class="on" x="154" y="717">public access off</text>
+<path class="gold" d="M140 582H208V591H140Z"/>
+<rect class="slot" x="57" y="585" width="87" height="145"/>
+<g transform="translate(139 290) rotate(90) scale(.8)">
+<svg width="500" height="96">
+<rect class="gold" width="500" height="96"/>
+<rect class="song" width="760" height="96" fill="url(#wave)"/>
+</svg>
+</g>
+<text class="t lit mid" x="100.5" y="716">B-27</text>
+<use href="#boat" transform="translate(20 188) scale(.6)"/>
+
+<text class="end" x="318" y="534">no key:</text>
+<text class="end" x="318" y="559">refused</text>
+<path class="red" d="M322 578H376V585H322Z"/>
+<g class="try"><rect class="red" x="329" y="545" width="40" height="31"/><text class="t mid" x="349" y="567">?</text></g>
+
+<g transform="translate(204 100)"><g class="hand"><use href="#key" class="key" stroke-width="12" transform="translate(-30 -10) scale(.22)"/></g></g>
+</svg>
+</body>
+</html>

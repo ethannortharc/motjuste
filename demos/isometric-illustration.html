@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Half Past Rye</title>
+<style id="core">
+.isometric-illustration{
+  --u:46;            /* px per grid unit, the same near and far */
+  --lift:#fffaf0;    /* light mixed into top faces */
+  --shade:#4a2350;   /* dark mixed into right faces */
+  --peach:#f7b899;   /* palette: one base colour per material */
+  --mint:#9fdcc3;
+  --cocoa:#70412f;
+  --cream:#fbe8cf;
+  --crust:#dd9148;
+  --brick:#cf6f55;
+  --c:var(--crust);  /* default material of a box */
+  --w:1;--d:1;--h:1; /* default box size: along x, along y, up */
+  display:block;
+}
+/* Anything placed on the grid: x runs down-right, y down-left, z up.
+   Every symbol whose id starts with "iso-" can be placed, nested ones too */
+use[href^="#iso-"],
+.isometric-illustration__on-top,
+.isometric-illustration__on-left,
+.isometric-illustration__on-right{
+  --x:0;--y:0;--z:0;
+  --at:translate(calc((var(--x) - var(--y))*var(--u)*.866px),calc(((var(--x) + var(--y))/2 - var(--z))*var(--u)*1px));
+  transform:var(--at);
+}
+/* Flat artwork in px, laid onto one of the three planes */
+.isometric-illustration__on-top{transform:var(--at) matrix(.866,.5,-.866,.5,0,0)}
+.isometric-illustration__on-left{transform:var(--at) matrix(.866,.5,0,1,0,0)}
+.isometric-illustration__on-right{transform:var(--at) matrix(.866,-.5,0,1,0,0)}
+/* The three faces of a box, each with its own tone */
+.isometric-illustration__top,
+.isometric-illustration__left,
+.isometric-illustration__right{
+  fill:var(--tone);stroke:var(--tone);stroke-width:.6px;vector-effect:non-scaling-stroke;
+}
+.isometric-illustration__top{
+  --tone:color-mix(in oklab,var(--c),var(--lift) 42%);
+  transform:translate(0,calc(var(--h)*var(--u)*-1px)) matrix(.866,.5,-.866,.5,0,0)
+    scale(calc(var(--w)*var(--u)),calc(var(--d)*var(--u)));
+}
+.isometric-illustration__left{
+  --tone:var(--c);
+  transform:translate(calc(var(--d)*var(--u)*-.866px),calc((var(--d)/2 - var(--h))*var(--u)*1px)) matrix(.866,.5,0,1,0,0)
+    scale(calc(var(--w)*var(--u)),calc(var(--h)*var(--u)));
+}
+.isometric-illustration__right{
+  --tone:color-mix(in oklab,var(--c),var(--shade) 26%);
+  transform:translate(calc((var(--w) - var(--d))*var(--u)*.866px),calc(((var(--w) + var(--d))/2 - var(--h))*var(--u)*1px)) matrix(.866,-.5,0,1,0,0)
+    scale(calc(var(--d)*var(--u)),calc(var(--h)*var(--u)));
+}
+</style>
+<style id="scene">
+body{margin:0}
+.board{position:relative;width:1280px;height:800px;overflow:hidden;background:#e8e1f7}
+.board>svg{position:absolute;left:0;top:0}
+.board>svg:last-child{left:30px;top:476px}
+.shadow{fill:#8d78bd;opacity:.5;filter:blur(9px)}
+.sign{font:800 16px ui-rounded,"Avenir Next","Trebuchet MS",sans-serif;fill:#fbe8cf}
+</style>
+</head>
+<body>
+<div class="board">
+<svg class="isometric-illustration" viewBox="-705 -232 1280 800" width="1280" height="800" role="img" aria-label="Cutaway bakery on a floating tile, with ovens, flour sacks, a counter and small bakers">
+<defs>
+<pattern id="grid" width="79.67" height="46" patternUnits="userSpaceOnUse"><path d="M0 0L79.67 46M0 46L79.67 0" stroke="#fff" stroke-opacity=".5"/></pattern>
+<pattern id="tiles" width="92" height="92" patternUnits="userSpaceOnUse"><path d="M0 0h46v92h46V46H0z" fill="#7cc9ab" opacity=".5"/></pattern>
+<pattern id="bricks" width="46" height="24" patternUnits="userSpaceOnUse"><path d="M0 1H46M0 13H46M12 1V13M35 13V25" stroke="#4a2350" stroke-opacity=".2" stroke-width="2"/></pattern>
+<radialGradient id="glow" cy=".85" r=".8"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffa23f"/><stop offset="1" stop-color="#b8402c"/></radialGradient>
+<g id="iso-bun"><ellipse cy="-7" rx="14" ry="10" style="fill:var(--c)"/><path d="M4 2.6A14 10 0 0 0 4 -16.6Q12 -7 4 2.6Z" fill="#4a2350" opacity=".25"/><path d="M-8 -9l7 -4M-4 -4l7 -4" stroke="#fff3dc" stroke-width="2" stroke-linecap="round"/></g>
+<g id="iso-buns"><use href="#iso-bun"/><use href="#iso-bun" x="32" y="18.5"/><use href="#iso-bun" x="64" y="37"/></g>
+<g id="iso-loaf" stroke-linecap="round"><path d="M0 -7L52 23" style="stroke:var(--c)" stroke-width="15"/><path d="M4 0L52 28" stroke="#4a2350" stroke-width="4" opacity=".25"/><path d="M6 -8l7 -1M19 -.5l7 -1M32 7l7 -1M45 14.5l7 -1" stroke="#fff3dc" stroke-width="3"/></g>
+<g id="iso-sack"><ellipse cy="-2" rx="32" ry="16" fill="#4a2350" opacity=".2"/><path d="M-26 -8C-33 -28 -24 -46 -11 -50L-15 -62Q0 -55 15 -62L11 -50C24 -46 33 -28 26 -8C18 8 -18 8 -26 -8Z" fill="#fff1dc"/><path d="M5 4C10 -14 9 -36 4 -49L11 -50C24 -46 33 -28 26 -8C21 2 13 4 5 4Z" fill="#4a2350" opacity=".18"/><path d="M-11 -50Q0 -45 11 -50" fill="none" stroke="#70412f" stroke-width="3.5"/><path d="M-9 -9V-34M-9 -14l-8 -6M-9 -14l8 -5M-9 -23l-8 -6M-9 -23l8 -5" stroke="#dd9148" stroke-width="3" stroke-linecap="round"/></g>
+<g id="iso-baker"><g transform="scale(.92)"><ellipse rx="23" ry="13" fill="#4a2350" opacity=".2"/><path d="M-6 -5V-30M7 0V-26" stroke="#70412f" stroke-width="10" stroke-linecap="round"/><path d="M-16 -62Q0 -76 16 -62L19 -26Q0 -10 -19 -26Z" fill="#fffaf2"/><path d="M-12 -57Q-4 -52 6 -53L8 -19Q-8 -16 -16 -24Z" style="fill:var(--c)"/><path d="M5 -69Q12 -67 16 -62L19 -26Q13 -20 6 -18Z" fill="#4a2350" opacity=".2"/><path d="M-15 -58L-21 -43L-9 -35M15 -58L22 -42L9 -33" fill="none" stroke="#eed9cd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g style="fill:var(--s,#eeb08c)"><circle cx="-7" cy="-34" r="4.5"/><circle cx="8" cy="-32" r="4.5"/><circle cy="-79" r="12.5"/></g><path d="M5 -67.5A12.5 12.5 0 0 0 5 -90.5Q9 -79 5 -67.5Z" fill="#4a2350" opacity=".18"/><path d="M-7 -79v2M0 -77v2" stroke="#4a2350" stroke-width="2.5" stroke-linecap="round"/><path d="M-12 -87V-96C-24 -100 -16 -114 -6 -111C0 -119 12 -116 12 -110C22 -109 21 -97 12 -96V-87Q0 -81 -12 -87Z" fill="#fff"/><path d="M5 -84V-97Q13 -102 12 -110C22 -109 21 -97 12 -96V-87Z" fill="#4a2350" opacity=".14"/></g></g>
+</defs>
+<rect x="-705" y="-232" width="1280" height="800" fill="url(#grid)"/>
+<g class="isometric-illustration__on-top" style="--x:.4;--y:.4;--z:-1.7"><rect class="shadow" width="430" height="430"/></g>
+<g transform="translate(-545 356)"><g class="isometric-illustration__on-top" style="--z:-1"><rect class="shadow" width="134" height="134"/></g></g>
+
+<!-- field tile -->
+<g transform="translate(445 -137)">
+<g class="isometric-illustration__on-top" style="--z:-1"><rect class="shadow" width="116" height="116"/></g>
+<use href="#iso-box" style="--z:-.5;--w:2.6;--d:2.6;--h:.5;--c:var(--mint)"/>
+<use href="#iso-box" style="--x:.2;--y:.2;--w:2.2;--d:.35;--h:.7;--c:#eebb55"/>
+<use href="#iso-box" style="--x:.2;--y:.8;--w:2.2;--d:.35;--h:.6;--c:#eebb55"/>
+<use href="#iso-baker" style="--x:.8;--y:1.9;--c:var(--brick);--s:#b9765a"/>
+<use href="#iso-sack" style="--x:1.9;--y:1.9"/>
+</g>
+
+<!-- tile and walls -->
+<use href="#iso-box" style="--x:-.3;--y:-.3;--z:-.8;--w:10.3;--d:10.3;--h:.5;--c:var(--cocoa)"/>
+<use href="#iso-box" style="--x:-.3;--y:-.3;--z:-.3;--w:10.3;--d:10.3;--h:.3;--c:var(--mint)"/>
+<g class="isometric-illustration__on-top"><rect width="460" height="460" fill="url(#tiles)"/></g>
+<g style="--c:var(--peach)">
+<use href="#iso-box" style="--x:-.3;--y:-.3;--w:8.5;--d:.3;--h:4.2"/>
+<use href="#iso-box" style="--x:8.2;--y:-.3;--w:1.8;--d:.3;--h:1.5"/>
+<use href="#iso-box" style="--x:-.3;--w:.3;--d:6.6;--h:4.2"/>
+<use href="#iso-box" style="--x:-.3;--y:6.6;--w:.3;--d:3.4;--h:2"/>
+</g>
+<g style="--c:var(--cocoa)">
+<use href="#iso-box" style="--w:10;--d:.08;--h:.22"/>
+<use href="#iso-box" style="--w:.08;--d:10;--h:.22"/>
+</g>
+<g class="isometric-illustration__on-right" style="--y:2.7;--z:3.5"><path d="M0 0H78V84H0z" fill="#70412f"/><path d="M6 6H36V39H6zM42 6H72V39H42zM6 45H36V78H6zM42 45H72V78H42z" fill="#e4f1fb"/></g>
+<g class="isometric-illustration__on-left" style="--x:4.7;--z:3.9"><rect width="152" height="31" rx="5" fill="#70412f"/><text class="sign" x="9" y="21.5" textLength="134" lengthAdjust="spacingAndGlyphs">HALF PAST RYE</text></g>
+
+<!-- brick oven -->
+<use href="#iso-box" style="--x:1.2;--w:3;--d:2;--h:2.6;--c:var(--brick)"/>
+<g class="isometric-illustration__on-right" style="--x:4.2;--y:2;--z:2.6"><path d="M0 0H92V120H0z" fill="url(#bricks)"/></g>
+<g class="isometric-illustration__on-left" style="--x:1.2;--y:2;--z:2.6"><path d="M0 0H138V120H0z" fill="url(#bricks)"/><path d="M33 90V62A36 36 0 0 1 105 62V90Z" fill="url(#glow)" stroke="#70412f" stroke-width="8"/></g>
+<use href="#iso-box" style="--x:1.1;--z:2.6;--w:3.2;--d:2.15;--h:.15;--c:var(--cocoa)"/>
+<use href="#iso-box" style="--x:2.1;--y:.2;--z:2.75;--w:1.1;--d:1.1;--h:2;--c:var(--brick)"/>
+<use href="#iso-box" style="--x:2;--y:.1;--z:4.75;--w:1.3;--d:1.3;--h:.18;--c:var(--cocoa)"/>
+<g class="isometric-illustration__on-top" style="--x:1.9;--y:2"><path d="M0 0H74L98 62H-24Z" fill="#ffb347" opacity=".45"/></g>
+
+<!-- shelves -->
+<use href="#iso-box" style="--x:4.8;--w:2.8;--d:.8;--h:.8;--c:var(--cream)"/>
+<g class="isometric-illustration__on-left" style="--x:4.8;--y:.8;--z:.8"><path d="M6 7H61V30H6zM68 7H123V30H68z" fill="#f7b899"/><path d="M28 18h11M90 18h11" stroke="#70412f" stroke-width="4"/></g>
+<use href="#iso-box" style="--x:4.8;--z:1.35;--w:2.8;--d:.6;--h:.1;--c:var(--cocoa)"/>
+<use href="#iso-buns" style="--x:5.3;--y:.35;--z:1.45"/>
+<use href="#iso-box" style="--x:4.8;--z:2.3;--w:2.8;--d:.6;--h:.1;--c:var(--cocoa)"/>
+<use href="#iso-loaf" style="--x:5;--y:.35;--z:2.4"/>
+<use href="#iso-bun" style="--x:7.1;--y:.35;--z:2.4"/>
+
+<!-- deck oven -->
+<use href="#iso-box" style="--y:3.2;--w:1.5;--d:2.8;--h:2.8;--c:#8f5a45"/>
+<g class="isometric-illustration__on-right" style="--x:1.5;--y:6;--z:2.8"><path d="M12 14H92V56H12zM12 72H92V114H12z" fill="url(#glow)" stroke="#fbe8cf" stroke-width="5"/><path d="M110 24v.1M110 45v.1M110 82v.1M110 103v.1" stroke="#fbe8cf" stroke-width="11" stroke-linecap="round"/></g>
+<use href="#iso-box" style="--x:.3;--y:3.6;--z:2.8;--w:.8;--d:.8;--h:.6;--c:var(--cream)"/>
+<use href="#iso-box" style="--x:.3;--y:4.7;--z:2.8;--w:.8;--d:.8;--h:.35;--c:var(--mint)"/>
+
+<!-- baker with peel -->
+<use href="#iso-baker" style="--x:2.4;--y:3.7;--c:#9b84cf"/>
+<use href="#iso-box" style="--x:2.3;--y:1.6;--z:.7;--w:.65;--d:.8;--h:.05"/>
+<use href="#iso-box" style="--x:2.55;--y:2.4;--z:.7;--w:.1;--d:1.7;--h:.07"/>
+<use href="#iso-bun" style="--x:2.65;--y:2;--z:.78"/>
+
+<!-- planter -->
+<use href="#iso-box" style="--x:9;--y:.5;--w:.6;--d:.6;--h:.6;--c:var(--brick)"/>
+<use href="#iso-box" style="--x:8.9;--y:.4;--z:.6;--w:.8;--d:.8;--h:1;--c:#55a886"/>
+
+<!-- kneading table -->
+<use href="#iso-baker" style="--x:4.3;--y:4.5;--c:var(--brick);--s:#8d5540"/>
+<use href="#iso-box" style="--x:3.1;--y:5.3;--w:2.4;--d:1.2;--h:.88;--c:var(--cream)"/>
+<use href="#iso-box" style="--x:3;--y:5.2;--z:.88;--w:2.6;--d:1.4;--h:.12"/>
+<use href="#iso-buns" style="--x:3.5;--y:6.15;--z:1;--c:#fff6e6"/>
+<use href="#iso-bun" style="--x:5.1;--y:5.6;--z:1;--c:#fff6e6"/>
+
+<!-- flour store -->
+<use href="#iso-box" style="--x:.3;--y:7;--w:2.1;--d:2.7;--h:.16;--c:var(--cocoa)"/>
+<use href="#iso-sack" style="--x:.9;--y:7.5;--z:.16"/>
+<use href="#iso-sack" style="--x:1.8;--y:7.9;--z:.16"/>
+<use href="#iso-sack" style="--x:1;--y:9;--z:.16"/>
+
+<!-- counter -->
+<use href="#iso-baker" style="--x:6.4;--y:4.5;--c:#4fa587"/>
+<use href="#iso-box" style="--x:7.3;--y:2.8;--w:1.1;--d:5;--h:1.15;--c:#8f5a45"/>
+<g class="isometric-illustration__on-right" style="--x:8.4;--y:7.8;--z:1.15"><path d="M10 9h62v34h-62zM84 9h62v34h-62zM158 9h62v34h-62z" fill="#f7b899" opacity=".8"/></g>
+<use href="#iso-box" style="--x:7.2;--y:2.7;--z:1.15;--w:1.3;--d:5.2;--h:.12;--c:var(--cream)"/>
+<use href="#iso-bun" style="--x:7.85;--y:3.4;--z:1.27"/>
+<use href="#iso-bun" style="--x:7.85;--y:4;--z:1.27"/>
+<use href="#iso-bun" style="--x:7.85;--y:4.6;--z:1.27"/>
+<use href="#iso-box" style="--x:7.35;--y:3;--z:1.27;--w:1;--d:2;--h:.7;--c:#cfe3f7;opacity:.42"/>
+<use href="#iso-box" style="--x:7.5;--y:6.7;--z:1.27;--w:.6;--d:.7;--h:.4;--c:var(--brick)"/>
+
+<!-- bread crate and stools -->
+<use href="#iso-box" style="--x:3.2;--y:8;--w:2;--d:1.2;--h:.7"/>
+<g class="isometric-illustration__on-top" style="--x:3.2;--y:8;--z:.7"><path d="M5 5H87V50H5z" fill="#70412f"/></g>
+<use href="#iso-loaf" style="--x:3.5;--y:8.3;--z:.7;--c:#e7a45c"/>
+<use href="#iso-loaf" style="--x:3.5;--y:8.6;--z:.7;--c:#e7a45c"/>
+<use href="#iso-loaf" style="--x:3.5;--y:8.9;--z:.7;--c:#e7a45c"/>
+<use href="#iso-box" style="--x:9.1;--y:5;--w:.6;--d:.6;--h:.6;--c:#a48fd6"/>
+<use href="#iso-box" style="--x:9.1;--y:6.6;--w:.6;--d:.6;--h:.6;--c:#a48fd6"/>
+</svg>
+<!-- use:start -->
+<svg class="isometric-illustration" viewBox="-130 -112 260 290" width="260" height="290" role="img" aria-label="Bread stall with a striped awning">
+<defs><g id="iso-box"><rect class="isometric-illustration__top" width="1" height="1"/><rect class="isometric-illustration__left" width="1" height="1"/><rect class="isometric-illustration__right" width="1" height="1"/></g></defs>
+<!-- draw from back to front -->
+<use href="#iso-box" style="--z:-.5;--w:3;--d:3;--h:.5;--c:var(--mint)"/>
+<use href="#iso-box" style="--x:.3;--y:.4;--w:.1;--d:.1;--h:2.2;--c:var(--cocoa)"/>
+<use href="#iso-box" style="--x:2.6;--y:.4;--w:.1;--d:.1;--h:2.2;--c:var(--cocoa)"/>
+<use href="#iso-box" style="--x:.5;--y:1.2;--w:2;--d:.9;--h:.9;--c:var(--cocoa)"/>
+<g class="isometric-illustration__on-left" style="--x:.5;--y:2.1;--z:.9"><path d="M8 8H84V34H8z" fill="#f7b899"/><circle cx="46" cy="21" r="9" fill="#fbe8cf"/></g>
+<use href="#iso-box" style="--x:.4;--y:1.1;--z:.9;--w:2.2;--d:1.1;--h:.1;--c:var(--cream)"/>
+<use href="#iso-box" style="--x:.7;--y:1.4;--z:1;--w:.4;--d:.6;--h:.3"/>
+<use href="#iso-box" style="--x:1.3;--y:1.4;--z:1;--w:.4;--d:.6;--h:.3"/>
+<use href="#iso-box" style="--x:1.9;--y:1.4;--z:1;--w:.4;--d:.6;--h:.3"/>
+<use href="#iso-box" style="--x:.3;--y:2.2;--w:.1;--d:.1;--h:2.2;--c:var(--cocoa)"/>
+<use href="#iso-box" style="--x:2.6;--y:2.2;--w:.1;--d:.1;--h:2.2;--c:var(--cocoa)"/>
+<g style="--w:.52;--d:2.1;--h:.25">
+<use href="#iso-box" style="--x:.2;--y:.3;--z:2.2;--c:var(--brick)"/>
+<use href="#iso-box" style="--x:.72;--y:.3;--z:2.2;--c:var(--cream)"/>
+<use href="#iso-box" style="--x:1.24;--y:.3;--z:2.2;--c:var(--brick)"/>
+<use href="#iso-box" style="--x:1.76;--y:.3;--z:2.2;--c:var(--cream)"/>
+<use href="#iso-box" style="--x:2.28;--y:.3;--z:2.2;--c:var(--brick)"/>
+</g>
+</svg>
+<!-- use:end -->
+</div>
+</body>
+</html>

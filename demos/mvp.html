@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odile's bread test</title>
+<style id="scene">
+:root{--wall:#1d5585;--paper:#ffd62e;--ink:#1a1a1a;--jag:polygon(0 0,100% 0,100% 60%,84% 100%,68% 55%,50% 90%,32% 50%,16% 95%,0 65%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--wall)}
+body{min-height:100vh;overflow-x:hidden;background:var(--wall);color:#fff;font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+ul{list-style:none}
+svg{display:block}
+main{max-width:1280px;min-height:100vh;margin:auto;padding:26px 48px 24px;display:grid;grid-template-columns:440px 1fr;grid-template-rows:auto auto auto;grid-template-areas:"guess guess" "built not" "built learned";column-gap:72px;row-gap:22px;align-content:center}
+.guess{grid-area:guess}
+.built{grid-area:built}
+.not{grid-area:not}
+.learned{grid-area:learned}
+h1{font-size:42px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2,.tag{font-size:19px;line-height:36px;font-weight:400;color:#dbe8f3}
+h2 b,.tag b{font-size:28px;color:#fff;margin-right:8px;font-weight:700}
+
+/* the flyer */
+.flyer{position:relative;margin-top:14px;transform:rotate(-1.5deg);color:var(--ink)}
+.face{position:relative;min-height:426px;padding:30px 24px 16px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-family:"Marker Felt","Segoe Print","Bradley Hand","Comic Sans MS",cursive;box-shadow:0 -1px 26px rgba(4,24,44,.35)}
+.face::before,.face::after{content:"";position:absolute;top:-11px;width:92px;height:27px;background:#dfe9ee;opacity:.8}
+.face::before{left:-22px;transform:rotate(-32deg)}
+.face::after{right:-22px;transform:rotate(31deg)}
+.big{font-size:98px;line-height:.94;font-weight:700}
+.face svg{width:176px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.when{font-size:34px;line-height:1.2;font-weight:700}
+.take{font-size:21px;line-height:1.3}
+.tabs{display:flex;height:118px;margin-top:-1px}
+.tabs li{position:relative;flex:1}
+.tabs li::before{content:"";position:absolute;inset:0 0 auto;height:15px;background:var(--paper);clip-path:var(--jag)}
+.tabs span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;white-space:nowrap;font-size:14px;font-weight:600;background:var(--paper);border:dashed rgba(26,26,26,.5);border-width:0 1px}
+.go{transform-origin:0 0;animation:tear 8s ease-in-out infinite}
+
+/* the things nobody made */
+.ghost{width:100%;height:auto;margin-top:8px;fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 6;opacity:.62}
+
+/* the evidence */
+.tally{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-top:10px}
+.tally li{position:relative;height:92px;border:2px dashed rgba(255,255,255,.55)}
+.tally li:nth-child(-n+7){border-color:transparent}
+.tally li:nth-child(-n+8)::before{content:"";position:absolute;inset:-2px;background:var(--paper);clip-path:polygon(0 6%,16% 0,32% 8%,50% 1%,68% 7%,84% 0,100% 5%,100% 100%,0 100%)}
+.tally li:nth-child(8)::before{animation:land 8s ease-in-out infinite}
+.tally li:nth-child(6)::after{content:"";position:absolute;top:-8px;bottom:-34px;right:-9px;width:4px;background:#fff}
+.count{display:grid;grid-template-columns:6fr 4fr;margin-top:8px;font-size:18px;line-height:24px}
+.count span+span{padding-left:12px}
+.verdict{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:20px}
+.yes{font-size:50px;line-height:1.1;font-weight:700;letter-spacing:-.01em;color:var(--paper);white-space:nowrap}
+.fork{flex:none;width:300px;height:92px;fill:none;stroke:#fff;stroke-width:5}
+.fork text{fill:#fff;stroke:none;font-size:23px;font-weight:700}
+.fork .off{stroke-width:2;stroke-dasharray:6 5;opacity:.75}
+.fork text.dim{font-size:18px;font-weight:400;fill:#cfdfec}
+
+@keyframes tear{
+ 0%,14%{transform:none;opacity:1}
+ 22%{transform:translate(4px,9px) rotate(-5deg);opacity:1}
+ 36%,92%{transform:translate(22px,54px) rotate(-15deg);opacity:0}
+ 93%{transform:none;opacity:0}
+ 100%{transform:none;opacity:1}
+}
+@keyframes land{
+ 0%,32%{transform:translateY(-14px) rotate(8deg);opacity:0}
+ 46%,92%{transform:none;opacity:1}
+ 100%{transform:none;opacity:0}
+}
+
+@media(max-width:1100px){
+ main{grid-template-columns:minmax(0,440px);grid-template-areas:"guess" "built" "learned" "not";justify-content:center;row-gap:30px;padding:24px}
+ .verdict{flex-direction:column;align-items:flex-start}
+ h1{font-size:30px}
+ h2,.tag{font-size:17px;line-height:1.5}
+ h2 b,.tag b{font-size:24px}
+ .ghost{stroke-width:3}
+}
+@media(max-width:560px){
+ .flyer{transform:rotate(-1deg)}
+ .face::before,.face::after{width:70px;height:24px}
+ .face::before{left:-10px}
+ .face::after{right:-10px}
+}
+@media(max-width:480px){
+ .face{min-height:336px;padding:26px 16px 12px}
+ .big{font-size:78px}
+ .face svg{width:136px}
+ .when{font-size:27px}
+ .take{font-size:18px}
+ .tabs{height:108px}
+ .tabs span{font-size:13px}
+ .tally{gap:6px}
+ .tally li{height:72px}
+ .tally li:nth-child(6)::after{right:-7px}
+ .count{font-size:14px}
+ .count span+span{padding-left:8px}
+ .yes{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .go{animation:none;opacity:0}
+ .tally li:nth-child(8)::before{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+ <header class="guess">
+  <p class="tag"><b>One guess</b></p>
+  <h1>Neighbours want warm bread at their door by 7.</h1>
+ </header>
+
+ <section class="built">
+  <h2><b>Built</b> one sheet of paper, one afternoon</h2>
+  <div class="flyer">
+   <div class="face">
+    <p class="big">Warm<br>bread</p>
+    <svg viewBox="0 0 120 70" aria-hidden="true"><use href="#loaf"/></svg>
+    <p class="when">at your door by 7</p>
+    <p class="take">Want it? Take a tab.</p>
+   </div>
+   <ul class="tabs" aria-hidden="true">
+    <li></li><li></li><li></li><li><span>Odile 555-0142</span></li><li></li><li></li><li><span class="go">Odile 555-0142</span></li><li></li><li></li><li><span>Odile 555-0142</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="not">
+  <h2><b>Not built</b> a shop, a van, an app, nine months</h2>
+  <svg class="ghost" viewBox="0 0 672 212" role="img" aria-label="Dashed outlines of a shop, a van and a phone app">
+   <defs>
+    <g id="loaf"><path d="M14 62C4 62 4 48 8 40 14 18 36 10 60 10S106 18 112 40C116 48 116 62 106 62Z"/><path d="M36 22l9 17M57 17l9 17M78 19l9 17"/></g>
+   </defs>
+   <path d="M2 56 24 12H216L238 56a19.6 14 0 0 1-39.3 0 19.6 14 0 0 1-39.3 0 19.6 14 0 0 1-39.4 0 19.6 14 0 0 1-39.3 0 19.6 14 0 0 1-39.3 0 19.6 14 0 0 1-39.4 0ZM12 72V208H228V72"/>
+   <path d="M160 208V98H208V208M30 98H140V162H30Z"/>
+   <use href="#loaf" transform="translate(43 108) scale(.7)"/>
+   <path d="M302 186H282V74q0-10 10-10H430V186H346M430 96H472L502 140V186H478M442 108H466L486 138H442Z"/>
+   <circle cx="324" cy="186" r="22"/><circle cx="456" cy="186" r="22"/>
+   <use href="#loaf" transform="translate(302 78) scale(.92)"/>
+   <rect x="560" y="8" width="104" height="200" rx="15"/>
+   <path d="M572 36H652M574 112H650M574 130H626M574 160H650V186H574Z"/>
+   <use href="#loaf" transform="translate(576 48) scale(.6)"/>
+  </svg>
+ </section>
+
+ <section class="learned">
+  <h2><b>Learned</b> from the tabs people tore off</h2>
+  <ul class="tally" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
+  <p class="count"><span>8 of 10 taken in a week</span><span>pass mark: 6</span></p>
+  <div class="verdict">
+   <p class="yes">Yes, they do.</p>
+   <svg class="fork" viewBox="0 0 300 92" role="img" aria-label="Decision: keep going, not change course">
+    <path class="off" d="M34 26C74 26 62 72 100 72H130"/>
+    <path d="M4 26H128M114 12 129 26 114 40"/>
+    <text x="144" y="34">Keep going</text>
+    <text class="dim" x="144" y="78">Change course</text>
+   </svg>
+  </div>
+ </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stillmere: Let the day go down</title>
+<style id="core">
+.grainy-gradient {
+  --from: #ffbf80;                 /* first colour */
+  --mid: #ea695d;                  /* bridge colour, keeps the blend clean */
+  --to: #40184a;                   /* last colour */
+  --angle: 195deg;                 /* direction of the blend */
+  --scatter: 42%;                  /* how far specks stray from their tone; 0% = smooth */
+  --grain-size: 400px;             /* noise tile; smaller = finer specks */
+  --size: min(84vmin, 620px);      /* width of the surface */
+  --grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.38' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 0 0 0 -5.1'/></filter><rect width='400' height='400' filter='url(%23g)'/></svg>");
+  --shift: 0%;
+  position: relative;
+  isolation: isolate;
+  inline-size: var(--size);
+  aspect-ratio: 1;
+}
+
+/* One blend, painted three times: the base, then two layers of specks
+   that borrow their colour from further down and further up the blend. */
+.grainy-gradient,
+.grainy-gradient::before,
+.grainy-gradient::after {
+  background-image: linear-gradient(var(--angle),
+    var(--from) calc(8% + var(--shift)),
+    var(--mid) calc(50% + var(--shift)),
+    var(--to) calc(94% + var(--shift)));
+}
+
+.grainy-gradient::before,
+.grainy-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: var(--grain) var(--at) / var(--grain-size);
+  mask: var(--grain) var(--at) / var(--grain-size);
+}
+.grainy-gradient::before { --shift: calc(var(--scatter) * -1); --at: 0 0; }
+.grainy-gradient::after  { --shift: var(--scatter); --at: 137px 211px; }
+
+.grainy-gradient--disc { border-radius: 50%; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: #5b2a55;
+  color: #2c1033;
+  font-family: Optima, Candara, "Gill Sans", "Noto Sans", "Segoe UI", sans-serif;
+}
+.cover {
+  --pane: clamp(92px, 13.5vw, 190px);
+  --disc: min(88svh, 56vw);
+  --pad: clamp(24px, 4.4vw, 72px);
+  position: relative;
+  min-height: max(100svh, 560px);
+  overflow: hidden;
+}
+.art { position: absolute; inset: 0; }
+
+.field {
+  --from: #55264f;
+  --mid: #b95d73;
+  --to: #f8c39b;
+  --angle: 180deg;
+  --scatter: 20%;
+  --size: 100%;
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.sun {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--pane) * .28);
+  transform: translateY(-50%);
+}
+.sun > * { --size: var(--disc); }
+
+/* the same picture again, specks switched off, showing only at the right */
+.art--plain { clip-path: inset(0 0 0 calc(100% - var(--pane))); }
+.art--plain .grainy-gradient { --scatter: 0%; }
+
+.pane {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--pane);
+  display: flex;
+  align-items: flex-end;
+  padding: 0 12px var(--pad) 16px;
+  border-left: 1px solid rgb(255 238 222 / .6);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.brand {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  color: #ffe3cb;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+.copy {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+}
+h1 {
+  font-size: clamp(48px, 6.5vw, 112px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.02em;
+}
+.copy p {
+  max-width: 25ch;
+  margin-top: 22px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .cover { --disc: min(92vw, 52svh); min-height: max(100svh, 640px); }
+  .sun { top: 11svh; right: 16px; transform: none; }
+  .pane { padding-left: 12px; font-size: 14px; }
+  .copy { width: calc(100% - var(--pane) - var(--pad) - 12px); }
+  h1 { font-size: clamp(38px, 11.6vw, 72px); }
+  .copy p { margin-top: 16px; font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<main class="cover">
+  <div class="art" aria-hidden="true">
+    <div class="field grainy-gradient"></div>
+    <div class="sun">
+      <!-- use:start -->
+      <div class="grainy-gradient grainy-gradient--disc"></div>
+      <!-- use:end -->
+    </div>
+  </div>
+  <div class="art art--plain" aria-hidden="true">
+    <div class="field grainy-gradient"></div>
+    <div class="sun"><div class="grainy-gradient grainy-gradient--disc"></div></div>
+  </div>
+
+  <p class="brand">Stillmere</p>
+  <div class="copy">
+    <h1>Let the day<br>go down</h1>
+    <p>Twelve minutes of slow breathing for the last light.</p>
+  </div>
+  <p class="pane">Without grain</p>
+</main>
+</body>
+</html>

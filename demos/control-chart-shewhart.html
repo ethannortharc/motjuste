@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mint pastilles, filler 2</title>
+<style id="scene">
+:root{
+  --mint:#a8dcc6; --band:#f7fcf9; --ink:#0f3b32; --red:#d32f16; --redtext:#9c1908;
+  --gut:112px; --pad:44px; --dot:15px; --big:32px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mint)}
+body{
+  height:100vh;height:100svh;min-height:640px;
+  display:grid;grid-template-rows:auto 1fr auto;
+  padding:30px var(--pad) 28px 0;
+  background:var(--mint);color:var(--ink);
+  font:500 16px/1.3 "Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",sans-serif;
+  font-variant-numeric:tabular-nums;
+  overflow-x:hidden;
+}
+header{padding-left:34px;display:flex;align-items:baseline;gap:4px 18px;flex-wrap:wrap}
+h1{font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.plot{position:relative;margin:10px 0 0 var(--gut);min-width:0}
+.plot>*{position:absolute}
+
+/* the stripe of ordinary variation, running off the right edge */
+.band{left:0;right:calc(var(--pad)*-1);top:23.81%;height:57.14%;background:var(--band);
+  border:solid var(--ink);border-width:3px 0}
+svg{left:0;top:0;width:100%;height:100%;overflow:visible}
+svg *{vector-effect:non-scaling-stroke;fill:none}
+.zone{stroke:#cfe6db;stroke-width:1}
+.mean{stroke:var(--ink);stroke-width:2;stroke-dasharray:9 6}
+.line{stroke:#3f7d6d;stroke-width:2;stroke-linejoin:round}
+.jump{stroke:var(--red);stroke-width:3;stroke-linejoin:round}
+svg .run{fill:#fbdccf}
+
+/* values at the left */
+.num{right:100%;margin-right:14px;transform:translateY(-50%);font-size:21px;font-weight:700;line-height:1;white-space:nowrap;text-align:right}
+.num small{position:absolute;right:0;top:100%;margin-top:5px;font-size:14px;font-weight:500}
+
+/* one pastille per tin */
+i{
+  left:calc((var(--i) - .5)/32*100%);
+  top:calc((22 - var(--d))/42*100%);
+  width:var(--dot);height:var(--dot);border-radius:50%;
+  background:var(--mint);border:2px solid var(--ink);
+  transform:translate(-50%,-50%);
+  animation:tick 16s calc(var(--i)*.4s) infinite;
+}
+i.r{background:var(--red);border-color:var(--red)}
+i.x{width:var(--big);height:var(--big);background:var(--red);border:0;animation:none;
+  box-shadow:0 0 0 5px var(--mint),0 0 0 8px var(--red)}
+i.x::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--red);
+  animation:ring 4s ease-out infinite}
+@keyframes tick{0%,8%,100%{transform:translate(-50%,-50%) scale(1)}3%{transform:translate(-50%,-50%) scale(1.55)}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
+
+/* words */
+.lim{left:0;font-size:15px;white-space:nowrap}
+.ucl{bottom:calc(76.19% + 6px)}
+.lcl{top:calc(80.95% + 7px)}
+.calm{left:16px;bottom:calc(19.05% + 11px);font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
+.sig{color:var(--redtext);text-align:right;font-size:17px;line-height:1.25}
+.sig b{display:block;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+.s1{right:calc(36% + 42px);top:14px;width:calc(64% - 42px)}
+.s1 b{font-size:clamp(28px,3.4vw,46px)}
+.s2{right:0;top:calc(80.95% + 11px)}
+.s2 b{font-size:clamp(20px,2.1vw,28px)}
+
+footer{margin:8px 0 0 var(--gut);display:grid;grid-template-columns:20fr 12fr;font-size:15px}
+footer p{border-top:3px solid var(--ink);padding:7px 10px 0 0}
+footer p+p{border-top-style:dotted;padding-left:10px;padding-right:0}
+
+@media (max-width:760px){
+  :root{--gut:58px;--pad:14px;--dot:8px;--big:18px}
+  body{padding-top:20px;padding-bottom:18px;font-size:14px}
+  header{padding-left:14px;display:block}
+  h1{font-size:20px;margin-bottom:3px}
+  .num{font-size:14px;margin-right:7px}
+  .num small{font-size:12px;margin-top:3px}
+  i{border-width:1.5px}
+  i.x{box-shadow:0 0 0 3px var(--mint),0 0 0 5px var(--red)}
+  i.x::after{inset:-5px}
+  .lim{font-size:13px}
+  .calm{left:8px;font-size:14px}
+  .sig{font-size:13px}
+  .s1{right:calc(36% + 25px);width:calc(64% - 25px);top:10px}
+  .s1 b{font-size:19px;margin-bottom:2px}
+  .s2{top:calc(80.95% + 31px)}
+  .s2 b{font-size:18px}
+  footer{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  i,i.x::after{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mint pastilles, grams per tin</h1>
+  <p>Filler 2, one tin weighed every ten minutes</p>
+</header>
+
+<main class="plot">
+  <div class="band"></div>
+  <svg viewBox="0 0 320 420" preserveAspectRatio="none" aria-hidden="true">
+    <path class="run" d="M230 220H320V338H230Z"/>
+    <path class="zone" d="M0 140H320M0 180H320M0 260H320M0 300H320"/>
+    <path class="mean" d="M0 220H320"/>
+    <path class="line" d="M5 210L15 250 25 190 35 220 45 170 55 240 65 270 75 200 85 180 95 230 105 190 115 260 125 230 135 160 145 210 155 280 165 240 175 200 185 230 195 240M215 200L225 210 235 250 245 240 255 270 265 260 275 290 285 250 295 280 305 270 315 290"/>
+    <path class="jump" d="M195 240L205 40 215 200"/>
+  </svg>
+
+  <i style="--i:1;--d:1"></i><i style="--i:2;--d:-3"></i><i style="--i:3;--d:3"></i><i style="--i:4;--d:0"></i>
+  <i style="--i:5;--d:5"></i><i style="--i:6;--d:-2"></i><i style="--i:7;--d:-5"></i><i style="--i:8;--d:2"></i>
+  <i style="--i:9;--d:4"></i><i style="--i:10;--d:-1"></i><i style="--i:11;--d:3"></i><i style="--i:12;--d:-4"></i>
+  <i style="--i:13;--d:-1"></i><i style="--i:14;--d:6"></i><i style="--i:15;--d:1"></i><i style="--i:16;--d:-6"></i>
+  <i style="--i:17;--d:-2"></i><i style="--i:18;--d:2"></i><i style="--i:19;--d:-1"></i><i style="--i:20;--d:-2"></i>
+  <i class="x" style="--i:21;--d:18"></i>
+  <i style="--i:22;--d:2"></i><i style="--i:23;--d:1"></i>
+  <i class="r" style="--i:24;--d:-3"></i><i class="r" style="--i:25;--d:-2"></i><i class="r" style="--i:26;--d:-5"></i>
+  <i class="r" style="--i:27;--d:-4"></i><i class="r" style="--i:28;--d:-7"></i><i class="r" style="--i:29;--d:-3"></i>
+  <i class="r" style="--i:30;--d:-6"></i><i class="r" style="--i:31;--d:-5"></i><i class="r" style="--i:32;--d:-7"></i>
+
+  <p class="num" style="top:23.81%">51.2 g</p>
+  <p class="num" style="top:52.38%">50.0 g<small>average</small></p>
+  <p class="num" style="top:80.95%">48.8 g</p>
+
+  <p class="lim ucl">Upper control limit, +3σ</p>
+  <p class="lim lcl">Lower control limit, −3σ</p>
+  <p class="calm">Ordinary wobble: leave alone</p>
+
+  <p class="sig s1"><b>Feed gate jammed</b>51.8 g: fine for the shop, strange for this filler</p>
+  <p class="sig s2"><b>Nozzle clogging</b>Nine in a row below average</p>
+</main>
+
+<footer>
+  <p>Tins 1 to 20 set the average and the limits</p>
+  <p>Later tins are judged by them</p>
+</footer>
+</body>
+</html>

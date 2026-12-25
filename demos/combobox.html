@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmere Crossings: book a boat</title>
+<style id="core">
+.combobox{
+  --combobox-height:68px;      /* field height */
+  --combobox-row:60px;         /* option height */
+  --combobox-rows:3.6;         /* rows shown before the list scrolls */
+  --combobox-text:26px;        /* typed text and options */
+  --combobox-pad:22px;         /* text inset */
+  --combobox-radius:12px;
+  --combobox-ink:#0d3b3d;      /* text and outline */
+  --combobox-paper:#fbfffc;    /* field and list */
+  --combobox-active:#14696a;   /* highlighted option */
+  --combobox-accent:#cb3d17;   /* cursor and matching letters */
+  --combobox-glow:#ffd65c;     /* matching letters when highlighted */
+  position:relative;max-width:690px;color:var(--combobox-ink);
+  font:400 var(--combobox-text)/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.combobox *{box-sizing:border-box}
+.combobox__label{display:block;margin-bottom:10px;font-size:18px;font-weight:600}
+.combobox__input{display:block;width:100%;height:var(--combobox-height);margin:0;padding:0 calc(var(--combobox-height) + 8px) 0 var(--combobox-pad);font:inherit;color:inherit;background:var(--combobox-paper);border:3px solid;border-color:var(--combobox-ink);border-radius:var(--combobox-radius) var(--combobox-radius) 0 0;box-shadow:none;caret-color:var(--combobox-accent)}
+.combobox__input::placeholder{color:inherit;opacity:.65}
+.combobox__input:focus-visible,.combobox:has(.combobox__toggle:focus-visible) .combobox__input{outline:3px solid var(--combobox-accent);outline-offset:3px}
+
+/* drawn cursor: an invisible copy of the typed text pushes it into place */
+.combobox__caret{position:absolute;left:calc(var(--combobox-pad) + 3px);bottom:0;line-height:var(--combobox-height);color:transparent;pointer-events:none;user-select:none}
+.combobox__caret::after{content:"";position:absolute;inset:24% auto 24% calc(100% + 2px);width:3px;background:var(--combobox-accent)}
+.combobox__input:is(:focus,:invalid) + .combobox__caret{display:none}
+
+/* chevron: two stacked radios, "close" below "open" */
+.combobox__toggle{appearance:none;position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:calc(var(--combobox-height) - 6px);height:calc(var(--combobox-height) - 6px);margin:0;outline:0;color:inherit;background:var(--combobox-paper);border-radius:calc(var(--combobox-radius) - 3px);cursor:pointer}
+.combobox__toggle::before{content:"";width:28%;height:28%;border:solid;border-width:4px 0 0 4px;transform:translateY(25%) rotate(45deg)}
+.combobox__toggle--open::before{transform:translateY(-25%) rotate(225deg)}
+.combobox__toggle--open:checked{opacity:0;pointer-events:none}
+
+.combobox__list{--mark:var(--combobox-accent);position:absolute;z-index:2;top:100%;left:0;right:0;max-height:calc(var(--combobox-row)*var(--combobox-rows) + 19px);padding:8px;overflow-y:auto;background:var(--combobox-paper);border:3px solid var(--combobox-ink);border-top:0;border-radius:0 0 var(--combobox-radius) var(--combobox-radius);box-shadow:0 18px 32px -8px rgb(6 45 46/.4)}
+.combobox__option{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--combobox-row);padding:0 calc(var(--combobox-pad) - 8px);border-radius:7px;cursor:pointer}
+.combobox__option input{position:absolute;opacity:0;pointer-events:none}
+.combobox__option small{font-size:16px;letter-spacing:.06em}
+.combobox__option mark{font-weight:800;color:var(--mark);background:none}
+.combobox__option:hover,
+.combobox__list:not(:hover) .combobox__option:has(:checked),
+.combobox__list:not(:hover,:has(:checked)) .combobox__option:first-child{--mark:var(--combobox-glow);color:var(--combobox-paper);background:var(--combobox-active)}
+
+/* filter: while the text fits the input's pattern, the rest stay away */
+.combobox__input:valid ~ .combobox__list .combobox__option--rest{display:none}
+.combobox__input:invalid ~ .combobox__list mark{font-weight:inherit;color:inherit}
+
+/* closed: the list folds into the field and shows only the picked option */
+.combobox:not(:has(.combobox__toggle--open:checked,.combobox__input:focus,.combobox__list:active,.combobox__option :focus-visible)){
+  & .combobox__input{border-radius:var(--combobox-radius)}
+  &:has(.combobox__option :checked) .combobox__input{color:transparent}
+  & .combobox__caret,& .combobox__option,& small{display:none}
+  & .combobox__list{inset:auto var(--combobox-height) 0 0;height:var(--combobox-height);padding:0 8px;overflow:hidden;background:none;border:3px solid transparent;box-shadow:none;pointer-events:none}
+  & .combobox__option:has(:checked){display:flex;height:100%;color:inherit;background:none}
+  & mark{font-weight:inherit;color:inherit}
+}
+@media (prefers-reduced-motion:no-preference){
+  .combobox__caret::after{animation:combobox-blink 1.2s infinite}
+}
+@keyframes combobox-blink{0%,55%{opacity:1}70%,88%{opacity:.25}}
+</style>
+<style id="scene">
+:root{color-scheme:light;--ink:#0d3b3d;--foam:#fbfffc;--sea:150px}
+*{box-sizing:border-box}
+body{margin:0;background:#a9d8c8;color:var(--ink);font:500 18px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:max(100svh,740px);padding:44px max(88px,calc(50% - 552px)) 40px;overflow:hidden}
+header{display:flex;justify-content:space-between;gap:20px}
+header b{font-weight:700}
+.book{position:relative;z-index:1;align-self:center;display:grid;grid-template-columns:690px auto;justify-content:start;align-items:end;gap:32px 24px;padding-bottom:232px}
+.book .combobox{--combobox-height:84px;--combobox-row:70px;--combobox-text:32px;--combobox-pad:26px}
+h1,.trip{grid-column:1/-1;margin:0}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.trip{display:flex;flex-wrap:wrap;gap:8px 32px;padding:0;border:0}
+.trip label{display:flex;align-items:center;gap:9px;min-height:40px;cursor:pointer}
+.trip input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+button{font:inherit;font-weight:700;color:var(--foam);background:var(--ink);border:0;border-radius:12px;cursor:pointer}
+button:hover{background:#14696a}
+button:focus-visible,.trip :focus-visible{outline:3px solid #cb3d17;outline-offset:3px}
+.go{height:84px;padding:0 34px;font-size:22px}
+.boats{max-width:min(420px,calc(100% - 40px));padding:32px;color:var(--ink);background:var(--foam);border:3px solid var(--ink);border-radius:16px;font-size:20px}
+.boats::backdrop{background:rgb(13 59 61/.45)}
+.boats p{margin:0 0 20px}
+.boats button{padding:12px 22px}
+.sea{position:absolute;inset:auto -80px 0 0;height:var(--sea);background:#5fb5a5;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='400'%3E%3Cpath d='M0 9q20-13 40 0t40 0V400H0z'/%3E%3C/svg%3E") repeat-x}
+.sea--near{height:calc(var(--sea) - 14px);background:#2f8a7f}
+.ferry{position:absolute;right:max(88px,calc(50% - 552px));bottom:calc(var(--sea) - 50px);width:360px;overflow:visible}
+.puff{fill:var(--foam);transform-box:fill-box;transform-origin:center}
+@media (max-width:1100px){
+  :root{--sea:132px}
+  body{font-size:16px}
+  main{min-height:max(100svh,780px);padding:20px 20px 0}
+  header span{display:none}
+  .book{align-self:start;grid-template-columns:minmax(0,690px);gap:18px;margin-top:26px}
+  .book .combobox{--combobox-height:62px;--combobox-row:52px;--combobox-text:23px;--combobox-pad:18px}
+  .trip{gap:4px 18px}
+  .ferry{right:28px;bottom:calc(var(--sea) - 32px);width:210px}
+  main>.go{position:absolute;z-index:1}
+  .book{position:static}
+  .book .combobox{z-index:2}
+  .go{position:absolute;z-index:1;left:20px;right:20px;bottom:20px;height:58px;max-width:690px;font-size:19px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .sea--near{animation:drift 9s linear infinite}
+  .hull{animation:bob 7s ease-in-out infinite alternate;transform-origin:200px 190px}
+  .puff{animation:puff 6s linear infinite}
+  .puff:nth-child(2){animation-delay:-2s}
+  .puff:nth-child(3){animation-delay:-4s}
+}
+@keyframes drift{to{transform:translateX(-80px)}}
+@keyframes bob{from{transform:rotate(-1.2deg)}to{transform:translateY(3px) rotate(1.2deg)}}
+@keyframes puff{from{transform:scale(.6);opacity:.95}to{transform:translate(-34px,-26px) scale(1.7);opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sea"></div>
+  <svg class="ferry" viewBox="0 0 400 240" aria-hidden="true">
+    <defs>
+      <pattern id="panes" width="22" height="28" patternUnits="userSpaceOnUse" x="84" y="84"><rect x="3" y="8" width="15" height="11" rx="2" fill="#0d3b3d"/></pattern>
+      <pattern id="ports" width="26" height="34" patternUnits="userSpaceOnUse" x="56" y="112"><circle cx="13" cy="17" r="6" fill="#14696a"/></pattern>
+      <pattern id="rail" width="12" height="16" patternUnits="userSpaceOnUse" x="310" y="130"><path d="M0 1.5h12M1.5 0v16" stroke="#0d3b3d" stroke-width="3"/></pattern>
+    </defs>
+    <g transform="matrix(-1 0 0 1 400 0)"><g class="hull">
+      <g><circle class="puff" cx="138" cy="24" r="10"/><circle class="puff" cx="126" cy="16" r="11"/><circle class="puff" cx="110" cy="8" r="12"/></g>
+      <path d="M121 86l5-50h40l-2 50z" fill="#e2512a"/><path d="M125 48h41l-.6 13h-41.700z" fill="#fbfffc"/>
+      <path d="M240 60V20" stroke="#0d3b3d" stroke-width="4"/><path d="M240 20l-28 9 28 9z" fill="#ffd65c"/>
+      <path d="M206 86V56h56l10 30z" fill="#fbfffc"/><path d="M226 63h33l5 13h-38z" fill="#0d3b3d"/>
+      <path d="M76 84h200v30H76z" fill="#e3f3ec"/><path d="M84 84h176v28H84z" fill="url(#panes)"/>
+      <path d="M46 112h266v36H46z" fill="#fbfffc"/><path d="M56 112h234v34H56z" fill="url(#ports)"/>
+      <path d="M310 130h72v16h-72z" fill="url(#rail)"/>
+      <path d="M18 146h376q-20 30-40 66H44q-22-24-26-66z" fill="#0d3b3d"/><path d="M22 162h362" stroke="#e2512a" stroke-width="6"/>
+    </g></g>
+  </svg>
+  <div class="sea sea--near"></div>
+
+  <header><b>Saltmere Crossings</b><span>Daily boats, May to September</span></header>
+
+  <form class="book">
+    <h1>Three islands, one small boat.</h1>
+    <fieldset class="trip" aria-label="Your trip">
+      <label><input type="radio" name="trip" checked>One way</label>
+      <label><input type="radio" name="trip">Return</label>
+      <label><input type="checkbox" name="bicycle">With bicycle</label>
+    </fieldset>
+<!-- use:start -->
+<div class="combobox">
+  <label class="combobox__label" for="harbour">Departure harbour</label>
+  <input class="combobox__input" id="harbour" type="text" value="mar" placeholder="Type a harbour" pattern="[Mm][Aa][Rr]" required autocomplete="off" spellcheck="false" aria-controls="harbour-list">
+  <span class="combobox__caret" aria-hidden="true">mar</span>
+  <input class="combobox__toggle" type="radio" name="harbour" value="" aria-label="Hide harbours">
+  <input class="combobox__toggle combobox__toggle--open" type="radio" name="harbour" value="" aria-label="Show harbours" checked>
+  <div class="combobox__list" id="harbour-list" role="radiogroup" aria-label="Harbours">
+    <label class="combobox__option"><input type="radio" name="harbour" value="MLQ"><span><mark>Mar</mark>low Quay</span><small>MLQ</small></label>
+    <label class="combobox__option"><input type="radio" name="harbour" value="PMN"><span>Port <mark>Mar</mark>ren</span><small>PMN</small></label>
+    <label class="combobox__option"><input type="radio" name="harbour" value="SOM"><span>Saint O<mark>mar</mark></span><small>SOM</small></label>
+    <label class="combobox__option combobox__option--rest"><input type="radio" name="harbour" value="HLS"><span>Hollin Strand</span><small>HLS</small></label>
+    <label class="combobox__option combobox__option--rest"><input type="radio" name="harbour" value="TNH"><span>Tern Head</span><small>TNH</small></label>
+  </div>
+</div>
+<!-- use:end -->
+    <button class="go" type="button" popovertarget="boats">See sailings</button>
+  </form>
+
+  <div class="boats" id="boats" popover>
+    <p>Saturday’s boats leave at 07:40, 11:15 and 16:30. Be on the quay ten minutes before.</p>
+    <button type="button" popovertarget="boats" popovertargetaction="hide">Back to booking</button>
+  </div>
+</main>
+</body>
+</html>

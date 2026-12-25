@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four balls, ten flashes</title>
+<style id="core">
+.easing {
+  --ease: cubic-bezier(.65, 0, .35, 1); /* the timing curve; the ghosts re-space themselves */
+  --time: 4.5s;       /* one loop: 60% travel, the rest is pause */
+  --ball: 48px;       /* ball diameter */
+  --graph: 96px;      /* side of the small graph */
+  --gap: 28px;        /* graph to track */
+  --color: #1746d1;   /* ball and curve */
+  --line: #2a2933;    /* axes, baseline, ticks */
+  display: grid;
+  grid-template-columns: var(--graph) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: end;
+  padding-bottom: 14px;
+}
+.easing__graph {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--graph);
+  border: solid var(--line);
+  border-width: 0 0 2px 2px;
+  background: linear-gradient(270deg, var(--line) 1px, transparent 1px) 0 100% / calc(100% / 9) 6px repeat-x;
+}
+.easing__graph svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color); stroke-width: 4; stroke-linecap: round; }
+.easing__graph path { vector-effect: non-scaling-stroke; }
+.easing__graph path:first-child { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.easing__track { position: relative; height: var(--ball); border-bottom: 2px solid var(--line); }
+
+/* Ghosts are the same animation, frozen at ten equal time steps */
+.easing__track i {
+  position: absolute;
+  inset: 0 0 0 var(--ball);
+  animation: easing-run var(--time) var(--ease) infinite paused;
+  animation-delay: calc(var(--time) * (var(--i, 0) / -15 - .15));
+}
+.easing__track i:nth-child(2) { --i: 1 }
+.easing__track i:nth-child(3) { --i: 2 }
+.easing__track i:nth-child(4) { --i: 3 }
+.easing__track i:nth-child(5) { --i: 4 }
+.easing__track i:nth-child(6) { --i: 5 }
+.easing__track i:nth-child(7) { --i: 6 }
+.easing__track i:nth-child(8) { --i: 7 }
+.easing__track i:nth-child(9) { --i: 8 }
+.easing__track i:nth-child(10) { --i: 9 }
+.easing__track i::before {
+  content: "";
+  position: absolute;
+  right: 0; bottom: 0;
+  box-sizing: border-box;
+  width: var(--ball); height: var(--ball);
+  border: 1.5px solid var(--color);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color) 20%, transparent);
+}
+.easing__track i::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 2px); right: calc(var(--ball) / 2 - 1px);
+  width: 2px; height: 10px;
+  background: var(--line);
+}
+
+/* The last ball is live, and so is the dot on the curve */
+.easing__track i:last-child { animation-play-state: running; animation-delay: 0s; }
+.easing__track i:last-child::before { background: var(--color); }
+.easing__track i:last-child::after { content: none; }
+.easing__now {
+  position: absolute;
+  inset: 0;
+  animation: easing-run var(--time) linear infinite, easing-rise var(--time) var(--ease) infinite;
+}
+.easing__now::before {
+  content: "";
+  position: absolute;
+  right: -7px; bottom: -7px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--color);
+}
+@keyframes easing-run {
+  0% { translate: -100%; opacity: 0 }
+  15% { translate: -100%; opacity: 1 }
+  75%, 94% { translate: 0; opacity: 1 }
+  100% { translate: 0; opacity: 0 }
+}
+@keyframes easing-rise {
+  0%, 15% { transform: translateY(0) }
+  75%, 100% { transform: translateY(-100%) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .easing__now, .easing__track i:last-child { animation-play-state: paused; animation-delay: calc(var(--time) * -.4833); }
+}
+</style>
+<style id="scene">
+* { margin: 0; }
+body {
+  --minor: rgb(176 148 92 / .15);
+  --major: rgb(176 148 92 / .32);
+  color: #2a2933;
+  font-family: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background:
+    linear-gradient(var(--major) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, var(--major) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(var(--minor) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--minor) 1px, transparent 1px) 0 0 / 16px 16px,
+    #f8f4e9;
+}
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 40px 64px 28px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 26px;
+}
+main, main .easing { --ball: 54px; --graph: 114px; --gap: 34px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 40px; }
+h1 { font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: -.025em; }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 28px; padding: 0; list-style: none; font-size: 17px; }
+.lanes { position: relative; padding: 0; list-style: none; display: grid; align-content: space-between; gap: 14px; }
+/* shared start and finish lines through all four lanes */
+.lanes::before, .lanes::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: -14px;
+  left: calc(var(--graph) + var(--gap) + var(--ball) / 2 - 1px);
+  border-left: 2px dashed #dc4a2d;
+}
+.lanes::after { left: auto; right: calc(var(--ball) / 2 - 1px); }
+.lane { position: relative; display: grid; z-index: 1; }
+.lane > * { grid-area: 1 / 1; }
+.lane .easing { min-width: 0; }
+.lane__name {
+  align-self: start;
+  padding-left: calc(var(--graph) + var(--gap) + var(--ball) / 2 + 16px);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  white-space: nowrap;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.lane__name code { font: 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; color: #6a6257; }
+.ends { display: flex; justify-content: space-between; padding-left: calc(var(--graph) + var(--gap)); font-size: 15px; font-weight: 600; color: #b5341a; }
+.ends span { display: flex; justify-content: center; width: var(--ball); white-space: nowrap; }
+@media (max-width: 700px) {
+  main { padding: 28px 20px 20px; gap: 26px; }
+  main, main .easing { --ball: 22px; --graph: 72px; --gap: 14px; }
+  h1 { font-size: 32px; }
+  .facts { font-size: 14px; gap: 2px 16px; }
+  .lane__name { font-size: 17px; gap: 9px; padding-left: calc(var(--graph) + var(--gap) + var(--ball) / 2 + 9px); }
+  .lane__name code { font-size: 12px; }
+  .ends { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Four balls, ten flashes</h1>
+    <ul class="facts"><li>90 cm of table</li><li>2.7 s a run</li><li>a flash every 0.3 s</li></ul>
+  </header>
+  <ol class="lanes">
+    <li class="lane">
+      <p class="lane__name">linear <code>0, 0, 1, 1</code></p>
+      <div class="easing" style="--ease:linear" role="img" aria-label="Ten evenly spaced ball positions, straight graph">
+        <div class="easing__graph"><svg viewBox="0 0 100 100"><path d="M0 100 100 0"/><path d="M0 100 100 0"/></svg><b class="easing__now"></b></div>
+        <div class="easing__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </li>
+    <li class="lane">
+      <p class="lane__name">ease-in <code>.4, 0, .8, .3</code></p>
+      <div class="easing" style="--ease:cubic-bezier(.4,0,.8,.3)" role="img" aria-label="Ten ball positions, tight at the start and wide at the end">
+        <div class="easing__graph"><svg viewBox="0 0 100 100"><path d="M0 100 100 0"/><path d="M0 100C40 100 80 70 100 0"/></svg><b class="easing__now"></b></div>
+        <div class="easing__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </li>
+    <li class="lane">
+      <p class="lane__name">ease-out <code>.2, .7, .6, 1</code></p>
+      <div class="easing" style="--ease:cubic-bezier(.2,.7,.6,1)" role="img" aria-label="Ten ball positions, wide at the start and tight at the end">
+        <div class="easing__graph"><svg viewBox="0 0 100 100"><path d="M0 100 100 0"/><path d="M0 100C20 30 60 0 100 0"/></svg><b class="easing__now"></b></div>
+        <div class="easing__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </li>
+    <li class="lane">
+      <p class="lane__name">ease-in-out <code>.65, 0, .35, 1</code></p>
+      <!-- use:start -->
+      <div class="easing" style="--ease:cubic-bezier(.65,0,.35,1)" role="img" aria-label="Ten ball positions, tight at both ends and wide in the middle">
+        <div class="easing__graph">
+          <!-- second path: the same four numbers x 100, with y flipped -->
+          <svg viewBox="0 0 100 100"><path d="M0 100 100 0"/><path d="M0 100C65 100 35 0 100 0"/></svg>
+          <b class="easing__now"></b>
+        </div>
+        <!-- ten ghosts, then the live ball -->
+        <div class="easing__track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <!-- use:end -->
+    </li>
+  </ol>
+  <p class="ends"><span>0 cm</span><span>90 cm</span></p>
+</main>
+</body>
+</html>

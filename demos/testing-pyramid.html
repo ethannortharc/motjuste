@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Ferries: 78 tests before the boat leaves</title>
+<style id="scene">
+:root{--bg:#d3e6e1;--ink:#10263b;--navy:#17344f;--teal:#1f7486;--sun:#f7c12d;--red:#e23b2e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{min-height:100vh;font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide{display:block;width:100vw;max-width:100%;height:100vh}
+.tall{display:none}
+text{fill:var(--ink);font-size:17px}
+.h{font-size:22px;font-weight:700}
+.k{font-size:20px;font-weight:700}
+.n{font-size:46px;font-weight:700;text-anchor:middle}
+.big{font-size:32px;font-weight:700}
+.w{fill:#fff}
+.bug{font-size:20px;font-weight:700;fill:#a81c18}
+.tall text{font-size:14px}
+.tall .h{font-size:19px}
+.tall .k,.tall .bug{font-size:15px}
+.tall .n{font-size:29px}
+.tall .big{font-size:27px}
+
+/* one dash = one test */
+.b{fill:none;stroke-width:44;stroke-dasharray:58 4}
+.l{fill:none;stroke:#c9f7dc;stroke-width:12;stroke-linecap:round;stroke-dasharray:.1 61.9;stroke-dashoffset:-29}
+.cu{stroke:var(--navy)}.cs{stroke:var(--teal)}.ce{stroke:var(--sun)}
+.fu{fill:var(--navy)}.fs{fill:var(--teal)}.fe{fill:var(--sun)}
+.track{fill:var(--ink);opacity:.14}
+.rule{stroke:var(--ink);stroke-opacity:.35;fill:none}
+.lead{stroke:#a81c18;stroke-width:2;fill:none}
+.brick{fill:var(--red);stroke:var(--bg);stroke-width:4}
+.x{stroke:#fff;stroke-width:5;stroke-linecap:round;fill:none}
+.ring{fill:none;stroke:var(--red);stroke-width:3}
+.dot{fill:var(--ink)}
+.tip{transform:rotate(6deg)}
+.go{transform-box:fill-box;transform-origin:0 50%}
+
+@media (max-width:900px){
+  .wide{display:none}
+  .tall{display:block;width:100%;max-width:520px;height:auto;min-height:100vh;margin:0 auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  .go{animation:grow 14s linear infinite}
+  .gs{animation:quick 14s linear infinite}
+  .lu{animation:u 14s linear infinite}
+  .ls{animation:s 14s linear infinite}
+  .d1{animation:a 14s linear infinite}
+  .d2{animation:b 14s linear infinite}
+  .d3{animation:c 14s linear infinite}
+  .ring{animation:pulse 3.5s ease-in-out infinite}
+  .tip{animation:rock 7s ease-in-out infinite}
+}
+@keyframes grow{0%{transform:scaleX(0)}86%,100%{transform:scaleX(1)}}
+@keyframes quick{0%{transform:scaleX(0)}6.5%,100%{transform:scaleX(1)}}
+@keyframes u{0%{opacity:.15}1%,97%{opacity:1}100%{opacity:.15}}
+@keyframes s{0%{opacity:.15}6.5%,97%{opacity:1}100%{opacity:.15}}
+@keyframes a{0%,27%{opacity:.15}29%,97%{opacity:1}100%{opacity:.15}}
+@keyframes b{0%,56%{opacity:.15}58%,97%{opacity:1}100%{opacity:.15}}
+@keyframes c{0%,84%{opacity:.15}86%,97%{opacity:1}100%{opacity:.15}}
+@keyframes pulse{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes rock{0%,100%{transform:rotate(3deg)}50%{transform:rotate(8deg)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="e" d="M-29 24h58M-60 72h120"/>
+    <path id="s" d="M-91 136h182M-122 184h244M-153 232h306M-184 280h368"/>
+    <path id="u" d="M-215 344h430M-246 392h492M-277 440h554M-308 488h616M-339 536h678M-370 584h740"/>
+    <g id="flip">
+      <use href="#u" class="b ce"/><use href="#s" class="b cs"/><use href="#e" class="b cu"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="78 tests of a ferry ticket shop stacked as bricks: 57 unit tests at the base take 0.2 seconds, 18 service tests in the middle take 9 seconds, 3 end-to-end tests at the top take 2 minutes. A fare bug is caught by one unit test at the base. The same stack upside down would take 38 minutes.">
+  <text class="h" x="78" y="54">Skerry Ferries ticket shop: 78 tests, 2 min 9 s</text>
+
+  <path class="rule" d="M560 196H1240M690 404H1240"/>
+
+  <g transform="translate(450 92)">
+    <use href="#e" class="b ce"/><use href="#s" class="b cs"/><use href="#u" class="b cu"/>
+    <use href="#s" class="l ls"/><use href="#u" class="l lu"/>
+    <circle class="dot d1" cx="-31" cy="72" r="6"/>
+    <circle class="dot d2" cx="31" cy="72" r="6"/>
+    <circle class="dot d3" cy="24" r="6"/>
+  </g>
+
+  <rect class="brick" x="198" y="648" width="70" height="56"/>
+  <rect class="ring" x="193" y="643" width="80" height="66"/>
+  <path class="x" d="M224 667l18 18m0-18l-18 18"/>
+  <path class="lead" d="M233 710v16"/>
+  <text x="198" y="750"><tspan class="bug">Babies charged full fare</tspan><tspan dx="10">caught by one unit test, no browser needed</tspan></text>
+
+  <g transform="translate(178 262)">
+    <g class="tip"><use href="#flip" transform="scale(.25 -.25)"/></g>
+    <path class="rule" d="M-34 2h68"/>
+  </g>
+  <text class="big" x="78" y="304">38 min</text>
+  <text x="78" y="341">if turned upside down</text>
+
+  <g transform="translate(880 104)">
+    <rect class="fe" width="84" height="70"/><text class="n" x="42" y="51">3</text>
+    <text class="k" x="104" y="16">End-to-end, 40 s each</text>
+    <text x="104" y="41">Buy a ticket in a real browser</text>
+    <rect class="track" x="104" y="55" width="168" height="15"/>
+    <rect class="fe go" x="104" y="55" width="168" height="15"/>
+    <text class="k" x="282" y="70">2 min</text>
+  </g>
+  <g transform="translate(880 265)">
+    <rect class="fs" width="84" height="70"/><text class="n w" x="42" y="51">18</text>
+    <text class="k" x="104" y="16">Service, 0.5 s each</text>
+    <text x="104" y="41">A booking holds the seat</text>
+    <rect class="fs go gs" x="104" y="55" width="13" height="15"/>
+    <text class="k" x="127" y="70">9 s</text>
+  </g>
+  <g transform="translate(880 521)">
+    <rect class="fu" width="84" height="70"/><text class="n w" x="42" y="51">57</text>
+    <text class="k" x="104" y="16">Unit, 4 ms each</text>
+    <text x="104" y="41">Babies ride free</text>
+    <rect class="fu" x="104" y="55" width="2" height="15"/>
+    <text class="k" x="116" y="70">0.2 s</text>
+  </g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="78 tests of a ferry ticket shop stacked as bricks: 57 fast unit tests at the base, 18 service tests in the middle, 3 slow end-to-end tests at the top. A fare bug is caught at the base. Upside down, the stack would take 38 minutes.">
+  <text class="h" x="20" y="34">Skerry Ferries ticket shop</text>
+  <text x="20" y="57">78 tests, 2 min 9 s</text>
+
+  <g transform="translate(195 76) scale(.47)">
+    <use href="#e" class="b ce"/><use href="#s" class="b cs"/><use href="#u" class="b cu"/>
+    <use href="#s" class="l ls"/><use href="#u" class="l lu"/>
+    <circle class="dot d1" cx="-31" cy="72" r="6"/>
+    <circle class="dot d2" cx="31" cy="72" r="6"/>
+    <circle class="dot d3" cy="24" r="6"/>
+  </g>
+  <rect class="brick" x="75" y="335" width="36" height="30"/>
+  <rect class="ring" x="72" y="332" width="42" height="36"/>
+  <path class="x" style="stroke-width:3" d="M88 345l10 10m0-10l-10 10"/>
+  <path class="lead" d="M93 369v9"/>
+  <text class="bug" x="75" y="394">Babies charged full fare</text>
+  <text x="75" y="415">caught by one unit test, no browser</text>
+
+  <g transform="translate(20 440)">
+    <rect class="fe" width="54" height="52"/><text class="n" x="27" y="36">3</text>
+    <text class="k" x="68" y="11">End-to-end, 40 s each</text>
+    <text x="68" y="31">Buy a ticket in a real browser</text>
+    <rect class="track" x="68" y="41" width="168" height="11"/>
+    <rect class="fe go" x="68" y="41" width="168" height="11"/>
+    <text class="k" x="244" y="52">2 min</text>
+  </g>
+  <g transform="translate(20 518)">
+    <rect class="fs" width="54" height="52"/><text class="n w" x="27" y="36">18</text>
+    <text class="k" x="68" y="11">Service, 0.5 s each</text>
+    <text x="68" y="31">A booking holds the seat</text>
+    <rect class="fs go gs" x="68" y="41" width="13" height="11"/>
+    <text class="k" x="89" y="52">9 s</text>
+  </g>
+  <g transform="translate(20 596)">
+    <rect class="fu" width="54" height="52"/><text class="n w" x="27" y="36">57</text>
+    <text class="k" x="68" y="11">Unit, 4 ms each</text>
+    <text x="68" y="31">Babies ride free</text>
+    <rect class="fu" x="68" y="41" width="2" height="11"/>
+    <text class="k" x="78" y="52">0.2 s</text>
+  </g>
+
+  <path class="rule" d="M20 670H370"/>
+  <g transform="translate(76 774)">
+    <g class="tip"><use href="#flip" transform="scale(.13 -.13)"/></g>
+    <path class="rule" d="M-22 1h44"/>
+  </g>
+  <text class="big" x="160" y="732">38 min</text>
+  <text x="160" y="763">if turned upside down</text>
+</svg>
+</body>
+</html>

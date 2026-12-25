@@ -1,0 +1,12 @@
+---
+import Demo from "./Demo.astro";
+import { href, type Lang } from "../lib/i18n";
+import { definition, name, type Term } from "../lib/terms";
+interface Props { term: Term; lang: Lang; plain?: boolean }
+const { term, lang, plain } = Astro.props;
+---
+<a class={plain || !term.demo ? undefined : "card"} href={href(lang, `/terms/${term.slug}/`)}>
+  {!plain && term.demo && <Demo term={term} label={name(term, lang)} />}
+  <span class="card__name">{name(term, lang)}</span>
+  <span class="card__def">{definition(term, lang)}</span>
+</a>

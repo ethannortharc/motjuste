@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira and Ines at the pool</title>
+<style id="scene">
+:root{
+  --deck:#f7ecdc;--ink:#12303f;--calm:#8fd3cf;--gold:#ffc437;--deep:#173f5c;
+  --rope:#0f7078;--pad:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--deck);color:var(--ink);overflow-x:hidden;
+  font-family:"Avenir Next",Avenir,"Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif;
+}
+.defs{position:absolute;width:0;height:0}
+main{
+  height:100vh;min-height:690px;display:grid;
+  grid-template-columns:128px minmax(0,1fr);
+  grid-template-rows:auto 34px minmax(0,1.7fr) auto minmax(0,1fr);
+}
+h1{
+  grid-column:1/-1;padding:22px var(--pad) 10px;
+  font-size:clamp(23px,2.6vw,34px);line-height:1.2;font-weight:500;letter-spacing:-.01em;
+}
+h2{padding-left:var(--pad);font-size:21px;line-height:1.2;font-weight:700}
+.w1{grid-area:3/1;padding-top:4px}
+.w2{grid-area:4/1;align-self:center}
+.w3{grid-area:5/1;padding-top:4px}
+
+.ruler{grid-area:2/2;position:relative;list-style:none;font-size:17px;font-weight:600}
+.ruler li{position:absolute;bottom:9px;left:32%;transform:translateX(-50%);white-space:nowrap}
+.ruler li:nth-child(2){left:64%}
+.ruler li:nth-child(3){left:auto;right:14px;transform:none}
+.ruler li:not(:last-child)::after{
+  content:"";position:absolute;left:50%;bottom:-9px;width:3px;height:8px;margin-left:-1.5px;background:var(--ink);
+}
+
+.lane{position:relative;display:flex;min-width:0}
+.a{grid-area:3/2;--s:220px;--big:clamp(30px,4.2vw,54px);--sub:19px}
+.b{grid-area:5/2;--s:180px;--big:clamp(24px,2.7vw,35px);--sub:18px}
+.lane::before,.lane::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:9px;z-index:2;
+  background:repeating-linear-gradient(90deg,#fff 0 22px,var(--rope) 22px 44px);
+}
+.lane::after{top:auto;bottom:0}
+.z{position:relative;flex:var(--m) 1 0;min-width:0;padding:22px 20px 0 22px}
+.z:nth-child(1){background:var(--calm)}
+.z:nth-child(2){background:var(--gold)}
+.z:nth-child(3){background:var(--deep);color:#fff}
+.z b{display:block;font-size:var(--big);line-height:1.08;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.z p{font-size:var(--sub);line-height:1.28;font-weight:500;margin-top:3px}
+
+svg{display:block}
+.fig{position:absolute;width:var(--s);height:calc(var(--s)*.8);bottom:12px}
+.stop{right:-16px}
+.move{position:absolute;left:0;bottom:0;width:100%;height:0;animation:swim 11s ease-in-out -6s infinite}
+.move .fig{left:4px}
+.b .move{left:50%;width:50%;animation-delay:-4s}
+.b .move .fig{bottom:0}
+.b .pair{--s:136px;right:14px}
+@keyframes swim{
+  0%{transform:translateX(0);opacity:0}
+  5%{opacity:1}
+  80%{transform:translateX(calc(100% - var(--s)))}
+  96%{opacity:1}
+  100%{transform:translateX(calc(100% - var(--s)));opacity:0}
+}
+
+.fade{
+  grid-area:4/2;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;padding:16px 20px 16px 0;
+}
+.fade li{display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.25;font-weight:700}
+.fade svg{flex:none;width:clamp(84px,10.4vw,134px);aspect-ratio:200/160;background:var(--gold)}
+.fade li:nth-child(2) svg{background:#e2c966}
+.fade li:nth-child(3) svg{background:#bbce97}
+.fade li:nth-child(4) svg{background:var(--calm)}
+.fade small{display:block;font-size:15px;font-weight:500}
+
+@media (max-width:1000px) and (min-width:701px){
+  .fade li{flex-direction:column;align-items:flex-start;gap:6px}
+  .a{--s:170px}
+  .b{--s:130px}
+  .b .pair{--s:110px}
+}
+@media (max-width:700px){
+  :root{--pad:16px}
+  main{
+    min-height:740px;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto 26px minmax(0,1.75fr) auto auto auto minmax(0,1fr);
+  }
+  h1{padding:16px var(--pad) 10px;font-size:22px}
+  h2{font-size:17px}
+  .w1,.w2,.w3,.ruler,.lane,.fade{grid-area:auto;padding-top:0}
+  .w2{padding-top:14px}
+  .w3{padding-bottom:7px}
+  .ruler{font-size:14px}
+  .a{--s:112px;--big:21px;--sub:13px}
+  .b{--s:96px;--big:17px;--sub:13px}
+  .z{padding:17px 5px 0 9px}
+  .stop{right:-9px}
+  .b .pair{--s:92px;right:6px}
+  .fade{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:8px var(--pad) 13px}
+  .fade li{gap:9px;font-size:14px}
+  .fade svg{width:80px}
+  .fade small{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .move{animation:none;transform:translateX(calc((100% - var(--s))*.6))}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="mira" fill="none" stroke-linecap="round">
+      <path d="M14 31q-8 14 0 28M5 25q-9 20 0 40" stroke="#fff" stroke-width="3"/>
+      <path d="M70 41 26 35M70 49 24 55M110 35Q98 13 74 19M114 55Q140 68 173 57" stroke="#a45f38" stroke-width="10"/>
+      <ellipse cx="92" cy="45" rx="34" ry="16" fill="#df3d2b"/>
+      <circle cx="136" cy="45" r="16" fill="#fff"/>
+      <path d="M122 45h28" stroke="#df3d2b" stroke-width="6"/>
+    </g>
+    <g id="ines">
+      <ellipse cx="93" cy="112" rx="32" ry="13" fill="#0f5c70"/>
+      <circle cx="93" cy="126" r="8" fill="#2c1a22"/>
+      <circle cx="93" cy="109" r="16" fill="#2c1a22"/>
+    </g>
+    <path id="left" d="M66 110Q58 80 80 50" fill="none" stroke="#6b3a22" stroke-width="11" stroke-linecap="round"/>
+    <path id="right" d="M120 110Q128 80 106 50" fill="none" stroke="#6b3a22" stroke-width="11" stroke-linecap="round"/>
+    <g id="held"><use href="#left"/><use href="#right"/><use href="#ines"/><use href="#mira"/></g>
+  </defs>
+</svg>
+<main>
+  <h1>Mira, six, is learning to swim. Her cousin Ines already can.</h1>
+
+  <h2 class="w1">Week 1</h2>
+  <ul class="ruler"><li>8 m</li><li>16 m</li><li>25 m</li></ul>
+  <section class="lane a">
+    <div class="z" style="--m:8">
+      <b>Alone</b><p>she tires at 8 m</p>
+      <svg class="fig stop" viewBox="0 0 200 160" role="img" aria-label="Mira stopping at the 8 metre mark"><use href="#mira"/></svg>
+    </div>
+    <div class="z" style="--m:8">
+      <b>With Ines</b><p>held up, she reaches 16 m: here she learns</p>
+      <div class="move"><svg class="fig" viewBox="0 0 200 160" role="img" aria-label="Ines holding Mira up as she swims on"><use href="#held"/></svg></div>
+    </div>
+    <div class="z" style="--m:9">
+      <b>Not yet</b><p>too far, even with Ines</p>
+    </div>
+  </section>
+
+  <h2 class="w2">Ines lets go</h2>
+  <ol class="fade">
+    <li><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#held"/></svg><span><small>Week 2</small>both hands</span></li>
+    <li><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#right"/><use href="#ines"/><use href="#mira"/></svg><span><small>Week 3</small>one hand</span></li>
+    <li><svg viewBox="0 0 200 160" aria-hidden="true"><g transform="translate(0 16)"><use href="#right"/><use href="#ines"/></g><use href="#mira"/></svg><span><small>Week 4</small>a fingertip</span></li>
+    <li><svg viewBox="0 0 200 160" aria-hidden="true"><use href="#ines" y="22"/><use href="#mira"/></svg><span><small>Week 5</small>just watching</span></li>
+  </ol>
+
+  <h2 class="w3">Week 6</h2>
+  <section class="lane b">
+    <div class="z" style="--m:16">
+      <b>Alone</b><p>16 m, no hands</p>
+      <div class="move"><svg class="fig" viewBox="0 0 200 160" role="img" aria-label="Mira swimming alone where she once needed Ines"><use href="#mira" y="16"/></svg></div>
+    </div>
+    <div class="z" style="--m:7">
+      <b>With Ines</b><p>on to 23 m</p>
+      <svg class="fig pair" viewBox="0 0 200 160" role="img" aria-label="Ines holding Mira up in the next stretch"><use href="#held"/></svg>
+    </div>
+    <div class="z" style="--m:2"></div>
+  </section>
+</main>
+</body>
+</html>

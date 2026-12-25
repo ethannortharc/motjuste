@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonlit Dig</title>
+<style id="core">
+.linocut {
+  --ink: #131c30;    /* the single printing ink */
+  --paper: #f2e7cf;  /* sheet colour, also every carved line */
+  --halo: 9px;       /* carved outline that parts one shape from the next */
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+}
+
+/* wrap all artwork once: wobbles the knife edge, mottles the ink */
+.linocut__print { filter: url(#linocut-press); }
+.linocut__bare { flood-color: var(--paper); }
+
+/* what stays on the block, and what is cut away */
+.linocut__ink { fill: var(--ink); }
+.linocut__cut { fill: var(--paper); }
+
+/* outline in the opposite tone, for overlapping shapes */
+.linocut__ink--keyed,
+.linocut__cut--keyed {
+  stroke: var(--paper);
+  stroke-width: var(--halo);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.linocut__cut--keyed { stroke: var(--ink); }
+
+/* one tapered cut at every point of a path, aimed along it */
+.linocut__gouges { fill: none; marker: url(#linocut-gouge); }
+.linocut__gouges--fine { marker: url(#linocut-nick); }
+
+/* ridges the gouge missed, for cleared areas */
+.linocut__chatter { fill: url(#linocut-chatter); }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #f2e7cf; }
+.board svg { position: absolute; inset: 0; width: 1280px; height: 800px; }
+.board .over { background: none; }
+.fern { --halo: 13px; }
+.fern .linocut__ink--keyed { --halo: 9px; }
+.head { --halo: 14px; }
+.nose { --halo: 7px; }
+.pencil { font: italic 25px "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; fill: #5a5448; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="linocut" viewBox="0 0 1280 800" role="img" aria-label="Full moon over a dark field">
+  <defs>
+    <filter id="linocut-press" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="2" seed="8" result="patch"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="3"/>
+      <feComposite in2="patch" operator="arithmetic" k2=".6" k3=".6"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -3.5" result="cover"/>
+      <feComposite in="cut" in2="cover" operator="in" result="inked"/>
+      <feFlood class="linocut__bare"/>
+      <feComposite in2="cut" operator="in" result="bare"/>
+      <feComposite in="inked" in2="bare"/>
+    </filter>
+    <marker id="linocut-gouge" markerUnits="userSpaceOnUse" markerWidth="50" markerHeight="20" orient="auto" overflow="visible">
+      <path class="linocut__cut" d="M0 0Q8-10 43 0Q8 9 0 0z"/>
+    </marker>
+    <marker id="linocut-nick" markerUnits="userSpaceOnUse" markerWidth="30" markerHeight="12" orient="auto" overflow="visible">
+      <path class="linocut__cut" d="M0 0Q6-6 27 0Q6 6 0 0z"/>
+    </marker>
+    <pattern id="linocut-chatter" width="240" height="180" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <path class="linocut__ink" d="M20 30q8-6 44-1q-36 8-44 1zM120 18q6-5 26 0q-20 6-26 0zM176 52q10-7 48 2q-38 6-48-2zM70 78q8-6 34-2q-26 8-34 2zM140 104q8-6 40 0q-32 7-40 0zM14 122q6-5 28 1q-22 5-28-1zM88 148q10-7 52-1q-42 8-52 1zM196 158q6-5 24-1q-18 7-24 1z"/>
+    </pattern>
+    <clipPath id="linocut-block"><path id="linocut-edge" d="M62 48L640 44 1219 50 1215 380 1220 712 700 716 60 711 65 300z"/></clipPath>
+    <path id="linocut-rays" d="M274-66q14-13 68-16q-54 23-68 16zM272-46q24-15 118-20q-94 27-118 20zM282-30q11-10 55-6q-44 14-55 6zM278-10q30-13 150-5q-120 16-150 5zM280 10q16-9 80 3q-64 8-80-3zM283 27q23-8 114 11q-91 2-114-11zM272 46q12-8 59 10q-47 2-59-10zM275 63q26-5 131 30q-105-13-131-30zM357-76q18-14 88-19q-70 25-88 19zM350-34q20-12 100-10q-80 18-100 10zM378 10q19-10 95 2q-76 9-95-2zM345 61q16-7 79 14q-63-1-79-14zM411-58q14-11 69-10q-55 16-69 10zM418 44q16-7 80 8q-64 2-80-8zM430 95q12-5 59 13q-47-2-59-13zM455-20q12-9 60-3q-48 10-60 3zM468-108q9-10 44-10q-35 16-44 10zM523 83q8-6 39 6q-31 2-39-6zM558-49q7-7 34-3q-27 9-34 3z"/>
+  </defs>
+  <g class="linocut__print">
+    <use class="linocut__ink" href="#linocut-edge"/>
+    <path class="linocut__ink" d="M210 30q20-7 74-2q-54 8-74 2zM300 34q8-5 30-1q-22 6-30 1zM905 29q22-7 88 1q-66 7-88-1zM42 250q-6 14 0 66q7-48 0-66zM36 338q-5 8 0 30q6-20 0-30zM1240 470q-6 16 1 72q6-54-1-72zM520 731q16-7 70-1q-54 8-70 1zM1080 729q10-6 40 0q-30 7-40 0z"/>
+    <g clip-path="url(#linocut-block)">
+      <g transform="translate(560 335)">
+        <circle class="linocut__cut" r="262"/>
+        <circle class="linocut__chatter" r="250"/>
+        <g class="linocut__cut">
+          <use href="#linocut-rays" transform="rotate(16)"/>
+          <use href="#linocut-rays" transform="rotate(-14)scale(1 -1)"/>
+          <use href="#linocut-rays" transform="rotate(-45)"/>
+          <use href="#linocut-rays" transform="rotate(-74)scale(1 -1)"/>
+          <use href="#linocut-rays" transform="rotate(-105)"/>
+          <use href="#linocut-rays" transform="rotate(-136)scale(1 -1)"/>
+          <use href="#linocut-rays" transform="rotate(-165)"/>
+          <use href="#linocut-rays" transform="rotate(-194)scale(1 -1)"/>
+        </g>
+      </g>
+      <path class="linocut__ink linocut__ink--keyed" d="M40 606C200 580 330 606 470 606C640 604 760 620 850 640C980 664 1090 600 1240 578V740H40z"/>
+      <path class="linocut__gouges" d="M84 634l64-9 66-2 66 6 62 4 60-1 62 0 64 1 60 2 62 6 58 10M110 662l70-6 72 2 74 5 66 0 72-1 70 2 68 4 64 10M960 672l50-6 50-16 48-20 46-18"/>
+      <path class="linocut__gouges linocut__gouges--fine" d="M330 688l80 3 90-2 84 3 88 6 80 4M930 694l62-4 56-12 54-18 50-16"/>
+    </g>
+  </g>
+</svg>
+<!-- use:end -->
+<svg class="linocut over" viewBox="0 0 1280 800" role="img" aria-label="A badger digging among ferns in front of a full moon">
+  <defs>
+    <path id="frond" d="M-4 20Q-14-180 92-304Q-2-170 4 20zM-1-35q16-20 54-26q-38 30-54 26zM-1-35q-16-21-52-30q36 33 52 30zM0-70q22-23 73-33q-51 36-73 33zM0-70q-20-26-68-42q48 42 68 42zM4-103q24-22 81-29q-57 33-81 29zM4-103q-21-28-70-51q49 48 70 51zM10-134q24-20 79-23q-55 29-79 23zM10-134q-17-29-63-53q42 48 63 53zM18-165q22-16 73-14q-51 22-73 14zM18-165q-12-28-52-52q34 46 52 52zM28-194q19-13 63-8q-44 16-63 8zM28-194q-8-26-41-48q25 42 41 48zM40-223q15-10 51-2q-36 11-51 2zM40-223q-5-22-30-41q17 35 30 41zM54-250q12-7 38 2q-26 5-38-2zM54-250q-2-18-20-33q10 28 20 33zM71-275q8-5 26 3q-18 3-26-3zM71-275q0-12-12-23q5 19 12 23z"/>
+  </defs>
+  <g class="linocut__print"><g clip-path="url(#linocut-block)">
+    <!-- far legs, tail, body -->
+    <g class="linocut__ink linocut__ink--keyed">
+      <path d="M560 548C576 580 590 596 584 612L634 617C630 590 636 570 650 550z"/>
+      <path d="M800 548C822 580 846 596 866 616L916 634L858 646C826 630 792 604 772 572z"/>
+      <path d="M392 428C352 436 322 476 310 530C342 522 374 508 396 488z"/>
+      <path d="M372 462C378 378 466 312 566 314C664 316 742 346 806 400L790 540C782 560 776 578 786 600L826 634L750 642C736 616 716 588 696 558C640 572 572 570 530 556C520 578 514 592 522 602L566 624L446 626C440 590 408 566 390 536C374 510 370 486 372 462z"/>
+    </g>
+    <!-- fur -->
+    <path class="linocut__gouges" d="M762 398L722 371 680 352 636 341 590 336 544 338 500 347 458 365 422 391 396 424M742 414L702 388 660 371 614 362 568 360 522 365 480 379 444 401 416 432 398 468M752 448L716 422 676 401 634 388 590 383 546 385 504 396 466 416 438 446 418 482M728 458L692 434 652 417 610 408 566 408 524 417 488 435 460 462 442 496"/>
+    <path class="linocut__gouges linocut__gouges--fine" d="M704 470L664 449 620 437 576 434 536 443 502 460 478 486 460 518M668 482L622 468 578 465 540 476 512 498M372 456l-20 20-14 24M724 514l12 32 14 30M500 530l-10 26-6 24"/>
+    <!-- claws -->
+    <path class="linocut__cut" d="M806 622q18-3 42 16q-30-2-42-16zM788 628q18-1 40 17q-30-2-40-17zM768 631q16 0 36 16q-28-1-36-16zM894 622q20-3 46 16q-34-2-46-16zM878 629q20 0 44 18q-34-3-44-18zM546 614q16-1 36 12q-28 1-36-12zM526 616q14 0 32 13q-26 0-32-13z"/>
+    <!-- head -->
+    <g class="head" transform="translate(775 440)rotate(38)">
+      <path class="linocut__cut linocut__cut--keyed" d="M6-50C44-68 92-60 132-38C166-20 196-10 212 2C220 16 208 28 192 31C164 36 134 50 104 60C84 67 60 70 44 66L-4 84L14 62L-34 64L0 44L-44 40L-10 18L-6-20L-46-44z"/>
+      <path class="linocut__ink" d="M-48-36C0-36 40-44 84-32C124-20 160-4 198 6C170 18 132 18 96 16C50 14 10 24-48 30zM192 21q-20 14-62 15q36-10 62-15zM18 44q10-7 46-2q-36 9-46 2zM58 54q8-6 36-4q-28 9-36 4zM76 34q8-6 34-2q-26 7-34 2z"/>
+      <path class="linocut__gouges linocut__gouges--fine" d="M82-18l-32-2-34 2M66 2l-34 3-34 5"/>
+      <ellipse class="linocut__cut" cx="118" cy="-3" rx="11" ry="8"/>
+      <circle class="linocut__ink" cx="119" cy="-3" r="5.5"/>
+      <g class="nose">
+        <path class="linocut__ink linocut__ink--keyed" d="M-2-42C-10-74 12-90 30-78C44-68 42-54 36-46zM196 2C208-8 224 0 224 12C222 26 204 28 197 18z"/>
+      </g>
+      <path class="linocut__cut" d="M2-68q10-18 28-8q-16 0-28 8zM206 4q8-3 12 5q-7-1-12-5z"/>
+    </g>
+    <!-- flung earth and the scrape -->
+    <path class="linocut__cut" d="M962 616l15-11 11 9-13 11zM990 580l11-9 9 10-11 7zM952 640l19-5 5 11-17 5zM1004 612l12-5 5 9-11 5zM972 556l9-6 6 8-8 5zM956 598q8-18 28-34q-8 24-28 34zM984 636q16-10 40-10q-20 14-40 10z"/>
+    <path class="linocut__gouges" d="M806 666l42 14 46 4 44-8"/>
+    <!-- ferns -->
+    <g class="fern">
+      <g class="linocut__cut linocut__cut--keyed">
+        <use href="#frond" transform="translate(134 732)rotate(-18)scale(1.1)"/>
+        <use href="#frond" transform="translate(184 742)rotate(-4)scale(1.18)"/>
+        <use href="#frond" transform="translate(1178 742)rotate(-12)scale(.95)"/>
+        <use href="#frond" transform="translate(1146 737)scale(-1.25 1.25)rotate(-6)"/>
+        <use href="#frond" transform="translate(1098 746)scale(-.82 .82)rotate(4)"/>
+      </g>
+      <g class="linocut__ink linocut__ink--keyed">
+        <use href="#frond" transform="translate(236 748)rotate(8)scale(.72)"/>
+        <use href="#frond" transform="translate(112 750)rotate(-6)scale(.66)"/>
+        <use href="#frond" transform="translate(1128 752)rotate(-6)scale(.72)"/>
+      </g>
+    </g>
+  </g></g>
+  <g class="pencil">
+    <text x="66" y="765">9/40</text>
+    <text x="640" y="765" text-anchor="middle">Moonlit Dig</text>
+    <text x="1216" y="765" text-anchor="end">Odile Varrow</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>

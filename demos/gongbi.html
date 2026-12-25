@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kingfisher over a Half-Open Lotus</title>
+<style id="core">
+.gongbi{
+  --gongbi-silk:#dcc798;   /* aged silk ground */
+  --gongbi-ink:#3b2d24;    /* outline colour */
+  --gongbi-line:1.25px;    /* outline width, the same everywhere */
+  --gongbi-white:#fbf2e4;  /* opaque shell-white underpaint */
+  --gongbi-rose:#cf4a70;   /* petal tint */
+  --gongbi-leaf:#8fa673;   /* stem and leaf green */
+  --gongbi-gold:#b9791c;   /* stamens and fine hair */
+  --gongbi-depth:.72;      /* strength of each tint layer */
+  --gongbi-nap:38px;       /* length of a row of hairs */
+  background:
+    repeating-linear-gradient(90deg,#6b4a1a17 0 1px,#0000 1px 3px),
+    repeating-linear-gradient(#fff6e01c 0 1px,#0000 1px 3px),
+    radial-gradient(circle at 45% 38%,#fff3d080,#0000 65%),
+    var(--gongbi-silk);
+}
+/* put __shape on any path that is reused: its line keeps one weight
+   however the copies are stretched or turned */
+.gongbi__shape,.gongbi__line,.gongbi__vein{vector-effect:non-scaling-stroke}
+.gongbi__ground{fill:var(--gongbi-white)}
+/* a thin transparent tint: stack several over a ground */
+.gongbi__wash{
+  mix-blend-mode:multiply;
+  opacity:var(--gongbi-depth);
+  filter:url(#gongbi-tint);
+}
+.gongbi__line,.gongbi__vein{
+  fill:none;
+  stroke:var(--gongbi-ink);
+  stroke-width:var(--gongbi-line);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.gongbi__vein{stroke-width:calc(var(--gongbi-line)*.56);opacity:.6}
+/* one wide stroke cut into many single hairs */
+.gongbi__hair{
+  fill:none;
+  stroke:var(--gongbi-gold);
+  stroke-width:var(--gongbi-nap);
+  stroke-dasharray:1 3.4;
+}
+/* stem: thorns, then edge, then colour, all on the same path */
+.gongbi__stem{fill:none;stroke:var(--gongbi-leaf);stroke-width:9px}
+.gongbi__stem--edge{stroke:var(--gongbi-ink);stroke-width:calc(9px + 2*var(--gongbi-line))}
+.gongbi__stem--thorn{stroke:var(--gongbi-ink);stroke-width:17px;stroke-dasharray:1.1 11}
+</style>
+<style id="scene">
+body{margin:0}
+.board{display:block;overflow:hidden}
+.bird{--gongbi-ink:#1d2a33;--gongbi-line:1.1px}
+.coral{fill:none;stroke:#c9583a;stroke-width:4.5px;stroke-linecap:round}
+.coral--edge{stroke:#4a1d16;stroke-width:6.6px}
+.bars{fill:none;stroke:#8ed3d2;stroke-width:6.5px;stroke-dasharray:1.8 4}
+.over{mix-blend-mode:multiply;pointer-events:none}
+.ink{font-family:"Kaiti SC","STKaiti","KaiTi","BiauKai","Songti SC",serif;fill:#33271f}
+</style>
+</head>
+<body>
+<svg class="gongbi board" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="A kingfisher on an arching lotus stem above a half-open pink bloom, painted on silk">
+<defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="age" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".005 .008" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 .9 0 0 0 -.31"/></filter>
+  <filter id="slub" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".006 .55" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 .8 0 0 0 -.3"/></filter>
+  <pattern id="weave" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M.5 0V3M0 1.5H3" fill="none" stroke="#5d421c" stroke-width=".6"/></pattern>
+
+  <radialGradient id="green" gradientUnits="userSpaceOnUse" cx="310" cy="560" r="270" gradientTransform="matrix(1 0 0 .62 0 213)"><stop stop-color="#cfd9a0"/><stop offset=".3" stop-color="#5b9577"/><stop offset=".72" stop-color="#35796a"/><stop offset="1" stop-color="#a59a55"/></radialGradient>
+  <linearGradient id="wing"><stop stop-color="#17495e"/><stop offset=".5" stop-color="#2f8799"/><stop offset="1" stop-color="#1b4257"/></linearGradient>
+  <linearGradient id="azure" x2=".6" y2="1"><stop stop-color="#2b86ad"/><stop offset=".5" stop-color="#4fb4cb"/><stop offset="1" stop-color="#2673a4"/></linearGradient>
+  <linearGradient id="rust" x2=".5" y2="1"><stop stop-color="#efc98b"/><stop offset=".4" stop-color="#cf6a29"/><stop offset="1" stop-color="#dc9a4c"/></linearGradient>
+
+  <pattern id="barb" x="-10" width="20" height="3" patternUnits="userSpaceOnUse"><path d="M0 6L10 0 20 6M0 3L10-3 20 3" fill="none" stroke="#c5e8e0" stroke-width=".55" opacity=".7"/></pattern>
+  <pattern id="scale" width="20" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-38) scale(.8)">
+    <g fill="none">
+    <path d="M10-2V6M6-1L5 5M14-1L15 5M0 9V17M20 9V17M4 10L5 16M16 10L15 16" stroke="#a9dcd8" stroke-width=".6" opacity=".7"/>
+    <path d="M9 8h2M-1 19h2M19 19h2" stroke="#9fe0dd" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 0Q1 11 10 11Q19 11 20 0M-10 11Q-9 22 0 22Q9 22 10 11Q11 22 20 22Q29 22 30 11" stroke="#112f40"/>
+    </g>
+  </pattern>
+  <pattern id="down" width="13" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M2 1q1 5 4 8M8 3q0 5 3 9M5 9q1 4 3 7M11 12q0 3 1.5 5" fill="none" stroke="#7d3210" stroke-width=".7"/></pattern>
+  <pattern id="pale" width="11" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-33)"><path d="M1 1q1 5 3 8M6 4q0 5 3 9M9 0q0 3 1 5" fill="none" stroke="#fff3d6" stroke-width=".8"/></pattern>
+
+  <path id="vane" class="gongbi__shape" d="M0 0C-11 20-12 88-2 120C10 100 11 28 0 0Z"/>
+  <g id="feather"><use href="#vane" fill="url(#wing)"/><use href="#vane" fill="url(#barb)"/><path class="gongbi__vein" d="M0 2Q1 60-2 118"/><use href="#vane" class="gongbi__line"/></g>
+
+  <path id="rim" class="gongbi__shape" d="M588 572C600 540 560 520 548 500C536 470 490 474 468 462C440 436 400 452 372 438C340 420 310 440 280 434C246 424 220 448 190 452C156 452 138 478 112 492C78 504 74 534 54 556C30 584 52 610 56 632C60 664 100 668 122 690C148 716 182 702 212 722C244 746 280 722 314 732C350 744 384 722 414 716C452 714 474 690 500 672C536 660 540 632 562 616C584 604 578 588 588 572Z"/>
+  <path id="ribs" d="M310 560Q450 556 578 568M450 558Q520 548 560 528M310 560Q430 520 538 490M420 526Q470 500 500 474M310 560Q380 490 456 466M376 500Q410 470 412 450M310 560Q334 490 362 444M334 498Q330 460 336 436M310 560Q296 490 286 440M296 500Q270 470 262 438M310 560Q260 500 204 454M262 510Q220 490 168 458M310 560Q220 510 124 490M222 520Q160 516 92 510M310 560Q190 540 60 558M200 548Q130 560 48 590M310 560Q190 580 58 628M206 582Q150 616 92 662M310 560Q220 610 128 688M236 604Q200 650 176 704M310 560Q260 640 222 720M264 632Q262 690 270 726M310 560Q316 640 316 728M316 640Q340 690 364 690M310 560Q370 620 412 672M364 612Q420 640 462 640M310 560Q420 590 540 620M410 588Q480 590 566 596"/>
+  <path id="fold" class="gongbi__shape" d="M314 732C350 744 384 722 414 716C452 714 474 690 500 672C536 660 540 632 562 616C520 622 500 640 470 644C430 650 410 680 372 690C345 698 330 712 314 732Z"/>
+  <clipPath id="in"><use href="#rim"/></clipPath>
+  <g id="leaf">
+    <use href="#rim" fill="#adbf95"/>
+    <use href="#rim" class="gongbi__wash" fill="url(#green)"/>
+    <g clip-path="url(#in)">
+      <ellipse cx="80" cy="650" rx="80" ry="46" fill="#b0762c" opacity=".5" filter="url(#soft)"/>
+      <ellipse cx="560" cy="510" rx="50" ry="34" fill="#b98a3a" opacity=".45" filter="url(#soft)"/>
+      <use href="#ribs" fill="none" stroke="#e4ebbd" stroke-width="15" opacity=".42" filter="url(#soft)"/>
+      <circle r="170" transform="translate(310 560) scale(1 .6)" fill="none" stroke="#1f4a3c" stroke-width="300" stroke-dasharray=".8 6" opacity=".5"/>
+    </g>
+    <use href="#ribs" fill="none" stroke="#d5dfab" stroke-width="3.6"/>
+    <use href="#ribs" class="gongbi__line" style="--gongbi-line:.8px"/>
+    <ellipse cx="310" cy="560" rx="13" ry="7" fill="#e3e3b4"/>
+    <ellipse cx="310" cy="560" rx="13" ry="7" class="gongbi__line"/>
+    <use href="#rim" class="gongbi__line"/>
+    <use href="#fold" fill="#ccd5ac"/>
+    <use href="#fold" class="gongbi__wash" fill="#b9cba4"/>
+    <path class="gongbi__vein" d="M346 734Q350 718 344 706M380 724Q384 706 376 692M414 714Q414 690 400 678M446 704Q442 678 426 662M476 688Q474 664 456 650M508 666Q504 650 488 640M536 642Q532 632 520 628"/>
+    <use href="#fold" class="gongbi__line"/>
+  </g>
+
+  <path id="arch" d="M1085 800C1120 600 1070 400 900 352C800 324 690 318 628 372"/>
+  <path id="low" d="M804 728C803 756 800 780 801 800M322 715C326 745 324 770 326 800"/>
+  <path id="cup" class="gongbi__shape" d="M0-4C-8 16-46 36-48 66C-30 86 30 86 48 66C46 36 8 16 0-4Z"/>
+  <path id="belly" d="M140 128C112 160 112 214 146 250C176 284 232 292 276 276C300 262 306 240 296 210C280 150 240 110 200 110Z"/>
+  <path id="back" class="gongbi__shape" d="M214 66C256 96 298 160 322 258C330 274 322 282 308 276C292 240 262 170 206 126Z"/>
+  <path id="covert" class="gongbi__shape" d="M172 138C190 118 226 122 246 148C264 172 276 200 280 226C262 232 244 238 226 236C196 226 168 186 172 138Z"/>
+  <path id="ear" d="M160 92C178 84 202 90 216 108C204 121 178 122 160 109Z"/>
+  <path id="chin" d="M132 106C146 112 164 118 176 128C168 146 146 152 130 140C124 128 126 114 132 106Z"/>
+  <path id="toes" d="M190 278l-3 12q-9-3-13 5M187 290q-3 4-4 11M187 290q6 2 5 11"/>
+</defs>
+
+<use href="#leaf" transform="translate(1345 462) scale(-.6 .52)" opacity=".4"/>
+<use href="#low" class="gongbi__stem gongbi__stem--thorn"/><use href="#low" class="gongbi__stem gongbi__stem--edge"/><use href="#low" class="gongbi__stem"/>
+<use href="#arch" class="gongbi__stem gongbi__stem--thorn"/><use href="#arch" class="gongbi__stem gongbi__stem--edge"/><use href="#arch" class="gongbi__stem"/>
+<use href="#leaf"/>
+
+<g transform="translate(628 372) rotate(28)">
+  <use href="#cup" fill="#c4bb84"/><use href="#cup" class="gongbi__wash" fill="#9fae76"/>
+  <path class="gongbi__vein" d="M-3 8Q-34 40-38 62M-2 8Q-22 40-24 58M-1 8Q-9 40-9 54M1 8Q9 40 9 54M2 8Q22 40 24 58M3 8Q34 40 38 62"/>
+  <use href="#cup" class="gongbi__line"/>
+  <ellipse cy="67" rx="48" ry="15" fill="#ded6a2"/><ellipse cy="67" rx="48" ry="15" class="gongbi__line"/>
+  <path d="M-29 66Q0 52 29 66M-16 74h33" fill="none" stroke="#5d6b3c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 16"/>
+</g>
+
+<!-- use:start -->
+<svg class="gongbi" x="570" y="360" width="470" height="392" viewBox="-210 -290 420 350">
+  <defs>
+    <filter id="gongbi-tint"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 .25" result="n"/><feComposite in="SourceGraphic" in2="n" operator="in"/></filter>
+    <linearGradient id="gongbi-tip" x2="0" y2="1"><stop style="stop-color:var(--gongbi-rose)"/><stop offset=".38" stop-color="#f0a9b4"/><stop offset=".78" stop-color="#fdf0e6"/><stop offset="1" stop-color="#dfe0b0"/></linearGradient>
+    <radialGradient id="gongbi-edge" cy=".72" r=".72"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".75" style="stop-color:var(--gongbi-rose)"/></radialGradient>
+    <path id="gongbi-a" class="gongbi__shape" d="M0 0C-95-50-80-150 0-235C80-150 95-50 0 0Z"/>
+    <path id="gongbi-b" class="gongbi__shape" d="M0 0C-70-6-128-70-118-206C-82-186-20-120 0 0Z"/>
+    <g id="gongbi-petal">
+      <use href="#gongbi-a" class="gongbi__ground"/>
+      <use href="#gongbi-a" class="gongbi__wash" fill="url(#gongbi-tip)"/>
+      <use href="#gongbi-a" class="gongbi__wash" fill="url(#gongbi-edge)"/>
+      <path class="gongbi__vein" d="M0 0C-78-50-66-150 0-235M0 0C-60-50-50-150 0-235M0 0C-40-50-34-150 0-235M0 0C-20-50-17-150 0-235M0 0V-235M0 0C20-50 17-150 0-235M0 0C40-50 34-150 0-235M0 0C60-50 50-150 0-235M0 0C78-50 66-150 0-235"/>
+      <use href="#gongbi-a" class="gongbi__line"/>
+    </g>
+    <g id="gongbi-side">
+      <use href="#gongbi-b" class="gongbi__ground"/>
+      <use href="#gongbi-b" class="gongbi__wash" fill="url(#gongbi-tip)"/>
+      <use href="#gongbi-b" class="gongbi__wash" fill="url(#gongbi-edge)"/>
+      <path class="gongbi__vein" d="M0 0C-62-25-121-87-118-206M0 0C-54-43-114-104-118-206M0 0C-45-63-105-128-118-206M0 0C-37-81-98-146-118-206M0 0C-28-101-90-168-118-206"/>
+      <use href="#gongbi-b" class="gongbi__line"/>
+    </g>
+    <path id="gongbi-stalk" class="gongbi__shape" d="M0-10C6 22 4 44-2 62"/>
+  </defs>
+  <use href="#gongbi-stalk" class="gongbi__stem gongbi__stem--thorn"/>
+  <use href="#gongbi-stalk" class="gongbi__stem gongbi__stem--edge"/>
+  <use href="#gongbi-stalk" class="gongbi__stem"/>
+  <g style="--gongbi-ink:#8a2c46">
+    <use href="#gongbi-petal" transform="rotate(4) scale(1.05 1.08)"/>
+    <use href="#gongbi-petal" transform="rotate(-24)"/>
+    <use href="#gongbi-petal" transform="rotate(27) scale(1.02 .96)"/>
+    <use href="#gongbi-side" transform="rotate(-44) scale(.85)"/>
+    <use href="#gongbi-side" transform="rotate(50) scale(-.8 .78)"/>
+    <use href="#gongbi-side" transform="rotate(-16)"/>
+    <use href="#gongbi-side" transform="rotate(20) scale(-.95 .92)"/>
+    <path class="gongbi__hair" d="M-78-118Q0-205 78-118"/>
+    <path class="gongbi__hair" d="M-88-134Q0-230 88-134" style="--gongbi-nap:8px;--gongbi-gold:#e2a52e;stroke-dasharray:2.6 1.8"/>
+    <use href="#gongbi-petal" transform="rotate(-33) scale(.9 .74)"/>
+    <use href="#gongbi-petal" transform="rotate(31) scale(.92 .7)"/>
+    <use href="#gongbi-petal" transform="rotate(-2) scale(1.02 .64)"/>
+  </g>
+</svg>
+<!-- use:end -->
+
+<g class="bird" transform="translate(685 40) scale(1.05)">
+  <g transform="translate(296 236)"><use href="#feather" transform="rotate(-48)"/><use href="#feather" transform="rotate(-36) scale(1 1.02)"/><use href="#feather" transform="rotate(-42) scale(1 1.06)"/></g>
+  <use href="#belly" class="gongbi__hair" style="--gongbi-nap:9px;--gongbi-gold:#a04d1c;stroke-dasharray:.8 2.2"/>
+  <use href="#belly" fill="#f4d6a2"/>
+  <use href="#belly" class="gongbi__wash" fill="url(#rust)" style="--gongbi-depth:.95"/>
+  <use href="#belly" fill="url(#down)" opacity=".75"/><use href="#belly" fill="url(#pale)" opacity=".75"/>
+  <use href="#back" fill="url(#azure)"/><use href="#back" fill="url(#pale)" opacity=".6"/><use href="#back" class="gongbi__line"/>
+  <g transform="translate(218 176)">
+    <use href="#feather" transform="rotate(-46) scale(1.15 1.3)"/>
+    <use href="#feather" transform="rotate(-41) scale(1.15 1.2)"/>
+    <use href="#feather" transform="rotate(-36) scale(1.15 1.08)"/>
+    <use href="#feather" transform="rotate(-31) scale(1.15 .95)"/>
+    <use href="#feather" transform="rotate(-25) scale(1.1 .8)"/>
+    <use href="#feather" transform="translate(34 6) rotate(-46) scale(1 .6)"/>
+    <use href="#feather" transform="translate(24 14) rotate(-39) scale(1 .6)"/>
+    <use href="#feather" transform="translate(12 20) rotate(-32) scale(1 .58)"/>
+    <use href="#feather" transform="translate(0 20) rotate(-26) scale(1 .54)"/>
+  </g>
+  <use href="#covert" fill="#25708a"/><use href="#covert" fill="url(#scale)"/><use href="#covert" class="gongbi__line"/>
+
+  <path d="M128 80C136 48 170 30 202 44C230 58 242 92 240 122C220 140 170 146 142 130C130 118 126 100 128 80Z" fill="#1f5a78"/>
+  <path class="bars" d="M134 72C146 48 174 38 200 50C222 62 232 88 236 112M141 74C153 56 176 48 196 58C214 68 224 92 228 114M160 71C170 62 182 61 193 69C204 77 212 90 217 104"/>
+  <use href="#chin" class="gongbi__ground"/><use href="#chin" fill="url(#down)" opacity=".35"/>
+  <path d="M136 102C156 106 178 118 204 122C214 132 218 144 214 152C196 146 160 130 136 110Z" fill="#2a7f9f"/>
+  <path class="bars" style="stroke-width:5px" d="M144 109Q182 120 210 143"/>
+  <use href="#ear" fill="#e09a4a"/><use href="#ear" class="gongbi__wash" fill="url(#rust)"/><use href="#ear" fill="url(#down)" opacity=".7"/>
+  <path class="gongbi__ground" d="M208 104C224 108 236 122 238 138C222 142 208 132 202 119Z"/>
+  <path class="gongbi__vein" d="M210 108Q222 118 226 136M215 109Q228 119 232 136M207 114Q215 124 219 134"/>
+  <path d="M133 82C140 77 147 80 147 90C142 96 137 96 133 95Z" fill="#d37a34"/>
+  <path class="gongbi__line" d="M128 80C136 48 170 30 202 44C230 58 242 92 240 122"/>
+
+  <path d="M14 107C56 104 100 100 140 98C138 106 134 110 128 111C96 112 54 111 14 107Z" fill="#b5532f"/>
+  <path d="M132 78C100 82 56 94 14 107C56 104 100 100 140 98Z" fill="#2b3036"/>
+  <path d="M126 84C98 88 64 96 40 102" fill="none" stroke="#8b949a" stroke-width="1.4" opacity=".7"/>
+  <path class="gongbi__line" d="M132 78C100 82 56 94 14 107C56 104 100 100 140 98M14 107C54 111 96 112 128 111"/>
+  <circle cx="153" cy="83" r="10.5" fill="#c89a55"/><circle cx="153" cy="83" r="8.8" fill="#1a1411"/><circle cx="150" cy="80" r="2.5" fill="#fff8e8"/>
+  <circle cx="153" cy="83" r="10.5" class="gongbi__line"/>
+
+  <use href="#toes" class="coral coral--edge"/><use href="#toes" class="coral"/>
+  <g transform="translate(30 9)"><use href="#toes" class="coral coral--edge"/><use href="#toes" class="coral"/></g>
+</g>
+
+<g class="ink" lang="zh">
+  <text font-size="31" x="104 104 104 104 104" y="104 144 184 224 264">翠羽立荷風</text>
+  <text font-size="16" x="78 78 78 78" y="190 211 232 253">丙午夏日</text>
+  <rect x="106" y="286" width="27" height="48" rx="3" fill="#b2321f"/>
+  <text font-size="18" x="110.5 110.5" y="306 327" fill="#f6e6c8">半塘</text>
+</g>
+
+<g class="over">
+  <rect width="1280" height="800" filter="url(#age)"/>
+  <rect width="1280" height="800" filter="url(#slub)" opacity=".6"/>
+  <rect width="1280" height="800" fill="url(#weave)" opacity=".16"/>
+</g>
+<g fill="none"><rect x="13" y="13" width="1254" height="774" stroke="#ebe1c9" stroke-width="26"/><rect x="26.5" y="26.5" width="1227" height="747" stroke="#75592f"/><rect x="20.5" y="20.5" width="1239" height="759" stroke="#b79f70"/></g>
+</svg>
+</body>
+</html>

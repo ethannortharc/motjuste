@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara asks the ferry app three times</title>
+<style id="scene">
+:root{--sea:#a9d2cf;--ink:#12324a;--tic:#ffd34d;--red:#d23a1f;--pap:#f8fbf9;--g:20px;--s:56px;--pw:34px;--ph:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sea);color:var(--ink);font-family:"Avenir Next",Avenir,"Gill Sans","Trebuchet MS","Segoe UI",sans-serif;font-weight:600;line-height:1.2}
+main{position:relative;min-height:100vh;padding:28px 36px;display:grid;grid-template-rows:auto 1fr auto 1fr auto 1fr;gap:14px;overflow:hidden}
+.app{position:absolute;z-index:1;top:0;bottom:0;left:50%;width:340px;margin-left:-170px;background:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 100px 300px 100px minmax(0,1fr);grid-template-areas:"ask in page out ans";align-items:center}
+.ask{grid-area:ask}.in{grid-area:in}.page{grid-area:page}.out{grid-area:out}.ans{grid-area:ans}
+.head{font-size:26px;font-weight:700}
+.head p{position:relative;z-index:2}
+.head .page{color:#fff;text-align:center;background:none}
+
+/* what Mara sends: a ticket carrying its own details */
+.tic{position:relative;z-index:2;display:grid;grid-template-columns:var(--s) 1fr;align-items:center;min-height:118px;
+background:radial-gradient(circle at var(--s) 0,var(--sea) 9px,transparent 9.6px),radial-gradient(circle at var(--s) 100%,var(--sea) 9px,transparent 9.6px),var(--tic);
+border-radius:4px;font-size:clamp(22px,2.5vw,38px)}
+.tic b{text-align:center;font-weight:700}
+.tic span{border-left:3px dotted var(--ink);padding:4px 14px 4px 20px;text-wrap:balance}
+
+/* what the app sends back */
+.rep{position:relative;z-index:2;background:var(--pap);border-radius:4px;padding:22px 24px;font-size:clamp(22px,2.5vw,38px);text-wrap:balance}
+.two .rep{background:var(--red);color:#fff;font-size:clamp(28px,3.9vw,58px);font-weight:700;line-height:1.08;padding:26px 24px}
+
+/* the app's notepad: a new sheet per request */
+.pad{position:relative;z-index:2;border-radius:4px;padding:26px 20px 14px;color:var(--ink);
+background:radial-gradient(circle at 50% 50%,var(--ink) 4px,transparent 4.6px) 50% 5px/25px 16px repeat-x,var(--pap)}
+.pad div{display:flex;align-items:baseline;gap:12px;height:41px;padding-top:7px;border-bottom:2px solid #b5cdd0}
+.pad div:last-child{border:0}
+.pad dt{width:58px;font-size:18px;font-weight:500;color:#466274}
+.pad dd{font-size:26px;line-height:1.2;white-space:nowrap}
+.pad .q{color:var(--red);font-weight:800;font-size:29px;line-height:1}
+
+.no{position:relative;z-index:2;justify-self:center;width:300px;display:flex;align-items:center;gap:10px;color:#ffb3a1;font-size:20px;white-space:nowrap}
+.no::before,.no::after{content:"";flex:1;border-top:3px dashed #ff7a5c}
+
+/* wires and the slips running on them */
+.wire{position:relative;z-index:0;height:40px}
+.wire::before{content:"";position:absolute;top:18px;height:4px;left:6px;right:calc(var(--g) + 8px);background:var(--ink)}
+.wire::after{content:"";position:absolute;top:11px;right:calc(var(--g) + 3px);border:9px solid transparent;border-left:13px solid var(--ink);border-right:0}
+.out::before{left:calc(var(--g) + 6px);right:10px}
+.out::after{right:5px}
+.wire i{position:absolute;z-index:1;top:calc(20px - var(--ph)/2);width:var(--pw);height:var(--ph);left:24%;background:var(--tic);border:3px solid var(--ink);border-radius:3px}
+.out{--a:calc(0px - var(--pw));--b:100%}
+.out i{background:var(--pap);left:38%}
+.two .out i{background:var(--red)}
+
+@media (max-width:900px){
+:root{--g:10px;--s:30px;--pw:18px;--ph:14px}
+main{padding:14px 10px;gap:8px}
+.app{left:auto;right:0;margin:0;width:178px}
+.row{grid-template-columns:minmax(0,1fr) 36px 158px;grid-template-areas:"ask in page" "ans out page";row-gap:12px}
+.head{font-size:18px}
+.head .ans{display:none}
+.tic{min-height:72px;font-size:19px}
+.tic span{padding:4px 6px 4px 12px}
+.rep{padding:14px;font-size:19px}
+.two .rep{font-size:27px;padding:14px}
+.pad{padding:26px 12px 8px;background-size:19px 16px,auto}
+.pad div{gap:6px;height:38px;padding-top:9px}
+.pad dt{width:38px;font-size:14px}
+.pad dd{font-size:18px}
+.pad .q{font-size:23px}
+.no{justify-self:end;width:158px;justify-content:center;font-size:14px}
+.no::before,.no::after{display:none}
+.wire::before{left:3px;top:19px;height:3px;right:calc(var(--g) + 6px)}
+.wire::after{top:14px;right:calc(var(--g) + 2px);border-width:6px 0 6px 9px}
+.out::before{left:8px;right:var(--g)}
+.out::after{right:auto;left:3px;border-width:6px 9px 6px 0;border-color:transparent var(--ink)}
+.out{--a:100%;--b:calc(0px - var(--pw))}
+.wire i,.out i{left:4px;border-width:2px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.one{--d:-5.4s}.two{--d:-13.4s}.three{--d:-9.4s}
+.in i{animation:send 12s linear var(--d) infinite}
+.out i{animation:back 12s linear var(--d) infinite}
+.pad dd:not(.q){animation:note 12s ease-in-out var(--d) infinite}
+}
+@keyframes send{0%{left:calc(0px - var(--pw))}12%,100%{left:100%}}
+@keyframes back{0%,19%{left:var(--a)}31%,100%{left:var(--b)}}
+@keyframes note{0%,11%{clip-path:inset(0 100% 0 0)}15%,37%{clip-path:inset(0 0 0 0)}42%,100%{clip-path:inset(0 0 0 100%)}}
+</style>
+</head>
+<body>
+<main>
+<div class="app"></div>
+
+<div class="row head"><p class="ask">Mara asks</p><p class="page">Ferry app</p><p class="ans">App answers</p></div>
+
+<section class="row one">
+<p class="ask tic"><b>1</b><span>Skarrow to Pell, Friday</span></p>
+<div class="wire in"><i></i></div>
+<dl class="page pad"><div><dt>From</dt><dd>Skarrow</dd></div><div><dt>To</dt><dd>Pell</dd></div><div><dt>Day</dt><dd>Friday</dd></div></dl>
+<div class="wire out"><i></i></div>
+<p class="ans rep">9:00 and 14:30</p>
+</section>
+
+<p class="no">nothing carried over</p>
+
+<section class="row two">
+<p class="ask tic"><b>2</b><span>And back on Sunday?</span></p>
+<div class="wire in"><i></i></div>
+<dl class="page pad"><div><dt>From</dt><dd class="q">?</dd></div><div><dt>To</dt><dd class="q">?</dd></div><div><dt>Day</dt><dd>Sunday</dd></div></dl>
+<div class="wire out"><i></i></div>
+<p class="ans rep">Back from where?</p>
+</section>
+
+<p class="no">nothing carried over</p>
+
+<section class="row three">
+<p class="ask tic"><b>3</b><span>Pell to Skarrow, Sunday</span></p>
+<div class="wire in"><i></i></div>
+<dl class="page pad"><div><dt>From</dt><dd>Pell</dd></div><div><dt>To</dt><dd>Skarrow</dd></div><div><dt>Day</dt><dd>Sunday</dd></div></dl>
+<div class="wire out"><i></i></div>
+<p class="ans rep">10:15 and 16:40</p>
+</section>
+</main>
+</body>
+</html>

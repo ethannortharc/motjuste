@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calder-9, dive 117</title>
+<style id="core">
+.hud-sci-fi-fui{
+  --hud-line:#5fe6ff;       /* neon line and text colour */
+  --hud-warn:#ffb02e;       /* the one warning accent */
+  --hud-ground:#03131cf2;   /* dark glass; use transparent over a scene */
+  --hud-size:clamp(260px,34vw,440px); /* reticle diameter */
+  --hud-step:10px;          /* gap between scale ticks, even number */
+  --hud-corner:52px;        /* arm length of the frame brackets */
+  --hud-spin:48s;           /* one turn of the reticle ring */
+  --hud-dim:color-mix(in srgb,var(--hud-line) 42%,transparent);
+  --hud-hot:color-mix(in srgb,var(--hud-line) 30%,white);
+  position:relative;box-sizing:border-box;display:grid;gap:20px 32px;padding:40px;
+  grid-template:"head head head" auto "main aim data" 1fr "foot foot foot" auto/minmax(0,1fr) auto minmax(0,1fr);
+  color:var(--hud-line);background:var(--hud-ground);
+  font:12px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  letter-spacing:.08em;text-transform:uppercase;
+  text-shadow:0 0 8px color-mix(in srgb,currentColor 65%,transparent),0 0 26px color-mix(in srgb,currentColor 45%,transparent);
+}
+.hud-sci-fi-fui *{box-sizing:border-box;margin:0}
+.hud-sci-fi-fui::before,.hud-sci-fi-fui::after{content:"";position:absolute;inset:14px;pointer-events:none}
+.hud-sci-fi-fui::before{border:2px solid;box-shadow:inset 0 0 14px var(--hud-dim);
+  mask:conic-gradient(at var(--hud-corner) var(--hud-corner),#0000 75%,#000 0) 0 0/calc(100% - var(--hud-corner)) calc(100% - var(--hud-corner))}
+.hud-sci-fi-fui::after{inset:0;opacity:.07;background:repeating-linear-gradient(var(--hud-line) 0 1px,#0000 0 4px)}
+
+/* tick rulers: one li = five ticks, --at = pointer position in ticks */
+.hud-sci-fi-fui__scale{position:relative;grid-area:main;place-self:center start;padding:0;list-style:none;border-left:1px solid var(--hud-dim)}
+.hud-sci-fi-fui__scale li{height:calc(var(--hud-step)*5);display:flex;align-items:center;padding-left:24px;
+  background:linear-gradient(var(--hud-line) 0 0) 0 calc(var(--hud-step)*2.5)/16px 1px no-repeat,
+    linear-gradient(var(--hud-dim) 1px,#0000 0) 0 calc(var(--hud-step)/2)/8px var(--hud-step) repeat-y}
+.hud-sci-fi-fui__scale::after{content:"";position:absolute;left:0;top:calc(var(--at)*var(--hud-step));width:70px;height:11px;translate:0 -50%;
+  background:var(--hud-hot);clip-path:polygon(0 42%,86% 42%,100% 0,100% 100%,86% 58%,0 58%)}
+.hud-sci-fi-fui__scale--x{grid-area:head;place-self:start center;display:flex;border:0;border-top:1px solid var(--hud-dim)}
+.hud-sci-fi-fui__scale--x li{display:block;width:calc(var(--hud-step)*5);height:auto;padding:19px 0 0;text-align:center;
+  background:linear-gradient(var(--hud-line) 0 0) calc(var(--hud-step)*2.5) 0/1px 15px no-repeat,
+    linear-gradient(90deg,var(--hud-dim) 1px,#0000 0) calc(var(--hud-step)/2) 0/var(--hud-step) 8px repeat-x}
+.hud-sci-fi-fui__scale--x::after{left:calc(var(--at)*var(--hud-step));top:-7px;width:12px;height:8px;translate:-50% -50%;clip-path:polygon(0 0,100% 0,50% 100%)}
+
+.hud-sci-fi-fui__reticle{grid-area:aim;place-self:center;width:var(--hud-size);aspect-ratio:1;overflow:visible;
+  fill:none;stroke:var(--hud-line);stroke-width:.6;filter:drop-shadow(0 0 4px var(--hud-line));
+  border-radius:50%;background:radial-gradient(closest-side,#0000 55%,color-mix(in srgb,var(--hud-line) 9%,transparent) 84%,#0000 85%)}
+.hud-sci-fi-fui__spin{animation:hud-sci-fi-fui-spin var(--hud-spin) linear infinite}
+.hud-sci-fi-fui__lock{stroke:var(--hud-hot);animation:hud-sci-fi-fui-lock 2.4s ease-in-out infinite alternate}
+
+.hud-sci-fi-fui__readout{grid-area:main;align-self:center;padding-left:90px;margin-top:calc(var(--hud-step)*2)}
+.hud-sci-fi-fui__readout b{display:block;font-size:clamp(44px,5vw,64px);font-weight:300;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;color:var(--hud-hot)}
+.hud-sci-fi-fui small{font-size:max(12px,.34em);margin-left:.4em;letter-spacing:.08em;color:var(--hud-line)}
+.hud-sci-fi-fui__data{grid-area:data;place-self:center end;width:min(200px,100%);display:grid;gap:22px}
+.hud-sci-fi-fui__data dd{font-size:24px;line-height:1.25;letter-spacing:0;color:var(--hud-hot)}
+.hud-sci-fi-fui__data dd::after{content:"";display:block;height:6px;margin-top:3px; /* --v = fill of the bar */
+  background:linear-gradient(90deg,var(--hud-line) var(--v),color-mix(in srgb,var(--hud-line) 25%,transparent) 0);
+  mask:repeating-linear-gradient(90deg,#000 0 2px,#0000 0 5px)}
+
+.hud-sci-fi-fui__warn{grid-area:foot;place-self:end center;display:flex;align-items:center;gap:14px;padding:8px 12px;color:var(--hud-warn);
+  border-block:1px solid;background:color-mix(in srgb,var(--hud-warn) 10%,transparent)}
+.hud-sci-fi-fui__warn b{display:block;font-size:14px}
+.hud-sci-fi-fui__warn::before{content:"";width:26px;height:23px;background:currentColor;animation:hud-sci-fi-fui-pulse 1.6s ease-in-out infinite alternate;
+  clip-path:polygon(evenodd,50% 0,100% 100%,0 100%,50% 0,50% 18%,14% 91%,86% 91%,50% 18%)}
+.hud-sci-fi-fui__warn::after{content:"";width:44px;align-self:stretch;background:repeating-linear-gradient(-55deg,currentColor 0 2px,#0000 0 7px)}
+
+@keyframes hud-sci-fi-fui-spin{to{transform:rotate(360deg)}}
+@keyframes hud-sci-fi-fui-lock{to{transform:scale(1.1)}}
+@keyframes hud-sci-fi-fui-pulse{to{opacity:.45}}
+@media (max-width:900px){
+  .hud-sci-fi-fui{--hud-step:8px;--hud-size:min(100vw - 110px,380px);--hud-corner:36px;gap:12px;padding:48px 20px 24px;
+    grid-template:"head head" auto "aim aim" auto "main data" auto "foot foot" 1fr/1fr 1fr}
+  .hud-sci-fi-fui::before{inset:8px}
+  .hud-sci-fi-fui__scale:not(.hud-sci-fi-fui__scale--x){grid-area:aim}
+  .hud-sci-fi-fui__reticle{margin-left:70px}
+  .hud-sci-fi-fui__readout{align-self:start;padding:0;margin:0}
+  .hud-sci-fi-fui__data{align-self:start;gap:10px}
+  .hud-sci-fi-fui__data dd{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.hud-sci-fi-fui *,.hud-sci-fi-fui *::before{animation:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#01060a}
+.trench{--x:50%;--y:50%;--size:min(34vw,56svh);position:relative;overflow:hidden;
+  background:radial-gradient(56% 58% at var(--x) var(--y),#0b3f4e 0,#052029 38%,#020d14 70%,#01060a)}
+.trench .hud-sci-fi-fui{--hud-ground:transparent;--hud-size:var(--size);--hud-step:12px;min-height:100svh;grid-template-rows:60px 1fr 60px}
+.snow{position:absolute;inset:-280px 0 0;opacity:.5;animation:sink 26s linear infinite;
+  background:radial-gradient(circle at 20% 30%,#bff 1px,#0000 1.8px),radial-gradient(circle at 70% 12%,#8cd 1px,#0000 1.6px),radial-gradient(circle at 46% 74%,#7bc 1.4px,#0000 2.4px),radial-gradient(circle at 88% 62%,#bff .8px,#0000 1.5px);background-size:280px 280px}
+.vent{position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;translate:-50% -50%;overflow:visible;fill:none;stroke:#5fe6ff;stroke-width:.45}
+.plume{stroke-width:1.1;stroke-dasharray:2 5 5 4;animation:rise 5s linear infinite}
+.plume path:nth-child(even){stroke-dasharray:1 7}
+.note{position:absolute;margin:0;color:#5fe6ffcc;font:12px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.note b{display:block;font-weight:400;color:#cff7ff}
+.tl{left:40px;top:36px}.tr{right:40px;top:36px;text-align:right}
+.bl{left:40px;bottom:38px}.br{right:40px;bottom:38px;text-align:right}
+.bl svg{display:block;width:220px;height:36px;fill:#5fe6ff1f;stroke:#5fe6ff}
+@keyframes sink{to{transform:translateY(280px)}}
+@keyframes rise{to{stroke-dashoffset:-48}}
+@media (max-width:900px){
+  .trench{--x:calc(50% + 35px);--y:294px;--size:min(100vw - 110px,380px)}
+  .trench .hud-sci-fi-fui{--hud-step:8px;grid-template-rows:44px 380px auto 1fr}
+  .bl,.br,.note i{display:none}
+  .tl{left:22px;top:18px}.tr{right:22px;top:18px}
+}
+@media (prefers-reduced-motion:reduce){.snow,.plume{animation:none}}
+</style>
+</head>
+<body>
+<main class="trench">
+  <div class="snow"></div>
+  <svg class="vent" viewBox="-110 -110 220 220" aria-hidden="true">
+    <defs>
+      <path id="wall" vector-effect="non-scaling-stroke" d="M-470-330-400-150-330-60-290 60-190 130-90 175 0 165 100 180 200 120 280 70 340-70 390-160 480-330"/>
+      <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#11607a"/><stop offset=".5" stop-color="#052430"/><stop offset="1" stop-color="#03141c"/></linearGradient>
+      <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-160" x2="0" y2="-20"><stop stop-color="#5fe6ff" stop-opacity="0"/><stop offset="1" stop-color="#d8faff"/></linearGradient>
+      <g id="stack">
+        <path fill="url(#rock)" d="M-9-28-14-13-15 6-20 26-29 48-39 70-62 94-54 101-31 107 0 110 31 106 54 101 62 93 41 69 25 47 20 25 11 5 16-12 13-28z"/>
+        <path d="M-9-28-7-26-3-25 2-24 8-25 12-27 13-28 8-31-3-31zM-14-13-12-10-6-8 1-8 9-9 14-11 16-12M-15 6-13 8-8 10-2 9 5 10 9 7 11 5M-20 26-17 29-10 30 0 32 10 30 17 28 20 25M-29 48-25 52-16 54-2 56 12 53 22 51 25 47M-39 70-34 75-19 79 1 80 21 78 36 74 41 69"/>
+        <path opacity=".7" d="M-9-28-14-13-7-26-12-10-3-25-6-8 2-24 1-8 8-25 9-9 12-27 14-11 13-28 16-12M-14-13-15 6-12-10-13 8-6-8-8 10 1-8-2 9 9-9 5 10 14-11 9 7 16-12 11 5M-15 6-20 26-13 8-17 29-8 10-10 30-2 9 0 32 5 10 10 30 9 7 17 28 11 5 20 25M-20 26-29 48-17 29-25 52-10 30-16 54 0 32-2 56 10 30 12 53 17 28 22 51 20 25 25 47M-29 48-39 70-25 52-34 75-16 54-19 79-2 56 1 80 12 53 21 78 22 51 36 74 25 47 41 69M-39 70-62 94-34 75-54 101-19 79-31 107 1 80 0 110 21 78 31 106 36 74 54 101 41 69 62 93"/>
+      </g>
+    </defs>
+    <g transform="translate(0 10)" stroke-width="1" stroke-opacity=".24">
+      <use href="#wall" transform="scale(.22)"/><use href="#wall" transform="scale(.32)"/><use href="#wall" transform="scale(.46)"/><use href="#wall" transform="scale(.66)"/><use href="#wall" transform="scale(.95)"/><use href="#wall" transform="scale(1.4)"/><use href="#wall" transform="scale(2.1)"/>
+      <path vector-effect="non-scaling-stroke" d="M-103-73-987-693M-88-33-840-315M-73-13-693-126M-64 13-609 126M-42 29-399 273M-20 38-189 367M0 36 0 346M22 40 210 378M44 26 420 252M62 15 588 147M75-15 714-147M86-35 819-336M106-73 1008-693"/>
+    </g>
+    <use href="#stack" transform="translate(74 62) scale(.5)" opacity=".7"/>
+    <use href="#stack" transform="translate(-68 76) scale(-.36 .36)" opacity=".6"/>
+    <g transform="translate(0 14)">
+      <use href="#stack"/>
+      <g class="plume" stroke="url(#fade)">
+        <path d="M2-28C-6-60 14-80 2-112S-14-150 0-176"/><path d="M-3-28C-14-58 2-84-12-116S-34-150-22-176"/><path d="M7-28C4-60 26-78 16-112S10-150 26-176"/><path d="M-6-29C-20-50-10-80-26-104S-48-140-44-170"/><path d="M10-29C16-56 34-72 32-104S36-146 50-170"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- use:start -->
+  <section class="hud-sci-fi-fui" aria-label="Dive overlay">
+    <ol class="hud-sci-fi-fui__scale hud-sci-fi-fui__scale--x" style="--at:17.5" aria-hidden="true"><li>180<li>190<li>200<li>210<li>220<li>230<li>240</ol>
+    <ol class="hud-sci-fi-fui__scale" style="--at:23.5" aria-hidden="true"><li>3,770<li>3,780<li>3,790<li>3,800<li>3,810<li>3,820<li>3,830<li>3,840<li>3,850</ol>
+    <p class="hud-sci-fi-fui__readout">Depth <b>3,812<small>M</small></b> Descent 0.4 M/s</p>
+    <svg class="hud-sci-fi-fui__reticle" viewBox="-110 -110 220 220" aria-hidden="true">
+      <circle r="100" pathLength="360" stroke-width="4" stroke-dasharray=".6 2.4" stroke-dashoffset=".3" opacity=".7"/>
+      <circle r="99" pathLength="360" stroke-width="9" stroke-dasharray=".9 29.1" stroke-dashoffset=".45"/>
+      <circle r="92"/>
+      <g class="hud-sci-fi-fui__spin">
+        <circle r="85" pathLength="360" stroke-width="3.2" stroke-dasharray="56 64"/>
+        <circle r="79" pathLength="360" stroke-dasharray="100 20"/>
+      </g>
+      <circle r="60" pathLength="360" stroke-dasharray="1.5 2.5"/>
+      <path d="M-110 0H-52M52 0H110M0-110V-52M0 52V110M-5 0H5M0-5V5"/>
+      <path class="hud-sci-fi-fui__lock" stroke-width="1.7" d="M-38-24V-38H-24M24-38H38V-24M38 24V38H24M-24 38H-38V24"/>
+    </svg>
+    <dl class="hud-sci-fi-fui__data">
+      <div style="--v:88%"><dt>Vent temp</dt><dd>364<small>°C</small></dd></div>
+      <div style="--v:42%"><dt>Range</dt><dd>41.6<small>M</small></dd></div>
+      <div style="--v:64%"><dt>Pressure</dt><dd>387<small>bar</small></dd></div>
+    </dl>
+    <p class="hud-sci-fi-fui__warn"><span><b>Thermal plume</b> Hold at 40 M</span></p>
+  </section>
+  <!-- use:end -->
+
+  <p class="note tl"><b>Calder-9</b><i>Dive 117</i></p>
+  <p class="note tr"><b>T+ 04:17:32</b><i>Lamps 2 of 4</i></p>
+  <p class="note bl">Floor echo<svg viewBox="0 0 220 36" aria-hidden="true"><path d="M0 35V20L14 22 26 14 40 18 54 9 66 16 80 24 94 21 106 27 116 6 124 3 132 25 146 28 160 19 174 23 188 12 202 15 220 8V35z"/></svg></p>
+  <p class="note br">Target V-06<b>14°06.2′ S</b><b>098°41.7′ W</b></p>
+</main>
+</body>
+</html>

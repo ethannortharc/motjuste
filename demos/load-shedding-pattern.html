@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm day at Kittiwake Ferries</title>
+<style id="scene">
+:root{--ink:#10323a;--sea:#a9cfcb;--track:#7fb3b1;--foam:#eef6f1;--sun:#ffc52e;--no:#d63a22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+main{overflow:hidden;min-height:100vh}
+.s{display:block;width:100%;height:100vh;min-height:520px;overflow:visible;font-family:"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif;fill:var(--ink)}
+.m{display:none}
+.defs{position:absolute;width:0;height:0}
+text{font-size:22px}
+b,.b{font-weight:700}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.foam{fill:var(--foam)}
+.red{fill:#9c1f0e}
+.track,.band,.wall,.open,.arrow{fill:none}
+.track{stroke:var(--track);stroke-width:48}
+.band{stroke:var(--no);stroke-width:48}
+.wall{stroke:var(--ink);stroke-width:80;stroke-dasharray:40 4}
+.open{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.arrow{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pay,.find,.tips{stroke:var(--ink);stroke-width:2.5}
+.pay{fill:var(--sun)}
+.find{fill:#fff}
+.tips{fill:#ffc2b4}
+.free{fill:none;stroke:#6f9a9b;stroke-width:2}
+
+/* moving tickets: --i is the place in the queue, --g the gap in time */
+.run use{--i:.5;animation:run var(--d) linear infinite;animation-delay:calc(var(--i)*var(--g))}
+.run use:nth-child(2){--i:1.5}
+.run use:nth-child(3){--i:2.5}
+.run use:nth-child(4){--i:3.5}
+.run use:nth-child(5){--i:4.5}
+.run use:nth-child(6){--i:5.5}
+.run g:nth-child(2){--i:1.5}
+.run g:nth-child(3){--i:2.5}
+.run g:nth-child(4){--i:3.5}
+.run g:nth-child(5){--i:4.5}
+.run g:nth-child(6){--i:5.5}
+.run g:nth-child(7){--i:6.5}
+.run g:nth-child(8){--i:7.5}
+.run g:nth-child(9){--i:8.5}
+.run g:nth-child(10){--i:9.5}
+.run g:nth-child(11){--i:10.5}
+.run g:nth-child(12){--i:11.5}
+.run g{transform-origin:0 0;animation:turn var(--d) linear infinite;animation-delay:calc(var(--i,.5)*var(--g))}
+.run g use{animation:none}
+.w .run{--a:-140px;--b:1420px;--d:9.6s}
+.w .pay{--g:-2.4s}
+.w .find{--g:-1.6s}
+.w .tips{--g:-.8s}
+.m .run{--a:264px;--b:1400px;--d:7.2s}
+.m .pay{--g:-2.4s}
+.m .find{--g:-1.44s}
+.m .tips{--d:4.8s;--g:-.8s}
+.m .run g{animation-name:turn2}
+@keyframes run{
+0%{transform:translateX(var(--a));opacity:0}
+3%{opacity:1}
+100%{transform:translateX(var(--b))}
+}
+@keyframes turn{
+0%{transform:translateX(-640px) rotate(0deg)}
+42.5%{transform:translateX(0px) rotate(0deg)}
+50%{fill:#ffc2b4;stroke:#10323a}
+52%{fill:#d63a22;stroke:#fff}
+57.5%{transform:translateX(0px) rotate(180deg)}
+100%{transform:translateX(-640px) rotate(180deg);fill:#d63a22;stroke:#fff}
+}
+@keyframes turn2{
+0%{transform:translateX(-284px) rotate(0deg);opacity:0}
+5%{opacity:1}
+35.8%{transform:translateX(0px) rotate(0deg)}
+50%{fill:#ffc2b4;stroke:#10323a}
+52%{fill:#d63a22;stroke:#fff}
+64.2%{transform:translateX(0px) rotate(180deg)}
+95%{opacity:1}
+100%{transform:translateX(-284px) rotate(180deg);fill:#d63a22;stroke:#fff;opacity:0}
+}
+@media (max-width:800px){
+.w{display:none}
+.m{display:block}
+.m text{font-size:14px}
+.m .track{stroke-width:26}
+.m .band{stroke-width:42}
+.m .wall{stroke-width:40;stroke-dasharray:26 3}
+.m .open{stroke-width:1.5;stroke-dasharray:4 3}
+.m .arrow{stroke-width:2}
+}
+@media (prefers-reduced-motion:reduce){
+.run use,.run g{animation-play-state:paused}
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="t"><path d="M-26-17H26V-6a6 6 0 0 0 0 12V17H-26V6a6 6 0 0 0 0-12z"/><path d="M11-11V12" stroke-dasharray="4 4"/></g>
+<g id="k"><use href="#t" transform="scale(1.35)"/></g>
+<g id="board">
+<rect width="296" height="270" rx="6" fill="#10323a"/>
+<g class="pay"><use href="#k" x="52" y="36"/><use href="#k" x="148" y="102"/><use href="#k" x="148" y="168"/></g>
+<g class="find"><use href="#k" x="148" y="36"/><use href="#k" x="244" y="36"/><use href="#k" x="52" y="102"/><use href="#k" x="244" y="102"/><use href="#k" x="52" y="168"/></g>
+<g class="free"><use href="#k" x="244" y="168"/><use href="#k" x="52" y="234"/><use href="#k" x="148" y="234"/><use href="#k" x="244" y="234"/></g>
+</g>
+</defs>
+</svg>
+
+<svg class="s w" viewBox="0 0 1280 800" role="img" aria-label="A ferry booking service with 8 of 12 workers busy. Payments and sailing searches pass through the open part of its wall and are answered in 80 ms. Hotel tips hit the filled part and are turned back with a 503 in 1 ms.">
+<text x="56" y="50">Storm day at Kittiwake Ferries</text>
+<text x="56" y="108" class="b" style="font-size:50px">400 requests a second, room for 150</text>
+
+<rect class="foam" x="600" y="180" width="496" height="568"/>
+<path class="track" d="M-900 220H2200M-900 352H2200"/>
+<path class="band" transform="translate(500 556)" d="M-1400-72H0A72 72 0 0 1 0 72H-1400"/>
+<path class="wall" d="M640 376V728"/>
+<path class="open" d="M601 201h78v38h-78zM601 245h78v38h-78zM601 289h78v38h-78zM601 333h78v38h-78z"/>
+<text class="foam mid b" x="640 640 640 640 640 640 640 640" y="405 449 493 537 581 625 669 713">87654321</text>
+
+<g class="run pay" transform="translate(0 220)"><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/></g>
+<g class="run find" transform="translate(0 352)"><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/></g>
+<g class="run tips" transform="translate(500 556)"><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g></g>
+
+<use href="#board" x="770" y="184"/>
+<path class="arrow" d="M766 396H690m9-8-9 8 9 8"/>
+<text class="mid" x="728" y="428">count</text>
+
+<text x="56" y="186"><tspan class="b" style="font-size:28px">Pay</tspan><tspan dx="12">40/s</tspan></text>
+<text x="56" y="318"><tspan class="b" style="font-size:28px">Find a sailing</tspan><tspan dx="12">60/s</tspan></text>
+<text x="56" y="450"><tspan class="b" style="font-size:28px">Hotel tips</tspan><tspan dx="12">300/s</tspan></text>
+<text class="end" x="586" y="186">let in below 12</text>
+<text class="end" x="586" y="318">let in below 9</text>
+<text class="end" x="586" y="450">let in below 6</text>
+
+<text class="red b" x="56" y="579" style="font-size:66px">503 in 1 ms</text>
+<text x="56" y="694" style="font-size:26px">The page opens without hotel tips.</text>
+
+<text x="770" y="166">Booking service</text>
+<text class="b" x="768" y="554" style="font-size:88px">8 of 12</text>
+<text x="770" y="626" style="font-size:34px">workers busy</text>
+
+<text class="b" x="1120" y="436" style="font-size:66px">200</text>
+<text class="b" x="1120" y="492" style="font-size:32px">in 80 ms</text>
+<text x="1120" y="530">as on a</text>
+<text x="1120" y="559">calm day</text>
+</svg>
+
+<svg class="s m" viewBox="0 0 390 800" role="img" aria-label="A ferry booking service with 8 of 12 workers busy. Payments and sailing searches drop through the open cells and are answered in 80 ms. Hotel tips hit a filled cell and are turned back with a 503 in 1 ms.">
+<text x="20" y="24">Storm day at Kittiwake Ferries</text>
+<text x="20" y="55" class="b" style="font-size:27px">400 requests a second,</text>
+<text x="20" y="90" class="b" style="font-size:27px">room for 150</text>
+
+<g class="mid">
+<text x="82" y="136">page opens</text><text x="82" y="154">without tips</text>
+<text class="b" x="179" y="118">Hotel tips</text><text x="179" y="136">300/s</text><text x="179" y="154">below 6</text>
+<text class="b" x="266" y="118">Sailings</text><text x="266" y="136">60/s</text><text x="266" y="154">below 9</text>
+<text class="b" x="353" y="118">Pay</text><text x="353" y="136">40/s</text><text x="353" y="154">below 12</text>
+</g>
+
+<rect class="foam" x="12" y="400" width="366" height="284"/>
+<path class="track" d="M266 164V1400M353 164V1400"/>
+<path class="band" transform="translate(134.4 340) rotate(90) scale(.62)" d="M-284-72H0A72 72 0 0 1 0 72H-284"/>
+<path class="wall" d="M21 420H253"/>
+<path class="open" d="M254 401h24v38h-24zM283 401h24v38h-24zM312 401h24v38h-24zM341 401h24v38h-24z"/>
+<text class="foam mid b" x="34 63 92 121 150 179 208 237" y="425">12345678</text>
+
+<g class="run pay" transform="translate(353 0) rotate(90) scale(.62)"><use href="#t"/><use href="#t"/><use href="#t"/></g>
+<g class="run find" transform="translate(266 0) rotate(90) scale(.62)"><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/><use href="#t"/></g>
+<g class="run tips" transform="translate(134.4 340) rotate(90) scale(.62)"><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g><g><use href="#t" y="-72"/></g></g>
+
+<g class="mid red b"><text x="134.4" y="264" style="font-size:33px">503</text><text x="134.4" y="293" style="font-size:16px">in 1 ms</text></g>
+
+<use href="#board" transform="translate(190 482) scale(.61)"/>
+<path class="arrow" d="M208 478V447m-5 6 5-6 5 6"/>
+<text class="end" x="198" y="468">count</text>
+<text x="24" y="468">Booking service</text>
+<text class="b" x="23" y="554" style="font-size:42px">8 of 12</text>
+<text x="24" y="590" style="font-size:19px">workers busy</text>
+
+<text class="b" x="23" y="736" style="font-size:40px">200<tspan dx="7" style="font-size:20px">in 80 ms</tspan></text>
+<text x="24" y="767">as on a calm day</text>
+</svg>
+</main>
+</body>
+</html>

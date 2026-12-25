@@ -1,0 +1,7 @@
+---
+import Group from "../../components/Group.astro";
+import { GROUPS } from "../../lib/groups";
+import { LANGS } from "../../lib/i18n";
+export const getStaticPaths = () => LANGS.flatMap((lang) => GROUPS.map((group) => ({ params: { lang: lang === "zh" ? "zh" : undefined, group: group.id }, props: { lang, group } })));
+---
+<Group {...Astro.props} />

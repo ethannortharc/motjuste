@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five phases of a bread class</title>
+<style id="scene">
+:root{--ink:#17303b;--bg:#dbe6e8;--crust:#d18a35;--burnt:#6e3516;--crumb:#fbe6b8;--red:#b3203a;--steel:#aebfc4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide{display:block;width:100%;height:100vh;min-height:620px}
+.tall{display:none;width:100%;max-width:560px;height:auto;margin:0 auto}
+text{fill:var(--ink);font-size:18px}
+.h{font-size:38px;font-weight:700}
+.h tspan{fill:#9a5414}
+.t{font-size:26px}
+.b{font-weight:700}
+.n{fill:var(--red);font-weight:700;font-style:italic;font-size:19px}
+.k{font-size:17px}
+.w{fill:#fff}
+.w tspan{fill:#f0b45c}
+.r{font-size:30px;font-weight:700}
+.tall text{font-size:13px}
+.tall .t{font-size:17px}
+.tall .h{font-size:19px}
+.tall .w.h{font-size:22px}
+.tall .r{font-size:19px}
+.go path{fill:none;stroke:var(--ink);stroke-width:4;marker-end:url(#a)}
+.go .d{stroke:var(--crust);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 52;marker-end:none;animation:go 3.6s linear infinite}
+.back path{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:10 7;marker-end:url(#z);animation:back 1.7s linear infinite}
+.tall .go path{stroke-width:2.5}
+.tall .go .d{stroke-width:8;stroke-dasharray:0 34;animation-name:gos}
+.tall .back path{stroke-width:2.5;stroke-dasharray:7 5;animation-name:backs}
+@keyframes go{to{stroke-dashoffset:-52}}
+@keyframes gos{to{stroke-dashoffset:-34}}
+@keyframes back{to{stroke-dashoffset:-17}}
+@keyframes backs{to{stroke-dashoffset:-12}}
+@media (max-width:999px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.go .d,.back path{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#17303b"/></marker>
+<marker id="z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b3203a"/></marker>
+<pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="#fff" stroke-opacity=".2"/></pattern>
+
+<g id="g"><ellipse rx="28" ry="22" fill="#d18a35"/><path d="M-15 7Q-2-11 16-8" fill="none" stroke="#fbe6b8" stroke-width="6" stroke-linecap="round"/></g>
+<g id="x"><path d="M-28 2C-28-16-9-23 3-21L9-31 16-20C33-14 27 2 31 9L24 11C16 24-28 25-28 2Z" fill="#6e3516"/><path d="M-19 5L-9-8-3 1 5-16 10-4 21-13 16 5 6 9-3 15-9 7Z" fill="#fbe6b8"/></g>
+<rect id="pan" width="345" height="150" rx="10" fill="#aebfc4" stroke="#7f959c" stroke-width="4"/>
+
+<g id="before"><use href="#pan"/>
+<use href="#g" x="40" y="40"/><use href="#x" x="106" y="42"/><use href="#g" x="172" y="40"/><use href="#g" x="238" y="40"/><use href="#x" x="304" y="42"/>
+<use href="#x" x="40" y="110"/><use href="#g" x="106" y="110"/><use href="#g" x="172" y="110"/><use href="#x" x="238" y="110"/><use href="#g" x="304" y="110"/></g>
+
+<g id="after"><use href="#pan"/>
+<use href="#g" x="40" y="40"/><use href="#g" x="106" y="40"/><use href="#g" x="172" y="40"/><use href="#g" x="238" y="40"/><use href="#g" x="304" y="40"/>
+<use href="#g" x="40" y="110"/><use href="#g" x="106" y="110"/><use href="#g" x="172" y="110"/><use href="#x" x="238" y="110"/><use href="#g" x="304" y="110"/></g>
+
+<g id="plan"><rect width="345" height="150" fill="#24608f"/><rect width="345" height="150" fill="url(#grid)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M118 32C60 34 26 70 32 122Q132 136 234 122C240 70 204 34 146 32L132 74Z"/><path d="M156 32H272M142 74H272" stroke-width="2" stroke-dasharray="6 5"/><path d="M262 36V70M256 43L262 35 268 43M256 63L262 71 268 63" stroke-width="3"/></g></g>
+
+<g id="kit"><g transform="rotate(-5 55 75)"><rect x="8" y="6" width="98" height="138" fill="#fff" stroke="#8fa5ac" stroke-width="2"/><use href="#g" x="57" y="42"/><path d="M22 82H92M22 98H92M22 114H70" stroke="#17303b" stroke-width="5"/></g>
+<rect x="122" y="22" width="138" height="92" rx="6" fill="#17303b"/><path d="M191 114V136M160 138H222" stroke="#17303b" stroke-width="7"/><use href="#g" transform="translate(191 68) scale(1.7)"/><path d="M180 48L212 68 180 88Z" fill="#fff"/>
+<ellipse cx="308" cy="112" rx="36" ry="27" fill="#fff3d6" stroke="#c9ad74" stroke-width="3"/><path d="M288 118Q302 98 322 98" fill="none" stroke="#b08d4c" stroke-width="5" stroke-linecap="round"/><path d="M322 94L334 30" stroke="#9a5414" stroke-width="8" stroke-linecap="round"/><path d="M313 91L320 60 332 63 325 95Z" fill="#6f868e"/></g>
+
+<g id="p"><path d="M-19 48Q-19 24 0 24T19 48V72H-19Z" fill="#fff"/><path d="M-10 40H10V72H-10Z" fill="#24608f"/><circle cy="9" r="12.500" fill="currentColor"/><path d="M-12 3H12V-6Q21-20 7-21 0-28-7-21-21-20-12-6Z" fill="#fff"/></g>
+<g id="class"><rect width="345" height="150" rx="4" fill="#4f7f8b"/>
+<g color="#e9b58d"><use href="#p" x="25" y="40"/><use href="#p" x="67" y="40" color="#8a5230"/><use href="#p" x="109" y="40"/><use href="#p" x="151" y="40" color="#c98a5b"/><use href="#p" x="193" y="40" color="#6b3f26"/><use href="#p" x="235" y="40"/><use href="#p" x="277" y="40" color="#c98a5b"/><use href="#p" x="319" y="40" color="#8a5230"/></g>
+<path d="M0 104H345V150H0Z" fill="#f0d9ab"/>
+<g transform="scale(.6)"><use href="#g" x="42" y="211"/><use href="#g" x="112" y="211"/><use href="#g" x="182" y="211"/><use href="#g" x="252" y="211"/><use href="#g" x="322" y="211"/><use href="#g" x="392" y="211"/><use href="#g" x="462" y="211"/><use href="#g" x="532" y="211"/></g></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A bread class moves through five numbered phases. Evaluation sits in the centre and sends a fix back to each of the other four.">
+<text class="t" x="40" y="56">Teaching new bakers to cut dough before it bakes</text>
+<g class="go"><path d="M752 50H790"/></g><text class="k" x="800" y="56">next phase</text>
+<g class="back"><path d="M922 50H966"/></g><text class="k" x="976" y="56">fix sent back after each phase</text>
+
+<g class="go">
+<path d="M264 124H878"/><path class="d" d="M264 124H862"/>
+<path d="M1218 318V536"/><path class="d" d="M1218 318V518"/>
+<path d="M880 736H402"/><path class="d" d="M880 736H420"/>
+<path d="M396 540Q436 526 464 486"/>
+</g>
+<g class="back"><path d="M511 298L396 234"/><path d="M769 298L884 234"/><path d="M769 556L884 622"/><path d="M511 556L396 622"/></g>
+
+<text class="n" x="400" y="204">Ask the night shift too</text>
+<text class="n" x="880" y="204" text-anchor="end">Also test rye loaves</text>
+<text class="n" x="880" y="664" text-anchor="end">Film is too dark</text>
+<text class="n" x="400" y="664">Groups of 4, not 8</text>
+
+<g transform="translate(40 105)"><text class="h" y="31"><tspan>1</tspan> Analysis</text><use href="#before" y="48"/><text class="b" y="226">4 in 10 loaves burst</text><text y="250">New bakers cut too shallow</text></g>
+<g transform="translate(895 105)"><text class="h" y="31"><tspan>2</tspan> Design</text><use href="#plan" y="48"/><text class="w b" x="276" y="107">1 cm</text><text class="b" y="226">Goal: cut 1 cm deep</text><text y="250">Test: bake ten loaves</text></g>
+<g transform="translate(895 500)"><text class="h" y="31"><tspan>3</tspan> Development</text><use href="#kit" y="48"/><text class="b" y="226">Card, film and practice dough</text><text y="250">Made to plan, tried on two bakers</text></g>
+<g transform="translate(40 500)"><text class="h" y="31"><tspan>4</tspan> Implementation</text><use href="#class" y="48"/><text class="b" y="226">The class runs, Tuesday 5 am</text><text y="250">Eight bakers at one bench</text></g>
+
+<circle cx="640" cy="427" r="175" fill="#17303b"/>
+<g text-anchor="middle"><text class="h w" x="640" y="352"><tspan>5</tspan> Evaluation</text><text class="w r" x="640" y="528">1 in 10 burst</text><text class="w" x="640" y="555">was 4 in 10</text></g>
+<use href="#after" transform="translate(505.500 373) scale(.78)"/>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A bread class moves through five numbered phases. Evaluation sits in the centre and sends a fix back to each of the other four.">
+<text class="t" x="16" y="27">Teaching new bakers to cut</text><text class="t" x="16" y="47">dough before it bakes</text>
+
+<g class="go">
+<path d="M138 78H207"/><path class="d" d="M138 78H196"/>
+<path d="M354 208V590"/><path class="d" d="M354 208V578"/>
+<path d="M210 657H180"/>
+<path d="M36 590Q36 500 78 446"/><path class="d" d="M36 590Q36 506 70 456"/>
+</g>
+<g class="back"><path d="M98 324Q34 290 30 212"/><path d="M268 298Q232 270 228 212"/><path d="M268 502Q232 530 228 590"/><path d="M122 502Q158 530 162 590"/></g>
+
+<text class="n" x="50" y="234">Ask the night</text><text class="n" x="50" y="250">shift too</text>
+<text class="n" x="250" y="234">Also test</text><text class="n" x="250" y="250">rye loaves</text>
+<text class="n" x="252" y="555">Film is</text><text class="n" x="252" y="571">too dark</text>
+<g text-anchor="end"><text class="n" x="142" y="555">Groups of 4,</text><text class="n" x="142" y="571">not 8</text></g>
+
+<g transform="translate(16 62)"><text class="h" y="22"><tspan>1</tspan> Analysis</text><use href="#before" transform="translate(0 32) scale(.464)"/><text class="b" y="120">4 in 10 loaves burst</text><text y="137">New bakers cut too shallow</text></g>
+<g transform="translate(214 62)"><text class="h" y="22"><tspan>2</tspan> Design</text><use href="#plan" transform="translate(0 32) scale(.464)"/><text class="w b" x="128" y="61">1 cm</text><text class="b" y="120">Goal: cut 1 cm deep</text><text y="137">Test: bake ten loaves</text></g>
+<g transform="translate(214 590)"><text class="h" y="22"><tspan>3</tspan> Development</text><use href="#kit" transform="translate(0 32) scale(.464)"/><text class="b" y="120">Card, film, dough</text><text y="137">Tried on two bakers</text></g>
+<g transform="translate(16 590)"><text class="h" y="22"><tspan>4</tspan> Implementation</text><use href="#class" transform="translate(0 32) scale(.464)"/><text class="b" y="120">Class, Tuesday 5 am</text><text y="137">Eight bakers, one bench</text></g>
+
+<circle cx="195" cy="400" r="118" fill="#17303b"/>
+<g text-anchor="middle"><text class="h w" x="195" y="343"><tspan>5</tspan> Evaluation</text><text class="w r" x="195" y="465">1 in 10 burst</text><text class="w" x="195" y="485">was 4 in 10</text></g>
+<use href="#after" transform="translate(102 357) scale(.54)"/>
+
+<g class="go"><path d="M16 766H40"/></g><text x="47" y="770">next phase</text>
+<g class="back"><path d="M132 766H158"/></g><text x="165" y="770">fix sent back after each phase</text>
+</svg>
+</body>
+</html>

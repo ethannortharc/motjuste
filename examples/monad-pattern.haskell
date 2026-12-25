@@ -1,0 +1,28 @@
+import qualified Data.Map as Map
+
+type Result = Either String
+
+find :: Ord k => String -> [(k, v)] -> k -> Result v
+find problem rows key =
+  maybe (Left problem) Right (Map.lookup key (Map.fromList rows))
+
+findOwner :: Int -> Result String
+findOwner = find "no owner" [(4471, "Ines"), (9038, "Otto")]
+
+findCabin :: String -> Result String
+findCabin = find "no cabin" [("Ines", "B12")]
+
+findKey :: String -> Result String
+findKey = find "no key" [("B12", "Key 7")]
+
+keyFor :: Int -> Result String
+keyFor tag =
+  pure tag          -- wrap the plain value
+    >>= findOwner   -- open the box, call the step, get a new box back
+    >>= findCabin   -- a Left from here on skips every later step
+    >>= findKey
+
+main :: IO ()
+main = do
+  print (keyFor 4471)  -- Right "Key 7"
+  print (keyFor 9038)  -- Left "no cabin": findKey was never called

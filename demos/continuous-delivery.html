@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry ticket app, one Tuesday</title>
+<style id="scene">
+:root{--sea:#cfe3e6;--ink:#0e3440;--sun:#ffcb2e;--red:#b82c1a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea)}
+body{color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.d,.m{width:100%;height:100vh;height:100dvh}
+.d{display:block;min-height:600px}
+.m{display:none;min-height:700px}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.w{fill:#fff}
+.r{fill:var(--red)}
+.i{fill:var(--ink)}
+.y{fill:var(--sun)}
+.l{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.back{fill:none;stroke:var(--red);stroke-dasharray:9 9}
+.flow{fill:none;stroke:#8fd0da;stroke-width:4;stroke-dasharray:6 24}
+.roll{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:9 9}
+.perf{stroke:var(--ink);stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.old{fill:#ffe9ab}
+.p{fill:var(--sun)}
+.d .bike{transform:translate(808px,340px)}
+.d .paw{transform:translate(500px,340px)}
+.m .bike{transform:translate(85px,437px)}
+.m .paw{transform:translate(85px,236px)}
+.moon,.np,.scan{opacity:0}
+@media (max-width:999px){.d{display:none}.m{display:block}}
+@media (prefers-reduced-motion:no-preference){
+.p{animation:15s linear infinite}
+.d .p{animation-name:go}
+.m .p{animation-name:down}
+.d .moon{animation-name:fail}
+.m .moon{animation-name:failm}
+.moon{animation-delay:-10s!important}
+.paw{animation-delay:-5s!important}
+.flow{animation:dash 2.4s linear infinite}
+.back,.roll{animation:dash2 2.4s linear infinite}
+.nb{animation:nb 15s linear infinite}
+.np{animation:np 15s linear infinite}
+.d .scan{animation:scan 5s linear infinite}
+.m .scan{animation:scanm 5s linear infinite}
+}
+@keyframes go{
+0%{transform:translate(90px,340px);opacity:0;fill:#fff}
+3%{transform:translate(110px,340px);opacity:1}
+15%{fill:#fff}
+16%{transform:translate(320px,340px);fill:#ffcb2e}
+24%,33%{transform:translate(500px,340px)}
+43%,49%{transform:translate(705px,340px)}
+60%{transform:translate(900px,340px);opacity:1}
+61%,100%{transform:translate(900px,340px);opacity:0;fill:#ffcb2e}}
+@keyframes fail{
+0%{transform:translate(90px,340px);opacity:0;fill:#fff}
+3%{transform:translate(110px,340px);opacity:1}
+15%{fill:#fff}
+16%{transform:translate(320px,340px);fill:#ffcb2e}
+24%{transform:translate(500px,340px)}
+30%{fill:#ffcb2e}
+33%{transform:translate(500px,340px);fill:#b82c1a}
+44%{transform:translate(500px,560px);opacity:1}
+45%,100%{transform:translate(500px,560px);opacity:0;fill:#b82c1a}}
+@keyframes down{
+0%{transform:translate(85px,66px);opacity:0;fill:#fff}
+3%{transform:translate(85px,74px);opacity:1}
+15%{fill:#fff}
+16%{transform:translate(85px,160px);fill:#ffcb2e}
+24%,33%{transform:translate(85px,236px)}
+43%,49%{transform:translate(85px,356px)}
+60%{transform:translate(85px,485px);opacity:1}
+61%,100%{transform:translate(85px,485px);opacity:0;fill:#ffcb2e}}
+@keyframes failm{
+0%{transform:translate(85px,66px);opacity:0;fill:#fff}
+3%{transform:translate(85px,74px);opacity:1}
+15%{fill:#fff}
+16%{transform:translate(85px,160px);fill:#ffcb2e}
+24%{transform:translate(85px,236px)}
+30%{fill:#ffcb2e}
+33%{transform:translate(85px,236px);fill:#b82c1a}
+44%{transform:translate(200px,236px);opacity:1}
+45%,100%{transform:translate(200px,236px);opacity:0;fill:#b82c1a}}
+@keyframes dash{to{stroke-dashoffset:-30}}
+@keyframes dash2{to{stroke-dashoffset:-18}}
+@keyframes nb{0%,26.6%{opacity:1}26.7%,60%{opacity:0}60.1%,100%{opacity:1}}
+@keyframes np{0%,26.6%{opacity:0}26.7%,60%{opacity:1}60.1%,100%{opacity:0}}
+@keyframes scan{0%,72%{transform:none;opacity:0}74%{opacity:1}96%{opacity:1}98%,100%{transform:translateX(116px);opacity:0}}
+@keyframes scanm{0%,72%{transform:none;opacity:0}74%{opacity:1}96%{opacity:1}98%,100%{transform:translateY(44px);opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="t" stroke="#0e3440" stroke-width="3" d="M-36-24H36V-6a6 6 0 0 0 0 12V24H-36V6a6 6 0 0 0 0-12z"/>
+<g id="bike" class="l" stroke-width="2.6"><circle cx="-11" cy="5" r="7"/><circle cx="11" cy="5" r="7"/><path d="M-11 5-5-6H7L0 5-5-6-7-10M0 5H-11M11 5 6-11h5"/></g>
+<g id="paw" class="i"><ellipse cy="7" rx="8.5" ry="6.5"/><circle cx="-11" cy="-1" r="3.4"/><circle cx="-4.5" cy="-9" r="3.6"/><circle cx="4.5" cy="-9" r="3.6"/><circle cx="11" cy="-1" r="3.4"/></g>
+<path id="moon" d="M3-13A13 13 0 1 0 13 5 11 11 0 0 1 3-13z"/>
+<path id="f" class="i" d="M-50 60V-70l33-30v30l33-30v30l34-30V60z"/>
+<path id="a" d="M-14-10 4 0-14 10z"/>
+<g id="bad"><use href="#t" class="r"/><use href="#moon" class="w"/></g>
+<g id="stack" class="old"><use href="#t" x="-9" y="-9"/><use href="#t"/><use href="#t" x="9" y="9"/></g>
+</defs></svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="Small changes to a ferry ticket app travel by themselves through merge, build, test and an acceptance copy into a release that is always ready. One change fails its test and goes back. Earlier releases are kept for rolling back.">
+<text x="50" y="66" font-size="32" class="b">Ferry ticket app</text>
+<text x="50" y="120" font-size="20">Automatic, from merge to ready in 9 minutes</text>
+<path class="l" stroke-width="3" d="M50 148v-12H800v12"/>
+
+<g class="l" stroke-width="5"><path d="M50 240C110 240 110 340 170 340M50 340H170M50 440C110 440 110 340 170 340"/></g>
+<g class="i"><circle cx="50" cy="240" r="9"/><circle cx="50" cy="340" r="9"/><circle cx="50" cy="440" r="9"/><circle cx="170" cy="340" r="15"/></g>
+<path class="back" stroke-width="5" d="M500 350V560H90a40 40 0 0 1-40-40V474"/>
+<use href="#a" class="r" transform="translate(50 462)rotate(-90)"/>
+<path class="l" stroke-width="16" d="M170 340H870"/>
+<path class="flow" d="M180 340H870"/>
+<text x="172" y="394" font-size="20" class="b c">Merge</text>
+
+<use href="#bad" transform="translate(500 560)"/>
+<g class="p moon"><use href="#t"/><use href="#moon" class="w" stroke="#0e3440" stroke-width="2"/></g>
+<g class="p paw"><use href="#t"/><use href="#paw"/></g>
+<g class="p bike"><use href="#t"/><use href="#bike"/></g>
+
+<use href="#f" x="320" y="340"/>
+<text x="320" y="350" font-size="22" class="b c w">Build</text>
+
+<path class="l" stroke-width="10" d="M430 290V392M570 290V392"/>
+<path class="scan" stroke="#b82c1a" stroke-width="4" d="M442 306V374"/>
+<path class="w" stroke="#0e3440" stroke-width="4" d="M425 182H575V298H425z"/>
+<text x="442" y="211" font-size="22" class="b">Test</text>
+<g font-size="17"><text x="442" y="237">Fares</text><text x="442" y="260">Seats</text><text x="442" y="283">Payment</text>
+<g class="b e"><text x="560" y="237">✓</text><text x="560" y="260">✓</text><text x="560" y="283">✓</text></g></g>
+
+<rect x="640" y="205" width="130" height="260" rx="18" class="i"/>
+<rect x="649" y="222" width="112" height="226" rx="6" class="w"/>
+<path class="y" d="M649 340h112v80H649z"/>
+<g font-size="18"><text x="660" y="255" class="b">Tickets</text>
+<text x="660" y="292">Adult</text><text x="660" y="326">Child</text><text x="660" y="367">Bike</text><text x="660" y="405">Dog</text>
+<g class="b e"><text x="750" y="292">4</text><text x="750" y="326">2</text><text x="750" y="367">3</text><text x="750" y="405">1</text></g></g>
+<text x="705" y="495" font-size="20" class="b c">Acceptance</text>
+<text x="705" y="517" font-size="16" class="c">copy of the live app</text>
+
+<text x="270" y="546" font-size="18" class="c r">back to its author</text>
+<text x="556" y="558" font-size="22" class="b r">Night fare</text>
+<text x="556" y="582" font-size="17" class="r">payment test failed</text>
+
+<path class="y" d="M850 110H1230V384a16 16 0 0 0 0 32V500H850V416a16 16 0 0 0 0-32z"/>
+<path class="perf" d="M878 400H1204"/>
+<text x="882" y="153" font-size="30">Always</text>
+<text x="877" y="282" font-size="100" class="b">Ready</text>
+<g font-size="22"><g class="nb"><use href="#bike" transform="translate(908 348)scale(1.45)"/><text x="950" y="356">now with bike ticket</text></g>
+<g class="np"><use href="#paw" transform="translate(908 348)scale(1.45)"/><text x="950" y="356">now with dog ticket</text></g></g>
+<rect x="882" y="426" width="316" height="54" rx="27" class="i"/>
+<text x="1040" y="462" font-size="26" class="b c w">Release</text>
+
+<path class="l" stroke-width="5" d="M1145 502V572"/>
+<use href="#a" class="i" transform="translate(1145 584)rotate(90)"/>
+<text x="1122" y="548" font-size="20" class="e">One press, any time</text>
+<path class="i" d="M1060 594h170v124h-170z"/>
+<text x="1145" y="655" font-size="42" class="b c w">Live</text>
+<text x="1145" y="690" font-size="17" class="c w">for passengers</text>
+<use href="#stack" transform="translate(850 655)scale(1.3)"/>
+<path class="roll" d="M922 655H1036"/>
+<use href="#a" class="i" transform="translate(1050 655)"/>
+<text x="982" y="638" font-size="20" class="b c">Roll back</text>
+<text x="850" y="738" font-size="17" class="c">Earlier releases</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="Small changes to a ferry ticket app travel by themselves through merge, build, test and an acceptance copy into a release that is always ready. One change fails its test. Earlier releases are kept for rolling back.">
+<text x="20" y="34" font-size="20" class="b">Ferry ticket app</text>
+<text x="370" y="34" font-size="14" class="e">Automatic, 9 min</text>
+<path class="l" stroke-width="4" d="M45 58C45 80 85 72 85 98M85 58V98M125 58C125 80 85 72 85 98"/>
+<g class="i"><circle cx="45" cy="58" r="6"/><circle cx="85" cy="58" r="6"/><circle cx="125" cy="58" r="6"/></g>
+<path class="back" stroke-width="4" d="M90 236H174"/>
+<path class="l" stroke-width="12" d="M85 98V460"/>
+<path class="flow" d="M85 100V460"/>
+<text x="140" y="98" font-size="16" class="b">Merge</text>
+<use href="#bad" transform="translate(200 236)scale(.75)"/>
+<g class="p moon"><g transform="scale(.75)"><use href="#t"/><use href="#moon" class="w" stroke="#0e3440" stroke-width="2"/></g></g>
+<g class="p paw"><g transform="scale(.75)"><use href="#t"/><use href="#paw"/></g></g>
+<g class="p bike"><g transform="scale(.75)"><use href="#t"/><use href="#bike"/></g></g>
+
+<use href="#f" transform="translate(85 160)scale(.9 .5)"/>
+<text x="85" y="171" font-size="16" class="b c w">Build</text>
+<path class="l" stroke-width="7" d="M45 207H125M45 265H125"/>
+<path class="scan" stroke="#b82c1a" stroke-width="3" d="M50 214H120"/>
+<text x="140" y="200" font-size="16" class="b">Test</text>
+<text x="184" y="200" font-size="14">Fares ✓</text><text x="246" y="200" font-size="14">Seats ✓</text>
+<g font-size="14"><text x="238" y="228" font-size="16" class="b r">Night fare</text><text x="238" y="247" class="r">payment test failed</text><text x="238" y="265" class="r">back to its author</text></g>
+
+<rect x="33" y="288" width="104" height="134" rx="13" class="i"/>
+<rect x="40" y="298" width="90" height="114" rx="4" class="w"/>
+<path class="y" d="M40 355h90v55H40z"/>
+<g font-size="15"><text x="50" y="320">Adult</text><text x="50" y="345">Child</text><text x="50" y="374">Bike</text><text x="50" y="400">Dog</text>
+<g class="b e"><text x="120" y="320">4</text><text x="120" y="345">2</text><text x="120" y="374">3</text><text x="120" y="400">1</text></g></g>
+<text x="156" y="352" font-size="16" class="b">Acceptance</text>
+<text x="156" y="372" font-size="14">copy of the live app</text>
+
+<path class="y" d="M20 450H370V568a11 11 0 0 0 0 22V642H20V590a11 11 0 0 0 0-22z"/>
+<path class="perf" d="M42 579H350"/>
+<text x="40" y="475" font-size="18">Always</text>
+<text x="37" y="552" font-size="62" class="b">Ready</text>
+<g font-size="14" class="c"><g class="nb"><use href="#bike" transform="translate(312 505)scale(1.4)"/><text x="312" y="550">Bike ticket</text></g>
+<g class="np"><use href="#paw" transform="translate(312 505)scale(1.4)"/><text x="312" y="550">Dog ticket</text></g></g>
+<rect x="40" y="593" width="310" height="38" rx="19" class="i"/>
+<text x="195" y="619" font-size="19" class="b c w">Release</text>
+
+<path class="l" stroke-width="4" d="M300 644V678"/>
+<use href="#a" class="i" transform="translate(300 688)rotate(90)"/>
+<text x="282" y="672" font-size="15" class="e">One press, any time</text>
+<path class="i" d="M230 696h140v78H230z"/>
+<text x="300" y="733" font-size="28" class="b c w">Live</text>
+<text x="300" y="758" font-size="14" class="c w">for passengers</text>
+<use href="#stack" transform="translate(76 730)scale(.85)"/>
+<path class="roll" d="M124 734H206"/>
+<use href="#a" class="i" transform="translate(220 734)"/>
+<text x="168" y="720" font-size="15" class="b c">Roll back</text>
+<text x="76" y="782" font-size="14" class="c">Earlier releases</text>
+</svg>
+</body>
+</html>

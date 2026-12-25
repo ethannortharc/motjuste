@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mondo Peaches, Six Ways</title>
+<style id="core">
+.pop-art {
+  --pop-columns: 3;          /* prints per row */
+  --pop-gap: 14px;           /* paper between prints */
+  --pop-line: 6px;           /* weight of the black key line */
+  --pop-shift: -7px, 5px;    /* how far the colour slips off the line */
+  --pop-ink: #14110f;        /* the six inks, black and paper */
+  --pop-paper: #fff8e7;
+  --pop-red: #e6202e;
+  --pop-yellow: #ffd60a;
+  --pop-blue: #1747d1;
+  --pop-cyan: #1fb4ea;
+  --pop-pink: #ff74b4;
+  --pop-green: #12b765;
+  --pop-orange: #ff861f;
+  display: grid;
+  grid-template-columns: repeat(var(--pop-columns), minmax(0, 1fr));
+  gap: var(--pop-gap);
+}
+/* One print. Each scheme only re-inks the same drawing. */
+.pop-art__panel {
+  --ground: var(--pop-yellow); --dots: var(--pop-red);
+  --top: var(--pop-red); --base: var(--pop-paper);
+  --tin: #9bdcf7; --fruit: var(--pop-orange);
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 400 / 370;
+  border: 5px solid var(--pop-ink);
+  background: var(--ground);
+}
+.pop-art__panel:nth-child(6n+2) {
+  --ground: var(--pop-pink); --dots: var(--pop-paper); --top: var(--pop-blue);
+  --base: var(--pop-yellow); --tin: var(--pop-paper); --fruit: var(--pop-red);
+  --pop-shift: 7px, 5px;
+}
+.pop-art__panel:nth-child(6n+3) {
+  --ground: var(--pop-cyan); --dots: var(--pop-blue); --top: var(--pop-yellow);
+  --base: var(--pop-pink); --tin: var(--pop-paper); --fruit: var(--pop-red);
+  --pop-shift: -8px, -4px;
+}
+.pop-art__panel:nth-child(6n+4) {
+  --ground: var(--pop-red); --dots: var(--pop-yellow); --top: var(--pop-green);
+  --base: var(--pop-paper); --tin: var(--pop-pink); --fruit: var(--pop-yellow);
+  --pop-shift: 8px, -4px;
+}
+.pop-art__panel:nth-child(6n) {
+  --ground: var(--pop-green); --dots: var(--pop-pink); --top: var(--pop-orange);
+  --base: #ffb9d8; --tin: var(--pop-yellow); --fruit: var(--pop-blue);
+}
+/* The loud one: allowed to break out of its frame. */
+.pop-art .pop-art__panel--burst {
+  --ground: var(--pop-blue); --dots: var(--pop-orange); --top: var(--pop-red);
+  --base: var(--pop-yellow); --tin: var(--pop-paper); --fruit: var(--pop-orange);
+  --pop-shift: -5px, 4px;
+  overflow: visible;
+  z-index: 1;
+}
+.pop-art__flat { transform: translate(var(--pop-shift)); }
+.pop-art__ink {
+  stroke: var(--pop-ink);
+  stroke-width: var(--pop-line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke;
+}
+.pop-art__type {
+  font-family: Impact, "Avenir Next Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+  font-weight: 900;
+  font-synthesis: none;
+  text-anchor: middle;
+  fill: var(--pop-ink);
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.sheet {
+  box-sizing: border-box;
+  width: 1280px;
+  height: 800px;
+  padding: 18px;
+  overflow: hidden;
+  background: #fff8e7;
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<!-- use:start -->
+<div class="pop-art" role="img" aria-label="Five prints of a tin of Mondo Peaches in clashing colours, and one comic burst reading SLURP!">
+  <svg class="pop-art__panel" viewBox="0 0 400 370">
+    <defs>
+      <!-- dots that swell towards the bottom -->
+      <mask id="pop-art-swell" maskUnits="userSpaceOnUse" x="-60" y="0" width="520" height="370">
+        <g stroke="#fff" stroke-linecap="round" stroke-dasharray=".01 27.99">
+          <path d="M-56 370h520M-42 356h500" stroke-width="18.5"/>
+          <path d="M-56 342h520M-42 328h500" stroke-width="18"/>
+          <path d="M-56 314h520M-42 300h500" stroke-width="17"/>
+          <path d="M-56 286h520M-42 272h500" stroke-width="16"/>
+          <path d="M-56 258h520M-42 244h500" stroke-width="14.5"/>
+          <path d="M-56 230h520M-42 216h500" stroke-width="13"/>
+          <path d="M-56 202h520M-42 188h500" stroke-width="11.5"/>
+          <path d="M-56 174h520M-42 160h500" stroke-width="10"/>
+          <path d="M-56 146h520M-42 132h500" stroke-width="8"/>
+          <path d="M-56 118h520M-42 104h500" stroke-width="6"/>
+          <path d="M-56 90h520M-42 76h500" stroke-width="4"/>
+        </g>
+      </mask>
+      <!-- even dots for shading -->
+      <pattern id="pop-art-dot" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M3 3h.01M9 9h.01" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/>
+      </pattern>
+      <mask id="pop-art-even" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="390">
+        <path d="M0 0h400v390H0z" fill="url(#pop-art-dot)"/>
+      </mask>
+      <path id="pop-art-line1" d="M102 131a98 18 0 0 0 196 0"/>
+      <path id="pop-art-line2" d="M102 286a98 18 0 0 0 196 0"/>
+      <g id="pop-art-peach">
+        <g class="pop-art__flat">
+          <path d="M200 176C176 160 152 182 154 212C156 242 182 258 200 260C218 258 244 242 246 212C248 182 224 160 200 176Z" fill="var(--fruit)"/>
+          <path d="M202 172C210 150 236 146 252 154C242 174 218 180 202 172Z" fill="var(--tin)"/>
+        </g>
+        <path d="M200 176C224 160 248 182 246 212C244 242 218 258 200 260C218 236 220 204 200 176Z" fill="var(--top)" mask="url(#pop-art-even)"/>
+        <path class="pop-art__ink" fill="none" d="M200 176C176 160 152 182 154 212C156 242 182 258 200 260C218 258 244 242 246 212C248 182 224 160 200 176C186 194 184 218 192 236M202 172C210 150 236 146 252 154C242 174 218 180 202 172Z"/>
+      </g>
+      <g id="pop-art-tin">
+        <path d="M0 0h400v370H0z" fill="var(--dots)" mask="url(#pop-art-swell)"/>
+        <g class="pop-art__flat">
+          <path d="M102 44a98 18 0 0 1 196 0V318a98 18 0 0 1-196 0Z" fill="var(--tin)"/>
+          <path d="M102 68a98 18 0 0 0 196 0V150a98 18 0 0 1-196 0Z" fill="var(--top)"/>
+          <path d="M102 150a98 18 0 0 0 196 0V298a98 18 0 0 1-196 0Z" fill="var(--base)"/>
+        </g>
+        <path d="M117 94V140M117 176V284" stroke="var(--pop-paper)" stroke-width="8"/>
+        <path d="M262 58a98 18 0 0 0 36-14V318a98 18 0 0 1-36 14Z" fill="var(--pop-ink)" mask="url(#pop-art-even)"/>
+        <g class="pop-art__ink" fill="none">
+          <path d="M102 44a98 18 0 0 1 196 0V318a98 18 0 0 1-196 0ZM102 44a98 18 0 0 0 196 0M102 68a98 18 0 0 0 196 0M102 150a98 18 0 0 0 196 0M102 298a98 18 0 0 0 196 0"/>
+          <ellipse cx="200" cy="43" rx="80" ry="9" stroke-width="3" style="stroke-width:3px"/>
+        </g>
+        <use href="#pop-art-peach"/>
+        <text class="pop-art__type pop-art__ink" font-size="46" style="fill:var(--base)"><textPath href="#pop-art-line1" startOffset="50%">MONDO</textPath></text>
+        <text class="pop-art__type" font-size="30"><textPath href="#pop-art-line2" startOffset="50%">PEACHES</textPath></text>
+        <g transform="rotate(12 326 84)">
+          <circle class="pop-art__ink" cx="326" cy="84" r="35" fill="var(--base)"/>
+          <text class="pop-art__type" x="326" y="95" font-size="29">25¢</text>
+        </g>
+      </g>
+      <path id="pop-art-burst" d="M206-30L232 34L292-24L306 30L398-36L374 20L456 14L402 70L462 88L410 112L466 150L404 168L436 226L356 204L372 268L312 214L290 262L250 222L204 280L176 228L112 274L104 232L28 282L42 228L-44 244L8 196L-50 158L0 142L-48 84L14 80L-18 14L66 52L66-24L112 46L130-20L168 38Z"/>
+      <g id="pop-art-slurp" fill-rule="evenodd">
+        <path transform="translate(-2 -4) rotate(-3)" d="M64 40V10L54 0H10L0 10V58L10 70H41V95H23V82H0V110L10 120H54L64 110V60L54 48H23V25H41V40Z"/>
+        <path transform="translate(73 5)" d="M0 0H24V94H52V120H0Z"/>
+        <path transform="translate(134 -5)" d="M0 0H23V95H41V0H64V110L54 120H10L0 110Z"/>
+        <path transform="translate(207 5)" d="M0 0H54L64 10V56L55 65L66 120H42L34 73H23V120H0ZM23 24V50H41V24Z"/>
+        <path transform="translate(282 -5)" d="M0 0H54L64 10V62L54 73H23V120H0ZM23 24V50H41V24Z"/>
+        <path transform="translate(358 -14) rotate(6) scale(1.1 1.15)" d="M0 0H30L25 78H5ZM4 92H26V120H4Z"/>
+      </g>
+    </defs>
+    <use href="#pop-art-tin"/>
+  </svg>
+  <svg class="pop-art__panel" viewBox="0 0 400 370"><use href="#pop-art-tin"/></svg>
+  <svg class="pop-art__panel" viewBox="0 0 400 370"><use href="#pop-art-tin"/></svg>
+  <svg class="pop-art__panel" viewBox="0 0 400 370"><use href="#pop-art-tin"/></svg>
+  <svg class="pop-art__panel pop-art__panel--burst" viewBox="0 0 400 370">
+    <svg width="400" height="370">
+      <circle cx="200" cy="190" r="150" fill="none" stroke="var(--pop-cyan)" stroke-width="300" pathLength="40" stroke-dasharray="1 1"/>
+    </svg>
+    <use class="pop-art__ink" href="#pop-art-burst" x="9" y="10" fill="var(--pop-ink)"/>
+    <g class="pop-art__flat"><use href="#pop-art-burst" fill="var(--base)"/></g>
+    <use href="#pop-art-burst" fill="var(--dots)" mask="url(#pop-art-swell)"/>
+    <use class="pop-art__ink" href="#pop-art-burst" fill="none"/>
+    <g transform="translate(198 128) rotate(-7) scale(.88) translate(-192 -60)">
+      <g class="pop-art__ink" style="stroke-width:11px">
+        <use href="#pop-art-slurp" x="10" y="11" fill="var(--pop-ink)"/>
+        <use href="#pop-art-slurp" x="5" y="6" fill="var(--pop-ink)"/>
+        <use href="#pop-art-slurp" fill="var(--pop-paper)"/>
+      </g>
+      <use href="#pop-art-slurp" x="4" y="4" fill="var(--top)"/>
+    </g>
+    <svg width="400" height="370">
+      <ellipse class="pop-art__ink" cx="200" cy="312" rx="150" ry="32" fill="var(--tin)"/>
+      <ellipse cx="200" cy="312" rx="132" ry="23" fill="var(--pop-ink)"/>
+      <use href="#pop-art-peach" transform="translate(198 286) scale(1.1) translate(-200 -214)"/>
+      <use href="#pop-art-peach" transform="translate(126 296) rotate(-24) scale(1.1) translate(-200 -214)"/>
+      <use href="#pop-art-peach" transform="translate(272 296) rotate(16) scale(1.1) translate(-200 -214)"/>
+      <path d="M50 312H68A132 23 0 0 0 332 312H350V380H50Z" fill="var(--tin)"/>
+      <path d="M290 338a150 32 0 0 0 60-26V380H290Z" fill="var(--pop-ink)" mask="url(#pop-art-even)"/>
+      <path class="pop-art__ink" fill="none" d="M50 312V380M350 312V380M68 312A132 23 0 0 0 332 312M50 312a150 32 0 0 0 300 0M50 330a150 32 0 0 0 300 0"/>
+      <g class="pop-art__ink" fill="var(--fruit)" style="stroke-width:5px">
+        <path transform="translate(22 322) rotate(-28)" d="M0-20C10-5 12 1 12 7a12 12 0 0 1-24 0C-12 1-10-5 0-20Z"/>
+        <path transform="translate(376 314) rotate(26)" d="M0-20C10-5 12 1 12 7a12 12 0 0 1-24 0C-12 1-10-5 0-20Z"/>
+      </g>
+    </svg>
+  </svg>
+  <svg class="pop-art__panel" viewBox="0 0 400 370"><use href="#pop-art-tin"/></svg>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

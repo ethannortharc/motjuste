@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deepwater Class, episode 7</title>
+<style id="core">
+.player-layout{
+  --height:100svh;                    /* height of the whole player */
+  --queue:clamp(18rem,29vw,23rem);    /* width of the list */
+  --thumb:9rem;                       /* width of the list pictures */
+  --played:760;                       /* seconds played: moves fill and handle */
+  --length:1865;                      /* seconds in total */
+  --light:#63f5e7;                    /* played part, handle, focus */
+  --now:#e3efeb;                      /* current item and play button */
+  --panel:#101d28;                    /* surface around the picture */
+  --ink:#dbe7e6;                      /* text on the panel */
+  display:grid;
+  grid-template:"stage queue" minmax(0,1fr) "bar bar" auto / minmax(0,1fr) var(--queue);
+  block-size:var(--height);min-block-size:32rem;
+  background:var(--panel);color:var(--ink);
+  font:400 1rem/1.35 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.player-layout *{box-sizing:border-box;margin:0}
+.player-layout :focus-visible,.player-layout__item:target{outline:3px solid var(--light);outline-offset:0}
+
+.player-layout__stage{grid-area:stage;position:relative;overflow:hidden;background:#020a14}
+.player-layout__stage>:is(svg,img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player-layout__caption{position:absolute;inset:auto 1rem 1.5rem;text-align:center;text-wrap:balance;color:#fff;font-size:clamp(1rem,1.7vw,1.35rem);text-shadow:0 1px 3px #000,0 0 12px #000}
+.player-layout:has(.player-layout__captions :not(:checked)) .player-layout__caption{visibility:hidden}
+
+.player-layout__bar{grid-area:bar;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.9rem 1.5rem;padding:1.15rem 1.5rem 1.25rem}
+.player-layout__scrub{grid-column:1/-1;display:flex;align-items:center;gap:1.1rem;font-weight:600}
+.player-layout__track{--at:calc(var(--played)/var(--length)*100%);flex:1;position:relative;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--light) var(--at),#ffffff2e 0)}
+.player-layout__track::after{content:"";position:absolute;left:var(--at);top:50%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);background:var(--light);box-shadow:0 0 0 5px #63f5e738,0 0 22px var(--light)}
+.player-layout__title{font-size:1.35rem;line-height:1.2;font-weight:600}
+.player-layout__title+p,.player-layout__meta{font-size:.875rem;opacity:.78}
+.player-layout__buttons{grid-column:2;display:flex;align-items:center;gap:.75rem}
+.player-layout__skip{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:inherit}
+.player-layout__skip:hover{background:#ffffff1c}
+.player-layout__skip svg{width:26px;fill:currentColor}
+.player-layout__play{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--now);cursor:pointer}
+.player-layout__play:hover{background:#fff}
+.player-layout__play::before{content:"";width:22px;height:24px;background:#0b1a24;transform:translateX(3px);transition:clip-path .2s,transform .2s;clip-path:polygon(0 0,50% 25%,50% 75%,50% 75%,50% 25%,100% 50%,100% 50%,0 100%)}
+.player-layout__play:checked::before{transform:none;clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.player-layout__captions{justify-self:end;display:flex;align-items:center;gap:.4rem;font-size:.875rem;cursor:pointer}
+.player-layout__captions input{width:16px;height:16px;accent-color:var(--light)}
+
+.player-layout__queue{grid-area:queue;display:flex;flex-direction:column;gap:1rem;min-height:0;padding:1.25rem 1rem 0}
+.player-layout__queue header{padding-inline:.6rem}
+.player-layout__list{display:grid;align-content:start;gap:.4rem;min-height:0;padding:3px;overflow:auto;list-style:none}
+.player-layout__item{display:grid;grid-template-columns:var(--thumb) 1fr auto;align-items:start;column-gap:.875rem;padding:.5rem;border-radius:.6rem;color:inherit;text-decoration:none}
+.player-layout__item:hover{background:#ffffff14}
+.player-layout__item[aria-current]{background:var(--now);color:#0b1a24}
+.player-layout__item>:is(svg,img){grid-row:1/3;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:.3rem}
+.player-layout__name{grid-column:2/-1;align-self:end;font-weight:600;line-height:1.2;padding-bottom:.25rem}
+
+@media (max-width:48rem){
+  .player-layout{--thumb:6rem;grid-template:"stage" auto "bar" auto "queue" auto / minmax(0,1fr);block-size:auto;min-block-size:0}
+  .player-layout__stage{aspect-ratio:16/10}
+  .player-layout__caption{bottom:.7rem}
+  .player-layout__bar{gap:.7rem .5rem;padding:1rem}
+  .player-layout__heading{grid-column:1/-1}
+  .player-layout__buttons{gap:.5rem}
+  .player-layout__queue{gap:.6rem;padding:.5rem .5rem 1rem}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#101d28}
+@property --tick{syntax:"<integer>";inherits:true;initial-value:0}
+@media (prefers-reduced-motion:no-preference){
+  /* the episode plays on, one second at a time */
+  @supports (counter-reset:m round(down,1,1)){
+    .player-layout{--played:calc(760 + var(--tick));animation:tick 1105s linear infinite}
+    .player-layout__time:first-child{position:relative;visibility:hidden}
+    .player-layout__time:first-child::after{position:absolute;inset:0;visibility:visible;counter-reset:m round(down,var(--played)/60,1) s mod(var(--played),60);content:counter(m) ":" counter(s,decimal-leading-zero)}
+  }
+  #pl-fish{transform-origin:560px 330px;animation:drift 7s ease-in-out infinite alternate}
+  #pl-halo{animation:pulse 3.5s ease-in-out infinite alternate}
+  #pl-snow{animation:sink 26s linear infinite}
+}
+.player-layout:has(.player-layout__play:not(:checked)),
+.player-layout:has(.player-layout__play:not(:checked)) *{animation-play-state:paused!important}
+@keyframes tick{to{--tick:1105}}
+@keyframes drift{from{transform:translate(8px,-9px) rotate(-1.2deg)}to{transform:translate(-8px,11px) rotate(1.4deg)}}
+@keyframes pulse{from{opacity:.7}to{opacity:1}}
+@keyframes sink{to{transform:translateY(160px)}}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<section class="player-layout" aria-label="Video player">
+  <div class="player-layout__stage">
+    <!-- swap this svg for your video -->
+    <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An anglerfish holding out a glowing lure in black water">
+      <defs>
+        <radialGradient id="pl-w" gradientUnits="userSpaceOnUse" cx="310" cy="190" r="760"><stop stop-color="#12627a"/><stop offset=".3" stop-color="#08304a"/><stop offset=".62" stop-color="#031221"/><stop offset="1" stop-color="#01070f"/></radialGradient>
+        <radialGradient id="pl-b" gradientUnits="userSpaceOnUse" cx="310" cy="190" r="560"><stop offset=".18" stop-color="#4aa5ab"/><stop offset=".5" stop-color="#154c5e"/><stop offset=".95" stop-color="#08222f"/></radialGradient>
+        <radialGradient id="pl-g"><stop stop-color="#63f5e7" stop-opacity=".8"/><stop offset=".25" stop-color="#3fd9d6" stop-opacity=".35"/><stop offset="1" stop-color="#2bb" stop-opacity="0"/></radialGradient>
+        <pattern id="pl-p" width="160" height="160" patternUnits="userSpaceOnUse"><g fill="#bfeeee"><circle cx="22" cy="31" r="1.6" opacity=".6"/><circle cx="96" cy="14" r="1" opacity=".5"/><circle cx="138" cy="72" r="2.1" opacity=".35"/><circle cx="61" cy="88" r="1.2" opacity=".6"/><circle cx="112" cy="128" r="1.5" opacity=".45"/><circle cx="17" cy="139" r="1" opacity=".5"/></g></pattern>
+      </defs>
+      <g id="pl-art">
+        <path fill="url(#pl-w)" d="M0 0h960v640H0z"/>
+        <path id="pl-snow" fill="url(#pl-p)" d="M0-160h960v800H0z"/>
+        <path fill="#3b8f9b" d="M152 268q26-19 54-3-28 18-54 3l-18-11v23z"/>
+        <g id="pl-fish" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="#0a2b3b" stroke="#2a6c7b" stroke-width="2"><path d="M782 298C820 285 850 255 885 240C872 275 876 300 892 322C876 345 874 372 886 405C850 390 820 362 782 347zM800 322h76M805 312l58-40M805 334l58 38"/><path d="M668 224l32-52 14 30 28-14 4 34 30-2-2 62zM680 424l36 44 8-34 30 10-4-54z"/></g>
+          <path fill="#01060c" d="M400 290C385 315 368 345 372 372C420 395 480 385 515 350C480 320 440 300 400 290z"/>
+          <path fill="none" stroke="#4aa5ab" stroke-width="6" d="M524 205C505 95 365 70 314 172"/>
+          <path fill="url(#pl-b)" stroke="#6fd3d3" stroke-opacity=".45" stroke-width="3" d="M400 290C430 215 520 180 610 200C690 215 745 265 790 300V345C740 400 660 455 560 450C470 446 400 420 372 372C420 395 480 385 515 350C480 320 440 300 400 290z"/>
+          <path fill="#d9fbf4" d="M404 291l5 40 8-36zM424 297l5 34 8-30zM446 306l4 28 8-23zM468 317l3 20 8-14zM380 377l2-46 9 50zM402 382l4-40 8 42zM426 385l4-32 8 32zM450 384l4-24 8 22z"/>
+          <path fill="#0f3d4f" stroke="#2f7887" stroke-width="2" d="M628 350C670 335 712 352 730 388C700 384 690 398 668 400C648 396 632 380 628 350z"/>
+          <path fill="none" stroke="#0a2b3b" stroke-width="4" d="M566 296c22 30 20 72-8 104"/>
+          <path fill="none" stroke="#8fe6df" stroke-opacity=".6" stroke-width="5" stroke-dasharray="0 17" d="M530 240C600 222 700 262 776 318M420 412C480 434 560 440 640 420"/>
+          <circle cx="492" cy="258" r="13" fill="#02101a" stroke="#8fe6df" stroke-width="2.5"/><circle cx="487" cy="254" r="4" fill="#e6fffc"/>
+          <circle id="pl-halo" cx="310" cy="190" r="250" fill="url(#pl-g)"/>
+          <path fill="none" stroke="#63f5e7" stroke-width="3" d="M303 204c-4 14 3 20-3 34M313 206c3 12-2 20 4 30"/>
+          <circle cx="310" cy="190" r="23" fill="#63f5e7" opacity=".65"/><circle cx="310" cy="190" r="14" fill="#efffFd"/>
+        </g>
+      </g>
+    </svg>
+    <p class="player-layout__caption">She has not moved in four days. The light does the hunting.</p>
+  </div>
+
+  <div class="player-layout__bar">
+    <div class="player-layout__scrub">
+      <span class="player-layout__time">12:40</span>
+      <div class="player-layout__track" role="progressbar" aria-label="Played" aria-valuenow="41"></div>
+      <span class="player-layout__time">31:05</span>
+    </div>
+    <div class="player-layout__heading">
+      <h2 class="player-layout__title">The Patient Light</h2>
+      <p>Episode 7, filmed at 1,100 m</p>
+    </div>
+    <div class="player-layout__buttons">
+      <a class="player-layout__skip" href="#pl-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M4 5h3v14H4zM20 5v14L8.500 12z"/></svg></a>
+      <input class="player-layout__play" type="checkbox" checked aria-label="Play">
+      <a class="player-layout__skip" href="#pl-2" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M17 5h3v14h-3zM4 5v14l11.500-7z"/></svg></a>
+    </div>
+    <label class="player-layout__captions"><input type="checkbox" checked>Subtitles</label>
+  </div>
+
+  <aside class="player-layout__queue" aria-label="Queue">
+    <header>
+      <h2 class="player-layout__title">Deepwater Class</h2>
+      <p>3 episodes to go, 1 h 31 min</p>
+    </header>
+    <ol class="player-layout__list" role="list">
+      <li><a class="player-layout__item" id="pl-1" href="#pl-1" aria-current="true">
+        <svg viewBox="0 0 960 600" aria-hidden="true"><use href="#pl-art"/></svg>
+        <span class="player-layout__name">The Patient Light</span><span class="player-layout__meta">Now playing</span><span class="player-layout__meta">31:05</span></a></li>
+      <li><a class="player-layout__item" id="pl-2" href="#pl-2">
+        <svg viewBox="0 0 160 100" aria-hidden="true"><path fill="#1d5480" d="M0 0h160v100H0z"/><path fill="url(#pl-p)" d="M0 0h160v100H0z"/><path fill="#a9c3c6" d="M0 100V78c40-14 70 4 100-6s44-10 60-4v32z"/></svg>
+        <span class="player-layout__name">Snow That Never Lands</span><span class="player-layout__meta">2,400 m</span><span class="player-layout__meta">26:18</span></a></li>
+      <li><a class="player-layout__item" id="pl-3" href="#pl-3">
+        <svg viewBox="0 0 160 100" aria-hidden="true"><path fill="#4a2230" d="M0 0h160v100H0z"/><ellipse cx="84" cy="102" rx="82" ry="34" fill="#f0824a"/><path fill="none" stroke="#b79aa0" stroke-opacity=".55" stroke-width="10" stroke-linecap="round" d="M85 32c-9-12 9-18 2-40M41 46c-8-12 7-18 0-32M125 62c-6-10 8-16 2-28"/><path fill="#150c14" d="M28 100l8-52 10-2 10 54zM70 100l8-68 14 2 12 66zM112 100l7-38h11l10 38z"/></svg>
+        <span class="player-layout__name">Chimneys in the Dark</span><span class="player-layout__meta">2,900 m</span><span class="player-layout__meta">34:52</span></a></li>
+      <li><a class="player-layout__item" id="pl-4" href="#pl-4">
+        <svg viewBox="0 0 160 100" aria-hidden="true"><path fill="#2b2a70" d="M0 0h160v100H0z"/><path fill="none" stroke="#f3b3cf" stroke-width="2.500" stroke-linecap="round" d="M60 46c-7 14 6 22-3 42M73 48c-5 14 6 26 0 44M87 48c5 14-6 24 1 40M100 46c7 12-5 22 4 38"/><path fill="#f3b3cf" d="M48 48C48 6 112 6 112 48C102 42 92 55 80 47C68 55 58 42 48 48z"/><path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" d="M58 34c3-8 9-12 16-13"/></svg>
+        <span class="player-layout__name">Soft Giants</span><span class="player-layout__meta">1,700 m</span><span class="player-layout__meta">29:47</span></a></li>
+    </ol>
+  </aside>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

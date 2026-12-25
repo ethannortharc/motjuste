@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Harvest Footrace</title>
+<style id="core">
+.greek-vase-painting {
+  --clay: #cd602b;      /* fired clay ground */
+  --slip: #16100d;      /* black gloss for figures and bands */
+  --cut: #f3a772;       /* lines scratched through the black */
+  --added: #96301f;     /* wine red for headbands and cloth */
+  --cut-width: 1.6;     /* weight of the scratched lines */
+  --key-width: 5;       /* weight of the key border */
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.greek-vase-painting__clay { fill: var(--clay); }
+.greek-vase-painting__grain { filter: url(#gvp-grain); }
+.greek-vase-painting__slip { fill: var(--slip); }
+.greek-vase-painting__line {
+  fill: none;
+  stroke: var(--slip);
+  stroke-width: var(--key-width);
+}
+.greek-vase-painting__line--thin { stroke-width: 3; }
+.greek-vase-painting__cut {
+  fill: none;
+  stroke: var(--cut);
+  stroke-width: var(--cut-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.greek-vase-painting__added {
+  fill: none;
+  stroke: var(--added);
+  stroke-width: 4;
+}
+/* border bands: put these on a rect, move it with transform */
+.greek-vase-painting__band--key { fill: url(#gvp-key); }
+.greek-vase-painting__band--palmette { fill: url(#gvp-palmette); }
+.greek-vase-painting__band--rays { fill: url(#gvp-rays); }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  overflow: hidden;
+  color: #2a1a12;
+  background: radial-gradient(circle at 22% 38%, #f6f1e7, #ebe3d5 55%, #ddd2c0);
+  font-family: Optima, Candara, "Gill Sans", "Noto Sans", sans-serif;
+}
+.board__jar { position: absolute; left: 0; top: 0; width: 524px; }
+.board__frieze { position: absolute; left: 520px; top: 140px; width: 760px; }
+.board__copy { position: absolute; left: 520px; top: 640px; }
+.board h1 { margin: 0; font-size: 42px; line-height: 1.2; font-weight: 500; }
+.board p { margin: 8px 0 0; font-size: 19px; line-height: 1.4; color: #5e4636; }
+</style>
+</head>
+<body>
+<div class="board">
+<div class="board__frieze">
+<!-- use:start -->
+<svg class="greek-vase-painting" viewBox="0 0 760 465" role="img" aria-label="Three runners race toward a robed piper">
+  <defs>
+    <filter id="gvp-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2"/>
+      <feColorMatrix values="0 0 0 0 .25 0 0 0 0 .07 0 0 0 0 .02 1.1 0 0 0 -.46"/>
+    </filter>
+    <pattern id="gvp-key" width="40" height="48" patternUnits="userSpaceOnUse">
+      <path class="greek-vase-painting__line" d="M0,39H5V9H35V29H25V19H15V39H40"/>
+      <path class="greek-vase-painting__line greek-vase-painting__line--thin" d="M0,1.5H40M0,46.5H40"/>
+    </pattern>
+    <path id="gvp-petal" d="M0,-6C-5,-14 -5,-28 0,-34C5,-28 5,-14 0,-6Z"/>
+    <pattern id="gvp-palmette" width="76" height="60" patternUnits="userSpaceOnUse">
+      <g class="greek-vase-painting__slip">
+        <g transform="translate(28 44)">
+          <circle r="4"/>
+          <use href="#gvp-petal"/>
+          <use href="#gvp-petal" transform="rotate(25)"/><use href="#gvp-petal" transform="rotate(-25)"/>
+          <use href="#gvp-petal" transform="rotate(50) scale(.94)"/><use href="#gvp-petal" transform="rotate(-50) scale(.94)"/>
+          <use href="#gvp-petal" transform="rotate(75) scale(.82)"/><use href="#gvp-petal" transform="rotate(-75) scale(.82)"/>
+        </g>
+        <path d="M66,12C74,24 73,38 66,47C59,38 58,24 66,12Z"/>
+      </g>
+      <path class="greek-vase-painting__cut" d="M66,20V38"/>
+      <path class="greek-vase-painting__line greek-vase-painting__line--thin" d="M-10,46C-4,56 22,56 28,48C34,56 60,56 66,46C72,56 98,56 104,48"/>
+    </pattern>
+    <pattern id="gvp-rays" width="20" height="52" patternUnits="userSpaceOnUse">
+      <path class="greek-vase-painting__slip" d="M1,52L10,0L19,52Z"/>
+    </pattern>
+
+    <g id="gvp-head">
+      <path class="greek-vase-painting__slip" d="M100,64L104,50C92,44 88,20 104,11C116,6 127,11 129,20L138,33L133,36L135,39L132,41L133,44C132,49 125,50 121,48L122,64Z"/>
+      <path class="greek-vase-painting__added" d="M128,16C118,21 104,23 92,22"/>
+      <path class="greek-vase-painting__cut" d="M128,20C119,21 116,24 114,28M113,28C107,26 107,36 112,36M109,37C107,42 105,46 101,47M119,27L116.5,28M125,27L128,26"/>
+      <circle class="greek-vase-painting__cut" cx="122" cy="27" r="2.7"/>
+    </g>
+    <g id="gvp-beard">
+      <path class="greek-vase-painting__slip" d="M113,34C120,42 126,40 132,41L134,44L141,57C130,60 118,56 113,46Z"/>
+      <path class="greek-vase-painting__cut" d="M113,37C117,43 125,40 131,41"/>
+    </g>
+    <g id="gvp-runner">
+      <g class="greek-vase-painting__slip">
+        <path d="M102,54C94,58 84,58 80,64L86,82C90,96 98,102 97,112C88,114 80,122 81,134C78,150 68,160 60,170C48,172 40,186 35,202C28,203 23,207 25,213C30,222 40,230 47,235H60C62,230 54,228 50,222C46,218 44,216 45,213C58,207 70,200 80,187C92,178 106,164 117,148C130,160 146,160 160,154C160,168 168,182 175,192C174,200 170,205 173,211H214C216,204 202,204 194,201C188,198 187,196 187,192C186,176 186,158 183,146C184,134 176,128 166,127C150,122 136,114 124,112C124,100 132,94 134,82L140,66C136,58 126,58 122,54Z"/>
+        <path d="M94,56C80,54 62,62 44,69C36,73 35,80 34,86C32,94 30,100 28,107C23,113 21,121 22,127L26,128L31,119L37,122L40,119L36,108C40,100 45,94 50,85C62,84 76,84 90,84Z"/>
+        <path d="M126,56C142,56 150,66 162,73C170,66 175,56 180,47L175,39L178,36L185,40C188,34 191,27 195,21L199,24C198,33 196,41 191,49C190,62 186,76 177,88C172,92 166,91 160,88C150,88 140,86 130,84Z"/>
+      </g>
+      <use href="#gvp-head"/>
+      <path class="greek-vase-painting__cut" d="M92,61C102,66 108,65 111,62C114,65 122,66 130,61M88,80C94,92 108,91 111,82C115,91 128,92 133,80M111,82V110M101,96H121M103,104H121M98,112C106,122 118,120 124,112M88,60C82,68 84,78 89,83M132,60C138,68 138,78 132,84M91,120C100,132 104,144 117,148M88,138C84,152 78,162 70,170M126,122C142,124 156,132 165,136M134,148C144,150 152,148 160,146M168,132C175,136 175,146 168,150M168,158C176,168 179,180 179,192M64,172C73,171 79,178 76,186M56,184C55,194 47,202 39,206M78,68C68,70 60,74 52,76M46,76C42,84 38,94 34,104M142,68C150,74 156,80 164,81M172,80C178,72 182,62 185,52M28,107L36,109M181,46L191,50"/>
+    </g>
+    <g id="gvp-piper">
+      <g class="greek-vase-painting__slip">
+        <path d="M52,58C44,62 34,60 27,50L19,43L14,47L17,54C26,64 36,74 52,76Z"/>
+        <path d="M45,37L-15,59L-13,64L46,41Z"/><path d="M44,38L-6,91L-2,94L47,41Z"/>
+        <path d="M58,54C46,58 44,72 43,90C42,130 38,180 34,222H99C101,180 102,120 97,84C95,64 88,57 78,54Z"/>
+        <path d="M34,220L30,226C22,229 14,230 13,235H46L50,220ZM70,220L66,226C58,229 50,230 49,235H84L88,220Z"/>
+        <path d="M76,30C92,34 90,52 94,62C86,64 76,60 72,50Z"/>
+        <path d="M70,70C66,92 60,118 46,120C36,112 28,92 17,74L14,66L22,58L30,64L31,74C36,84 42,92 48,94Z"/>
+      </g>
+      <g transform="matrix(-1 0 0 1 180 0)"><use href="#gvp-head"/><use href="#gvp-beard"/></g>
+      <path class="greek-vase-painting__added" d="M91,73C89,106 69,134 41,149M97,106C95,134 77,160 39,178"/>
+      <path class="greek-vase-painting__cut" d="M58,57C64,63 72,63 78,56M72,68C68,90 62,116 46,118M49,94C54,90 57,82 58,72M17,69L26,63M20,73L28,68M88,66C86,100 66,128 41,142M93,78C92,112 72,140 40,156M96,96C94,126 76,152 39,170M38,188L52,182L56,190L72,179L76,187L90,173L99,177M44,192L42,212M54,194L53,212M64,190V212M76,192V212M88,182V212M36,214H98"/>
+      <path class="greek-vase-painting__cut" stroke-dasharray="0 5" d="M38,218H97"/>
+    </g>
+  </defs>
+
+  <rect class="greek-vase-painting__clay" width="760" height="465"/>
+  <rect class="greek-vase-painting__grain" width="760" height="465"/>
+  <path class="greek-vase-painting__slip" d="M0,0H760V8H0ZM0,80H760V84H0ZM0,331H760V338H0ZM0,457H760V465H0Z"/>
+  <rect class="greek-vase-painting__band--palmette" width="760" height="60" transform="translate(0 15)"/>
+  <rect class="greek-vase-painting__band--key" width="760" height="48" transform="translate(0 345)"/>
+  <rect class="greek-vase-painting__band--rays" width="760" height="52" transform="translate(0 402)"/>
+  <g transform="translate(4 96)"><use href="#gvp-runner"/><use href="#gvp-beard"/></g>
+  <use href="#gvp-runner" transform="translate(196 96)"/>
+  <g transform="translate(388 96)"><use href="#gvp-runner"/><use href="#gvp-beard"/></g>
+  <use href="#gvp-piper" transform="translate(630 96)"/>
+</svg>
+<!-- use:end -->
+</div>
+
+<div class="board__jar">
+<svg class="greek-vase-painting" viewBox="-262 0 524 800" role="img" aria-label="Two-handled jar with the same race around its belly">
+  <defs>
+    <path id="jar-body" d="M-60,84C-50,120 -52,160 -60,196C-130,204 -208,262 -208,350C-208,470 -128,590 -60,676H60C128,590 208,470 208,350C208,262 130,204 60,196C52,160 50,120 60,84Z"/>
+    <clipPath id="jar-clip"><use href="#jar-body"/></clipPath>
+    <pattern id="jar-tongues" x="-10" width="20" height="46" patternUnits="userSpaceOnUse">
+      <path class="greek-vase-painting__slip" d="M3,0H17V37a7,7 0 0 1-14,0Z"/>
+    </pattern>
+    <linearGradient id="jar-round">
+      <stop offset="0" stop-color="#1a0802" stop-opacity=".5"/>
+      <stop offset=".2" stop-color="#1a0802" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#ffe6cc" stop-opacity=".17"/>
+      <stop offset=".44" stop-color="#ffe6cc" stop-opacity="0"/>
+      <stop offset=".72" stop-color="#1a0802" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1a0802" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="jar-shadow">
+      <stop offset=".3" stop-color="#3a2416" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3a2416" stop-opacity="0"/>
+    </radialGradient>
+    <g id="jar-side">
+      <path class="greek-vase-painting__line" style="stroke-width:21" d="M52,112C124,74 184,140 158,256"/>
+      <path class="greek-vase-painting__cut" d="M62,107C124,80 176,140 156,238"/>
+    </g>
+    <path id="jar-rays" d="M10,676L36,580L26,676ZM28,676L72,580L43,676ZM45,676L106,582L61,676Z"/>
+    <path id="jar-ends" d="M-94,48H94C98,62 92,78 66,87H-66C-92,78 -98,62 -94,48ZM-58,675H58C64,700 98,702 100,720V741H-100V720C-98,702 -64,700 -58,675Z"/>
+  </defs>
+
+  <ellipse cx="22" cy="741" rx="190" ry="20" fill="url(#jar-shadow)"/>
+  <use href="#jar-side"/><use href="#jar-side" transform="scale(-1 1)"/>
+  <use href="#jar-body" class="greek-vase-painting__clay"/>
+  <g clip-path="url(#jar-clip)">
+    <rect class="greek-vase-painting__grain" x="-210" y="84" width="420" height="594"/>
+    <rect class="greek-vase-painting__band--palmette" width="152" height="60" transform="translate(-28 94)"/>
+    <rect class="greek-vase-painting__band--palmette" width="76" height="60" transform="translate(-104 94)"/>
+    <rect class="greek-vase-painting__band--key" width="160" height="48" transform="translate(-40 162) scale(.5)"/>
+    <rect fill="url(#jar-tongues)" x="-210" width="420" height="46" transform="translate(0 203)"/>
+    <path class="greek-vase-painting__slip" d="M-210,190H210V198H-210ZM-210,255H210V260H-210ZM-210,456H210V461H-210ZM-210,507H210V568H-210Z"/>
+    <rect class="greek-vase-painting__band--key" width="560" height="48" transform="translate(-210 466) scale(.75)"/>
+    <path class="greek-vase-painting__cut" d="M-210,517H210M-210,558H210"/>
+    <g class="greek-vase-painting__slip">
+      <path d="M-8,676L0,580L8,676Z"/>
+      <use href="#jar-rays"/><use href="#jar-rays" transform="scale(-1 1)"/>
+    </g>
+    <g transform="translate(-205 282) scale(.74)">
+      <use href="#gvp-runner"/>
+      <g transform="translate(191)"><use href="#gvp-runner"/><use href="#gvp-beard"/></g>
+      <use href="#gvp-piper" transform="translate(420)"/>
+    </g>
+  </g>
+  <use href="#jar-ends" class="greek-vase-painting__slip"/>
+  <path class="greek-vase-painting__cut" d="M-94,57H94M-98,729H98"/>
+  <use href="#jar-body" fill="url(#jar-round)"/>
+  <use href="#jar-ends" fill="url(#jar-round)"/>
+</svg>
+</div>
+
+<div class="board__copy">
+  <h1>The Harvest Footrace</h1>
+  <p>Oil jar no. 14, with the picture from its belly laid out flat</p>
+</div>
+</div>
+</body>
+</html>

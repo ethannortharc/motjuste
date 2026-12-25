@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mara and the tin, scene four</title>
+<style id="scene">
+:root{
+  --ink:#17203a;--dusk:#eeb48c;--night:#14203f;--dawn:#dcebe9;
+  --note:#ffe078;--red:#b92b1c;--pencil:#5f8088;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --hand:"Bradley Hand","Segoe Print","Marker Felt","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--ink);font-family:var(--serif)}
+main{
+  display:grid;grid-template-columns:minmax(0,1fr) 24vw minmax(0,1fr);
+  height:100vh;height:100svh;min-height:620px;
+}
+section{position:relative;display:grid;grid-template-rows:minmax(0,54fr) minmax(0,46fr)}
+.dusk{background:var(--dusk)}
+.night{background:var(--night);color:#cfd9f2}
+.dawn{background:var(--dawn)}
+
+.top{display:flex;flex-direction:column;justify-content:flex-end}
+.dusk .top,.dawn .top{border-bottom:3px solid var(--ink)}
+.dusk .top,.dusk .low{padding-left:3.8vw;padding-right:2vw}
+.dawn .top,.dawn .low{padding-left:2vw;padding-right:3.8vw}
+.low{padding-top:26px}
+
+.prose{font-size:clamp(18px,1.75vw,32px);line-height:1.5}
+/* line-height stays above the tallest serif's own glyph box, so the two lines never touch */
+.big{font-size:clamp(40px,4.7vw,88px);line-height:1.45;letter-spacing:-.015em;white-space:nowrap}
+.dusk .big{margin-top:.2em}
+.big span{display:block}
+.dusk .big span+span{text-align:right}
+.caret{
+  display:inline-block;width:.085em;height:.86em;margin-left:.1em;
+  background:var(--red);vertical-align:-.1em;animation:blink 1.4s steps(1) infinite;
+}
+.when{font-family:var(--sans);font-size:clamp(15px,1.35vw,24px);line-height:1.4}
+.when b{display:block;font-size:1.65em;line-height:1.4;font-weight:600;letter-spacing:-.01em}
+.dusk .when{text-align:right}
+.dawn .when{margin-bottom:1.2em}
+
+.ink{
+  display:inline-block!important;padding:0 .06em 0 0;
+  background:linear-gradient(90deg,var(--ink) 50%,var(--pencil) 50%) 0 0/200% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  animation:ink 9s linear infinite;
+}
+.end{
+  display:flex;align-items:center;gap:.8em;margin-top:1.5em;
+  font-family:var(--sans);font-size:clamp(14px,1.2vw,21px);
+}
+.end::after{content:"";flex:1;height:7px;border:solid var(--ink);border-width:1px 0 3px}
+
+/* the night between */
+.sky{align-items:center;justify-content:center;gap:16px;font-family:var(--sans);font-size:clamp(15px,1.35vw,24px);text-align:center}
+.sky svg{width:clamp(56px,7.4vw,130px);height:auto;display:block}
+.thread{position:absolute;left:0;right:0;top:calc(54% - 3px);height:3px;background:var(--note)}
+.thread::after{
+  content:"";position:absolute;left:50%;top:-6px;width:15px;height:15px;margin-left:-7px;
+  border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,224,120,.45);
+  animation:cross 9s linear infinite;
+}
+.night .low{display:flex;justify-content:center;align-items:flex-start;padding-top:12px}
+.note{
+  position:relative;width:78%;background:var(--note);color:var(--ink);
+  padding:1.15em .85em 1em;font:700 clamp(19px,2.1vw,38px)/1.28 var(--hand);
+  transform:rotate(-1.6deg);transform-origin:50% -14px;animation:sway 7s ease-in-out infinite;
+}
+.note em{display:block;font-style:normal;color:var(--red)}
+.note::before,.note::after{
+  content:"";position:absolute;top:-23px;width:11px;height:37px;background:#e8623f;border-radius:2px;
+}
+.note::before{left:16%}
+.note::after{right:16%}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes cross{
+  0%{left:0;opacity:0}4%{opacity:1}
+  36%{opacity:1}40%,100%{left:100%;opacity:0}
+}
+@keyframes drop{
+  0%{top:0;opacity:0}4%{opacity:1}
+  36%{opacity:1}40%,100%{top:100%;opacity:0}
+}
+@keyframes ink{
+  0%,40%{background-position:100% 0;opacity:1}
+  56%,94%{background-position:0 0;opacity:1}
+  97%{background-position:0 0;opacity:.5}
+  97.1%{background-position:100% 0;opacity:.5}
+  100%{background-position:100% 0;opacity:1}
+}
+@keyframes sway{50%{transform:rotate(1.2deg)}}
+
+@media (max-width:860px){
+  main{display:flex;flex-direction:column;height:auto;min-height:100vh;min-height:100svh}
+  section{display:flex;flex-direction:column}
+  .dusk,.dawn{flex:1 0 auto}
+  .dusk{justify-content:space-between}
+  .dusk .top,.dusk .low,.dawn .top,.dawn .low{padding-left:24px;padding-right:24px}
+  .dusk .low{order:-1;padding-top:16px;padding-bottom:10px}
+  .dusk .when,.dusk .big span+span{text-align:left}
+  .when{font-size:14px}
+  .when b{font-size:21px}
+  .prose{font-size:17px;line-height:1.42}
+  .big{font-size:40px}
+  .dusk .big{margin-top:.1em}
+  .dawn .top{flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:14px;padding-top:14px}
+  .dawn .when{margin:0 0 10px;flex:0 1 128px}
+  .dawn .low{padding-top:14px;padding-bottom:20px}
+  .end{margin-top:12px;font-size:14px}
+  .night{flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:20px 24px 20px 0}
+  .sky{flex:1;font-size:14px;gap:10px;padding-left:16px}
+  .sky svg{width:52px}
+  .thread{left:42px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .thread::after{left:-6px;top:50%;margin:-7px 0 0;animation-name:drop}
+  .night .low{display:block;padding:0 0 0 56px;flex:0 0 272px}
+  .note{width:auto;font-size:20px;padding:.7em .8em .75em 1.1em;transform-origin:-12px 50%}
+  .note::before,.note::after{left:-22px;right:auto;width:34px;height:10px}
+  .note::before{top:18%}
+  .note::after{top:auto;bottom:18%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="dusk">
+    <div class="top">
+      <p class="prose">The ferry lamps went out one by one. Mara knelt and pulled the tin from under the boards.</p>
+      <p class="big"><span>She opened it,</span><span>and inside<i class="caret"></i></span></p>
+    </div>
+    <div class="low">
+      <p class="when"><b>Tue 17:40</b>Stopped on purpose, mid-sentence</p>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="top sky">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8A44 44 0 1 0 92 66 36 36 0 0 1 62 8Z" fill="#f4f1dc"/><g fill="#cfd9f2"><circle cx="84" cy="22" r="2.6"/><circle cx="70" cy="42" r="1.8"/><circle cx="95" cy="44" r="1.8"/></g></svg>
+      <p>15 hours away</p>
+    </div>
+    <i class="thread"></i>
+    <div class="low">
+      <p class="note"><em>Next:</em>it’s the key to the harbour gate. She runs for the boats!</p>
+    </div>
+  </section>
+
+  <section class="dawn">
+    <div class="top">
+      <p class="when"><b>Wed 09:00</b>Straight back in, no blank page</p>
+      <p class="big"><span class="ink">lay the key.</span></p>
+    </div>
+    <div class="low">
+      <p class="prose">She shut her fist around it and ran for the boats. Behind her the bell rang twice, and the harbour gate was already swinging open.</p>
+      <p class="end">Scene finished, 10:20</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

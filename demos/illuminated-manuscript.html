@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Little Book of Bees, first leaf</title>
+<style id="core">
+.illuminated-manuscript {
+  --vellum: #f3e7c9;      /* page skin */
+  --vellum-edge: #dcc592; /* darker, handled edges */
+  --ink: #3a2113;         /* iron-gall brown: script and outlines */
+  --lapis: #1d3f98;       /* blue pigment */
+  --vermilion: #cb331b;   /* red pigment, rubrics */
+  --verdigris: #3d7650;   /* green pigment, vine stems */
+  --gold-light: #ffeea0;  /* burnished highlight */
+  --gold: #e6b23a;        /* leaf */
+  --gold-deep: #b0741a;   /* leaf in shadow */
+  --script: Luminari, "Old English Text MT", "Apple Chancery", "Monotype Corsiva", Z003, "URW Chancery L", "Palatino Linotype", Palatino, serif;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font: 19px/1 var(--script);
+  fill: var(--ink);
+  background: radial-gradient(closest-corner, var(--vellum) 60%, var(--vellum-edge));
+}
+/* mottled skin: put on a full-size rect */
+.illuminated-manuscript__grain { filter: url(#im-grain); }
+/* gold leaf laid on raised gesso */
+.illuminated-manuscript__gold { fill: url(#im-gold); stroke: var(--ink); stroke-width: 1.5; filter: url(#im-gild); }
+.illuminated-manuscript__frame { fill: none; stroke: url(#im-gold); stroke-width: 9; filter: url(#im-gild); }
+/* dotted tooling pressed into the gold */
+.illuminated-manuscript__punch { fill: none; stroke: #7c4a0a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0 10; }
+/* pattern fills: use on rects, rotate the rect for side borders */
+.illuminated-manuscript__vine { fill: url(#im-vine); }
+.illuminated-manuscript__diaper { fill: url(#im-diaper); stroke: none; }
+.illuminated-manuscript__ruling { fill: url(#im-ruling); }
+/* pen-outlined painting */
+.illuminated-manuscript__paint { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+/* display capitals in alternating pigments */
+.illuminated-manuscript__caps { font-size: 80px; text-anchor: middle; fill: var(--vermilion); }
+.illuminated-manuscript__caps :nth-child(odd) { fill: var(--lapis); }
+</style>
+<style id="scene">
+body { margin: 0; }
+.scene {
+  position: relative; box-sizing: border-box; display: flex;
+  width: 1280px; height: 800px; padding: 24px; overflow: hidden;
+  background: radial-gradient(circle at 35% 20%, #34406b, #141a30 75%);
+}
+.scene::before { content: ""; position: absolute; inset: 9px; border-radius: 7px; background: #5b1c12; box-shadow: 0 6px 18px #0009, inset 0 0 0 2px #8d3a22; }
+.scene svg { position: relative; flex: none; box-shadow: 0 2px 0 #cdb27a, 0 4px 0 #8a6c3d, 0 6px 0 #d8c08b, 0 8px 0 #7d6034; }
+.scene::after { content: ""; position: absolute; top: 24px; bottom: 24px; left: 550px; width: 180px; background: linear-gradient(90deg, #5a341000, #5a34101f 60%, #3a1d0799 50%, #5a341026 62%, #5a341000); background: linear-gradient(90deg, #5a341000, #5a341030 40%, #3a1d0790 50%, #5a341030 60%, #5a341000); }
+</style>
+</head>
+<body>
+<main class="scene">
+<!-- use:start -->
+<svg class="illuminated-manuscript" viewBox="0 0 616 752" width="616" height="752">
+<defs>
+<linearGradient id="im-gold" x2="1" y2="1"><stop stop-color="var(--gold-light)"/><stop offset=".28" stop-color="var(--gold)"/><stop offset=".46" stop-color="var(--gold-deep)"/><stop offset=".58" stop-color="var(--gold-light)"/><stop offset=".78" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold-deep)"/></linearGradient>
+<filter id="im-gild" x="-8%" y="-8%" width="118%" height="118%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="h"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2"/>
+<feComposite in="h" operator="arithmetic" k2=".6" k3=".5"/>
+<feSpecularLighting surfaceScale="7" specularConstant=".9" specularExponent="24" lighting-color="#fffbe0"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+<feComposite in2="SourceAlpha" operator="in" result="s"/><feComposite in="SourceGraphic" in2="s" operator="arithmetic" k2="1" k3="1"/>
+<feDropShadow dx="1.5" dy="2.5" stdDeviation="1.4" flood-color="#2a1505" flood-opacity=".55"/></filter>
+<filter id="im-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="5"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .22 0 0 0 0 .06 0 0 0 1.1 -.44"/></filter>
+<pattern id="im-diaper" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 10 10 0 20 10 10 20Z" fill="none" stroke="#fff" stroke-opacity=".32"/><circle cx="10" cy="10" r="1.7" fill="var(--gold-light)"/></pattern>
+<pattern id="im-ruling" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5H28" stroke="#9c5a48" stroke-opacity=".5"/></pattern>
+<path id="im-leaf" d="M0 0C-5 1-10-1-12-6-8-7-6-9-7-14-4-13-2-16 0-21 2-16 4-13 7-14 6-9 8-7 12-6 10-1 5 1 0 0Z"/>
+<g id="im-half" fill="none" stroke="var(--verdigris)" stroke-width="2.4" stroke-linecap="round"><path d="M0 30C20 4 60 4 80 30M70 20C76 42 54 54 40 47 27 40 31 26 44 28M80 30Q90 24 92 14M4 26Q12 34 12 44"/><g stroke="var(--ink)" stroke-width="1"><use href="#im-leaf" fill="currentColor" transform="translate(42 28)rotate(95)scale(1.1)"/><g fill="url(#im-gold)"><use href="#im-leaf" transform="translate(15 17)rotate(-45)scale(.62)"/><circle cx="92" cy="10" r="4.6"/><circle cx="12" cy="48" r="4.6"/></g></g></g>
+<pattern id="im-vine" width="320" height="60" patternUnits="userSpaceOnUse"><use href="#im-half" color="var(--lapis)"/><use href="#im-half" color="var(--vermilion)" transform="rotate(180 80 30)"/><use href="#im-half" color="var(--verdigris)" x="160"/><use href="#im-half" color="var(--vermilion)" transform="rotate(180 160 30)"/></pattern>
+<g id="im-bee" class="illuminated-manuscript__paint" stroke-width="1"><g fill="#fff8e4"><ellipse cx="-8" cy="-4" rx="7" ry="3.6" transform="rotate(20)"/><ellipse cx="8" cy="-4" rx="7" ry="3.6" transform="rotate(-20)"/></g><ellipse rx="4.6" ry="8.5" fill="var(--gold)"/><path d="M-3-2h6M-3 3h6" stroke-width="2.6"/></g>
+<g id="im-boss"><circle r="27" class="illuminated-manuscript__gold"/><circle r="19" fill="var(--lapis)" stroke="var(--ink)"/><use href="#im-bee" transform="scale(1.35)"/></g>
+<g id="im-skep" class="illuminated-manuscript__paint"><path d="M-46 0C-50-50-30-88 0-88S50-50 46 0Z" fill="#dfac4c"/><path fill="none" d="M-46-14q46 12 92 0M-46-30q46 12 92 0M-43-46q43 11 86 0M-36-62q36 10 72 0M-25-76q25 8 50 0"/><path d="M-10 0v-10a10 10 0 0 1 20 0V0Z"/></g>
+</defs>
+<rect class="illuminated-manuscript__grain" width="616" height="752"/>
+<!-- borders -->
+<rect class="illuminated-manuscript__vine" width="480" height="60" transform="translate(88 16)"/>
+<rect class="illuminated-manuscript__vine" width="560" height="60" transform="translate(76 88)rotate(90)"/>
+<rect class="illuminated-manuscript__vine" width="240" height="60" transform="translate(84 662)"/>
+<use href="#im-boss" x="46" y="46"/><use href="#im-boss" x="46" y="692"/>
+<use href="#im-leaf" class="illuminated-manuscript__gold" transform="translate(567 47)rotate(40)"/>
+<!-- great initial -->
+<g class="illuminated-manuscript__paint" transform="translate(92 88)">
+<rect width="358" height="412" fill="var(--lapis)" stroke-width="13"/><rect class="illuminated-manuscript__diaper" width="358" height="412"/>
+<g fill="#f7ebcb"><path d="M24 352C8 300 44 260 24 206S10 110 26 64" fill="none" stroke="#f7ebcb" stroke-width="2.5"/><use href="#im-leaf" transform="translate(26 68)"/><use href="#im-leaf" transform="translate(19 142)rotate(35)"/><use href="#im-leaf" transform="translate(29 236)rotate(-35)"/><use href="#im-leaf" transform="translate(20 322)rotate(35)"/><use href="#im-leaf" transform="translate(308 56)rotate(45)scale(1.6)"/><use href="#im-leaf" transform="translate(290 199)rotate(90)scale(1.6)"/><use href="#im-leaf" transform="translate(312 366)rotate(130)scale(1.4)"/></g>
+<path id="im-up" d="M98 48H176C226 48 252 80 252 118S226 190 176 190H98Z" fill="var(--vermilion)"/><use href="#im-up" class="illuminated-manuscript__diaper" style="fill:url(#im-diaper)"/>
+<path d="M98 208H184C246 208 280 244 280 286S246 364 184 364H98Z" fill="#a9c6d8"/>
+<path d="M95 168H240V195H95ZM95 336Q170 316 262 336V370H95Z" fill="var(--verdigris)"/>
+<path d="M112 167h116v8H112Z" fill="#8a5527"/><use href="#im-skep" x="170" y="167"/>
+<use href="#im-bee" transform="translate(119 78)rotate(-40)"/><use href="#im-bee" transform="translate(224 88)rotate(35)"/><use href="#im-bee" transform="translate(122 238)rotate(50)"/><use href="#im-bee" transform="translate(130 276)rotate(20)"/>
+<use href="#im-skep" transform="translate(123 349)scale(.42)"/>
+<g transform="translate(14)">
+<path d="M144 352h20M170 352h20" stroke-width="8"/>
+<path d="M150 260C138 290 134 326 131 346Q164 354 197 346C194 320 190 288 180 260Z" fill="var(--vermilion)"/><path d="M152 304 148 344M166 306V348M178 304 184 344M143 300Q166 308 190 299" fill="none"/>
+<path d="M176 268Q192 298 218 280L214 268Q198 276 190 262Z" fill="var(--vermilion)"/><circle cx="219" cy="274" r="6" fill="#eec39a"/>
+<path d="M214 262h22l-3 16h-16Z" fill="#a35a2c"/><path d="M225 258q-10-9 0-17t-5-17" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M140 268C138 232 148 217 167 217S192 236 191 268Q166 280 140 268Z" fill="#f7ebcb"/><circle cx="169" cy="242" r="14" fill="#dfac4c"/><path d="M156 238h26M156 247h26M164 230v25M174 230v25" stroke-width="1.2"/>
+</g>
+<path class="illuminated-manuscript__gold" fill-rule="evenodd" d="M28 26H190C268 26 300 68 300 114 300 156 284 186 250 198 302 210 332 244 332 292 332 350 290 386 206 386H28C44 376 48 364 48 346V66C48 48 44 36 28 26ZM100 50H176C226 50 250 80 250 118S226 188 176 188H100ZM100 210H184C246 210 278 244 278 286S246 362 184 362H100Z"/>
+<path class="illuminated-manuscript__punch" d="M74 56V358M232 50C290 76 288 156 234 184M246 214C322 244 322 330 244 362"/>
+<rect class="illuminated-manuscript__frame" width="358" height="412"/><rect x="8" y="8" width="342" height="396" fill="none" stroke="var(--vermilion)" stroke-width="3"/>
+</g>
+<!-- script -->
+<path d="M464 165h120m0 82H464m0 82h120m0 82H464m0 82h120" fill="none" stroke="#9c5a48" stroke-opacity=".5"/>
+<text class="illuminated-manuscript__caps"><tspan x="524" y="158">E</tspan><tspan x="524" y="240">H</tspan><tspan x="524" y="322">O</tspan><tspan x="524" y="404">L</tspan><tspan x="524" y="486">D</tspan></text>
+<g transform="translate(92 508)" font-size="23"><rect class="illuminated-manuscript__ruling" y="1" width="492" height="112" transform="translate(0 4)"/>
+<text y="28" textLength="492" lengthAdjust="spacingAndGlyphs">the bee, least among all winged labourers, who</text>
+<text y="56" textLength="492" lengthAdjust="spacingAndGlyphs">keepeth no idle hour from May until the frost,</text>
+<text y="84" textLength="492" lengthAdjust="spacingAndGlyphs">and layeth up in wax and in the quiet dark the</text>
+<text y="112" textLength="492" lengthAdjust="spacingAndGlyphs">whole gold of summer, for them that come after</text></g>
+<!-- snail knight -->
+<g class="illuminated-manuscript__paint" transform="translate(404 735)">
+<path d="M-74 0H176M-60 0l-4-8M88 0l4-9M96 0l7-6M150 0l-3-8" stroke="var(--verdigris)" stroke-width="3"/>
+<path d="M-70 0C-50-12-20-14 10-14 34-14 40-30 44-48 46-58 60-60 66-50 70-36 62-8 46 0Z" fill="#d8b77c"/>
+<circle cx="-14" cy="-40" r="32" fill="var(--vermilion)"/><path d="M18-40A28 28 0 0 0-38-40 23 23 0 0 0 8-40 18 18 0 0 0-28-40 13 13 0 0 0-2-40 8 8 0 0 0-18-40" fill="none" stroke="var(--gold-light)" stroke-width="3.5"/>
+<path d="M44-68C32-90 18-86 12-72 26-76 34-66 44-60Z" fill="var(--lapis)"/><path d="M52-72 48-88M62-72 68-88" stroke-width="3"/><circle cx="48" cy="-88" r="3"/><circle cx="68" cy="-88" r="3"/>
+<path d="M42-46V-67Q56-80 70-67L75-46Z" fill="#c3cacd"/><path d="M55-60H72M63-56v8" stroke-width="2.6"/>
+<path d="M112-43 108-66 82-52 90-40Z" fill="var(--lapis)"/><path d="M4-29 140-46" stroke-width="7"/><path d="M4-29 140-46" stroke="var(--gold-light)" stroke-width="3.5"/>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="illuminated-manuscript" viewBox="0 0 616 752" width="616" height="752">
+<defs><g id="tile" class="illuminated-manuscript__paint"><rect width="78" height="78" fill="currentColor" stroke-width="8"/><rect class="illuminated-manuscript__diaper" width="78" height="78"/><rect class="illuminated-manuscript__frame" width="78" height="78" style="stroke-width:5"/></g></defs>
+<rect class="illuminated-manuscript__grain" width="616" height="752"/>
+<rect class="illuminated-manuscript__vine" width="480" height="60" transform="translate(48 16)"/>
+<rect class="illuminated-manuscript__vine" width="560" height="60" transform="translate(600 88)rotate(90)"/>
+<rect class="illuminated-manuscript__vine" width="320" height="60" transform="translate(204 662)"/>
+<use href="#im-boss" x="570" y="46"/><use href="#im-boss" x="570" y="692"/>
+<rect class="illuminated-manuscript__gold" x="529" y="92" width="7" height="504"/>
+<g transform="translate(32 84)"><rect class="illuminated-manuscript__ruling" width="228" height="504" transform="translate(0 4)"/>
+<use href="#tile" y="39" color="var(--lapis)"/><text class="illuminated-manuscript__gold" x="39" y="102" font-size="70" text-anchor="middle">T</text>
+<text y="28" textLength="228" lengthAdjust="spacingAndGlyphs" fill="var(--vermilion)">Of the house of the bees</text>
+<text x="90" y="56" textLength="138" lengthAdjust="spacingAndGlyphs">he house of bees</text>
+<text x="90" y="84" textLength="138" lengthAdjust="spacingAndGlyphs">is woven of rye,</text>
+<text x="90" y="112" textLength="138" lengthAdjust="spacingAndGlyphs">bound with briar</text>
+<text y="140" textLength="228" lengthAdjust="spacingAndGlyphs">and daubed against the wet.</text>
+<text y="168" textLength="228" lengthAdjust="spacingAndGlyphs">Set it low, facing morning,</text>
+<text y="196" textLength="228" lengthAdjust="spacingAndGlyphs">beside thyme and clean wat-</text>
+<text y="224" textLength="228" lengthAdjust="spacingAndGlyphs">er, far from smoke and yew.</text>
+<text y="252" textLength="228" lengthAdjust="spacingAndGlyphs">Speak softly at their door</text>
+<text y="280" textLength="228" lengthAdjust="spacingAndGlyphs">and tell them every birth,</text>
+<text y="308" textLength="228" lengthAdjust="spacingAndGlyphs">each wedding and each death</text>
+<text y="336" textLength="228" lengthAdjust="spacingAndGlyphs">in thy house, lest they be</text>
+<text y="364" textLength="228" lengthAdjust="spacingAndGlyphs">grieved and fly from thee.</text>
+<text y="392" textLength="228" lengthAdjust="spacingAndGlyphs">Their queen goeth not out,</text>
+<text y="420" textLength="228" lengthAdjust="spacingAndGlyphs">but is served within doors</text>
+<text y="448" textLength="228" lengthAdjust="spacingAndGlyphs">by maidens bearing bread.</text>
+<text y="476" textLength="228" lengthAdjust="spacingAndGlyphs">No drone may sit at table</text>
+<text y="504" textLength="228" lengthAdjust="spacingAndGlyphs">when the ivy is in flower.</text></g>
+<g transform="translate(288 84)"><rect class="illuminated-manuscript__ruling" width="228" height="504" transform="translate(0 4)"/>
+<use href="#tile" y="263" color="var(--vermilion)"/><text class="illuminated-manuscript__gold" x="39" y="326" font-size="70" text-anchor="middle">O</text>
+<text y="28" textLength="228" lengthAdjust="spacingAndGlyphs">Of three hives, keep two;</text>
+<text y="56" textLength="228" lengthAdjust="spacingAndGlyphs">the third is for the snow.</text>
+<text y="84" textLength="228" lengthAdjust="spacingAndGlyphs">Take honey at the new moon</text>
+<text y="112" textLength="228" lengthAdjust="spacingAndGlyphs">with a feather and a knife</text>
+<text y="140" textLength="228" lengthAdjust="spacingAndGlyphs">of horn, and leave behind</text>
+<text y="168" textLength="228" lengthAdjust="spacingAndGlyphs">as much as thou dost carry.</text>
+<text y="196" textLength="228" lengthAdjust="spacingAndGlyphs">So shall the meadow know</text>
+<text y="224" textLength="228" lengthAdjust="spacingAndGlyphs">thy hand and not fear it.</text>
+<text y="252" textLength="228" lengthAdjust="spacingAndGlyphs" fill="var(--vermilion)">Of the swarm at midsummer</text>
+<text x="90" y="280" textLength="138" lengthAdjust="spacingAndGlyphs">n a warm morning</text>
+<text x="90" y="308" textLength="138" lengthAdjust="spacingAndGlyphs">they rise as one</text>
+<text x="90" y="336" textLength="138" lengthAdjust="spacingAndGlyphs">brown cloud, and</text>
+<text y="364" textLength="228" lengthAdjust="spacingAndGlyphs">hang from a bough like one</text>
+<text y="392" textLength="228" lengthAdjust="spacingAndGlyphs">great humming fruit. Go to</text>
+<text y="420" textLength="228" lengthAdjust="spacingAndGlyphs">them singing, with a clean</text>
+<text y="448" textLength="228" lengthAdjust="spacingAndGlyphs">skep rubbed with balm, and</text>
+<text y="476" textLength="228" lengthAdjust="spacingAndGlyphs">they will follow thee home.</text>
+<text y="504" textLength="228" lengthAdjust="spacingAndGlyphs" fill="var(--vermilion)">Here endeth the first leaf</text></g>
+<use href="#im-bee" transform="translate(236 634)rotate(-70)"/><use href="#im-bee" transform="translate(300 626)rotate(-100)"/><use href="#im-bee" transform="translate(366 636)rotate(-80)"/>
+<!-- hare -->
+<g class="illuminated-manuscript__paint" transform="translate(136 735)" fill="#c08f5c">
+<path d="M-104 0H62M-84 0l-4-9M-76 0l5-7M56 0l4-8" stroke="var(--verdigris)" stroke-width="3"/>
+<circle cx="43" cy="-15" r="8" fill="#fff8e4"/>
+<path d="M16-78C18-100 30-110 40-109 40-96 32-82 22-74Z"/><path d="M8-79C6-98 13-111 21-113 25-100 22-86 16-76Z"/>
+<path d="M30 0C46-8 46-34 35-52 28-64 12-66 7-56 0-42 4-20-4-8L-18-6Q-24 0-14 0Z"/><path d="M36-6C20 4 6-12 14-26 20-36 34-34 38-26" fill="none"/>
+<path d="M22-62C16-54 4-56-4-60-14-62-16-68-10-73-4-82 10-86 20-79 27-73 27-67 22-62Z"/><circle cx="1" cy="-73" r="2.4" fill="var(--ink)"/>
+<path d="M4-57Q16-50 29-59L31-51Q17-42 3-48Z" fill="var(--vermilion)"/>
+<path d="M-72-45-68-66-42-53-50-41Z" fill="var(--vermilion)"/><path d="M34-34-100-47" stroke-width="7"/><path d="M34-34-100-47" stroke="var(--gold-light)" stroke-width="3.5"/>
+<path d="M-28-56H0V-36Q-2-20-14-13-26-20-28-36Z" fill="var(--lapis)"/><path d="M-14-52V-19M-25-39H-3" stroke="var(--gold-light)" stroke-width="4"/>
+</g>
+</svg>
+</main>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket 318 in fares.py</title>
+<style id="scene">
+:root{--ink:#12302f;--sea:#b9cbc8;--dim:#3a514d;--moss:#1f5a2e;--red:#c2331a;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+--sans:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sea);color:var(--ink);font:500 16px/1.35 var(--sans)}
+main{position:relative;display:grid;grid-template-columns:190px repeat(3,minmax(0,1fr));height:100vh;min-height:720px}
+aside,article{display:grid;grid-template-rows:168px 140px minmax(0,1fr) 140px}
+.defs{position:absolute;width:0;height:0}
+
+/* column heads and the commit line */
+header{position:relative;padding:54px 20px 0 24px}
+h2{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.025em}
+header p{margin-top:9px;font-size:15px;line-height:1.3}
+header b{font-weight:700}
+.tidy h2{color:var(--moss)}
+.fix h2{color:#9c2410}
+header::after{content:"";position:absolute;left:24px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--sea);border:3px solid var(--ink)}
+.tidy header::after{background:var(--moss);border-color:var(--moss)}
+.fix header::after{background:var(--red);border-color:var(--red)}
+.found header::before,.tidy header::before{content:"";position:absolute;left:40px;top:35px;width:calc(100% - 16px);height:2px;background:var(--ink)}
+.here{--c:calc((100% - 190px)/3);position:absolute;top:22px;left:calc(208px + 2*var(--c));width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;animation:walk 12s ease-in-out infinite}
+
+/* the rest of the file */
+.n{padding:24px 16px 0 24px}
+.n svg{display:block;width:100%;height:88px;font:14px var(--mono);fill:var(--dim)}
+
+/* the touched function: one white band across time */
+.lit{background:#fff;padding:34px 20px 26px 24px;display:flex;flex-direction:column;justify-content:space-between}
+article .lit{border-left:1px solid #d3dedc}
+pre{font:500 18px/29px var(--mono);font-variant-ligatures:none}
+.cap{font-size:17px;font-weight:700}
+.found .cap{color:#6d5200}
+.tidy .cap{color:var(--moss)}
+.fix .cap{color:var(--red)}
+mark{color:inherit;padding:3px 0;border-radius:2px;background:linear-gradient(var(--s),var(--s)) 0 0/100% 100% no-repeat var(--t);animation:sweep 12s ease-in-out infinite both}
+.found mark{--s:#f1cc5c;--t:#faefc8}
+.tidy mark{--s:#a5d79c;--t:#ddf0d8;animation-delay:4s}
+.bug{color:var(--red);font-weight:700}
+.hit{display:block;margin:0 -10px;padding:0 10px;background:#fde2da;border-radius:3px}
+.hit b{color:#fff;background:var(--red);margin:0 -4px;padding:3px 4px;border-radius:3px;animation:ring 12s ease-in-out 8s infinite both}
+
+/* row labels */
+aside>*{padding-left:32px;padding-right:12px}
+.file{padding-top:60px;font:700 18px/1.3 var(--mono)}
+.lab{padding-top:24px;font-size:15px;color:var(--dim)}
+aside .lit{display:block;padding-top:36px;font-size:18px;font-weight:700;line-height:1.3}
+
+@keyframes walk{
+0%{left:208px;opacity:0}4%,25%{left:208px;opacity:1}
+33%,58%{left:calc(208px + var(--c))}
+66%,94%{left:calc(208px + 2*var(--c));opacity:1}
+100%{left:calc(208px + 2*var(--c));opacity:0}}
+@keyframes sweep{0%{background-size:0 100%}8%,34%{background-size:100% 100%}42%,100%{background-size:0 100%}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #c2331a55}8%,30%{box-shadow:0 0 0 5px #c2331a55}40%,100%{box-shadow:0 0 0 0 #c2331a55}}
+
+@media (max-width:1179px){
+main{display:block;height:auto;min-height:100vh}
+aside,article{display:block}
+aside .lab,aside .lit,.here,header::before,header::after{display:none}
+aside>.file{padding:10px 16px 0;font-size:15px}
+header{display:flex;align-items:center;gap:14px;padding:7px 16px}
+h2{font-size:28px;min-width:92px}
+header p{margin:0;font-size:13px;line-height:17px}
+header b{display:block}
+article .lit{border:0;display:block;padding:9px 16px}
+pre{font-size:15px;line-height:19px}
+mark,.hit b{padding-top:1px;padding-bottom:1px}
+.cap{margin-top:6px;font-size:14px}
+.found .cap,.tidy .n,.found .n:last-child,.fix header+.n{display:none}
+.n{padding:2px 16px 6px}
+.fix .n{padding-top:8px}
+.n::before{content:"Not this ticket: left alone";display:block;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:2px}
+.n svg{height:84px}
+}
+@media (prefers-reduced-motion:reduce){
+.here,mark,.hit b{animation:none}
+.hit b{box-shadow:0 0 0 5px #c2331a55}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="up"><text y="14">def surch(d,w):</text><text x="17" y="35">tmp2=w*1.07</text><text x="17" y="56">if d==6 or d==7: tmp2=tmp2+3</text><text x="17" y="77">return tmp2   # why 3?</text></g>
+<g id="down"><text y="14">def bike(p,b):</text><text x="34" y="35"># TODO</text><text x="34" y="56">if b==True: return p+4.5</text><text x="34" y="77">else: return p</text></g>
+</defs></svg>
+<main>
+<aside>
+<div class="file">fares.py</div>
+<div class="lab">Not this ticket:<br>left alone</div>
+<div class="lit">The one function this ticket opens</div>
+<div class="lab">Not this ticket:<br>left alone</div>
+</aside>
+
+<article class="found">
+<header><h2>Found</h2><p><b>Ticket 318</b> Age 12 is charged full fare</p></header>
+<div class="n"><svg aria-hidden="true"><use href="#up"/></svg></div>
+<div class="lit"><pre>def fare(<mark>x, p</mark>):
+    <mark># p = p * 0.9</mark>
+    <mark># old promo??</mark>
+    <mark>tmp = p</mark>
+    if <mark>x</mark> <span class="bug">&lt;</span> 12:
+        <mark>tmp</mark> = p * 0.5
+    return <mark>tmp</mark></pre><p class="cap">Stale lines, nameless values</p></div>
+<div class="n"><svg aria-hidden="true"><use href="#down"/></svg></div>
+</article>
+
+<article class="tidy">
+<header><h2>Tidied</h2><p><b>Commit 1</b> Clear names, dead lines gone</p></header>
+<div class="n"><svg aria-hidden="true"><use href="#up"/></svg></div>
+<div class="lit"><pre>def fare(<mark>age, price</mark>):
+    if <mark>age</mark> <span class="bug">&lt;</span> 12:
+        <mark>return price</mark> * 0.5
+    return <mark>price</mark></pre><p class="cap">Easier to read, same result</p></div>
+<div class="n"><svg aria-hidden="true"><use href="#down"/></svg></div>
+</article>
+
+<article class="fix">
+<header><h2>Fixed</h2><p><b>Commit 2</b> Age 12 rides at half fare</p></header>
+<div class="n"><svg aria-hidden="true"><use href="#up"/></svg></div>
+<div class="lit"><pre>def fare(age, price):
+<span class="hit">    if age <b>&lt;=</b> 12:</span>        return price * 0.5
+    return price</pre><p class="cap">One character to review</p></div>
+<div class="n"><svg aria-hidden="true"><use href="#down"/></svg></div>
+</article>
+<i class="here" aria-hidden="true"></i>
+</main>
+</body>
+</html>

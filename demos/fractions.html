@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plum cake, card no. 12</title>
+<style id="core">
+.fractions {
+  --fractions-font: "Palatino Linotype", Palatino, "Book Antiqua", P052, "Noto Serif", "Times New Roman", serif; /* pick a face with lining figures */
+  --fractions-size: 3.5rem;   /* size of the whole line */
+  --fractions-ink: #7a1f58;   /* colour of the fractions only */
+  --fractions-scale: .6;      /* small figures, relative to full-size ones */
+  --fractions-cap: .7em;      /* figure height of the font */
+  --fractions-weight: .018em; /* thickens shrunken figures to match the text */
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--fractions-size) / 1.15 var(--fractions-font);
+}
+
+/* 1. One symbol: type the character itself (¼ ½ ¾).
+      Typed 5/16 is converted too, if the font has the OpenType "frac" feature.
+      Wrap the fraction only, or other numbers may shrink as well. */
+.fractions__num {
+  color: var(--fractions-ink);
+  font-variant-numeric: diagonal-fractions;
+  white-space: nowrap;
+}
+
+/* 2. Any other fraction, in any font: <sup>7</sup>&frasl;<sub>8</sub> */
+.fractions__made {
+  color: var(--fractions-ink);
+  white-space: nowrap;
+}
+.fractions__made sup,
+.fractions__made sub {
+  font-size: calc(var(--fractions-scale) * 1em);
+  line-height: 0;
+  vertical-align: baseline;
+  -webkit-text-stroke: var(--fractions-weight) currentColor;
+}
+.fractions__made sup {
+  /* lifts the top of the small figure to the top of a full-size one */
+  vertical-align: calc(var(--fractions-cap) * (1 / var(--fractions-scale) - 1));
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  padding: 28px;
+  background: #35132b;
+  color: #38202f;
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", P052, "Noto Serif", "Times New Roman", serif;
+}
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 40px 48px;
+  background: #f9edd3;
+  border-radius: 5px;
+  box-shadow: 0 18px 40px #0006;
+}
+/* flour, on the card and spilling over its edge */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .99 0 0 0 0 .96 9 0 0 0 -5'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)'/%3E%3C/svg%3E");
+  --spill: radial-gradient(46% 42% at 100% 0, #000, #0000), radial-gradient(40% 34% at 34% 100%, #000, #0000), radial-gradient(18% 40% at 0 22%, #000c, #0000);
+  -webkit-mask: var(--spill);
+  mask: var(--spill);
+}
+.card > * { position: relative; }
+
+.recipe {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.recipe header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #7a1f58;
+}
+h1 { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.2; }
+header p, .tag { margin: 0; font-size: 18px; font-style: italic; color: #6b5548; }
+.tag { margin-bottom: 4px; }
+.typed { color: #806b5a; }
+.note {
+  --fractions-size: 18px;
+  line-height: 1.45;
+  padding-top: 12px;
+  border-top: 1px solid #cdb795;
+}
+
+.giant { display: block; width: 100%; height: auto; }
+.giant .glyph { font-size: 600px; fill: #7a1f58; }
+.giant path { fill: none; stroke: #38202f; stroke-width: 1.5; }
+.giant .guide { stroke: #b79d78; stroke-width: 1; stroke-dasharray: 3 6; }
+.giant .label { font-size: 17px; font-style: italic; fill: #38202f; }
+
+@media (max-width: 960px) {
+  body { padding: 12px; }
+  .card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; }
+  .card::before { inset: -12px; }
+  .recipe { gap: 14px; }
+  h1 { font-size: 28px; }
+  header p, .tag { font-size: 16px; }
+  .recipe ul { --fractions-size: 38px; }
+  .note { --fractions-size: 16px; }
+  .giant { max-width: 560px; margin: auto; }
+  .giant .label { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <section class="recipe">
+    <header>
+      <h1>Plum cake</h1>
+      <p>serves eight, 50 minutes</p>
+    </header>
+
+    <div>
+      <p class="tag">as typed</p>
+      <ul class="fractions typed">
+        <li>3/4 cup sugar</li>
+        <li>1/2 tsp clove</li>
+        <li>7/8 cup flour</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="tag">as set</p>
+      <!-- use:start -->
+      <ul class="fractions">
+        <li><span class="fractions__num">¾</span> cup sugar</li>
+        <li><span class="fractions__num">½</span> tsp clove</li>
+        <li><span class="fractions__made"><sup>7</sup>&frasl;<sub>8</sub></span> cup flour</li>
+      </ul>
+      <!-- use:end -->
+    </div>
+
+    <p class="fractions note">The type case had ¾ and ½ but no <span class="fractions__made"><sup>7</sup>&frasl;<sub>8</sub></span>, so the printer made one up from small figures.</p>
+  </section>
+
+  <svg class="giant" viewBox="28 30 584 480" role="img" aria-label="A very large ¾ with its three parts marked">
+    <path class="guide" d="M40 60H600M40 480H600"/>
+    <text class="glyph" x="70" y="480" textLength="500" lengthAdjust="spacingAndGlyphs">¾</text>
+    <path d="M54 60H40V310H54M586 235H600V480H586M426 100H464"/>
+    <text class="label" x="40" y="340">numerator<tspan x="40" dy="1.2em">small, raised</tspan></text>
+    <text class="label" x="472" y="106">diagonal bar</text>
+    <text class="label" x="600" y="186" text-anchor="end">denominator<tspan x="600" dy="1.2em">small, lowered</tspan></text>
+  </svg>
+</main>
+</body>
+</html>

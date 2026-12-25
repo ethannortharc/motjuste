@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moth night at Sallow Fen</title>
+<style id="scene">
+:root{--night:#251d36;--node:#3d3258;--cloth:#f2eee3;--ember:#ee6c45;--pond:#3fae a2;--pond:#3faea2;--lamp:#e3a127}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night)}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--cloth)}
+svg{display:block;width:100%;height:100vh}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{fill:var(--cloth);font-weight:500}
+.big,.n,.sum{font-weight:700}
+.sub{opacity:.82}
+.ink text{fill:var(--night)}
+.a{color:var(--ember)}.b{color:var(--pond)}.c{color:var(--lamp)}
+.ink .a{--k:var(--ember)}.ink .b{--k:var(--pond)}.ink .c{--k:var(--lamp)}
+.ink use{--m:var(--night)}
+.block{fill:currentColor}
+.rule{stroke:var(--night);stroke-width:2;opacity:.55}
+.cut{stroke:var(--cloth);stroke-width:2;stroke-dasharray:7 6;opacity:.6}
+
+.wires path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:var(--w,13);stroke-dasharray:var(--line,var(--d));stroke-dashoffset:60;animation:carry 7s linear infinite}
+.base{--line:none;--w:3;opacity:.5}
+.n1{--d:.01 99.99}
+.n2{--d:.01 7 .01 92.98}
+.n3{--d:.01 7 .01 7 .01 85.97}
+.n4{--d:.01 7 .01 7 .01 7 .01 78.96}
+.scan{stroke:var(--night);stroke-width:3;opacity:.4;animation:across 7s linear infinite}
+.sum{transform-box:fill-box;transform-origin:50% 60%;animation:land 7s ease-in-out infinite}
+@keyframes carry{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes across{from{transform:translateX(0)}to{transform:translateX(280px)}}
+@keyframes down{from{transform:translateY(0)}to{transform:translateY(162px)}}
+@keyframes land{0%,74%,100%{transform:scale(1)}90%{transform:scale(1.05)}}
+
+.wide .big{font-size:44px}.wide .sub{font-size:20px}
+.wide .n{font-size:32px}.wide .add{font-size:26px;font-weight:600}
+.wide .tag{font-size:19px}.wide .sum{font-size:130px}
+.tall .big{font-size:23px}.tall .sub,.tall .tag{font-size:12.5px}
+.tall .n{font-size:22px}.tall .add{font-size:16px;font-weight:600}
+.tall .sum{font-size:50px}
+.tall .wires{--w:7}.tall .base{--w:2}
+.tall .scan{animation-name:down;stroke-width:2}
+
+@media (max-width:820px){.wide{display:none}.tall{display:block;min-height:640px}}
+@media (prefers-reduced-motion:reduce){.wires path,.sum,.scan{animation:none}.scan{display:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H3M3 4H6" stroke="#cfc6b2" stroke-width=".7"/></pattern>
+<g id="body" style="stroke:var(--k,#251d36)" fill="none" stroke-linecap="round"><path d="M0-7V8" stroke-width="4"/></g>
+<path id="feel" d="M-1-8Q-3-16-8-19M1-8Q3-16 8-19" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+<g id="a" style="fill:var(--m,#ee6c45);stroke:none"><use href="#feel" style="stroke:var(--m,#ee6c45)"/><path d="M0-5C5-15 17-18 22-13C22-4 15 3 8 4C13 8 10 16 5 16C2 14 0 9 0 6C0 9-2 14-5 16C-10 16-13 8-8 4C-15 3-22-4-22-13C-17-18-5-15 0-5Z"/><use href="#body"/></g>
+<g id="b" style="fill:var(--m,#3faea2);stroke:none"><use href="#feel" style="stroke:var(--m,#3faea2)"/><path d="M0-14C5-13 9-5 19 12C13 18 5 16 0 11C-5 16-13 18-19 12C-9-5-5-13 0-14Z"/><use href="#body"/></g>
+<g id="c" style="fill:var(--m,#e3a127);stroke:none"><use href="#feel" style="stroke:var(--m,#e3a127)"/><path d="M0-8C6-16 16-16 20-10C18-3 12 0 6 1C9 8 12 14 10 20C5 18 2 10 0 6C-2 10-5 18-10 20C-12 14-9 8-6 1C-12 0-18-3-20-10C-16-16-6-16 0-8Z"/><use href="#body"/></g>
+<g id="sheet"><path fill="#f2eee3" d="M0 0H233.3V120H0Z"/><path fill="url(#weave)" d="M0 0H233.3V120H0Z"/></g>
+<g id="s1"><use href="#sheet"/><use href="#a" transform="translate(38 33)rotate(-20)"/><use href="#c" transform="translate(115 30)rotate(15)"/><use href="#a" transform="translate(193 37)rotate(30)"/><use href="#b" transform="translate(42 87)rotate(40)"/><use href="#a" transform="translate(121 88)rotate(-10)"/><use href="#c" transform="translate(197 85)rotate(-30)"/></g>
+<g id="s2"><use href="#sheet"/><use href="#b" transform="translate(40 32)rotate(25)"/><use href="#b" transform="translate(113 35)rotate(-35)"/><use href="#c" transform="translate(192 32)rotate(-12)"/><use href="#b" transform="translate(38 86)rotate(-15)"/><use href="#a" transform="translate(118 88)rotate(22)"/><use href="#b" transform="translate(196 87)rotate(50)"/></g>
+<g id="s3"><use href="#sheet"/><use href="#c" transform="translate(32 33)rotate(-25)"/><use href="#a" transform="translate(88 31)rotate(12)"/><use href="#b" transform="translate(147 34)rotate(-30)"/><use href="#c" transform="translate(202 32)rotate(20)"/><use href="#b" transform="translate(58 88)rotate(18)"/><use href="#c" transform="translate(118 89)rotate(-8)"/><use href="#a" transform="translate(180 87)rotate(-24)"/></g>
+<g id="s4"><use href="#sheet"/><use href="#a" transform="translate(40 34)rotate(18)"/><use href="#c" transform="translate(116 32)rotate(-22)"/><use href="#a" transform="translate(194 34)rotate(-14)"/><use href="#a" transform="translate(38 88)rotate(-32)"/><use href="#b" transform="translate(119 87)rotate(12)"/><use href="#a" transform="translate(196 87)rotate(26)"/></g>
+<g id="k"><path fill="#3d3258" d="M0 0H130V144H0Z"/><use href="#a" transform="translate(40 50)scale(.75)"/><use href="#b" transform="translate(40 86)scale(.75)"/><use href="#c" transform="translate(40 122)scale(.75)"/></g>
+<g id="j"><path fill="#3d3258" d="M0 0H58V162H0Z"/><use href="#a" transform="translate(18 48)scale(.55)"/><use href="#b" transform="translate(18 92)scale(.55)"/><use href="#c" transform="translate(18 136)scale(.55)"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Four sheets of moths are counted by four nodes at once; three more nodes each add up one kind: 10 ember, 8 pondwing, 7 lantern.">
+<text class="big" x="48" y="68">split</text><text class="sub" x="48" y="104">one night, four sheets</text>
+<text class="big" x="328" y="68">map</text><text class="sub" x="328" y="104">each node counts its own sheet, at once</text>
+<text class="big" x="830" y="68">reduce</text><text class="sub" x="830" y="104">each node adds up one moth</text>
+<use href="#s1" transform="translate(48 140)scale(1.2)"/><use href="#s2" transform="translate(48 296)scale(1.2)"/><use href="#s3" transform="translate(48 452)scale(1.2)"/><use href="#s4" transform="translate(48 608)scale(1.2)"/>
+<path class="cut" d="M48 290H328M48 446H328M48 602H328"/>
+<path class="scan" d="M48 140v144m0 12v144m0 12v144m0 12v144"/>
+<use href="#k" x="328" y="140"/><use href="#k" x="328" y="296"/><use href="#k" x="328" y="452"/><use href="#k" x="328" y="608"/>
+<g class="tag"><text x="350" y="164">node 1</text><text x="350" y="320">node 2</text><text x="350" y="476">node 3</text><text x="350" y="632">node 4</text></g>
+<g class="n"><text><tspan x="406" y="201">3</tspan><tspan x="406" y="237">1</tspan><tspan x="406" y="273">2</tspan><tspan x="406" y="357">1</tspan><tspan x="406" y="393">4</tspan><tspan x="406" y="429">1</tspan><tspan x="406" y="513">2</tspan><tspan x="406" y="549">2</tspan><tspan x="406" y="585">3</tspan><tspan x="406" y="669">4</tspan><tspan x="406" y="705">1</tspan><tspan x="406" y="741">1</tspan></text></g>
+<use href="#w" class="base"/>
+<g id="w" class="wires">
+<g class="a"><path pathLength="100" class="n3" d="M458 190C650 190 640 176 830 176"/><path pathLength="100" class="n1" d="M458 346C650 346 640 215 830 215"/><path pathLength="100" class="n2" d="M458 502C650 502 640 254 830 254"/><path pathLength="100" class="n4" d="M458 658C650 658 640 293 830 293"/></g>
+<g class="b"><path pathLength="100" class="n1" d="M458 226C650 226 640 388 830 388"/><path pathLength="100" class="n4" d="M458 382C650 382 640 427 830 427"/><path pathLength="100" class="n2" d="M458 538C650 538 640 466 830 466"/><path pathLength="100" class="n1" d="M458 694C650 694 640 505 830 505"/></g>
+<g class="c"><path pathLength="100" class="n2" d="M458 262C650 262 640 600 830 600"/><path pathLength="100" class="n1" d="M458 418C650 418 640 639 830 639"/><path pathLength="100" class="n3" d="M458 574C650 574 640 678 830 678"/><path pathLength="100" class="n1" d="M458 730C650 730 640 717 830 717"/></g>
+</g>
+<g class="ink">
+<g class="a" transform="translate(830 140)"><path class="block" d="M0 0H402V188H0Z"/><path class="rule" d="M74 24V164"/><text class="add" text-anchor="end"><tspan x="56" y="45">3</tspan><tspan x="56" y="84">+1</tspan><tspan x="56" y="123">+2</tspan><tspan x="56" y="162">+4</tspan></text><text class="sum" x="94" y="130">10</text><use href="#a" transform="translate(335 78)scale(1.9)"/><text class="tag" x="382" y="169" text-anchor="end">node 5 · ember</text></g>
+<g class="b" transform="translate(830 352)"><path class="block" d="M0 0H402V188H0Z"/><path class="rule" d="M74 24V164"/><text class="add" text-anchor="end"><tspan x="56" y="45">1</tspan><tspan x="56" y="84">+4</tspan><tspan x="56" y="123">+2</tspan><tspan x="56" y="162">+1</tspan></text><text class="sum" x="94" y="130">8</text><use href="#b" transform="translate(335 78)scale(1.9)"/><text class="tag" x="382" y="169" text-anchor="end">node 6 · pondwing</text></g>
+<g class="c" transform="translate(830 564)"><path class="block" d="M0 0H402V188H0Z"/><path class="rule" d="M74 24V164"/><text class="add" text-anchor="end"><tspan x="56" y="45">2</tspan><tspan x="56" y="84">+1</tspan><tspan x="56" y="123">+3</tspan><tspan x="56" y="162">+1</tspan></text><text class="sum" x="94" y="130">7</text><use href="#c" transform="translate(335 74)scale(1.9)"/><text class="tag" x="382" y="169" text-anchor="end">node 7 · lantern</text></g>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Four sheets of moths are counted by four nodes at once; three more nodes each add up one kind: 10 ember, 8 pondwing, 7 lantern.">
+<text class="big" x="14" y="48">split</text><text class="sub" x="14" y="70">one night</text>
+<text class="big" x="97" y="48">map</text><text class="sub" x="97" y="70">count your own sheet</text>
+<text class="big" x="268" y="48">reduce</text><text class="sub" x="268" y="70">add up one moth</text>
+<use href="#s1" transform="translate(97 92)rotate(90)scale(.694)"/><use href="#s2" transform="translate(97 264)rotate(90)scale(.694)"/><use href="#s3" transform="translate(97 436)rotate(90)scale(.694)"/><use href="#s4" transform="translate(97 608)rotate(90)scale(.694)"/>
+<path class="cut" d="M14 259H97M14 431H97M14 603H97"/>
+<path class="scan" d="M14 92h83m-83 172h83m-83 172h83m-83 172h83"/>
+<use href="#j" x="97" y="92"/><use href="#j" x="97" y="264"/><use href="#j" x="97" y="436"/><use href="#j" x="97" y="608"/>
+<g class="tag" text-anchor="middle"><text x="126" y="113">node 1</text><text x="126" y="285">node 2</text><text x="126" y="457">node 3</text><text x="126" y="629">node 4</text></g>
+<g class="n"><text><tspan x="133" y="148">3</tspan><tspan x="133" y="192">1</tspan><tspan x="133" y="236">2</tspan><tspan x="133" y="320">1</tspan><tspan x="133" y="364">4</tspan><tspan x="133" y="408">1</tspan><tspan x="133" y="492">2</tspan><tspan x="133" y="536">2</tspan><tspan x="133" y="580">3</tspan><tspan x="133" y="664">4</tspan><tspan x="133" y="708">1</tspan><tspan x="133" y="752">1</tspan></text></g>
+<use href="#v" class="base"/>
+<g id="v" class="wires">
+<g class="a"><path pathLength="100" class="n3" d="M155 140C220 140 205 132 268 132"/><path pathLength="100" class="n1" d="M155 312C220 312 205 178 268 178"/><path pathLength="100" class="n2" d="M155 484C220 484 205 224 268 224"/><path pathLength="100" class="n4" d="M155 656C220 656 205 270 268 270"/></g>
+<g class="b"><path pathLength="100" class="n1" d="M155 184C220 184 205 362 268 362"/><path pathLength="100" class="n4" d="M155 356C220 356 205 408 268 408"/><path pathLength="100" class="n2" d="M155 528C220 528 205 454 268 454"/><path pathLength="100" class="n1" d="M155 700C220 700 205 500 268 500"/></g>
+<g class="c"><path pathLength="100" class="n2" d="M155 228C220 228 205 592 268 592"/><path pathLength="100" class="n1" d="M155 400C220 400 205 638 268 638"/><path pathLength="100" class="n3" d="M155 572C220 572 205 684 268 684"/><path pathLength="100" class="n1" d="M155 744C220 744 205 730 268 730"/></g>
+</g>
+<g class="ink" text-anchor="middle">
+<g class="a" transform="translate(268 92)"><path class="block" d="M0 0H108V218H0Z"/><text class="add" text-anchor="end"><tspan x="30" y="46">3</tspan><tspan x="30" y="92">+1</tspan><tspan x="30" y="138">+2</tspan><tspan x="30" y="184">+4</tspan></text><use href="#a" transform="translate(71 52)scale(1.2)"/><text class="sum" x="71" y="134">10</text><text class="tag"><tspan x="71" y="170">node 5</tspan><tspan x="71" y="188">ember</tspan></text></g>
+<g class="b" transform="translate(268 322)"><path class="block" d="M0 0H108V218H0Z"/><text class="add" text-anchor="end"><tspan x="30" y="46">1</tspan><tspan x="30" y="92">+4</tspan><tspan x="30" y="138">+2</tspan><tspan x="30" y="184">+1</tspan></text><use href="#b" transform="translate(71 52)scale(1.2)"/><text class="sum" x="71" y="134">8</text><text class="tag"><tspan x="71" y="170">node 6</tspan><tspan x="71" y="188">pondwing</tspan></text></g>
+<g class="c" transform="translate(268 552)"><path class="block" d="M0 0H108V218H0Z"/><text class="add" text-anchor="end"><tspan x="30" y="46">2</tspan><tspan x="30" y="92">+1</tspan><tspan x="30" y="138">+3</tspan><tspan x="30" y="184">+1</tspan></text><use href="#c" transform="translate(71 52)scale(1.2)"/><text class="sum" x="71" y="134">7</text><text class="tag"><tspan x="71" y="170">node 7</tspan><tspan x="71" y="188">lantern</tspan></text></g>
+</g>
+</svg>
+</body>
+</html>

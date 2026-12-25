@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Keeper’s Log</title>
+<style id="core">
+.line-height-leading {
+  --size: 48px;                   /* type size */
+  --leading: 1.5;                 /* unitless line-height; 1 = no strips */
+  --pitch-label: "72px";          /* size × leading, shown at the bracket */
+  --strip-label: "48 type + 24 lead";
+  --ink: #12203a;                 /* text */
+  --rule: #12b2d6;                /* baselines */
+  --mark: #dd4200;                /* bracket and its number */
+  --metal: linear-gradient(#a3aeb6 0 1px, #e0e6e9 1px, #c2cbd1 calc(100% - 1px), #94a0a8 0);
+  --pitch: calc(var(--size) * var(--leading));
+  --strip: calc(var(--pitch) - var(--size));
+  --gutter: calc(var(--size) * 1.9);  /* room for the bracket */
+  margin: 0;
+  padding-left: var(--gutter);
+  color: var(--ink);
+  font: 400 var(--size)/var(--leading) "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+.line-height-leading__line {
+  --drop: calc(var(--size) * .22 + var(--strip));
+  display: block;
+  white-space: nowrap;
+}
+/* An empty inline-block stands on the real baseline of any font.
+   This one hangs below it: the rule on top, the lead strip at the bottom. */
+.line-height-leading__line::before {
+  content: "";
+  display: inline-block;
+  width: calc(100% + var(--gutter));
+  height: var(--drop);
+  margin: 0 -100% calc(var(--drop) * -1) calc(var(--gutter) * -1);
+  background:
+    linear-gradient(var(--rule), var(--rule)) 0 0 / 100% 2px no-repeat,
+    var(--metal) 100% 100% / calc(100% - var(--gutter)) var(--strip) no-repeat;
+}
+.line-height-leading__line:last-child { --strip: 0px; }
+
+/* Zero-size anchor on the second baseline; reaches up to the first */
+.line-height-leading__pitch {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  color: var(--mark);
+  font: 700 max(18px, calc(var(--size) * .42))/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.line-height-leading__pitch::before {
+  --w: max(3px, calc(var(--size) * .06));
+  content: "";
+  position: absolute;
+  right: calc(var(--size) * .16);
+  bottom: calc(var(--w) / -2 - 1px);
+  box-sizing: border-box;
+  width: calc(var(--size) * .17);
+  height: calc(var(--pitch) + var(--w));
+  border: var(--w) solid;
+  border-right: 0;
+}
+.line-height-leading__pitch::after {
+  content: var(--pitch-label);
+  position: absolute;
+  right: calc(var(--size) * .42);
+  bottom: calc(var(--pitch) / 2);
+  transform: translateY(50%);
+  letter-spacing: -.02em;
+}
+.line-height-leading__strip::before {
+  content: var(--strip-label);
+  position: absolute;
+  left: calc(var(--size) * .12);
+  bottom: calc(var(--size) * .78);
+  color: #2f3d49;
+  font-size: max(12px, calc(var(--size) * .2));
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--strip);
+}
+@media (max-width: 640px) {
+  .line-height-leading { --size: 32px; --pitch-label: "48px"; --strip-label: "32 type + 16 lead"; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #f4f7f7;
+}
+.hero { align-self: center; min-width: 0; padding: 8px 0 20px 40px; }
+.trials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+  padding: 30px 40px 34px;
+  background: #12203a;
+  color: #e6edf3;
+}
+.trial h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: #a5b6c8;
+  font: 500 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.trial b { color: #ff8248; font-size: 30px; letter-spacing: -.02em; }
+.trial p {
+  margin: 0;
+  font: 16px/var(--l) "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+@media (min-width: 1180px) {
+  .hero .line-height-leading { --size: 104px; --pitch-label: "156px"; --strip-label: "104 type + 52 lead"; }
+}
+@media (max-width: 800px) {
+  .hero { padding: 8px 0 14px 20px; }
+  .trials { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px 20px 24px; }
+  .trial h2 { margin-bottom: 8px; }
+  .trial b { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<main class="hero">
+<!-- use:start -->
+<p class="line-height-leading">
+  <span class="line-height-leading__line">Nightly the keeper</span>
+  <span class="line-height-leading__line"><i class="line-height-leading__pitch" aria-hidden="true"><i class="line-height-leading__strip"></i></i>polishes her lamp</span>
+  <span class="line-height-leading__line">for passing ships.</span>
+</p>
+<!-- use:end -->
+</main>
+<section class="trials" aria-label="One log entry, set three ways">
+  <article class="trial" style="--l:1">
+    <h2><b>1.0</b><span>100%</span><span>16px</span></h2>
+    <p>Fog came in before supper. She trimmed the wick, wound the clockwork and sat by the glass, listening for engines. Nobody passed. At dawn she wrote one word in the log: quiet.</p>
+  </article>
+  <article class="trial" style="--l:1.5">
+    <h2><b>1.5</b><span>150%</span><span>24px</span></h2>
+    <p>Fog came in before supper. She trimmed the wick, wound the clockwork and sat by the glass, listening for engines. Nobody passed. At dawn she wrote one word in the log: quiet.</p>
+  </article>
+  <article class="trial" style="--l:2.2">
+    <h2><b>2.2</b><span>220%</span><span>35.2px</span></h2>
+    <p>Fog came in before supper. She trimmed the wick, wound the clockwork and sat by the glass, listening for engines. Nobody passed. At dawn she wrote one word in the log: quiet.</p>
+  </article>
+</section>
+</body>
+</html>

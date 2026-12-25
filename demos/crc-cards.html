@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three at the kayak desk</title>
+<style id="scene">
+:root{--table:#24555a;--ink:#17292d;--soft:#5a6b70;--card:#fdfdf8;--red:#e2574c;--rule:#b9d3e6;--lit:#ffcf3f;--pale:#e4efec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--table);color:var(--ink);font-family:"Gill Sans","Gill Sans Nova","Avenir Next","Segoe UI",Ubuntu,sans-serif;line-height:1.2}
+main{position:relative;overflow:hidden;min-height:100vh;display:grid;align-content:center;
+ grid-template-columns:560fr 216fr 350fr;grid-template-rows:auto 480px auto;
+ padding:24px max(110px,calc(50vw - 530px)) 24px max(44px,calc(50vw - 596px))}
+header{grid-column:1/-1;color:var(--card);padding-bottom:28px}
+header p{font-size:17px;color:var(--lit)}
+h1{font-size:42px;font-weight:600;line-height:1.15}
+
+/* index cards */
+.card{position:relative;z-index:1;background:var(--card);border-radius:4px;
+ box-shadow:0 2px 0 #c9d2cc,0 14px 28px rgba(5,28,32,.32);grid-row:2;align-self:start}
+.top{border-bottom:3px solid var(--red);display:flex;flex-direction:column;justify-content:center}
+h2{line-height:1;font-weight:700;letter-spacing:-.01em}
+small{color:var(--soft);font-size:16px}
+ul{list-style:none}
+.cols,li{display:grid;grid-template-columns:1fr 34%;align-items:center}
+li+li{border-top:2px solid var(--rule)}
+mark{color:inherit;background:transparent;padding:2px 7px;margin-left:-7px;border-radius:3px;
+ -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.who{position:absolute;left:3px;top:calc(100% + 8px);color:var(--pale);font-size:16px;white-space:nowrap}
+
+.main{grid-column:1;height:480px;transform:rotate(-.6deg)}
+.main .top{height:110px;padding:0 28px}
+.main h2{font-size:72px}
+.main .cols{height:40px;padding:0 28px;border-bottom:2px solid var(--rule)}
+.main li{height:110px;padding:0 28px;font-size:27px}
+.main li b{font-size:29px}
+
+.side{grid-column:3;height:205px}
+.side .top{height:71px;padding:0 20px}
+.side h2{font-size:42px}
+.side li{height:67px;padding:0 20px;font-size:19px;grid-template-columns:1fr 62px}
+.side i{font-style:normal;color:var(--soft)}
+.tide{margin-top:30px;transform:rotate(.7deg)}
+.boat{margin-top:275px;transform:rotate(-.6deg)}
+
+/* hands */
+.hand{position:absolute;width:120px;height:150px;overflow:visible;pointer-events:none}
+.main .hand{left:calc(86% - 60px);top:calc(100% - 84px);--skin:#c98f6b;--nail:#e9bfa4;color:var(--red)}
+.side .hand{left:calc(100% - 69px);top:-23px;transform:rotate(-90deg)}
+.tide .hand{--skin:#f0c3a0;--nail:#fbe3d3;color:#12303c}
+.boat .hand{--skin:#7f5039;--nail:#b98a73;color:#a9c9bd}
+
+/* what is said between two cards */
+.talk{grid-column:2;grid-row:2;height:120px;display:grid;grid-template-rows:1fr 2px 2px 1fr;row-gap:14px;
+ text-align:center;font-size:21px;color:var(--card)}
+.talk.t{margin-top:145px}
+.talk.b{margin-top:365px}
+.talk p:first-child{align-self:end}
+.talk p:last-child{color:var(--lit)}
+.wire{position:relative;background:#9dbdb9;margin:0 -5px}
+.wire::before{content:"";position:absolute;width:10px;height:10px;top:-4px;right:12px;
+ border:solid #d5e5e2;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.back::before{right:auto;left:12px;transform:rotate(225deg)}
+.wire i{position:absolute;width:18px;height:18px;margin:-8px 0 0 -9px;left:50%;top:0;border-radius:50%;
+ background:var(--lit);box-shadow:0 0 0 4px var(--table);opacity:0}
+
+/* the card that did not survive */
+.torn{grid-column:1;grid-row:3;margin-top:46px;display:flex;align-items:center;color:var(--pale);font-size:16px}
+.torn b{background:#d6dfd8;color:#43565a;font-size:25px;height:62px;line-height:58px;border-top:0}
+.torn b:nth-child(1){padding:0 20px 0 16px;transform:rotate(-7deg);
+ clip-path:polygon(0 0,92% 0,86% 18%,97% 36%,88% 55%,99% 76%,90% 100%,0 100%)}
+.torn b:nth-child(2){padding:0 16px 0 20px;margin-left:6px;transform:rotate(5deg) translateY(4px);
+ clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,9% 76%,1% 55%,8% 36%,0 18%)}
+.torn span{margin-left:20px;max-width:165px}
+
+/* resting state: the tide question is on its way */
+.t .out i{opacity:1}
+.t mark{background:var(--lit)}
+
+@media (prefers-reduced-motion:no-preference){
+ .ask{animation:ask 12s linear infinite}
+ .told{animation:told 12s linear infinite}
+ .out i{animation:out 12s ease-in-out infinite}
+ .back i{animation:back 12s ease-in-out infinite}
+ .b .ask,.b .told,.b .wire i{animation-delay:-6s}
+}
+@keyframes ask{0%,40%{background:var(--lit)}44%,97%{background:transparent}100%{background:var(--lit)}}
+@keyframes told{0%,14%{background:transparent}16%,27%{background:var(--lit)}31%,100%{background:transparent}}
+@keyframes out{0%,2%{left:0;opacity:0}3%{left:0;opacity:1}15%{left:100%;opacity:1}16%,100%{left:100%;opacity:0}}
+@keyframes back{0%,25%{left:100%;opacity:0}26%{left:100%;opacity:1}38%{left:0;opacity:1}39%,100%{left:0;opacity:0}}
+
+@media (max-width:1019px){
+ main{grid-template-columns:1fr 1fr;grid-template-rows:none;column-gap:14px;
+  padding:18px max(24px,calc(50vw - 300px))}
+ header{padding-bottom:36px}
+ header p{font-size:14px}
+ h1{font-size:25px}
+ small{font-size:13px}
+ .who{font-size:14px;top:calc(100% + 6px)}
+ .main{grid-column:1/-1;grid-row:2;height:auto;transform:none}
+ .main .who{top:auto;bottom:calc(100% + 7px)}
+ .main .top{height:72px;padding:0 14px}
+ .main h2{font-size:44px}
+ .main .cols{height:26px;padding:0 14px}
+ .main li{height:46px;padding:0 14px;font-size:16px}
+ .main li b{font-size:19px}
+ .cols,.main li{grid-template-columns:1fr 36%}
+ .side,.talk.t,.talk.b{margin-top:0}
+ .side{grid-row:4;align-self:stretch;height:auto;padding-bottom:42px;transform:none}
+ .tide,.talk.t{grid-column:1}
+ .boat,.talk.b{grid-column:2}
+ .side .top{height:44px;padding:0 10px}
+ .side h2{font-size:25px}
+ .side li{height:56px;padding:0 10px;font-size:14px;grid-template-columns:1fr 42px}
+ .side li:last-child{border-bottom:2px solid var(--rule)}
+ .main .hand{left:calc(100% - 69px);top:-38px;transform:translateX(-2px) rotate(-90deg) scale(.75)}
+ .side .hand{top:auto;bottom:-53px;transform:translateX(-3px) rotate(-90deg) scale(.66)}
+ .tide .hand{left:-51px;transform:translateX(3px) rotate(90deg) scale(.66)}
+ .talk{grid-row:3;height:104px;grid-template:1fr/1fr 2px 2px 1fr;gap:0 9px;align-items:center;font-size:14px;text-align:left}
+ .talk p:first-child{align-self:center;text-align:right}
+ .wire{align-self:stretch;margin:-3px 0}
+ .wire::before{top:auto;bottom:10px;right:-4px;transform:rotate(135deg)}
+ .back::before{bottom:auto;top:10px;left:-4px;transform:rotate(-45deg)}
+ .wire i{margin:-9px 0 0 -8px;left:0;top:50%;width:18px}
+ .out i{animation-name:outv}
+ .back i{animation-name:backv}
+ .torn{grid-column:1/-1;grid-row:5;margin-top:44px;font-size:14px}
+ .torn b{font-size:20px;height:50px;line-height:47px}
+ .torn span{margin-left:16px}
+}
+@keyframes outv{0%,2%{top:0;opacity:0}3%{top:0;opacity:1}15%{top:100%;opacity:1}16%,100%{top:100%;opacity:0}}
+@keyframes backv{0%,25%{top:100%;opacity:0}26%{top:100%;opacity:1}38%{top:0;opacity:1}39%,100%{top:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="h" viewBox="0 0 120 150" overflow="visible">
+  <path d="M10 84H110C113 110 106 132 98 148H24C12 130 7 108 10 84Z" fill="var(--skin)"/>
+  <path d="M16 142H106L114 2400H8Z" fill="currentColor"/>
+  <path d="M16 142H106L107 158H15Z" fill="#fff" opacity=".25"/>
+  <path d="M36 116C34 84 36 54 41 36 46 17 71 17 75 36 79 58 80 88 88 116" fill="var(--skin)" stroke="#2a1a12" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M48 47V36C48 25 68 25 68 36V47C66 52 50 52 48 47Z" fill="var(--nail)"/>
+  <path d="M48 70Q58 66 69 70" fill="none" stroke="#2a1a12" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+ </symbol>
+</svg>
+<main>
+ <header><p>Scenario, round three</p><h1>“Mira wants a kayak at three.”</h1></header>
+
+ <section class="card main">
+  <div class="top"><small>Class</small><h2>Booking</h2></div>
+  <div class="cols"><small>Responsibilities</small><small>Collaborators</small></div>
+  <ul>
+   <li class="t"><span><mark class="ask">checks the tide</mark></span><b>TideTable</b></li>
+   <li><span>knows who and when</span></li>
+   <li class="b"><span><mark class="ask">reserves a boat</mark></span><b>Boat</b></li>
+  </ul>
+  <svg class="hand" viewBox="0 0 120 150" aria-hidden="true"><use href="#h" width="120" height="150"/></svg>
+  <p class="who">Ines, front desk</p>
+ </section>
+
+ <div class="talk t"><p>Safe at three?</p><div class="wire out"><i></i></div><div class="wire back"><i></i></div><p>Yes, until five</p></div>
+
+ <section class="card side tide t">
+  <div class="top"><h2>TideTable</h2></div>
+  <ul>
+   <li><span>knows high and low water</span><i>no one</i></li>
+   <li><span><mark class="told">says when it is safe</mark></span></li>
+  </ul>
+  <svg class="hand" viewBox="0 0 120 150" aria-hidden="true"><use href="#h" width="120" height="150"/></svg>
+  <p class="who">Tomas, developer</p>
+ </section>
+
+ <div class="talk b"><p>Free at three?</p><div class="wire out"><i></i></div><div class="wire back"><i></i></div><p>Yes, take kayak 7</p></div>
+
+ <section class="card side boat b">
+  <div class="top"><h2>Boat</h2></div>
+  <ul>
+   <li><span>knows its taken hours</span><i>no one</i></li>
+   <li><span><mark class="told">holds an hour if free</mark></span></li>
+  </ul>
+  <svg class="hand" viewBox="0 0 120 150" aria-hidden="true"><use href="#h" width="120" height="150"/></svg>
+  <p class="who">Ruth, boat hand</p>
+ </section>
+
+ <div class="torn"><b>Desk</b><b>Manager</b><span>Torn up in round two: it did everything</span></div>
+</main>
+</body>
+</html>

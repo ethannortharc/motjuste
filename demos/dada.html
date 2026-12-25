@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KRAKK! A soirée for one umbrella</title>
+<style id="core">
+.dada{
+  --dada-page:#d9c08c;   /* yellowed page underneath */
+  --dada-scrap:#f5ecd4;  /* cut and torn paper */
+  --dada-ink:#17120e;    /* printing black */
+  --dada-shout:#ee4a16;  /* the one loud colour */
+  --dada-size:114px;     /* letter size of the cut-out word */
+  position:relative;width:1280px;height:800px;overflow:hidden;
+  color:var(--dada-ink);background:var(--dada-page);
+}
+/* every piece is pinned by its top-left corner: --x, --y, turned by --r */
+.dada>*{position:absolute;left:var(--x);top:var(--y);z-index:var(--z,1);margin:0;box-sizing:border-box;rotate:var(--r,0deg);transform-origin:0 0}
+
+/* one line, ten typefaces: wrap each letter or word in <b> */
+.dada__mix{font-size:38px;line-height:1;white-space:nowrap}
+.dada__mix b{display:inline-block;margin:0 .08em}
+.dada__mix b:nth-of-type(10n+1){font:900 .85em/1 "Bodoni 72",Didot,"Bodoni MT",serif}
+.dada__mix b:nth-of-type(10n+2){font:900 1.1em/1 "Cooper Black",Rockwell,"Roboto Slab",serif}
+.dada__mix b:nth-of-type(10n+3){font:700 .9em/1 "American Typewriter","Courier New",monospace}
+.dada__mix b:nth-of-type(10n+4){font:400 1.45em/1 Impact,Haettenschweiler,"Arial Narrow",sans-serif}
+.dada__mix b:nth-of-type(10n+5){font:900 1.05em/1 "Arial Black",system-ui,sans-serif}
+.dada__mix b:nth-of-type(10n+6){font:italic 700 1.7em/1 Georgia,serif}
+.dada__mix b:nth-of-type(10n+7){font:400 1em/1 "Snell Roundhand","Brush Script MT",cursive}
+.dada__mix b:nth-of-type(10n+8){font:700 1.1em/1 Copperplate,"Copperplate Gothic Bold",serif}
+.dada__mix b:nth-of-type(10n+9){font:400 1.2em/1 Luminari,"Old English Text MT",fantasy}
+.dada__mix b:nth-of-type(10n){font:500 .9em/1 Futura,"Century Gothic",sans-serif}
+
+/* the same line, scissored into single tiles */
+.dada__mix--cut{display:flex;align-items:center;font-size:var(--dada-size);filter:drop-shadow(2px 4px 2px #0007)}
+.dada__mix--cut b{margin:0 -.01em;padding:.04em .1em;background:var(--dada-scrap);clip-path:polygon(0 4%,97% 0,100% 95%,4% 100%);rotate:-4deg}
+.dada__mix--cut b:nth-of-type(2n){background:var(--dada-ink);color:var(--dada-scrap);clip-path:polygon(3% 0,100% 4%,96% 100%,0 97%);rotate:3deg}
+.dada__mix--cut b:nth-of-type(3n){background:radial-gradient(var(--dada-page) 34%,#0000 38%) 0 0/9px 9px var(--dada-scrap)}
+.dada__mix--cut b:nth-of-type(5n){rotate:176deg}
+.dada__mix--cut b:nth-of-type(6n){background:var(--dada-shout);color:var(--dada-ink)}
+
+/* papers: torn scrap, straight strip, perforated ticket, rubber stamp */
+.dada__scrap{padding:22px 28px;isolation:isolate}
+.dada__scrap::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--dada-fill,var(--dada-scrap));filter:url(#dada-torn) drop-shadow(2px 4px 3px #0006)}
+.dada__scrap--ink{--dada-fill:var(--dada-ink);color:var(--dada-scrap)}
+.dada__strip{padding:.35em .7em;background:var(--dada-scrap);box-shadow:1px 2px 3px #0007;font:700 19px/1.1 "American Typewriter","Courier New",monospace;white-space:nowrap}
+.dada__ticket{padding:14px 26px;font:15px/1.3 Georgia,serif;filter:drop-shadow(2px 3px 2px #0006);
+  background:radial-gradient(circle at 0 50%,#0000 5px,var(--dada-scrap) 6px) 0 0/51% 16px,radial-gradient(circle at 100% 50%,#0000 5px,var(--dada-scrap) 6px) 100% 0/51% 16px}
+.dada__ticket b{display:block;font:400 36px/1.1 Impact,Haettenschweiler,"Arial Narrow",sans-serif}
+.dada__stamp{padding:.2em .45em;border:.2em double;font:400 34px/1.1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.06em;mix-blend-mode:multiply;opacity:.8}
+
+/* engraving: everything drawn is paper with an ink line unless told otherwise */
+.dada svg{display:block;overflow:visible;fill:var(--dada-scrap);stroke:var(--dada-ink);stroke-width:3}
+.dada text{fill:var(--dada-ink);stroke:none}
+.dada feFlood{flood-color:var(--dada-scrap)}
+.dada .dada__cut{filter:url(#dada-cut) drop-shadow(3px 5px 3px #0006)}
+.dada__ink{fill:var(--dada-ink);stroke:var(--dada-scrap)}
+.dada .dada__gear{fill:var(--dada-shout);stroke:var(--dada-shout)}
+.dada__hatch{fill:url(#dada-hatch)}
+.dada .dada__glint{fill:url(#dada-glint);stroke:none}
+.dada .dada__scales{fill:url(#dada-scales)}
+</style>
+<style id="scene">
+body{margin:0}
+.board{position:relative;width:1280px;height:800px;overflow:hidden;isolation:isolate}
+.board .extras{position:absolute;inset:0;background:radial-gradient(circle at 96% 92%,#7a4a1a55,#0000 30%),radial-gradient(circle at 0 60%,#7a4a1a44,#0000 28%),linear-gradient(90deg,#0000 49.9%,#5a3a1433 50%,#fff3 50.2%,#0000 51%)}
+.news{width:570px;height:640px;--dada-fill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='142' height='66'%3E%3Cg stroke='%23483c2c' stroke-width='3.5' opacity='.5'%3E%3Cpath d='M8 8H132M8 30H132M8 52H98' stroke-dasharray='15 4 24 4 8 4 31 4'/%3E%3Cpath d='M8 19H132M8 41H132' stroke-dasharray='27 4 11 4 19 4 6 4'/%3E%3Cpath d='M141 0V66' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"),#eadcb8}
+.dots{width:230px;height:150px;--dada-fill:radial-gradient(var(--dada-ink) 38%,#0000 42%) 0 0/11px 11px var(--dada-scrap)}
+.dada .staff{padding:12px 6px}
+.up{font:400 36px/1.1 Impact,Haettenschweiler,"Arial Narrow",sans-serif;letter-spacing:.03em;background:var(--dada-ink);color:var(--dada-scrap)}
+.when{font:italic 700 26px/1.1 Georgia,serif}
+.lost{width:152px;padding:12px;font:13px/1.3 "American Typewriter","Courier New",monospace}
+.mark text{font:700 15px "Arial Narrow",Arial,sans-serif}
+.mark text+text{font:700 24px Georgia,serif;text-anchor:middle}
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<div class="dada">
+  <svg viewBox="0 0 540 800" width="540" height="800" role="img" aria-label="A suited gentleman with a fish for a head, in a top hat" style="--x:8px;--y:0px;--z:2">
+    <defs>
+      <filter id="dada-torn" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="4" result="n"/>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="3"/>
+        <feDisplacementMap in2="n" scale="20" xChannelSelector="R" yChannelSelector="G" result="e"/>
+        <feFlood/><feComposite in2="e" operator="in" result="f"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="G" yChannelSelector="R" result="p"/>
+        <feMerge><feMergeNode in="f"/><feMergeNode in="p"/></feMerge>
+      </filter>
+      <filter id="dada-cut" color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/>
+        <feFlood/><feComposite in2="d" operator="in" result="f"/>
+        <feMerge><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <pattern id="dada-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><path d="M0 3h6" stroke-width="2"/></pattern>
+      <pattern id="dada-glint" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(62)"><path d="M0 3h7" style="stroke:var(--dada-scrap)" stroke-width="1.6"/></pattern>
+      <pattern id="dada-scales" width="24" height="20" patternUnits="userSpaceOnUse"><path d="M0 0a12 10 0 0 0 24 0M-12 10a12 10 0 0 0 24 0M12 10a12 10 0 0 0 24 0" stroke-width="1.8"/></pattern>
+    </defs>
+    <g class="dada__cut">
+      <circle class="dada__gear" cx="250" cy="270" r="212" pathLength="36" stroke-dasharray="1 1" stroke-width="52"/>
+      <g fill="none"><circle cx="250" cy="270" r="184"/><circle cx="250" cy="270" r="130" pathLength="6" stroke-dasharray=".8 .2" stroke-width="58"/></g>
+    </g>
+    <g class="dada__cut">
+      <path d="M300 370V490" stroke-width="92"/><path d="M300 372V490" style="stroke:var(--dada-scrap)" stroke-width="80" stroke-dasharray="9 7"/>
+      <path class="dada__ink" d="M36 792C40 640 66 566 130 536L244 486 300 590 356 486 470 536C520 562 536 650 536 792Z"/>
+      <path class="dada__glint" d="M36 792C40 640 66 566 130 536L190 510C150 600 160 700 170 792ZM536 792C536 650 520 562 470 536L430 518C470 620 440 700 440 792Z"/>
+      <path d="M248 478L300 770 352 478Z"/>
+      <path class="dada__ink" d="M240 486L176 566 222 584 202 612 300 782ZM360 486L424 566 378 584 398 612 300 782Z"/>
+      <path d="M246 450L300 500 268 544 236 484ZM354 450L300 500 332 544 364 484Z"/>
+      <path class="dada__ink" d="M300 508l-60-31v62l60-31 60 31v-62z"/><circle class="dada__ink" cx="300" cy="508" r="11"/>
+      <circle cx="466" cy="676" r="42" stroke-width="5"/><circle cx="466" cy="676" r="31" fill="none" stroke-width="9" pathLength="48" stroke-dasharray="1 3"/><path d="M458 688L486 654" stroke-width="5"/>
+    </g>
+    <g class="dada__cut">
+      <path class="dada__hatch" d="M262 204Q200 140 132 172L156 250Z"/>
+      <path class="dada__scales" stroke-width="5" d="M492 268C440 205 350 185 270 200 200 212 150 250 110 272L22 205Q50 295 18 390L112 322C160 365 230 402 310 398 390 394 440 370 476 345Q440 318 424 304 460 290 492 268Z"/>
+      <path stroke-width="4" d="M368 199C416 208 461 230 492 268Q460 290 424 304 440 318 476 345C446 368 410 384 368 391Q326 300 368 199Z"/>
+      <path class="dada__hatch" stroke="none" d="M112 322C160 365 230 402 310 398 390 394 440 370 476 345L436 316C380 362 220 366 112 298ZM22 205L110 272 112 296 38 290Z"/>
+      <path d="M352 218Q312 300 352 378" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 17"/>
+      <path d="M310 312Q240 300 206 350 260 372 312 344Z"/><path class="dada__hatch" d="M310 326Q250 322 206 350 260 372 312 344Z"/>
+      <circle cx="424" cy="252" r="29" stroke-width="9" pathLength="24" stroke-dasharray="1 1"/><circle cx="424" cy="252" r="23" stroke-width="4"/><circle cx="430" cy="252" r="8" stroke-width="8"/>
+      <g transform="rotate(-7 300 190)">
+        <path class="dada__ink" d="M226 192L212 46Q300 28 388 46L374 192Z"/><path class="dada__glint" d="M226 192L212 46 258 38 262 192Z"/>
+        <path d="M222 146H378L374 186H226Z"/><text x="300" y="175" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="25">size: no</text>
+        <ellipse class="dada__ink" cx="300" cy="196" rx="124" ry="14"/>
+      </g>
+    </g>
+  </svg>
+  <p class="dada__mix dada__mix--cut" role="img" aria-label="KRAKK!" style="--x:516px;--y:200px;--r:-7deg;--z:3"><b>K</b><b>R</b><b>A</b><b>K</b><b>K</b><b>!</b></p>
+  <p class="dada__scrap dada__scrap--ink dada__mix" style="--x:542px;--y:442px;--r:2.5deg"><b>NOISE</b> <b>for</b> <b>nine</b> <b>SPOONS</b><br><b>and</b> <b>one</b> <b>sleeping</b> <b>bishop</b></p>
+  <p class="dada__strip" style="--x:8px;--y:788px;--r:-90deg;--z:3">hats are fish that gave up</p>
+  <p class="dada__ticket" style="--x:574px;--y:698px;--r:-6deg;--z:3"><b>ADMIT ONE</b>umbrella, standing</p>
+  <p class="dada__stamp" style="--x:822px;--y:722px;--r:-9deg">REFUSED</p>
+</div>
+<!-- use:end -->
+<div class="dada extras">
+  <div class="dada__scrap dots" style="--x:-50px;--y:20px;--r:-24deg;--z:0"></div>
+  <div class="dada__scrap news" style="--x:600px;--y:30px;--r:4deg;--z:0"></div>
+  <div class="dada__scrap staff" style="--x:955px;--y:6px;--r:4deg;--z:0">
+    <svg width="256" height="130" aria-hidden="true"><path d="M0 30h256M0 46h256M0 62h256M0 78h256M0 94h256" stroke-width="1.5"/>
+      <g id="note"><path d="M38 78V34L74 26V70" fill="none" stroke-width="4"/><path d="M38 34L74 26" stroke-width="10"/><ellipse class="dada__ink" cx="30" cy="79" rx="10" ry="7"/><ellipse class="dada__ink" cx="66" cy="71" rx="10" ry="7"/></g>
+      <use href="#note" transform="rotate(180 74 60)"/><use href="#note" x="142" y="14"/></svg>
+  </div>
+  <svg class="mark" width="160" height="160" viewBox="0 0 160 160" style="--x:502px;--y:18px;--r:0deg" role="img" aria-label="Postmark, 32 May">
+    <g fill="none"><path d="M156 52q14-10 28 0t28 0 28 0M160 74q14-10 28 0t28 0 28 0M156 96q14-10 28 0t28 0 28 0"/><circle cx="80" cy="80" r="77" stroke-width="4"/><circle cx="80" cy="80" r="49"/><path id="ring" stroke="none" d="M22 80a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></g>
+    <text><textPath href="#ring" textLength="352">NOWHERE-ON-SEA • POST OF NO RETURN •</textPath></text>
+    <text x="80" y="78">32<tspan x="80" dy="23" font-size="20">MAY</tspan></text>
+  </svg>
+  <p class="dada__strip up" style="--x:940px;--y:122px;--r:184deg;--z:2">THIS SIDE UP</p>
+  <p class="dada__strip" style="--x:1273px;--y:14px;--r:90deg;--z:2">bring your own ceiling</p>
+  <p class="dada__strip when" style="--x:786px;--y:401px;--r:-3deg;--z:3">Tuesday, half past herring</p>
+  <p class="dada__scrap lost" style="--x:1158px;--y:788px;--r:183deg">LOST: one shadow, left sleeve torn. Finder may keep the sleeve.</p>
+  <svg width="110" height="320" viewBox="0 0 110 320" style="--x:1163px;--y:466px;--z:3" role="img" aria-label="Scissors with eyes in the handles and boots on the blades">
+    <g class="dada__cut">
+      <g id="leg"><path d="M54 146L80 78" stroke-width="15"/><path d="M70 122L44 128Q14 220 16 304 56 230 70 122Z"/><path class="dada__hatch" d="M70 122L56 125Q36 220 16 304 56 230 70 122Z"/>
+        <path d="M8 288h20v14q16 2 18 15H8z" style="fill:var(--dada-ink)"/>
+        <circle cx="82" cy="50" r="23" stroke-width="9"/><path d="M62 52Q82 30 102 52 82 68 62 52Z"/><circle cx="82" cy="50" r="5" stroke-width="7"/><path d="M68 38l-4-7M82 33v-8M96 38l4-7"/></g>
+      <use href="#leg" transform="matrix(-1 0 0 1 110 0)"/><circle cx="55" cy="140" r="7"/>
+    </g>
+  </svg>
+</div>
+</div>
+</body>
+</html>

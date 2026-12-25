@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PawFinder 2.1</title>
+<style id="core">
+.retro-desktop-os-ui {
+  --px: 2px;             /* one "screen pixel": thickness of every bevel line */
+  --desk: #008080;       /* desktop colour */
+  --face: #c0c0c0;       /* panels and buttons */
+  --light: #fff;         /* lit edge, top left */
+  --shade: #808080;      /* inner shadow edge */
+  --dark: #0a0a0a;       /* outer shadow edge, bottom right */
+  --title: #000080;      /* title bar, left end; also menu highlight */
+  --title-end: #1084d0;  /* title bar, right end */
+  --art: 296px;          /* picture frame width */
+  --n: calc(var(--px) * -1); --p2: calc(var(--px) * 2); --n2: calc(var(--px) * -2);
+  --raised: inset var(--n) var(--n) var(--dark), inset var(--px) var(--px) var(--light), inset var(--n2) var(--n2) var(--shade), inset var(--p2) var(--p2) #dfdfdf;
+  --sunken: inset var(--n) var(--n) var(--light), inset var(--px) var(--px) var(--shade), inset var(--n2) var(--n2) #dfdfdf, inset var(--p2) var(--p2) var(--dark);
+  --thin: inset 1px 1px var(--shade), inset -1px -1px var(--light);
+  position: relative; display: flex; flex-direction: column;
+  background: var(--desk); color: #000;
+  font: 14px/1.35 "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: none; font-smooth: never;
+}
+.retro-desktop-os-ui, .retro-desktop-os-ui * { box-sizing: border-box; }
+.retro-desktop-os-ui svg { display: block; shape-rendering: crispEdges; }
+.retro-desktop-os-ui p { margin: 0; }
+.retro-desktop-os-ui u { text-underline-offset: 2px; }
+.retro-desktop-os-ui__desk { width: min(740px, 100%); margin: auto; padding: 28px 12px; }
+
+/* windows */
+.retro-desktop-os-ui__window { position: relative; width: min(640px, 100%); padding: calc(var(--px) * 3); background: var(--face); box-shadow: var(--raised); }
+.retro-desktop-os-ui__window + .retro-desktop-os-ui__window { width: min(400px, 100% - 84px); margin: -100px 0 0 auto; }
+.retro-desktop-os-ui__window[popover] { position: fixed; width: min(340px, 90vw); margin: auto; border: 0; color: #000; }
+.retro-desktop-os-ui__title { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 3px 0 8px; background: linear-gradient(90deg, var(--title), var(--title-end)); color: #fff; font-weight: 700; }
+.retro-desktop-os-ui__window--idle .retro-desktop-os-ui__title { background: linear-gradient(90deg, #7b7b7b, #b0b0b0); color: #fff; }
+.retro-desktop-os-ui__keys { display: flex; margin-left: auto; }
+.retro-desktop-os-ui__keys > * { width: 28px; height: 26px; padding: 0; border: 0; background: var(--face) center/16px no-repeat; box-shadow: var(--raised); }
+.retro-desktop-os-ui__keys > :nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M1 6h5v1H1z'/%3E%3C/svg%3E"); }
+.retro-desktop-os-ui__keys > :nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='gray' fill-rule='evenodd' d='M0 0h8v7H0zM1 2v4h6V2z'/%3E%3C/svg%3E"); }
+.retro-desktop-os-ui__keys > :last-child { margin-left: 3px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h1v1h2v-1h1v-1h2v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-2v-1h-1v-1h-2v1h-1v1h-2v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); background-size: 14px; }
+.retro-desktop-os-ui__body { display: grid; gap: 12px; padding: 12px; }
+.retro-desktop-os-ui__body--split { grid-template-columns: var(--art) minmax(0, 1fr); align-items: start; }
+.retro-desktop-os-ui__name { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.retro-desktop-os-ui__well { padding: var(--p2); background: #fff; box-shadow: var(--sunken); }
+.retro-desktop-os-ui__well p { padding: 4px 8px; }
+.retro-desktop-os-ui__row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.retro-desktop-os-ui__status { display: flex; gap: 3px; }
+.retro-desktop-os-ui__status > * { min-height: 28px; padding: 4px 10px; box-shadow: var(--thin); }
+.retro-desktop-os-ui__status > :last-child { flex: 1; }
+
+/* buttons press in: bevel flips, label shifts down and right */
+.retro-desktop-os-ui__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 76px; min-height: 34px; padding: 0 12px; border: 0; background: var(--face); color: #000; font: inherit; white-space: nowrap; box-shadow: var(--raised); cursor: default; user-select: none; -webkit-user-select: none; }
+.retro-desktop-os-ui__btn:active, .retro-desktop-os-ui__btn:has(:checked), .retro-desktop-os-ui__menu[open] > .retro-desktop-os-ui__btn { padding: 3px 10px 0 14px; box-shadow: var(--sunken); }
+.retro-desktop-os-ui__keys > :not(:disabled):active { box-shadow: var(--sunken); }
+.retro-desktop-os-ui__btn:focus-visible, .retro-desktop-os-ui__btn:has(:focus-visible) { outline: 1px dotted #000; outline-offset: -7px; }
+
+/* menus */
+.retro-desktop-os-ui__menubar { display: flex; padding: 2px 0; }
+.retro-desktop-os-ui__menubar summary { padding: 4px 10px; }
+.retro-desktop-os-ui__menu { position: relative; cursor: default; }
+.retro-desktop-os-ui__menu summary { list-style: none; }
+.retro-desktop-os-ui__menu summary::-webkit-details-marker { display: none; }
+.retro-desktop-os-ui__menu ul { position: absolute; z-index: 9; top: 100%; left: 0; min-width: 170px; margin: 0; padding: 6px; list-style: none; background: var(--face); box-shadow: var(--raised); }
+.retro-desktop-os-ui__menu--up ul { top: auto; bottom: 100%; }
+.retro-desktop-os-ui__menu li { padding: 6px 14px; white-space: nowrap; }
+.retro-desktop-os-ui__menu li:hover, .retro-desktop-os-ui__menubar [open] > summary { background: var(--title); color: #fff; }
+
+/* chunky progress bar: 16 blocks, one block per step */
+.retro-desktop-os-ui__bar { height: 36px; padding: 7px; background: #fff; box-shadow: var(--sunken); }
+.retro-desktop-os-ui__bar::before { content: ""; display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--title) 0 5.25%, transparent 0 6.25%); clip-path: inset(0 37.5% 0 0); animation: retro-desktop-os-ui-load 10s steps(13, jump-none) infinite; }
+@keyframes retro-desktop-os-ui-load { from { clip-path: inset(0 75% 0 0); } to { clip-path: inset(0); } }
+
+/* taskbar: each task button is a checkbox that shows or hides its window */
+.retro-desktop-os-ui__taskbar { position: relative; display: flex; gap: 4px; padding: 6px; background: var(--face); box-shadow: inset 0 var(--px) var(--light), 0 -1px #dfdfdf; }
+.retro-desktop-os-ui__task { position: relative; flex: 0 1 170px; min-width: 0; justify-content: flex-start; }
+.retro-desktop-os-ui__task:has(:checked) { background: repeating-conic-gradient(#fff 0 25%, var(--face) 0 50%) 0 0/4px 4px; font-weight: 700; }
+.retro-desktop-os-ui__task input { position: absolute; inset: 0; margin: 0; opacity: 0; }
+.retro-desktop-os-ui__clock { display: flex; align-items: center; margin-left: auto; padding: 0 10px; white-space: nowrap; box-shadow: var(--thin); }
+.retro-desktop-os-ui:has(.retro-desktop-os-ui__task:nth-of-type(1) > input:not(:checked)) .retro-desktop-os-ui__desk > :nth-child(1),
+.retro-desktop-os-ui:has(.retro-desktop-os-ui__task:nth-of-type(2) > input:not(:checked)) .retro-desktop-os-ui__desk > :nth-child(2) { visibility: hidden; }
+
+@media (max-width: 640px) {
+  .retro-desktop-os-ui { --art: 152px; }
+  .retro-desktop-os-ui__desk { padding-block: 12px; }
+  .retro-desktop-os-ui__window + .retro-desktop-os-ui__window { margin-top: -30px; }
+}
+@media (prefers-reduced-motion: reduce) { .retro-desktop-os-ui__bar::before { animation: none; } }
+</style>
+<style id="scene">
+body { --top: max(20px, 50dvh - 352px); display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; margin: 0; background: #008080; }
+.icons { display: flex; justify-content: space-around; padding: 12px 6px 10px; }
+.icon { display: grid; justify-items: center; gap: 5px; width: 88px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: default; }
+.icon svg { width: 48px; height: 48px; }
+.icon span { padding: 1px 5px; }
+.icon:focus, .icon:active { outline: 0; }
+.icon:focus span, .icon:active span { background: #000080; outline: 1px dotted #ff0; }
+.field { display: none; }
+.back .coats { width: min(716px, 100% - 24px); margin: 0 auto; }
+.coats p { display: none; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.swatches input { appearance: none; -webkit-appearance: none; height: 32px; margin: 0; background: var(--c); box-shadow: var(--sunken); }
+.swatches input:checked { outline: 2px solid #000; outline-offset: 1px; }
+.swatches input:focus-visible { outline: 2px dotted #000080; outline-offset: 1px; }
+body:has(.swatches :nth-child(2):checked) { --fur: #9aa3b5; }
+body:has(.swatches :nth-child(3):checked) { --fur: #50505e; }
+body:has(.swatches :nth-child(4):checked) { --fur: #f2dcae; }
+body:has(.swatches :nth-child(5):checked) { --fur: #9a6238; }
+body:has(.swatches :nth-child(6):checked) { --fur: #c79be0; }
+.retro-desktop-os-ui__lids { animation: blink 6s steps(1) infinite; }
+.retro-desktop-os-ui__row:has(:last-child:active) { --petted: 1; }
+.retro-desktop-os-ui__body:has(.retro-desktop-os-ui__name ~ .retro-desktop-os-ui__row > :last-child:active) .retro-desktop-os-ui__lids { animation: none; opacity: 1; }
+@keyframes blink { 0%, 100% { opacity: 0; } 92% { opacity: 1; } 96% { opacity: 0; } }
+
+@media (min-width: 1240px) {
+  body { grid-template-rows: 1fr; }
+  body > * { grid-area: 1 / 1; }
+  .back + .retro-desktop-os-ui { background: none; pointer-events: none; }
+  .back + * .retro-desktop-os-ui__window, .back + * > .retro-desktop-os-ui__taskbar { pointer-events: auto; }
+  .back + * > .retro-desktop-os-ui__desk { margin-top: calc(var(--top) + 50px); }
+  .icons { position: absolute; top: 14px; left: 22px; display: grid; gap: 22px; }
+  .back .field { position: absolute; display: block; top: var(--top); left: calc(50% - 454px); width: 468px; }
+  .field svg { width: 100%; }
+  .back .coats { position: absolute; top: calc(var(--top) + 130px); left: calc(50% + 310px); width: 274px; margin: 0; }
+  .coats p { display: block; }
+  .swatches { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .swatches input { height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .retro-desktop-os-ui__lids { animation: none; } }
+</style>
+</head>
+<body>
+<div class="retro-desktop-os-ui back">
+  <div class="icons">
+    <button class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h6v1h1v1h7v10H1z"/><path fill="#ffd84a" d="M2 3h4v1h1v1h7v8H2z"/><path fill="#fff6b8" d="M2 5h12v1H2z"/><path fill="#a87f00" d="M13 6h1v7H2v-1h11z"/></svg><span>My Cats</span></button>
+    <button class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h13v1h1v13H1z"/><path fill="#4848c8" d="M2 2h11v1h1v11H2z"/><path fill="#c0c0c0" d="M5 2h6v4H5z"/><path fill="#fff" d="M4 8h8v6H4z"/><path d="M9 3h1v2H9z"/><path fill="gray" d="M5 10h6v1H5zM5 12h4v1H5z"/></svg><span>Toy Drive</span></button>
+    <button class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h7v1h1v1h1v1h1v11H3z"/><path fill="#fff" d="M4 2h5v3h3v9H4z"/><path fill="#c0c0c0" d="M10 3h1v1h-1z"/><path fill="#2a2ae0" d="M5 7h6v1H5zM5 9h6v1H5zM5 11h4v1H5z"/></svg><span>Naps.txt</span></button>
+    <button class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h4v3h-1v10H3V5H2V2h4z"/><path fill="#c0c0c0" d="M3 3h10v1H3zM4 5h8v9H4z"/><path fill="#fff" d="M4 5h1v9H4z"/><path fill="#606060" d="M6 6h1v7H6zM9 6h1v7H9z"/></svg><span>Litter Bin</span></button>
+  </div>
+
+  <section class="retro-desktop-os-ui__window retro-desktop-os-ui__window--idle field" aria-label="Yarnfield">
+    <div class="retro-desktop-os-ui__title">Yarnfield<span class="retro-desktop-os-ui__keys" aria-hidden="true"><span></span><span></span><span></span></span></div>
+    <svg viewBox="0 0 448 364" aria-hidden="true">
+      <pattern id="tile" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#c0c0c0" d="M0 0h28v28H0z"/><path fill="gray" d="M28 0v28H0l3-3h22V3z"/><path fill="#fff" d="M0 0h28l-3 3H3v22l-3 3z"/></pattern>
+      <pattern id="flat" width="28" height="28" patternUnits="userSpaceOnUse"><path fill="#b4b4b4" d="M0 0h28v28H0z"/><path fill="gray" d="M0 0h28v1H1v27H0z"/></pattern>
+      <path fill="url(#tile)" d="M0 0h448v364H0z"/>
+      <path fill="url(#flat)" d="M140 0h112v56H140zM0 84h56v84H28v28H0zM28 252h84v56H56v28H28zM336 0h56v28h-56z"/>
+      <g color="#c00000"><use href="#rd-paw" x="62" y="6" width="16" height="16"/><use href="#rd-paw" x="286" y="6" width="16" height="16"/><use href="#rd-paw" x="62" y="118" width="16" height="16"/><use href="#rd-paw" x="6" y="230" width="16" height="16"/></g>
+    </svg>
+  </section>
+
+  <section class="retro-desktop-os-ui__window retro-desktop-os-ui__window--idle coats" aria-label="Coat Mixer">
+    <div class="retro-desktop-os-ui__title">Coat Mixer<span class="retro-desktop-os-ui__keys" aria-hidden="true"><span></span><span></span><span></span></span></div>
+    <div class="retro-desktop-os-ui__body">
+      <p>Try another coat on Biscuit:</p>
+      <div class="swatches">
+        <input type="radio" name="coat" aria-label="Ginger" style="--c:#ee9a3a" checked><input type="radio" name="coat" aria-label="Smoke" style="--c:#9aa3b5"><input type="radio" name="coat" aria-label="Soot" style="--c:#50505e"><input type="radio" name="coat" aria-label="Cream" style="--c:#f2dcae"><input type="radio" name="coat" aria-label="Cocoa" style="--c:#9a6238"><input type="radio" name="coat" aria-label="Lilac" style="--c:#c79be0">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- use:start -->
+<div class="retro-desktop-os-ui">
+  <div class="retro-desktop-os-ui__desk">
+    <section class="retro-desktop-os-ui__window" aria-label="PawFinder 2.1">
+      <div class="retro-desktop-os-ui__title">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><symbol id="rd-paw" viewBox="0 -.5 16 16"><path stroke="currentColor" d="M5 2h2M9 2h2M4 3h3M9 3h3M4 4h3M9 4h3M1 5h2M5 5h2M9 5h2M13 5h2M1 6h3M12 6h3M1 7h3M6 7h4M12 7h3M2 8h2M5 8h6M12 8h2M4 9h8M3 10h10M3 11h10M3 12h10M4 13h3M9 13h3"/></symbol><use href="#rd-paw"/></svg>
+        PawFinder 2.1
+        <span class="retro-desktop-os-ui__keys"><label for="rd-task-1" title="Minimize"></label><button disabled aria-label="Maximize"></button><label for="rd-task-1" title="Close"></label></span>
+      </div>
+      <div class="retro-desktop-os-ui__menubar">
+        <details class="retro-desktop-os-ui__menu" name="rd-menu"><summary><u>F</u>ile</summary><ul><li><u>N</u>ew search</li><li><u>P</u>rint poster</li></ul></details>
+        <details class="retro-desktop-os-ui__menu" name="rd-menu"><summary><u>C</u>ats</summary><ul><li><u>S</u>leepy first</li><li><u>L</u>oud first</li></ul></details>
+        <details class="retro-desktop-os-ui__menu" name="rd-menu"><summary><u>H</u>elp</summary><ul><li><u>W</u>hy is she staring?</li></ul></details>
+      </div>
+      <div class="retro-desktop-os-ui__body retro-desktop-os-ui__body--split">
+        <div class="retro-desktop-os-ui__well">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Pixel portrait of a striped cat with a red collar">
+            <pattern id="rd-dither" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="#b8c8f4" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern>
+            <path fill="#6f86d6" d="M0 0h24v24H0z"/><path fill="url(#rd-dither)" d="M0 7h24v8H0z"/><path fill="#b8c8f4" d="M0 15h24v9H0z"/>
+            <path d="M4 3h2v1h1v1h1v1h8v-1h1v-1h1v-1h2v1h1v4h1v7h-1v1h-1v1h-1v2h1v1h1v1h1v4H2v-4h1v-1h1v-1h1v-2h-1v-1h-1v-1h-1V8h1V4h1z"/>
+            <path style="fill:var(--fur,#ee9a3a)" d="M4 4h2v1h1v1h1v1h8v-1h1v-1h1v-1h2v4h1v7h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3V8h1zM5 19h14v1h1v1h1v3H3v-3h1v-1h1z"/>
+            <path opacity=".32" d="M11 7h2v3h-2zM8 7h1v1H8zM15 7h1v1h-1zM3 10h2v1H3zM19 10h2v1h-2zM3 14h2v1H3zM19 14h2v1h-2zM3 21h3v1H3zM18 21h3v1h-3zM3 23h4v1H3zM17 23h4v1h-4z"/>
+            <path fill="#fff" d="M8 13h8v3h-1v1H9v-1H8zM8 19h8v2h-1v3H9v-3H8z"/>
+            <path fill="#f58aa0" d="M5 5h1v1h1v1H5zM18 5h1v2h-2V6h1zM10 12h4v1h-1v1h-2v-1h-1z"/>
+            <path fill="#7be04a" d="M6 9h3v3H6zM15 9h3v3h-3z"/>
+            <path d="M6 8h3v1H6zM15 8h3v1h-3zM7 9h1v3H7zM16 9h1v3h-1zM11 14h2v1h-2zM10 15h1v1h-1zM13 15h1v1h-1zM0 12h4v1H0zM20 12h4v1h-4zM0 15h4v1H0zM20 15h4v1h-4z"/>
+            <path fill="#d81e2c" d="M6 18h12v1H6z"/><path fill="#ffd84a" d="M11 18h2v2h-2z"/>
+            <g class="retro-desktop-os-ui__lids" opacity="0"><path style="fill:var(--fur,#ee9a3a)" d="M6 8h3v3H6zM15 8h3v3h-3z"/><path d="M6 11h3v1H6zM15 11h3v1h-3z"/></g>
+          </svg>
+        </div>
+        <div class="retro-desktop-os-ui__body" style="padding:0">
+          <p class="retro-desktop-os-ui__name">Biscuit</p>
+          <div class="retro-desktop-os-ui__well"><p>Age: 2 years<br>Likes: warm boxes<br>Naps: 19 hrs a day<br>Fee: one tuna</p></div>
+          <div class="retro-desktop-os-ui__row" style="justify-content:start">
+            <button class="retro-desktop-os-ui__btn" popovertarget="rd-yes"><span><u>A</u>dopt</span></button>
+            <button class="retro-desktop-os-ui__btn"><span><u>P</u>et</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="retro-desktop-os-ui__status"><span>12 cats</span><span></span></div>
+    </section>
+
+    <section class="retro-desktop-os-ui__window" aria-label="Please wait">
+      <div class="retro-desktop-os-ui__title">Please wait<span class="retro-desktop-os-ui__keys"><label for="rd-task-2" title="Close"></label></span></div>
+      <div class="retro-desktop-os-ui__body">
+        <p>Fetching kittens...</p>
+        <div class="retro-desktop-os-ui__bar" role="progressbar" aria-label="Fetching kittens"></div>
+        <div class="retro-desktop-os-ui__row"><span>To: your lap</span><label class="retro-desktop-os-ui__btn" for="rd-task-2"><span><u>C</u>ancel</span></label></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="retro-desktop-os-ui__taskbar">
+    <details class="retro-desktop-os-ui__menu retro-desktop-os-ui__menu--up" name="rd-menu">
+      <summary class="retro-desktop-os-ui__btn"><svg width="16" height="16" aria-hidden="true"><use href="#rd-paw"/></svg><b><u>S</u>tart</b></summary>
+      <ul><li><u>P</u>rograms</li><li><u>T</u>reats</li><li><u>F</u>ind a cat...</li><li>Sh<u>u</u>t the door</li></ul>
+    </details>
+    <label class="retro-desktop-os-ui__btn retro-desktop-os-ui__task"><input type="checkbox" id="rd-task-1" checked>PawFinder</label>
+    <label class="retro-desktop-os-ui__btn retro-desktop-os-ui__task"><input type="checkbox" id="rd-task-2" checked>Fetching</label>
+    <span class="retro-desktop-os-ui__clock">4:07 PM</span>
+  </div>
+
+  <section class="retro-desktop-os-ui__window" id="rd-yes" popover aria-label="Good news">
+    <div class="retro-desktop-os-ui__title">Good news</div>
+    <div class="retro-desktop-os-ui__body">
+      <p>Biscuit has packed her blanket and is waiting by the door.</p>
+      <div class="retro-desktop-os-ui__row" style="justify-content:center"><button class="retro-desktop-os-ui__btn" popovertarget="rd-yes"><span><u>O</u>K</span></button></div>
+    </div>
+  </section>
+</div>
+<!-- use:end -->
+</body>
+</html>

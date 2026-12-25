@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settle in: bedside sound controller</title>
+<style id="core">
+.neumorphism{
+  --neu-base:#dedae9;   /* the one material: page and parts share it */
+  --neu-light:#ffffff;  /* shadow on the lit side, top left */
+  --neu-dark:#b2abc9;   /* shadow on the far side, bottom right */
+  --neu-ink:#4d4666;    /* text and icons */
+  --neu-on:#5a3dbb;     /* text and icons when pressed in */
+  --neu-depth:10px;     /* how far parts rise or sink */
+  --neu-radius:32px;    /* corner softness */
+  background-color:var(--neu-base);color:var(--neu-ink);
+  font:600 17px/1.3 ui-rounded,"SF Pro Rounded","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  transition:background-color .3s;
+}
+/* Both states list the same four shadows, so raised can melt into pressed */
+.neumorphism__face,.neumorphism__well{
+  border-radius:var(--neu-radius);background-color:var(--neu-base);
+  box-shadow:
+    var(--neu-depth) var(--neu-depth) calc(var(--neu-depth)*2) var(--neu-dark),
+    calc(var(--neu-depth)*-1) calc(var(--neu-depth)*-1) calc(var(--neu-depth)*2) var(--neu-light),
+    inset 0 0 0 transparent,inset 0 0 0 transparent;
+  transition:box-shadow .3s,color .3s,background-color .3s;
+}
+.neumorphism__well,.neumorphism__key :checked+.neumorphism__face{
+  box-shadow:
+    0 0 0 transparent,0 0 0 transparent,
+    inset var(--neu-depth) var(--neu-depth) calc(var(--neu-depth)*2) var(--neu-dark),
+    inset calc(var(--neu-depth)*-1) calc(var(--neu-depth)*-1) calc(var(--neu-depth)*2) var(--neu-light);
+}
+/* Toggle: a checkbox or radio laid invisibly over its face */
+.neumorphism__key{position:relative;display:block}
+.neumorphism__key input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.neumorphism__key .neumorphism__face{display:grid;place-content:center;justify-items:center;gap:10px;aspect-ratio:var(--neu-tile,1)}
+.neumorphism__key svg{width:3.2em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.neumorphism__key:hover .neumorphism__face,.neumorphism__key :checked+.neumorphism__face{color:var(--neu-on)}
+.neumorphism__key :checked+.neumorphism__face svg{transform:scale(.93)}
+.neumorphism__key :focus-visible+.neumorphism__face,.neumorphism__slider:focus-visible{outline:2px solid var(--neu-on);outline-offset:5px}
+/* Slider: a pressed groove with a raised knob */
+.neumorphism__level{display:flex;align-items:center;gap:22px;min-height:40px}
+.neumorphism__slider{
+  --neu-depth:4px;
+  --knob:radial-gradient(circle,var(--neu-on) 0 5px,transparent 6px) var(--neu-base);
+  --knob-shadow:4px 4px 9px var(--neu-dark),-3px -3px 7px var(--neu-light);
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:20px;margin:0;cursor:pointer;
+}
+.neumorphism__slider::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.neumorphism__slider::-moz-range-thumb{width:38px;height:38px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.neumorphism--pad{
+  box-sizing:border-box;width:100%;max-width:500px;padding:calc(var(--neu-depth)*3);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--neu-depth)*3);
+}
+.neumorphism--pad .neumorphism__level{grid-column:1/-1}
+@media (forced-colors:active){.neumorphism__face,.neumorphism__well{border:1px solid}}
+@media (prefers-reduced-motion:reduce){.neumorphism,.neumorphism *{transition:none!important}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+.page{
+  --d:clamp(210px,33vw,420px);
+  margin:0;min-height:100vh;min-height:100svh;padding:24px clamp(24px,4vw,56px);
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
+}
+main{display:grid;grid-template-columns:auto minmax(0,440px);justify-content:center;align-items:center;gap:28px clamp(36px,8.5vw,110px)}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.02em}
+header p{margin:6px 0 0;font-weight:500}
+.dim{width:64px;--neu-radius:50%;--neu-depth:7px}
+.dim svg{width:26px}
+main .neumorphism--pad{padding:0;background:none;--neu-depth:12px;font-size:18px}
+
+.timer{--turn:60deg;--min:60;width:calc(var(--d) + 104px);height:calc(var(--d) + 104px);display:grid;place-items:center}
+.timer:has([value="15"]:checked){--turn:-120deg;--min:15}
+.timer:has([value="30"]:checked){--turn:-60deg;--min:30}
+.timer:has([value="45"]:checked){--turn:0deg;--min:45}
+.timer:has([value="90"]:checked){--turn:120deg;--min:90}
+.timer>*,.dial>*{grid-area:1/1}
+.dial{--neu-depth:calc(var(--d)*.045);--neu-radius:50%;width:var(--d);height:var(--d);display:grid;place-items:center}
+/* the second rotate keeps the dimple's light coming from the top left */
+.dimple{
+  --neu-depth:calc(var(--d)*.011);width:calc(var(--d)*.105);height:calc(var(--d)*.105);
+  background-image:radial-gradient(circle,var(--neu-on) 0 28%,transparent 32%);
+  transform:rotate(var(--turn)) translateY(calc(var(--d)*-.385)) rotate(calc(var(--turn)*-1));
+  transition:transform .6s cubic-bezier(.3,.9,.3,1),box-shadow .3s,background-color .3s;
+}
+.readout{
+  --neu-depth:calc(var(--d)*.026);width:calc(var(--d)*.54);height:calc(var(--d)*.54);margin:0;
+  display:grid;place-content:center;justify-items:center;font-size:max(12px,calc(var(--d)*.038));
+}
+.readout b{font-size:calc(var(--d)*.2);font-weight:500;line-height:1.08;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.readout b::before{counter-reset:m var(--min);content:counter(m)}
+.mark{
+  position:relative;width:44px;height:44px;display:grid;place-items:center;
+  transform:rotate(var(--a)) translateY(calc(var(--d)*-.5 - 30px)) rotate(calc(var(--a)*-1));
+}
+.mark input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mark span{padding:2px 6px;border-radius:9px}
+.mark:hover span,.mark :checked+span{color:var(--neu-on)}
+.mark :checked+span{font-weight:800}
+.mark :focus-visible+span{outline:2px solid var(--neu-on);outline-offset:2px}
+
+body:has(#dim:checked),body:has(#dim:checked) .neumorphism{
+  --neu-base:#34304a;--neu-light:#474263;--neu-dark:#1f1c2e;--neu-ink:#cbc5e0;--neu-on:#bda8ff;
+}
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,440px);justify-items:center;gap:12px}
+  header{width:100%}
+  header p{font-size:15px;margin-top:3px}
+  .dim{width:54px;--neu-depth:5px}
+  main .neumorphism--pad{--neu-depth:8px;--neu-tile:5/4;font-size:16px}
+}
+</style>
+</head>
+<body class="neumorphism page">
+<main>
+  <header>
+    <div><h1>Settle in</h1><p>Bedroom, window side</p></div>
+    <label class="neumorphism__key dim"><input type="checkbox" id="dim" aria-label="Dim the controller"><span class="neumorphism__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4 7 7 0 0 0 20 14.500z"/></svg></span></label>
+  </header>
+
+  <div class="timer" role="radiogroup" aria-label="Fade out after, in minutes">
+    <div class="dial neumorphism__face">
+      <i class="dimple neumorphism__well"></i>
+      <p class="readout neumorphism__well"><span>Fades out in</span><b></b><span>minutes</span></p>
+    </div>
+    <label class="mark" style="--a:-120deg"><input type="radio" name="timer" value="15"><span>15</span></label>
+    <label class="mark" style="--a:-60deg"><input type="radio" name="timer" value="30"><span>30</span></label>
+    <label class="mark" style="--a:0deg"><input type="radio" name="timer" value="45"><span>45</span></label>
+    <label class="mark" style="--a:60deg"><input type="radio" name="timer" value="60" checked><span>60</span></label>
+    <label class="mark" style="--a:120deg"><input type="radio" name="timer" value="90"><span>90</span></label>
+  </div>
+
+  <!-- use:start -->
+  <div class="neumorphism neumorphism--pad" role="group" aria-label="Sounds">
+    <label class="neumorphism__key"><input type="checkbox" checked><span class="neumorphism__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.4-8A5.500 5.500 0 0 1 17 8.200a3.400 3.400 0 0 1 0 6.800zM8 18.500v2M12 18.500v3M16 18.500v2"/></svg>Rain</span></label>
+    <label class="neumorphism__key"><input type="checkbox"><span class="neumorphism__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M2 13c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M2 18c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2"/></svg>Surf</span></label>
+    <label class="neumorphism__key"><input type="checkbox"><span class="neumorphism__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15.500a2.800 2.800 0 1 1-2.800 2.800M3 17h8a2 2 0 1 1-2 2"/></svg>Wind</span></label>
+    <label class="neumorphism__key"><input type="checkbox"><span class="neumorphism__face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.500 1.500-4 2.500-5.500.6 1.500 1 2 2 2.500C11.500 8.500 11 6 12 3z"/></svg>Hearth</span></label>
+    <label class="neumorphism__level">Volume<input class="neumorphism__well neumorphism__slider" type="range" value="38"></label>
+  </div>
+  <!-- use:end -->
+</main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Life below the last light | Marrow Bay Sea Museum</title>
+<style id="core">
+.hierarchy {
+  --base: 1rem;        /* body size, every level is built from it */
+  --scale: 1.5;        /* step between levels: higher = more contrast */
+  --ink: #10275c;      /* title and subheadings */
+  --accent: #e2472d;   /* section headings */
+  --text: #2d3c60;     /* body copy */
+  --quiet: #566a90;    /* captions */
+  --display: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --reading: Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  max-width: 44rem;
+  color: var(--text);
+  font: 400 var(--base)/1.5 var(--reading);
+}
+.hierarchy :where(h1, h2, h3, p) { margin: 0; }
+
+.hierarchy h1 {
+  color: var(--ink);
+  font: 800 calc(var(--base) * var(--scale) * var(--scale) * var(--scale) * var(--scale))/.95 var(--display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.hierarchy h2 {
+  margin-top: 1.1em;
+  color: var(--accent);
+  font: 600 calc(var(--base) * var(--scale) * var(--scale))/1.15 var(--display);
+  letter-spacing: -.02em;
+}
+.hierarchy h3 {
+  margin-top: 1.15em;
+  color: var(--ink);
+  font: 700 calc(var(--base) * var(--scale))/1.2 var(--display);
+  letter-spacing: -.01em;
+}
+/* a heading stays closer to what follows than to what came before */
+.hierarchy h2 + h3 { margin-top: .6em; }
+
+.hierarchy .hierarchy__lead {
+  max-width: 34em;
+  margin-top: .8em;
+  color: var(--ink);
+  font-size: calc(var(--base) * 1.25);
+  line-height: 1.4;
+}
+.hierarchy .hierarchy__caption {
+  margin: .15em 0 .5em;
+  color: var(--quiet);
+  font: 500 calc(var(--base) * .8125)/1.4 var(--display);
+}
+@media (max-width: 40em) {
+  .hierarchy { --scale: 1.3; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbfcff; }
+main { min-height: 100vh; display: grid; }
+
+.leaflet { padding: 48px 48px 56px 88px; }
+.plain {
+  padding: 48px;
+  background: #dcdfe2;
+  color: #5b6167;
+  font: 400 16px/1.5 Charter, "Bitstream Charter", Cambria, Georgia, serif;
+}
+.plain p { margin: 0; max-width: 344px; }
+
+/* level tags in the margin */
+.leaflet h1 { --tag: "h1"; --y: 30px; }
+.leaflet h2 { --tag: "h2"; --y: 12px; }
+.leaflet h3 { --tag: "h3"; --y: 5px; }
+.leaflet p:not([class]) { --tag: "body"; --y: 3px; }
+.leaflet :is(h1, h2, h3, p:not([class])) { position: relative; }
+.leaflet :is(h1, h2, h3, p:not([class]))::before {
+  content: var(--tag);
+  position: absolute;
+  top: var(--y);
+  right: calc(100% + 14px);
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #e1e8f6;
+  color: #3d5284;
+  font: 600 12px/18px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1100px) {
+  main {
+    --top: max(44px, (100vh - 712px) / 2);
+    grid-template-columns: 11fr 21fr;
+  }
+  .leaflet, .plain { padding-top: var(--top); padding-bottom: 32px; }
+  .plain { order: -1; padding-left: 56px; padding-right: 40px; }
+  .leaflet section {
+    display: grid;
+    grid-template: auto auto auto auto / 1fr 1fr;
+    grid-auto-flow: column;
+    column-gap: 72px;
+  }
+  .leaflet h2 { grid-area: 1 / 1 / 2 / -1; }
+  .leaflet .hierarchy h3 { margin-top: 16px; }
+}
+@media (max-width: 40em) {
+  .leaflet { padding: 32px 20px 48px 64px; }
+  .leaflet h1 { --y: 13px; }
+  .leaflet h2 { --y: 7px; }
+  .leaflet h3 { --y: 4px; }
+  .plain { padding: 32px 20px 40px 64px; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="leaflet">
+<!-- use:start -->
+<article class="hierarchy">
+  <h1>Life below the last light</h1>
+  <p class="hierarchy__lead">Sunlight is gone by 1,000 metres. The animals here bring their own, or learn to do without.</p>
+  <section>
+    <h2>Those that glow</h2>
+    <h3>Anglerfish</h3>
+    <p class="hierarchy__caption">200 to 2,000 m down</p>
+    <p>A lure on her forehead holds glowing bacteria. Prey swims towards the light and meets a mouth full of needles.</p>
+    <h3>Vampire squid</h3>
+    <p class="hierarchy__caption">600 to 1,200 m down</p>
+    <p>When threatened it throws no ink. It releases a cloud of glowing mucus and slips away in the dark.</p>
+  </section>
+  <section>
+    <h2>Those that wait</h2>
+    <h3>Tripod fish</h3>
+    <p class="hierarchy__caption">900 to 4,700 m down</p>
+    <p>It stands on three long fin rays, faces the current and feels for drifting shrimp with its front fins.</p>
+    <h3>Giant isopod</h3>
+    <p class="hierarchy__caption">170 to 2,140 m down</p>
+    <p>A woodlouse the length of a forearm. It crawls the seabed for fallen carcasses and can fast for years.</p>
+  </section>
+</article>
+<!-- use:end -->
+</div>
+<div class="plain" aria-hidden="true">
+  <p>Life below the last light</p>
+  <p>Sunlight is gone by 1,000 metres. The animals here bring their own, or learn to do without.</p>
+  <p>Those that glow</p>
+  <p>Anglerfish</p>
+  <p>200 to 2,000 m down</p>
+  <p>A lure on her forehead holds glowing bacteria. Prey swims towards the light and meets a mouth full of needles.</p>
+  <p>Vampire squid</p>
+  <p>600 to 1,200 m down</p>
+  <p>When threatened it throws no ink. It releases a cloud of glowing mucus and slips away in the dark.</p>
+  <p>Those that wait</p>
+  <p>Tripod fish</p>
+  <p>900 to 4,700 m down</p>
+  <p>It stands on three long fin rays, faces the current and feels for drifting shrimp with its front fins.</p>
+  <p>Giant isopod</p>
+  <p>170 to 2,140 m down</p>
+  <p>A woodlouse the length of a forearm. It crawls the seabed for fallen carcasses and can fast for years.</p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pump code, waiting on line 240</title>
+<style id="scene">
+:root{--r:clamp(33px,4.6vh,44px);--ink:#14302a;--table:#17392f;--paper:#f6f8f0;--bar:#d3e8d2;--red:#c4301a;--amber:#ffb733;--pale:#dcebdf;--dim:#a3bdb0;--gap:36px;--o:scaleY(.45);
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+ol,ul{list-style:none}
+body{min-height:100vh;padding:26px max(40px,calc(50vw - 700px));display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:var(--table);color:var(--pale);font:15px/1.25 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+
+/* phases and gates */
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr 1.55fr 1fr 1fr}
+.phases li{display:grid;grid-template-rows:36px 44px 42px;color:var(--pale)}
+.phases b{align-self:end;font-size:20px;line-height:1.15;padding:0 14px 3px 0}
+.phases span{padding:3px 18px 0 0}
+.phases i{position:relative;background:linear-gradient(currentColor,currentColor) center/100% 4px no-repeat}
+.phases i::before,.phases i::after{content:"";position:absolute;right:0;width:9px;height:22px;background:currentColor}
+.phases i::before{top:0;transform-origin:top}
+.phases i::after{bottom:0;transform-origin:bottom}
+.phases .ok i::before,.phases .ok i::after{transform:var(--o)}
+.phases .now{color:var(--amber)}
+.phases .now b{font-size:26px}
+.phases .now i::before,.phases .now i::after{animation:gate 24s linear infinite}
+.phases .next{color:var(--dim)}
+.phases .next i{background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 13px) center/100% 4px no-repeat}
+.phases em{position:absolute;right:20px;top:4px;width:28px;height:36px;background:repeating-linear-gradient(var(--paper) 0 5px,#9ccb9f 5px 10px);box-shadow:0 0 0 2px var(--table)}
+
+/* the table: every piece has its own fixed place */
+main{display:grid;grid-template-columns:186px minmax(0,1fr) 330px;grid-template-rows:auto auto;column-gap:var(--gap)}
+aside{grid-area:1/1/3/2;display:flex;flex-direction:column;justify-content:space-between}
+.seat{grid-area:1/2}
+.sheet{grid-area:2/2}
+.sheet+.seat{grid-area:1/3}
+.log{grid-area:2/3}
+.card{background:var(--paper);color:var(--ink);border-top:9px solid #a9c2ae;padding:6px 14px 8px;box-shadow:0 4px 0 #0c241d;font-size:15px}
+.card b{display:block;font-size:22px;line-height:1.15}
+aside .card{padding:14px 14px 18px}
+.mod{border-color:var(--amber)}
+.seat{display:flex;justify-content:space-between;align-items:end;gap:14px;padding-bottom:14px}
+.seat small{font:15px/1.3 var(--mono);text-align:right}
+
+.sheet{position:relative;isolation:isolate;color:var(--ink);min-width:0}
+.code{counter-reset:n 229;padding:0 26px;font:19px/1 var(--mono);
+background:radial-gradient(circle at 50% 50%,var(--table) 0 5px,transparent 5.6px) 0 calc(var(--r)/2)/26px var(--r) repeat-y,radial-gradient(circle at 50% 50%,var(--table) 0 5px,transparent 5.6px) 100% calc(var(--r)/2)/26px var(--r) repeat-y,#fcfdf8}
+.code li{counter-increment:n;height:var(--r);display:flex;align-items:center;white-space:pre}
+.code li:nth-child(odd){background:var(--bar)}
+.code li::before{content:counter(n);flex:none;width:46px;padding-left:6px;font-size:14px;color:#4a6a5c}
+.code code{font:inherit}
+.code .d::before{color:var(--red);font-weight:700}
+.code .d::after{content:"";flex:1;height:3px;background:var(--red);margin:0 calc(-26px - var(--gap)) 0 9px}
+mark{background:none;color:var(--red);font-weight:700;border:3px solid;border-radius:50% 44% 52% 46%/60% 52% 58% 48%;padding:4px 5px;margin:0 -8px}
+.d mark:last-child{margin-right:0}
+.ruler{position:absolute;left:0;right:0;top:0;height:var(--r);background:#ffd36b;mix-blend-mode:multiply;transform:translateY(calc(var(--r)*5));animation:read 24s linear infinite}
+
+.log{background:var(--paper);color:var(--ink);font-size:16px}
+.log li{height:calc(var(--r)*3);padding:0 18px;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:baseline;gap:2px 10px;border-top:1px solid #a9c2ae;animation:hit 24s linear infinite}
+.log li:nth-child(2){animation-delay:-5.76s}
+.log li:nth-child(4){animation-delay:-18.24s}
+.log li:nth-child(3){background:#ffe3a3}
+.log .end{height:var(--r);animation:none;font-weight:600}
+.log .end:first-child{border:0}
+.log b{font-size:36px;line-height:1.05;color:var(--red);letter-spacing:-.01em}
+.log code{font:700 17px var(--mono);color:var(--red)}
+
+footer{display:flex;align-items:baseline;gap:8px 46px;font-size:17px}
+footer b{font-size:34px;line-height:1;margin-right:6px;color:#fff}
+footer p:last-child{margin-left:auto;color:var(--dim)}
+
+@keyframes read{0%{transform:translateY(0);opacity:0}3%{transform:translateY(0);opacity:1}83%,97%{transform:translateY(calc(var(--r)*10));opacity:1}100%{transform:translateY(calc(var(--r)*10));opacity:0}}
+@keyframes hit{0%,36%{background:var(--paper)}41%,47%{background:#ffd98a}55%,100%{background:var(--paper)}}
+@keyframes gate{0%,84%{transform:none}87%,96%{transform:var(--o)}99%,100%{transform:none}}
+
+@media (max-width:1239px){
+:root{--r:27px;--o:scaleX(.4)}
+body{padding:18px max(16px,calc(50vw - 320px));justify-content:flex-start;gap:20px;font-size:14px}
+.phases{grid-template-columns:1fr}
+.phases li{grid-template:minmax(31px,auto)/32px 158px 1fr;align-items:center}
+.phases b,.phases .now b{align-self:center;font-size:17px;padding:0 6px 0 0}
+.phases span{padding:0;font-size:13px}
+.phases .now{min-height:58px}
+.phases i,.phases .next i{grid-area:1/1;align-self:stretch;margin-right:8px;background:linear-gradient(currentColor,currentColor) center/3px 100% no-repeat}
+.phases .next i{background:repeating-linear-gradient(currentColor 0 4px,transparent 4px 9px) center/3px 100% no-repeat}
+.phases i::before,.phases i::after{width:12px;height:5px;top:auto;bottom:0}
+.phases i::before{left:0;right:auto;transform-origin:left}
+.phases i::after{right:0;transform-origin:right}
+.phases em{width:18px;height:25px;left:3px;top:auto;bottom:10px}
+main{display:block}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.card,aside .card{padding:6px 9px 8px;font-size:13px;border-top-width:6px}
+.card b{font-size:17px}
+.seat{padding-bottom:10px}
+.seat small{font-size:13px}
+.sheet{margin:0 -16px 18px}
+.code{padding:0 12px;font-size:13px;background-size:12px var(--r),12px var(--r),auto}
+.code li::before{width:30px;padding-left:2px;font-size:12px}
+.code .d::after{display:none}
+mark{border-width:2px;padding:3px 4px;margin:0 -6px}
+.log li{height:auto;padding:9px 14px}
+.log .end{height:auto}
+.log b{font-size:27px}
+footer{flex-wrap:wrap;font-size:15px}
+footer b{font-size:27px}
+footer p:last-child{margin:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<ol class="phases">
+<li class="ok"><b>Planning</b><i></i><span>✓ Code compiles</span></li>
+<li class="ok"><b>Overview</b><i></i><span>✓ Team briefed</span></li>
+<li class="ok"><b>Preparation</b><i></i><span>✓ Each read it alone</span></li>
+<li class="now"><b>Inspection meeting</b><i><em></em></i><span>Opens when line 240 is read</span></li>
+<li class="next"><b>Rework</b><i></i><span>Opens when all 3 defects are fixed</span></li>
+<li class="next"><b>Follow-up</b><i></i><span>Opens when the fixes are verified</span></li>
+</ol>
+
+<main>
+<aside>
+<div class="card mod"><b>Moderator</b>Tomas runs the meeting</div>
+<div class="card"><b>Inspector</b>Bela reads as the tester</div>
+<div class="card"><b>Inspector</b>Noor reads as the designer</div>
+</aside>
+
+<div class="seat"><div class="card"><b>Author</b>Ines wrote this code</div><small>pump_dose.c, last page</small></div>
+<div class="sheet">
+<ol class="code">
+<li><code>int start_dose(Pump *p, int ml, int min)</code></li>
+<li><code>{</code></li>
+<li class="d"><code>  int rate = ml * 60 <mark>/ min;</mark></code></li>
+<li></li>
+<li><code>  /* refuse if too fast */</code></li>
+<li class="d"><code>  if (rate <mark>&lt;</mark> MAX_RATE) return TOO_FAST;</code></li>
+<li><code>  log_dose(p, rate);</code></li>
+<li><code>  motor_on(p, rate);</code></li>
+<li class="d"><code>  <mark>log_dose(p, rate);</mark></code></li>
+<li><code>  return OK;</code></li>
+<li><code>}</code></li>
+</ol>
+<div class="ruler"></div>
+</div>
+
+<div class="seat"><div class="card"><b>Recorder</b>Wim logs every defect</div></div>
+<ul class="log">
+<li class="end"><span>Defect log</span><span>240 lines</span></li>
+<li><b>Missing</b><code>232</code><span>No check for min = 0</span><span>Major</span></li>
+<li><b>Wrong</b><code>235</code><span>Should be &gt;</span><span>Major</span></li>
+<li><b>Extra</b><code>238</code><span>Already logged on 236</span><span>Minor</span></li>
+<li class="end"><span>3 defects</span><span>2 major, 1 minor</span></li>
+</ul>
+</main>
+
+<footer>
+<p><b>120</b>lines read per hour</p>
+<p><b>12.5</b>defects per 1,000 lines</p>
+<p>Kept to plan the next one better</p>
+</footer>
+</body>
+</html>

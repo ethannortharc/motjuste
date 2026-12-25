@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halmsey night ferry: one call books it all</title>
+<style id="scene">
+:root{--ink:#12303c;--red:#d23b14;--sea:#c3e3e1;--sun:#f6cc4d;--lit:#fff1b8;--shore:#eff4f0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--shore);color:var(--ink);font-family:"Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif}
+svg{display:block;width:100%}
+.defs{position:absolute;width:0;height:0}
+.W{display:none;height:max(100vh,560px);--px:282px;--py:400px;--ax:640px;--ay:400px;--bx:765px;--rx:922px;--o:80px;--s:160px;--mx:862px;--qx:420px;--qy:400px}
+.T{height:max(100vh,700px);--px:60px;--py:186px;--ax:60px;--ay:380px;--bx:60px;--rx:172px;--o:467px;--s:74px;--mx:118px;--qx:60px;--qy:262px}
+@media (min-width:860px) and (min-aspect-ratio:1/1){.W{display:block}.T{display:none}}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.h{font-weight:800}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:18px}
+.c{text-anchor:middle}
+.w{fill:#fff}
+.r{fill:var(--red)}
+.y{fill:var(--sun)}
+.i{fill:var(--ink)}
+.p{fill:#e3efec}
+.sea{fill:var(--sea)}
+.shore{fill:var(--shore)}
+.wall{fill:none;stroke:var(--ink)}
+.go{fill:none;stroke:var(--red);stroke-linejoin:round}
+.card{fill:#fff;stroke:var(--ink)}
+.slot{fill:none;stroke:#8fa9ac;stroke-width:2;stroke-dasharray:5 5}
+.l rect{fill:var(--lit)}
+.d circle{fill:#fff;stroke:var(--red);stroke-width:5;--y:calc(var(--o) + var(--s)*var(--i));transform:translate(var(--mx),var(--y))}
+.d>*,.l>*{--i:0}
+.d>:nth-child(2),.l>:nth-child(2){--i:1}
+.d>:nth-child(3),.l>:nth-child(3){--i:2}
+.d>:nth-child(4),.l>:nth-child(4){--i:3}
+.d>:nth-child(5),.l>:nth-child(5){--i:4}
+.slip{transform:translate(var(--qx),var(--qy))}
+.ok{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.slip{animation:cross 16s ease-in-out -6s infinite}
+.ok{animation:ok 16s linear -6s infinite}
+.tick{animation:tick 16s linear -6s infinite}
+.d circle{animation:visit 16s linear calc(var(--i)*2s - 3.6s) infinite both}
+.l rect{animation:lit 16s linear calc(var(--i)*2s - 3.6s) infinite both}
+}
+@keyframes cross{
+0%,100%,92.5%{transform:translate(var(--px),var(--py))}
+15%,77.5%{transform:translate(var(--ax),var(--ay))}
+}
+@keyframes ok{0%,76%{opacity:0}77.5%,99%{opacity:1}100%{opacity:0}}
+@keyframes tick{0%{opacity:1}3%,91.5%{opacity:0}94%,100%{opacity:1}}
+@keyframes visit{
+0%{opacity:0;transform:translate(var(--ax),var(--ay))}
+.3%{opacity:1}
+1.6%{transform:translate(var(--bx),var(--ay))}
+4.4%{transform:translate(var(--bx),var(--y))}
+6.2%{transform:translate(var(--rx),var(--y))}
+8%{transform:translate(var(--bx),var(--y))}
+10.8%{transform:translate(var(--bx),var(--ay))}
+12.3%{opacity:1;transform:translate(var(--ax),var(--ay))}
+12.5%,100%{opacity:0;transform:translate(var(--ax),var(--ay))}
+}
+@keyframes lit{0%,5.6%{opacity:0}6.4%,22%{opacity:1}27%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="wv" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M0 13q15-10 30 0t30 0" fill="none" stroke="#93c7c6" stroke-width="3"/></pattern>
+<g id="a1"><text class="b" y="-4" font-size="26">Sailing</text><text class="m" y="24">holdPlace()</text></g>
+<g id="a2"><text class="b" y="-4" font-size="26">Cabin</text><text class="m" y="24">assignBerth()</text></g>
+<g id="a3"><text class="b" y="-4" font-size="26">Car deck</text><text class="m" y="24">reserveLane()</text></g>
+<g id="a4"><text class="b" y="-4" font-size="26">Fare</text><text class="m" y="24">quote()</text></g>
+<g id="a5"><text class="b" y="-4" font-size="26">Payment</text><text class="m" y="24">charge()</text></g>
+<g id="b1"><path class="i" d="M-62-34H62V34H-62z"/><text class="m c b" y="12" style="font-size:34px;fill:#f6cc4d">22:40</text></g>
+<g id="b2"><rect class="card" x="-60" y="-28" width="120" height="56" rx="28" stroke-width="4"/><circle class="i" cx="-38" r="8"/><text class="c h" x="14" y="11" font-size="31">B14</text></g>
+<g id="b3"><path class="i" d="M-62-36H62V36H-62z"/><path d="M-36-36V36M36-36V36" stroke="#fff" stroke-width="5" stroke-dasharray="14 15"/><text class="c h w" y="18" font-size="50">3</text></g>
+<g id="b4"><path class="card" d="M-62 0L-36-30H60V30H-36z" stroke-width="4" stroke-linejoin="round"/><circle class="i" cx="-36" r="7"/><text class="c h" x="14" y="11" font-size="31">186</text></g>
+<g id="b5" transform="rotate(-8)"><rect class="go" x="-56" y="-27" width="112" height="54" stroke-width="5"/><text class="c h r" y="11" font-size="31">PAID</text></g>
+<g id="env"><rect x="-18" y="-13" width="36" height="26" fill="#fff" stroke="#d23b14" stroke-width="4"/></g>
+<path id="chk" d="M-8 0l6 6L8-6" fill="none" stroke="#12303c" stroke-width="4"/>
+</defs>
+</svg>
+
+<svg class="W" viewBox="0 0 1280 800" role="img" aria-label="A ticket app sends one remote call, bookCrossing, across the network to BookingFacade. Behind that wall the facade makes five local calls: sailing, cabin, car deck, fare and payment.">
+<path class="shore" d="M-3000-1000H300V1800H-3000z"/>
+<path class="sea" d="M300-1000H540V1800H300z"/>
+<path fill="url(#wv)" d="M300-1014H540V156H300zM300 520H540V1820H300z"/>
+<path class="y" d="M730-1000H4000V1800H730z"/>
+<g class="l">
+<rect x="900" y="-1000" width="3100" height="1160"/><rect x="900" y="160" width="3100" height="160"/><rect x="900" y="320" width="3100" height="160"/><rect x="900" y="480" width="3100" height="160"/><rect x="900" y="640" width="3100" height="1160"/>
+</g>
+<path class="i" d="M540-1000H730V1800H540z"/>
+<path class="y" d="M538 350H732V450H538z"/>
+<path class="wall" stroke-width="8" d="M900-1000V54M900 106V214M900 266V374M900 426V534M900 586V694M900 746V1800M900 160H4000M900 320H4000M900 480H4000M900 640H4000"/>
+
+<rect class="card" x="40" y="170" width="220" height="460" rx="28" stroke-width="7"/>
+<text class="b" x="62" y="220" font-size="28">Halmsey</text>
+<text class="b" x="62" y="261" font-size="28">to Orrin</text>
+<text x="62" y="303" font-size="19">2 people, 1 car,</text>
+<text x="62" y="331" font-size="19">one cabin</text>
+<path class="go" stroke-width="12" d="M236 400H690"/>
+<path class="go" stroke-width="4" d="M690 400H765M922 80H765V720H922M765 240H922M765 400H922M765 560H922"/>
+<rect class="r" x="60" y="372" width="180" height="56" rx="6"/>
+<text class="c b w" x="150" y="407" font-size="21">Book crossing</text>
+<rect class="slot" x="61" y="471" width="178" height="118"/>
+<g class="tick"><path class="y" d="M60 470H240V518a12 12 0 0 0 0 24V590H60V542a12 12 0 0 0 0-24z"/>
+<text class="b" x="80" y="506" font-size="23">Booked</text><text x="80" y="538" font-size="18">22:40, B14</text><text x="80" y="564" font-size="18">lane 3, paid</text></g>
+
+<text class="c" x="420" y="196" font-size="20">network</text>
+<text class="c h r" x="420" y="338" font-size="118">1</text>
+<text class="c b" x="420" y="369" font-size="21">remote call</text>
+<text class="c m" x="420" y="447">bookCrossing(trip)</text>
+
+<text class="c h w" x="635" y="200" font-size="36">Booking</text>
+<text class="c h w" x="635" y="256" font-size="36">Facade</text>
+<text class="c p" x="635" y="302" font-size="19">session bean</text>
+<text class="c p" x="635" y="498" font-size="20">the only way in</text>
+
+<text class="c h r" x="832" y="342" font-size="104">5</text>
+<text class="c b" x="832" y="370" font-size="18">local calls</text>
+
+<use href="#a1" x="942" y="80"/><use href="#a2" x="942" y="240"/><use href="#a3" x="942" y="400"/><use href="#a4" x="942" y="560"/><use href="#a5" x="942" y="720"/>
+<use href="#b1" x="1182" y="80"/><use href="#b2" x="1182" y="240"/><use href="#b3" x="1182" y="400"/><use href="#b4" x="1182" y="560"/><use href="#b5" x="1182" y="720"/>
+<g class="d"><circle r="10"/><circle r="10"/><circle r="10"/><circle r="10"/><circle r="10"/></g>
+<g class="slip"><use href="#env"/><use class="ok" href="#chk"/></g>
+</svg>
+
+<svg class="T" viewBox="0 0 390 800" role="img" aria-label="A ticket app sends one remote call, bookCrossing, across the network to BookingFacade. Behind that wall the facade makes five local calls: sailing, cabin, car deck, fare and payment.">
+<path class="shore" d="M-2000-1000H3000V190H-2000z"/>
+<path class="sea" d="M-2000 190H3000V330H-2000z"/>
+<path fill="url(#wv)" d="M-1980 0H3000V26H-1980z" transform="translate(0 192)"/>
+<path fill="url(#wv)" d="M-1980 0H3000V26H-1980z" transform="translate(0 300)"/>
+<path class="y" d="M-2000 430H3000V1800H-2000z"/>
+<g class="l">
+<rect x="160" y="430" width="2800" height="74"/><rect x="160" y="504" width="2800" height="74"/><rect x="160" y="578" width="2800" height="74"/><rect x="160" y="652" width="2800" height="74"/><rect x="160" y="726" width="2800" height="1000"/>
+</g>
+<path class="i" d="M-2000 330H3000V430H-2000z"/>
+<path class="y" d="M22 328H98V432H22z"/>
+<path class="wall" stroke-width="5" d="M160 430V452M160 482V526M160 556V600M160 630V674M160 704V748M160 778V1800M160 504H3000M160 578H3000M160 652H3000M160 726H3000"/>
+
+<rect class="card" x="14" y="-40" width="362" height="212" rx="22" stroke-width="5"/>
+<text class="b" x="32" y="42" font-size="22">Halmsey to Orrin</text>
+<text x="32" y="68" font-size="16">2 people, 1 car, one cabin</text>
+<path class="go" stroke-width="9" d="M60 146V404"/>
+<path class="go" stroke-width="3" d="M60 404V763H172M60 467H172M60 541H172M60 615H172M60 689H172"/>
+<rect class="r" x="32" y="100" width="150" height="48" rx="5"/>
+<text class="c b w" x="107" y="130" font-size="17">Book crossing</text>
+<rect class="slot" x="203" y="85" width="154" height="72"/>
+<g class="tick"><path class="y" d="M202 84H358V113a8 8 0 0 0 0 16V158H202V129a8 8 0 0 0 0-16z"/>
+<text class="b" x="218" y="107" font-size="17">Booked</text><text x="218" y="128" font-size="14">22:40, B14</text><text x="218" y="147" font-size="14">lane 3, paid</text></g>
+
+<text class="h r" x="98" y="288" font-size="86">1</text>
+<text class="b" x="156" y="254" font-size="20">remote call</text>
+<text class="m" x="156" y="281" style="font-size:15px">bookCrossing(trip)</text>
+
+<text class="h w" x="118" y="366" font-size="25">BookingFacade</text>
+<text class="p" x="118" y="393" font-size="15">session bean</text>
+<text class="p" x="118" y="415" font-size="15">the only way in</text>
+
+<text class="h r" x="74" y="522" font-size="46">5</text>
+<text class="b" x="109" y="500" font-size="15">local</text>
+<text class="b" x="109" y="521" font-size="15">calls</text>
+
+<use href="#a1" transform="translate(184 467)scale(.78)"/><use href="#a2" transform="translate(184 541)scale(.78)"/><use href="#a3" transform="translate(184 615)scale(.78)"/><use href="#a4" transform="translate(184 689)scale(.78)"/><use href="#a5" transform="translate(184 763)scale(.78)"/>
+<use href="#b1" transform="translate(341 467)scale(.64)"/><use href="#b2" transform="translate(341 541)scale(.64)"/><use href="#b3" transform="translate(341 615)scale(.64)"/><use href="#b4" transform="translate(341 689)scale(.64)"/><use href="#b5" transform="translate(341 763)scale(.64)"/>
+<g class="d"><circle r="7"/><circle r="7"/><circle r="7"/><circle r="7"/><circle r="7"/></g>
+<g class="slip"><use href="#env"/><use class="ok" href="#chk"/></g>
+</svg>
+</body>
+</html>

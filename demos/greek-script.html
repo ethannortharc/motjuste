@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Θάλασσα, cut and penned</title>
+<style id="core">
+.greek-script {
+  --stone: #dedad1;      /* marble face */
+  --shade: #5f584d;      /* groove walls turned away from the sun */
+  --half: #8d8577;       /* walls the sun only grazes */
+  --soft: #f3f0e9;       /* walls half facing the sun */
+  --glow: #fffefa;       /* walls facing the sun */
+  --paper: #fdfdfb;      /* writing sheet */
+  --ink: #15347f;        /* pen ink */
+  --rule: #c5d3ea;       /* guide lines on the sheet */
+  --pen-size: 60%;       /* width of the penned word */
+  --pad: clamp(20px, 6vw, 110px);
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  font: 15px/1.2 system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.greek-script__stone,
+.greek-script__paper {
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  padding: 32px var(--pad) 28px;
+}
+.greek-script__stone {
+  position: relative;
+  z-index: 1;
+  padding-block: 36px 48px;
+  color: #595247;
+  border-bottom: 12px solid #bdb6a8;
+  box-shadow: 0 16px 30px -10px #3b352b66;
+  background:
+    linear-gradient(115deg, #fffc, #fff0 48%, #8a7d6626),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='500'%3E%3Cfilter id='v' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='.0025 .007' numOctaves='5' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .45 -2.6 0 0 0 .4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E") center / cover,
+    var(--stone);
+}
+.greek-script__paper { color: #45588a; background: var(--paper); }
+.greek-script__note { margin: 0; }
+.greek-script svg { display: block; overflow: visible; }
+
+/* capitals: V-shaped chisel cuts, one tone per wall */
+.greek-script__cut { width: 100%; filter: drop-shadow(1px 1px 0 #fffb); }
+.greek-script__shade { fill: var(--shade); }
+.greek-script__half { fill: var(--half); }
+.greek-script__soft { fill: var(--soft); }
+.greek-script__glow { fill: var(--glow); }
+
+/* lowercase: one pen line, repeated along a slanted nib */
+.greek-script__pen { width: var(--pen-size); }
+.greek-script__ink { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.greek-script__rule { stroke: var(--rule); vector-effect: non-scaling-stroke; }
+</style>
+<style id="scene">
+body { margin: 0; background: #fdfdfb; }
+.scene {
+  --edge: clamp(20px, 6vw, 110px);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  overflow: hidden;
+}
+.scene > .greek-script { --pad: var(--edge); grid-area: 1 / 1; }
+.line {
+  grid-area: 1 / 1;
+  place-self: end;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 29vw;
+  margin: 0 var(--edge) 40px 0;
+}
+.line p { margin: 0; }
+.line [lang=el] {
+  font: italic clamp(24px, 2.4vw, 42px)/1.25 "Palatino Linotype", Georgia, "Times New Roman", serif;
+  color: #15347f;
+  text-wrap: balance;
+}
+.line p + p { margin-top: 8px; font: 15px/1.4 system-ui, "Segoe UI", Helvetica, Arial, sans-serif; color: #5b6070; }
+.letters {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  margin: 0 var(--edge);
+  padding: 18px 0 26px;
+  border-top: 1px solid #b9c6de;
+  list-style: none;
+  text-align: center;
+  font: clamp(21px, 2.1vw, 36px)/1.25 "Palatino Linotype", Georgia, "Times New Roman", serif;
+  color: #595247;
+}
+.letters i { display: block; color: #15347f; white-space: nowrap; }
+.leaves {
+  position: absolute;
+  z-index: 2;
+  top: -14px;
+  right: -20px;
+  width: clamp(210px, 33vw, 560px);
+  fill: #4a4438;
+  opacity: .2;
+  filter: blur(4px);
+  pointer-events: none;
+  transform-origin: 100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaves { animation: sway 7s ease-in-out infinite alternate; }
+  @keyframes sway { to { transform: rotate(-3deg); } }
+}
+@media (max-width: 800px) {
+  .scene { grid-template-rows: 1fr auto auto; }
+  .scene > .greek-script { --pen-size: 100%; }
+  .greek-script__stone { padding-block: 26px 40px; }
+  .greek-script__paper { padding-block: 24px 14px; }
+  .line { grid-area: 2 / 1; place-self: start; width: 100%; margin: 0; padding: 8px var(--edge) 18px; }
+  .line [lang=el] { font-size: 21px; }
+  .line p + p { margin-top: 3px; }
+  .letters { grid-area: 3 / 1; grid-template-columns: repeat(8, 1fr); row-gap: 8px; padding: 14px 0 18px; }
+}
+</style>
+</head>
+<body>
+<main class="scene">
+<!-- use:start -->
+<div class="greek-script">
+  <div class="greek-script__stone">
+    <p class="greek-script__note">capitals: carved</p>
+    <svg class="greek-script__cut" viewBox="-1 -2 707 104" role="img" aria-label="ΘΑΛΑΣΣΑ" lang="el">
+      <defs>
+        <linearGradient id="greek-script-outer" x1=".12" y1=".12" x2=".88" y2=".88">
+          <stop style="stop-color:var(--shade)"/><stop offset=".45" style="stop-color:var(--half)"/><stop offset=".62" style="stop-color:var(--soft)"/><stop offset="1" style="stop-color:var(--glow)"/>
+        </linearGradient>
+        <linearGradient id="greek-script-inner" x1=".12" y1=".12" x2=".88" y2=".88">
+          <stop style="stop-color:var(--glow)"/><stop offset=".4" style="stop-color:var(--soft)"/><stop offset=".58" style="stop-color:var(--half)"/><stop offset="1" style="stop-color:var(--shade)"/>
+        </linearGradient>
+        <g id="greek-script-L">
+          <path class="greek-script__shade" d="M46 0L8 91Q6 98 1 100L12 94L49 5L54 0Z"/>
+          <path class="greek-script__glow" d="M49 5L12 94L1 100H25Q17 98 18 91L48 19ZM70 100L86 93L100 100Z"/>
+          <path class="greek-script__half" d="M49 5L86 93L70 100Q79 98 78 91L48 19Z"/>
+          <path class="greek-script__soft" d="M54 0L92 91Q94 98 100 100L86 93L49 5Z"/>
+        </g>
+        <g id="greek-script-A">
+          <use href="#greek-script-L"/>
+          <path class="greek-script__shade" d="M30 62H66L67.500 66H28.500Z"/>
+          <path class="greek-script__glow" d="M28.500 66H67.500L69 70H27Z"/>
+        </g>
+        <g id="greek-script-S">
+          <path class="greek-script__shade" d="M2 0H69L64 4.500H9ZM36 50L43 49L9 95.500L2 100ZM9 95.500L19 91H60L66 95.500Z"/>
+          <path class="greek-script__half" d="M2 0L9 4.500L43 49L36 50ZM64 4.500L71 22Q67 9 58 9ZM60 91Q71 90 75 76L66 95.500Z"/>
+          <path class="greek-script__soft" d="M9 4.500L22 9L50 48L43 49ZM69 0L71 22L64 4.500ZM75 76L72 100L66 95.500Z"/>
+          <path class="greek-script__glow" d="M9 4.500H64L58 9H22ZM43 49L50 48L19 91L9 95.500ZM2 100L9 95.500H66L72 100Z"/>
+        </g>
+      </defs>
+      <g fill="none" stroke-width="6.500">
+        <circle cx="50" cy="50" r="41" stroke="url(#greek-script-inner)"/>
+        <circle cx="50" cy="50" r="47" stroke="url(#greek-script-outer)"/>
+      </g>
+      <path class="greek-script__shade" d="M28 42Q31 46 38 46H62Q69 46 72 42L67 50H33Z"/>
+      <path class="greek-script__glow" d="M28 58Q31 54 38 54H62Q69 54 72 58L67 50H33Z"/>
+      <path class="greek-script__half" d="M28 42L33 50L28 58Z"/>
+      <path class="greek-script__soft" d="M72 42L67 50L72 58Z"/>
+      <use href="#greek-script-A" x="108"/><use href="#greek-script-L" x="213"/><use href="#greek-script-A" x="318"/>
+      <use href="#greek-script-S" x="432"/><use href="#greek-script-S" x="522"/><use href="#greek-script-A" x="604"/>
+    </svg>
+  </div>
+  <div class="greek-script__paper">
+    <p class="greek-script__note">lowercase: handwritten</p>
+    <svg class="greek-script__pen" viewBox="-12 -8 456 118" role="img" aria-label="θάλασσα" lang="el">
+      <defs>
+        <path id="greek-script-a" d="M52 52C46 75 32 100 18 100C6 100 2 88 2 77C2 62 10 50 21 50C36 50 40 72 44 88C46 97 51 101 58 95"/>
+        <path id="greek-script-s" d="M60 50C48 53 36 50 26 50C12 50 3 62 3 77C3 91 11 100 23 100C36 100 44 89 44 75C44 63 38 54 28 50"/>
+      </defs>
+      <path class="greek-script__rule" d="M-12 0H444M-12 50H444M-12 100H444"/>
+      <g class="greek-script__ink">
+        <g id="greek-script-word"><g transform="skewX(-8)">
+          <path d="M26 0C11 0 4 26 4 50C4 78 12 100 24 100C37 100 45 76 45 50C45 22 38 0 26 0ZM4 51C18 47 30 52 45 48"/>
+          <use href="#greek-script-a" x="58"/><path d="M85 35L94 15"/>
+          <path d="M130 8C136 -2 144 2 148 14C154 34 164 70 170 88C173 98 179 102 186 94M155 40C150 62 140 84 129 100"/>
+          <use href="#greek-script-a" x="192"/><use href="#greek-script-s" x="258"/><use href="#greek-script-s" x="322"/><use href="#greek-script-a" x="388"/>
+        </g></g>
+        <use href="#greek-script-word" x="-2.800" y="2.100"/><use href="#greek-script-word" x="-1.400" y="1.050"/>
+        <use href="#greek-script-word" x="1.400" y="-1.050"/><use href="#greek-script-word" x="2.800" y="-2.100"/>
+      </g>
+    </svg>
+  </div>
+</div>
+<!-- use:end -->
+<div class="line">
+  <p lang="el">Ο ήλιος βγαίνει από τη θάλασσα.</p>
+  <p>The sun comes up out of the sea.</p>
+</div>
+<ol class="letters" lang="el">
+  <li>Α<i>α</i></li><li>Β<i>β</i></li><li>Γ<i>γ</i></li><li>Δ<i>δ</i></li><li>Ε<i>ε</i></li><li>Ζ<i>ζ</i></li><li>Η<i>η</i></li><li>Θ<i>θ</i></li>
+  <li>Ι<i>ι</i></li><li>Κ<i>κ</i></li><li>Λ<i>λ</i></li><li>Μ<i>μ</i></li><li>Ν<i>ν</i></li><li>Ξ<i>ξ</i></li><li>Ο<i>ο</i></li><li>Π<i>π</i></li>
+  <li>Ρ<i>ρ</i></li><li>Σ<i>σς</i></li><li>Τ<i>τ</i></li><li>Υ<i>υ</i></li><li>Φ<i>φ</i></li><li>Χ<i>χ</i></li><li>Ψ<i>ψ</i></li><li>Ω<i>ω</i></li>
+</ol>
+<svg class="leaves" viewBox="0 0 400 260" aria-hidden="true">
+  <defs><path id="leaf" d="M0 0C14 -14 44 -16 70 0C44 11 14 12 0 0Z"/></defs>
+  <path d="M400 18C300 40 180 90 90 190L93 192C184 95 302 46 400 24Z"/>
+  <use href="#leaf" transform="translate(350 32) rotate(112)"/><use href="#leaf" transform="translate(325 40) rotate(192)"/>
+  <use href="#leaf" transform="translate(290 55) rotate(108)"/><use href="#leaf" transform="translate(262 68) rotate(188)"/>
+  <use href="#leaf" transform="translate(232 85) rotate(102)"/><use href="#leaf" transform="translate(205 102) rotate(180)"/>
+  <use href="#leaf" transform="translate(172 125) rotate(96)"/><use href="#leaf" transform="translate(145 145) rotate(174)"/>
+  <use href="#leaf" transform="translate(118 168) rotate(92)"/><use href="#leaf" transform="translate(92 190) rotate(138)"/>
+</svg>
+</main>
+</body>
+</html>

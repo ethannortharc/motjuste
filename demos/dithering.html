@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidelight</title>
+<style id="core">
+.dithering {
+  --dithering-dark: #14100c;   /* the only two colours in the picture */
+  --dithering-light: #f7d79b;
+  --dithering-px: 4px;         /* side of one square; whole px stay crisp */
+  --dithering-cols: 160;       /* squares across, same as the viewBox width */
+  display: block;
+  width: calc(var(--dithering-cols) * var(--dithering-px));
+  height: auto;
+  shape-rendering: crispEdges;
+}
+.dithering__dark  { fill: var(--dithering-dark);  color: var(--dithering-dark); }
+.dithering__light { fill: var(--dithering-light); color: var(--dithering-light); }
+
+/* 16 dashed lines, one per cell of a 4 x 4 threshold grid.
+   Each starts further along, so squares fill in one by one. */
+.dithering__dots {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 1 3;
+}
+/* Paint any shape drawn on whole units with these */
+.dithering__rise { fill: url(#dithering-rise); }  /* dark to light, downwards */
+.dithering__fall { fill: url(#dithering-fall); }  /* light to dark, downwards */
+</style>
+<style id="scene">
+:root { --px: 8px; --ink: #14100c; --lit: #f7d79b; }
+@media (max-width: 800px) { :root { --px: 5px; } }
+@supports (width: round(up, 1px, 1px)) {
+  :root { --px: max(5px, round(up, .625vw, 1px)); }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; grid-template-rows: 1fr auto;
+  background: var(--ink); color: var(--lit);
+  font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+.dithering { --dithering-px: var(--px); }
+.art { position: relative; overflow: hidden; min-height: calc(66 * var(--px)); }
+.art > svg { position: absolute; right: 0; bottom: 0; max-width: none; }
+h1 { position: absolute; top: calc(5 * var(--px)); left: calc(5 * var(--px)); line-height: 0; }
+h1 .dithering { --dithering-cols: 60; background: var(--ink); }
+h1 path { fill: none; stroke: var(--lit); stroke-width: 2; }
+h1 .cut { fill: var(--ink); stroke: none; }
+
+.t2 { fill: url(#t2); } .t4 { fill: url(#t4); } .t8 { fill: url(#t8); } .t12 { fill: url(#t12); }
+.ink { fill: var(--ink); } .lit { fill: var(--lit); }
+
+.blink { animation: blink 6s step-end infinite; }
+.blink--b { animation-delay: -3s; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+
+.desk {
+  display: flex; justify-content: space-between; align-items: center; gap: 40px;
+  min-height: calc(20 * var(--px));
+  padding: calc(3 * var(--px)) calc(5 * var(--px));
+}
+.log { max-width: 30em; }
+.log b { display: block; }
+.ramps { list-style: none; display: grid; gap: var(--px); flex: none; }
+.ramps li { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.ramps span { width: 5.2em; text-align: right; }
+.ramps i { display: block; width: calc(64 * var(--px)); height: calc(4 * var(--px)); }
+.smooth { background: linear-gradient(90deg, var(--ink), var(--lit)); }
+.hard { background: linear-gradient(90deg, var(--ink) 50%, var(--lit) 0); }
+.ramps .dithering { --dithering-cols: 64; }
+@media (max-width: 960px) {
+  h1 { top: calc(4 * var(--px)); left: calc(4 * var(--px)); }
+  .desk { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px calc(4 * var(--px)); }
+  .log { font-size: 14px; }
+  .ramps li { display: block; font-size: 12px; }
+  .ramps span { display: block; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="art">
+<!-- use:start -->
+<svg class="dithering" viewBox="0 0 160 80" role="img" aria-label="A full moon in a sky that brightens towards the horizon">
+  <defs>
+    <pattern id="dithering-rise" width="4" height="80" patternUnits="userSpaceOnUse">
+      <rect class="dithering__dark" width="4" height="80"/>
+      <g class="dithering__light"><path id="dithering-dots" class="dithering__dots" d="M.5 20V80M2.5 22V80M2.5 28V80M.5 30V80M1.5 37V80M3.5 39V80M3.5 45V80M1.5 47V80M1.5 52V80M3.5 54V80M3.5 60V80M1.5 62V80M.5 69V80M2.5 71V80M2.5 77V80M.5 79V80"/></g>
+    </pattern>
+    <pattern id="dithering-fall" width="4" height="80" patternUnits="userSpaceOnUse">
+      <rect class="dithering__light" width="4" height="80"/>
+      <use class="dithering__dark" href="#dithering-dots" y="12"/>
+    </pattern>
+  </defs>
+  <rect class="dithering__rise" width="160" height="80"/>
+  <path class="dithering__fall" d="M104 16h4v1h4v1h2v1h1v1h2v1h1v1h1v1h1v2h1v1h1v2h1v4h1v8h-1v4h-1v2h-1v1h-1v2h-1v1h-1v1h-1v1h-2v1h-1v1h-2v1h-4v1h-8v-1h-4v-1h-2v-1h-1v-1h-2v-1h-1v-1h-1v-1h-1v-2h-1v-1h-1v-2h-1v-4h-1v-8h1v-4h1v-2h1v-1h1v-2h1v-1h1v-1h1v-1h2v-1h1v-1h2v-1h4v-1z"/>
+</svg>
+<!-- use:end -->
+<svg class="dithering" viewBox="0 0 160 80" role="img" aria-label="A striped lighthouse on a cliff, clouds and a dark sea">
+  <defs>
+    <pattern id="t2" width="4" height="4" patternUnits="userSpaceOnUse"><path class="ink" d="M0 0h4v4H0z"/><path class="lit" d="M0 0h1v1H0zM2 2h1v1H2z"/></pattern>
+    <pattern id="t4" width="2" height="2" patternUnits="userSpaceOnUse"><path class="ink" d="M0 0h2v2H0z"/><path class="lit" d="M0 0h1v1H0z"/></pattern>
+    <pattern id="t8" width="2" height="2" patternUnits="userSpaceOnUse"><path class="ink" d="M0 0h2v2H0z"/><path class="lit" d="M0 0h1v1H0zM1 1h1v1H1z"/></pattern>
+    <pattern id="t12" width="2" height="2" patternUnits="userSpaceOnUse"><path class="ink" d="M0 0h2v2H0z"/><path class="lit" d="M0 0h2v2H1V1H0z"/></pattern>
+    <clipPath id="tower"><path d="M119 28h10v8h1v12h1v13h-14v-13h1v-12h1z"/></clipPath>
+    <g id="cloud">
+      <path class="lit" d="M0 14v-2h2v-2h3v-1h3v-2h2v-2h2v-2h3v-1h7v1h3v2h2v2h1v1h3v-1h6v1h3v2h1v2h3v1h3v2h-5v1h-30v-1h-12z"/>
+      <path class="t12" d="M2 12h4v-1h4v-2h4v-1h4v2h5v1h7v-1h6v1h4v1h1V15H2z"/>
+      <path class="t8" d="M0 14h8v-1h8v-1h6v1h10v-1h6v1h6v1h3v1h-5v1h-30v-1H0z"/>
+      <path class="t4" d="M12 15h30v1H12z"/>
+    </g>
+    <g id="puff">
+      <path class="lit" d="M0 7v-2h3v-2h3v-2h2v-1h6v1h2v1h4v1h5v2h4v2z"/>
+      <path class="t8" d="M3 5h5v-1h9v1h8v1h4v1H0v-1h3z"/>
+    </g>
+  </defs>
+  <path class="lit" d="M84 6h1v1h-1zM97 11h1v1h-1zM110 5h1v1h-1zM141 7h1v1h-1zM152 4h1v1h-1z"/>
+  <use href="#puff" x="44" y="24"/><use href="#puff" x="136" y="36"/>
+  <use href="#cloud" x="16" y="36"/><use href="#cloud" x="56" y="44"/>
+  <use href="#cloud" x="-12" y="48"/><use href="#cloud" x="84" y="52"/><use href="#cloud" x="132" y="48"/>
+
+  <path class="t8" d="M129 21h4v-1h4v-1h4v-1h4v-1h4v-1h4v-1h4v-1h3V31h-3v-1h-4v-1h-4v-1h-4v-1h-4v-1h-4v-1h-4v-1h-4z"/>
+  <path class="t12 blink" d="M129 22h8v-1h8v-1h8v-1h7V26h-7v-1h-8v-1h-8v-1h-8z"/>
+
+  <path class="ink" d="M0 66h160v14H0z"/>
+  <path class="t4" d="M0 66h160v6H0z"/>
+  <path class="t2" d="M0 72h160v4H0z"/>
+  <path class="lit" d="M80 67h14v1H80zM84 70h8v1h-8zM18 69h7v1h-7zM52 71h6v1h-6z"/>
+  <path class="lit blink" d="M75 69h7v1h-7zM86 73h5v1h-5zM34 68h9v1h-9zM8 73h5v1H8z"/>
+  <path class="lit blink blink--b" d="M78 72h7v1h-7zM82 75h4v1h-4zM60 68h8v1h-8zM30 74h6v1h-6z"/>
+
+  <path class="ink" d="M96 80v-4h4v-3h3v-4h4v-3h3v-2h5v-3h16v-7h1v-1h1v-1h7v1h1v1h1v7h4v5h4v2h4v-1h6V80z"/>
+  <path class="t4" d="M98 77h4v-3h3v-4h4v-3h3v-2h5v3h-3v4h-4v5h-3v3h-9z"/>
+  <path class="t2" d="M120 64h12v4h-4v4h-8zM136 68h8v4h-8z"/>
+  <path class="lit" d="M134 56h2v2h-2zM138 56h2v2h-2z"/>
+
+  <path class="ink" d="M118 28h12v8h1v12h1v13h-16v-13h1v-12h1zM116 26h16v2h-16zM119 19h10v7h-10z"/>
+  <g clip-path="url(#tower)">
+    <path class="lit" d="M117 28h4v33h-4z"/>
+    <path class="t12" d="M121 28h3v33h-3z"/>
+    <path class="t8" d="M124 28h3v33h-3z"/>
+    <path class="t4" d="M127 28h2v33h-2z"/>
+    <path class="ink" d="M117 34h14v6h-14zM117 46h14v6h-14zM123 56h3v5h-3zM123 42h2v3h-2z"/>
+    <path class="t4" d="M118 34h5v6h-5zM117 46h6v6h-6z"/>
+  </g>
+  <path class="lit" d="M117 26h14v1h-14zM120 19h2v7h-2zM123 19h2v7h-2zM126 19h2v7h-2z"/>
+  <path class="t8" d="M119 19v-2h1v-1h1v-1h2v-2h2v2h2v1h1v1h1v2z"/>
+  <path class="lit" d="M119 19v-2h1v-1h1v-1h2v4z"/>
+</svg>
+<h1><svg class="dithering" viewBox="0 0 60 10" role="img" aria-label="Tidelight">
+  <path d="M0 1h6M3 2v8M9 0v10M12 1h5v8h-5M13 0v10M21 0v10M20 1h5M20 5h4M20 9h5M28 0v10M27 9h5M35 0v10M44 1h-5v8h4v-4h-2M47 0v10M51 0v10M47 5h4M54 1h6M57 2v8"/>
+  <path class="cut" d="M17 0h1v1h-1zM17 9h1v1h-1z"/>
+</svg></h1>
+</main>
+<section class="desk">
+  <p class="log"><b>Keeper’s log, night 41</b>Cloud lifting from the west, moon up by nine. Lamp lit, kettle on, one boat still out past the point.</p>
+  <ul class="ramps">
+    <li><span>256 inks</span><i class="smooth"></i></li>
+    <li><span>2 inks</span><i class="hard"></i></li>
+    <li><span>2 inks</span><svg class="dithering" viewBox="0 0 64 4" aria-hidden="true"><path class="ink" d="M0 0h64v4H0z"/><use class="dithering__light" href="#dithering-dots" transform="matrix(0 1 1 0 -16 0)"/></svg></li>
+  </ul>
+</section>
+</body>
+</html>

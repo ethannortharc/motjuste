@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbour app: when is ferry 7?</title>
+<style id="scene">
+:root{--ink:#12284b;--sea:#c3e1ea;--hot:#ffc21a;--mag:#b0125b}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sea)}
+.d,.p{position:fixed;inset:0;width:100%;height:100%;overflow:visible;fill:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:500}
+.d{--k:1;--ax:530px;--ay:250px;--cx:275px;--cy:250px;--gx:915px;--gy:410px;--sx:1005px;--sy:410px;--px:750px;--py:410px;--mx:750px;--my:490px;--nx:530px;--ny:490px;--qx:530px;--qy:570px;--ex:275px;--ey:570px;--fx:406px;--fy:570px;font-size:24px}
+.p{--k:.75;--ax:62px;--ay:295px;--cx:62px;--cy:131px;--gx:195px;--gy:600px;--sx:195px;--sy:650px;--px:195px;--py:495px;--mx:325px;--my:495px;--nx:325px;--ny:395px;--qx:325px;--qy:295px;--ex:325px;--ey:110px;--fx:325px;--fy:210px;font-size:16px;display:none}
+@media (max-width:700px),(max-aspect-ratio:1/1){.d{display:none}.p{display:block}}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px}
+.p .m,.p .x{font-size:14px}
+.b{font-weight:700;font-size:44px}
+.p .b{font-size:26px}
+.h{font-weight:700;font-size:38px}
+.p .h{font-size:22px}
+.g{fill:var(--mag);font-weight:700}
+.d .r{font-size:32px}
+.p .r{font-size:22px}
+.n{font-weight:700;font-size:28px;text-anchor:middle}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.w{fill:#fff}
+.u{fill:var(--sea)}
+.y{fill:var(--hot)}
+.panel{fill:#fff}
+.shelf{fill:#e6f4f8;stroke:var(--ink);stroke-width:3}
+.line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:#a4ccd9}
+.st{fill:#3a5684}
+.hole{fill:#fff;stroke:var(--mag);stroke-width:3;stroke-dasharray:6 5}
+.q{fill:#fff;stroke:var(--ink);stroke-width:3}
+.K,.Q,.M,.H,.yes,.hit,.ans .no{opacity:0}
+.ans .yes{opacity:1}
+.F{transform:translate(var(--fx),var(--fy)) scale(var(--k))}
+@media (prefers-reduced-motion:no-preference){
+.K,.Q,.M,.H,.F,.yes,.no,.hit,.miss,.dim{animation:16s ease-in-out -5s infinite both}
+.svg .K{animation-name:ask}.svg .M{animation-name:nope}.svg .Q{animation-name:read}.svg .F{animation-name:carry}.svg .H{animation-name:back}
+.svg .yes{animation-name:yes}.svg .no{animation-name:no}.svg .hit{animation-name:hit}.svg .miss{animation-name:miss}.svg .dim{animation-name:dim}
+}
+@keyframes ask{
+0%,12%,77%{opacity:0;transform:translate(var(--ax),var(--ay)) scale(var(--k))}
+2%,3%,78%{opacity:1;transform:translate(var(--ax),var(--ay)) scale(var(--k))}
+10%,84%{opacity:1;transform:translate(var(--cx),var(--cy)) scale(var(--k))}
+11%,85%,100%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(var(--k))}}
+@keyframes nope{
+0%,11%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(var(--k))}
+12%{opacity:1;transform:translate(var(--cx),var(--cy)) scale(var(--k))}
+19%{opacity:1;transform:translate(var(--ax),var(--ay)) scale(var(--k))}
+20%,100%{opacity:0;transform:translate(var(--ax),var(--ay)) scale(var(--k))}}
+@keyframes read{
+0%,21%{opacity:0;transform:translate(var(--px),var(--py)) scale(var(--k))}
+22%{opacity:1;transform:translate(var(--px),var(--py)) scale(var(--k))}
+28%{opacity:1;transform:translate(var(--gx),var(--gy)) scale(var(--k))}
+29%,100%{opacity:0;transform:translate(var(--gx),var(--gy)) scale(var(--k))}}
+@keyframes carry{
+0%,29%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(var(--k))}
+30%{opacity:1;transform:translate(var(--sx),var(--sy)) scale(var(--k))}
+40%{opacity:1;transform:translate(var(--px),var(--py)) scale(var(--k))}
+43%{transform:translate(var(--mx),var(--my)) scale(var(--k))}
+48%{transform:translate(var(--nx),var(--ny)) scale(var(--k))}
+51%{transform:translate(var(--qx),var(--qy)) scale(var(--k))}
+60%,96%{opacity:1;transform:translate(var(--ex),var(--ey)) scale(var(--k))}
+98%,100%{opacity:0;transform:translate(var(--ex),var(--ey)) scale(var(--k))}}
+@keyframes back{
+0%,85%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(var(--k))}
+86%{opacity:1;transform:translate(var(--cx),var(--cy)) scale(var(--k))}
+91%,94%{opacity:1;transform:translate(var(--ax),var(--ay)) scale(var(--k))}
+96%,100%{opacity:0;transform:translate(var(--ax),var(--ay)) scale(var(--k))}}
+@keyframes yes{0%,60%{opacity:0}61%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes no{0%,59%{opacity:1}60%,97%{opacity:0}98%,100%{opacity:1}}
+@keyframes hit{0%,85%{opacity:0}86%,96%{opacity:1}97%,100%{opacity:0}}
+@keyframes miss{0%,76%{opacity:1}77%,97%{opacity:0}98%,100%{opacity:1}}
+@keyframes dim{0%,75%{opacity:1}77%,96%{opacity:.3}98%,100%{opacity:1}}
+</style>
+</head>
+<body class="svg">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="t" d="M-30-22H30V-7a7 7 0 0 0 0 14V22H-30V7a7 7 0 0 0 0-14Z"/>
+<g id="ask"><circle class="q" r="21"/><text class="n" y="10">?</text></g>
+<g id="seven"><use href="#t" class="y"/><text class="n" y="10">7</text></g>
+</defs></svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="An app looks for ferry 7 in a small cache, misses, reads it from the large store, then puts a copy in the cache itself.">
+<rect x="950" y="-800" width="2400" height="2400"/>
+<rect class="shelf" x="50" y="180" width="270" height="445" rx="4"/>
+<rect class="panel" x="490" y="70" width="300" height="660"/>
+
+<text class="b" x="70" y="265">Cache</text>
+<g transform="translate(275 330)"><use href="#t" class="t"/><text class="n" y="10">5</text><text class="m" x="-205" y="-6">ferry:5</text><text x="-205" y="24" font-size="22">4 min left</text></g>
+<g transform="translate(275 410)"><use href="#t" class="t"/><text class="n" y="10">8</text><text class="m" x="-205" y="-6">ferry:8</text><text x="-205" y="24" font-size="22">7 min left</text></g>
+<g transform="translate(275 490)"><use href="#t" class="t"/><text class="n" y="10">10</text><text class="m" x="-205" y="-6">ferry:10</text><text x="-205" y="24" font-size="22">2 min left</text></g>
+<g transform="translate(275 570)"><use href="#t" class="hole"/><text class="m" x="-205" y="-6">ferry:7</text><text class="g no" x="-205" y="24" font-size="22">not here</text><text class="yes" x="-205" y="24" font-size="22">10 min left</text></g>
+
+<text class="h" x="510" y="130">Harbour app</text>
+<text x="510" y="174">When is ferry 7?</text>
+<text class="b g" x="576" y="266">1</text><text x="614" y="240">Look in</text><text x="614" y="277">the cache</text>
+<text class="b g" x="510" y="426">2</text><text x="548" y="400">Miss? Read</text><text x="548" y="437">the store</text>
+<text class="b g" x="576" y="586">3</text><text x="614" y="560">Put a copy</text><text x="614" y="597">in the cache</text>
+<rect x="490" y="640" width="300" height="90"/>
+<g class="ans"><text class="w" x="510" y="695" font-size="28">Ferry 7</text><text class="b y e yes" x="770" y="700">08:40</text><text class="b u e no" x="770" y="700">--:--</text></g>
+
+<text class="b w" x="975" y="130">Store</text>
+<text class="u" x="975" y="174">every ferry</text>
+<g class="w">
+<g transform="translate(1005 250)"><use href="#t" class="st"/><text class="n" y="10">5</text><text class="m" x="50" y="8">ferry:5</text><text class="m e" x="237" y="8">08:10</text></g>
+<g transform="translate(1005 330)"><use href="#t" class="st"/><text class="n" y="10">6</text><text class="m" x="50" y="8">ferry:6</text><text class="m e" x="237" y="8">08:25</text></g>
+<g transform="translate(1005 490)"><use href="#t" class="st"/><text class="n" y="10">8</text><text class="m" x="50" y="8">ferry:8</text><text class="m e" x="237" y="8">09:05</text></g>
+<g transform="translate(1005 570)"><use href="#t" class="st"/><text class="n" y="10">9</text><text class="m" x="50" y="8">ferry:9</text><text class="m e" x="237" y="8">09:20</text></g>
+<g transform="translate(1005 650)"><use href="#t" class="st"/><text class="n" y="10">10</text><text class="m" x="50" y="8">ferry:10</text><text class="m e" x="237" y="8">09:45</text></g>
+<g transform="translate(1005 730)"><use href="#t" class="st"/><text class="n" y="10">11</text><text class="m" x="50" y="8">ferry:11</text><text class="m e" x="237" y="8">10:15</text></g>
+</g>
+<g transform="translate(1005 410)"><use href="#seven"/><text class="m y" x="50" y="8">ferry:7</text><text class="m y e" x="237" y="8">08:40</text></g>
+
+<path class="line" d="M329 250H481M341 240l-12 10 12 10M469 240l12 10-12 10"/>
+<text class="m c" x="405" y="216">ferry:7?</text><text class="g r c miss" x="405" y="306">miss</text><text class="r c hit" x="405" y="306" font-weight="700">hit</text>
+<g class="dim"><path class="line" d="M799 410H941M811 400l-12 10 12 10M929 400l12 10-12 10"/><text class="c" x="870" y="376">read</text><text class="c" x="870" y="462">90 ms</text></g>
+<g class="dim"><path class="line" d="M481 570H329M341 560l-12 10 12 10"/><text class="c" x="405" y="536">put copy</text></g>
+
+<g class="K"><use href="#ask"/></g><g class="Q"><use href="#ask"/></g>
+<g class="M"><use href="#t" class="hole"/></g>
+<g class="H"><use href="#seven"/></g><g class="F"><use href="#seven"/></g>
+</svg>
+
+<svg class="p" viewBox="0 0 390 800" role="img" aria-label="An app looks for ferry 7 in a small cache, misses, reads it from the large store, then puts a copy in the cache itself.">
+<rect x="-800" y="620" width="2000" height="2000"/>
+<rect class="shelf" x="16" y="40" width="358" height="110" rx="4"/>
+<rect class="panel" x="16" y="270" width="358" height="250"/>
+
+<text class="b" x="30" y="90">Cache</text>
+<g transform="translate(150 110) scale(.75)"><use href="#t" class="t"/><text class="n" y="10">5</text></g><text class="x c" x="150" y="80">4 min</text>
+<g transform="translate(207 110) scale(.75)"><use href="#t" class="t"/><text class="n" y="10">8</text></g><text class="x c" x="207" y="80">7 min</text>
+<g transform="translate(264 110) scale(.75)"><use href="#t" class="t"/><text class="n" y="10">10</text></g><text class="x c" x="264" y="80">2 min</text>
+<g transform="translate(325 110) scale(.75)"><use href="#t" class="hole"/></g><text class="x c g no" x="325" y="80">empty</text><text class="x c yes" x="325" y="80">10 min</text>
+
+<text class="h" x="95" y="303">Harbour app</text>
+<text class="g" x="32" y="345">1</text><text x="50" y="345">Look in the cache</text>
+<text class="g" x="32" y="373">2</text><text x="50" y="373">Miss? Read the store</text>
+<text class="g" x="32" y="401">3</text><text x="50" y="401">Put a copy in the cache</text>
+<rect x="32" y="420" width="253" height="42"/>
+<g class="ans"><text class="w" x="46" y="447">Ferry 7</text><text class="b y e yes" x="272" y="450">08:40</text><text class="b u e no" x="272" y="450">--:--</text></g>
+
+<g class="w">
+<g transform="translate(71 650) scale(.75)"><use href="#t" class="st"/><text class="n" y="10">5</text></g><text class="m c" x="71" y="688">08:10</text>
+<g transform="translate(133 650) scale(.75)"><use href="#t" class="st"/><text class="n" y="10">6</text></g><text class="m c" x="133" y="688">08:25</text>
+<g transform="translate(257 650) scale(.75)"><use href="#t" class="st"/><text class="n" y="10">8</text></g><text class="m c" x="257" y="688">09:05</text>
+<g transform="translate(319 650) scale(.75)"><use href="#t" class="st"/><text class="n" y="10">9</text></g><text class="m c" x="319" y="688">09:20</text>
+<text class="b c" x="195" y="736">Store</text>
+</g>
+<text class="u c" x="195" y="766">every ferry</text>
+<g transform="translate(195 650) scale(.75)"><use href="#seven"/></g><text class="m y c" x="195" y="688">08:40</text>
+
+<path class="line" d="M62 158V262M54 167l8-9 8 9M54 253l8 9 8-9"/>
+<text class="m" x="94" y="196">ferry:7?</text><text class="g r miss" x="94" y="229">miss</text><text class="r hit" x="94" y="229" font-weight="700">hit</text>
+<g class="dim"><path class="line" d="M195 528V612M187 537l8-9 8 9M187 603l8 9 8-9"/><text x="228" y="563">read</text><text x="228" y="589">90 ms</text></g>
+<g class="dim"><path class="line" d="M325 262V158M317 167l8-9 8 9"/><text class="e" x="293" y="215">put copy</text></g>
+
+<g class="K"><use href="#ask"/></g><g class="Q"><use href="#ask"/></g>
+<g class="M"><use href="#t" class="hole"/></g>
+<g class="H"><use href="#seven"/></g><g class="F"><use href="#seven"/></g>
+</svg>
+</body>
+</html>

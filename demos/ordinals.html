@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nether Wickle Vegetable Show</title>
+<style id="core">
+.ordinals {
+  --ordinals-font: Superclarendon, Rockwell, "Roboto Slab", "Bookman Old Style", "DejaVu Serif", serif;
+  --ordinals-size: .48;            /* letter height as a share of the numeral */
+  --ordinals-weight: 700;          /* heavier cut, so small stems keep up with the numeral */
+  --ordinals-ink: .03em;           /* fine-tunes the stem thickness */
+  --ordinals-track: .03em;         /* small letters need more air */
+  --ordinals-gap: .08em;           /* space between numeral and letters */
+  --ordinals-color: currentColor;  /* colour of the letters */
+  --ordinals-display: clamp(6rem, 15vw, 12rem); /* size of the --display variant */
+  font-family: var(--ordinals-font);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.ordinals__suffix {
+  margin-inline-start: var(--ordinals-gap);
+  color: var(--ordinals-color);
+  font-size: calc(var(--ordinals-size) * 1em);
+  font-weight: var(--ordinals-weight);
+  letter-spacing: var(--ordinals-track);
+  line-height: 0;
+  vertical-align: .78em;
+  -webkit-text-stroke: var(--ordinals-ink) currentColor;
+}
+/* Hang the letters exactly from the top of the numeral, in any font */
+@supports (height: 1cap) {
+  .ordinals__suffix { vertical-align: calc((1 / var(--ordinals-size) - 1) * 1cap); }
+}
+.ordinals--display {
+  font-size: var(--ordinals-display);
+  line-height: 1;
+}
+/* Font has its own drawn letters (OpenType "ordn")? Add this class to use them. */
+.ordinals--native { font-variant-numeric: lining-nums ordinal; }
+.ordinals--native .ordinals__suffix { all: unset; color: var(--ordinals-color); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  --u: min(27vw, 43svh);
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  background: #dce8e2;
+  color: #16302a;
+  font: 16px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 4px 32px;
+  padding: 24px 48px 12px;
+}
+h1 { font: 400 32px/1.15 Superclarendon, Rockwell, "Roboto Slab", "Bookman Old Style", "DejaVu Serif", serif; }
+
+.rosettes { display: flex; justify-content: space-evenly; align-items: start; }
+.rosette {
+  --w: var(--u);
+  --c: var(--k);
+  --d: color-mix(in oklab, var(--k), #000 28%);
+  position: relative;
+  width: var(--w);
+  margin-top: calc((var(--u) - var(--w)) / 2);
+  color: var(--n, var(--k));
+}
+.rosette:nth-child(1) { --k: #0b8558; --n: #07694a; }
+.rosette:nth-child(2) { --k: #7d2b6d; --w: calc(var(--u) * .93); }
+.rosette:nth-child(3) { --k: #f0a010; --n: #ad6200; --w: calc(var(--u) * .86); }
+.rosette svg { display: block; width: 100%; filter: drop-shadow(0 6px 7px #16302a40); }
+.rosette p {
+  position: absolute; inset: 0 0 auto;
+  height: var(--w);
+  display: grid; place-content: center;
+  font-size: calc(var(--w) * .385);
+  line-height: 1;
+}
+.rosette .ordinals { text-box: trim-both cap alphabetic; }
+.lit { fill: var(--c); }
+.dim { fill: var(--d); }
+.in { --c: color-mix(in oklab, var(--k), #fff 24%); --d: var(--k); }
+
+.band {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background: #16302a; color: #f3f7ee;
+}
+.band .ordinals { --ordinals-color: #ffc145; }
+.sheet { padding: 26px 24px 22px 48px; align-self: center; }
+.sheet > div { display: flex; justify-content: space-between; align-items: center; }
+h2 { font-size: 18px; font-weight: 600; }
+.switch { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 15px ui-monospace, Menlo, Consolas, monospace; cursor: pointer; }
+.switch input {
+  appearance: none; -webkit-appearance: none;
+  width: 42px; height: 24px; border-radius: 12px;
+  background: radial-gradient(circle at 12px 50%, #16302a 8px, #0000 8.6px) #8fa79d;
+  cursor: pointer;
+}
+.switch input:checked { background: radial-gradient(circle at 30px 50%, #16302a 8px, #0000 8.6px) #ffc145; }
+.switch input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+ol { list-style: none; padding: 0; }
+li {
+  display: grid; grid-template-columns: 92px 1fr auto; align-items: baseline;
+  padding: 5px 0; border-top: 1px solid #f3f7ee2e;
+}
+li .ordinals { font-size: 30px; line-height: 1.3; }
+.sheet:has(input:not(:checked)) .ordinals__suffix {
+  margin: 0; font-size: 1em; font-weight: 400; letter-spacing: 0; vertical-align: 0; -webkit-text-stroke: 0;
+}
+
+.proof {
+  display: grid; grid-template-columns: 1fr 1fr; align-content: center;
+  padding: 20px 0; overflow: hidden; isolation: isolate;
+  background: #1e3f37; text-align: center;
+}
+figure:first-child .ordinals::before {
+  content: ""; display: inline-block; position: relative; z-index: -1;
+  width: 200vw; height: 1cap; margin-inline: -100vw;
+  border-block: 1px solid #f3f7ee59;
+}
+.crude { font-size: .42em; line-height: 0; vertical-align: 1.12em; letter-spacing: -.02em; color: var(--ordinals-color); }
+figcaption { margin-top: 4px; }
+
+@media (max-width: 760px) {
+  body { --u: 57vw; }
+  header { padding: 20px 20px 14px; }
+  h1 { font-size: 25px; }
+  .rosettes { flex-wrap: wrap; justify-content: center; gap: 0 4vw; padding-bottom: 20px; }
+  .rosette { margin-top: 0; }
+  .rosette:nth-child(1) { margin-inline: 15vw; }
+  .rosette:nth-child(n+2) { --w: 42vw; }
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .proof { order: -1; }
+  .sheet { padding: 16px 20px 24px; align-self: start; }
+  li { grid-template-columns: 78px 1fr auto; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="p1"><path class="lit" d="M0 0L-9.6-95Q-5-102 0-98V0Z"/><path class="dim" d="M0 0V-98Q5-102 9.6-95Z"/></g>
+    <g id="p2"><use href="#p1"/><use href="#p1" transform="rotate(11.25)"/></g>
+    <g id="p4"><use href="#p2"/><use href="#p2" transform="rotate(22.5)"/></g>
+    <g id="p8"><use href="#p4"/><use href="#p4" transform="rotate(45)"/></g>
+    <g id="p16"><use href="#p8"/><use href="#p8" transform="rotate(90)"/></g>
+    <g id="p32"><use href="#p16"/><use href="#p16" transform="rotate(180)"/></g>
+    <g id="rosette">
+      <path class="dim" d="M34 60L57 141 37 133 21 148-4 60Z"/>
+      <path class="lit" d="M-34 60L-57 141-37 133-21 148 4 60Z"/>
+      <use href="#p32"/>
+      <circle r="87" opacity=".2"/>
+      <use class="in" href="#p32" transform="rotate(5.6) scale(.86)"/>
+      <circle r="70" opacity=".22"/>
+      <circle r="68" fill="#fffef9"/>
+      <circle class="lit" r="64" style="fill:none;stroke:var(--k)" stroke-width="1.2"/>
+    </g>
+  </defs>
+</svg>
+
+<header>
+  <h1>Nether Wickle Vegetable Show</h1>
+  <p>Long roots, judged in the big tent</p>
+</header>
+
+<main class="rosettes">
+  <div class="rosette"><svg viewBox="-102 -102 204 252" aria-hidden="true"><use href="#rosette"/></svg><p><span class="ordinals">1<span class="ordinals__suffix">st</span></span></p></div>
+  <div class="rosette"><svg viewBox="-102 -102 204 252" aria-hidden="true"><use href="#rosette"/></svg><p><span class="ordinals">2<span class="ordinals__suffix">nd</span></span></p></div>
+  <div class="rosette"><svg viewBox="-102 -102 204 252" aria-hidden="true"><use href="#rosette"/></svg><p><span class="ordinals">3<span class="ordinals__suffix">rd</span></span></p></div>
+</main>
+
+<section class="band">
+  <div class="sheet">
+    <div>
+      <h2>Longest parsnip</h2>
+      <label class="switch">ordn <input type="checkbox" role="switch" checked></label>
+    </div>
+    <ol>
+      <li><span class="ordinals">1<span class="ordinals__suffix">st</span></span> <span>Hettie Plumbridge</span> <span>1.42 m</span></li>
+      <li><span class="ordinals">2<span class="ordinals__suffix">nd</span></span> <span>Oswin Tarrow</span> <span>1.36 m</span></li>
+      <li><span class="ordinals">3<span class="ordinals__suffix">rd</span></span> <span>Bram Colley</span> <span>1.29 m</span></li>
+    </ol>
+  </div>
+  <div class="proof">
+    <figure>
+      <span class="ordinals ordinals--display">1<sup class="crude">st</sup></span>
+      <figcaption>Shrunk to fit</figcaption>
+    </figure>
+    <figure>
+      <!-- use:start -->
+      <span class="ordinals ordinals--display">1<span class="ordinals__suffix">st</span></span>
+      <!-- use:end -->
+      <figcaption>Drawn to match</figcaption>
+    </figure>
+  </div>
+</section>
+</body>
+</html>

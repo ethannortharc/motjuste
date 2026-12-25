@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late Thursdays: a memo to the board</title>
+<style id="scene">
+:root{--night:#1a1f3d;--lamp:#ffcb3d;--pale:#e4e6f5;--a:#73498c;--b:#23697a;--c:#a84a35;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+ol,ul{list-style:none}
+body{background:var(--night);color:var(--pale);font-family:var(--sans);line-height:1.3}
+.memo{font-size:14px;font-weight:600;color:#aeb4da}
+.scq span{color:#aeb4da}
+.answer{font-family:var(--serif);font-weight:700;color:var(--night);text-align:center;line-height:1.3}
+.answer span{display:block;white-space:nowrap}
+.row{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:#fff}
+.reasons{font-family:var(--serif);font-weight:700;line-height:1.15}
+.facts b{display:block;font-family:var(--serif);line-height:1.2}
+.why{z-index:2;justify-items:center}
+.why.one{grid-template-columns:1fr}
+.why span{background:#fff;color:var(--night);font-weight:700;font-size:14px;line-height:1;padding:6px 12px 12px;
+clip-path:polygon(0 0,100% 0,100% 72%,60% 72%,50% 100%,40% 72%,0 72%)}
+@keyframes read{0%,30%{opacity:var(--hi)}40%,92%{opacity:var(--lo)}100%{opacity:var(--hi)}}
+@keyframes glow{0%,30%{filter:brightness(1.16)}40%,92%{filter:brightness(1)}100%{filter:brightness(1.16)}}
+@keyframes down{from{stroke-dashoffset:14}to{stroke-dashoffset:-100}}
+
+/* phone and small windows: apex above three columns */
+@media (max-width:1079px),(max-height:639px){
+  main{max-width:480px;margin:auto;padding:16px}
+  svg{display:none}
+  .scq{margin:8px 0 10px;font-size:14px}
+  .scq li{display:grid;grid-template-columns:100px 1fr;padding:2px 0}
+  .say{height:0;position:relative;z-index:2;text-align:right;font-size:14px;font-weight:600;color:var(--lamp)}
+  .say li+li{display:none}
+  .say li{padding-top:14px}
+  .answer{position:relative;height:250px;font-size:38px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:19px;isolation:isolate;animation:glow 9s linear infinite}
+  .answer::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lamp);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .row{gap:3px;margin-top:3px}
+  .why{height:0;margin:0;position:relative}
+  .why span{align-self:start;transform:translateY(-50%)}
+  .row:not(.why)>*{background:var(--a);padding:8px 5px}
+  .row:not(.why)>:nth-child(2){background:var(--b)}
+  .row:not(.why)>:nth-child(3){background:var(--c)}
+  .reasons{font-size:21px;animation:glow 9s linear 3.5s infinite}
+  .row.reasons>*{padding:25px 4px}
+  .facts{font-size:13px;animation:glow 9s linear 6s infinite}
+  .row.facts>*{box-shadow:inset 0 0 0 99px rgba(26,31,61,.28)}
+  .facts b{font-size:20px}
+  .why+.row.facts>*{padding-top:24px}
+}
+
+/* wide: one true triangle, rows sit at height --y of 700 */
+@media (min-width:1080px) and (min-height:640px){
+  html{font-size:min(1.25vw,2vh)}
+  main{position:fixed;inset:3rem 2.5rem 3.25rem}
+  svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .memo{position:absolute;top:0;left:0;font-size:max(13px,.94rem)}
+  .scq{position:absolute;left:0;bottom:65.5%;width:33.4%}
+  .scq li{margin-top:.8rem;font-size:1.2rem;line-height:1.25}
+  .scq span{display:block;font-size:max(13px,.875rem)}
+  .scq p{white-space:nowrap}
+  .scq li:last-child p{display:flex;align-items:center;gap:.8rem;color:var(--lamp);font-weight:600}
+  .scq li:last-child p::after{content:"";flex:1;height:12px;background:var(--lamp);
+    clip-path:polygon(0 5px,calc(100% - 11px) 5px,calc(100% - 11px) 0,100% 6px,calc(100% - 11px) 12px,calc(100% - 11px) 7px,0 7px)}
+  .say li{position:absolute;left:69.5%;top:28.5%;font-size:1.06rem;line-height:1.3;white-space:nowrap;
+    --hi:1;--lo:.68;opacity:.68;animation:read 9s linear infinite}
+  .say li:first-child{font-size:1.5rem;font-weight:600;color:var(--lamp);--lo:.85;opacity:1}
+  .say li:nth-child(2){left:81.5%;top:49%;animation-delay:3.5s}
+  .say li:nth-child(3){left:89.5%;top:65%;animation-delay:6s}
+  .answer{position:absolute;top:0;left:50%;transform:translateX(-50%);height:41.43%;font-size:3.1rem;
+    display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.05rem}
+  .row{position:absolute;left:50%;top:calc(var(--y)/7*1%);width:calc(var(--y)/7*1%);transform:translate(-50%,-50%)}
+  .reasons{font-size:1.8rem}
+  .facts{font-size:max(13px,.94rem)}
+  .facts b{font-size:1.55rem}
+  .why span{font-size:max(13px,.9rem)}
+  .lit{fill:#fff;--hi:.13;--lo:0;opacity:0;animation:read 9s linear infinite}
+  .l1{--hi:.4}
+  .l2{animation-delay:3.5s}
+  .l3{animation-delay:6s}
+  .edge{stroke-dasharray:14 200;animation:down 9s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .say li{opacity:1!important}
+  .edge{stroke-dasharray:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="memo">Memo to the board, Tidewick Museum</p>
+  <ol class="scq">
+    <li><span>Situation</span><p>We open 10 to 5.</p></li>
+    <li><span>Complication</span><p>People with jobs can’t come.</p></li>
+    <li><span>Question</span><p>How do we win them back?</p></li>
+  </ol>
+
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#ffcb3d" d="M600 0 848.6 290H351.4Z"/>
+    <g stroke="#1a1f3d" stroke-width="4">
+      <path fill="#73498c" d="M351.4 290H517.1L400 700H0Z"/>
+      <path fill="#23697a" d="M517.1 290H682.9L800 700H400Z"/>
+      <path fill="#a84a35" d="M682.9 290H848.6L1200 700H800Z"/>
+    </g>
+    <path fill="#1a1f3d" opacity=".28" d="M222.9 440H977.1L1200 700H0Z"/>
+    <path stroke="#1a1f3d" stroke-width="4" d="M222.9 440H977.1"/>
+    <path stroke="#fff" opacity=".2" stroke-width="1.5" d="M138 539H1062M71 617H1129"/>
+    <path class="lit l1" d="M600 0 848.6 290H351.4Z"/>
+    <path class="lit l2" d="M351.4 290H848.6L977.1 440H222.9Z"/>
+    <path class="lit l3" d="M222.9 440H977.1L1200 700H0Z"/>
+    <path fill="none" stroke="#ffcb3d" opacity=".25" stroke-width="2" d="M608 -3 1210 699"/>
+    <path class="edge" pathLength="100" fill="none" stroke="#ffcb3d" stroke-width="4" d="M608 -3 1210 699"/>
+  </svg>
+
+  <ol class="say">
+    <li>Answer first</li>
+    <li>then three reasons:<br>no overlap, no gap</li>
+    <li>then the facts</li>
+  </ol>
+
+  <h1 class="answer"><span>Open</span> <span>late on</span> <span>Thursdays</span></h1>
+
+  <div class="row why one" style="--y:290"><span>Why?</span></div>
+
+  <div class="row reasons" style="--y:368">
+    <p>People<br>want it</p><p>We can<br>staff it</p><p>It pays<br>its way</p>
+  </div>
+
+  <div class="row why" style="--y:440"><span>Why?</span><span>Why?</span><span>Why?</span></div>
+
+  <div class="row facts" style="--y:500">
+    <p><b>62%</b>asked for evening hours</p>
+    <p><b>11</b>guards chose late shifts</p>
+    <p><b>$2,300</b>earned per evening</p>
+  </div>
+  <div class="row facts" style="--y:578">
+    <p><b>1,400</b>came to one trial night</p>
+    <p><b>0</b>new hires needed</p>
+    <p><b>$900</b>spent per evening</p>
+  </div>
+  <div class="row facts" style="--y:657">
+    <p><b>3 in 4</b>members work until six</p>
+    <p><b>2 of 6</b>wings open, the rest shut</p>
+    <p><b>8 weeks</b>to pay off new lighting</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinder Bay Observatory: volcano log</title>
+<style id="core">
+.data-table{
+  --ink:#231e1a;       /* text, arrows, checkboxes */
+  --muted:#4d4640;     /* secondary text */
+  --head:#c6beb3;      /* header band */
+  --line:#231e1a38;    /* row dividers */
+  --accent:#ff5c22;    /* selected row */
+  --row:50px;          /* row height */
+  --columns:1.4fr .9fr 1fr 1fr .8fr; /* one track per column */
+  container-type:inline-size;
+  color:var(--ink);
+  font:18px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.data-table table{counter-reset:picked;--box:18px;--space:12px;display:grid;grid-template-columns:var(--columns);column-gap:48px}
+.data-table :is(thead,tbody,tfoot,tr){display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.data-table tr{position:relative;box-sizing:border-box;min-height:var(--row);padding-inline:16px;align-content:center;align-items:center;border-top:1px solid var(--line)}
+.data-table :is(th,td){padding:0;text-align:left;font-weight:400}
+.data-table tbody th{font-weight:700}
+.data-table .data-table__num{text-align:right}
+.data-table label{display:inline-flex;align-items:center;gap:var(--space);cursor:pointer}
+.data-table input{appearance:none;flex:none;box-sizing:border-box;width:var(--box);height:var(--box);margin:0;outline:0;cursor:pointer}
+
+/* header: each radio is drawn as its column's sort arrow */
+.data-table thead tr{background:var(--head);border-color:transparent}
+.data-table thead th{color:var(--muted);font-size:.86em}
+.data-table thead th:has(:checked){color:var(--ink);font-weight:700}
+.data-table [type=radio]{background:currentColor;opacity:.3;clip-path:polygon(40% 3%,60% 3%,60% 63%,79% 44%,92% 57%,50% 99%,8% 57%,21% 44%,40% 63%)}
+.data-table [type=radio][value=name]{rotate:.5turn}
+.data-table label:hover [type=radio]{opacity:.65}
+.data-table [type=radio]:checked{opacity:1}
+
+/* sorting: every row carries its values as --name, --height, --year */
+.data-table:has([value=name]:checked) tbody tr{order:var(--name)}
+.data-table:has([value=height]:checked) tbody tr{order:calc(-1*var(--height))}
+.data-table:has([value=year]:checked) tbody tr{order:calc(-1*var(--year))}
+
+/* selecting: the label covers its whole row */
+.data-table tbody label::after{content:"";position:absolute;inset:0}
+.data-table tbody tr:hover{background:#231e1a12}
+.data-table tbody tr:has(:checked){background:var(--accent)}
+.data-table [type=checkbox]{border:1.5px solid;border-radius:3px}
+.data-table [type=checkbox]:checked{counter-increment:picked;background:var(--ink)}
+.data-table [type=checkbox]:checked::before{content:"";display:block;height:100%;background:var(--accent);clip-path:polygon(12% 52%,25% 39%,42% 56%,76% 20%,89% 33%,42% 82%)}
+.data-table :is(tbody tr,thead label):has(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
+.data-table thead label:has(:focus-visible){outline-offset:4px}
+
+.data-table__status{white-space:nowrap}
+.data-table__status::before{content:"";display:inline-block;box-sizing:border-box;width:.68em;height:.68em;margin-right:.5em;border:1.5px solid;border-radius:50%;background:linear-gradient(to top,currentColor var(--level,0%),transparent 0)}
+.data-table tfoot td{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:max(.8em,12px)}
+.data-table__count::before{content:counter(picked) " "}
+
+/* narrow: the last column folds under the first */
+@container (max-width:640px){
+  .data-table table{--box:14px;--space:6px;grid-template-columns:1fr repeat(3,auto);column-gap:10px;font-size:14px}
+  .data-table tr{padding-inline:8px}
+  .data-table tr>*{grid-row:1/span 2}
+  .data-table tr>:first-child{grid-row:1}
+  .data-table tr>.data-table__fold{grid-area:2/1;padding-left:calc(var(--box) + var(--space));font-size:12px}
+  .data-table thead th{font-size:12px}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#dfdad3;color:#231e1a;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{box-sizing:border-box;min-height:100vh;max-width:1560px;margin:auto;padding:12px clamp(12px,3.6vw,64px);display:grid;align-content:center}
+header{display:flex;justify-content:space-between;align-items:end}
+h1{margin:0;font-size:clamp(27px,4vw,60px);line-height:1.05;letter-spacing:-.04em}
+header p{margin:8px 0 22px;color:#4d4640;font-size:18px}
+.ridge{display:block;width:44%;fill:#c6beb3;stroke:#dfdad3;stroke-width:1.5}
+main .data-table{--row:clamp(46px,6.4vh,68px)}
+/* the ridge lights up the peaks picked in the table */
+main:has(tbody tr:nth-child(1) :checked) use:nth-of-type(1),
+main:has(tbody tr:nth-child(2) :checked) use:nth-of-type(2),
+main:has(tbody tr:nth-child(3) :checked) use:nth-of-type(3),
+main:has(tbody tr:nth-child(4) :checked) use:nth-of-type(4),
+main:has(tbody tr:nth-child(5) :checked) use:nth-of-type(5),
+main:has(tbody tr:nth-child(6) :checked) use:nth-of-type(6),
+main:has(tbody tr:nth-child(7) :checked) use:nth-of-type(7),
+main:has(tbody tr:nth-child(8) :checked) use:nth-of-type(8),
+main:has(tbody tr:nth-child(9) :checked) use:nth-of-type(9),
+main:has(tbody tr:nth-child(10) :checked) use:nth-of-type(10){fill:#ff5c22}
+@media (max-width:700px){
+  header{display:block}
+  header p{margin:5px 0 4px;font-size:14px}
+  .ridge{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Cinder Bay Observatory</h1><p>Field log, ten volcanoes under watch</p></div>
+<svg class="ridge" viewBox="0 0 560 118" aria-hidden="true">
+<defs><path id="cone" vector-effect="non-scaling-stroke" d="M-90 0C-45-12-24-60-10-100L-4-96 4-98 10-102C24-60 45-12 90 0"/></defs>
+<use href="#cone" transform="translate(300 118) scale(1.1)"/>
+<use href="#cone" transform="translate(170 118) scale(.99)"/>
+<use href="#cone" transform="translate(430 118) scale(.85)"/>
+<use href="#cone" transform="translate(90 118) scale(.76)"/>
+<use href="#cone" transform="translate(235 118) scale(.67)"/>
+<use href="#cone" transform="translate(366 118) scale(.59)"/>
+<use href="#cone" transform="translate(497 118) scale(.5)"/>
+<use href="#cone" transform="translate(130 118) scale(.41)"/>
+<use href="#cone" transform="translate(275 118) scale(.26)"/>
+<use href="#cone" transform="translate(542 118) scale(.14)"/>
+</svg>
+</header>
+<!-- use:start -->
+<div class="data-table">
+<table aria-label="Volcano log">
+<thead><tr>
+<th scope="col"><label><input type="radio" name="sort" value="name" aria-label="Sort by volcano, A to Z">Volcano</label></th>
+<th scope="col" class="data-table__num"><label><input type="radio" name="sort" value="height" aria-label="Sort by height, tallest first" checked>Height,&nbsp;m</label></th>
+<th scope="col" class="data-table__num"><label><input type="radio" name="sort" value="year" aria-label="Sort by last eruption, newest first">Last eruption</label></th>
+<th scope="col">Status</th>
+<th scope="col" class="data-table__fold">Region</th>
+</tr></thead>
+<tbody>
+<tr style="--name:8;--height:5312;--year:2024"><th scope="row"><label><input type="checkbox">Tamorra</label></th><td class="data-table__num">5,312</td><td class="data-table__num">2024</td><td class="data-table__status" style="--level:50%">Restless</td><td class="data-table__fold">Low Coast</td></tr>
+<tr style="--name:10;--height:4786;--year:1991"><th scope="row"><label><input type="checkbox">Velkarn</label></th><td class="data-table__num">4,786</td><td class="data-table__num">1991</td><td class="data-table__status">Dormant</td><td class="data-table__fold">Highlands</td></tr>
+<tr style="--name:1;--height:4105;--year:2026"><th scope="row"><label><input type="checkbox" checked>Ashkeld</label></th><td class="data-table__num">4,105</td><td class="data-table__num">2026</td><td class="data-table__status" style="--level:100%">Erupting</td><td class="data-table__fold">North Arc</td></tr>
+<tr style="--name:7;--height:3648;--year:1874"><th scope="row"><label><input type="checkbox">Sorrak</label></th><td class="data-table__num">3,648</td><td class="data-table__num">1874</td><td class="data-table__status">Dormant</td><td class="data-table__fold">Highlands</td></tr>
+<tr style="--name:5;--height:3220;--year:2019"><th scope="row"><label><input type="checkbox">Morvane</label></th><td class="data-table__num">3,220</td><td class="data-table__num">2019</td><td class="data-table__status" style="--level:50%">Restless</td><td class="data-table__fold">South Arc</td></tr>
+<tr style="--name:9;--height:2871;--year:1902"><th scope="row"><label><input type="checkbox">Ulvenne</label></th><td class="data-table__num">2,871</td><td class="data-table__num">1902</td><td class="data-table__status">Dormant</td><td class="data-table__fold">North Arc</td></tr>
+<tr style="--name:2;--height:2394;--year:2025"><th scope="row"><label><input type="checkbox">Brennoch</label></th><td class="data-table__num">2,394</td><td class="data-table__num">2025</td><td class="data-table__status" style="--level:50%">Restless</td><td class="data-table__fold">Low Coast</td></tr>
+<tr style="--name:6;--height:1957;--year:1783"><th scope="row"><label><input type="checkbox">Pelloway</label></th><td class="data-table__num">1,957</td><td class="data-table__num">1783</td><td class="data-table__status">Dormant</td><td class="data-table__fold">Outer Isles</td></tr>
+<tr style="--name:3;--height:1268;--year:2011"><th scope="row"><label><input type="checkbox">Dunmaro</label></th><td class="data-table__num">1,268</td><td class="data-table__num">2011</td><td class="data-table__status" style="--level:50%">Restless</td><td class="data-table__fold">South Arc</td></tr>
+<tr style="--name:4;--height:684;--year:1958"><th scope="row"><label><input type="checkbox">Hesk</label></th><td class="data-table__num">684</td><td class="data-table__num">1958</td><td class="data-table__status">Dormant</td><td class="data-table__fold">Outer Isles</td></tr>
+</tbody>
+<tfoot><tr><td colspan="5"><span class="data-table__count">of 10 selected</span><span>Metres above sea level</span></td></tr></tfoot>
+</table>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

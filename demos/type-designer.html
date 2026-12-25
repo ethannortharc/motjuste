@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harrow Text, g, draft 14</title>
+<style id="core">
+.type-designer {
+  --size: 600px;         /* preferred width, shrinks to fit */
+  --curve: #e5007d;      /* outline, nodes, selected handle */
+  --ink: #2b2c30;        /* graphite: cursor and name tag */
+  --quiet: #5f626a;      /* guides, handles, labels */
+  --paper: #f7f8f5;      /* drawing surface */
+  --fill: rgb(43 44 48 / .17); /* tint inside the letter */
+  --weight: 3.5;         /* outline thickness */
+  --pace: 8s;            /* one pull of the curve */
+  container-type: inline-size; /* needs the explicit width below */
+  width: min(var(--size), 100vw - 2rem);
+  max-width: 100%;
+  margin: 0;
+  background:
+    linear-gradient(rgb(43 44 48 / .06) 1px, transparent 1px) 0 0 / 100% 3.39%,
+    linear-gradient(90deg, rgb(43 44 48 / .06) 1px, transparent 1px) 0 0 / 4% 100%,
+    var(--paper);
+}
+.type-designer svg { display: block; width: 100%; height: auto; }
+.type-designer__guide { fill: none; stroke: var(--quiet); stroke-width: 1.2; }
+.type-designer__guide--side { stroke-dasharray: 5 5; }
+.type-designer__overshoot { fill: var(--curve); opacity: .28; }
+.type-designer__handles { fill: none; stroke: var(--quiet); stroke-width: 1.3; marker: url(#type-designer-dot); }
+.type-designer__dot { fill: var(--quiet); }
+.type-designer__outline {
+  fill: var(--fill); fill-rule: evenodd;
+  stroke: var(--curve); stroke-width: var(--weight); stroke-linejoin: round;
+  marker: url(#type-designer-node); /* a node on every point of the path */
+}
+.type-designer__node { fill: var(--paper); stroke: var(--curve); stroke-width: 1.8; }
+.type-designer__held { fill: var(--curve); stroke: var(--curve); stroke-width: 2.4; }
+.type-designer__cursor { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+.type-designer text {
+  font: 500 13px ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  fill: var(--quiet); stroke: var(--paper); stroke-width: 5; paint-order: stroke;
+}
+.type-designer .type-designer__extra { fill: var(--curve); }
+.type-designer .type-designer__name { fill: var(--paper); stroke: none; text-anchor: middle; }
+@container (max-width: 560px) { .type-designer text { font-size: 18px; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (d: path("M0 0")) {
+    .type-designer__outline { animation: type-designer-curve var(--pace) ease-in-out infinite; }
+    .type-designer__hand { animation: type-designer-pull var(--pace) ease-in-out infinite; }
+  }
+}
+@keyframes type-designer-pull { 35%, 60% { transform: translateX(16px); } }
+@keyframes type-designer-curve { 35%, 60% { d: path("M300 194C332 194 362 206 384 227C400 205 424 192 448 192C468 192 480 204 480 219C480 234 469 243 455 243C440 243 434 232 422 232C412 232 404 238 399 246C411 263 434 283 434 305C434 366 365 416 300 416C283 416 267 413 253 408C240 416 232 426 232 437C232 452 246 458 272 459L352 461C424 461 464 494 464 546C464 618 392 662 296 662C206 662 150 634 150 584C150 546 178 522 214 510C192 500 180 484 180 464C180 436 200 412 228 394C199 374 182 342 182 305C182 244 235 194 300 194ZM300 216C265 216 241 253 241 305S265 394 300 394 359 357 359 305 335 216 300 216ZM240 514C268 518 310 517 348 519C396 521 418 534 418 560C418 606 368 638 304 638C236 638 198 618 198 578C198 550 214 528 240 514Z"); } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #45474c radial-gradient(circle at 45% 30%, #5d6066, #36383c 85%) fixed; }
+main {
+  min-height: 100svh; padding: 24px 0; overflow: clip;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+}
+.defs { position: absolute; width: 0; height: 0; }
+.tablet {
+  position: relative; z-index: 1; padding: 0 14px 14px; border-radius: 18px; background: #17181a;
+  box-shadow: 0 0 0 1px #6c6f76, 0 26px 50px rgb(0 0 0 / .45);
+}
+.tablet .type-designer { width: min(50vw, calc((100svh - 130px) * .8475)); border-radius: 5px; }
+.bar {
+  display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 4px;
+  font: 500 14px/1.3 ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif; color: #b9bcc3;
+}
+.bar b { color: #fff; font-weight: 600; }
+.desk { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-around; }
+.desk--left { order: -1; }
+.sheet {
+  position: relative; width: min(270px, 21vw); margin: 0; padding: 18px 18px 12px;
+  background: linear-gradient(115deg, rgb(255 255 255 / .94), rgb(233 236 234 / .88));
+  box-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 12px 24px rgb(0 0 0 / .24);
+  transform: translateX(var(--x, 0)) rotate(var(--r));
+}
+.sheet::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 66px; height: 19px; margin-left: -33px;
+  background: rgb(214 216 212 / .8); box-shadow: 0 1px 2px rgb(0 0 0 / .2); transform: rotate(-2deg);
+}
+.sheet svg { display: block; width: 100%; height: auto; max-height: 34svh; }
+.sheet figcaption {
+  padding-top: 6px; text-align: center; color: #3c3e43;
+  font: 17px/1.25 "Bradley Hand", "Segoe Print", Noteworthy, cursive;
+}
+.lead { fill: none; stroke: #3a3c41; stroke-width: 3; stroke-linecap: round; filter: url(#rough); }
+.faint { stroke-width: 1.5; opacity: .5; }
+.hatch { fill: url(#hatch); fill-rule: evenodd; }
+.solid { fill: #26272a; fill-rule: evenodd; }
+.pick { stroke: #e5007d; stroke-width: 2.6; }
+.pencil { width: min(280px, 21vw); transform: rotate(-9deg); filter: drop-shadow(0 6px 5px rgb(0 0 0 / .4)); }
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr 1fr; gap: 20px 12px; padding: 12px 12px 28px; align-items: start; }
+  .tablet { grid-column: 1 / -1; padding: 0 8px 8px; border-radius: 14px; }
+  .tablet .type-designer { width: 100%; }
+  .bar { padding: 10px 4px; font-size: 13px; }
+  .desk { height: auto; gap: 24px; }
+  .desk--left { order: 0; }
+  .sheet { width: 100%; padding: 14px 12px 10px; --x: 0px; }
+  .pencil { width: 92%; }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V8" stroke="#3a3c41" stroke-width="5" opacity=".75"/></pattern>
+  <path id="draft" d="M300 194C336 194 364 206 384 227L470 190L478 226L404 254C413 268 418 285 418 305C418 366 365 416 300 416C283 416 267 413 253 408C240 416 232 426 232 437C232 452 246 458 272 459L352 461C424 461 464 494 464 546C464 618 392 662 296 662C206 662 150 634 150 584C150 546 178 522 214 510C192 500 180 484 180 464C180 436 200 412 228 394C199 374 182 342 182 305C182 244 235 194 300 194ZM300 216C265 216 241 253 241 305S265 394 300 394 359 357 359 305 335 216 300 216ZM240 514C268 518 310 517 348 519C396 521 418 534 418 560C418 606 368 638 304 638C236 638 198 618 198 578C198 550 214 528 240 514Z"/>
+  <path id="bone" d="M300 205C248 205 211 250 211 305S248 405 300 405 389 360 389 305 352 205 300 205M384 240C400 215 430 208 465 212M240 400C205 420 196 450 215 470C240 492 300 488 350 490C410 492 441 515 441 552C441 610 380 651 298 651C220 651 174 625 174 582C174 545 200 520 232 488"/>
+  <path id="rules" d="M132 200H498M132 500H498M132 656H498"/>
+  <path id="arc" d="M8 52C28 20 60 22 80 45M94 65C97 72 98 78 97 86M22 74C32 46 52 44 64 60C70 68 72 78 72 86"/>
+</svg>
+<main>
+  <section class="tablet">
+    <p class="bar"><b>Harrow Text</b><span>draft 14</span><span>Odile Varga</span></p>
+    <!-- use:start -->
+<figure class="type-designer">
+  <svg viewBox="60 140 500 590" role="img" aria-label="A lowercase g being drawn as an outline, with anchor points, curve handles and height guides">
+    <defs>
+      <marker id="type-designer-node" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6"><path class="type-designer__node" d="M1.5 1.5h9v9h-9z"/></marker>
+      <marker id="type-designer-dot" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="4" refY="4"><circle class="type-designer__dot" cx="4" cy="4" r="3.2"/></marker>
+    </defs>
+    <path class="type-designer__overshoot" d="M60 194H560V200H60zM60 656H560V662H60z"/>
+    <path class="type-designer__guide" d="M60 200H560M60 500H560M60 656H560M120 702H498M120 696v12M498 696v12"/>
+    <path class="type-designer__guide type-designer__guide--side" d="M120 156V694M498 156V694"/>
+    <path class="type-designer__handles" d="M235 194H332M362 206L384 227L400 205M424 192H468M480 204V234M365 416H283M232 426V452M352 461H424M464 494V618M392 662H206M150 634V546M180 484V436M182 342V244M265 216H335M241 253V357M265 394H335M359 253V357M418 534V606M368 638H236M198 618V550"/>
+    <path class="type-designer__outline" d="M300 194C332 194 362 206 384 227C400 205 424 192 448 192C468 192 480 204 480 219C480 234 469 243 455 243C440 243 434 232 422 232C412 232 404 238 399 246C411 263 418 283 418 305C418 366 365 416 300 416C283 416 267 413 253 408C240 416 232 426 232 437C232 452 246 458 272 459L352 461C424 461 464 494 464 546C464 618 392 662 296 662C206 662 150 634 150 584C150 546 178 522 214 510C192 500 180 484 180 464C180 436 200 412 228 394C199 374 182 342 182 305C182 244 235 194 300 194ZM300 216C265 216 241 253 241 305S265 394 300 394 359 357 359 305 335 216 300 216ZM240 514C268 518 310 517 348 519C396 521 418 534 418 560C418 606 368 638 304 638C236 638 198 618 198 578C198 550 214 528 240 514Z"/>
+    <text x="66" y="188">x-height</text><text x="66" y="494">baseline</text><text x="66" y="677">descender</text>
+    <g text-anchor="end">
+      <text class="type-designer__extra" x="554" y="188">+10</text><text x="554" y="219">500</text><text x="554" y="494">0</text>
+      <text x="554" y="650">−260</text><text class="type-designer__extra" x="554" y="681">−10</text>
+    </g>
+    <text x="309" y="707" text-anchor="middle">630</text>
+    <g class="type-designer__hand">
+      <g class="type-designer__held"><path d="M418 283V366M412 299h12v12h-12z"/><circle cx="418" cy="283" r="4"/><circle cx="418" cy="366" r="4"/></g>
+      <path class="type-designer__cursor" d="M422 310v25l6-5 5 11 6-3-5-10h9z"/>
+      <rect class="type-designer__cursor" x="442" y="338" width="64" height="28" rx="14"/>
+      <text class="type-designer__name" x="474" y="357.5">Odile</text>
+    </g>
+  </svg>
+</figure>
+<!-- use:end -->
+  </section>
+  <div class="desk desk--left">
+    <figure class="sheet" style="--r:-4deg;--x:-12px">
+      <svg viewBox="125 170 380 510" aria-hidden="true"><g class="lead">
+        <use href="#rules" class="faint"/>
+        <path class="faint" d="M300 180V672M196 305a104 104 0 1 0 208 0a104 104 0 1 0-208 0M164 568a143 88 0 1 0 286 0a143 88 0 1 0-286 0"/>
+        <use href="#bone" stroke-width="5"/><use href="#bone" class="faint" x="5" y="-4"/>
+      </g></svg>
+      <figcaption>bones first</figcaption>
+    </figure>
+    <figure class="sheet" style="--r:3deg;--x:14px">
+      <svg viewBox="125 170 380 510" aria-hidden="true"><g class="lead">
+        <use href="#rules" class="faint"/>
+        <use href="#draft" class="hatch"/><use href="#draft" class="faint" x="-5" y="4"/>
+      </g></svg>
+      <figcaption>ear too stiff</figcaption>
+    </figure>
+  </div>
+  <div class="desk">
+    <figure class="sheet" style="--r:3.5deg;--x:6px">
+      <svg viewBox="-6 0 206 274" aria-hidden="true"><g class="lead">
+        <use href="#arc"/><path d="M80 45L150 22L154 46L94 65"/>
+        <use href="#arc" y="90"/><path class="hatch" d="M80 135C96 113 120 100 144 100C164 100 176 112 176 127S165 151 151 151C136 151 130 140 118 140S100 146 94 155"/>
+        <use href="#arc" y="180"/><path d="M80 225C100 220 118 204 134 206C150 208 150 228 136 228C126 228 122 242 94 245"/>
+        <path class="pick" d="M70 128C76 92 150 78 182 100C206 122 190 160 146 166C100 172 66 158 72 122"/>
+      </g></svg>
+      <figcaption>this one, softer</figcaption>
+    </figure>
+    <svg class="pencil" viewBox="0 0 280 16" aria-hidden="true">
+      <path fill="#e3d6bf" d="M0 8L34 0V16z"/><path fill="#1c1d1f" d="M0 8L11 5.4V10.6z"/>
+      <path fill="#cfd1d4" d="M32 0H252V16H32l4-3-4-3 4-3-4-3z"/><path fill="#f4f5f5" d="M34 4H252V8H35z"/>
+      <path fill="#85888e" d="M252 0h12v16h-12z"/><path fill="#f3f3f1" d="M264 0h10q6 0 6 8t-6 8h-10z"/>
+    </svg>
+    <figure class="sheet" style="--r:-3deg;--x:-6px">
+      <svg viewBox="0 14 410 320" aria-hidden="true">
+        <path class="lead faint" d="M4 220H406"/>
+        <g class="solid"><use href="#draft" transform="translate(-85 -90) scale(.62)"/><use href="#draft" transform="translate(182 60) scale(.32)"/><use href="#draft" transform="translate(321 140) scale(.16)"/></g>
+      </svg>
+      <figcaption>holds up small</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

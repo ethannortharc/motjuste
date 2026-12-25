@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lot code check, Tidewell Dispensary</title>
+<style id="core">
+.legibility {
+  --size: 150px;      /* largest cap height; shrinks to fit its container */
+  --weight: 12px;     /* stem thickness, on a 100px cap height */
+  --tracking: .16em;  /* space between characters */
+  --ink: #0a2c52;     /* character colour */
+  --paper: #fff;      /* background behind the characters */
+  --good: #0a7d4b;    /* tick colour */
+  --bad: #d3202f;     /* question mark colour */
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  background: var(--paper);
+  font-family: system-ui, sans-serif;
+}
+.legibility__code {
+  display: flex;
+  justify-content: center;
+  padding-block: .25em;
+  font-size: min(var(--size), 14.4cqi);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.legibility__code + .legibility__code { border-top: 2px dashed #b9cde2; }
+.legibility__code > span {
+  flex: none;
+  width: .6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.legibility__code > span + span { margin-inline-start: var(--tracking); }
+.legibility__code > span:nth-child(3n) { margin-inline-end: .3em; }
+.legibility__code svg {
+  flex: none;
+  width: 100%;
+  height: 1em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--weight);
+}
+.legibility__code small {
+  order: 1;
+  margin-top: .5em;
+  font-size: clamp(12px, .11em, 16px);
+  font-weight: 600;
+  text-align: center;
+}
+/* verdict under every character */
+.legibility__code--clear > span::after,
+.legibility__code--unclear > span::after {
+  content: "";
+  width: clamp(22px, .25em, 38px);
+  aspect-ratio: 1;
+  margin-top: .11em;
+  border-radius: 50%;
+  background: var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-7.8'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.legibility__code--unclear > span::after {
+  background-color: var(--bad);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 9a4 4 0 1 1 5.5 3.7Q12 13.4 12 14.6M12 18.6v.1'/%3E%3C/svg%3E");
+}
+/* one setting wrong at a time */
+.legibility--small { --size: 10px; }
+.legibility--pale { --ink: #cfdbe8; }
+.legibility--tight { --tracking: -.3em; }
+.legibility--heavy { --weight: 29px; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1320px);
+  place-content: center;
+  gap: 20px;
+  background: #d9e6f3;
+  color: #0a2c52;
+  font: 16px/1.4 "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+.label, .faults {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px #0a2c5226, 0 14px 32px -18px #0a2c5273;
+}
+.label { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px;
+  background: #0b4fa8;
+  color: #fff;
+}
+.brand { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 600; line-height: 1.2; }
+.brand svg { flex: none; width: 34px; }
+h1 { margin: 44px 0 14px; font-size: 42px; line-height: 1.04; font-weight: 700; letter-spacing: -.015em; }
+.info > p:not(.brand) { margin: 0; color: #dbe9fa; }
+dl { margin: auto 0 0; display: grid; gap: 12px; }
+dl div { padding-top: 10px; border-top: 1px solid #ffffff4d; }
+dt { font-size: 14px; color: #cfe2f8; }
+dd { margin: 0; font-weight: 600; }
+
+.faults { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.faults figure { margin: 0; padding: 18px 24px 16px; }
+.faults figure + figure { border-left: 1px solid #d3e0ed; }
+.faults .legibility { height: 66px; }
+.faults .legibility__code { padding: 0; justify-content: flex-start; }
+figcaption { display: flex; justify-content: space-between; gap: 2px 12px; margin-top: 12px; }
+figcaption b { font-weight: 650; color: #b81623; }
+figcaption b::before { content: "×"; margin-right: .35em; font-weight: 800; }
+figcaption span { color: #48637f; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  body { padding: 16px; gap: 16px; }
+  .label, .faults { grid-template-columns: minmax(0, 1fr); }
+  .info { padding: 20px; }
+  h1 { margin: 20px 0 6px; font-size: 32px; }
+  dl { margin-top: 18px; grid-template-columns: 3fr 2fr; }
+  .faults figure { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 16px; padding: 8px 20px; }
+  .faults figure + figure { border-left: 0; border-top: 1px solid #d3e0ed; }
+  .faults .legibility { height: 58px; }
+  figcaption { order: -1; margin: 0; flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<main class="label">
+  <header class="info">
+    <p class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#fff"/><path d="M17 8v18M8 17h18" stroke="#0b4fa8" stroke-width="6"/></svg>Tidewell Dispensary</p>
+    <h1>Lot code check</h1>
+    <p>Old print above, new print below.</p>
+    <dl>
+      <div><dt>Item</dt><dd>Oral drops, 10 ml</dd></div>
+      <div><dt>Shelf</dt><dd>Cabinet 14</dd></div>
+    </dl>
+  </header>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="lg-bar" d="M30 2V98"/>
+  <path id="lg-ring" d="M8 30a22 22 0 0 1 44 0v40a22 22 0 0 1-44 0z"/>
+  <path id="lg-ring-low" d="M8 44a22 22 0 0 1 44 0v26a22 22 0 0 1-44 0z"/>
+  <path id="lg-stack" d="M34 50H26A16 16 0 0 1 10 34V24A16 16 0 0 1 26 8H34A16 16 0 0 1 50 24V34A16 16 0 0 1 34 50H26A16 16 0 0 0 10 66V76A16 16 0 0 0 26 92H34A16 16 0 0 0 50 76V66A16 16 0 0 0 34 50"/>
+  <path id="lg-eye" d="M13 8H47M30 8V92M13 92H47"/>
+  <path id="lg-el" d="M21 2V72Q21 92 41 92H48"/>
+  <path id="lg-one" d="M11 31L32 14V92M10 92H54"/>
+  <path id="lg-oh" d="M30 8A24 42 0 0 1 30 92A24 42 0 0 1 30 8Z"/>
+  <g id="lg-zero"><path d="M30 8A21 42 0 0 1 30 92A21 42 0 0 1 30 8Z"/><path d="M16 81L44 19" style="stroke-width:calc(var(--weight)*.6)"/></g>
+  <path id="lg-small-oh" d="M30 36A22 28 0 0 1 30 92A22 28 0 0 1 30 36Z"/>
+  <path id="lg-bee" d="M12 47H30A19.5 19.5 0 0 0 30 8H12V92H31A22.5 22.5 0 0 0 31 47"/>
+  <path id="lg-eight" d="M30 8A17 19 0 0 1 30 46A17 19 0 0 1 30 8ZM30 46A22 23 0 0 1 30 92A22 23 0 0 1 30 46Z"/>
+</defs></svg>
+<div class="legibility">
+  <div class="legibility__code legibility__code--unclear" role="img" aria-label="Il1 O0o B8, in a face where the characters look alike">
+    <span><svg viewBox="0 0 60 100"><use href="#lg-bar"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-bar"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-bar"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-ring"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-ring"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-ring-low"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-stack"/></svg></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-stack"/></svg></span>
+  </div>
+  <div class="legibility__code legibility__code--clear" role="img" aria-label="Il1 O0o B8, in a face where every character is distinct">
+    <span><svg viewBox="0 0 60 100"><use href="#lg-eye"/></svg><small>eye</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-el"/></svg><small>el</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-one"/></svg><small>one</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-oh"/></svg><small>oh</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-zero"/></svg><small>zero</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-small-oh"/></svg><small>small oh</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-bee"/></svg><small>bee</small></span>
+    <span><svg viewBox="0 0 60 100"><use href="#lg-eight"/></svg><small>eight</small></span>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+<section class="faults" aria-label="New print, set badly">
+  <figure>
+    <div class="legibility legibility--small"><div class="legibility__code" role="img" aria-label="The code, tiny"><span><svg viewBox="0 0 60 100"><use href="#lg-eye"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-el"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-one"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-zero"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-small-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-bee"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-eight"/></svg></span></div></div>
+    <figcaption><b>Too small</b><span>10 px</span></figcaption>
+  </figure>
+  <figure>
+    <div class="legibility legibility--pale"><div class="legibility__code" role="img" aria-label="The code, faint"><span><svg viewBox="0 0 60 100"><use href="#lg-eye"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-el"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-one"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-zero"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-small-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-bee"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-eight"/></svg></span></div></div>
+    <figcaption><b>Too pale</b><span>1.4 : 1</span></figcaption>
+  </figure>
+  <figure>
+    <div class="legibility legibility--tight"><div class="legibility__code" role="img" aria-label="The code, characters colliding"><span><svg viewBox="0 0 60 100"><use href="#lg-eye"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-el"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-one"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-zero"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-small-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-bee"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-eight"/></svg></span></div></div>
+    <figcaption><b>Too tight</b><span>−0.3 em</span></figcaption>
+  </figure>
+  <figure>
+    <div class="legibility legibility--heavy"><div class="legibility__code" role="img" aria-label="The code, strokes clogged"><span><svg viewBox="0 0 60 100"><use href="#lg-eye"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-el"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-one"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-zero"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-small-oh"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-bee"/></svg></span><span><svg viewBox="0 0 60 100"><use href="#lg-eight"/></svg></span></div></div>
+    <figcaption><b>Too heavy</b><span>2.4× stem</span></figcaption>
+  </figure>
+</section>
+</body>
+</html>

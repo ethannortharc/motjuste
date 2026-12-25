@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The packing bench at Alder Lane Bakery</title>
+<style id="scene">
+:root{--ink:#24160f;--linen:#bad2de;--u:max(3.7px,calc((100svh - 320px)/94));--lx:0px;--ly:-7px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100svh;display:flex;flex-direction:column;padding:36px 48px 26px;background:var(--linen);color:var(--ink);font:14px/18px "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-bottom:14px}
+h1,.sum b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(34px,3.7vw,56px);line-height:1.4}
+.sum{text-align:right;margin:-20px 0 -90px;white-space:nowrap;font-size:clamp(22px,2.15vw,32px);line-height:1.4;font-weight:600}
+.sum b{display:block;font-size:clamp(84px,9.6vw,144px);line-height:1.3}
+.sum b span{opacity:.5}
+ol{list-style:none;margin-top:auto;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:end}
+li{min-width:0}
+li p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding:0 8px 0 4px;margin-bottom:13px}
+li p b{font-size:16px;line-height:20px}
+li p span{flex:0 0 100%}
+em{font-style:normal;font-weight:700;background:#fff;padding:0 5px;white-space:nowrap}
+.bar{display:flex;flex-direction:column}
+.bar>*{flex:none;height:calc(var(--s)*var(--u))}
+.cut{--s:var(--c);background:#fff;border:1.5px solid var(--ink);position:relative;z-index:1;animation:trim 18s ease-in-out infinite;animation-delay:calc((var(--i) - 3)*2s)}
+i{font-style:normal;display:flex;align-items:center;justify-content:center;gap:7px;color:#fff;font-size:20px;font-weight:700;box-shadow:inset -1px 0 rgba(255,255,255,.2)}
+i:nth-of-type(1){--s:var(--f);background:#542a15}
+i:nth-of-type(2){--s:var(--w);background:#7a3f1e}
+i:nth-of-type(3){--s:var(--l);background:#9c5727}
+i:nth-of-type(4){--s:var(--t);background:#cf9152;color:var(--ink)}
+i:nth-of-type(5){--s:var(--b);background:#ebc286;color:var(--ink)}
+del{font-weight:500;font-size:.85em;text-decoration-thickness:2px}
+li:first-child i{font-size:17px}
+small{display:block;font-size:13px;line-height:18px;padding:8px 6px 0 0;font-weight:600}
+small span{display:block;margin-bottom:4px;padding:2px 0 2px 7px;background:#eef4f7;border-left:4px solid var(--ink);white-space:nowrap;animation:stamp 18s ease-in-out infinite;animation-delay:calc((var(--i) - 3)*2s)}
+li:first-child small span{animation:none}
+.next .cut{border-style:dashed;background:rgba(255,255,255,.55)}
+.next .bar .rest{--s:61;border:1.5px dashed var(--ink);border-top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.rest b{font-size:28px;line-height:32px}
+.next small span{background:none;border-left-style:dashed}
+@keyframes trim{
+0%,100%{background:#fff;transform:none}
+2%{background:#542a15;transform:none}
+5%{background:#542a15;transform:none}
+8%{background:#fff;transform:translate(var(--lx),var(--ly))}
+11%{background:#fff;transform:translate(var(--lx),var(--ly))}
+14%{background:#fff;transform:none}
+}
+@keyframes stamp{
+0%,8%,20%,100%{background:#eef4f7;color:var(--ink)}
+11%,16%{background:var(--ink);color:#fff}
+}
+@media (max-width:959px){
+:root{--u:calc((100vw - 32px)/94);--lx:6px;--ly:0px}
+body{padding:14px 16px 12px}
+header{display:block;margin-bottom:10px}
+h1{font-size:26px;line-height:36px}
+.sum{text-align:left;margin:0;font-size:18px;line-height:26px}
+.sum b{font-size:58px;line-height:80px}
+ol{grid-template-columns:minmax(0,1fr);gap:9px;margin:auto 0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;font-size:13px}
+li p{justify-content:flex-start;gap:0 5px;padding:0;margin-bottom:3px}
+li p b{font-size:14px;line-height:18px}
+li p span{flex:0 1 auto}
+li p em{order:2}
+.bar{grid-column:1/-1;grid-row:2;flex-direction:row}
+.bar>*{width:calc(var(--s)*var(--u));height:27px}
+.cut{order:1}
+i,li:first-child i{font-size:14px;gap:4px;box-shadow:none}
+li:first-child i span{display:none}
+small{padding:0;margin-bottom:3px;font-size:0}
+small span{font-size:12px;line-height:16px;margin:0;padding:0 5px;border-left-width:3px}
+.next .bar .rest{flex-direction:row;border:1.5px dashed var(--ink);border-right:0}
+.rest b{font-size:18px;line-height:20px}
+}
+@media (prefers-reduced-motion:reduce){.cut,small span{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Packing one box of bread</h1>
+<p class="sum"><b><span>94</span> → 64 s</b>Eight fixes, none over 5 s</p>
+</header>
+<ol aria-label="Seconds to pack one box, shortened a little each day by the packers">
+<li style="--i:0;--f:18;--w:26;--l:22;--t:16;--b:12"><p><b>Old way</b><em>94 s</em></p><div class="bar"><i>Fold <span>18</span></i><i>Walk <span>26</span></i><i>Fill <span>22</span></i><i>Tape <span>16</span></i><i>Label <span>12</span></i></div><small><span>Standard 1</span>Before</small></li>
+<li style="--i:1;--c:5;--f:18;--w:21;--l:22;--t:16;--b:12"><p><b>Ines</b><em>−5 s</em><span>labels kept by the bench</span></p><div class="bar"><b class="cut"></b><i></i><i><del>26</del>21</i><i></i><i></i><i></i></div><small><span>Standard 2</span>Mon</small></li>
+<li style="--i:2;--c:3;--f:15;--w:21;--l:22;--t:16;--b:12"><p><b>Bram</b><em>−3 s</em><span>boxes stacked flaps up</span></p><div class="bar"><b class="cut"></b><i><del>18</del>15</i><i></i><i></i><i></i><i></i></div><small><span>Standard 3</span>Tue</small></li>
+<li style="--i:3;--c:4;--f:15;--w:21;--l:22;--t:12;--b:12"><p><b>Wen</b><em>−4 s</em><span>tape hung on a hook</span></p><div class="bar"><b class="cut"></b><i></i><i></i><i></i><i><del>16</del>12</i><i></i></div><small><span>Standard 4</span>Wed</small></li>
+<li style="--i:4;--c:3;--f:15;--w:21;--l:19;--t:12;--b:12"><p><b>Ola</b><em>−3 s</em><span>big loaves go in first</span></p><div class="bar"><b class="cut"></b><i></i><i></i><i><del>22</del>19</i><i></i><i></i></div><small><span>Standard 5</span>Thu</small></li>
+<li style="--i:5;--c:3;--f:15;--w:21;--l:19;--t:12;--b:9"><p><b>Ines</b><em>−3 s</em><span>labels peeled in advance</span></p><div class="bar"><b class="cut"></b><i></i><i></i><i></i><i></i><i><del>12</del>9</i></div><small><span>Standard 6</span>Fri</small></li>
+<li style="--i:6;--c:5;--f:15;--w:16;--l:19;--t:12;--b:9"><p><b>Kofi</b><em>−5 s</em><span>trolley parked closer</span></p><div class="bar"><b class="cut"></b><i></i><i><del>21</del>16</i><i></i><i></i><i></i></div><small><span>Standard 7</span>Mon</small></li>
+<li style="--i:7;--c:3;--f:12;--w:16;--l:19;--t:12;--b:9"><p><b>Ruth</b><em>−3 s</em><span>fold two boxes at once</span></p><div class="bar"><b class="cut"></b><i><del>15</del>12</i><i></i><i></i><i></i><i></i></div><small><span>Standard 8</span>Tue</small></li>
+<li style="--i:8;--c:4;--f:12;--w:16;--l:15;--t:12;--b:9"><p><b>Bram</b><em>−4 s</em><span>loaf shelf at hip height</span></p><div class="bar"><b class="cut"></b><i></i><i></i><i><del>19</del>15</i><i></i><i></i></div><small><span>Standard 9</span>Today</small></li>
+<li class="next" style="--i:9;--c:3"><p><b>Anyone</b><em>−? s</em><span>the next small fix</span></p><div class="bar"><b class="cut"></b><div class="rest">starts from <b>64 s</b></div></div><small><span>Standard 10</span>Tomorrow</small></li>
+</ol>
+</body>
+</html>

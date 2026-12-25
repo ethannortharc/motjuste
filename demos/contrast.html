@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marrowby &amp; Plumbline</title>
+<style id="core">
+.contrast {
+  --size: min(56vw, 360px); /* height of the letter */
+  --thick: 28;              /* heaviest part, whole % of the height */
+  --thin: 2;                /* lightest part, whole % of the height */
+  --stress: 20;             /* degrees the axis leans to the left */
+  --ink: #2b0f1c;           /* letter */
+  --mark: #00625e;          /* calipers and axis */
+  box-sizing: border-box;
+  margin: 0;
+  padding: calc(var(--size) * .25) calc(var(--size) * .25) 0;
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  counter-reset: thick var(--thick) thin var(--thin) stress var(--stress)
+    ratio calc(var(--thick) / var(--thin));
+}
+/* The letter: a circle whose side borders are thick and whose top and bottom are thin */
+.contrast__o {
+  position: relative;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  rotate: calc(var(--stress) * -1deg);
+}
+.contrast__o::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: solid var(--ink);
+  border-width: calc(var(--size) * var(--thin) / 100) calc(var(--size) * var(--thick) / 100);
+  border-radius: 50%;
+}
+/* Calipers: two points closing on the stroke. The thin one is a quarter turn round */
+.contrast__caliper {
+  --gap: var(--thick);
+  --turn: 0deg;
+  position: absolute;
+  inset: 0;
+  rotate: var(--turn);
+}
+.contrast__caliper--thin { --gap: var(--thin); --turn: 90deg; }
+.contrast__caliper::before,
+.contrast__caliper::after {
+  content: "";
+  position: absolute;
+  top: 47%;
+  right: 100%;
+  width: 12%;
+  height: 6%;
+  background: var(--mark);
+  clip-path: polygon(0 42%, 50% 42%, 50% 0, 100% 50%, 50% 100%, 50% 58%, 0 58%);
+}
+.contrast__caliper::after { right: auto; left: calc(var(--gap) * 1%); scale: -1 1; }
+.contrast__caliper b,
+.contrast__axis::after {
+  position: absolute;
+  width: 2em;
+  color: var(--mark);
+  font-size: max(13px, calc(var(--size) * .06));
+  font-weight: 600;
+  line-height: 2em;
+  text-align: center;
+}
+.contrast__caliper b {
+  top: calc(50% - 1em);
+  right: 112%;
+  rotate: calc(var(--stress) * 1deg - var(--turn));
+}
+.contrast__caliper b::after { content: counter(thick); }
+.contrast__caliper--thin b::after { content: counter(thin); }
+/* Axis of stress, with a fine upright to read it against */
+.contrast__axis {
+  position: absolute;
+  inset: -13% auto -13% calc(50% - 1px);
+  border-left: max(2px, calc(var(--size) * .006)) dashed var(--mark);
+}
+.contrast__axis::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  border-left: 1px solid var(--mark);
+  opacity: .55;
+  rotate: calc(var(--stress) * 1deg);
+}
+.contrast__axis::after {
+  content: counter(stress) "°";
+  top: 100%;
+  left: -1em;
+  rotate: calc(var(--stress) * 1deg);
+}
+.contrast__ratio {
+  margin-top: max(10px, calc(var(--size) * .05));
+  font-size: max(16px, calc(var(--size) * .17));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.contrast__ratio::before { content: counter(ratio) ":1"; }
+.contrast__ratio small { display: block; font-size: max(13px, .25em); line-height: 1.5; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #f8cfc8;
+  color: #2b0f1c;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.pair {
+  --s: min(30vw, 45vh);
+  display: flex;
+  align-items: center;
+  padding: 12px 0 20px;
+}
+/* x-height and baseline rules run across both letters */
+.pair .contrast {
+  --size: var(--s);
+  --rule: linear-gradient(#2b0f1c40, #2b0f1c40) no-repeat 0;
+  flex: 1;
+  min-width: 0;
+  padding-inline: calc(25vw - var(--s) / 2) 0;
+  background:
+    var(--rule) calc(var(--s) * .25) / 100% 1px,
+    var(--rule) calc(var(--s) * 1.25) / 100% 1px;
+}
+.cuts {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding: 20px 64px;
+  background: #f1b3aa;
+}
+.cuts h1 {
+  margin: 0;
+  font: 400 38px/1.1 Didot, "Bodoni 72", "Bodoni MT", Georgia, serif;
+}
+.cuts p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+.sizes { display: flex; align-items: flex-end; gap: clamp(24px, 6vw, 88px); }
+.sizes .contrast { padding: 0; }
+.sizes .contrast__ratio { font-size: 16px; }
+
+@media (max-width: 700px) {
+  .pair {
+    --s: min(50vw, 25vh);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 0 0 calc(var(--s) * .22);
+  }
+  .pair .contrast {
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+    padding-left: calc(var(--s) * .25 + 14px);
+  }
+  .pair .contrast__ratio { padding-bottom: 8px; white-space: normal; }
+  .cuts { flex-direction: column; align-items: stretch; padding: 14px 20px 16px; }
+  .cuts header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .cuts h1 { font-size: 26px; }
+  .cuts p { margin: 0; font-size: 14px; }
+  .sizes { justify-content: space-between; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<main class="pair">
+  <figure class="contrast" style="--thick:11;--thin:11;--stress:0">
+    <div class="contrast__o" role="img" aria-label="Letter o, equally heavy all the way round: 11 at the side, 11 at the top">
+      <span class="contrast__caliper"><b></b></span>
+      <span class="contrast__caliper contrast__caliper--thin"><b></b></span>
+    </div>
+    <figcaption class="contrast__ratio"><small>Plumbline Sans</small></figcaption>
+  </figure>
+  <!-- use:start -->
+  <figure class="contrast">
+    <div class="contrast__o" role="img" aria-label="Letter o with swelling sides and hairline top: 28 at the side, 2 at the top, leaning 20 degrees left">
+      <span class="contrast__axis"></span>
+      <span class="contrast__caliper"><b></b></span>
+      <span class="contrast__caliper contrast__caliper--thin"><b></b></span>
+    </div>
+    <figcaption class="contrast__ratio"><small>Marrowby Display</small></figcaption>
+  </figure>
+  <!-- use:end -->
+</main>
+<section class="cuts">
+  <header>
+    <h1>Marrowby</h1>
+    <p>Four cuts, one hairline</p>
+  </header>
+  <div class="sizes">
+    <figure class="contrast" style="--size:101px">
+      <div class="contrast__o" role="img" aria-label="Largest o"></div>
+      <figcaption class="contrast__ratio"><small>Display</small></figcaption>
+    </figure>
+    <figure class="contrast" style="--size:68px;--thick:27;--thin:3">
+      <div class="contrast__o" role="img" aria-label="Large o"></div>
+      <figcaption class="contrast__ratio"><small>Title</small></figcaption>
+    </figure>
+    <figure class="contrast" style="--size:41px;--thick:25;--thin:5">
+      <div class="contrast__o" role="img" aria-label="Medium o"></div>
+      <figcaption class="contrast__ratio"><small>Deck</small></figcaption>
+    </figure>
+    <figure class="contrast" style="--size:26px;--thick:24;--thin:8">
+      <div class="contrast__o" role="img" aria-label="Small o"></div>
+      <figcaption class="contrast__ratio"><small>Text</small></figcaption>
+    </figure>
+  </div>
+</section>
+</body>
+</html>

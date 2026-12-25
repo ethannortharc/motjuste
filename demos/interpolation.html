@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halden Condensed, sheet 14</title>
+<style id="core">
+.interpolation {
+  --sheet: #12409f;  /* paper, also the centre of each node */
+  --ink: #fff;       /* masters, outlines, nodes */
+  --pick: #ffd84a;   /* the instance you want to point at */
+  --line: 2px;       /* outline of the generated steps */
+  --join: 1px;       /* dashed line between matching points */
+  --node: 7.5px;     /* diameter of a point */
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 600 clamp(12px, 1.3vw, 18px)/1.2 "DIN Alternate", Bahnschrift, "Avenir Next", system-ui, sans-serif;
+}
+.interpolation__art { display: block; width: 100%; height: auto; }
+
+/* two drawn masters are solid, everything between them is outline */
+.interpolation__master { fill: var(--ink); }
+.interpolation__step {
+  fill: var(--ink);
+  fill-opacity: .07;
+  stroke: var(--ink);
+  stroke-width: var(--line);
+}
+.interpolation__step--pick { fill: var(--pick); fill-opacity: .2; stroke: var(--pick); }
+
+/* each join is one straight path, six units long: one unit per step */
+.interpolation__joins {
+  stroke: var(--ink);
+  stroke-width: var(--join);
+  stroke-dasharray: .03 .025;
+  opacity: .7;
+}
+.interpolation__nodes {
+  stroke: var(--ink);
+  stroke-width: var(--node);
+  stroke-linecap: round;
+  stroke-dasharray: .001 .999;
+}
+.interpolation__nodes--core { stroke: var(--sheet); stroke-width: calc(var(--node) * .52); }
+
+.interpolation__scale {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: .5em 0;
+  list-style: none;
+  text-align: center;
+}
+.interpolation__scale .interpolation__name--pick { color: var(--pick); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template: auto auto minmax(170px, 1fr) / minmax(0, 1fr);
+  gap: 26px;
+  padding: 32px 48px 40px;
+  color: #fff;
+  background: #12409f;
+  background-image:
+    linear-gradient(#ffffff12 1px, #0000 1px), linear-gradient(90deg, #ffffff12 1px, #0000 1px),
+    linear-gradient(#ffffff0a 1px, #0000 1px), linear-gradient(90deg, #ffffff0a 1px, #0000 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  font: 600 16px/1.3 "DIN Alternate", Bahnschrift, "Avenir Next", system-ui, sans-serif;
+}
+.interpolation { background: none; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 32px; }
+h1 { margin: 0; font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+header p { margin: 0; color: #cddbff; }
+
+.origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 1fr); margin: 0; text-align: center; color: #cddbff; font-size: 15px; }
+.origin span::before { content: ""; display: block; height: 7px; margin: 0 8px 5px; border: 1px solid #ffffff8c; border-top: 0; }
+
+.block { display: grid; grid-template-columns: 41% 1fr; border: 1.5px solid #fff; background: #12409f; }
+.detail { position: relative; min-height: 170px; border-right: 1.5px solid #fff; }
+.detail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.detail use { fill: none; stroke: #fff; stroke-width: .45px; }
+.detail .thin { fill: #fff; stroke: none; }
+.detail .heavy { fill: #ffffff17; stroke-width: .8px; }
+.detail .shift { fill: none; stroke: #fff; stroke-width: .5px; stroke-dasharray: 1.4 1; }
+.detail .ends { stroke: #fff; stroke-width: 2.6px; stroke-linecap: round; }
+.sweep { fill: none; stroke: #ffd84a; stroke-width: 1px; animation: sweep 7s ease-in-out infinite alternate; }
+@keyframes sweep {
+  from { d: path("M142 20V282C142 324 120 350 88 350C72 350 58 347 48 342L50 334C60 339 74 343 88 343C116 343 134 320 134 284V228C126 248 112 262 86 262C56 262 38 236 38 192V88C38 44 56 18 86 18C112 18 126 32 134 52V20ZM134 88V192C134 230 116 255 88 255C62 255 46 230 46 192V88C46 50 62 25 88 25C116 25 134 50 134 88Z"); }
+  to { d: path("M166 20V276C166 318 132 350 82 350C60 350 40 347 24 342L26 304C42 309 62 313 76 313C98 313 116 296 116 278V240C108 254 94 262 68 262C38 262 14 230 14 186V94C14 50 38 18 68 18C94 18 108 26 116 40V20ZM116 88V192C116 212 104 225 88 225C74 225 64 212 64 192V88C64 68 74 55 88 55C104 55 116 68 116 88Z"); }
+}
+@media (prefers-reduced-motion: reduce) { .sweep { animation: none; } }
+
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; background: #ffffff70; }
+dl div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; padding: 14px 18px; background: #12409f; }
+dt { color: #cddbff; font-size: 14px; }
+dd { margin: 0; font-size: 20px; line-height: 1.2; }
+
+@media (max-width: 760px) {
+  body { padding: 20px 14px; gap: 16px; }
+  h1 { font-size: 29px; }
+  header p, .origin { font-size: 14px; }
+  .origin span::before { margin-inline: 3px; }
+  .interpolation { --line: 4px; --join: 2px; --node: 10px; }
+  .block { grid-template: minmax(200px, 1fr) auto / 1fr; }
+  .detail { border-right: 0; border-bottom: 1.5px solid #fff; }
+  dl { grid-template-columns: 1fr 1fr; }
+  dl div { padding: 6px 10px; }
+  dt { font-size: 12px; }
+  dd { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lowercase g, Light to Bold</h1>
+  <p>Halden Condensed, sheet 14</p>
+</header>
+
+<main>
+<!-- use:start -->
+<figure class="interpolation">
+  <svg class="interpolation__art" viewBox="0 0 1260 366" role="img" aria-label="Seven weights of the letter g in a row, a solid Light and a solid Bold with five outlined weights between them">
+    <defs>
+      <path id="interpolation-0" d="M142 20V282C142 324 120 350 88 350C72 350 58 347 48 342L50 334C60 339 74 343 88 343C116 343 134 320 134 284V228C126 248 112 262 86 262C56 262 38 236 38 192V88C38 44 56 18 86 18C112 18 126 32 134 52V20ZM134 88V192C134 230 116 255 88 255C62 255 46 230 46 192V88C46 50 62 25 88 25C116 25 134 50 134 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-1" d="M146 20V281C146 323 122 350 87 350C70 350 55 347 44 342L46 329C57 334 72 338 86 338C113 338 131 316 131 283V230C123 249 109 262 83 262C53 262 34 235 34 191V89C34 45 53 18 83 18C109 18 123 31 131 50V20ZM131 88V192C131 227 114 250 88 250C64 250 49 227 49 192V88C49 53 64 30 88 30C114 30 131 53 131 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-2" d="M150 20V280C150 322 124 350 86 350C68 350 52 347 40 342L42 324C54 329 70 333 84 333C110 333 128 312 128 282V232C120 250 106 262 80 262C50 262 30 234 30 190V90C30 46 50 18 80 18C106 18 120 30 128 48V20ZM128 88V192C128 224 112 245 88 245C66 245 52 224 52 192V88C52 56 66 35 88 35C112 35 128 56 128 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-3" d="M154 20V279C154 321 126 350 85 350C66 350 49 347 36 342L38 319C51 324 68 328 82 328C107 328 125 308 125 281V234C117 251 103 262 77 262C47 262 26 233 26 189V91C26 47 47 18 77 18C103 18 117 29 125 46V20ZM125 88V192C125 221 110 240 88 240C68 240 55 221 55 192V88C55 59 68 40 88 40C110 40 125 59 125 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-4" d="M158 20V278C158 320 128 350 84 350C64 350 46 347 32 342L34 314C48 319 66 323 80 323C104 323 122 304 122 280V236C114 252 100 262 74 262C44 262 22 232 22 188V92C22 48 44 18 74 18C100 18 114 28 122 44V20ZM122 88V192C122 218 108 235 88 235C70 235 58 218 58 192V88C58 62 70 45 88 45C108 45 122 62 122 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-5" d="M162 20V277C162 319 130 350 83 350C62 350 43 347 28 342L30 309C45 314 64 318 78 318C101 318 119 300 119 279V238C111 253 97 262 71 262C41 262 18 231 18 187V93C18 49 41 18 71 18C97 18 111 27 119 42V20ZM119 88V192C119 215 106 230 88 230C72 230 61 215 61 192V88C61 65 72 50 88 50C106 50 119 65 119 88Z" fill-rule="evenodd"/>
+      <path id="interpolation-6" d="M166 20V276C166 318 132 350 82 350C60 350 40 347 24 342L26 304C42 309 62 313 76 313C98 313 116 296 116 278V240C108 254 94 262 68 262C38 262 14 230 14 186V94C14 50 38 18 68 18C94 18 108 26 116 40V20ZM116 88V192C116 212 104 225 88 225C74 225 64 212 64 192V88C64 68 74 55 88 55C104 55 116 68 116 88Z" fill-rule="evenodd"/>
+      <g id="interpolation-points">
+        <g id="interpolation-joins">
+          <path pathLength="6.001" d="M142 20L1246 20"/>
+          <path pathLength="6.001" d="M88 25L1168 55"/>
+          <path pathLength="6.001" d="M134 52L1196 40"/>
+          <path pathLength="6.001" d="M38 88L1094 94"/>
+          <path pathLength="6.001" d="M46 192L1144 192"/>
+          <path pathLength="6.001" d="M134 228L1196 240"/>
+          <path pathLength="6.001" d="M88 255L1168 225"/>
+          <path pathLength="6.001" d="M86 262L1148 262"/>
+          <path pathLength="6.001" d="M134 284L1196 278"/>
+          <path pathLength="6.001" d="M50 334L1106 304"/>
+          <path pathLength="6.001" d="M48 342L1104 342"/>
+          <path pathLength="6.001" d="M88 343L1156 313"/>
+          <path pathLength="6.001" d="M88 350L1162 350"/>
+        </g>
+        <path pathLength="6.001" d="M86 18L1148 18"/>
+        <path pathLength="6.001" d="M134 20L1196 20"/>
+        <path pathLength="6.001" d="M46 88L1144 88"/>
+        <path pathLength="6.001" d="M134 88L1196 88"/>
+        <path pathLength="6.001" d="M38 192L1094 186"/>
+        <path pathLength="6.001" d="M134 192L1196 192"/>
+        <path pathLength="6.001" d="M142 282L1246 276"/>
+      </g>
+    </defs>
+    <use class="interpolation__joins" href="#interpolation-joins"/>
+    <use class="interpolation__master" href="#interpolation-0"/>
+    <use class="interpolation__step" href="#interpolation-1" x="180"/>
+    <use class="interpolation__step" href="#interpolation-2" x="360"/>
+    <use class="interpolation__step interpolation__step--pick" href="#interpolation-3" x="540"/>
+    <use class="interpolation__step" href="#interpolation-4" x="720"/>
+    <use class="interpolation__step" href="#interpolation-5" x="900"/>
+    <use class="interpolation__master" href="#interpolation-6" x="1080"/>
+    <use class="interpolation__nodes" href="#interpolation-points"/>
+    <use class="interpolation__nodes interpolation__nodes--core" href="#interpolation-points"/>
+  </svg>
+  <ol class="interpolation__scale">
+    <li>Light master</li>
+    <li>17%</li>
+    <li>33%</li>
+    <li class="interpolation__name--pick">Regular, 50%</li>
+    <li>67%</li>
+    <li>83%</li>
+    <li>Bold master</li>
+  </ol>
+</figure>
+<!-- use:end -->
+<p class="origin"><span>Drawn</span><span>Generated</span><span>Drawn</span></p>
+</main>
+
+<section class="block">
+  <div class="detail">
+    <svg viewBox="0 8 180 352" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Enlarged detail with all seven outlines laid on top of each other">
+      <use class="heavy" href="#interpolation-6"/>
+      <use href="#interpolation-5"/>
+      <use href="#interpolation-4"/>
+      <use href="#interpolation-3"/>
+      <use href="#interpolation-2"/>
+      <use href="#interpolation-1"/>
+      <use class="thin" href="#interpolation-0"/>
+      <path class="shift" d="M142 20H166M134 20H116M134 52L116 40M86 18H68M88 25V55M38 88L14 94M46 88H64M134 88H116"/>
+      <path class="sweep" d="M154 20V279C154 321 126 350 85 350C66 350 49 347 36 342L38 319C51 324 68 328 82 328C107 328 125 308 125 281V234C117 251 103 262 77 262C47 262 26 233 26 189V91C26 47 47 18 77 18C103 18 117 29 125 46V20ZM125 88V192C125 221 110 240 88 240C68 240 55 221 55 192V88C55 59 68 40 88 40C110 40 125 59 125 88Z"/>
+      <path class="ends" d="M142 20h.01M166 20h.01M134 20h.01M116 20h.01M134 52h.01M116 40h.01M86 18h.01M68 18h.01M88 25h.01M88 55h.01M38 88h.01M14 94h.01M46 88h.01M64 88h.01M134 88h.01M116 88h.01"/>
+    </svg>
+  </div>
+  <dl>
+    <div><dt>Typeface</dt><dd>Halden Condensed</dd></div>
+    <div><dt>Drawn</dt><dd>Light and Bold</dd></div>
+    <div><dt>Generated</dt><dd>Five weights</dd></div>
+    <div><dt>Outline</dt><dd>20 points, 24 handles</dd></div>
+    <div><dt>Stem, Light to Bold</dt><dd>8 to 50 units</dd></div>
+    <div><dt>Stem, Regular</dt><dd>29 units</dd></div>
+  </dl>
+</section>
+</body>
+</html>

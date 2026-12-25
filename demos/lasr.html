@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Pass: where the ferry ticket app falls short</title>
+<style id="scene">
+:root{
+  --water:#d9e7e9; --shoal:#f5faf9; --land:#f1cf83; --ink:#17323d; --soft:#38535d;
+  --gap:#b8124f; --line:#a6c3c9; --card:#fffdf6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--water);color:var(--ink);font:15px/1.35 var(--sans)}
+main{max-width:560px;margin:0 auto;padding:20px 0 24px;display:grid;gap:18px}
+header,.goals,.side{padding:0 16px}
+h2{font-size:16px;line-height:24px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2 b{flex:none;width:24px;height:24px;border:1.5px solid currentColor;border-radius:50%;
+  font-size:13px;line-height:21px;text-align:center}
+h1{font:400 25px/1.2 var(--serif);margin-top:8px;text-wrap:balance}
+.who{font-size:14px;color:var(--soft);margin-top:8px}
+
+.key{list-style:none;display:flex;gap:18px;margin-top:8px;font-size:14px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:8px}
+.key i{width:26px;height:0;border-top:2.5px dashed var(--ink)}
+.key li+li i{height:14px;border:2px solid var(--ink);background:var(--land)}
+
+svg{display:block;width:calc(100% + 24px);height:auto;margin:6px -12px 0}
+.disc{fill:var(--shoal)}
+.ring{fill:none;stroke:var(--line);stroke-width:.7}
+.ticks{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:.5 4.5}
+.need{fill:var(--gap)}
+.found{fill:var(--land);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.goal{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 3.2}
+.spoke{fill:none;stroke:var(--ink);stroke-width:.6;opacity:.3}
+.pull{fill:none;stroke:#fff;stroke-width:1.3}
+.v use{fill:var(--ink)}
+.big{font:700 22px var(--sans);fill:#fff;text-anchor:middle}
+.lab text{font-size:14px;font-weight:700;fill:var(--ink)}
+.lab tspan{font-size:13px;font-weight:500;fill:var(--soft)}
+.lab .m{font-weight:700;fill:var(--gap)}
+.r{text-anchor:end}.c{text-anchor:middle}
+.dot{fill:#fff;stroke:var(--ink);stroke-width:1.4;opacity:0;animation:slide 9s ease-in-out infinite}
+
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}
+.cards li{background:var(--card);border:1.5px solid var(--ink);border-radius:9px;padding:10px 9px;
+  min-height:164px;display:flex;flex-direction:column;box-shadow:0 2px 0 #17323d40;
+  animation:lift 9s ease-in-out infinite}
+.cards strong{font-size:27px;line-height:1;color:var(--gap)}
+.cards p{font-size:14px;line-height:1.25;margin:9px 0}
+.cards span{margin-top:auto;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.cards li:nth-child(1){rotate:-1.6deg}
+.cards li:nth-child(2){rotate:.8deg}
+.cards li:nth-child(3){rotate:2deg}
+.cards li:nth-child(2),.d2{animation-delay:-6s}
+.cards li:nth-child(3),.d3{animation-delay:-3s}
+
+.dig{background:var(--gap);color:#fff;padding:16px 18px 18px;border-radius:3px}
+.dig q{display:block;quotes:none;font:400 24px/1.2 var(--serif);margin:10px 0;text-wrap:balance}
+.dig p{font-size:15px}
+
+@keyframes slide{
+  0%,4%{opacity:0;transform:none}
+  8%{opacity:1;transform:none}
+  25%{opacity:1;transform:translate(var(--x),var(--y))}
+  31%,100%{opacity:0;transform:translate(var(--x),var(--y))}
+}
+@keyframes lift{
+  0%,33%,100%{translate:0 0;box-shadow:0 2px 0 #17323d40;border-color:var(--ink)}
+  6%,26%{translate:0 -7px;box-shadow:0 10px 14px #17323d38;border-color:var(--gap)}
+}
+
+@media (min-width:900px){
+  main{max-width:1400px;height:max(100vh,740px);padding:34px 52px 32px;gap:14px 30px;
+    grid-template:auto minmax(0,1fr)/minmax(0,1fr) 410px}
+  header,.goals,.side{padding:0}
+  header{grid-column:1/-1;display:grid;grid-template-columns:1fr auto}
+  h2{font-size:18px}
+  h1{font-size:36px;line-height:1.15;grid-column:1;max-width:860px}
+  .who{grid-column:2;grid-row:1;margin:0;font-size:15px;text-align:right}
+  .goals{position:relative;min-height:0}
+  .goals>div{position:absolute;left:0;top:10px}
+  .key{flex-direction:column;gap:5px;font-size:15px;margin-top:10px}
+  svg{width:100%;height:100%;margin:0}
+  .lab text{font-size:9.3px}
+  .lab tspan{font-size:8px}
+  .lab .up{transform:translateY(30px)}
+  .lab .se{transform:translate(-30px,-5px)}
+  .lab .sw{transform:translate(10px,-2px)}
+  .side{display:flex;flex-direction:column;justify-content:center}
+  .cards{gap:14px;margin:18px 0 30px}
+  .cards li{min-height:206px;padding:14px 12px 12px}
+  .cards strong{font-size:36px}
+  .cards p{font-size:16px;margin:12px 0}
+  .cards span{font-size:13.5px}
+  .dig{padding:20px 24px 24px}
+  .dig q{font-size:30px;margin:12px 0}
+  .dig p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .dot,.cards li{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h2><b>1</b>Mission</h2>
+    <h1>Islanders buy a ferry ticket on the quay in under a minute, even with no signal.</h1>
+    <p class="who">Skerry Pass ticket app. Five people, one afternoon.</p>
+  </header>
+
+  <section class="goals">
+    <div>
+      <h2><b>2</b>Top five goals</h2>
+      <ul class="key"><li><i></i>what we need</li><li><i></i>what we found</li></ul>
+    </div>
+    <svg viewBox="0 14 380 306" role="img" aria-label="Five goals on a compass-like chart. The system meets three goals, misses easy to change by 20 points and works offline by 60 points.">
+      <defs>
+        <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#fff"/></marker>
+        <circle id="p" r="2.8"/>
+      </defs>
+      <circle class="disc" cx="190" cy="180" r="124"/>
+      <g class="ring">
+        <circle cx="190" cy="180" r="30"/><circle cx="190" cy="180" r="60"/>
+        <circle cx="190" cy="180" r="90"/><circle cx="190" cy="180" r="120"/>
+        <path d="M190 180V60M190 180 304.1 142.9M190 180 260.5 277.1M190 180 119.5 277.1M190 180 75.9 142.9"/>
+      </g>
+      <circle class="ticks" cx="190" cy="180" r="124" pathLength="360"/>
+      <path class="need" d="M190 84 298.4 144.8 253.5 267.4 140.6 248 127.2 159.6z"/>
+      <path class="found" d="M190 84 229.9 167 253.5 267.4 154.7 228.5 127.2 159.6z"/>
+      <path class="spoke" d="M190 180V84M190 180 229.9 167M190 180 253.5 267.4M190 180 154.7 228.5M190 180 127.2 159.6"/>
+      <path class="goal" d="M190 84 298.4 144.8 253.5 267.4 140.6 248 127.2 159.6z"/>
+      <path class="pull" marker-end="url(#a)" d="M294 146.2 233 166"/>
+      <g class="v">
+        <use href="#p" x="190" y="84"/><use href="#p" x="229.9" y="167"/><use href="#p" x="253.5" y="267.4"/>
+        <use href="#p" x="154.7" y="228.5"/><use href="#p" x="127.2" y="159.6"/>
+      </g>
+      <text class="big" x="259" y="187">−60</text>
+      <circle class="dot" style="--x:-45.6px;--y:14.8px" cx="298.4" cy="144.8" r="4"/>
+      <circle class="dot d2" style="--x:-22.8px;--y:7.4px" cx="252.8" cy="159.6" r="4"/>
+      <circle class="dot d3" style="--x:14.1px;--y:-19.5px" cx="140.6" cy="248" r="4"/>
+      <g class="lab">
+        <text class="c" x="190" y="28">Quick to buy<tspan x="190" dy="1.25em">under 60 seconds</tspan></text>
+        <text class="r up" x="374" y="78">Works offline<tspan x="374" dy="1.25em">72 h no signal</tspan></text>
+        <text class="r se" x="374" y="298">Safe payments<tspan x="374" dy="1.25em">no card data kept</tspan></text>
+        <text class="sw" x="6" y="298">Easy to change<tspan x="6" dy="1.25em">new fare in 1 day</tspan><tspan class="m" dx="5">−20</tspan></text>
+        <text class="up" x="6" y="78">Cheap to run<tspan x="6" dy="1.25em">€400 a month</tspan></text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="side">
+    <h2><b>3</b>Risks that pull us off target</h2>
+    <ol class="cards">
+      <li><strong>−40</strong><p>Only the server can sign tickets</p><span>Works offline</span></li>
+      <li><strong>−20</strong><p>Seat counts need a live link</p><span>Works offline</span></li>
+      <li><strong>−20</strong><p>Fares are fixed in the code</p><span>Easy to change</span></li>
+    </ol>
+    <div class="dig">
+      <h2><b>4</b>Dig into the widest gap</h2>
+      <q>Could the phone sign its own tickets?</q>
+      <p>Works offline: we need 95, we found 35.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

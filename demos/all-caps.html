@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harrow Fell trailhead</title>
+<style id="core">
+.all-caps {
+  --all-caps-ink: #1f4a35;                          /* lettering colour */
+  --all-caps-size: clamp(2.5rem, 18vw, 6.6rem);     /* title size */
+  --all-caps-tracking: .1em;                        /* extra space after each letter */
+  --all-caps-weight: 500;                           /* stroke weight */
+  --all-caps-font: Futura, "Avenir Next", "Century Gothic", "Gill Sans", "Trebuchet MS", sans-serif;
+
+  margin: 0;
+  color: var(--all-caps-ink);
+  font: var(--all-caps-weight) var(--all-caps-size) / 1.04 var(--all-caps-font);
+  text-transform: uppercase;            /* type the copy normally, show it in capitals */
+  letter-spacing: var(--all-caps-tracking);
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;    /* figures as tall as the capitals */
+  font-feature-settings: "case";        /* lifts dashes and brackets, where the font can */
+  text-wrap: balance;
+}
+
+/* Captions and labels: the smaller the size, the wider the tracking */
+.all-caps--small {
+  --all-caps-size: clamp(.875rem, 1.7vw, 1.375rem);
+  --all-caps-tracking: .16em;
+  line-height: 1.35;
+}
+
+/* Two or three letters hold together without extra space */
+.all-caps--short {
+  --all-caps-size: 2.75rem;
+  --all-caps-tracking: 0em;
+}
+
+.all-caps + .all-caps { margin-top: .9em; }
+</style>
+<style id="scene">
+:root {
+  --green: #1f4a35; --cream: #f6ecd0; --rust: #b3401a;
+  --inset: 0px; --nail: 22px; --post: 22px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='300'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .22' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .12 0 0 0 0 .06 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='700' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #ece6cf; }
+main {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh; padding: 32px 16px 96px;
+}
+.view, .ground { position: absolute; left: 0; bottom: 0; width: 100%; z-index: -2; }
+.view { height: 100%; }
+.ground { height: 74px; z-index: 0; }
+
+.stand { position: relative; max-width: 1120px; margin: auto; }
+.stand::before, .stand::after {
+  content: ""; position: absolute; z-index: -1; top: -16px; bottom: -400px;
+  left: calc(var(--inset) + var(--nail) - var(--post) / 2); width: var(--post);
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(90deg, #8a6a48 60%, #6d5137 60%);
+}
+.stand::after { left: auto; right: calc(var(--inset) + var(--nail) - var(--post) / 2); }
+
+.board, .plank {
+  --bolt: radial-gradient(circle, #16281e 0 3px, #a9ab93 3.6px 5.4px, #0000 6px);
+  position: relative; z-index: 1;
+}
+.board {
+  --x: calc(var(--inset) + var(--nail) - 7px);
+  display: grid; align-items: center; gap: 40px;
+  padding: 46px 26px 44px; border-radius: 16px;
+  background:
+    var(--bolt) left var(--x) top 18px / 14px 14px no-repeat,
+    var(--bolt) right var(--x) top 18px / 14px 14px no-repeat,
+    var(--bolt) left var(--x) bottom 18px / 14px 14px no-repeat,
+    var(--bolt) right var(--x) bottom 18px / 14px 14px no-repeat,
+    var(--grain), var(--green);
+  box-shadow: 0 5px 0 #12301f, 0 20px 28px #1a33204d;
+}
+.board::after {
+  content: ""; position: absolute; inset: 9px; pointer-events: none;
+  border: 2.5px solid var(--cream); border-radius: 9px;
+}
+.board .all-caps { --all-caps-ink: var(--cream); }
+.board h1 { filter: url(#brush); }
+.note {
+  margin: 10px 0 0; color: #dfe3c9;
+  font: 500 1rem/1.5 "Avenir Next", "Gill Sans", "Segoe UI", sans-serif;
+}
+.way { display: none; text-align: center; }
+.way svg { display: block; width: 100%; margin-bottom: 14px; filter: url(#brush); }
+
+.plank {
+  display: grid; gap: 6px; margin: 16px var(--inset) 0;
+  padding: 15px 16px 15px 46px; border-radius: 7px;
+  background:
+    var(--bolt) left calc(var(--nail) - 7px) center / 14px 14px no-repeat,
+    var(--grain), var(--cream);
+  box-shadow: 0 4px 0 #c5b78f, 0 12px 18px #1a332040;
+}
+.plank + .plank { margin-top: 13px; }
+.plank .all-caps { --all-caps-size: clamp(1.0625rem, 2.4vw, 1.9rem); }
+.plank .cramped { --all-caps-tracking: 0em; }
+.plank output { color: var(--green); font: 500 1rem/1.3 "Avenir Next", "Gill Sans", "Segoe UI", sans-serif; white-space: nowrap; }
+.plank .plus { color: var(--rust); }
+
+/* one tick per gap, exactly as wide as the added space */
+.gaps { padding-bottom: .55em; }
+.gaps i { position: relative; font-style: normal; }
+.gaps i:not(:last-child)::after {
+  content: ""; position: absolute; right: 0; top: 100%;
+  width: var(--all-caps-tracking); height: .42em; background: var(--rust);
+}
+
+@media (min-width: 1000px) {
+  :root { --inset: 146px; --nail: 34px; --post: 34px; }
+  main { padding-top: 46px; }
+  .board { grid-template-columns: 1fr 190px; padding: 56px 64px 50px; }
+  .board::after { inset: 12px; border-width: 3px; }
+  .note { font-size: 1.125rem; }
+  .way { display: block; }
+  .plank { grid-template-columns: 1fr auto; align-items: center; padding: 17px 76px 17px 78px;
+    background:
+      var(--bolt) left calc(var(--nail) - 7px) center / 14px 14px no-repeat,
+      var(--bolt) right calc(var(--nail) - 7px) center / 14px 14px no-repeat,
+      var(--grain), var(--cream); }
+  .plank output { font-size: 1.125rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <svg class="view" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+      <path id="pine" d="M0-150 25-98H12L38-54H18L50 0H7V22H-7V0H-50L-18-54H-38L-12-98H-25Z"/>
+    </defs>
+    <path fill="#d3d7bd" d="M0 330 70 250 150 340 330 190 520 340 700 230 900 360 1120 220 1200 290 1280 210V800H0Z"/>
+    <path fill="#b7c3a3" d="M0 470 90 410 210 500 420 400 640 520 860 420 1070 510 1200 400 1280 450V800H0Z"/>
+    <path fill="#93a988" d="M0 610Q160 540 330 620T700 630 1010 610 1280 560V800H0Z"/>
+    <g fill="#6d8c6d"><use href="#pine" x="172" y="660"/><use href="#pine" x="1104" y="650"/><use href="#pine" x="1236" y="630"/></g>
+    <path fill="#6d8c6d" d="M0 690Q200 630 420 690T860 700 1280 660V800H0Z"/>
+    <g fill="#41684e"><use href="#pine" transform="translate(52 726) scale(1.35)"/><use href="#pine" x="138" y="742"/><use href="#pine" transform="translate(1196 734) scale(1.3)"/></g>
+  </svg>
+
+  <div class="stand">
+    <section class="board">
+      <div>
+        <!-- use:start -->
+        <h1 class="all-caps">Steep path ahead</h1>
+        <p class="all-caps all-caps--small">Loose stone above the gate</p>
+        <!-- use:end -->
+        <p class="note">Allow two hours to the ridge. Turn back if cloud covers the cairn.</p>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 200 168" aria-hidden="true">
+          <path fill="#f6ecd0" d="M5 158 91 13Q100 0 109 13L195 158Q198 166 189 166H11Q2 166 5 158Z"/>
+          <path fill="none" stroke="#1f4a35" stroke-width="9" stroke-linejoin="round" d="M66 168 138 136 70 108 122 82 86 60 101 34"/>
+        </svg>
+        <span class="all-caps all-caps--short">nw</span>
+      </div>
+    </section>
+
+    <div class="plank">
+      <p class="all-caps all-caps--small cramped">Keep to marked trail</p>
+      <output>0 em</output>
+    </div>
+    <div class="plank">
+      <p class="all-caps all-caps--small gaps" aria-hidden="true"><i>K</i><i>e</i><i>e</i><i>p</i><i> </i><i>t</i><i>o</i><i> </i><i>m</i><i>a</i><i>r</i><i>k</i><i>e</i><i>d</i><i> </i><i>t</i><i>r</i><i>a</i><i>i</i><i>l</i></p>
+      <output class="plus">+0.16 em</output>
+    </div>
+  </div>
+
+  <svg class="ground" viewBox="0 0 1280 74" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2f5740" d="M0 22Q170-6 380 20T800 22 1280 10V74H0Z"/>
+    <path fill="#264a36" d="M0 52Q260 26 560 48T1280 38V74H0Z"/>
+  </svg>
+</main>
+</body>
+</html>

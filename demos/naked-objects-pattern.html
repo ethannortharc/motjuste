@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan desk of the Tarnbrook Instrument Library</title>
+<style id="scene">
+:root{--dark:#32122d;--pale:#e3ebcf;--gold:#f4a81c;--lilac:#cdaac8;--red:#ad1230;
+--x:56px;--px:72px;--end:52px;--lab:138px;--fs:21px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--dark)}
+body{font:500 var(--fs)/1.3 "Avenir Next","Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;color:var(--dark)}
+main{min-height:100vh;min-height:100dvh;padding:30px 0 26px;display:grid;
+grid-template-rows:auto 1.5fr repeat(4,1fr) 1.15fr .85fr 1.1fr;
+background:linear-gradient(90deg,var(--dark) 50%,var(--pale) 50%)}
+.r{display:grid;grid-template-columns:fit-content(calc(50% - 26px)) 1fr 50%;align-items:center;min-width:0}
+code{font:500 var(--fs)/1.45 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+color:var(--lilac);padding:0 12px 0 calc(var(--x) + 2ch)}
+code b{color:#fff;font-weight:600}
+code span{display:block}
+code span+span{padding-left:2ch}
+.deep code{padding-left:calc(var(--x) + 4ch)}
+
+/* the thread from a line of the class to its part of the screen */
+.r>i{position:relative;z-index:1;height:2px;background:var(--gold);margin-right:calc(var(--end)*-1)}
+.r>i::before,.r>i::after{content:"";position:absolute;border-radius:50%;background:var(--gold)}
+.r>i::before{width:10px;height:10px;right:-5px;top:-4px}
+.r>i::after{width:14px;height:14px;top:-6px;left:0;opacity:0;box-shadow:0 0 0 5px #f4a81c55}
+
+.r p{padding:0 var(--x) 0 var(--px);display:flex;align-items:center;min-width:0}
+.r p>em{font-style:normal;flex:none;width:var(--lab)}
+.f,.k,.a{display:inline-flex;align-items:center;justify-content:space-between;height:50px;border-radius:3px}
+.f{background:#fff;border-bottom:2px solid var(--dark);padding:0 16px;width:100%;max-width:350px}
+.k{width:34px;height:34px;background:var(--dark);justify-content:center}
+svg{fill:none;stroke:currentColor;stroke-width:2;width:22px;height:22px;flex:none}
+.k svg{color:#fff;stroke-width:3}
+.g{display:flex;gap:14px}
+.g .f{width:92px;border-color:var(--red);color:var(--red)}
+.a{background:var(--dark);color:#fff;padding:0 26px;font-weight:600}
+.in{--end:calc(52px + var(--lab))}
+.in p{padding-left:calc(var(--px) + var(--lab))}
+.no{color:var(--red);font-weight:600}
+
+.cap{align-items:start;font-size:17px;font-weight:600}
+.cap span{padding-left:var(--x);color:var(--lilac)}
+.cap p{grid-column:3}
+.top code{font-size:52px;line-height:1.1;padding-left:var(--x);white-space:nowrap}
+.top strong{font-size:68px;line-height:1;font-weight:700;letter-spacing:-.02em}
+
+.new code,.new code b{color:var(--gold)}
+.new code span{display:inline-block}
+.new .a{background:var(--gold);color:var(--dark);padding:0 34px;height:56px}
+
+@media (max-width:1000px){:root{--fs:17px;--x:28px;--lab:104px}
+.top code{font-size:34px}.top strong{font-size:48px}}
+@media (max-width:760px){
+:root{--fs:15px;--x:14px;--px:30px;--end:17px;--lab:0px}
+main{padding:20px 0 14px}
+.r{grid-template-columns:fit-content(calc(50% - 10px)) 1fr 50%}
+code{font-size:12.5px;padding-right:6px;padding-left:calc(var(--x) + 1ch)}
+.deep code{padding-left:calc(var(--x) + 2ch)}
+code span+span{padding-left:1ch}
+.top code{font-size:20px}.top strong{font-size:36px}
+.in{--end:17px}
+.r p{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding-right:12px}
+.r p>em{width:auto;font-size:13px}
+.f,.a{height:36px;padding:0 10px}
+.g{gap:8px}.g .f{width:46px}
+.a{padding:0 13px}
+.new .a{height:42px;padding:0 24px}
+.k{width:28px;height:28px}
+svg{width:17px;height:17px}
+.cap{font-size:14px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.r>i::after{animation:run 10s linear infinite;animation-delay:calc(var(--n)*.8s)}
+.c{animation:lit 10s ease-out infinite;animation-delay:calc(var(--n)*.8s)}
+.new>i::after{animation:none}
+.new code span{animation:type 10s infinite -3s}
+.new>i{animation:draw 10s linear infinite -3s}
+.new .a{animation:pop 10s ease-out infinite -3s}
+}
+.r:nth-child(2){--n:0}.r:nth-child(3){--n:1}.r:nth-child(4){--n:2}.r:nth-child(5){--n:3}
+.r:nth-child(6){--n:4}.r:nth-child(7){--n:5}.r:nth-child(8){--n:6}
+@keyframes run{0%{left:0;opacity:0}1%{opacity:1}9%{left:calc(100% - 7px);opacity:1}
+11%,100%{left:calc(100% - 7px);opacity:0}}
+@keyframes lit{0%,8%{box-shadow:0 0 0 0 #f4a81c00}11%{box-shadow:0 0 0 5px #f4a81c}
+24%,100%{box-shadow:0 0 0 5px #f4a81c00}}
+@keyframes type{0%{opacity:0;clip-path:inset(0 100% 0 0)}
+2%{opacity:1;clip-path:inset(0 100% 0 0);animation-timing-function:steps(16)}
+14%,94%{opacity:1;clip-path:inset(0 0 0 0)}97%{opacity:0;clip-path:inset(0 0 0 0)}
+100%{opacity:0;clip-path:inset(0 100% 0 0)}}
+@keyframes draw{0%{opacity:0;clip-path:inset(-9px 100% -9px 0)}14%{opacity:1;clip-path:inset(-9px 100% -9px 0)}
+20%,94%{opacity:1;clip-path:inset(-9px -9px -9px 0)}97%{opacity:0;clip-path:inset(-9px -9px -9px 0)}
+100%{opacity:0;clip-path:inset(-9px 100% -9px 0)}}
+@keyframes pop{0%,19%{opacity:0;transform:translateX(-12px)}23%,94%{opacity:1;transform:none}
+97%{opacity:0;transform:none}100%{opacity:0;transform:translateX(-12px)}}
+</style>
+</head>
+<body>
+<main role="img" aria-label="Each line of a hand-written Loan class is joined by a thread to the part of the Loan screen generated from it: fields become inputs, methods become buttons, a rule becomes an error message.">
+<div class="r cap"><span>Written by hand</span><p>Generated from it</p></div>
+<div class="r top"><code>class <b>Loan</b>:</code><i></i><p><strong>Loan</strong></p></div>
+<div class="r"><code><b>instrument</b>: str</code><i></i><p><em>Instrument</em><span class="f c">Cello No. 14</span></p></div>
+<div class="r"><code><b>borrower</b>: str</code><i></i><p><em>Borrower</em><span class="f c">Ilse Marrowby</span></p></div>
+<div class="r"><code><b>due_back</b>: date</code><i></i><p><em>Due back</em><span class="f c">14 Mar 2031<svg viewBox="0 0 22 22"><path d="M2 5h18v15H2zM2 10h18M7 2v5M15 2v5"/></svg></span></p></div>
+<div class="r"><code><b>insured</b>: bool</code><i></i><p><em>Insured</em><span class="k c"><svg viewBox="0 0 22 22"><path d="M4 11l5 5 9-10"/></svg></span></p></div>
+<div class="r"><code>def <b>renew</b>(self, <b>weeks</b>: int):</code><i></i><p><em>Weeks</em><span class="g"><span class="f">9</span><span class="a c">Renew</span></span></p></div>
+<div class="r deep in"><code><span>if weeks &gt; 8:</span><span>raise ValueError(<wbr><b>"At most 8 weeks"</b>)</span></code><i></i><p><span class="no">At most 8 weeks</span></p></div>
+<div class="r new in"><code><span>def <b>recall</b>(self):</span></code><i></i><p><span class="a">Recall</span></p></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One press, any shape: dies first, orders later</title>
+<style id="scene">
+:root{
+  --paper:#24439a;--ink:#13204b;--cream:#f8f2e3;--brass:#cf9634;--disc:#f4c95f;
+  --pasta:#ffe07a;--red:#dd3a25;--w:min(41.5vw,74vh);
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;display:grid;place-content:center;justify-items:center;align-items:start;
+  grid-template-columns:var(--w) 10vw var(--w);
+  background:var(--paper);color:var(--cream);
+  font-family:"Gill Sans","Gill Sans MT","Avenir Next",Candara,"Trebuchet MS",sans-serif;
+}
+svg{display:block;overflow:visible}
+.builder,.factory{width:var(--w)}
+.builder{margin-top:calc(var(--w)*.125)}
+.builder .title{transform:translateY(-60px)}
+.go{
+  margin-top:calc(var(--w)*.565);display:flex;flex-direction:column;align-items:center;gap:8px;
+  font:700 clamp(15px,1.6vw,20px)/1.2 var(--mono);color:var(--pasta);
+}
+.go svg{width:6.4vw;fill:var(--pasta)}
+
+.h{font-size:32px;font-weight:700;fill:var(--cream)}
+.s{font-size:21px;fill:#d5def6}
+.m{font:700 20px var(--mono)}
+.rack rect{fill:var(--brass)}
+.rack circle{fill:var(--ink)}
+.rack text{fill:var(--ink);text-anchor:middle}
+.disc{fill:var(--d,#f4c95f)}
+.hole{fill:var(--ink)}
+.dim{--d:#dcab4c}
+.enamel{fill:var(--cream)}
+.pipe{fill:none;stroke:#d8d0ba;stroke-width:12;stroke-linejoin:round}
+.hot{fill:none;stroke:var(--red);stroke-width:12;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--pasta);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 16}
+.ring{fill:none;stroke:var(--red);stroke-width:8}
+.made{fill:var(--pasta)}
+.order{fill:var(--ink);text-anchor:middle}
+.p2,.p3{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+  .p1,.p2,.p3{animation:12s linear infinite}
+  .lit{animation-name:lit}
+  .order{animation-name:say}
+  .made{animation-name:drop;animation-timing-function:ease-in-out}
+  .p1{animation-delay:-2s}
+  .p2{animation-delay:-10s}
+  .p3{animation-delay:-6s}
+  .flow{animation:flow 1.2s linear infinite}
+  .fit{animation:fit 12s ease-in-out infinite}
+}
+@keyframes lit{0%{opacity:0}2%,32%{opacity:1}34.5%,100%{opacity:0}}
+@keyframes say{0%{opacity:0}1.3%,32.2%{opacity:1}33.3%,100%{opacity:0}}
+@keyframes drop{
+  0%,2%{opacity:1;transform:translateY(-160px)}
+  9%,31.5%{opacity:1;transform:none}
+  33.5%{opacity:0;transform:none}
+  99.9%{opacity:0;transform:translateY(-160px)}
+  100%{opacity:1;transform:translateY(-160px)}
+}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes fit{
+  0%,42%{opacity:1;transform:none}
+  52%,90%{opacity:1;transform:translateY(122px)}
+  94%{opacity:0;transform:translateY(122px)}
+  94.1%{opacity:0;transform:none}
+  100%{opacity:1;transform:none}
+}
+
+@media (max-width:800px),(orientation:portrait){
+  :root{--w:min(88vw,max(44vh,290px))}
+  body{grid-template-columns:var(--w)}
+  .builder{margin-top:0}
+  .builder .title{transform:none}
+  .go{margin:4px 0 6px;flex-direction:row;gap:10px;font-size:16px}
+  .go svg{width:40px;transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<svg class="builder" viewBox="0 0 480 340" role="img" aria-label="Builder: shape dies are fitted into an open rack, each under its own name. The bow die is being added.">
+  <defs>
+    <path id="star" d="M0-40 10.6-14.6 38-12.4 17.1 5.6 23.5 32.4 0 18-23.5 32.4-17.1 5.6-38-12.4-10.6-14.6z"/>
+    <path id="ring" fill-rule="evenodd" d="M-34 0a34 34 0 1 0 68 0a34 34 0 1 0-68 0zM-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0z"/>
+    <path id="bow" d="M-40-26-8-8Q0-12 8-8L40-26l-6 9 6 9-6 8 6 8-6 9 6 9L8 8Q0 12-8 8L-40 26l6-9-6-9 6-8-6-8 6-9z"/>
+    <g id="d-star"><circle class="disc" r="46"/><use class="hole" href="#star" transform="scale(.78)"/></g>
+    <g id="d-ring"><circle class="disc" r="46"/><use class="hole" href="#ring" transform="scale(.82)"/></g>
+    <g id="d-bow"><circle class="disc" r="46"/><use class="hole" href="#bow" transform="scale(.8)"/></g>
+    <g id="rack" class="rack">
+      <rect width="440" height="160" rx="12"/>
+      <circle cx="80" cy="62" r="50"/><circle cx="220" cy="62" r="50"/><circle cx="360" cy="62" r="50"/>
+      <text class="m" x="80" y="142">"star"</text>
+      <text class="m" x="220" y="142">"ring"</text>
+      <text class="m" x="360" y="142">"bow"</text>
+    </g>
+  </defs>
+
+  <g class="title">
+    <text class="h" x="20" y="28">Builder</text>
+    <text class="s" x="20" y="55">Fit the dies, once</text>
+  </g>
+
+  <use href="#rack" x="20" y="170"/>
+  <use href="#d-star" x="100" y="232"/>
+  <use href="#d-ring" x="240" y="232"/>
+
+  <text class="m" x="316" y="117" text-anchor="end" fill="#ffe07a">add("bow", Bow::new)</text>
+  <g class="fit"><use href="#d-bow" x="380" y="110"/></g>
+</svg>
+
+<div class="go">
+  <span>build()</span>
+  <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M0 13H48V0L80 20 48 40V27H0z"/></svg>
+</div>
+
+<svg class="factory" viewBox="0 0 480 570" role="img" aria-label="Factory: the same rack is now locked into the press. An order names a shape, the matching die lights up and that shape comes out.">
+  <text class="h" x="20" y="28">Factory</text>
+  <text class="s" x="20" y="55">Order by name, any time</text>
+
+  <!-- what comes out -->
+  <g class="made p1"><use href="#bow" transform="translate(380 509)scale(1.18)"/></g>
+  <g class="made p2"><use href="#star" transform="translate(100 501)scale(1.18)"/></g>
+  <g class="made p3"><use href="#ring" transform="translate(240 500)scale(1.18)"/></g>
+  <rect x="20" y="541" width="440" height="10" rx="5" fill="#f8f2e3"/>
+
+  <!-- the order -->
+  <path d="M140 72H340V134H140z" fill="#fff"/>
+  <path d="M140 72H150V134H140z" fill="#dd3a25"/>
+  <text class="m order p1" x="245" y="107">create("bow")</text>
+  <text class="m order p2" x="245" y="107">create("star")</text>
+  <text class="m order p3" x="245" y="107">create("ring")</text>
+
+  <!-- the press -->
+  <path class="enamel" d="M118 130H362L386 170H460Q480 170 480 190V392Q480 410 462 410H18Q0 410 0 392V190Q0 170 20 170H94z"/>
+  <rect x="130" y="127" width="220" height="10" rx="5" fill="#13204b"/>
+  <path fill="#cf9634" d="M62 410h76l-8 12H70zM202 410h76l-8 12h-60zM342 410h76l-8 12h-60z"/>
+  <path class="pipe" d="M240 137V240M100 240V192H380V240"/>
+  <use href="#rack" x="20" y="230"/>
+  <g fill="#13204b">
+    <circle cx="33" cy="243" r="5"/><circle cx="447" cy="243" r="5"/>
+    <circle cx="33" cy="377" r="5"/><circle cx="447" cy="377" r="5"/>
+  </g>
+  <g class="dim">
+    <use href="#d-star" x="100" y="292"/>
+    <use href="#d-ring" x="240" y="292"/>
+    <use href="#d-bow" x="380" y="292"/>
+  </g>
+
+  <!-- the die that was asked for -->
+  <g class="lit p1">
+    <path class="hot" d="M240 137V192H380V244"/><path class="flow" d="M240 145V192H380V240"/>
+    <use href="#d-bow" x="380" y="292"/><circle class="ring" cx="380" cy="292" r="50"/>
+  </g>
+  <g class="lit p2">
+    <path class="hot" d="M240 137V192H100V244"/><path class="flow" d="M240 145V192H100V240"/>
+    <use href="#d-star" x="100" y="292"/><circle class="ring" cx="100" cy="292" r="50"/>
+  </g>
+  <g class="lit p3">
+    <path class="hot" d="M240 137V244"/><path class="flow" d="M240 145V240"/>
+    <use href="#d-ring" x="240" y="292"/><circle class="ring" cx="240" cy="292" r="50"/>
+  </g>
+</svg>
+
+</body>
+</html>

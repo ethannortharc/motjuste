@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wake-up round, night train 7</title>
+<style id="scene">
+:root{--ink:#14302f;--night:#123a3d;--mist:#dde5df;--gold:#ffcf4a;--brick:#a23a28;--cream:#fcf6e6;--pale:#b3cdc8;
+--w:380px;--h:300px;--tx:100%;--ty:0%;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--night)}
+ul{list-style:none}
+main{display:grid;grid-template-columns:24% 1fr 24%;min-height:100vh}
+h2{font-size:24px;line-height:28px;font-weight:600}
+.server,.client,.net{display:flex;flex-direction:column;padding:32px 28px}
+mark{background:var(--gold);color:var(--ink);font-weight:700;border-radius:3px;white-space:nowrap}
+
+.server{background:var(--mist);justify-content:space-between}
+.objects{display:grid;gap:26px}
+.objects ul{border-top:2px solid var(--ink);padding-top:10px;font:16px/25px var(--mono);color:#49605c}
+.objects li:first-child{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.objects mark{display:inline-block;font:700 25px/34px "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;padding:0 9px;margin-bottom:6px}
+.key{font-size:16px;line-height:23px}
+.key mark{padding:0 5px}
+
+.net{padding:32px 0 30px;color:var(--pale);justify-content:space-between}
+.net>h2,.net h3{padding:0 28px}
+.net h3{font-weight:700;margin-bottom:12px}
+.net h3 span{font-weight:500}
+.four h3{font-size:26px;line-height:30px}
+.four h3 span{font-size:17px;margin-left:8px}
+.four li{position:relative;height:27px;margin-bottom:8px;border:1.5px solid #6f9994;border-right:0;border-radius:14px 0 0 14px;text-align:center;font:14px/24px var(--mono)}
+.four li::after,.loop::after{content:"";position:absolute;right:0;bottom:-6px;width:10px;height:11px;background:#6f9994;clip-path:polygon(0 0,100% 50%,0 100%)}
+.one h3{font-size:54px;line-height:56px;color:var(--gold);letter-spacing:-.02em}
+.one h3 span{font-size:22px;letter-spacing:0;margin-left:10px}
+.loop{position:relative;height:205px;margin-bottom:150px}
+.loop::before{content:"";position:absolute;inset:0;border:4px solid var(--gold);border-right:0;border-radius:34px 0 0 34px}
+.loop::after{width:20px;height:24px;bottom:-10px;background:var(--gold)}
+.ask{position:absolute;left:40px;top:15px;font:17px/24px var(--mono);color:var(--gold)}
+.run{position:absolute;top:calc(100% - var(--h)/2);left:24px;width:calc(100% - var(--w) - 52px);height:0;transform:translate(calc(var(--tx)/2),calc(var(--ty)/2));animation:cross 12s ease-in-out -5.2s infinite}
+.card{position:relative;width:var(--w);height:var(--h);background:var(--gold);color:var(--ink);border-radius:8px;padding:0 28px}
+.card::before,.card::after{content:"";position:absolute;top:44px;left:-11px;width:22px;height:22px;border-radius:50%;background:var(--night)}
+.card::after{left:auto;right:-11px}
+.card p{display:flex;justify-content:space-between;align-items:center;height:55px;border-bottom:2px dashed #14302f88;font:700 20px var(--mono)}
+.card p span{font-size:16px;font-weight:400}
+.card dl{display:grid;grid-template-columns:auto 1fr;align-items:center;height:calc(100% - 65px);padding-top:6px}
+.card dt{font:16px var(--mono)}
+.card dd{text-align:right;font-size:35px;line-height:1.1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+
+.client{background:var(--brick);color:var(--cream)}
+.tablet{margin:auto 0;background:var(--cream);color:var(--ink);border:13px solid #2a1512;border-radius:26px;padding:30px 18px}
+.tablet mark{animation:land 12s ease-in-out -5.2s infinite}
+.time mark{display:inline-block;font-size:58px;line-height:72px;letter-spacing:-.03em;padding:0 9px}
+.tablet li{margin-top:24px;font-size:17px;line-height:24px}
+.tablet li mark{display:table;font-size:26px;line-height:36px;padding:0 9px;margin-top:3px}
+
+@keyframes cross{
+0%{opacity:0;transform:translate(0,0)}
+6%{opacity:1;transform:translate(0,0)}
+80%,94%{opacity:1;transform:translate(var(--tx),var(--ty))}
+100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+@keyframes land{0%,76%,100%{background-color:#ffeab0}82%,94%{background-color:#ffcf4a}}
+
+@media (max-width:1079px){
+:root{--w:100%;--h:204px;--tx:0%;--ty:100%}
+main{grid-template-columns:100%;grid-template-rows:auto 1fr auto}
+h2{font-size:17px;line-height:22px}
+.server,.client,.net{padding:14px max(16px,calc(50% - 260px))}
+.objects{grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+.objects ul{padding-top:4px;font-size:13px;line-height:19px}
+.objects li:first-child{font-size:13px;margin-bottom:3px}
+.objects mark{font-size:15px;line-height:22px;padding:0 6px;margin-bottom:3px}
+.key{font-size:13px;line-height:18px}
+.net{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto 1fr;gap:8px 16px}
+.net>h2{grid-column:1/-1;padding:0}
+.net section{display:flex;flex-direction:column}
+.net h3{padding:0;height:54px;margin-bottom:10px}
+.net h3 span{display:block;margin:0}
+.four h3{font-size:20px;line-height:22px}
+.four h3 span{font-size:13px;line-height:16px}
+.one h3{font-size:32px;line-height:34px}
+.one h3 span{font-size:16px;line-height:20px}
+.four ul{flex:1;display:flex;gap:8px}
+.four li{flex:1;height:auto;margin:0;border:1.5px solid #6f9994;border-bottom:0;border-radius:10px 10px 0 0}
+.four li span,.ask{display:none}
+.four li::after{right:-6px;bottom:0;transform:rotate(90deg)}
+.loop{flex:1;height:auto;min-height:300px;margin:0}
+.loop::before{inset:0 36px;border:4px solid var(--gold);border-bottom:0;border-radius:30px 30px 0 0}
+.loop::after{right:28px;bottom:-2px;transform:rotate(90deg)}
+.run{top:14px;left:0;width:100%;height:calc(100% - var(--h) - 38px)}
+.card{padding:0 18px}
+.card::before,.card::after{top:29px;width:18px;height:18px;left:-9px}
+.card::after{left:auto;right:-9px}
+.card p{height:39px;font-size:15px}
+.card p span{font-size:13px}
+.card dl{height:calc(100% - 46px);padding-top:4px}
+.card dt{font-size:13px}
+.card dd{font-size:23px}
+.tablet{margin:8px 0 2px;border-width:8px;border-radius:16px;padding:9px 14px;display:flex;align-items:center;justify-content:space-around;gap:14px}
+.time mark{font-size:40px;line-height:54px;padding:0 7px}
+.tablet li{margin:0;font-size:14px;line-height:25px}
+.tablet li mark{display:inline;font-size:16px;line-height:22px;padding:0 5px;margin:0 0 0 4px}
+}
+@media (prefers-reduced-motion:reduce){.run,.tablet mark{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="server">
+<h2>Server</h2>
+<div class="objects">
+<ul><li>Passenger</li><li><mark>Ida Morn</mark></li><li>passportNo</li><li>rebook()</li></ul>
+<ul><li>Berth</li><li><mark>7 / 21</mark></li><li>heating</li><li>assign()</li></ul>
+<ul><li>Order</li><li><mark>06:40</mark></li><li><mark>Rye toast</mark></li><li>price</li><li>charge()</li></ul>
+</div>
+<p class="key"><mark>Yellow</mark> travels, the rest stays.</p>
+</section>
+
+<section class="net">
+<h2>Network</h2>
+<section class="four">
+<h3>4 trips <span>one value each</span></h3>
+<ul><li><span>GET /name</span></li><li><span>GET /berth</span></li><li><span>GET /wake-time</span></li><li><span>GET /breakfast</span></li></ul>
+</section>
+<section class="one">
+<h3>1 trip <span>all four values</span></h3>
+<div class="loop">
+<span class="ask">GET /wake-cards/7/21</span>
+<div class="run"><div class="card">
+<p>WakeCard <span>data only</span></p>
+<dl><dt>name</dt><dd>Ida Morn</dd><dt>berth</dt><dd>7 / 21</dd><dt>wakeAt</dt><dd>06:40</dd><dt>breakfast</dt><dd>Rye toast</dd></dl>
+</div></div>
+</div>
+</section>
+</section>
+
+<section class="client">
+<h2>Attendant’s tablet</h2>
+<div class="tablet">
+<div class="time"><mark>06:40</mark></div>
+<ul><li>Wake <mark>Ida Morn</mark></li><li>Berth <mark>7 / 21</mark></li><li>Serve <mark>Rye toast</mark></li></ul>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five things in a night-train cabin</title>
+<style id="scene">
+:root{
+  --dawn:#f2c6b4; --night:#16283f;
+  --t:92px; --b:84px; --side:252px;
+  --sans:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;
+  --say:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--night)}
+main{position:relative;height:100vh;min-height:660px;overflow:hidden;font-family:var(--sans);color:var(--night)}
+.sky{position:absolute;left:0;right:0;top:0;background:var(--dawn);
+  height:calc(var(--t) + (100% - var(--t) - var(--b))/2)}
+h1{position:absolute;left:40px;top:30px;font-size:25px;font-weight:600;line-height:1.1}
+.plot{position:absolute;top:var(--t);bottom:var(--b);left:var(--side);right:var(--side)}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+path{fill:none;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* one colour pair per kind: on dawn, on night */
+.de{--hi:#a8121f;--lo:#ff9d8c}
+.mu{--hi:#7a5200;--lo:#ffc93c}
+.pe{--hi:#16283f;--lo:#f2c6b4}
+.re{--hi:#4e2e86;--lo:#bda8f4}
+.in{--hi:#5a4653;--lo:#cbc4ce}
+path{stroke:var(--hi)}
+path.n{stroke:var(--lo)}
+path.big{stroke-width:9}
+path.re{stroke-dasharray:9 12}
+path.in{stroke:#93868f;stroke-width:4}
+
+.name{position:absolute;color:var(--hi);line-height:1.08;white-space:nowrap;font-size:17px}
+.name b{display:block;font-size:26px;font-weight:700}
+.name.n{color:var(--lo)}
+.name.de b,.name.mu b{font-size:36px}
+.name.de{right:30%;top:12.5%;text-align:right}
+.name.pe{right:0;top:38.5%;text-align:right}
+.name.in{left:0;top:52.4%}
+.name.mu{left:22%;top:80.5%}
+.name.re{right:10%;top:78%;text-align:right}
+
+.pole{position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:1;letter-spacing:.03em}
+.up{top:0}
+.down{bottom:0;color:var(--dawn)}
+
+.q{position:absolute;top:var(--y);transform:translateY(-50%);white-space:nowrap;
+  font:italic 18px/1.2 var(--say);color:var(--hi)}
+.q.n{color:var(--lo)}
+.l{right:calc(100% + 22px)}
+.r{left:calc(100% + 22px)}
+.q.in{transform:none}
+.q.in.l{top:calc(50% + 10px)}
+.q.in.r{top:auto;bottom:calc(50% + 10px)}
+
+.track{position:absolute;left:0;right:0;top:calc(100% + 38px);height:3px;background:#5c6a80}
+.end{position:absolute;top:calc(100% + 39px);transform:translateY(-50%);color:#fff;font-size:21px;font-weight:600;line-height:1;white-space:nowrap}
+
+/* x runs evenly; y uses each curve's own bezier as its easing, so dots stay on their lines */
+.run{position:absolute;inset:0;transform:translateX(100%);animation:run 7s linear infinite alternate}
+.d{position:absolute;left:0;top:0;height:100%;width:0;transform:translateY(var(--z));animation:rise 7s var(--e,linear) infinite alternate}
+.d::after,.knob::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;
+  background:var(--hi);border:4px solid var(--lo)}
+.d.de{--a:41%;--z:3%;--e:cubic-bezier(.6,.06,.86,.4)}
+.d.mu{--a:97%;--z:59%;--e:cubic-bezier(.14,.6,.4,.94)}
+.d.pe{--a:78%;--z:22%}
+.d.re{--a:22%;--z:80%}
+.d.in{--a:50%;--z:50%}
+.d.de::after{border-color:var(--dawn)}
+.d.mu::after{background:var(--lo);border-color:var(--night)}
+.knob::after{background:#fff;border-color:var(--night);top:-12px}
+@keyframes run{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(100%)}}
+@keyframes rise{0%,12%{transform:translateY(var(--a))}88%,100%{transform:translateY(var(--z))}}
+
+@media (max-width:1079px){
+  :root{--t:80px;--b:316px;--side:20px}
+  main{min-height:760px}
+  h1{left:20px;top:24px;font-size:21px}
+  path{stroke-width:4}
+  path.big{stroke-width:7}
+  path.re{stroke-dasharray:6 9}
+  path.in{stroke-width:3}
+  .name{font-size:13px}
+  .name b{font-size:16px}
+  .name.de b,.name.mu b{font-size:21px}
+  .pole{font-size:14px}
+  .d::after,.knob::after{left:-9px;top:-9px;width:18px;height:18px;border-width:3px}
+  .track{top:calc(100% + 22px)}
+  .knob::after{top:-8px}
+  .end{top:calc(100% + 40px);transform:none;font-size:16px}
+  .end.l{right:auto;left:0}
+  .end.r{left:auto;right:0}
+  .says{position:absolute;left:0;right:0;top:calc(100% + 64px);display:grid;grid-template-columns:1fr 1fr}
+  .says .q{position:static;transform:none;color:var(--lo);font-size:15px;line-height:20px;padding:12px 0 11px;border-top:1px solid #35475f}
+  .says .q.r{text-align:right}
+}
+@media (prefers-reduced-motion:reduce){.run,.d{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sky"></div>
+  <h1>Five things in a night-train cabin</h1>
+  <div class="plot">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Five lines from missing to there. The warm bun only climbs into delight, the door lock only climbs out of fury, quiet wheels rise steadily, the curtain crest stays flat, piped-in music falls.">
+      <path class="in" d="M0 50H100"/>
+      <path class="pe n" d="M0 78L50 50"/>
+      <path class="pe" d="M50 50L100 22"/>
+      <path class="re" d="M0 22L48.28 50"/>
+      <path class="re n" d="M48.28 50L100 80"/>
+      <path class="mu n big" d="M0 97C14 74.2 40 61.28 100 59"/>
+      <path class="de big" d="M0 41C60 38.72 86 25.8 100 3"/>
+    </svg>
+
+    <p class="pole up">delighted ↑</p>
+    <p class="pole down">furious ↓</p>
+
+    <p class="name de"><b>Delighter</b>Warm bun at dawn</p>
+    <p class="name pe"><b>Performance</b>Quiet wheels</p>
+    <p class="name in n"><b>Indifferent</b>Curtain crest</p>
+    <p class="name mu n"><b>Must-be</b>Door that locks</p>
+    <p class="name re n"><b>Reverse</b>Piped-in music</p>
+
+    <div class="run" aria-hidden="true">
+      <i class="d in"></i><i class="d pe"></i><i class="d re"></i><i class="d mu"></i><i class="d de"></i>
+    </div>
+
+    <div class="track"><div class="run knob"></div></div>
+    <p class="end l">If it’s missing</p>
+    <p class="end r">If it’s there</p>
+
+    <div class="says">
+      <p class="q l de" style="--y:41%">“Never crossed my mind.”</p>
+      <p class="q r de" style="--y:3%">“They baked for us!”</p>
+      <p class="q l pe n" style="--y:78%">“I heard every bolt.”</p>
+      <p class="q r pe" style="--y:22%">“Slept like a stone.”</p>
+      <p class="q l in n">“What crest?”</p>
+      <p class="q r in">“Oh. A crest.”</p>
+      <p class="q l mu n" style="--y:97%">“I’m not sleeping here.”</p>
+      <p class="q r mu n" style="--y:59%">“Well, obviously.”</p>
+      <p class="q l re" style="--y:22%">“Lovely and calm.”</p>
+      <p class="q r re n" style="--y:80%">“Make it stop.”</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

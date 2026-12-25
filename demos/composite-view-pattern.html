@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orrin Sound Ferries: the harbour page, piece by piece</title>
+<style id="scene">
+:root{--ink:#122f37;--mist:#dde7e5;--petrol:#14505c;--tide:#6fbdb1;--fog:#f5803e;--berth:#f2c744}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--mist)}
+svg{display:block;font-family:"Avenir Next","Gill Sans","Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.lib{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;--off:translate(-312px,0px);--half:translate(-150px,0px)}
+.tall{display:none;width:100%;max-width:560px;height:auto;margin:auto;--off:translate(0px,265px);--half:translate(0px,130px)}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .wide{display:none}
+  .tall{display:block}
+}
+text{font-size:21px}
+.h{font-size:26px;font-weight:700}
+.t{font-size:28px;font-weight:700}
+.s{font-size:18px}
+.e{text-anchor:end}
+.b{font-weight:700}
+.time{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.light{fill:#f3f8f6}
+.soft{fill:#bcd2cf}
+.hole{fill:#c6d6d3;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:9 7}
+.shelf{fill:none;stroke:#6d8a8c;stroke-width:2;stroke-dasharray:4 7}
+.names text{font-size:20px}
+.names rect{stroke:#f3f8f6;stroke-width:1.5}
+
+/* resting values are the still picture: fog, switch on, piece halfway in */
+.fog{transform:var(--half);animation:slide 14s -4.5s ease-in-out infinite}
+.track{fill:var(--fog);animation:track 14s -4.5s linear infinite}
+.knob{transform:translateX(22px);animation:knob 14s -4.5s ease-in-out infinite}
+.slot{opacity:0;text-anchor:middle;animation:slot 14s -4.5s linear infinite}
+.clear{opacity:0;animation:clear 14s -4.5s linear infinite}
+.thick{animation:thick 14s -4.5s linear infinite}
+@keyframes slide{0%,20%{transform:var(--off)}45%,80%{transform:translate(0px,0px)}100%{transform:var(--off)}}
+@keyframes track{0%,14%{fill:#4d686d}18%,74%{fill:var(--fog)}78%,100%{fill:#4d686d}}
+@keyframes knob{0%,14%{transform:translateX(0)}18%,74%{transform:translateX(22px)}78%,100%{transform:translateX(0)}}
+@keyframes slot{0%,17%{opacity:1}21%,97%{opacity:0}100%{opacity:1}}
+@keyframes clear{0%,10%{opacity:1}12%,72%{opacity:0}74%,100%{opacity:1}}
+@keyframes thick{0%,12%{opacity:0}14%,70%{opacity:1}72%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .fog,.track,.knob,.slot,.clear,.thick{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="lib" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#a5c0be"/>
+      <path d="M0 0H12M0 0V12" stroke="#8fafad" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="sea" width="32" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 8Q8 0 16 8T32 8" fill="none" stroke="#6fbdb1" stroke-width="3"/>
+    </pattern>
+
+    <g id="masthead">
+      <rect width="528" height="140" rx="3" fill="#14505c"/>
+      <text class="light" x="28" y="66" style="font-size:44px;font-weight:700">Orrin Sound</text>
+      <text class="soft" x="28" y="98">Ferries to the islands</text>
+      <path class="light" d="M362 78H502L486 112H378ZM384 52H468V73H384Z"/>
+      <path d="M436 24H454V47H436Z" fill="#f2c744"/>
+      <rect y="120" width="528" height="12" fill="url(#sea)"/>
+    </g>
+
+    <g id="sailings">
+      <rect width="528" height="240" rx="3" fill="#fbfdfb"/>
+      <text class="h" x="28" y="46">Sailings</text>
+      <path d="M28 66H500M28 122H500M28 178H500" stroke="#b9cbc9" stroke-width="2"/>
+      <text class="time" x="28" y="104">08:10</text><text x="136" y="103">Hallin</text><text class="e b" x="500" y="103">Boarding</text>
+      <text class="time" x="28" y="160">09:35</text><text x="136" y="159">Vessa</text><text class="e" x="500" y="159">On time</text>
+      <text class="time" x="28" y="216">11:00</text><text x="136" y="215">Little Tarn</text><text class="e" x="500" y="215">On time</text>
+    </g>
+
+    <g id="tide">
+      <rect width="258" height="200" rx="3" fill="#6fbdb1"/>
+      <text class="h" x="22" y="44">Tide</text>
+      <path d="M22 134C62 134 70 76 112 76S162 134 200 134 226 116 236 100" fill="none" stroke="#122f37" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="112" cy="76" r="10" fill="#fbfdfb" stroke="#122f37" stroke-width="4"/>
+      <text x="22" y="176">High 10:42</text>
+    </g>
+
+    <g id="fog">
+      <rect x="6" y="7" width="258" height="200" rx="3" opacity=".22"/>
+      <rect width="258" height="200" rx="3" fill="#f5803e"/>
+      <text class="h" x="22" y="44">Fog notice</text>
+      <path d="M22 70H150M170 70H236M22 87H78M98 87H236M22 104H190" stroke="#fff1e6" stroke-width="7" stroke-linecap="round"/>
+      <text x="22" y="146">Boats run slowly</text>
+      <text x="22" y="174">until noon</text>
+    </g>
+
+    <g id="berth">
+      <rect width="258" height="200" rx="3" fill="#f2c744"/>
+      <text class="h" x="22" y="44">Berth</text>
+      <text class="e" x="232" y="174" style="font-size:170px;font-weight:700">2</text>
+    </g>
+
+    <g id="home">
+      <rect width="552" height="628" rx="4" fill="url(#grid)" stroke="#122f37" stroke-width="3"/>
+      <use href="#masthead" x="12" y="12"/>
+      <use href="#sailings" x="12" y="164"/>
+      <rect class="hole" x="13" y="417" width="256" height="198"/>
+      <use href="#tide" x="282" y="416"/>
+    </g>
+
+    <g id="on">
+      <rect x="196" y="14" width="44" height="22" rx="11" fill="#6fbdb1"/>
+      <circle cx="229" cy="25" r="8" fill="#fff"/>
+    </g>
+    <g id="manager" class="names">
+      <rect width="258" height="200" rx="3" style="stroke:none"/>
+      <path d="M18 50H240M18 100H240M18 150H240" stroke="#3a565c" stroke-width="1.5"/>
+      <rect x="18" y="16" width="18" height="18" fill="#14505c"/><text class="soft" x="50" y="32">Masthead</text>
+      <rect x="18" y="66" width="18" height="18" fill="#fbfdfb"/><text class="soft" x="50" y="82">Sailings</text>
+      <rect x="18" y="116" width="18" height="18" fill="#f5803e"/><text class="light b" x="50" y="132">Fog notice</text>
+      <rect x="18" y="166" width="18" height="18" fill="#6fbdb1"/><text class="soft" x="50" y="182">Tide</text>
+      <use href="#on"/><use href="#on" y="50"/><use href="#on" y="150"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A view manager switches on the fog notice, which slides from the shelf into the empty slot of the harbour page template, beside the masthead, sailings and tide. The quay screen reuses the same tide piece.">
+  <text class="t" x="44" y="92">View manager</text>
+  <rect x="44" y="112" width="258" height="346" rx="3"/>
+  <text class="soft" x="62" y="150">Visibility</text>
+  <g style="font-weight:700">
+    <text class="light clear" x="62" y="202" style="font-size:46px">9 km</text>
+    <text class="light thick" x="62" y="202" style="font-size:46px">200 m</text>
+  </g>
+  <g transform="translate(44 240)">
+    <use href="#manager"/>
+    <rect class="track" x="196" y="114" width="44" height="22" rx="11"/>
+    <circle class="knob" cx="207" cy="125" r="8" fill="#fff"/>
+  </g>
+
+  <text class="s" x="44" y="512">Shelf</text>
+  <rect class="shelf" x="45" y="529" width="256" height="198"/>
+
+  <text class="t" x="952" y="256">Quay screen</text>
+  <text class="s" x="952" y="284">Same tide, new template</text>
+  <rect x="952" y="304" width="282" height="436" rx="4" fill="url(#grid)" stroke="#122f37" stroke-width="3"/>
+  <use href="#berth" x="964" y="316"/>
+  <use href="#tide" x="964" y="528"/>
+
+  <text class="t" x="344" y="92">Harbour page</text>
+  <text class="s e" x="896" y="91">Template, four slots</text>
+  <g transform="translate(344 112)">
+    <use href="#home"/>
+    <path d="M541 516H619" stroke="#122f37" stroke-width="5"/>
+    <circle cx="541" cy="516" r="8"/><circle cx="619" cy="516" r="8"/>
+    <text class="slot" x="141" y="522">notice slot</text>
+    <g class="fog"><use href="#fog" x="12" y="416"/></g>
+  </g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="The fog notice slides up from the shelf into the empty slot of the harbour page once the view manager switches it on. The quay screen below reuses the same tide piece.">
+  <text class="b" x="18" y="24" style="font-size:16px">Harbour page</text>
+  <text class="e" x="371" y="24" style="font-size:13px">Template, four slots</text>
+  <text class="b" x="198" y="460" style="font-size:15px">View manager</text>
+  <g transform="translate(198.5 470) scale(.64)">
+    <use href="#manager"/>
+    <rect class="track" x="196" y="114" width="44" height="22" rx="11"/>
+    <circle class="knob" cx="207" cy="125" r="8" fill="#fff"/>
+  </g>
+  <text class="b" x="18" y="626" style="font-size:16px">Quay screen</text>
+  <text class="e" x="371" y="626" style="font-size:13px">Same tide, new template</text>
+  <g transform="translate(18 636) scale(.64)">
+    <rect width="552" height="224" rx="4" fill="url(#grid)" stroke="#122f37" stroke-width="3"/>
+    <use href="#berth" x="12" y="12"/>
+    <use href="#tide" x="282" y="12"/>
+  </g>
+  <g transform="translate(18 34) scale(.64)">
+    <rect class="shelf" x="13" y="682" width="256" height="198"/>
+    <use href="#home"/>
+    <text class="slot" x="141" y="522">notice slot</text>
+    <g class="fog"><use href="#fog" x="12" y="416"/></g>
+  </g>
+</svg>
+
+</body>
+</html>

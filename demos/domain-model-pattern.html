@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ternholm, the 14:20 crossing</title>
+<style id="scene">
+:root{--sky:#d3e6ec;--hill:#b7d2da;--navy:#14304a;--water:#0a3f47;--deep:#0e565d;--line:#a4e0da;--pale:#c6e8e8;--red:#d93f24;--sun:#ffcf4a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky)}
+.defs{position:absolute;width:0;height:0}
+.view{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
+.phone{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.phone{display:block}}
+
+.sky{fill:var(--sky)}.hill{fill:var(--hill)}.water{fill:var(--water)}
+.navy{fill:var(--navy)}.white{fill:#fff}.red{fill:var(--red)}.sun{fill:var(--sun)}
+.shade{fill:#8fb2bf}.b1{fill:#245f80}.b2{fill:#33758f}.glass{fill:#d3e6ec}.steel{fill:#5c7683}
+.wheel{fill:#101d29;stroke:#dfe9ec;stroke-width:3}
+
+.sign{font-family:"DIN Alternate",Bahnschrift,"Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;font-weight:700}
+.voice{font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif;fill:var(--navy)}
+.say{font-style:italic;font-weight:600}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:#eefaf8}
+.code .do{fill:var(--sun);font-weight:700}
+.code .name{font-weight:700;fill:#fff}
+.code .ink{fill:#0a3f47;font-weight:700}
+.mid{text-anchor:middle}.end{text-anchor:end}
+
+.obj{fill:var(--deep);stroke:var(--line);stroke-width:3;stroke-linejoin:round}
+.rule{fill:none;stroke:var(--line);stroke-width:1.5;opacity:.65}
+.seg{fill:var(--pale)}
+.limit{stroke:#fff;stroke-width:4}
+.msg{fill:none;stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.no{fill:var(--red);stroke:#fff;stroke-width:0}
+.dot{opacity:0;fill:var(--sun)}
+.ring{fill:none;stroke:var(--red);stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
+
+@media (prefers-reduced-motion:no-preference){
+.dot{animation:ask 7s ease-in-out infinite}
+.dot.back{animation-name:reply}
+.no{animation:refuse 7s ease-in-out infinite}
+.ring{animation:halt 7s ease-out infinite}
+.drift{animation:drift 26s linear infinite}
+}
+@keyframes ask{0%{opacity:0;transform:translate(0,0)}5%{opacity:1;transform:translate(0,0)}28%{opacity:1;transform:translate(var(--x),var(--y))}33%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes reply{0%,33%{opacity:0;transform:translate(0,0)}38%{opacity:1;transform:translate(0,0)}60%{opacity:1;transform:translate(var(--x),var(--y))}65%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+@keyframes refuse{0%,62%,96%,100%{stroke-width:0}70%,86%{stroke-width:4}}
+@keyframes halt{0%,64%{opacity:0;transform:scale(1)}68%{opacity:.9;transform:scale(1)}92%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes drift{to{transform:translateX(240px)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="ripple" width="240" height="72" patternUnits="userSpaceOnUse">
+<path d="M10 18h70M130 34h44M60 58h96M200 62h24" stroke="#a4e0da" stroke-width="2" stroke-linecap="round" opacity=".16"/>
+</pattern>
+<circle id="w" class="wheel" cy="-12" r="11"/>
+<g id="cab"><path d="M4-16V-72H30L52-44V-16Z"/><path class="glass" d="M16-64H27L42-44H16Z"/><use href="#w" x="26"/></g>
+<g id="lorry"><rect y="-90" width="130" height="74" rx="3"/><use href="#w" x="28"/><use href="#w" x="102"/><use href="#cab" x="130"/></g>
+
+<g id="world">
+<path class="hill" d="M-2000 300Q-300 200 300 300Q900 180 1500 290L4000 250V410H-2000Z"/>
+<!-- quay -->
+<path class="steel" d="M-2000 340H545V360H-2000Z"/>
+<path d="M-1990 380H540" stroke="#14304a" stroke-width="40" stroke-dasharray="16 104"/>
+<!-- ferry -->
+<path class="navy" d="M893 130V96h4v34zM1040 190V138h50v52z"/>
+<path class="red" d="M1040 150h50v16h-50z"/>
+<path class="white" d="M820 190V140l12-12H958l12 12V190zM620 190H1170V240H620z"/>
+<path class="navy" d="M834 146H956V168H834z"/>
+<path d="M644 214H1150" stroke="#14304a" stroke-width="16" stroke-dasharray="26 18"/>
+<path class="shade" d="M620 240H1170V340H620z"/>
+<path class="white" d="M620 240h9V340h-9zM1161 240h9V340h-9z"/>
+<g class="b1" transform="translate(634 340) scale(.9)"><rect y="-90" width="186" height="74" rx="3"/><use href="#w" x="26"/><use href="#w" x="54"/><use href="#w" x="156"/><use href="#cab" x="186"/></g>
+<use href="#lorry" class="b2" transform="translate(868 340) scale(.9)"/>
+<g class="b1" transform="translate(1052 340)"><path d="M0-10V-28L18-33L32-50H62L78-33L96-27V-10Z"/><path class="glass" d="M35-45H59L69-33H27Z"/><use href="#w" x="22"/><use href="#w" x="74"/></g>
+<path class="navy" d="M560 340H1230L1196 402H594Z"/>
+<path class="sun" d="M536 335H572V342H536z"/>
+<g class="sign mid white" font-size="36"><text x="717" y="305">30 t</text><text x="926" y="305">16 t</text><text class="navy" x="1100" y="280" font-size="28">2 t</text></g>
+<text class="sign white" x="650" y="382" font-size="32">MAX 60 T</text>
+<text class="voice" x="1172" y="380" font-size="26" text-anchor="end" style="fill:#fff">Ternholm</text>
+<!-- the refused lorry and the loader -->
+<use href="#lorry" class="red" transform="translate(198 340) scale(1.4)"/>
+<text class="sign mid white" x="289" y="284" font-size="50">18 t</text>
+<path d="M505 314V338M519 314V338" stroke="#14304a" stroke-width="8"/>
+<path d="M506 291L491 268" stroke="#ffcf4a" stroke-width="8" stroke-linecap="round"/>
+<rect class="sun" x="501" y="283" width="22" height="34" rx="5"/>
+<circle class="navy" cx="514" cy="272" r="9"/>
+<path d="M490 272V240" stroke="#14304a" stroke-width="4"/>
+<circle class="ring" cx="488" cy="234" r="20"/>
+<circle class="red" cx="488" cy="234" r="20"/><path class="white" d="M476 230h24v8h-24z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="view wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry refuses a lorry that is six tonnes too heavy. Reflected in the water, Ferry and Lorry objects hold the same facts and make the same decision.">
+<rect class="sky" x="-2000" y="-2000" width="6000" height="2500"/>
+<use href="#world"/>
+<rect class="water" x="-2000" y="400" width="6000" height="3000"/>
+<rect class="drift" x="-2160" y="414" width="6000" height="2160" fill="url(#ripple)"/>
+<path d="M-2000 400H4000" stroke="#a4e0da" stroke-width="3"/>
+
+<text class="voice say" x="46" y="164" font-size="46">“Six tonnes too heavy.”</text>
+<path d="M489 184V205" stroke="#14304a" stroke-width="3" stroke-linecap="round"/>
+<text class="voice" x="48" y="320" font-size="22">On the quay</text>
+<text class="voice" x="48" y="440" font-size="22" style="fill:#c6e8e8">In the code</text>
+
+<g class="obj"><circle cx="237" cy="477" r="15"/><circle cx="341" cy="477" r="15"/><circle cx="416" cy="477" r="15"/>
+<path d="M386 484H453V526L422 566H386ZM198 484H380V668H198Z"/>
+<path d="M594 400H1196L1230 460H1170V700H1090V742H1040V700H970V762H820V700H620V460H560Z"/></g>
+<path class="rule" d="M198 540H380M198 616H380M620 460H1170M620 590H1170"/>
+
+<g class="code" font-size="19">
+<text class="name" x="212" y="525" font-size="36">Lorry</text>
+<text x="213" y="569">empty  7 t</text><text x="213" y="597">cargo 11 t</text>
+<text class="do" x="213" y="649">weight() 18 t</text>
+
+<text class="name" x="648" y="446" font-size="46">Ferry</text>
+<text x="650" y="506" font-size="24">aboard 48 t</text>
+<text class="end" x="1092" y="506" font-size="24">deckLimit 60 t</text>
+<path class="seg" d="M650 526H868V562H650zM871 526H985V562H871zM988 526H1000V562H988z"/>
+<path class="red" d="M1003 526H1134V562H1003z"/>
+<path class="limit" d="M1090 516V573"/>
+<g class="mid"><text class="ink" x="759" y="551">30 t</text><text class="ink" x="928" y="551">16 t</text><text class="name" x="1046" y="551">18 t</text></g>
+
+<text class="do" x="646" y="636" font-size="34">board(lorry)</text>
+<text x="648" y="677" font-size="26">48 + 18 &gt; 60</text>
+<rect class="no" x="904" y="612" width="248" height="66"/>
+<text class="name mid" x="1028" y="655" font-size="28">6 t too heavy</text>
+<text class="do mid" x="895" y="738" font-size="28">sail()</text>
+
+<path class="msg" d="M612 626H390m10-6l-10 6l10 6M388 652H610m-10-6l10 6l-10 6"/>
+<text class="do mid" x="516" y="614" font-size="18">weight()</text>
+<text class="mid" x="500" y="678" font-size="18">18 t</text>
+</g>
+<circle class="dot" cx="612" cy="626" r="8" style="--x:-222px;--y:0px"/>
+<circle class="dot back" cx="388" cy="652" r="8" style="--x:222px;--y:0px"/>
+</svg>
+
+<svg class="view phone" viewBox="0 0 390 800" role="img" aria-label="A ferry refuses a lorry that is six tonnes too heavy. Below the waterline, Ferry and Lorry objects hold the same facts and make the same decision.">
+<rect class="sky" x="-2000" y="-2000" width="6000" height="2400"/>
+<use href="#world" transform="translate(-96 90) scale(.5)"/>
+<rect class="water" x="-2000" y="290" width="6000" height="3000"/>
+<rect class="drift" x="-2160" y="296" width="6000" height="2160" fill="url(#ripple)"/>
+<path d="M-2000 290H4000" stroke="#a4e0da" stroke-width="2"/>
+
+<text class="voice" x="20" y="40" font-size="16">On the quay</text>
+<text class="voice say" x="18" y="88" font-size="32">“Six tonnes too heavy.”</text>
+<path d="M148 106V188" stroke="#14304a" stroke-width="2" stroke-linecap="round"/>
+<text class="voice" x="20" y="316" font-size="16" style="fill:#c6e8e8">In the code</text>
+
+<g class="obj" style="stroke-width:2"><path d="M34 328H356L378 370H360V564H342V588H316V564H300V602H204V564H30V370H12Z"/>
+<circle cx="58" cy="646" r="9"/><circle cx="196" cy="646" r="9"/><circle cx="256" cy="646" r="9"/>
+<path d="M234 650H286V680L262 710H234ZM30 650H230V774H30Z"/></g>
+<path class="rule" d="M30 370H360M30 454H360M30 688H230M30 734H230"/>
+
+<g class="code" font-size="15">
+<text class="name" x="46" y="361" font-size="30">Ferry</text>
+<text x="44" y="396">aboard 48 t</text><text class="end" x="306" y="396">deckLimit 60 t</text>
+<path class="seg" d="M44 410H172V436H44zM174 410H241V436H174zM243 410H250V436H243z"/>
+<path class="red" d="M252 410H330V436H252z"/>
+<path class="limit" d="M304 403V443" style="stroke-width:3"/>
+<g class="mid" font-size="14"><text class="ink" x="108" y="428">30 t</text><text class="ink" x="207" y="428">16 t</text><text class="name" x="277" y="428">18 t</text></g>
+<text class="do" x="43" y="483" font-size="23">board(lorry)</text>
+<text x="44" y="509" font-size="18">48 + 18 &gt; 60</text>
+<rect class="no" x="44" y="520" width="302" height="33"/>
+<text class="name mid" x="195" y="543" font-size="20">6 t too heavy</text>
+<text class="do mid" x="252" y="589" font-size="18">sail()</text>
+
+<text class="name" x="43" y="679" font-size="24">Lorry</text>
+<text x="44" y="706" font-size="14">empty  7 t</text><text x="44" y="725" font-size="14">cargo 11 t</text>
+<text class="do" x="43" y="760" font-size="17">weight() 18 t</text>
+
+<path class="msg" d="M106 570V644m-5-8l5 8l5-8M142 644V570m-5 8l5-8l5 8"/>
+<text class="do end" x="97" y="608" font-size="14">weight()</text>
+<text x="154" y="608" font-size="14">18 t</text>
+</g>
+<circle class="dot" cx="106" cy="570" r="6" style="--x:0px;--y:74px"/>
+<circle class="dot back" cx="142" cy="644" r="6" style="--x:0px;--y:-74px"/>
+</svg>
+</body>
+</html>

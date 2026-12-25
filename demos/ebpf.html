@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night bakery: who keeps hitting the disk?</title>
+<style id="scene">
+:root{--air:#f1dcdc;--core:#351a35;--deep:#1c0c20;--pipe:#70416e;--lime:#d9ee55;--ink:#2a122b;--stop:#ae2316}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--air)}
+.stage{position:fixed;inset:0;width:100%;height:100%;overflow:visible;font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink);font-size:20px;font-weight:500}
+.defs{position:absolute;width:0;height:0}
+#m{display:none;font-size:13px}
+.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.b{font-weight:700}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.pale{fill:var(--air)}.lime{fill:var(--lime)}.stop{fill:var(--stop)}
+.core{fill:var(--core)}.deep{fill:var(--deep)}.air{fill:var(--air)}
+.p,.d{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.p{stroke:var(--pipe);stroke-width:16}
+.d{stroke:#fff;stroke-width:8;stroke-dasharray:0 160;animation:run 6s linear infinite}
+.d.many{stroke-dasharray:0 40}
+.d.out{stroke:var(--lime);stroke-dasharray:0 40}
+#m .p{stroke-width:11}#m .d{stroke-width:6}
+@keyframes run{to{stroke-dashoffset:-160}}
+.app rect:first-child{fill:#fff}
+.box{fill:#4d294d;stroke:var(--air);stroke-width:4}
+.box2{fill:none;stroke:var(--air);stroke-width:1.5;opacity:.4}
+.ring{fill:none;stroke:var(--lime);stroke-width:8}
+.beat{fill:none;stroke:var(--lime);stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center;animation:beat 3s ease-out .4s infinite}
+@keyframes beat{0%{opacity:.8;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.8)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.go{transform:translate(970px,296px);animation:go 12s ease-in-out infinite}
+@keyframes go{
+0%,6%{transform:translate(970px,135px)}
+20%,55%{transform:translate(970px,296px)}
+72%{transform:translate(970px,480px)}
+86%,100%{transform:translate(770px,480px)}}
+#m .go{transform:translate(284px,269px);animation-name:gom}
+@keyframes gom{
+0%,6%{transform:translate(284px,158px)}
+20%,55%{transform:translate(284px,269px)}
+82%,100%{transform:translate(284px,480px)}}
+.gate{stroke:var(--lime);stroke-width:8}
+#m .gate{stroke-width:5}
+@media (max-width:700px),(max-aspect-ratio:4/5){#w{display:none}#m{display:block}}
+@media (prefers-reduced-motion:reduce){.d,.beat,.spin,.go,#m .go{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="src" width="230" height="84" patternUnits="userSpaceOnUse">
+<path d="M8 12h70m12 0h44M30 33h96m12 0h30M30 54h48m12 0h84M8 75h36" stroke="#43243f" stroke-width="6" stroke-linecap="round"/>
+</pattern>
+<g id="prog">
+<rect x="-38" y="-30" width="76" height="60" fill="#d9ee55" stroke="#2a122b" stroke-width="3"/>
+<path d="M-25 -13h28M-15 1h38M-15 15h22" stroke="#2a122b" stroke-width="5"/>
+</g>
+<g id="bad">
+<rect x="-38" y="-30" width="76" height="60" fill="#ae2316"/>
+<g class="spin"><circle r="18" fill="none"/><path d="M12 -9A15 15 0 1 0 15 3" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 -5L18 -3L17 -17Z" fill="#fff"/></g>
+</g>
+<g id="disk">
+<path d="M-60 0V26A60 14 0 0 0 60 26V0Z" fill="#b48fae"/>
+<ellipse rx="60" ry="14" fill="#f1dcdc"/>
+<ellipse rx="16" ry="4" fill="#1c0c20"/>
+</g>
+</defs>
+</svg>
+
+<svg id="w" class="stage" viewBox="0 0 1280 800" role="img" aria-label="A small checked program sits in a sandbox inside the Linux kernel, counting each file open as it passes a hook, and reports the counts to user space.">
+<rect class="core" x="-3000" y="250" width="7000" height="460"/>
+<rect fill="url(#src)" x="-3000" y="250" width="7000" height="456"/>
+<rect class="deep" x="-3000" y="706" width="7000" height="3000"/>
+
+<text class="b" x="60" y="76" font-size="36">user space</text>
+<g class="pale b" font-size="36"><text x="60" y="596">Linux</text><text x="60" y="652">kernel</text></g>
+
+<use href="#disk" x="230" y="742"/>
+<text class="pale b" x="310" y="764" font-size="26">disk</text>
+
+<path class="p" d="M110 190V300L230 420M350 190V300L230 420M230 190V738"/>
+<path class="d" d="M110 180V300L230 420V738"/>
+<path class="d" d="M230 210V738"/>
+<path class="d many" d="M350 200V300L230 420V738"/>
+<g class="app mid b">
+<g><rect x="60" y="126" width="100" height="74"/><rect x="60" y="126" width="100" height="12"/><text x="110" y="176">till</text></g>
+<g><rect x="180" y="126" width="100" height="74"/><rect x="180" y="126" width="100" height="12"/><text x="230" y="176">ovens</text></g>
+<g><rect x="300" y="126" width="100" height="74"/><rect x="300" y="126" width="100" height="12"/><text x="350" y="176">backup</text></g>
+</g>
+<text class="mono pale" x="60" y="404" font-size="18">openat()</text>
+
+<text class="b" x="440" y="72" font-size="23">Who keeps hitting the disk?</text>
+<g class="end"><text x="520" y="112">till</text><text x="520" y="144">ovens</text><text class="b" x="520" y="176">backup</text></g>
+<path d="M534 105h46M534 137h42" stroke="#70416e" stroke-width="18"/>
+<path d="M534 169h176" stroke="#ae2316" stroke-width="22"/>
+<text x="590" y="112">11</text><text x="586" y="144">10</text><text class="b stop" x="720" y="177" font-size="24">42</text>
+<path d="M440 198H790" stroke="#2a122b" stroke-width="4"/>
+
+<rect class="air" x="900" y="246" width="140" height="100"/>
+<path class="p" d="M970 354V480H832"/>
+<path class="gate" d="M892 348H1048"/>
+<text class="mono b mid" x="970" y="88" font-size="18">count_opens</text>
+<use href="#prog" x="970" y="135"/>
+<g class="go"><use href="#prog"/></g>
+<text class="b stop mid" x="1160" y="88">never ends</text>
+<use href="#bad" x="1160" y="135"/>
+<path d="M1046 228H1160V184M1150 194L1160 180L1170 194" fill="none" stroke="#ae2316" stroke-width="4"/>
+<text class="b stop" x="1176" y="222">refused</text>
+<g class="pale" font-size="18"><text class="b" x="1064" y="294" font-size="26">verifier</text>
+<text x="1064" y="326"><tspan class="lime b">✓</tspan> always ends</text>
+<text x="1064" y="354"><tspan class="lime b">✓</tspan> stays in bounds</text></g>
+
+<rect class="box" x="400" y="340" width="430" height="280" rx="26"/>
+<rect class="box2" x="410" y="350" width="410" height="260" rx="18"/>
+<text class="pale b" x="436" y="381" font-size="22">sandbox</text>
+<path class="p" d="M610 392V206"/>
+<path class="d out" d="M610 392V206"/>
+<path class="lime" d="M250 467H436V394H794V590H436V493H250Z"/>
+<circle class="beat" cx="230" cy="480" r="24"/>
+<circle class="ring" cx="230" cy="480" r="22"/>
+<text class="pale b end" x="194" y="487" font-size="22">hook</text>
+<g class="mono"><text class="b" x="460" y="437" font-size="26">count_opens</text>
+<text x="460" y="482" font-size="21">on openat():</text>
+<text class="b" x="486" y="523" font-size="29">opens[app] += 1</text>
+<text x="486" y="560" font-size="21">return 0</text></g>
+
+<g class="pale"><text class="b" x="900" y="602" font-size="46">0</text><text class="b" x="900" y="668" font-size="46">0</text>
+<text x="942" y="600" font-size="22">source lines changed</text><text x="942" y="666" font-size="22">modules loaded</text></g>
+</svg>
+
+<svg id="m" class="stage" viewBox="0 0 390 800" role="img" aria-label="A small checked program sits in a sandbox inside the Linux kernel, counting each file open as it passes a hook, and reports the counts to user space.">
+<rect class="core" x="-3000" y="240" width="7000" height="490"/>
+<rect fill="url(#src)" x="-3000" y="240" width="7000" height="482"/>
+<rect class="deep" x="-3000" y="722" width="7000" height="3000"/>
+
+<text class="b" x="14" y="28" font-size="18">user</text><text class="b" x="14" y="56" font-size="18">space</text>
+<text class="b" x="122" y="28" font-size="15">Who keeps hitting the disk?</text>
+<g class="end"><text x="168" y="52">till</text><text x="168" y="72">ovens</text><text class="b" x="168" y="92">backup</text></g>
+<path d="M176 47h38M176 67h35" stroke="#70416e" stroke-width="11"/>
+<path d="M176 87h146" stroke="#ae2316" stroke-width="13"/>
+<text x="220" y="52">11</text><text x="217" y="72">10</text><text class="b stop" x="329" y="93" font-size="16">42</text>
+<path d="M122 104H374" stroke="#2a122b" stroke-width="3"/>
+
+<use href="#disk" transform="translate(41 750) scale(.5)"/>
+<text class="pale b" x="92" y="764" font-size="18">disk</text>
+
+<path class="p" d="M101 165V290L41 350M161 165V290L41 410M41 165V748"/>
+<path class="d" d="M41 160V748"/>
+<path class="d" d="M101 165V290L41 350V748"/>
+<path class="d many" d="M161 170V290L41 410V748"/>
+<g class="app mid b">
+<g><rect x="14" y="130" width="54" height="42"/><rect x="14" y="130" width="54" height="7"/><text x="41" y="159">till</text></g>
+<g><rect x="74" y="130" width="54" height="42"/><rect x="74" y="130" width="54" height="7"/><text x="101" y="159">ovens</text></g>
+<g><rect x="134" y="130" width="54" height="42"/><rect x="134" y="130" width="54" height="7"/><text x="161" y="159">backup</text></g>
+</g>
+<text class="mono pale" x="112" y="384">openat()</text>
+
+<rect class="air" x="246" y="237" width="76" height="64"/>
+<path class="p" d="M284 306V412"/>
+<path class="gate" d="M241 302H327"/>
+<text class="mono b mid" x="282" y="128" font-size="12">count_opens</text>
+<use href="#prog" transform="translate(284 158) scale(.62)"/>
+<g class="go"><use href="#prog" transform="scale(.62)"/></g>
+<use href="#bad" transform="translate(350 158) scale(.62)"/>
+<g class="b stop mid" font-size="12"><text x="350" y="193">never ends</text><text x="350" y="213">refused</text></g>
+<g class="pale" font-size="12"><text class="b" x="314" y="327" font-size="15">verifier</text>
+<text x="314" y="348"><tspan class="lime b">✓</tspan> ends</text>
+<text x="314" y="368"><tspan class="lime b">✓</tspan> in bounds</text></g>
+
+<rect class="box" x="92" y="412" width="284" height="180" rx="18" stroke-width="3"/>
+<text class="pale b" x="106" y="434" font-size="15">sandbox</text>
+<path class="p" d="M218 444V110"/>
+<path class="d out" d="M218 444V110"/>
+<path class="lime" d="M54 482H106V444H362V578H106V498H54Z"/>
+<circle class="beat" cx="41" cy="490" r="15"/>
+<circle class="ring" cx="41" cy="490" r="14" stroke-width="6"/>
+<text class="pale b" x="53" y="524">hook</text>
+<g class="mono"><text class="b" x="122" y="471" font-size="18">count_opens</text>
+<text x="122" y="500" font-size="15">on openat():</text>
+<text class="b" x="138" y="529" font-size="21">opens[app] += 1</text>
+<text x="138" y="556" font-size="15">return 0</text></g>
+
+<g class="pale"><text class="b" x="92" y="628" font-size="24">Linux kernel</text>
+<text class="b" x="92" y="669" font-size="24">0</text><text class="b" x="92" y="705" font-size="24">0</text>
+<text x="116" y="668" font-size="16">source lines changed</text><text x="116" y="704" font-size="16">modules loaded</text></g>
+</svg>
+</body>
+</html>

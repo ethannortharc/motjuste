@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vellane Roman, Plate XIV</title>
+<style id="core">
+.humanist {
+  --humanist-ink: #3a2114;   /* letters and text */
+  --humanist-pen: #b9722f;   /* pen stroke, axis and ruling */
+  --humanist-wet: .62;       /* opacity of the pen stroke */
+  --humanist-nib: 86;        /* nib width in letter units (a stem is 72) */
+  --humanist-pace: 12s;      /* one full round of writing */
+  --humanist-face: "Adobe Jenson Pro", Centaur, "Iowan Old Style", "Palatino Linotype",
+    Palatino, "Book Antiqua", "URW Palladio L", serif;
+  margin: 0;
+  color: var(--humanist-ink);
+  font-family: var(--humanist-face);
+}
+.humanist--sans {
+  --humanist-face: "Gill Sans Nova", "Gill Sans", Seravek, Candara, "Open Sans",
+    "Noto Sans", "Lucida Grande", sans-serif;
+}
+.humanist__word { display: block; width: 100%; height: auto; }
+.humanist__letter { fill: var(--humanist-ink); fill-rule: evenodd; }
+
+/* The path's own transform squashes this round stroke into a flat nib held at 30 degrees */
+.humanist__pen {
+  fill: none;
+  stroke: var(--humanist-pen);
+  stroke-width: var(--humanist-nib);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--humanist-wet);
+}
+.humanist__axis,
+.humanist__rule { fill: none; stroke: var(--humanist-pen); stroke-width: 3; }
+.humanist__axis { stroke-dasharray: 16 10; }
+.humanist__rule { stroke-width: 2; opacity: .4; }
+
+.humanist__text {
+  margin-top: .5em;
+  font-size: clamp(1.5rem, 2.2vw, 1.8rem);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .humanist__pen {
+    stroke-dasharray: 1 2;
+    animation: humanist-write var(--humanist-pace) ease-in-out infinite;
+    animation-delay: calc(var(--humanist-pace) * var(--at, -.58));
+  }
+}
+@keyframes humanist-write {
+  0% { stroke-dashoffset: 1.05; opacity: var(--humanist-wet); }
+  18%, 93% { stroke-dashoffset: 0; opacity: var(--humanist-wet); }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  background:
+    radial-gradient(60% 55% at 50% 38%, #f8eed6, transparent),
+    radial-gradient(40% 50% at 100% 0, #dcc08c88, transparent),
+    radial-gradient(45% 40% at 0 70%, #dfc69688, transparent),
+    #eedfbe;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 30px 4vw 0;
+}
+.head > * {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.sheet {
+  place-self: center;
+  width: min(92vw, 1240px, max(340px, calc((100vh - 370px) * 2.8)));
+  padding: 16px 0 22px;
+}
+.band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 26px 4vw;
+  background: #2d190f;
+  color: #f1e3c4;
+}
+.cell { display: flex; align-items: center; gap: 32px; }
+.cell + .cell { padding-left: 4vw; border-left: 1px solid #6d4a30; }
+.cell svg { flex: none; width: min(270px, 22vw); height: auto; fill: currentColor; fill-rule: evenodd; }
+.cell line { stroke: #dc9549; stroke-width: 7; stroke-dasharray: 26 18; }
+.cell p { margin: 0; color: #f1e3c4; font-size: 16px; line-height: 1.4; }
+.cell b { display: block; font-size: 21px; font-weight: 400; }
+.stiff svg { color: #a88c6c; }
+.stiff g { fill: none; stroke: currentColor; stroke-width: 56; }
+.stiff p { color: #c9b08f; font-family: Futura, "Century Gothic", "URW Gothic", "Avant Garde", sans-serif; font-size: 15px; }
+.stiff b { font-size: 19px; }
+
+@media (max-width: 760px) {
+  .head { padding: 22px 20px 0; }
+  .head > * { font-size: 13px; letter-spacing: .16em; }
+  .band { grid-template-columns: 1fr; padding: 22px 20px; gap: 20px; }
+  .cell { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cell + .cell { padding: 20px 0 0; border-left: 0; border-top: 1px solid #6d4a30; }
+  .cell svg { width: 220px; }
+}
+</style>
+</head>
+<body>
+<header class="head humanist">
+  <h1>Vellane Roman</h1>
+  <p>Plate XIV</p>
+</header>
+
+<main class="sheet">
+<!-- use:start -->
+<figure class="humanist">
+  <svg class="humanist__word" viewBox="-12 -60 1400 500" role="img" aria-label="eon">
+    <path class="humanist__rule" d="M-12 0H1388M-12 400H1388"/>
+    <g>
+      <path class="humanist__letter" d="M382.2 122A196 212 0 1 0 200 412C262 412 336 392 380 310L364 298C342 330 313 352 281.5 367.2A118 186 -26 0 1 88.9 240.9L404 130.6ZM78.8 214.4A118 186 -26 0 1 300.2 136.9Z"/>
+      <path class="humanist__pen" pathLength="1" transform="rotate(-30) scale(1 .125)" d="M188 721L98 721C35 723 -29 1047 -65 1546C-118 2273 -98 3150 -22 3502C4 3622 26 3668 53 3670L179 3674"/>
+    </g>
+    <g transform="translate(434)">
+      <path class="humanist__letter" d="M7 200A208 212 0 1 0 423 200A208 212 0 1 0 7 200ZM133.5 32.8A126 186 -26 1 0 296.5 367.2A126 186 -26 1 0 133.5 32.8Z"/>
+      <path class="humanist__pen" style="--at:-.4" pathLength="1" transform="rotate(-30) scale(1 .125)" d="M201 763L101 762C34 758 -28 1073 -63 1558C-115 2285 -91 3182 -9 3562C17 3682 43 3727 72 3729L202 3731"/>
+      <path class="humanist__axis" d="M103 -29L327 429"/>
+    </g>
+    <g transform="translate(882)">
+      <path class="humanist__letter" d="M16 400L14 384C44 380 62 372 62 344V92C62 72 48 66 8 66L4 52C52 40 96 18 124 -10H134V56C168 14 214 -12 270 -12C348 -12 392 40 392 128V344C392 372 410 380 440 384L438 400Q356 392 274 400L272 384C302 380 320 372 320 344V140C320 78 294 34 244 34C200 34 160 62 134 100V344C134 372 152 380 182 384L180 400Q98 392 16 400Z"/>
+      <path class="humanist__pen" style="--at:-.22" pathLength="1" transform="rotate(-30) scale(1 .125)" d="M-1 1139C71 1102 164 867 217 1111C273 1371 281 1798 242 2339L135 3821C114 4112 141 4261 214 4261"/>
+    </g>
+  </svg>
+  <figcaption class="humanist__text">Nine hundred springs, and the ink still leans the way the wrist did.</figcaption>
+</figure>
+<!-- use:end -->
+</main>
+
+<section class="band" aria-label="Companion cuts">
+  <div class="cell">
+    <svg viewBox="0 -40 1180 480" role="img" aria-label="eon, without serifs">
+      <path d="M375.7 188.9A186 210 0 1 0 190 410C254 410 306 394 346 360L332 310C312 328 280 342 246 354.1A122 164 -20 0 1 77.9 248.4ZM65.5 204.9A122 164 -20 0 1 304.2 157.2Z"/>
+      <path transform="translate(420)" d="M4 200A196 210 0 1 0 396 200A196 210 0 1 0 4 200ZM143.9 45.9A132 164 -20 1 0 256.1 354.1A132 164 -20 1 0 143.9 45.9Z"/>
+      <path transform="translate(832)" d="M34 400V0H84L92 56C126 14 168 -10 220 -10C300 -10 340 40 340 122V400H278V138C278 72 254 44 210 44C164 44 122 74 96 118V400Z"/>
+      <line x1="538" y1="-25" x2="702" y2="425"/>
+    </svg>
+    <p class="humanist humanist--sans"><b>Vellane Sans</b>The same hand, serifs left off</p>
+  </div>
+  <div class="cell stiff">
+    <svg viewBox="0 -40 1212 480" role="img" aria-label="eon, built from circles and straight lines">
+      <g>
+        <path d="M28 200H372A172 172 0 1 0 322 322"/>
+        <circle cx="630" cy="200" r="172"/>
+        <path d="M902 400V0M902 168A140 140 0 0 1 1182 168V400"/>
+      </g>
+      <line x1="630" y1="-25" x2="630" y2="425"/>
+    </svg>
+    <p><b>Trammel No. 2</b>Ruler, compass, no wrist</p>
+  </div>
+</section>
+</body>
+</html>

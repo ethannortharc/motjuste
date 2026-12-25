@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways over to Halm</title>
+<style id="scene">
+:root{--w:min(90vh,58vw);--land:#25322d;--pale:#eef2ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--land);color:var(--pale);font-family:"Gill Sans","Gill Sans MT",Optima,Candara,"Segoe UI",sans-serif;min-height:100vh}
+main{display:grid;grid-template-columns:var(--w) 1fr;min-height:100vh}
+svg{display:block;width:100%;height:auto}
+.bay{position:relative;width:var(--w)}
+h1{position:absolute;left:4.6%;top:calc(var(--w)*.036);font-size:calc(var(--w)*.064);line-height:1.08;font-weight:400;letter-spacing:-.005em;color:#b9c8bd}
+h1 b{display:block;font-weight:600;color:#fff}
+.maps{display:flex;flex-direction:column;justify-content:space-evenly;padding:0 28px 0 32px}
+section{display:grid;grid-template-columns:min(38.2vh,24vw) 1fr;gap:22px;align-items:end}
+.ida{--c:#2546c9;--ink:#16287c}
+.joon{--c:#e0591f;--ink:#8a2707}
+.sheet{background:#f8faf8;box-shadow:0 10px 26px #0006}
+ul{list-style:none;font-size:17px;line-height:1.25}
+li{position:relative;padding-left:27px;margin-bottom:10px}
+li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;background:var(--c)}
+li:nth-child(2)::before{background:#f8faf8}
+li:nth-child(3)::before{content:"\00d7";background:none;font-size:27px;line-height:14px;font-weight:700}
+li:last-child{padding:10px 0 0;margin:14px 0 0;border-top:2px solid var(--pale);font-size:23px;line-height:1.1;font-weight:600}
+li:last-child::before{display:none}
+
+.l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.t{font-size:22px;font-weight:600}
+.m{font-size:44px;font-weight:600;fill:#25322d}
+.old{stroke:var(--ink);stroke-width:5;stroke-dasharray:3 12}
+.x{stroke:var(--ink);stroke-width:8}
+.sheet .old{stroke-width:8;stroke-dasharray:3 19}
+.tok{fill:#fff;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.boat,.walk{offset-distance:55%;transform-origin:0 0;animation:cross 18s ease-in-out -5s infinite}
+.boat{offset-path:path("M130 180C70 290 230 340 180 450C140 545 170 650 285 698");offset-rotate:auto}
+.walk{offset-path:path("M560 172C650 270 500 330 545 440C585 530 560 590 490 645");offset-rotate:0deg}
+@keyframes cross{0%,4%{offset-distance:9%}44%,54%{offset-distance:91%}94%,100%{offset-distance:9%}}
+@media (prefers-reduced-motion:reduce){.boat,.walk{animation:none}}
+
+@media (max-width:900px){
+:root{--w:100vw}
+main{display:block;min-height:0}
+.maps{flex-direction:row;justify-content:center;gap:16px;padding:14px 16px 16px}
+section{flex:1;min-width:0;display:block}
+ul{font-size:14px;margin-top:10px}
+li{padding-left:20px;margin-bottom:4px}
+li::before{width:12px;height:12px;top:2px}
+li:nth-child(3)::before{font-size:22px;line-height:12px}
+li:last-child{font-size:17px;margin-top:7px;padding-top:6px}
+.t{font-size:26px}
+.m{font-size:56px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="bay">
+<svg viewBox="0 0 720 800" role="img" aria-label="A tidal bay seen from above. Ida crosses by boat along a channel, Joon crosses on foot along a sandbank. Both reach the island of Halm.">
+<defs>
+<pattern id="rip" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M3 8q8 -6 16 0t16 0M26 21q6 -5 12 0" fill="none" stroke="#8f8f7b" stroke-width="1.6" stroke-linecap="round"/></pattern>
+<pattern id="grass" width="22" height="20" patternUnits="userSpaceOnUse"><path d="M5 14l-2 -7M5 14l1 -9M5 14l4 -6" stroke="#6d7c5c" stroke-width="1.6" stroke-linecap="round"/></pattern>
+<path id="land" d="M-5 -5H725V170C650 195 590 150 500 172C400 197 330 160 230 180C150 196 70 165 -5 190Z"/>
+<path id="isle" d="M292 700C285 650 350 625 415 632C480 625 540 655 535 700C530 750 470 765 405 758C340 765 298 745 292 700Z"/>
+<path id="d0" d="M130 180C70 290 230 340 180 450C140 545 170 650 285 698"/>
+<path id="w0" d="M560 172C650 270 500 330 545 440C585 530 560 590 490 645"/>
+<g id="deep"><use href="#d0"/><path d="M167 566C130 680 60 720 -20 770"/></g>
+<g id="firm"><use href="#w0"/><path d="M668 610l12 46M42 320l6 46"/></g>
+<path id="d2" d="M190 404C260 430 295 475 346 499"/>
+<path id="w2" d="M588 252C530 290 470 320 434 366"/>
+<path id="x" d="M-13 -13L13 13M13 -13L-13 13"/>
+<g id="hull"><path d="M-36 0Q0 -30 36 0Q0 30 -36 0Z"/><path d="M-9 -5h18v10h-18z"/></g>
+<g id="man"><path d="M-11 -12h22l4 24h-7l-2 20h-12l-2 -20h-7z"/><circle cy="-24" r="10"/></g>
+</defs>
+<rect width="720" height="800" fill="#aeac98"/>
+<rect width="720" height="800" fill="url(#rip)"/>
+<path d="M230 215C330 205 420 215 450 250C430 300 330 330 260 300C220 280 205 240 230 215Z" fill="url(#grass)"/>
+<path d="M560 720C620 690 700 700 720 730V800H540C530 770 530 740 560 720Z" fill="url(#grass)"/>
+<g class="l">
+<g stroke="#bdb79b"><use href="#firm" stroke-width="132"/></g>
+<g stroke="#cdc49f"><use href="#firm" stroke-width="94"/></g>
+<g stroke="#ddd2a8"><use href="#firm" stroke-width="52"/></g>
+<use href="#d2" stroke="#97a298" stroke-width="66"/>
+<use href="#deep" stroke="#97a298" stroke-width="136"/>
+<use href="#deep" stroke="#7c938e" stroke-width="98"/>
+<use href="#d2" stroke="#7c938e" stroke-width="30"/>
+<use href="#deep" stroke="#5f7f7f" stroke-width="56"/>
+<path d="M470 470C420 440 400 430 380 445S330 440 300 450M720 500C690 495 670 510 640 505M250 640C270 615 300 610 320 590" stroke="#86978f" stroke-width="5"/>
+<use href="#isle" stroke="#c9c09d" stroke-width="26"/>
+</g>
+<use href="#land" fill="#25322d" stroke="#d3c9a2" stroke-width="5"/>
+<use href="#isle" fill="#25322d"/>
+<g class="l ida">
+<use href="#d2" class="old"/><use href="#x" class="x" x="357" y="505"/>
+<use href="#d0" stroke="#fff" stroke-width="13"/><use href="#d0" stroke="#2546c9" stroke-width="7"/>
+</g>
+<g class="l joon">
+<use href="#w2" class="old"/><use href="#x" class="x" x="425" y="378"/>
+<use href="#w0" stroke="#fff" stroke-width="13"/><use href="#w0" stroke="#e0591f" stroke-width="7"/>
+</g>
+<text class="t" x="410" y="704" text-anchor="middle" fill="#eef2ec">Halm</text>
+<g class="t" fill="#16287c"><text x="204" y="262">Ida, by boat</text><text x="244" y="552">ran aground</text></g>
+<g class="t" fill="#7a2105" text-anchor="end"><text x="478" y="604">Joon, on foot</text><text x="398" y="386">sank in</text></g>
+<g class="ida"><g class="tok boat"><use href="#hull" transform="scale(1.2)"/></g></g>
+<g class="joon"><g class="tok walk"><use href="#man" transform="scale(1.2)"/></g></g>
+</svg>
+<h1><b>Neither map is the bay.</b>Both get across.</h1>
+</div>
+
+<div class="maps">
+<section class="ida">
+<svg class="sheet" viewBox="0 0 720 800" role="img" aria-label="Ida's map: only deep water is marked, the rest is blank">
+<g class="l"><use href="#deep" stroke="#2546c9" stroke-width="84"/><use href="#d0" stroke="#fff" stroke-width="7"/>
+<use href="#d2" class="old"/><use href="#x" class="x" transform="translate(364 508) scale(1.7)"/></g>
+<g fill="#d5ded7" stroke="#25322d" stroke-width="5"><use href="#land"/><use href="#isle"/></g>
+<text class="m" x="36" y="104">Ida’s map</text><text class="m" x="414" y="712" text-anchor="middle">Halm</text>
+<g class="tok boat"><use href="#hull" transform="scale(1.7)"/></g>
+</svg>
+<ul><li>deep</li><li>not deep</li><li>ran aground, redrew it</li><li>Gets her across</li></ul>
+</section>
+<section class="joon">
+<svg class="sheet" viewBox="0 0 720 800" role="img" aria-label="Joon's map: only firm ground is marked, the rest is blank">
+<g class="l"><use href="#firm" stroke="#e0591f" stroke-width="84"/><use href="#w0" stroke="#fff" stroke-width="7"/>
+<use href="#w2" class="old"/><use href="#x" class="x" transform="translate(418 386) scale(1.7)"/></g>
+<g fill="#d5ded7" stroke="#25322d" stroke-width="5"><use href="#land"/><use href="#isle"/></g>
+<text class="m" x="36" y="104">Joon’s map</text><text class="m" x="410" y="716" text-anchor="middle">Halm</text>
+<g class="tok walk"><use href="#man" transform="scale(1.7)"/></g>
+</svg>
+<ul><li>firm</li><li>not firm</li><li>sank in, redrew it</li><li>Gets him across</li></ul>
+</section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mogu Mogu lunchbox planner</title>
+<style id="core">
+.kawaii-ui{
+  --kawaii-pink:#ff9dbd;    /* strawberry: buttons, hearts */
+  --kawaii-mint:#a5e6cb;    /* mint: the "yes" state */
+  --kawaii-butter:#ffe48f;  /* butter: cards, stars */
+  --kawaii-ink:#5b3245;     /* eyes, outlines, text */
+  --kawaii-blush:#ff7fa5;   /* cheeks */
+  --kawaii-pop:#d93a70;     /* lettering, ticked heart */
+  --kawaii-edge:5px;        /* white sticker outline */
+  --kawaii-round:44px;      /* card corners */
+  color:var(--kawaii-ink);
+  font:700 16px/1.45 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",Nunito,Quicksand,"Segoe UI",system-ui,sans-serif;
+}
+.kawaii-ui,.kawaii-ui *{box-sizing:border-box}
+.kawaii-ui__card{
+  position:relative;display:flex;align-items:center;gap:20px;max-width:420px;padding:20px 24px;
+  background:var(--kawaii-card,var(--kawaii-butter));
+  border:var(--kawaii-edge) solid #fff;border-radius:var(--kawaii-round);box-shadow:0 8px 0 #5b324526;
+}
+.kawaii-ui__card p{margin:4px 0 12px}
+.kawaii-ui__title{
+  margin:0;font-size:28px;font-weight:900;line-height:1.2;color:var(--kawaii-pop);
+  text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2px 2px #fff,-2px 2px #fff,2px -2px #fff,-2px -2px #fff;
+}
+/* any inline SVG becomes a die-cut sticker */
+.kawaii-ui__sticker{
+  --e:var(--kawaii-edge);
+  flex:none;width:var(--kawaii-size,112px);overflow:visible;
+  stroke:var(--kawaii-ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;
+  filter:drop-shadow(var(--e) 0 0 #fff) drop-shadow(calc(var(--e)*-1) 0 0 #fff) drop-shadow(0 var(--e) 0 #fff) drop-shadow(0 calc(var(--e)*-1) 0 #fff) drop-shadow(0 5px 0 #5b324533);
+  transform-origin:50% 100%;animation:kawaii-ui-bob 4s ease-in-out infinite;
+}
+.kawaii-ui__card:hover .kawaii-ui__sticker{animation:kawaii-ui-bounce .9s ease-in-out infinite}
+.kawaii-ui__eyes{fill:var(--kawaii-ink);stroke:none;transform-box:fill-box;transform-origin:center;animation:kawaii-ui-blink 5s infinite}
+.kawaii-ui__blush{fill:var(--kawaii-blush);stroke:none}
+.kawaii-ui__mouth{fill:none;stroke:var(--kawaii-ink);stroke-width:2.4;stroke-linecap:round}
+/* hearts and stars for the gaps */
+.kawaii-ui__bit{
+  position:absolute;width:32px;overflow:visible;fill:var(--kawaii-bit,var(--kawaii-pink));
+  stroke:#fff;stroke-width:8;stroke-linejoin:round;paint-order:stroke;animation:kawaii-ui-bob 5s ease-in-out -2s infinite;
+}
+.kawaii-ui__btn{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;cursor:pointer;white-space:nowrap;
+  background:var(--kawaii-pink);border:4px solid #fff;border-radius:99px;box-shadow:0 5px 0 #5b324533;transition:.2s;
+}
+.kawaii-ui__btn:hover{translate:0 2px;box-shadow:0 3px 0 #5b324533}
+.kawaii-ui__btn:has(:checked){background:var(--kawaii-mint)}
+.kawaii-ui__btn:has(:focus-visible){outline:4px solid var(--kawaii-ink);outline-offset:2px}
+.kawaii-ui__btn input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:26px;height:26px;margin:0;background:#fff;border-radius:50%;outline:0;cursor:inherit}
+.kawaii-ui__btn input::before{
+  content:"";width:16px;height:16px;background:var(--kawaii-pop);opacity:.25;scale:.8;transition:.25s;
+  --heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath d='M16 28C4 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-2 11-14 19z'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask:var(--heart);mask:var(--heart);
+}
+.kawaii-ui__btn input:checked::before{opacity:1;scale:1}
+@keyframes kawaii-ui-bob{50%{translate:0 -5px;rotate:2deg}}
+@keyframes kawaii-ui-bounce{30%{scale:1.07 .91}62%{translate:0 -14px;scale:.96 1.06}}
+@keyframes kawaii-ui-blink{0%,94%,100%{transform:none}97%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.kawaii-ui *,.kawaii-ui *::before{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:linear-gradient(#ffffff70 50%,#fff0 50%) 0 0/72px 72px,linear-gradient(90deg,#ffffff70 50%,#fff0 50%) 0 0/72px 72px,#ffc1d5}
+.page{position:relative;isolation:isolate;counter-reset:pal;display:grid;grid-template-columns:390px minmax(0,1fr);grid-template-rows:1fr auto;gap:36px 56px;align-content:center;max-width:1228px;min-height:100vh;min-height:100svh;margin:auto;padding:24px}
+.page [type=checkbox]:checked{counter-increment:pal}
+.head{align-self:center;text-align:center}
+h1{margin:0}
+.logo{display:block;width:100%;overflow:visible;fill:none;stroke-width:26;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(2.5px 0 0 #5b3245) drop-shadow(-2.5px 0 0 #5b3245) drop-shadow(0 2.5px 0 #5b3245) drop-shadow(0 -2.5px 0 #5b3245) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 6px 0 #5b324533)}
+.head p{margin:22px 0 10px;font-size:20px}
+.days{display:flex;gap:6px}
+.day{position:relative;flex:1;justify-content:center;padding:8px 0;background:#fff6dc}
+.day input{position:absolute;opacity:0}
+.page:has(.day:nth-child(1) :checked){--box:#ffdf85}
+.page:has(.day:nth-child(2) :checked){--box:#ff9dbd}
+.page:has(.day:nth-child(3) :checked){--box:#d3c2f7}
+.page:has(.day:nth-child(5) :checked){--box:#a9dcf7}
+.page>article .kawaii-ui__sticker{margin-top:-34px}
+
+.tray{position:relative;grid-area:1/2/3/3;align-self:center;display:grid;grid-template:230px 230px 72px/minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:62px;padding:22px 22px 0;background:var(--box,#8fdfbf);border:8px solid #fff;border-radius:76px;box-shadow:0 14px 0 #5b324533;transition:background .3s}
+.tray::before,.tray::after{content:"";position:absolute;z-index:-1;top:-68px;left:44px;width:150px;height:150px;box-sizing:border-box;border:8px solid #fff;border-radius:50%;background:radial-gradient(circle,#ff9dbd 38%,var(--box,#8fdfbf) 39%)}
+.tray::after{left:auto;right:44px}
+.cell{flex-direction:column;justify-content:center;gap:10px;max-width:none;padding:6px 10px;box-shadow:inset 0 8px 0 #5b32451a;background-image:radial-gradient(circle,#ffffff80 4px,#fff0 5px);background-size:30px 30px}
+.cell:first-child{grid-row:span 2;gap:22px;border-radius:52px}
+.cell .kawaii-ui__sticker{transition:opacity .3s,scale .3s}
+.cell:has(input:not(:checked)) .kawaii-ui__sticker{opacity:.3;scale:.7;animation:none}
+.rim{grid-column:1/-1;justify-self:center;width:104px;overflow:visible}
+.count{position:absolute;right:44px;bottom:20px;margin:0;padding:5px 16px;background:#ffe48f;border:4px solid #fff;border-radius:99px;rotate:-4deg;box-shadow:0 4px 0 #5b324533}
+.count::before{content:counter(pal) " "}
+.tray>.cloud{position:absolute;top:-68px;left:50%;margin-left:-58px;--kawaii-size:116px}
+
+@media (max-width:1000px){
+  .page{grid-template:none/minmax(0,1fr);justify-items:center;gap:28px}
+  .head{width:100%;max-width:390px}
+  .tray{grid-area:auto;order:1;width:100%;max-width:734px;margin-top:48px}
+  .page>article{order:2;width:100%}
+}
+@media (max-width:640px){
+  .page{padding:20px 16px 32px;gap:14px}
+  .logo{width:206px;margin:auto}
+  .head p{margin:14px 0 6px;font-size:18px}
+  .tray{grid-template:172px 172px 54px/repeat(2,minmax(0,1fr));gap:10px;padding:12px 12px 0;margin-top:40px;border-width:6px;border-radius:52px}
+  .tray::before,.tray::after{width:96px;height:96px;top:-40px;left:26px;border-width:6px}
+  .tray::after{left:auto;right:26px}
+  .tray>.cloud{--kawaii-size:74px;top:-42px;margin-left:-37px}
+  .cell,.cell:first-child{--kawaii-edge:4px;padding:4px;gap:9px;border-radius:38px}
+  .cell .kawaii-ui__btn{font-size:15px}
+  .cell .kawaii-ui__bit{width:24px}
+  .rice{--kawaii-size:92%!important}.egg{--kawaii-size:86%!important}.broc{--kawaii-size:58%!important}
+  .rim{width:76px}
+  .count{right:18px;bottom:12px;padding:3px 11px;font-size:14px}
+  .page>article{margin-top:34px}
+  .loose{display:none}
+}
+</style>
+</head>
+<body>
+<main class="kawaii-ui page">
+  <header class="head">
+    <h1><svg class="logo" viewBox="4 8 382 268" role="img" aria-label="Mogu Mogu">
+      <g id="mogu">
+        <path stroke="#ff6f9c" d="M18 96V24l32 42 32-42v72"/>
+        <circle cx="139" cy="71" r="38" fill="#ffe07d"/>
+        <path stroke="#62d0a7" d="M247 71a25 25 0 1 1-50 0 25 25 0 0 1 50 0v40a25 25 0 0 1-44 16"/>
+        <path stroke="#ff9dbd" d="M280 46v26a23 23 0 0 0 46 0V46v50"/>
+        <use href="#kawaii-ui-face" transform="translate(109 57)"/>
+      </g>
+      <use href="#mogu" x="44" y="126"/>
+    </svg></h1>
+    <p>Who’s coming to lunch today?</p>
+    <div class="days" role="radiogroup" aria-label="Day">
+      <label class="kawaii-ui__btn day"><input type="radio" name="day">Mon</label>
+      <label class="kawaii-ui__btn day"><input type="radio" name="day">Tue</label>
+      <label class="kawaii-ui__btn day"><input type="radio" name="day">Wed</label>
+      <label class="kawaii-ui__btn day"><input type="radio" name="day" checked>Thu</label>
+      <label class="kawaii-ui__btn day"><input type="radio" name="day">Fri</label>
+    </div>
+  </header>
+
+  <!-- use:start -->
+  <article class="kawaii-ui kawaii-ui__card">
+    <svg class="kawaii-ui__sticker" viewBox="8 -20 104 166" role="img" aria-label="Smiling carton of strawberry milk">
+      <defs>
+        <g id="kawaii-ui-face">
+          <g class="kawaii-ui__eyes"><circle cx="16" cy="10" r="4.6"/><circle cx="44" cy="10" r="4.6"/><path fill="#fff" d="M16 8a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0m28 0a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0"/></g>
+          <path class="kawaii-ui__blush" d="M3 20a7 4 0 0 1 14 0 7 4 0 0 1-14 0m40 0a7 4 0 0 1 14 0 7 4 0 0 1-14 0"/>
+          <path class="kawaii-ui__mouth" d="M24 14q3 5 6 0 3 5 6 0"/>
+        </g>
+        <path id="kawaii-ui-heart" d="M16 28C4 20 2 14 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-2 11-14 19z"/>
+        <path id="kawaii-ui-star" d="m16 3 4 8.4 9 1.2-6.6 6.2 1.7 9-8.1-4.4-8.1 4.4 1.7-9L3 12.6l9-1.2z"/>
+      </defs>
+      <path fill="none" stroke-width="9" d="M72 16V-6l14-8"/><path fill="none" stroke="#a5e6cb" stroke-width="4" d="M72 16V-6l14-8"/>
+      <path fill="#ff8fb3" d="M16 58 34 24h52l18 34z"/>
+      <rect x="32" y="10" width="56" height="17" rx="7" fill="#fff3c4"/>
+      <rect x="14" y="54" width="92" height="88" rx="16" fill="#ffc3d6"/>
+      <path fill="#fffaf3" d="M14 118q11.500-10 23 0t23 0 23 0 23 0v8a16 16 0 0 1-16 16H30a16 16 0 0 1-16-16z"/>
+      <use href="#kawaii-ui-face" transform="translate(27 72) scale(1.1)"/>
+    </svg>
+    <div>
+      <h2 class="kawaii-ui__title">Berry milk</h2>
+      <p>Pink, cold and very polite.</p>
+      <label class="kawaii-ui__btn"><input type="checkbox">Pack me</label>
+    </div>
+    <svg class="kawaii-ui__bit" style="right:22px;bottom:26px" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+    <svg class="kawaii-ui__bit" style="left:14px;top:14px;width:24px;--kawaii-bit:#ffc53d" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-star"/></svg>
+  </article>
+  <!-- use:end -->
+
+  <section class="tray" aria-label="Today’s box">
+    <div class="kawaii-ui__card cell" style="--kawaii-card:#ffa6c3">
+      <svg class="kawaii-ui__sticker rice" style="--kawaii-size:92%" viewBox="10 6 180 164" role="img" aria-label="Smiling rice ball">
+        <path fill="#fffdf8" d="M100 12c14 0 24 8 32 22l46 82c14 26 0 50-28 50H50c-28 0-42-24-28-50l46-82c8-14 18-22 32-22z"/>
+        <path fill="#4d7565" d="M68 166v-32a9 9 0 0 1 9-9h46a9 9 0 0 1 9 9v32z"/>
+        <path fill="none" stroke="#f3dfd6" d="M82 34q7-9 16-10M36 134q-3 12 8 18"/>
+        <use href="#kawaii-ui-face" transform="translate(52 72) scale(1.6)"/>
+        <use href="#kawaii-ui-heart" fill="#ff6f9c" transform="translate(114 6) rotate(14) scale(1.1)"/>
+      </svg>
+      <label class="kawaii-ui__btn"><input type="checkbox" checked>Rice ball</label>
+      <svg class="kawaii-ui__bit" style="left:9%;top:9%;--kawaii-bit:#ffd34f" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-star"/></svg>
+      <svg class="kawaii-ui__bit" style="right:9%;bottom:7%;--kawaii-bit:#ff6f9c" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+    </div>
+    <div class="kawaii-ui__card cell" style="--kawaii-card:#dcf8ec">
+      <svg class="kawaii-ui__sticker egg" style="--kawaii-size:76%" viewBox="10 28 180 108" role="img" aria-label="Smiling egg roll">
+        <path fill="#ffd451" d="M52 32h104v100H52a38 50 0 0 1 0-100z"/>
+        <path fill="none" stroke="#f0ac35" stroke-width="6" d="M56 46h34m14 0h10M54 119h22"/>
+        <ellipse cx="156" cy="82" rx="30" ry="50" fill="#fff0ad"/>
+        <path fill="none" stroke="#f0ac35" stroke-width="5" d="M157 84c0-9 10-8 10 2s-10 18-17 6 0-42 11-42"/>
+        <use href="#kawaii-ui-face" transform="translate(29 64) scale(1.55)"/>
+      </svg>
+      <label class="kawaii-ui__btn"><input type="checkbox" checked>Egg roll</label>
+      <svg class="kawaii-ui__bit" style="right:7%;bottom:9%" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+    </div>
+    <div class="kawaii-ui__card cell" style="--kawaii-card:#ffe48f">
+      <svg class="kawaii-ui__sticker broc" style="--kawaii-size:46%" viewBox="12 8 156 162" role="img" aria-label="Smiling broccoli floret">
+        <path fill="#d5efa6" d="M64 100v48a18 18 0 0 0 18 18h16a18 18 0 0 0 18-18v-48z"/>
+        <path fill="#74cf98" d="M44 108a30 30 0 0 1-14-54 27 27 0 0 1 36-32 27 27 0 0 1 48 0 27 27 0 0 1 36 32 30 30 0 0 1-14 54 30 30 0 0 1-46 8 30 30 0 0 1-46-8z"/>
+        <path fill="none" stroke="#c3f2cd" stroke-width="6" d="M42 46q3-9 12-11M82 24q8-6 16 0"/>
+        <use href="#kawaii-ui-face" transform="translate(42 54) scale(1.6)"/>
+      </svg>
+      <label class="kawaii-ui__btn"><input type="checkbox" checked>Broccoli</label>
+      <svg class="kawaii-ui__bit" style="left:8%;top:12%" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+      <svg class="kawaii-ui__bit" style="right:8%;top:38%;--kawaii-bit:#ffb83d" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-star"/></svg>
+    </div>
+    <svg class="rim" viewBox="0 0 60 30" aria-hidden="true"><use href="#kawaii-ui-face"/></svg>
+    <svg class="kawaii-ui__sticker cloud" viewBox="4 0 112 74" aria-hidden="true"><path fill="#fff" d="M30 70a22 22 0 0 1-2-44 30 30 0 0 1 56-8 24 24 0 0 1 8 52z"/><use href="#kawaii-ui-face" transform="translate(30 29)"/></svg>
+    <svg class="kawaii-ui__bit" style="left:13%;bottom:22px;--kawaii-bit:#ff6f9c" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+    <svg class="kawaii-ui__bit loose" style="left:20%;bottom:30px;width:24px;--kawaii-bit:#ffd34f" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-star"/></svg>
+    <svg class="kawaii-ui__bit loose" style="left:31%;top:-60px;--kawaii-bit:#ffd34f" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-star"/></svg>
+    <svg class="kawaii-ui__bit loose" style="right:31%;top:-54px;--kawaii-bit:#ff6f9c" viewBox="0 0 32 32" aria-hidden="true"><use href="#kawaii-ui-heart"/></svg>
+    <p class="count">packed</p>
+  </section>
+</main>
+</body>
+</html>

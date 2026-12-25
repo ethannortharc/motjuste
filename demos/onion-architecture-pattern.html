@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lending desk of the Fennick Lane tool shed</title>
+<style id="scene">
+:root{--bg:#dbe6c1;--ink:#350d28;--skin:#651443;--flesh:#b23e77;--film:#f6d3e3;--core:#fff5fa;--lime:#d9f23f;--gold:#eda92f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);overflow:hidden;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+svg{display:block;width:100%;height:100%;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{fill:var(--ink);text-anchor:middle;font-weight:600}
+.on text,text.on{fill:#fff}
+.left{text-anchor:start}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+
+.r1{fill:var(--skin)}
+.r2{fill:var(--flesh);stroke:var(--film);stroke-width:5}
+.r3{fill:var(--core);stroke:var(--film);stroke-width:7}
+.film{fill:none;stroke:#a14578;stroke-width:1.5}
+.film.b{stroke:#dc8db3}
+.hole{fill:var(--bg)}
+.ghost{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round;opacity:.5}
+
+.arrow{fill:var(--lime);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:6 10;animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+
+/* the two exchangeable outer pieces */
+.piece use{stroke:var(--bg);stroke-width:4;stroke-linejoin:round}
+.live use{fill:var(--skin)}
+.test use{fill:var(--gold)}
+.live{--m:translate(110px,0px);--p:translate(240px,-215px);transform:translate(0px,0px);animation:live 18s infinite}
+.test{--m:translate(110px,0px);--p:translate(240px,215px);transform:var(--p);animation:test 18s infinite}
+.tall .live{--m:translate(-38px,-90px);--p:translate(-97px,-156px)}
+.tall .test{--m:translate(38px,-90px);--p:translate(97px,-156px)}
+@keyframes live{
+0%,28%{transform:translate(0px,0px);animation-timing-function:ease-in}
+32%{transform:var(--m);animation-timing-function:ease-out}
+37%,76%{transform:var(--p);animation-timing-function:ease-in}
+81%{transform:var(--m);animation-timing-function:ease-out}
+85%,100%{transform:translate(0px,0px)}
+}
+@keyframes test{
+0%,36%{transform:var(--p);animation-timing-function:ease-in}
+41%{transform:var(--m);animation-timing-function:ease-out}
+45%,66%{transform:translate(0px,0px);animation-timing-function:ease-in}
+70%{transform:var(--m);animation-timing-function:ease-out}
+75%,100%{transform:var(--p)}
+}
+
+.wide .layer{font-size:29px;font-weight:700}
+.wide .item{font-size:19px}
+.wide .name{font-size:16.5px;font-weight:700}
+.wide .sub{font-size:15px}
+.wide .mono{font-size:15px}
+.wide .rule{font-size:52px;font-weight:800;letter-spacing:-1.3px}
+.wide .say{font-size:26px;font-weight:700}
+
+.tall .layer{font-size:20px;font-weight:700}
+.tall .item{font-size:16px}
+.tall .name{font-size:17px;font-weight:700}
+.tall .sub{font-size:14.5px}
+.tall .mono{font-size:15px}
+.tall .rule{font-size:40px;font-weight:800;letter-spacing:-1px}
+.tall .say{font-size:17px;font-weight:700}
+
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.flow,.piece{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="ar"><path class="arrow" d="M0 0L27-20V-9H80V9H27V20Z"/><path class="flow" d="M76 0H12"/></g>
+<path id="w" d="M351-134.8A376 376 0 0 1 351 134.8L257.7 98.9A276 276 0 0 0 275.3 20L250 0L275.3-20A276 276 0 0 0 257.7-98.9Z"/>
+<path id="v" d="M-72.6-291.1A300 300 0 0 1 72.6-291.1L50.3-201.8A208 208 0 0 0 14-207.5L0-190L-14-207.5A208 208 0 0 0-50.3-201.8Z"/>
+<g id="pair"><use href="#ar" x="122"/><use href="#ar" x="234"/></g>
+<g id="duo"><use href="#ar" transform="translate(84) scale(.85)"/><use href="#ar" transform="translate(176) scale(.85)"/></g>
+<path id="c1" d="M-315 0A315 315 0 0 1 315 0"/>
+<path id="c2" d="M-205 0A205 205 0 0 1 205 0"/>
+<path id="t1" d="M-249 0A249 249 0 0 0 249 0"/>
+<path id="t2" d="M-167 0A167 167 0 0 0 167 0"/>
+<path id="t3" d="M-249 0A249 249 0 0 1 249 0"/>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A sliced red onion. At its heart the domain rule: 3 tools max per member. Around it the application, around that the infrastructure. Every arrow points inward. An SQL table in the outer layer is swapped for an in-memory piece while the heart stays still.">
+<g transform="translate(415 400)">
+<circle class="r1" r="376"/><circle class="film" r="369"/>
+<circle class="r2" r="274"/><circle class="film b" r="266"/>
+<circle class="r3" r="156"/>
+<use class="hole" href="#w"/>
+
+<use href="#pair" transform="rotate(45)"/>
+<use href="#pair" transform="rotate(135)"/>
+<use href="#pair" transform="rotate(225)"/>
+<use href="#pair" transform="rotate(315)"/>
+
+<g class="on">
+<text class="layer"><textPath href="#c1" startOffset="50%">Infrastructure</textPath></text>
+<text class="layer"><textPath href="#c2" startOffset="50%">Application</textPath></text>
+<text class="item" x="-321" y="6">Web form</text>
+<text class="item" y="331">Email</text>
+<text class="item" x="-214" y="-5">Lend</text>
+<text class="item" x="-214" y="18">a tool</text>
+<text class="item" y="222">Return a tool</text>
+<text class="mono" x="205" y="-1">LoanBook</text>
+<text class="sub" x="205" y="18">port</text>
+</g>
+
+<text class="layer" y="-56">Domain</text>
+<text class="rule" y="15">3 tools</text>
+<text class="item" y="61">max per member</text>
+
+<use class="ghost" href="#w" x="240" y="-215"/>
+<use class="ghost" href="#w" x="240" y="215"/>
+<g class="piece live on"><use href="#w"/>
+<text class="name" x="323" y="0">SQL table</text><text class="sub" x="323" y="21">live</text></g>
+<g class="piece test"><use href="#w"/>
+<text class="name" x="323" y="0">In memory</text><text class="sub" x="323" y="21">tests</text></g>
+</g>
+
+<g transform="translate(1075 0)">
+<text class="say left" y="330">Swap the</text>
+<text class="say left" y="362">outside.</text>
+<text class="say left" y="408">The rule</text>
+<text class="say left" y="440">never knows.</text>
+<use href="#ar" transform="translate(66 494) scale(-.8 .8)"/>
+<text class="item left" x="78" y="500">depends on</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A sliced red onion with the domain rule at its heart: 3 tools max per member. Application and infrastructure lie around it, and every arrow points inward. An outer piece is swapped while the heart stays still.">
+<text class="say" x="195" y="30">Swap the outside. The rule never knows.</text>
+<use href="#ar" transform="translate(187 51) scale(-.6 .6)"/>
+<text class="sub left" x="196" y="56">depends on</text>
+<g transform="translate(195 530)">
+<circle class="r1" r="300"/><circle class="film" r="294"/>
+<circle class="r2" r="208"/><circle class="film b" r="201"/>
+<circle class="r3" r="112"/>
+<use class="hole" href="#v"/>
+
+<use href="#duo" transform="rotate(-46)"/>
+<use href="#duo" transform="rotate(-134)"/>
+<use href="#duo" transform="rotate(50)"/>
+<use href="#duo" transform="rotate(130)"/>
+
+<g class="on">
+<text class="layer"><textPath href="#t1" startOffset="50%">Infrastructure</textPath></text>
+<text class="layer"><textPath href="#t2" startOffset="50%">Application</textPath></text>
+<text class="item"><textPath href="#t3" startOffset="35.5%">Web form</textPath></text>
+<text class="item"><textPath href="#t3" startOffset="64.5%">Email</textPath></text>
+<text class="item" x="-155" y="-4">Lend</text>
+<text class="item" x="-155" y="16">a tool</text>
+<text class="item" x="155" y="-4">Return</text>
+<text class="item" x="155" y="16">a tool</text>
+<text class="mono" y="-156">LoanBook</text>
+<text class="sub" y="-138">port</text>
+</g>
+
+<text class="layer" y="-45">Domain</text>
+<text class="rule" y="10">3 tools</text>
+<text class="sub" y="45">max per member</text>
+
+<use class="ghost" href="#v" x="-97" y="-156"/>
+<use class="ghost" href="#v" x="97" y="-156"/>
+<g class="piece live on"><use href="#v"/>
+<text class="name" y="-250">SQL table</text><text class="sub" y="-230">live</text></g>
+<g class="piece test"><use href="#v"/>
+<text class="name" y="-250">In memory</text><text class="sub" y="-230">tests</text></g>
+</g>
+</svg>
+</body>
+</html>

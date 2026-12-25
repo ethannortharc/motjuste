@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Window at Port Sorelle, Noon</title>
+<style id="core">
+.fauvism{
+  --fauvism-canvas:#f1e4c8;     /* raw linen, left bare between shapes */
+  --fauvism-scarlet:#e9241c;    /* palette: straight from the tube, never mixed to grey */
+  --fauvism-orange:#ff7a0f;
+  --fauvism-yellow:#ffd016;
+  --fauvism-pink:#ff8ab8;
+  --fauvism-magenta:#d91a78;
+  --fauvism-violet:#6a2ba6;
+  --fauvism-cobalt:#1c3fc6;
+  --fauvism-turquoise:#12b6b0;
+  --fauvism-mint:#93e0b2;
+  --fauvism-green:#0a8a45;
+  --fauvism-gap:9px;            /* sliver of canvas around each shape */
+  --fauvism-mark:17px;          /* width of one brush mark */
+  display:block;max-width:100%;height:auto;
+  background:
+    repeating-linear-gradient(0deg,#0000 0 2px,#a8864a30 2px 3px),
+    repeating-linear-gradient(90deg,#0000 0 2px,#a8864a26 2px 3px),
+    var(--fauvism-canvas);
+}
+/* a layer of paint: ragged edges, dry streaks that let the canvas through */
+.fauvism__layer{filter:url(#fauvism-brush)}
+.fauvism__layer--upright{filter:url(#fauvism-brush-upright)}
+/* a flat, cut-out shape: one colour, no shading */
+.fauvism__patch{
+  fill:var(--c);stroke:var(--fauvism-canvas);
+  stroke-width:var(--fauvism-gap);stroke-linejoin:round;paint-order:stroke;
+}
+/* a drawn line, and a row of broken brush marks; --w sets a single width */
+.fauvism__line,.fauvism__dabs{
+  fill:none;stroke:var(--c);stroke-width:var(--w,var(--fauvism-mark));
+}
+.fauvism__line{stroke-linecap:round;stroke-linejoin:round}
+.fauvism__dabs{stroke-dasharray:54 18 30 26 74 16 24 34}
+/* colour of a shape, line or row of marks */
+.fauvism--bare{--c:var(--fauvism-canvas)}
+.fauvism--scarlet{--c:var(--fauvism-scarlet)}
+.fauvism--orange{--c:var(--fauvism-orange)}
+.fauvism--yellow{--c:var(--fauvism-yellow)}
+.fauvism--pink{--c:var(--fauvism-pink)}
+.fauvism--magenta{--c:var(--fauvism-magenta)}
+.fauvism--violet{--c:var(--fauvism-violet)}
+.fauvism--cobalt{--c:var(--fauvism-cobalt)}
+.fauvism--turquoise{--c:var(--fauvism-turquoise)}
+.fauvism--mint{--c:var(--fauvism-mint)}
+.fauvism--green{--c:var(--fauvism-green)}
+</style>
+<style id="scene">
+body{margin:0}
+.room{position:relative;width:1280px;height:800px;max-width:none;overflow:hidden}
+.room>svg{position:absolute;left:0;top:0}
+.room>.fauvism{left:326px;top:34px;max-width:none}
+</style>
+</head>
+<body>
+<div class="fauvism room">
+<!-- use:start -->
+<svg class="fauvism" viewBox="0 0 620 540" width="620" height="540" role="img" aria-label="Fishing boats on a pink sea, with a red tree on the quay">
+  <defs>
+    <filter id="fauvism-brush" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="15" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .13" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 5.7" result="dry"/>
+      <feComposite in="cut" in2="dry" operator="in"/>
+    </filter>
+    <filter id="fauvism-brush-upright" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="13" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".13 .006" numOctaves="2" seed="3"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 5.8" result="dry"/>
+      <feComposite in="cut" in2="dry" operator="in"/>
+    </filter>
+  </defs>
+  <g class="fauvism__layer">
+    <path class="fauvism__patch fauvism--yellow" d="M14 18L424 13 410 180 14 190Z"/>
+    <path class="fauvism__patch fauvism--mint" d="M432 14L606 16V190L420 176Z"/>
+    <path class="fauvism__dabs fauvism--orange" d="M30 46Q150 32 400 42M96 98Q230 80 410 92"/>
+    <path class="fauvism__dabs fauvism--pink" d="M22 74Q180 56 404 68M20 126Q90 104 300 116"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M440 40L600 34M436 92L600 100M440 146L600 140"/>
+    <path class="fauvism__patch fauvism--pink" d="M14 260L606 254V454L14 462Z"/>
+    <path class="fauvism__dabs fauvism--magenta" d="M24 282Q300 268 600 278M50 338Q320 326 604 334M20 428Q300 408 600 420"/>
+    <path class="fauvism__dabs fauvism--bare" style="--w:11px" d="M60 308Q300 296 600 306M24 388Q300 372 600 380"/>
+    <path class="fauvism__dabs fauvism--turquoise" style="--w:12px" d="M262 366Q440 352 600 360M30 448Q300 432 600 442"/>
+    <path class="fauvism__dabs fauvism--orange" d="M280 402Q440 390 600 398"/>
+    <path class="fauvism__patch fauvism--green" d="M14 474L606 464V526H14Z"/>
+    <path class="fauvism__dabs fauvism--yellow" d="M30 494Q300 478 600 484"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M60 516Q300 502 600 508"/>
+  </g>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__patch fauvism--cobalt" d="M14 190Q70 124 150 120 232 124 300 190L316 246 14 250Z"/>
+    <path class="fauvism__patch fauvism--violet" d="M264 158Q330 96 410 122 480 150 520 200L530 246H322Q312 196 264 158Z"/>
+    <path class="fauvism__patch fauvism--green" d="M470 160Q540 130 606 150V244H538Q524 196 470 160Z"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M40 196L104 142M96 206L160 140M206 200L232 150"/>
+    <path class="fauvism__dabs fauvism--magenta" d="M318 146L350 236M354 128L384 240M432 146L470 240"/>
+    <path class="fauvism__patch fauvism--orange" d="M34 258L36 222 58 204 82 220V258Z"/>
+    <path class="fauvism__patch fauvism--pink" d="M90 257L92 228 128 226V257Z"/>
+    <path class="fauvism__patch fauvism--yellow" d="M210 256L212 212 240 210V256Z"/>
+    <path class="fauvism__patch fauvism--scarlet" d="M246 256L248 230 286 228V256Z"/>
+  </g>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__line fauvism--orange" style="--w:8px" d="M300 284L304 196"/>
+    <path class="fauvism__patch fauvism--scarlet" d="M266 284L334 280Q330 300 316 303L284 304Z"/>
+    <path class="fauvism__patch fauvism--yellow" d="M402 136Q466 206 474 300L402 304Z"/>
+    <path class="fauvism__line fauvism--orange" style="--w:12px" d="M394 314L386 104"/>
+    <path class="fauvism__patch fauvism--green" d="M314 318L476 312Q466 354 440 358L350 360Q324 348 314 318Z"/>
+    <path class="fauvism__line fauvism--scarlet" style="--w:10px" d="M322 322L470 316"/>
+    <path class="fauvism__line fauvism--scarlet" d="M88 242Q180 206 262 132"/>
+    <path class="fauvism__line fauvism--orange" style="--w:14px" d="M168 344L177 74M72 236L270 112"/>
+    <path class="fauvism__patch fauvism--cobalt" d="M66 346L270 338Q256 398 226 406L112 410Q80 394 66 346Z"/>
+    <path class="fauvism__line fauvism--yellow" style="--w:14px" d="M74 352L262 344"/>
+    <path class="fauvism__line fauvism--orange" style="--w:10px" d="M176 422l-14 10 24 10-18 12M396 370l-12 10 22 8-16 12"/>
+    <path class="fauvism__patch fauvism--violet" d="M534 160L558 162Q552 260 566 330L584 496 536 498Q548 360 538 290Z"/>
+    <path class="fauvism__patch fauvism--scarlet" d="M466 122Q448 62 504 46 540 8 584 34 612 60 604 110 612 170 566 180 536 208 504 182 462 170 466 122Z"/>
+    <path class="fauvism__dabs fauvism--orange" d="M488 118Q492 70 540 54M560 170Q596 140 584 84"/>
+    <path class="fauvism__dabs fauvism--magenta" d="M508 164Q510 104 562 80M530 180Q550 150 552 116"/>
+  </g>
+</svg>
+<!-- use:end -->
+<svg viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+  <defs><path id="blob" d="M0-30Q26-34 30-6 36 22 8 30-22 34-30 8-34-22 0-30Z"/></defs>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__patch fauvism--turquoise" d="M16 18L192 16 198 300 190 634 16 644Z"/>
+    <path class="fauvism__patch fauvism--turquoise" d="M1088 16L1264 18V626L1092 620 1084 320Z"/>
+    <path class="fauvism__dabs fauvism--green" d="M42 36V620M106 84V624M168 30V610M1114 350V610M1180 372V610M1240 344V612M1122 30V130M1212 24V130"/>
+    <path class="fauvism__dabs fauvism--mint" d="M74 60V610M138 26V616M1148 360V600M1210 390V606M1166 40V130"/>
+    <path class="fauvism__patch fauvism--violet" d="M206 16L1076 14 1070 38 212 40Z"/>
+    <path class="fauvism__patch fauvism--magenta" d="M206 48L330 54V580L204 626Z"/>
+    <path class="fauvism__patch fauvism--mint" d="M228 78L306 82V222L228 224Z"/>
+    <path class="fauvism__patch fauvism--yellow" d="M228 248H306V390L228 396Z"/>
+    <path class="fauvism__patch fauvism--cobalt" d="M228 420L306 414V552L226 582Z"/>
+    <path class="fauvism__dabs fauvism--green" d="M244 210L290 96"/>
+    <path class="fauvism__dabs fauvism--orange" d="M244 380L292 262"/>
+    <path class="fauvism__patch fauvism--cobalt" d="M942 54L1076 46 1078 620 942 578Z"/>
+    <path class="fauvism__patch fauvism--orange" d="M966 82L1054 76 1056 222 966 224Z"/>
+    <path class="fauvism__patch fauvism--mint" d="M966 248H1056V396L966 390Z"/>
+    <path class="fauvism__patch fauvism--pink" d="M966 414L1056 420 1058 586 966 556Z"/>
+    <path class="fauvism__dabs fauvism--yellow" d="M984 208L1036 92"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M986 378L1036 262"/>
+  </g>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__patch fauvism--scarlet" d="M1104 148L1246 144 1250 334 1102 338Z"/>
+    <path class="fauvism__patch fauvism--yellow" d="M1122 166L1230 162 1232 316 1120 320Z"/>
+    <path class="fauvism__patch fauvism--violet" d="M1140 280Q1124 184 1176 176 1230 182 1214 280Z"/>
+    <path class="fauvism__patch fauvism--magenta" d="M1130 318Q1140 280 1178 278 1216 280 1224 314Z"/>
+    <path class="fauvism__patch fauvism--green" d="M1150 212Q1178 190 1204 212 1208 256 1178 274 1148 256 1150 212Z"/>
+    <path class="fauvism__line fauvism--yellow" style="--w:5px" d="M1160 224h9M1186 223h9M1178 222L1174 243 1181 244"/>
+    <path class="fauvism__line fauvism--scarlet" style="--w:7px" d="M1171 257L1187 256"/>
+  </g>
+  <g class="fauvism__layer">
+    <path class="fauvism__patch fauvism--yellow" d="M318 572L956 568 984 610 292 616Z"/>
+    <path class="fauvism__dabs fauvism--orange" d="M420 598Q640 582 960 594"/>
+    <path class="fauvism__patch fauvism--scarlet" d="M16 656L292 630 990 624 1264 638V784H16Z"/>
+    <path class="fauvism__dabs fauvism--orange" d="M30 690Q600 640 1250 670M50 768Q640 744 1240 762"/>
+    <path class="fauvism__dabs fauvism--magenta" d="M24 730Q640 694 1256 712"/>
+    <path class="fauvism__dabs fauvism--green" d="M650 742Q770 726 900 738M900 780L1160 774"/>
+  </g>
+  <g class="fauvism__layer">
+    <path class="fauvism__patch fauvism--cobalt" d="M168 706Q176 640 392 632 634 636 642 702 628 774 396 782 180 776 168 706Z"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M206 694Q390 646 606 684M220 744Q400 776 590 738"/>
+    <path class="fauvism__dabs fauvism--violet" d="M196 720Q400 706 616 712"/>
+    <use href="#blob" x="462" y="682" class="fauvism__patch fauvism--orange"/>
+    <use href="#blob" x="546" y="694" class="fauvism__patch fauvism--orange"/>
+    <use href="#blob" x="500" y="726" class="fauvism__patch fauvism--yellow"/>
+  </g>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__line fauvism--mint" style="--w:12px" d="M378 610Q428 622 380 682"/>
+    <path class="fauvism__line fauvism--green" style="--w:11px" d="M322 596L286 500M334 596L342 480M348 596L396 512M326 560L262 552M344 566L420 560"/>
+    <path class="fauvism__patch fauvism--mint" d="M294 590L374 586Q398 650 374 718L300 722Q268 656 294 590Z"/>
+    <path class="fauvism__line fauvism--scarlet" d="M292 646Q334 660 380 642"/>
+    <use href="#blob" x="278" y="492" class="fauvism__patch fauvism--orange"/>
+    <use href="#blob" x="342" y="464" class="fauvism__patch fauvism--scarlet"/>
+    <use href="#blob" x="404" y="504" class="fauvism__patch fauvism--pink"/>
+    <path class="fauvism__line fauvism--yellow" d="M340 464l6 2"/>
+    <path class="fauvism__line fauvism--violet" d="M277 492l5 2M403 504l5 1"/>
+  </g>
+  <g class="fauvism__layer--upright">
+    <path class="fauvism__line fauvism--yellow" d="M946 462L952 640M1082 454L1088 634M948 490L1084 482M950 540L1085 532M951 590L1086 582M936 684L926 770M1108 678L1118 764"/>
+    <path class="fauvism__patch fauvism--green" d="M932 640L1106 632 1124 678 918 688Z"/>
+    <path class="fauvism__dabs fauvism--turquoise" d="M950 664L1100 656"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>

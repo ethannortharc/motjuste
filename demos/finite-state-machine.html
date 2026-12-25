@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln 4: what the door button does, and when</title>
+<style id="scene">
+:root{--ground:#c8dacf;--ink:#15302f;--kaolin:#f2f5ec;--ember:#cb3d0b}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground)}
+body{height:100vh;min-height:600px;display:grid;grid-template-columns:minmax(0,1fr) 446px;
+ font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--ground)}
+main{min-width:0;min-height:0;padding:22px 24px}
+svg{display:block;width:100%;height:100%}
+text{fill:currentColor;text-anchor:middle;font-size:21px;font-weight:600}
+.name{font-size:29px;font-weight:700}
+.kiln{font-size:25px;font-weight:500}
+
+/* every live thing has an off pair (--p,--q) and an on pair (--on,--oc) */
+.s,.e,th,td{fill:var(--p);background-color:var(--p);color:var(--q)}
+.s{--p:var(--kaolin);--q:var(--ink);--on:var(--ember);--oc:#fff}
+.s circle{stroke:var(--ink);stroke-width:3.5}
+.glyph{fill:none;stroke:currentColor;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.solid{fill:currentColor;stroke:none}
+.e{--p:var(--ground);--q:var(--ink);--on:var(--ink);--oc:#fff}
+.wire{fill:none;stroke:var(--ink);stroke-width:3;marker-end:url(#h)}
+.bar{stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.r{fill:none;stroke:var(--ember);stroke-width:8;marker-end:url(#hot);stroke-dasharray:100 110;opacity:0}
+
+section{background:var(--ink);padding:20px 18px;min-width:0;min-height:0}
+table{display:grid;height:100%;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(4,minmax(0,1fr));gap:5px}
+thead,tbody,tr{display:contents}
+th,td{--p:#1f3f3d;--q:#b4cbc0;--on:var(--ember);--oc:#fff;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;font-size:15px;line-height:1.25;border-radius:3px;padding:0}
+th{--p:transparent;--q:var(--kaolin);font-weight:700}
+thead th{padding:8px 0 12px;font-weight:600}
+thead th:first-child{--q:#b4cbc0;font-weight:400;font-size:13px}
+tbody th{font-size:17px}
+.g{--p:var(--ground);--q:var(--ink);font-weight:700;font-size:16px}
+.g::before{content:"→";font-size:1.35em;line-height:1}
+
+/* resting picture: firing, and the door button refused */
+.s.z,.e.z,th.z,td.z{fill:var(--on);background-color:var(--on);color:var(--oc)}
+.r.z{opacity:1}
+
+@media (prefers-reduced-motion:no-preference){
+ .n1,.n2,.n3,.v,.r{animation:n1 24s linear infinite;animation-delay:calc(var(--k)*4s - 34.6s)}
+ .n2{animation-name:n2}.n3{animation-name:n3}.v{animation-name:v}.r{animation-name:run}
+}
+@keyframes n1{
+ 0%,16.2%,100%{fill:var(--on);background-color:var(--on);color:var(--oc)}
+ 16.67%,99.5%{fill:var(--p);background-color:var(--p);color:var(--q)}}
+@keyframes n2{
+ 0%,32.87%,100%{fill:var(--on);background-color:var(--on);color:var(--oc)}
+ 33.33%,99.5%{fill:var(--p);background-color:var(--p);color:var(--q)}}
+@keyframes n3{
+ 0%,16.2%,33.33%,82.87%,100%{fill:var(--p);background-color:var(--p);color:var(--q)}
+ 16.67%,32.87%,83.33%,99.5%{fill:var(--on);background-color:var(--on);color:var(--oc)}}
+@keyframes v{
+ 0%,5%,16.67%,100%{fill:var(--p);background-color:var(--p);color:var(--q)}
+ 5.6%,16.2%{fill:var(--on);background-color:var(--on);color:var(--oc)}}
+@keyframes run{
+ 0%,6.5%{opacity:0;stroke-dashoffset:100}
+ 7%{opacity:1;stroke-dashoffset:100;animation-timing-function:ease-in-out}
+ 13%,16.2%{opacity:1;stroke-dashoffset:0}
+ 16.67%,100%{opacity:0;stroke-dashoffset:0}}
+
+@media (max-width:820px){
+ body{height:auto;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(380px,1fr)}
+ main{padding:12px 10px}
+ svg{height:auto;max-width:600px;margin:auto}
+ section{padding:8px 10px 12px;display:grid}
+ table{gap:4px}
+ th,td{font-size:13px}
+ thead th{padding:4px 0 6px}
+ thead th:first-child{font-size:12px}
+ tbody th,.g{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 600 560" role="img" aria-label="A kiln that is always either open, shut, firing or cooling. Labelled arrows lead from one to the next. While it is firing, the door button is refused.">
+<defs>
+ <marker id="h" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="20" refX="1" refY="10" orient="auto"><path d="M0 1L17 10L0 19Z" fill="#15302f"/></marker>
+ <marker id="hot" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="20" refX="1" refY="10" orient="auto"><path d="M0 0L17 10L0 20Z" fill="#cb3d0b"/></marker>
+ <path id="k" d="M-26 6V-30Q-26 -57 0 -57Q26 -57 26 -30V6M-35 6H35"/>
+</defs>
+
+<text class="kiln" x="286" y="56">Kiln 4</text>
+
+<g class="wire">
+ <path id="a" pathLength="100" d="M126 192V374"/>
+ <path id="b" pathLength="100" d="M168 414Q240 300 375 230"/>
+ <path id="c" pathLength="100" d="M470 22V83"/>
+ <path id="d" pathLength="100" d="M470 284V370"/>
+ <path id="f" pathLength="100" d="M394 503Q285 548 194 512"/>
+ <path id="u" pathLength="100" d="M74 388V206"/>
+</g>
+<use href="#a" class="r" style="--k:0"/>
+<use href="#b" class="r" style="--k:1"/>
+<use href="#c" class="r z" style="--k:2"/>
+<use href="#d" class="r" style="--k:3"/>
+<use href="#f" class="r" style="--k:4"/>
+<use href="#u" class="r" style="--k:5"/>
+<path class="bar" d="M438 107H502"/>
+
+<g class="s n1" style="--k:0" transform="translate(100 110)">
+ <circle r="80"/>
+ <g class="glyph"><use href="#k"/><path d="M26 6V-34L46 -42V12ZM-26 -22H26"/><path class="solid" d="M-17 -25V-37H-5V-25ZM4 -25L2 -40H16L14 -25ZM-12 4Q-20 -12 -6 -14H6Q20 -12 12 4Z"/></g>
+ <text class="name" y="40">Open</text>
+</g>
+<g class="s n3" style="--k:0" transform="translate(100 470)">
+ <circle r="80"/>
+ <g class="glyph"><use href="#k"/><circle cy="-34" r="7" style="stroke:currentColor"/><path d="M8 -12H18"/></g>
+ <text class="name" y="40">Shut</text>
+</g>
+<g class="s n2 z" style="--k:2" transform="translate(470 200)">
+ <circle r="80"/>
+ <g class="glyph"><use href="#k"/><path class="solid" d="M1 -48Q17 -29 14 -13Q10 0 0 0Q-12 0 -14 -13Q-14 -23 -6 -30Q-3 -25 -1 -27Q3 -36 1 -48Z"/></g>
+ <text class="name" y="40">Firing</text>
+</g>
+<g class="s n1" style="--k:4" transform="translate(470 470)">
+ <circle r="80"/>
+ <g class="glyph"><use href="#k"/><path d="M-12 -36q7 8 0 16t0 16M0 -42q7 9 0 19t0 19M12 -36q7 8 0 16t0 16"/></g>
+ <text class="name" y="40">Cooling</text>
+</g>
+
+<g class="e v" style="--k:0" transform="translate(167 290)"><rect x="-30" y="-17" width="60" height="34" rx="5"/><text y="7">door</text></g>
+<g class="e v" style="--k:5" transform="translate(35 290)"><rect x="-30" y="-17" width="60" height="34" rx="5"/><text y="7">door</text></g>
+<g class="e v" style="--k:1" transform="translate(312 326)"><rect x="-33" y="-17" width="66" height="34" rx="5"/><text y="7">start</text></g>
+<g class="e v z" style="--k:2" transform="translate(424 46)"><rect x="-30" y="-17" width="60" height="34" rx="5"/><text y="7">door</text></g>
+<g class="e v" style="--k:3" transform="translate(540 334)"><rect x="-52" y="-17" width="104" height="34" rx="5"/><text y="7">at 1240°</text></g>
+<g class="e v" style="--k:4" transform="translate(288 490)"><rect x="-42" y="-17" width="84" height="34" rx="5"/><text y="7">at 60°</text></g>
+<text x="532" y="53">refused</text>
+</svg>
+</main>
+
+<section>
+<table>
+<thead><tr><th scope="col">event →<br>state ↓</th><th scope="col">door</th><th scope="col">start</th><th scope="col">at 1240°</th><th scope="col">at 60°</th></tr></thead>
+<tbody>
+<tr><th scope="row" class="n1" style="--k:0">Open</th><td class="g v" style="--k:0">Shut</td><td>refused</td><td>logged</td><td>ignored</td></tr>
+<tr><th scope="row" class="n3" style="--k:0">Shut</th><td class="g v" style="--k:5">Open</td><td class="g v" style="--k:1">Firing</td><td>logged</td><td>ignored</td></tr>
+<tr><th scope="row" class="n2 z" style="--k:2">Firing</th><td class="v z" style="--k:2">refused</td><td>ignored</td><td class="g v" style="--k:3">Cooling</td><td>ignored</td></tr>
+<tr><th scope="row" class="n1" style="--k:4">Cooling</th><td>refused</td><td>refused</td><td>ignored</td><td class="g v" style="--k:4">Shut</td></tr>
+</tbody>
+</table>
+</section>
+</body>
+</html>

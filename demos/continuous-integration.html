@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern Quay ferry app, one morning</title>
+<style id="scene">
+:root{--bg:#dce8e6;--ink:#10263b;--band:#f3f8f6;--ok:#0f7a57;--no:#cf2a1b;--ines:#2563d6;--ruth:#e39c00;--tomo:#e0679f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.pic{display:block;width:100%;height:100vh;overflow:visible}
+.wide{min-height:600px}
+.tall{display:none;min-height:740px}
+.defs{position:absolute;width:0;height:0}
+text{fill:var(--ink);font-size:16px}
+.b{font-weight:700}
+.heads{text-anchor:middle}
+.heads text:nth-child(1){fill:#48606f;font-variant-numeric:tabular-nums}
+.heads text:nth-child(2){font-size:19px;font-weight:700}
+.band{fill:var(--band)}
+.rule{stroke:#c3d4d0;stroke-width:2;fill:none}
+.base{stroke:var(--ink);fill:none}
+.i{--c:var(--ines)}.r{--c:var(--ruth)}.t{--c:var(--tomo)}
+.lines path{fill:none;stroke:var(--c);stroke-width:12}
+.lines circle{fill:var(--c)}
+.go path{fill:none;stroke:#fff;stroke-width:6;stroke-dasharray:4 200;stroke-dashoffset:4;animation:run 14s linear infinite}
+.go path:nth-child(1){animation-delay:-14s}
+.go path:nth-child(2){animation-delay:-12s}
+.go path:nth-child(3){animation-delay:-10s;animation-name:stop;stroke-dasharray:14 200;stroke-dashoffset:14}
+.go path:nth-child(4){animation-delay:-8s}
+.go path:nth-child(5){animation-delay:-6s}
+.go path:nth-child(6){animation-delay:-4s}
+.go path:nth-child(7){animation-delay:-2s}
+@keyframes run{0%{stroke-dashoffset:4}42%,100%{stroke-dashoffset:-100}}
+@keyframes stop{0%{stroke-dashoffset:14}13%,100%{stroke-dashoffset:-100}}
+.back{fill:none;stroke:var(--no);stroke-width:3.5;stroke-dasharray:8 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.tip{fill:var(--no)}
+.halo{fill:none;stroke:var(--no);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:halo 2.8s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
+.red{fill:var(--no);font-weight:700}
+.box{fill:var(--ink)}
+.on{fill:#fff}
+.soft{fill:#c9dbe0}
+.tall text{font-size:13px}
+.tall .lines path{stroke-width:7.5}
+.tall .lines circle{r:8px}
+.tall .go path{stroke-width:4}
+.tall .back{stroke-width:2.5;stroke-dasharray:6 5;animation-name:flow2}
+@keyframes flow2{to{stroke-dashoffset:-11}}
+.tall .rows text:nth-child(odd){font-size:14px;font-weight:700}
+@media (max-width:1000px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.go path,.back,.halo{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="ok"><circle r="15" fill="#fff" stroke="#0f7a57" stroke-width="4"/><path d="M-7 0.5l5 5 9-10" fill="none" stroke="#0f7a57" stroke-width="4"/></g>
+<g id="no"><circle r="21" fill="#cf2a1b"/><path d="M-8-8L8 8M8-8L-8 8" stroke="#fff" stroke-width="5"/></g>
+<g id="col"><use href="#ok" y="290"/><use href="#ok" y="360"/><use href="#ok" y="430"/></g>
+<g id="row"><use href="#ok" transform="translate(160) scale(.72)"/><use href="#ok" transform="translate(212) scale(.72)"/><use href="#ok" transform="translate(264) scale(.72)"/></g>
+<g id="seal"><circle r="30" fill="#0f7a57" stroke="#dce8e6" stroke-width="6"/><path d="M-12 1l8 8 16-17" fill="none" stroke="#fff" stroke-width="6"/></g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="Seven small commits from three developers in one morning. Each drops through three automatic checks into one shared main line. One fails its test, stays out, and returns fixed fifteen minutes later. The main line ends in a tested build, ready for delivery.">
+<path class="band" d="M-2000 205H1010V470H-2000z"/>
+<path class="rule" d="M250 290H1010M250 360H1010M250 430H1010"/>
+<path class="base" d="M-2000 680H1040" stroke-width="28"/>
+
+<text class="b" x="48" y="103" style="font-size:26px">Ferry ticket app,</text>
+<text x="48" y="145" style="font-size:26px">one morning</text>
+
+<text x="48" y="240">Automatic, every commit</text>
+<g class="b"><text x="48" y="297" style="font-size:21px">Merges cleanly</text><text x="48" y="367" style="font-size:21px">Builds</text><text x="48" y="437" style="font-size:21px">Tests pass</text></g>
+<text class="b" x="48" y="646" style="font-size:24px">Shared main line</text>
+
+<g class="heads">
+<g transform="translate(290)"><text y="92">09:10</text><text y="120">Ines</text><text y="146">seat map</text></g>
+<g transform="translate(400)"><text y="92">09:35</text><text y="120">Ruth</text><text y="146">pier names</text></g>
+<g transform="translate(510)"><text y="92">10:05</text><text y="120">Tomo</text><text y="146">fares</text></g>
+<g transform="translate(620)"><text y="92">10:20</text><text y="120">Tomo</text><text y="146">fares, fixed</text></g>
+<g transform="translate(730)"><text y="92">11:00</text><text y="120">Ines</text><text y="146">dog tickets</text></g>
+<g transform="translate(840)"><text y="92">11:40</text><text y="120">Ruth</text><text y="146">tide alert</text></g>
+<g transform="translate(950)"><text y="92">12:15</text><text y="120">Tomo</text><text y="146">refunds</text></g>
+</g>
+
+<rect class="box" x="1030" y="540" width="206" height="196" rx="5"/>
+
+<g class="lines">
+<g class="i"><path d="M290 170V619Q290 659 330 659H1062"/><circle cx="290" cy="170" r="13"/></g>
+<g class="r"><path d="M400 170V605Q400 645 440 645H1062"/><circle cx="400" cy="170" r="13"/></g>
+<g class="t"><path d="M510 170V430"/><circle cx="510" cy="170" r="13"/></g>
+<g class="t"><path d="M620 170V591Q620 631 660 631H1062"/><circle cx="620" cy="170" r="13"/></g>
+<g class="i"><path d="M730 170V577Q730 617 770 617H1062"/><circle cx="730" cy="170" r="13"/></g>
+<g class="r"><path d="M840 170V563Q840 603 880 603H1062"/><circle cx="840" cy="170" r="13"/></g>
+<g class="t"><path d="M950 170V549Q950 589 990 589H1062"/><circle cx="950" cy="170" r="13"/></g>
+</g>
+<g class="go">
+<path pathLength="100" d="M290 170V619Q290 659 330 659H1062"/>
+<path pathLength="100" d="M400 170V605Q400 645 440 645H1062"/>
+<path pathLength="100" d="M510 170V430"/>
+<path pathLength="100" d="M620 170V591Q620 631 660 631H1062"/>
+<path pathLength="100" d="M730 170V577Q730 617 770 617H1062"/>
+<path pathLength="100" d="M840 170V563Q840 603 880 603H1062"/>
+<path pathLength="100" d="M950 170V549Q950 589 990 589H1062"/>
+</g>
+
+<use href="#col" x="290"/><use href="#col" x="400"/><use href="#col" x="620"/><use href="#col" x="730"/><use href="#col" x="840"/><use href="#col" x="950"/>
+<use href="#ok" x="510" y="290"/><use href="#ok" x="510" y="360"/>
+<path class="back" d="M533 430H549Q565 430 565 414V186Q565 170 581 170H592"/>
+<path class="tip" d="M590 162L605 170L590 178z"/>
+<circle class="halo" cx="510" cy="430" r="21"/>
+<use href="#no" x="510" y="430"/>
+<g text-anchor="middle"><text class="red" x="510" y="496">Fare test fails,</text><text class="red" x="510" y="521">so it stays out</text></g>
+
+<text class="b" x="1030" y="502" style="font-size:21px">Ready for delivery</text>
+<use href="#seal" x="1222" y="552"/>
+<text class="b on" x="1084" y="646" style="font-size:29px">Build 41</text>
+<text class="soft" x="1084" y="678">all tests passed</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="Seven small commits from three developers in one morning. Each runs through three automatic checks into one shared main line. One fails its test, stays out, and returns fixed. The main line ends in a tested build, ready for delivery.">
+<rect class="band" x="134" y="46" width="154" height="502"/>
+<path class="rule" d="M160 96V548M212 96V548M264 96V548"/>
+<path class="base" d="M368 -2000V640" stroke-width="16"/>
+
+<text class="b" x="16" y="31" style="font-size:17px">Ferry ticket app, one morning</text>
+<g text-anchor="middle"><text x="211" y="65">Automatic, each time</text><text class="b" x="160" y="88">Merges</text><text class="b" x="212" y="88">Builds</text><text class="b" x="264" y="88">Tests</text></g>
+
+<g class="rows">
+<text x="16" y="116">Ines 09:10</text><text x="16" y="136">seat map</text>
+<text x="16" y="180">Ruth 09:35</text><text x="16" y="200">pier names</text>
+<text x="16" y="244">Tomo 10:05</text><text x="16" y="264">fares</text>
+<text x="16" y="322">Tomo 10:20</text><text x="16" y="342">fares, fixed</text>
+<text x="16" y="386">Ines 11:00</text><text x="16" y="406">dog tickets</text>
+<text x="16" y="450">Ruth 11:40</text><text x="16" y="470">tide alert</text>
+<text x="16" y="514">Tomo 12:15</text><text x="16" y="534">refunds</text>
+</g>
+
+<rect class="box" x="164" y="632" width="212" height="126" rx="4"/>
+
+<g class="lines">
+<g class="i"><path d="M120 120H339Q355 120 355 136V654"/><circle cx="120" cy="120" r="8"/></g>
+<g class="r"><path d="M120 184H330Q346 184 346 200V654"/><circle cx="120" cy="184" r="8"/></g>
+<g class="t"><path d="M120 248H264"/><circle cx="120" cy="248" r="8"/></g>
+<g class="t"><path d="M120 326H321Q337 326 337 342V654"/><circle cx="120" cy="326" r="8"/></g>
+<g class="i"><path d="M120 390H312Q328 390 328 406V654"/><circle cx="120" cy="390" r="8"/></g>
+<g class="r"><path d="M120 454H303Q319 454 319 470V654"/><circle cx="120" cy="454" r="8"/></g>
+<g class="t"><path d="M120 518H294Q310 518 310 534V654"/><circle cx="120" cy="518" r="8"/></g>
+</g>
+<g class="go">
+<path pathLength="100" d="M120 120H339Q355 120 355 136V654"/>
+<path pathLength="100" d="M120 184H330Q346 184 346 200V654"/>
+<path pathLength="100" d="M120 248H264"/>
+<path pathLength="100" d="M120 326H321Q337 326 337 342V654"/>
+<path pathLength="100" d="M120 390H312Q328 390 328 406V654"/>
+<path pathLength="100" d="M120 454H303Q319 454 319 470V654"/>
+<path pathLength="100" d="M120 518H294Q310 518 310 534V654"/>
+</g>
+
+<use href="#row" y="120"/><use href="#row" y="184"/><use href="#row" y="326"/><use href="#row" y="390"/><use href="#row" y="454"/><use href="#row" y="518"/>
+<use href="#ok" transform="translate(160 248) scale(.72)"/><use href="#ok" transform="translate(212 248) scale(.72)"/>
+<path class="back" d="M264 262V267Q264 275 256 275H128Q120 275 120 283V306"/>
+<path class="tip" d="M114 305L120 316L126 305z"/>
+<circle class="halo" cx="264" cy="248" r="14"/>
+<use href="#no" transform="translate(264 248) scale(.68)"/>
+<text class="red" x="132" y="297">Test fails, stays out</text>
+
+<text class="b" x="292" y="588" text-anchor="end" style="font-size:17px">Shared main line</text>
+<g class="b"><text x="16" y="692" style="font-size:18px">Ready for</text><text x="16" y="719" style="font-size:18px">delivery</text></g>
+<use href="#seal" transform="translate(174 640) scale(.7)"/>
+<text class="b on" x="186" y="705" style="font-size:25px">Build 41</text>
+<text class="soft" x="186" y="733" style="font-size:14px">all tests passed</text>
+</svg>
+</body>
+</html>

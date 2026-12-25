@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Line: booking a crossing</title>
+<style id="scene">
+:root{--sea:#cfe0e3;--ink:#0f2d3d;--sun:#ffcb2e;--red:#c8391f;--mute:#3f606c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh}
+.tall{display:none;min-height:800px}
+text{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink);font-weight:500}
+.mid,.d text{text-anchor:middle}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.b{font-weight:700;letter-spacing:-.02em}
+.rule{fill:var(--ink)}
+.on{fill:#fff}
+.soft{fill:#b9d2d9}
+.sun{fill:var(--sun)}
+.d path,.d use{fill:var(--red);stroke:var(--red);stroke-width:3;stroke-linejoin:round}
+.d text{fill:#fff}
+.d.c use{fill:#f3f8f8;stroke-dasharray:9 6}
+.d.c text{fill:#8f2410}
+.by{fill:none;stroke:var(--mute);stroke-width:3;stroke-dasharray:4 8}
+.tip{fill:none;stroke:var(--mute);stroke-width:3}
+.x{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round}
+.halo{fill:var(--sea)}
+.no{fill:var(--mute);text-decoration:line-through;text-decoration-color:var(--red)}
+.ar{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.wide .s{font-size:24px}
+.wide .t{font-size:22px}
+.wide .n{font-size:36px}
+.tall .s{font-size:15px}
+.tall .t{font-size:12px}
+.tall .n{font-size:15px;letter-spacing:0}
+.tall .d use{stroke-width:2}
+.tall .d.c use{stroke-dasharray:6 4}
+.tall .by,.tall .tip{stroke-width:2;stroke-dasharray:3 5}
+.tall .tip{stroke-dasharray:none}
+.tall .x{stroke-width:4.5}
+.tall .ar{stroke-width:2.2}
+
+/* one detail is always docked; the other two wait below */
+.d{transform:translateY(70px);animation:dock 12s cubic-bezier(.45,0,.3,1) infinite}
+.d.a{transform:none;animation-delay:-1s}
+.d.b2{animation-delay:-9s}
+.d.c{animation-delay:-5s}
+@keyframes dock{
+  0%{transform:translateY(70px)}
+  5%,33.4%{transform:translateY(0)}
+  38.4%,100%{transform:translateY(70px)}
+}
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .wide{display:none}
+  .tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){.d{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="big" d="M-150 67L0 0 150 67V167H-150Z"/>
+    <path id="small" d="M-49 30L0 0 49 30V150H-49Z"/>
+    <path id="down" d="M0 0V32M-10 22L0 32 10 22"/>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="BookCrossing points down to the SeatStore interface. SqlSeats, CloudSeats and FakeSeats point up to the same interface and take turns plugging in, while BookCrossing stays the same.">
+  <path class="by" d="M298 126H70V652H128"/>
+  <path class="tip" d="M120 642L132 652 120 662"/>
+  <circle class="halo" cx="70" cy="285" r="24"/>
+  <path class="x" d="M58 273L82 297M82 273L58 297"/>
+  <text class="m t no" x="98" y="292">new SqlSeats()</text>
+
+  <path class="rule" d="M300 28H980V216L640 369 300 216Z"/>
+  <g class="mid">
+    <text class="b on" x="640" y="104" font-size="72">BookCrossing</text>
+    <text class="s soft" x="640" y="170">business rule</text>
+    <text class="s sun" x="640" y="232">Same code, whatever is plugged in</text>
+  </g>
+  <use class="ar" href="#down" x="902" y="263"/>
+  <text class="s" x="924" y="290">depends on it</text>
+
+  <path class="sun" d="M115 318H507L640 378 773 318H1165V560H1138L985 491 832 560H793L640 491 487 560H448L295 491 142 560H115Z"/>
+  <text class="m t" x="142" y="354">interface</text>
+  <g class="mid">
+    <text class="b" x="640" y="452" font-size="56">SeatStore</text>
+    <text class="m s" x="310" y="448">free(sailing)</text>
+    <text class="m s" x="970" y="448">hold(sailing, party)</text>
+  </g>
+
+  <g transform="translate(295 500)"><g class="d a">
+    <use href="#big"/>
+    <text class="b n" y="88">SqlSeats</text>
+    <text class="t" y="132">harbour database</text>
+  </g></g>
+  <g transform="translate(640 500)"><g class="d b2">
+    <use href="#big"/>
+    <text class="b n" y="88">CloudSeats</text>
+    <text class="t" y="132">hosted service</text>
+  </g></g>
+  <g transform="translate(985 500)"><g class="d c">
+    <use href="#big"/>
+    <text class="b n" y="88">FakeSeats</text>
+    <text class="t" y="132">unit tests, no database</text>
+  </g></g>
+
+  <use class="ar" href="#down" transform="translate(548 783) scale(1 -1)"/>
+  <text class="s" x="570" y="776">depend on it too</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="BookCrossing points down to the SeatStore interface. SqlSeats, CloudSeats and FakeSeats point up to the same interface and take turns plugging in, while BookCrossing stays the same.">
+  <path class="by" d="M49 110H22V600H42"/>
+  <path class="tip" d="M38 594L45 600 38 606"/>
+  <circle class="halo" cx="22" cy="274" r="14"/>
+  <path class="x" d="M15 267L29 281M29 267L15 281"/>
+  <text class="m t no" x="38" y="279">new SqlSeats()</text>
+
+  <path class="rule" d="M50 40H370V215L210 311 50 215Z"/>
+  <g class="mid">
+    <text class="b on" x="210" y="92" font-size="40">BookCrossing</text>
+    <text class="s soft" x="210" y="134">business rule</text>
+    <text class="s sun" x="210" y="188">Same code, whatever</text>
+    <text class="s sun" x="210" y="211">is plugged in</text>
+  </g>
+  <use class="ar" href="#down" transform="translate(280 263) scale(.55)"/>
+  <text x="291" y="279" font-size="13">depends on it</text>
+
+  <path class="sun" d="M40 293H170L210 317 250 293H380V500H368L317 469 266 500H261L210 469 159 500H154L103 469 52 500H40Z"/>
+  <text class="m" x="52" y="316" font-size="13">interface</text>
+  <g class="mid">
+    <text class="b" x="210" y="372" font-size="38">SeatStore</text>
+    <text class="m s" x="210" y="410">free(sailing)</text>
+    <text class="m s" x="210" y="436">hold(sailing, party)</text>
+  </g>
+
+  <g transform="translate(103 474)"><g class="d a">
+    <use href="#small"/>
+    <text class="b n" y="58">SqlSeats</text>
+    <text class="t" y="86">harbour</text>
+    <text class="t" y="104">database</text>
+  </g></g>
+  <g transform="translate(210 474)"><g class="d b2">
+    <use href="#small"/>
+    <text class="b n" y="58">CloudSeats</text>
+    <text class="t" y="86">hosted</text>
+    <text class="t" y="104">service</text>
+  </g></g>
+  <g transform="translate(317 474)"><g class="d c">
+    <use href="#small"/>
+    <text class="b n" y="58">FakeSeats</text>
+    <text class="t" y="86">unit tests,</text>
+    <text class="t" y="104">no database</text>
+  </g></g>
+
+  <use class="ar" href="#down" transform="translate(146 749) scale(.6 -.6)"/>
+  <text class="s" x="160" y="745">depend on it too</text>
+</svg>
+</body>
+</html>

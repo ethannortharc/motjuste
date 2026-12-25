@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happiness, six ways</title>
+<style id="core">
+.writing-system{
+  --ground:#1a1650;       /* chart background */
+  --tray:#0f0b36;         /* recessed letter tray */
+  --ink:#f6f4ff;          /* plain letters */
+  --quiet:#bdb6f5;        /* captions */
+  --line:#7268d8;         /* branches from tray to rules */
+  --spelling:#ffca45;     /* spelling cards and letters */
+  --accents:#ff8f7e;      /* accent cards and letters */
+  --punctuation:#86d3ff;  /* punctuation cards and marks */
+  --type:"Times New Roman",Times,"Liberation Serif",serif; /* must cover every language shown */
+  --label:"Avenir Next","Segoe UI",system-ui,sans-serif;   /* captions */
+  --pad:32px;             /* space around the chart */
+  container-type:inline-size;display:grid;box-sizing:border-box;margin:0;padding:var(--pad);
+  background:var(--ground);color:var(--ink);font:500 12px/1.3 var(--label)
+}
+.writing-system *{box-sizing:border-box;margin:0}
+.writing-system__chart{display:grid;grid-template-columns:22cqi minmax(0,1fr);grid-auto-rows:1fr;gap:16px 0}
+.writing-system__label{grid-column:1/-1;font-size:14px;line-height:24px;color:var(--quiet)}
+
+/* the script: loose letters, no order yet */
+.writing-system__script{grid-row:1/4;display:grid;grid-template-rows:auto 1fr}
+.writing-system__tray{display:grid;grid-template-columns:repeat(5,1fr);place-items:center;padding:12px;
+  border:2px solid var(--line);border-radius:6px;background:var(--tray);box-shadow:inset 0 10px 24px #0007;
+  font:400 4.2cqi/1.1 var(--type)}
+.writing-system__tray b{font-weight:400;rotate:-7deg}
+.writing-system__tray b:nth-child(3n){rotate:13deg}
+.writing-system__tray b:nth-child(4n+1){rotate:-16deg;translate:0 .12em}
+.writing-system__tray b:nth-child(5n+3){rotate:6deg;translate:0 -.14em}
+.writing-system__tray b:nth-child(7n+4){rotate:22deg}
+
+/* one row per language: + conventions = written page */
+.writing-system__row{display:grid;grid-template-columns:5.4cqi 27.5cqi 4.6cqi minmax(0,1fr)}
+.writing-system__op{display:grid;place-items:center;padding-top:24px;font-size:clamp(28px,3.4cqi,44px);line-height:1}
+.writing-system__op--plus{background:linear-gradient(90deg,var(--line) 22%,#0000 0 78%,var(--line) 0) center/100% 2px no-repeat content-box}
+.writing-system__rules{display:grid;grid-template:auto 1fr/repeat(3,minmax(0,1fr));column-gap:6px}
+.writing-system__spelling{--c:var(--spelling)}
+.writing-system__accents{--c:var(--accents)}
+.writing-system__punctuation{--c:var(--punctuation)}
+.writing-system__card{display:flex;flex-direction:column;justify-content:space-between;min-height:72px;padding:7px 6px 8px 7px;
+  border-radius:3px;background:var(--c);color:var(--ground)}
+.writing-system__card b{font:400 clamp(26px,2.9cqi,38px)/1.1 var(--type);white-space:nowrap}
+.writing-system__card--none{background:none;color:var(--c);box-shadow:inset 0 0 0 2px}
+.writing-system__result{display:grid;grid-template-rows:auto 1fr;align-items:center}
+.writing-system__word{font:400 7.9cqi/1.15 var(--type);letter-spacing:-.02em;white-space:nowrap}
+.writing-system__word mark{background:none;color:var(--c)}
+
+@container (max-width:900px){
+  .writing-system__chart{display:block}
+  .writing-system__tray{grid-template-columns:repeat(10,1fr);row-gap:12px;font-size:clamp(28px,6cqi,48px)}
+  .writing-system__row{grid-template-columns:40px minmax(0,1fr);row-gap:8px;padding-top:22px;
+    background:linear-gradient(var(--line),var(--line)) 0 0/2px 100% no-repeat}
+  .writing-system__row:last-child{background-size:2px 83px}
+  .writing-system__word{font-size:min(16cqi,110px)}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#1a1650;color:#f6f4ff;font:500 14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{box-sizing:border-box;min-height:100vh;padding:34px 40px 36px;display:grid;gap:22px 24px;
+  grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,1fr) 188px}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
+h1,h2,p{margin:0}
+h1{font:400 46px/1.1 "Times New Roman",Times,"Liberation Serif",serif;letter-spacing:-.02em}
+header p,.panel span{color:#bdb6f5}
+.writing-system{--pad:0px;grid-column:1/3}
+.panel{box-sizing:border-box;min-width:0;padding:16px 22px 22px;border-radius:6px;background:#2a2470;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.panel div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+h2{font:inherit}
+.say{position:relative;white-space:nowrap}
+.arabic .say{padding-bottom:10px;font:400 48px/1.6 "Noto Naskh Arabic","Geeza Pro","Sakkal Majalla","Times New Roman",serif}
+.hindi .say{align-self:start;padding-bottom:10px;font:400 48px/1.6 "Kohinoor Devanagari","Noto Serif Devanagari","Nirmala UI","Devanagari MT",serif;
+  background:linear-gradient(#fff 38%,#a99eff 62%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chinese{grid-area:1/3/4/4;padding:16px 18px 22px;justify-content:start;gap:24px}
+.chinese .say{flex:1;align-self:center;writing-mode:vertical-rl;padding-block-start:14px;
+  font:400 54px/1.25 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;letter-spacing:.4em}
+/* reading guide: logical insets, so it follows each text's own direction */
+.guide::before,.guide::after{content:"";position:absolute;inset-block-end:4px;inset-inline-start:0;block-size:2px;inline-size:100%;background:#7268d8}
+.guide::after{inset-block-end:0;block-size:10px;inline-size:10px;border-radius:50%;background:#f6f4ff}
+.chinese .guide::before{inset-block:4px auto}
+.chinese .guide::after{inset-block:0 auto}
+@media (prefers-reduced-motion:no-preference){
+  .guide::after{animation:read 7s ease-in-out infinite}
+}
+@keyframes read{
+  0%{inset-inline-start:0;opacity:0}
+  8%{opacity:1}
+  85%{inset-inline-start:calc(100% - 10px);opacity:1}
+  100%{inset-inline-start:calc(100% - 10px);opacity:0}
+}
+@media (max-width:1180px){
+  main{grid-template:none/repeat(2,minmax(0,1fr))}
+  .chinese{grid-area:auto/1/auto/3;flex-direction:row;justify-content:space-between}
+  .chinese div{flex-direction:column;justify-content:start}
+  .chinese .say{flex:none;font-size:42px;letter-spacing:.14em}
+}
+@media (max-width:760px){
+  main{padding:26px 24px 28px;gap:22px 0}
+  h1{font-size:40px}
+  .panel{grid-column:1/3}
+  .panel+.panel{margin-top:-10px}
+  .arabic .say,.hindi .say{font-size:38px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Happiness, six ways</h1>
+    <p>Three share an alphabet. Nobody shares a rulebook.</p>
+  </header>
+
+<!-- use:start -->
+<figure class="writing-system">
+  <div class="writing-system__chart">
+    <div class="writing-system__script">
+      <p class="writing-system__label">Latin script</p>
+      <div class="writing-system__tray" aria-hidden="true"><b>t</b><b>a</b><b>G</b><b>n</b><b>e</b><b>s</b><b>h</b><b>R</b><b>c</b><b>i</b><b>o</b><b>w</b><b>z</b><b>p</b><b>u</b><b>k</b><b>A</b><b>d</b><b>y</b><b>m</b><b>l</b><b>b</b><b>f</b><b>Q</b><b>r</b><b>g</b><b>j</b><b>v</b><b>q</b><b>x</b></div>
+    </div>
+    <div class="writing-system__row">
+      <span class="writing-system__op writing-system__op--plus">+</span>
+      <div class="writing-system__rules">
+        <p class="writing-system__label">English conventions</p>
+        <p class="writing-system__card writing-system__spelling">Spelling <b>pp ss</b></p>
+        <p class="writing-system__card writing-system__card--none writing-system__accents">Accents <b>none</b></p>
+        <p class="writing-system__card writing-system__punctuation">Punctuation <b>“ ”</b></p>
+      </div>
+      <span class="writing-system__op">=</span>
+      <div class="writing-system__result">
+        <p class="writing-system__label">Written English</p>
+        <p class="writing-system__word"><mark class="writing-system__punctuation">“</mark>ha<mark class="writing-system__spelling">pp</mark>ine<mark class="writing-system__spelling">ss</mark><mark class="writing-system__punctuation">”</mark></p>
+      </div>
+    </div>
+    <div class="writing-system__row">
+      <span class="writing-system__op writing-system__op--plus">+</span>
+      <div class="writing-system__rules">
+        <p class="writing-system__label">Polish conventions</p>
+        <p class="writing-system__card writing-system__spelling">Spelling <b lang="pl">sz cz</b></p>
+        <p class="writing-system__card writing-system__accents">Accents <b lang="pl">ę ś</b></p>
+        <p class="writing-system__card writing-system__punctuation">Punctuation <b lang="pl">„ ”</b></p>
+      </div>
+      <span class="writing-system__op">=</span>
+      <div class="writing-system__result">
+        <p class="writing-system__label">Written Polish</p>
+        <p class="writing-system__word" lang="pl"><mark class="writing-system__punctuation">„</mark><mark class="writing-system__spelling">szcz</mark><mark class="writing-system__accents">ęś</mark>cie<mark class="writing-system__punctuation">”</mark></p>
+      </div>
+    </div>
+    <div class="writing-system__row">
+      <span class="writing-system__op writing-system__op--plus">+</span>
+      <div class="writing-system__rules">
+        <p class="writing-system__label">Vietnamese conventions</p>
+        <p class="writing-system__card writing-system__spelling">Spelling <b lang="vi">nh ph</b></p>
+        <p class="writing-system__card writing-system__accents">Accents <b lang="vi">ạ ú</b></p>
+        <p class="writing-system__card writing-system__punctuation">Punctuation <b lang="vi">“ ”</b></p>
+      </div>
+      <span class="writing-system__op">=</span>
+      <div class="writing-system__result">
+        <p class="writing-system__label">Written Vietnamese</p>
+        <p class="writing-system__word" lang="vi"><mark class="writing-system__punctuation">“</mark>h<mark class="writing-system__accents">ạ</mark><mark class="writing-system__spelling">nh</mark> <mark class="writing-system__spelling">ph</mark><mark class="writing-system__accents">ú</mark>c<mark class="writing-system__punctuation">”</mark></p>
+      </div>
+    </div>
+  </div>
+</figure>
+<!-- use:end -->
+
+  <section class="panel arabic">
+    <div><h2>Arabic</h2><span>← right to left</span></div>
+    <p class="say guide" lang="ar" dir="rtl">السعادة بين السطور</p>
+  </section>
+  <section class="panel hindi">
+    <div><h2>Hindi, in Devanagari</h2><span>hung from a headline</span></div>
+    <p class="say" lang="hi">खुशी पंक्तियों के बीच</p>
+  </section>
+  <section class="panel chinese">
+    <div><h2>Chinese</h2><span>↓ in columns</span></div>
+    <p class="say guide" lang="zh-CN">幸福在字里行间<br>一笔一画写成诗</p>
+  </section>
+</main>
+</body>
+</html>

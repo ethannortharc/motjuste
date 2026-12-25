@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One harbour ferry, built from two halves</title>
+<style id="scene">
+:root{--bg:#cfe4e1;--ink:#14303f;--red:#c93a22;--sea:#1d6670;--sun:#f6bd34}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+.v{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{fill:var(--ink);font-family:"Avenir Next","Segoe UI",Ubuntu,system-ui,sans-serif;font-weight:500}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:600}
+.b{font-weight:800}
+.c{text-anchor:middle}.e{text-anchor:end}
+.w{fill:#fff}.r{fill:var(--red)}
+.ln{stroke:var(--ink);stroke-width:5;fill:none}
+.wl{stroke:#fff;stroke-width:3;fill:none;opacity:.75}
+.sq{stroke:var(--red);stroke-width:3.5;fill:none}
+.tri{fill:var(--bg);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.head{fill:var(--ink)}
+.see{color:var(--red);--h:#fffaf2;--g:var(--ink)}
+.run{color:var(--ink);--h:#24536f;--g:#a9d3dc}
+.joint{stroke:var(--sun);stroke-width:9}
+.win{stroke:var(--ink)}
+.dot{fill:var(--sun);stroke:var(--ink);stroke-width:3}
+.gear circle:first-child{fill:#a9d3dc;stroke:#a9d3dc}
+.hub{fill:#24536f}
+.gear path{stroke:#24536f;stroke-width:5}
+.ring{fill:none;stroke:var(--sun);stroke-width:6}
+.cur{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.wide{--d:58px;--s:320px}.tall{--d:20px;--s:160px}
+.gear,.ring{transform-box:fill-box;transform-origin:center}
+.l .dot{animation:l 9s linear infinite both}
+.l .dot:nth-child(2){animation-delay:1.8s}
+.l .dot:nth-child(3){animation-delay:3.6s}
+.p{animation:p 9s linear infinite both}
+.ring{animation:ring 9s ease-out infinite both}
+.gear{--a:360deg;animation:turn 9s linear infinite}
+.gear.s{--a:-560deg}
+.wave{animation:sail 9s linear infinite}
+@keyframes l{0%{transform:translateX(var(--d));opacity:0}3%,13%{opacity:1}16%,100%{transform:translateX(calc(var(--d)*-1));opacity:0}}
+@keyframes p{0%,56%{transform:translateX(calc(var(--d)*-1));opacity:0}59%,67%{opacity:1}70%,100%{transform:translateX(var(--d));opacity:0}}
+@keyframes ring{0%,51%{transform:scale(.3);opacity:0}54%{opacity:1}64%,100%{transform:scale(1.4);opacity:0}}
+@keyframes turn{0%{transform:rotate(0)}69%,100%{transform:rotate(var(--a))}}
+@keyframes sail{0%{transform:translateX(0)}71%,100%{transform:translateX(var(--s))}}
+@media (max-width:760px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.l .dot,.p,.ring,.gear,.wave{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="w" width="80" height="20" patternUnits="userSpaceOnUse"><path d="M0 10Q20 0 40 10T80 10V21H0Z" fill="#1d6670"/></pattern>
+<g id="half">
+<path d="M-190 -98L-200 -150H-340L-352 -98Z" fill="var(--h)"/>
+<path d="M-216 -134H-324V-114H-216Z" fill="var(--g)"/>
+<path d="M-190 -150H-350" stroke="currentColor" stroke-width="8"/>
+<path d="M0 0V-100H-380L-400 0Z" fill="var(--h)"/>
+<path d="M0 -100H-390" stroke="currentColor" stroke-width="8"/>
+<path d="M0 0H-430L-500 -34L-512 -22L-430 90Q-418 104 -396 104H0Z" fill="currentColor"/>
+</g>
+<g id="stub">
+<path d="M-42 -83L-46 -112H-100L-104 -83Z" fill="var(--h)"/>
+<path d="M-54 -104H-92V-93H-54Z" fill="var(--g)"/>
+<path d="M-40 -112H-106" stroke="currentColor" stroke-width="5"/>
+<path d="M0 0V-84H-108L-116 0Z" fill="var(--h)"/>
+<path d="M0 -84H-113" stroke="currentColor" stroke-width="5"/>
+<path d="M0 0H-126L-146 -16L-151 -9L-130 50Q-126 58 -116 58H0Z" fill="currentColor"/>
+</g>
+<g id="map">
+<path d="M-45 -30L-15 -40V30L-45 40ZM15 -30L45 -40V30L15 40Z" fill="#fffaf2"/>
+<path d="M-15 -40L15 -30V40L-15 30Z" fill="#a5cbc7"/>
+<path d="M-45 22L-15 6L15 24L45 4" fill="none" stroke="#1d6670" stroke-width="4" stroke-dasharray="8 6"/>
+<path d="M0 14C-26 -14 -20 -42 0 -42S26 -14 0 14Z" fill="#c93a22"/><circle cy="-21" r="7" fill="#fffaf2"/>
+</g>
+<g id="clock" fill="none" stroke="#14303f" stroke-linecap="round">
+<circle r="38" fill="#fffaf2" stroke-width="8"/>
+<circle r="28" pathLength="48" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1 3"/>
+<path d="M0 -20V0L13 9" stroke-width="6"/>
+</g>
+<path id="sq" d="M0 0q4 -7 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0 8 0"/>
+<path id="tri" d="M0 0L16 26H-16Z"/>
+<path id="cur" d="M0 0V34L8 27L14 40L21 37L15 24H26Z"/>
+</defs>
+</svg>
+
+<svg class="v wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry in two halves. FerryMarker extends MapMarker, FerryEngine extends Thread. The engine calls moveTo on the marker, the marker calls pause on the engine.">
+<use href="#map" x="172" y="104"/>
+<text class="b" x="236" y="94" font-size="36">MapMarker</text>
+<text x="237" y="141" font-size="21">draws, gets clicks</text>
+<use href="#clock" x="872" y="104"/>
+<text class="b" x="932" y="94" font-size="36">Thread</text>
+<text x="933" y="141" font-size="21">runs by itself</text>
+<path class="ln" d="M120 168H460M820 168H1160M290 198V348M990 198V348"/>
+<use href="#tri" class="tri" x="290" y="172"/><use href="#tri" class="tri" x="990" y="172"/>
+<text class="m" x="312" y="278" font-size="22">extends</text>
+<text class="m" x="1012" y="278" font-size="22">extends</text>
+
+<text class="m c" x="640" y="84" font-size="26" textLength="296">class Ferry extends</text>
+<text class="m c" x="640" y="121" font-size="26" textLength="265">MapMarker, Thread</text>
+<use href="#sq" class="sq" x="678" y="137"/>
+<text class="r c" x="640" y="173" font-size="21" style="font-weight:700">only one parent allowed</text>
+
+<use href="#half" class="see" transform="translate(560 500)"/>
+<use href="#half" class="run" transform="translate(720 500) scale(-1 1)"/>
+<path class="win" d="M195 450H446" stroke-width="36" stroke-dasharray="30 14"/>
+<g class="gear"><circle cx="950" cy="450" r="37" stroke-width="13" pathLength="28" stroke-dasharray="1"/><circle class="hub" cx="950" cy="450" r="9"/><path d="M950 422V436M950 464V478M922 450H936M964 450H978"/></g>
+<g class="gear s"><circle cx="1015" cy="450" r="23" stroke-width="13" pathLength="18" stroke-dasharray="1"/><circle class="hub" cx="1015" cy="450" r="8"/></g>
+<g class="gear s"><circle cx="885" cy="450" r="23" stroke-width="13" pathLength="18" stroke-dasharray="1"/><circle class="hub" cx="885" cy="450" r="8"/></g>
+<path class="joint" d="M560 396V590M720 396V590"/>
+<text class="m r e" x="546" y="457" font-size="22">engine</text>
+<text class="m" x="734" y="457" font-size="22" style="fill:#f6bd34">marker</text>
+<text class="b w c" x="354" y="553" font-size="40">FerryMarker</text>
+<text class="b w c" x="926" y="553" font-size="40">FerryEngine</text>
+
+<text class="m c" x="640" y="416" font-size="24">moveTo(x)</text>
+<path class="ln" d="M714 438H584M566 482H696"/>
+<path class="head" d="M568 438L590 426V450ZM712 482L690 470V494Z"/>
+<g class="l"><circle class="dot" cx="640" cy="438" r="10"/><circle class="dot" cx="640" cy="438" r="10"/><circle class="dot" cx="640" cy="438" r="10"/></g>
+<circle class="dot p" cx="640" cy="482" r="10"/>
+<text class="m c" x="640" y="522" font-size="24">pause()</text>
+
+<circle class="ring" cx="140" cy="520" r="22"/>
+<use href="#cur" class="cur" x="140" y="520"/>
+
+<g transform="translate(0 574)"><rect class="wave" x="-2400" width="6400" height="20" fill="url(#w)"/><rect x="-2400" y="19" width="6400" height="3000" fill="#1d6670"/></g>
+<text class="w c" x="320" y="662" font-size="24">you see it and click it</text>
+<text class="w c" x="960" y="662" font-size="24">it sails by itself</text>
+<path class="wl" d="M50 712V740M50 726H535M745 726H1230M1230 712V740"/>
+<text class="b w c" x="640" y="738" font-size="36">one ferry</text>
+</svg>
+
+<svg class="v tall" viewBox="0 0 390 800" role="img" aria-label="A ferry in two halves: FerryMarker extends MapMarker, FerryEngine extends Thread, and each calls the other.">
+<text class="m c" x="195" y="42" font-size="17" textLength="194">class Ferry extends</text>
+<text class="m c" x="195" y="69" font-size="17" textLength="173">MapMarker, Thread</text>
+<use href="#sq" class="sq" transform="translate(220 81) scale(.64)"/>
+<text class="r c" x="195" y="107" font-size="15" style="font-weight:700">only one parent allowed</text>
+
+<use href="#map" transform="translate(88 160) scale(.66)"/>
+<use href="#clock" transform="translate(302 160) scale(.66)"/>
+<text class="b c" x="88" y="215" font-size="23">MapMarker</text>
+<text class="b c" x="302" y="215" font-size="23">Thread</text>
+<text class="c" x="88" y="246" font-size="14">draws, gets clicks</text>
+<text class="c" x="302" y="246" font-size="14">runs by itself</text>
+<path class="ln" style="stroke-width:3" d="M14 262H162M228 262H376M88 282V406M302 282V406"/>
+<use href="#tri" class="tri" transform="translate(88 265) scale(.7)"/><use href="#tri" class="tri" transform="translate(302 265) scale(.7)"/>
+<text class="m" x="99" y="342" font-size="14">extends</text>
+<text class="m" x="313" y="342" font-size="14">extends</text>
+
+<use href="#stub" class="see" transform="translate(161 520)"/>
+<use href="#stub" class="run" transform="translate(229 520) scale(-1 1)"/>
+<path class="win" d="M62 479H98" stroke-width="24" stroke-dasharray="14 8"/>
+<g class="gear"><circle cx="308" cy="479" r="15" stroke-width="7" pathLength="28" stroke-dasharray="1"/><circle class="hub" cx="308" cy="479" r="5"/></g>
+<path class="joint" style="stroke-width:5" d="M161 434V572M229 434V572"/>
+<text class="m r e" x="155" y="483" font-size="13">engine</text>
+<text class="m" x="235" y="483" font-size="13" style="fill:#f6bd34">marker</text>
+<text class="b w c" x="102" y="548" font-size="16">FerryMarker</text>
+<text class="b w c" x="288" y="548" font-size="16">FerryEngine</text>
+
+<text class="m c" x="195" y="424" font-size="14">moveTo(x)</text>
+<path class="ln" style="stroke-width:3" d="M225 456H174M165 494H216"/>
+<path class="head" d="M166 456L178 449V463ZM224 494L212 487V501Z"/>
+<g class="l"><circle class="dot" cx="195" cy="456" r="6"/><circle class="dot" cx="195" cy="456" r="6"/><circle class="dot" cx="195" cy="456" r="6"/></g>
+<circle class="dot p" cx="195" cy="494" r="6"/>
+<text class="m c" x="195" y="521" font-size="13">pause()</text>
+
+<circle class="ring" style="stroke-width:4" cx="27" cy="524" r="12"/>
+<use href="#cur" class="cur" transform="translate(27 524) scale(.66)"/>
+
+<g transform="translate(0 560)"><rect class="wave" x="-1600" width="4000" height="20" fill="url(#w)"/><rect x="-1600" y="19" width="4000" height="3000" fill="#1d6670"/></g>
+<text class="w c" x="98" y="632" font-size="15">you see it and click it</text>
+<text class="w c" x="292" y="632" font-size="15">it sails by itself</text>
+<path class="wl" style="stroke-width:2" d="M14 682V702M14 692H132M258 692H376M376 682V702"/>
+<text class="b w c" x="195" y="700" font-size="23">one ferry</text>
+</svg>
+</body>
+</html>

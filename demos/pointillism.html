@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noon at Harrow Light</title>
+<style id="core">
+.pointillism {
+  --pt-dot: 9.2px;        /* dot diameter, on a grid of about 10 units */
+  --pt-canvas: #f8efd8;   /* bare canvas between the dots */
+  /* pure pigments: never blended, only placed side by side */
+  --pt-deep: #27388f;   --pt-orange: #f07f23;
+  --pt-blue: #3b73c8;   --pt-peach: #f8bb84;
+  --pt-sky: #7db4e3;    --pt-red: #d9472b;
+  --pt-mist: #b9dbee;   --pt-yellow: #f7cf35;
+  --pt-violet: #6b459f; --pt-lemon: #fcea94;
+  --pt-lilac: #b09ad4;  --pt-lime: #a8c438;
+  --pt-teal: #2f9ea6;   --pt-green: #4f943d;
+  --pt-white: #fffdf5;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A mix is a <pattern> of up to four dot layers, one pigment each:
+   a + b carry the tone, c shifts it, d is the complementary spark. */
+.pointillism__mix { fill: none; stroke-linecap: round; stroke-width: var(--pt-dot); }
+.pointillism__mix > rect { fill: var(--pt-canvas); }
+.pointillism__mix > use:nth-of-type(1) { stroke: var(--a); }
+.pointillism__mix > use:nth-of-type(2) { stroke: var(--b); }
+.pointillism__mix > use:nth-of-type(3) { stroke: var(--c); stroke-width: calc(var(--pt-dot) * .86); }
+.pointillism__mix > use:nth-of-type(4) { stroke: var(--d); stroke-width: calc(var(--pt-dot) * .74); }
+
+.pointillism__mix--sky   { --a: var(--pt-sky);    --b: var(--pt-mist);   --c: var(--pt-blue);   --d: var(--pt-peach); }
+.pointillism__mix--sea   { --a: var(--pt-blue);   --b: var(--pt-teal);   --c: var(--pt-deep);   --d: var(--pt-orange); }
+.pointillism__mix--grass { --a: var(--pt-lime);   --b: var(--pt-yellow); --c: var(--pt-green);  --d: var(--pt-violet); }
+.pointillism__mix--shade { --a: var(--pt-green);  --b: var(--pt-violet); --c: var(--pt-blue);   --d: var(--pt-orange); }
+.pointillism__mix--cliff { --a: var(--pt-peach);  --b: var(--pt-orange); --c: var(--pt-yellow); --d: var(--pt-violet); }
+.pointillism__mix--stone { --a: var(--pt-white);  --b: var(--pt-lemon);  --c: var(--pt-peach);  --d: var(--pt-sky); }
+.pointillism__mix--dusk  { --a: var(--pt-lilac);  --b: var(--pt-sky);    --c: var(--pt-violet); --d: var(--pt-peach); }
+.pointillism__mix--band  { --a: var(--pt-orange); --b: var(--pt-red);    --c: var(--pt-orange); --d: var(--pt-yellow); }
+.pointillism__mix--ember { --a: var(--pt-violet); --b: var(--pt-red);    --c: var(--pt-deep);   --d: var(--pt-orange); }
+
+/* A form has no outline: loose whole dots of its own color break the edge. */
+.pointillism__form {
+  stroke-width: var(--pt-dot);
+  stroke-linecap: round;
+  stroke-dasharray: .1 10 .1 9 .1 12 .1 9 .1 19;
+}
+.pointillism__form--fine { --pt-dot: 6.5px; stroke-dasharray: .1 7 .1 8 .1 6.5 .1 14; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #f8efd8; }
+.board__over { position: absolute; inset: 0; height: 100%; }
+.board__frame { --a: var(--pt-deep); --b: var(--pt-violet); --c: var(--pt-blue); --d: var(--pt-orange); }
+.board__lens { fill: none; stroke: #1d2458; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="pointillism" viewBox="0 0 1280 800" role="img" aria-label="A lighthouse on a grassy headland above a blue sea at noon">
+  <defs>
+    <!-- four hand-scattered dot layers, each turned four ways to hide the repeat -->
+    <g id="pt-a"><path id="pt-a1" d="M5 7h.1M25 8h.1M37 5h.1M14 14h.1M47 16h.1M54 15h.1M5 26h.1M24 26h.1M43 26h.1M26 35h.1M35 34h.1M54 34h.1M5 45h.1M17 45h.1M45 45h.1M26 55h.1M37 54h.1M55 54h.1"/><use href="#pt-a1" transform="rotate(90 60 60)"/><use href="#pt-a1" transform="rotate(180 60 60)"/><use href="#pt-a1" transform="rotate(270 60 60)"/></g>
+    <g id="pt-b"><path id="pt-b1" d="M17 5h.1M44 7h.1M55 5h.1M7 16h.1M27 17h.1M34 14h.1M17 24h.1M37 23h.1M55 24h.1M6 34h.1M13 36h.1M48 36h.1M25 44h.1M34 46h.1M55 43h.1M7 55h.1M15 54h.1M44 55h.1"/><use href="#pt-b1" transform="rotate(90 60 60)"/><use href="#pt-b1" transform="rotate(180 60 60)"/><use href="#pt-b1" transform="rotate(270 60 60)"/></g>
+    <g id="pt-c"><path id="pt-c1" d="M11 10h.1M41 11h.1M21 12h.1M31 21h.1M10 31h.1M50 29h.1M20 40h.1M40 40h.1M31 51h.1M51 50h.1M10 49h.1"/><use href="#pt-c1" transform="rotate(90 60 60)"/><use href="#pt-c1" transform="rotate(180 60 60)"/><use href="#pt-c1" transform="rotate(270 60 60)"/></g>
+    <g id="pt-d"><path id="pt-d1" d="M50 9h.1M20 30h.1M41 19h.1M11 41h.1M49 42h.1"/><use href="#pt-d1" transform="rotate(90 60 60)"/><use href="#pt-d1" transform="rotate(180 60 60)"/><use href="#pt-d1" transform="rotate(270 60 60)"/></g>
+
+    <pattern id="pt-sky" class="pointillism__mix pointillism__mix--sky" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-sea" class="pointillism__mix pointillism__mix--sea" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-grass" class="pointillism__mix pointillism__mix--grass" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(13)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-shade" class="pointillism__mix pointillism__mix--shade" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-cliff" class="pointillism__mix pointillism__mix--cliff" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-stone" class="pointillism__mix pointillism__mix--stone" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(17) scale(.7)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-dusk" class="pointillism__mix pointillism__mix--dusk" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-14) scale(.7)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-band" class="pointillism__mix pointillism__mix--band" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(9) scale(.7)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <pattern id="pt-ember" class="pointillism__mix pointillism__mix--ember" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(33) scale(.7)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+
+    <!-- single-pigment flecks: lay them over a mix to raise density -->
+    <pattern id="pt-more-blue" class="pointillism__mix" style="--a:var(--pt-blue)" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><use href="#pt-a"/></pattern>
+    <pattern id="pt-more-deep" class="pointillism__mix" style="--a:var(--pt-deep)" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(55)"><use href="#pt-b"/></pattern>
+    <pattern id="pt-more-lemon" class="pointillism__mix" style="--a:var(--pt-lemon)" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><use href="#pt-a"/></pattern>
+  </defs>
+
+  <!-- sky: denser blue above, lemon toward the horizon -->
+  <path fill="url(#pt-sky)" d="M0 0H1280V430H0Z"/>
+  <path fill="url(#pt-more-blue)" d="M0 0H1280V170Q1010 250 720 180T440 250Q450 330 446 410H254Q256 300 262 230Q130 190 0 220Z"/>
+  <path fill="url(#pt-more-deep)" d="M0 0H1280V72Q960 130 640 76T0 104Z"/>
+  <path fill="url(#pt-more-lemon)" d="M446 350Q700 310 900 345T1280 320V430H446ZM0 330Q130 300 254 330V430H0Z"/>
+
+  <g id="pt-water">
+    <path fill="url(#pt-sea)" d="M0 430H1280V800H0Z"/>
+    <path fill="url(#pt-more-deep)" d="M500 430H1280V492Q1110 470 930 498T500 480ZM770 800Q960 736 1280 752V800Z"/>
+    <path fill="url(#pt-more-lemon)" d="M700 640Q900 606 1280 640V676Q1000 650 740 690Z"/>
+  </g>
+
+  <!-- headland -->
+  <path class="pointillism__form" fill="url(#pt-cliff)" stroke="var(--pt-orange)" d="M560 424Q640 440 664 500Q690 560 700 610Q742 640 760 700Q776 760 800 806H300Z"/>
+  <path fill="url(#pt-ember)" d="M664 500Q690 560 700 610Q742 640 760 700Q776 760 800 800H742Q724 724 684 682Q644 600 655 500ZM592 560Q622 620 612 690Q640 740 650 800H690Q680 720 650 670Q640 600 620 530Z"/>
+  <path class="pointillism__form" fill="url(#pt-grass)" stroke="var(--pt-lime)" d="M-6 412C120 380 240 392 380 402S580 424 640 470C610 520 560 560 545 620S600 740 620 806H-6Z"/>
+  <path class="pointillism__form" fill="url(#pt-shade)" stroke="var(--pt-green)" d="M-6 680Q170 620 340 690T612 770L620 806H-6Z"/>
+  <path class="pointillism__form" fill="url(#pt-cliff)" stroke="var(--pt-peach)" d="M338 550Q330 600 380 640Q450 690 400 806H520Q540 690 440 630Q384 592 366 550Z"/>
+  <path class="pointillism__form" fill="url(#pt-shade)" stroke="var(--pt-violet)" d="M350 549Q418 550 418 534L540 560Q590 584 516 588Q410 586 350 549Z"/>
+
+  <!-- tower: warm light on the left, violet shade on the right -->
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-stone)" stroke="var(--pt-white)" d="M310 186H390L418 536Q350 556 282 536ZM326 126H374V174H326Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-dusk)" stroke="var(--pt-lilac)" d="M363 186H390L418 536Q396 545 370 548Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-band)" stroke="var(--pt-orange)" d="M306 236Q350 246 394 236L399 296Q350 306 301 296ZM296 356Q350 366 404 356L408 416Q350 426 292 416ZM287 476Q350 486 413 476L418 536Q350 556 282 536ZM318 128Q322 92 350 88Q378 92 382 128Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-ember)" stroke="var(--pt-violet)" d="M364 243Q380 241 394 236L399 296Q382 302 365 303ZM366 363Q386 361 404 356L408 416Q388 421 367 423ZM369 483Q392 481 413 476L418 536Q396 545 370 549ZM358 90Q378 96 382 128H364ZM292 174H408V188H292Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="none" stroke="var(--pt-deep)" d="M294 160H408M338 130V170M350 130V170M362 130V170M350 82V62M334 316V340M341 314V340M326 442V464M333 440V464M334 512V546M341 508V549M348 508V549M355 512V549"/>
+</svg>
+<!-- use:end -->
+
+<svg class="pointillism board__over" viewBox="0 0 1280 800" aria-hidden="true">
+  <defs>
+    <pattern id="frame" class="pointillism__mix board__frame" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="scale(.8)"><rect width="120" height="120"/><use href="#pt-a"/><use href="#pt-b"/><use href="#pt-c"/><use href="#pt-d"/></pattern>
+    <clipPath id="lens"><circle cx="1040" cy="600" r="148"/></clipPath>
+  </defs>
+
+  <!-- low cloud -->
+  <path class="pointillism__form" fill="url(#pt-stone)" stroke="var(--pt-white)" d="M900 338Q912 296 962 304Q984 256 1040 272Q1090 246 1120 290Q1180 282 1196 338Q1050 350 900 338Z"/>
+  <path fill="url(#pt-dusk)" d="M900 338Q960 316 1040 328T1196 338Q1050 352 900 338Z"/>
+
+  <!-- cottage and hedge -->
+  <path class="pointillism__form" fill="url(#pt-shade)" stroke="var(--pt-green)" d="M44 508Q42 462 76 470Q102 442 124 476Q140 494 134 508Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-stone)" stroke="var(--pt-white)" d="M130 440H262V506H130Z"/>
+  <path fill="url(#pt-dusk)" d="M224 440H262V506H224Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-band)" stroke="var(--pt-orange)" d="M118 442L146 392H246L274 442Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="none" stroke="var(--pt-deep)" d="M150 462V482M157 462V482M186 468V504M193 468V504M200 468V504"/>
+
+  <!-- rows of light and shade following the slope -->
+  <path class="pointillism__form" fill="none" stroke="var(--pt-yellow)" d="M40 556Q150 528 262 562M60 582Q170 556 290 592M480 520Q540 506 590 520"/>
+  <path class="pointillism__form" fill="none" stroke="var(--pt-violet)" d="M40 620Q170 584 316 636M50 532Q90 520 128 522M460 494Q530 478 606 494"/>
+  <path class="pointillism__form" fill="none" stroke="var(--pt-red)" d="M70 652Q150 628 240 650M90 720Q180 690 300 740"/>
+
+  <!-- stroller with a parasol -->
+  <path class="pointillism__form" fill="url(#pt-shade)" stroke="var(--pt-violet)" d="M470 676Q520 664 566 682Q520 696 470 676Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-ember)" stroke="var(--pt-deep)" d="M446 678Q444 624 467 600L464 566Q478 556 492 566L489 600Q512 624 510 678Q478 686 446 678Z"/>
+  <circle class="pointillism__form pointillism__form--fine" cx="478" cy="547" r="7" fill="var(--pt-peach)" stroke="var(--pt-peach)"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-band)" stroke="var(--pt-orange)" d="M438 536Q446 496 484 492Q522 498 528 538Q484 522 438 536Z"/>
+
+  <!-- boats -->
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-stone)" stroke="var(--pt-white)" d="M802 346L804 440H760Q790 400 802 346ZM1120 388L1121 428H1102Q1114 410 1120 388Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-band)" stroke="var(--pt-orange)" d="M814 362Q842 404 846 440H814Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="url(#pt-ember)" stroke="var(--pt-deep)" d="M752 447H856L842 463H768ZM1098 432H1134L1128 439H1104Z"/>
+  <path class="pointillism__form pointillism__form--fine" fill="none" stroke="var(--pt-orange)" d="M768 476H846M780 488H834M792 500H822"/>
+  <path class="pointillism__form" fill="none" stroke="var(--pt-white)" d="M708 604Q752 636 772 698Q786 748 812 796M722 602Q768 636 788 700"/>
+
+  <!-- painted border -->
+  <g fill-rule="evenodd">
+    <path class="pointillism__form" fill="url(#frame)" stroke="var(--pt-deep)" d="M-9 -9H1289V809H-9ZM26 26V774H1254V26Z"/>
+    <path fill="url(#pt-more-deep)" d="M0 0H1280V800H0ZM26 26V774H1254V26Z"/>
+  </g>
+
+  <!-- the same water, 4.6 times larger -->
+  <circle cx="1040" cy="600" r="150" fill="var(--pt-canvas)"/>
+  <g clip-path="url(#lens)"><use href="#pt-water" transform="matrix(4.625 0 0 4.625 -2729.4 -2082.5)"/></g>
+  <g class="board__lens">
+    <path stroke-width="2.5" d="M796.2 605.9L953 719.7M801.1 551.2L975.6 466.8"/>
+    <circle cx="815" cy="580" r="32" stroke-width="4"/>
+    <circle cx="1040" cy="600" r="148" stroke-width="12"/>
+    <circle cx="1040" cy="600" r="143" stroke-width="4" style="stroke:var(--pt-canvas)"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>

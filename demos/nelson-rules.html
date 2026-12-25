@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gherkin line 2, brine check</title>
+<style id="scene">
+:root{--ink:#1c3020;--sig:#cf2a14;--paper:#f2f6e4;--a:#dde8b8;--b:#c6d991;--c:#abc76c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{min-height:100vh;padding:26px 44px 24px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,1fr) auto}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap}
+h1{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.025em}
+h1 b,.hit{color:var(--sig);font-weight:700}
+header p{font-size:17px}
+.chart{display:grid;grid-template-columns:46px minmax(0,1fr) 72px;grid-template-rows:auto 1fr;margin-top:12px}
+.cap{grid-column:2;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:6px;font-size:15px}
+.hit{font-size:27px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.sig,.ml,.plot{position:relative;grid-row:2}
+.sig span,.ml span{position:absolute;transform:translateY(-50%);line-height:1.25;white-space:nowrap}
+.sig span{right:10px;font-size:14px}
+.ml span{left:12px;font-size:14px}
+.ml b{display:block;font-size:16px}
+svg{display:block;overflow:hidden}
+.plot svg{position:absolute;inset:0;width:100%;height:100%}
+.defs{position:absolute;width:0;height:0}
+path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.l{stroke-width:1.5}
+.d{stroke-width:6}
+.r{stroke:var(--sig)}
+.d.r{stroke-width:7.5}
+.lim{stroke-width:1.5;stroke-linecap:butt}
+.mean{stroke-width:1;stroke-linecap:butt;stroke-dasharray:5 4}
+.plot .l{stroke-width:2}
+.plot .d{stroke-width:11}
+.plot .l.r{stroke-width:4.5}
+.plot .d.r{stroke-width:17}
+.win{color:var(--sig);transform:translate(160px,0)}
+.win .bar{fill:currentColor}
+.win .pane{fill:#fff;opacity:.58}
+.eight{margin-top:20px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 18px}
+li{font-size:14px;line-height:1.28}
+li svg{width:100%;height:112px;border-top:4px solid transparent}
+li h3{font-size:17px;line-height:1.2;margin:8px 0 3px;font-weight:700}
+li i{font-style:normal;display:inline-block;min-width:17px}
+li.on svg{border-color:var(--sig)}
+li.on h3{color:var(--sig)}
+@media (max-width:1080px){
+ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:640px){
+main{padding:20px 16px 28px;grid-template-rows:auto 330px auto}
+h1{font-size:31px}
+header p{font-size:15px}
+.chart{grid-template-columns:34px minmax(0,1fr) 54px;margin-top:14px}
+.cap{font-size:13px;gap:8px}
+.hit{font-size:18px}
+.sig span{right:6px;font-size:12px}
+.ml span{left:7px;font-size:12px}
+.ml b{font-size:13px}
+.plot .l{stroke-width:1.5}
+.plot .d{stroke-width:7}
+.plot .l.r{stroke-width:3}
+.plot .d.r{stroke-width:11}
+ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+li svg{height:96px}
+.eight{margin-top:26px}
+}
+@media (prefers-reduced-motion:no-preference){
+.win{animation:scan 15s linear infinite}
+}
+@keyframes scan{
+0%{transform:translate(0,0);opacity:0;color:#1c3020}
+4%{transform:translate(0,0);opacity:1;animation-timing-function:steps(16)}
+53.9%{color:#1c3020}
+54%{transform:translate(160px,0);color:#cf2a14}
+97%{opacity:1}
+100%{transform:translate(160px,0);opacity:0;color:#cf2a14}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="z">
+<rect y="-30" width="220" height="60" fill="#dde8b8"/>
+<rect y="-20" width="220" height="40" fill="#c6d991"/>
+<rect y="-10" width="220" height="20" fill="#abc76c"/>
+<path class="lim" d="M0-30H220M0 30H220"/>
+<path class="mean" d="M0 0H220"/>
+</g>
+</defs></svg>
+<main>
+<header>
+<h1>Every jar within limits. <b>Still not chance.</b></h1>
+<p>Gherkin line 2, brine per jar</p>
+</header>
+
+<section class="chart">
+<div class="cap"><span>Each dot is one jar</span><span class="hit">6 rising in a row</span></div>
+<div class="sig" style="grid-column:1">
+<span style="top:8.33%">+3σ</span><span style="top:22.2%">+2σ</span><span style="top:36.1%">+1σ</span><span style="top:63.9%">−1σ</span><span style="top:77.8%">−2σ</span><span style="top:91.67%">−3σ</span>
+</div>
+<div class="plot" style="grid-column:2">
+<svg viewBox="0 -36 220 72" preserveAspectRatio="none" role="img" aria-label="Control chart of 22 jars. All lie between the limits, but the last six rise steadily.">
+<use href="#z"/>
+<g class="win"><rect class="pane" y="-36" width="60" height="72"/><rect class="bar" y="-36" width="60" height="1.1"/></g>
+<path class="l" d="M5-4L15 7L25-11L35-2L45 13L55 3L65-8L75-16L85 5L95 9L105-5L115 2L125-12L135-3L145 6L155-7L165 21"/>
+<path class="d" d="M5-4h.01M15 7h.01M25-11h.01M35-2h.01M45 13h.01M55 3h.01M65-8h.01M75-16h.01M85 5h.01M95 9h.01M105-5h.01M115 2h.01M125-12h.01M135-3h.01M145 6h.01M155-7h.01"/>
+<path class="l r" d="M165 21L175 14L185 6L195-4L205-13L215-23"/>
+<path class="d r" d="M165 21h.01M175 14h.01M185 6h.01M195-4h.01M205-13h.01M215-23h.01"/>
+</svg>
+</div>
+<div class="ml" style="grid-column:3">
+<span style="top:8.33%">limit<b>346 ml</b></span><span style="top:50%">mean<b>340 ml</b></span><span style="top:91.67%">limit<b>334 ml</b></span>
+</div>
+</section>
+
+<section class="eight">
+<h2>Eight patterns that chance rarely makes</h2>
+<ol>
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5-4L15 7L25-11L35 3L45 9L55-6L65-13L75 5L85-2L95-37L105 6L115-8L125 12L135-3L145 8L155-5"/>
+<path class="d" d="M5-4h.01M15 7h.01M25-11h.01M35 3h.01M45 9h.01M55-6h.01M65-13h.01M75 5h.01M85-2h.01M105 6h.01M115-8h.01M125 12h.01M135-3h.01M145 8h.01M155-5h.01"/>
+<path class="d r" d="M95-37h.01"/></svg>
+<h3><i>1</i> Outlier</h3>1 point beyond 3σ</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5 5L15-8L25 12L35-4L45 9L55-12L65 6L75-7L85-13L95-4L105-9L115-16L125-6L135-12L145-3L155-8"/>
+<path class="d" d="M5 5h.01M15-8h.01M25 12h.01M35-4h.01M45 9h.01M55-12h.01M65 6h.01"/>
+<path class="d r" d="M75-7h.01M85-13h.01M95-4h.01M105-9h.01M115-16h.01M125-6h.01M135-12h.01M145-3h.01M155-8h.01"/></svg>
+<h3><i>2</i> Shift</h3>9 in a row on one side of the mean</li>
+
+<li class="on"><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5-5L15 8L25-12L35 3L45-7L55 11L65 2L75-9L85 4L95-3L105 22L115 15L125 7L135-3L145-12L155-22"/>
+<path class="d" d="M5-5h.01M15 8h.01M25-12h.01M35 3h.01M45-7h.01M55 11h.01M65 2h.01M75-9h.01M85 4h.01M95-3h.01"/>
+<path class="d r" d="M105 22h.01M115 15h.01M125 7h.01M135-3h.01M145-12h.01M155-22h.01"/></svg>
+<h3><i>3</i> Trend</h3>6 in a row, all rising or all falling</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5-3L15-14L25-8L35 6L45-12L55 4L65-7L75 11L85-5L95 8L105-13L115 3L125-9L135 7L145-6L155 10"/>
+<path class="d" d="M5-3h.01M15-14h.01"/>
+<path class="d r" d="M25-8h.01M35 6h.01M45-12h.01M55 4h.01M65-7h.01M75 11h.01M85-5h.01M95 8h.01M105-13h.01M115 3h.01M125-9h.01M135 7h.01M145-6h.01M155 10h.01"/></svg>
+<h3><i>4</i> Zigzag</h3>14 in a row, up, down, up, down</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5 6L15-9L25 3L35-5L45 12L55-2L65 8L75-11L85 4L95 9L105-3L115-23L125-12L135-25L145 5L155-4"/>
+<path class="d" d="M5 6h.01M15-9h.01M25 3h.01M35-5h.01M45 12h.01M55-2h.01M65 8h.01M75-11h.01M85 4h.01M95 9h.01M105-3h.01M125-12h.01M145 5h.01M155-4h.01"/>
+<path class="d r" d="M115-23h.01M135-25h.01"/></svg>
+<h3><i>5</i> Near limit</h3>2 of 3 beyond 2σ, same side</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5-5L15 8L25-11L35 3L45-7L55 9L65-4L75 6L85-9L95 2L105 14L115 17L125 6L135 13L145 18L155-3"/>
+<path class="d" d="M5-5h.01M15 8h.01M25-11h.01M35 3h.01M45-7h.01M55 9h.01M65-4h.01M75 6h.01M85-9h.01M95 2h.01M125 6h.01M155-3h.01"/>
+<path class="d r" d="M105 14h.01M115 17h.01M135 13h.01M145 18h.01"/></svg>
+<h3><i>6</i> Leaning</h3>4 of 5 beyond 1σ, same side</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5-16L15 3L25-2L35 4L45 1L55-3L65-5L75 2L85-1L95 3L105 5L115-2L125-4L135 1L145-3L155 2"/>
+<path class="d" d="M5-16h.01"/>
+<path class="d r" d="M15 3h.01M25-2h.01M35 4h.01M45 1h.01M55-3h.01M65-5h.01M75 2h.01M85-1h.01M95 3h.01M105 5h.01M115-2h.01M125-4h.01M135 1h.01M145-3h.01M155 2h.01"/></svg>
+<h3><i>7</i> Too calm</h3>15 in a row within 1σ</li>
+
+<li><svg viewBox="0 -42 160 84" preserveAspectRatio="none" aria-hidden="true"><use href="#z"/>
+<path class="l" d="M5 4L15-7L25 3L35-12L45 6L55-3L65 8L75-5L85 15L95-17L105-13L115 18L125 14L135-19L145 16L155-14"/>
+<path class="d" d="M5 4h.01M15-7h.01M25 3h.01M35-12h.01M45 6h.01M55-3h.01M65 8h.01M75-5h.01"/>
+<path class="d r" d="M85 15h.01M95-17h.01M105-13h.01M115 18h.01M125 14h.01M135-19h.01M145 16h.01M155-14h.01"/></svg>
+<h3><i>8</i> Split</h3>8 in a row outside 1σ, none beyond 3σ</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gridwren, crosswords on any subject</title>
+<style id="core">
+.ai-driven-dynamic-landing{
+  --ink:#15173d;        /* text, rules, blank squares */
+  --paper:#fff;         /* field and squares */
+  --pen:#ffe04a;        /* button and the moving pen */
+  --cell:min(52px,10.9cqi); /* size of one square */
+  --step:.16s;          /* time per letter */
+  --loop:11s;           /* pause before the pen returns */
+  container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;
+  color:var(--ink);font:500 17px/1.35 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif
+}
+.ai-driven-dynamic-landing *{box-sizing:border-box}
+.ai-driven-dynamic-landing :is(h1,h2,p,ol){margin:0}
+.ai-driven-dynamic-landing h1{font-size:clamp(31px,4.3cqi,46px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.ai-driven-dynamic-landing :is(input,button){font:inherit;color:inherit;border-radius:0}
+
+/* the field and its button */
+.ai-driven-dynamic-landing__ask{display:flex;height:clamp(68px,9.4cqi,100px);border:3px solid var(--ink);background:var(--paper);font-size:clamp(26px,5cqi,54px);font-weight:700;letter-spacing:-.02em}
+.ai-driven-dynamic-landing__ask>input{flex:1;min-width:0;border:0;padding:0 .45em;background:none;box-shadow:none;outline:0}
+.ai-driven-dynamic-landing__go{position:relative;display:grid;place-items:center;padding:0 1.1em;font-size:.68em;letter-spacing:0;white-space:nowrap;background:var(--pen);border-left:3px solid var(--ink)}
+.ai-driven-dynamic-landing__go:hover{background:var(--ink);color:var(--paper)}
+.ai-driven-dynamic-landing label>:is([type=checkbox],[type=radio]){position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ai-driven-dynamic-landing :is(label:has(:focus-visible),button:focus-visible),
+.ai-driven-dynamic-landing__ask:has(>input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+
+/* one-click examples */
+.ai-driven-dynamic-landing__picks{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ai-driven-dynamic-landing__picks span{margin-right:8px}
+.ai-driven-dynamic-landing__picks label{position:relative;padding:6px 14px;border:2px solid var(--ink);font-weight:600}
+.ai-driven-dynamic-landing__picks label:is(:hover,:has(:checked)){background:var(--ink);color:var(--paper)}
+.ai-driven-dynamic-landing:has([value=birds]:checked) [data-for]:not([data-for=birds]),
+.ai-driven-dynamic-landing:has([value=sky]:checked) [data-for]:not([data-for=sky]),
+.ai-driven-dynamic-landing:has([value=baking]:checked) [data-for]:not([data-for=baking]),
+.ai-driven-dynamic-landing__picks [data-note]{display:none}
+/* typed something the page has no result for */
+.ai-driven-dynamic-landing:is(:has([value=birds]:checked):has(input[data-for=birds]:invalid),:has([value=sky]:checked):has(input[data-for=sky]:invalid),:has([value=baking]:checked):has(input[data-for=baking]:invalid)) .ai-driven-dynamic-landing__picks span{display:none}
+.ai-driven-dynamic-landing:is(:has([value=birds]:checked):has(input[data-for=birds]:invalid),:has([value=sky]:checked):has(input[data-for=sky]:invalid),:has([value=baking]:checked):has(input[data-for=baking]:invalid)) .ai-driven-dynamic-landing__picks [data-note]{display:inline}
+
+/* the result, then the next step */
+.ai-driven-dynamic-landing__result{display:grid;grid-template:"grid clues" 1fr "grid next" auto/auto 1fr;gap:16px 44px;margin-top:14px}
+.ai-driven-dynamic-landing__grid{grid-area:grid;justify-self:start;display:grid;grid-template:repeat(7,var(--cell))/repeat(9,var(--cell));padding:2px;background:var(--ink)}
+.ai-driven-dynamic-landing__grid p{position:relative;display:flex}
+.ai-driven-dynamic-landing__grid [data-down]{flex-direction:column}
+.ai-driven-dynamic-landing__grid p::before{content:attr(data-n);position:absolute;z-index:1;top:4px;left:4px;font:600 12px/1 Arial,sans-serif}
+.ai-driven-dynamic-landing__grid b{flex:none;display:grid;place-items:end center;width:var(--cell);height:var(--cell);padding-bottom:3px;border:1px solid var(--ink);background:var(--paper);font-size:calc(var(--cell)*.54);line-height:1;animation:ai-driven-dynamic-landing-fill var(--loop) calc((var(--d) + var(--i,0) - 14)*var(--step)) infinite backwards}
+.ai-driven-dynamic-landing__grid b:nth-child(2){--i:1}
+.ai-driven-dynamic-landing__grid b:nth-child(3){--i:2}
+.ai-driven-dynamic-landing__grid b:nth-child(4){--i:3}
+.ai-driven-dynamic-landing__grid b:nth-child(5){--i:4}
+.ai-driven-dynamic-landing__grid b:nth-child(6){--i:5}
+.ai-driven-dynamic-landing__grid b:nth-child(7){--i:6}
+.ai-driven-dynamic-landing__grid b:nth-child(8){--i:7}
+.ai-driven-dynamic-landing__grid b:nth-child(9){--i:8}
+.ai-driven-dynamic-landing__clues{grid-area:clues;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ai-driven-dynamic-landing__clues h2{font-size:19px;padding-bottom:5px;margin-bottom:9px;border-bottom:2px solid}
+.ai-driven-dynamic-landing__clues ol{padding-left:1.4em}
+.ai-driven-dynamic-landing__clues li{padding-left:.2em;margin-bottom:7px}
+.ai-driven-dynamic-landing__clues li::marker{font-weight:700}
+.ai-driven-dynamic-landing__next{grid-area:next;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:15px}
+.ai-driven-dynamic-landing button{padding:11px 18px;border:2px solid var(--ink);background:var(--paper);font-size:17px;font-weight:700;cursor:pointer}
+.ai-driven-dynamic-landing button:hover{background:var(--pen)}
+.ai-driven-dynamic-landing [popover]{width:min(340px,90vw);padding:24px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+.ai-driven-dynamic-landing [popover]::backdrop{background:#15173d80}
+.ai-driven-dynamic-landing [popover] input{display:block;width:100%;margin:6px 0 14px;padding:10px;border:2px solid var(--ink)}
+
+/* pressing the button swaps the name, which starts the pen again */
+.ai-driven-dynamic-landing:has([type=checkbox]:checked) b{animation-name:ai-driven-dynamic-landing-refill}
+@keyframes ai-driven-dynamic-landing-fill{0%{color:transparent}1%{color:var(--ink);background:var(--pen)}10%{background:var(--paper)}}
+@keyframes ai-driven-dynamic-landing-refill{0%{color:transparent}1%{color:var(--ink);background:var(--pen)}10%{background:var(--paper)}}
+@container (max-width:900px){
+  .ai-driven-dynamic-landing__result{grid-template:"grid" "next" "clues"/minmax(0,1fr);margin-top:0}
+  .ai-driven-dynamic-landing__picks span{flex-basis:100%;margin:0}
+  .ai-driven-dynamic-landing__picks label{padding:6px 10px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.ai-driven-dynamic-landing b{animation:none!important}}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#b9c5ff;color:#15173d;font:600 16px/1.3 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+header,main{width:min(1080px,100% - 40px);margin:0 auto}
+header{display:flex;align-items:center;gap:28px;padding:24px 0 14px}
+header strong{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;letter-spacing:-.02em}
+header strong::before{content:"";width:22px;height:22px;border:2px solid;background:conic-gradient(#15173d 25%,#fff 0 50%,#15173d 0 75%,#ffe04a 0)}
+header a{color:inherit;text-decoration:none}
+header a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+main{margin-block:auto;padding:8px 0 36px}
+@media (max-width:640px){header{padding:16px 0 10px}header a:not(:last-child){display:none}}
+</style>
+</head>
+<body id="top">
+<header><strong>Gridwren</strong><a href="#top">Puzzle shelf</a><a href="#top">For classrooms</a><a href="#top">Log in</a></header>
+<main>
+<!-- use:start -->
+<section class="ai-driven-dynamic-landing">
+  <h1>Name a subject. Get a crossword.</h1>
+  <div class="ai-driven-dynamic-landing__ask">
+    <input data-for="birds" value="garden birds" pattern="garden birds" required aria-label="Crossword subject" spellcheck="false" autocomplete="off">
+    <input data-for="sky" value="night sky" pattern="night sky" required aria-label="Crossword subject" spellcheck="false" autocomplete="off">
+    <input data-for="baking" value="home baking" pattern="home baking" required aria-label="Crossword subject" spellcheck="false" autocomplete="off">
+    <label class="ai-driven-dynamic-landing__go">Try it<input type="checkbox"></label>
+  </div>
+  <div class="ai-driven-dynamic-landing__picks" role="group" aria-label="Example subjects">
+    <span>No account needed. Start from:</span><em data-note>This preview has three subjects ready:</em>
+    <label><input type="radio" name="subject" value="birds" checked>garden birds</label>
+    <label><input type="radio" name="subject" value="sky">night sky</label>
+    <label><input type="radio" name="subject" value="baking">home baking</label>
+  </div>
+  <div class="ai-driven-dynamic-landing__result">
+    <!-- words: last one is written first and lies on top; --d = letters written before it -->
+    <div class="ai-driven-dynamic-landing__grid" data-for="birds" role="img" aria-label="Crossword with six garden birds">
+      <p data-down data-n="6" style="grid-area:4/9;--d:29"><b>H</b><b>A</b><b>W</b><b>K</b></p>
+      <p data-down data-n="5" style="grid-area:4/4;--d:25"><b>D</b><b>O</b><b>V</b><b>E</b></p>
+      <p data-down data-n="1" style="grid-area:1/7;--d:21"><b>W</b><b>R</b><b>E</b><b>N</b></p>
+      <p data-down data-n="3" style="grid-area:3/2;--d:16"><b>R</b><b>O</b><b>B</b><b>I</b><b>N</b></p>
+      <p data-n="2" style="grid-area:2/3;--d:9"><b>S</b><b>P</b><b>A</b><b>R</b><b>R</b><b>O</b><b>W</b></p>
+      <p data-n="4" style="grid-area:4/1;--d:0"><b>G</b><b>O</b><b>L</b><b>D</b><b>F</b><b>I</b><b>N</b><b>C</b><b>H</b></p>
+    </div>
+    <div class="ai-driven-dynamic-landing__grid" data-for="sky" role="img" aria-label="Crossword with six night sky words">
+      <p data-down data-n="2" style="grid-area:2/7;--d:30"><b>M</b><b>O</b><b>O</b><b>N</b></p>
+      <p data-down data-n="5" style="grid-area:4/5;--d:26"><b>S</b><b>T</b><b>A</b><b>R</b></p>
+      <p data-down data-n="3" style="grid-area:3/2;--d:21"><b>V</b><b>E</b><b>N</b><b>U</b><b>S</b></p>
+      <p data-n="6" style="grid-area:7/2;--d:14"><b>S</b><b>C</b><b>O</b><b>R</b><b>P</b><b>I</b><b>O</b></p>
+      <p data-n="1" style="grid-area:2/5;--d:9"><b>C</b><b>O</b><b>M</b><b>E</b><b>T</b></p>
+      <p data-n="4" style="grid-area:4/1;--d:0"><b>T</b><b>E</b><b>L</b><b>E</b><b>S</b><b>C</b><b>O</b><b>P</b><b>E</b></p>
+    </div>
+    <div class="ai-driven-dynamic-landing__grid" data-for="baking" role="img" aria-label="Crossword with six baking words">
+      <p data-down style="grid-area:4/1;--d:30"><b>S</b><b>A</b><b>L</b><b>T</b></p>
+      <p data-down data-n="3" style="grid-area:2/8;--d:25"><b>S</b><b>U</b><b>G</b><b>A</b><b>R</b></p>
+      <p data-down data-n="1" style="grid-area:2/3;--d:20"><b>C</b><b>R</b><b>U</b><b>M</b><b>B</b></p>
+      <p data-n="5" style="grid-area:6/3;--d:14"><b>B</b><b>U</b><b>T</b><b>T</b><b>E</b><b>R</b></p>
+      <p data-n="2" style="grid-area:2/5;--d:9"><b>Y</b><b>E</b><b>A</b><b>S</b><b>T</b></p>
+      <p data-n="4" style="grid-area:4/1;--d:0"><b>S</b><b>O</b><b>U</b><b>R</b><b>D</b><b>O</b><b>U</b><b>G</b><b>H</b></p>
+    </div>
+    <div class="ai-driven-dynamic-landing__clues" data-for="birds">
+      <div><h2>Across</h2><ol><li value="2">Chirpy regular under the eaves<li value="4">Red face, gold wing bar, mad about thistles</ol></div>
+      <div><h2>Down</h2><ol><li>Tiny, tail up, enormous voice<li value="3">Red-breasted shadow of the digging fork<li value="5">Coos from the chimney pot<li value="6">Why the feeder just went quiet</ol></div>
+    </div>
+    <div class="ai-driven-dynamic-landing__clues" data-for="sky">
+      <div><h2>Across</h2><ol><li>Icy visitor with a long tail<li value="4">It brings far things near<li value="6">Zodiac sign with a sting</ol></div>
+      <div><h2>Down</h2><ol><li value="2">It pulls the tides<li value="3">Brightest of the planets<li value="5">The Sun, for one</ol></div>
+    </div>
+    <div class="ai-driven-dynamic-landing__clues" data-for="baking">
+      <div><h2>Across</h2><ol><li value="2">It makes the loaf rise<li value="4">Tangy bread from a bubbling starter<li value="5">Softened, then creamed for a sponge</ol></div>
+      <div><h2>Down</h2><ol><li>Smallest trace of cake<li value="3">Caramel, before the heat<li value="4">A pinch wakes everything up</ol></div>
+    </div>
+    <div class="ai-driven-dynamic-landing__next"><button popovertarget="keep">Save it with a free account</button>Keeps the grid and a print copy.</div>
+  </div>
+  <div popover id="keep"><label>Where should we send your puzzle?<input type="email" placeholder="you@example.com"></label><button popovertarget="keep" popovertargetaction="hide">Create free account</button></div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

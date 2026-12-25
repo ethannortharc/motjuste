@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Forty-First Day</title>
+<style id="core">
+.typesetting {
+  --size: 1.4375rem;    /* type size */
+  --leading: 2.25rem;   /* baseline to baseline, about 1.55 x size */
+  --measure: 22em;      /* line length: aim for 45-70 characters */
+  --rise: .349;         /* where this typeface's baseline sits, in em */
+  --ink: #2b251d;
+  --paper: #f5ecd9;
+  --grid: #5c93a866;    /* guides; set to transparent to hide them */
+
+  box-sizing: border-box;
+  padding: calc(var(--leading) * 2) max(1.25rem, calc((100% - var(--measure)) / 2));
+  color: var(--ink);
+  font: 400 var(--size)/var(--leading) Georgia, "Times New Roman", serif;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums;
+  background:
+    linear-gradient(90deg, var(--grid) 1px, transparent 0 calc(100% - 1px), var(--grid) 0) content-box,
+    linear-gradient(var(--grid) 1px, transparent 0)
+      0 calc(var(--leading) / 2 + var(--size) * var(--rise)) / 100% var(--leading),
+    var(--paper);
+}
+/* every child, whatever its size, lands on the baseline grid */
+.typesetting > * {
+  position: relative;
+  top: calc((var(--size) - 1em) * var(--rise));
+  margin: 0;
+}
+.typesetting__source {
+  font-size: .8em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: .09em;
+}
+.typesetting__title {
+  margin-bottom: var(--leading);
+  font-size: 1.45em;
+  font-weight: 400;
+  font-style: italic;
+  text-wrap: balance;
+}
+.typesetting__text {
+  text-align: left;               /* even word spaces, so no rivers */
+  text-wrap: pretty;              /* no stranded last word */
+  hyphens: manual;                /* no broken words */
+  hanging-punctuation: first last;
+}
+.typesetting__text::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: .04em;
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #e5d5b5; }
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+.spread::after {                  /* the fold */
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 70px);
+  background: linear-gradient(90deg, #6b451500, #6b451540 50%, #6b451500);
+  pointer-events: none;
+}
+.page { position: relative; display: grid; }
+.page .typesetting { padding-block: 6.75rem; }
+
+.proof {
+  --red: #b3261a;
+  padding: 6.75rem 0 6.75rem max(1.25rem, calc((100% - 23.5em) / 2));
+  color: #2b251d;
+  font: 1.4375rem/1.16 Georgia, "Times New Roman", serif;  /* as tight as it goes before lines touch */
+}
+.proof p { margin: 0; width: 19.5em; }
+.proof .src { margin-bottom: .15em; font-size: .8em; }
+.proof .ttl { margin-bottom: .12em; font-size: 1.45em; width: auto; font-style: italic; }
+.proof .set span {                /* one span per line, forced to full width */
+  position: relative;
+  display: block;
+  text-align: left;
+  text-align-last: justify;
+}
+.proof .set span:last-child { text-align-last: left; }
+.proof b, .proof i { position: relative; font-weight: 400; font-style: normal; }
+.proof i { background: #b3261a45; }  /* the gaps that line up */
+.proof b::after, .proof .ring::after {
+  content: "";
+  position: absolute;
+  inset: -.08em -.38em -.12em -.34em;
+  border: 2.5px solid var(--red);
+  border-radius: 48% 52% 55% 45% / 56% 47% 53% 44%;
+  transform: rotate(-5deg);
+}
+.proof .ring::after {
+  inset: 50% auto auto 50%;
+  width: 4.9em;
+  height: 9.8em;
+  transform: translate(-35%, -50%) rotate(4deg);
+}
+.proof [data-n]::after {
+  content: attr(data-n);
+  position: absolute;
+  left: calc(100% + 1em);
+  color: var(--red);
+  font-size: max(.8em, 13px);
+  font-style: italic;
+  line-height: 1.3;
+}
+.proof .set span:last-child::after { left: 5.6em; }
+
+.slip {
+  position: absolute;
+  bottom: 2.1rem;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
+  padding: .2em .8em;
+  color: #5d4c33;
+  font: italic 1rem/1.4 Georgia, "Times New Roman", serif;
+}
+.typesetting + .slip { background: #f5ecd9; }
+
+@media (min-width: 1700px) and (min-height: 960px) {
+  .page .typesetting { --size: 1.8125rem; --leading: 2.8125rem; padding-block: 8.4375rem; }
+  .proof { font-size: 1.8125rem; padding-block: 8.4375rem; }
+}
+@media (max-width: 1100px) {
+  .spread { grid-template-columns: 1fr; }
+  .spread::after { display: none; }
+}
+@media (max-width: 600px) {
+  .page .typesetting { --size: 1.0625rem; --leading: 1.6875rem; padding-block: 1.6875rem 5.0625rem; }
+  .proof { font-size: min(15px, 3.85vw); padding-block: 1.5rem 4rem; }
+  .proof .src { font-size: 12px; }
+  .proof b::after, .proof .ring::after { border-width: 2px; }
+  .slip { bottom: 1rem; font-size: .875rem; }
+}
+</style>
+</head>
+<body>
+<main class="spread">
+  <section class="page">
+    <div class="proof" role="img" aria-label="First proof of the diary entry: lines jammed together, wide gaps running down the paragraph, words broken badly and one word left alone at the end, all circled in red.">
+      <p class="src">From the diary of the Sallow Tern</p>
+      <p class="ttl">The forty-first day</p>
+      <p class="set">
+        <span>We raised the island a little before</span>
+        <span data-n="break">six, a low grey line the mate had <b>ta-</b></span>
+        <span>ken for cloud. By eight the wind had</span>
+        <span>gone round to the<i> </i>south and we</span>
+        <span>stood in under short<i> </i>sail, sound-</span>
+        <span data-n="river">ing as we went:<i> </i>no bottom at</span>
+        <span>forty fathoms,<i class="ring"> </i>then broken</span>
+        <span>shell at twelve.<i> </i>Nobody spoke</span>
+        <span data-n="break">much. After seven<i> </i>weeks of <b>o-</b></span>
+        <span>pen water the smell<i> </i>of wet earth was</span>
+        <span>enough, and even the cook came up on</span>
+        <span>deck, flour to the elbows, simply to</span>
+        <span>stand in it. We let go the anchor at</span>
+        <span data-n="break">noon in a bay with no name on our <b>ch-</b></span>
+        <span>art. I have written one in, lightly, in</span>
+        <span data-n="widow"><b>pencil.</b></span>
+      </p>
+    </div>
+    <p class="slip">First proof, close set and forced to width</p>
+  </section>
+  <section class="page">
+<!-- use:start -->
+<article class="typesetting">
+  <p class="typesetting__source">From the diary of the Sallow Tern</p>
+  <h2 class="typesetting__title">The forty-first day</h2>
+  <p class="typesetting__text">We raised the island a little before six, a low grey line the mate had taken for cloud. By eight the wind had gone round to the south and we stood in under short sail, sounding as we went: no bottom at forty fathoms, then broken shell at twelve. Nobody spoke much. After seven weeks of open water the smell of wet earth was enough, and even the cook came up on deck, flour to the elbows, simply to stand in it. We let go the anchor at noon in a bay with no name on our chart. I have written one in, lightly, in&nbsp;pencil.</p>
+</article>
+<!-- use:end -->
+    <p class="slip">Second proof, opened up and ranged left</p>
+  </section>
+</main>
+</body>
+</html>

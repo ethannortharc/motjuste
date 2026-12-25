@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerrow Ferries: the baggage tag</title>
+<style id="scene">
+:root{--sea:#0f4953;--ink:#08272d;--fact:#ffd02e;--paper:#f4f8f6;--mist:#9ccaca;--twine:#ff5a3c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+main{position:relative;height:100vh;overflow:hidden}
+svg{display:block;width:100%;height:100%;font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;font-size:22px;font-weight:500;fill:var(--ink)}
+.b{font-size:26px;font-weight:700}
+.m{text-anchor:middle}
+.paper{fill:var(--paper)}
+.mist{fill:var(--mist)}
+.bag{color:#2b8389;fill:#2b8389}
+.n{display:none}
+
+/* the fact, and every place that shows it */
+.fact{fill:var(--fact)}
+.big{font-size:190px;font-weight:800;letter-spacing:-6px}
+.kg{font-size:64px;font-weight:700}
+.was{font-size:44px;font-weight:600}
+.slot text{font-size:28px;font-weight:800;text-anchor:middle}
+.slot rect{fill:var(--fact)}
+.old{opacity:0}
+
+/* twine and the change running along it */
+.twine,.run{fill:none;stroke-linecap:round}
+.twine{stroke:var(--twine);stroke-width:4;marker-end:url(#knot)}
+.run{stroke:#fff0a3;stroke-width:10;stroke-dasharray:8 200;stroke-dashoffset:8px;opacity:0}
+.ring{fill:var(--sea);stroke:var(--twine);stroke-width:9}
+
+/* the lookalike */
+.note{fill:#d5e8e7}
+.pier20{font-size:64px;font-weight:800}
+
+#ticket{transform:translate(660px,60px)}
+#sign{transform:translate(1000px,60px)}
+#phone{transform:translate(660px,510px)}
+#scale{transform:translate(970px,440px)}
+#pier{transform:translate(76px,562px)}
+#note{transform:translate(276px,610px)}
+
+@media (max-width:900px){
+  main{height:max(100vh,800px)}
+  svg{position:absolute;width:1280px;height:800px;left:calc(50% - 195px);top:max(0px,calc(50% - 400px))}
+  .w{display:none}
+  .n{display:inline}
+  .big{font-size:176px}
+  #words{transform:translate(0px,-49px) scale(.66)}
+  #num{transform:translate(0px,-20px)}
+  #once{transform:translate(0px,-27px)}
+  #ticket{transform:translate(16px,345px) scale(.6)}
+  #sign{transform:translate(214px,318px) scale(.66)}
+  #phone{transform:translate(40px,504px) scale(.66)}
+  #scale{transform:translate(212px,500px) scale(.6)}
+  #pier{transform:translate(34px,688px) scale(.55)}
+  #note{transform:translate(152px,722px) scale(.75)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .new{animation:new 10s linear infinite}
+  .old{animation:old 10s linear infinite}
+  .slot rect{animation:arrive 10s linear infinite}
+  .slot *{animation-delay:1.4s!important}
+  .run{animation:run 10s linear infinite}
+}
+@keyframes new{0%,39%{opacity:1}40%,71%{opacity:0}72%,100%{opacity:1}}
+@keyframes old{0%,40%{opacity:0}41%,70%{opacity:1}71%,100%{opacity:0}}
+@keyframes arrive{0%,39%{fill:#ffd02e}41%{fill:#fff6cc}48%,70%{fill:#ffd02e}72%{fill:#fff6cc}79%,100%{fill:#ffd02e}}
+@keyframes run{
+  0%,40.5%{stroke-dashoffset:8px;opacity:0}
+  41.5%{opacity:1}
+  54%{stroke-dashoffset:-94px;opacity:1}
+  55%{stroke-dashoffset:-94px;opacity:0}
+  56%,71.5%{stroke-dashoffset:8px;opacity:0}
+  72.5%{opacity:1}
+  85%{stroke-dashoffset:-94px;opacity:1}
+  86%,100%{stroke-dashoffset:-94px;opacity:0}
+}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 1280 800" role="img" aria-label="One yellow luggage tag holds the ferry baggage allowance, 23 kg. Four strings tie it to a ticket, a boarding sign, a phone message and a check-in scale, which all show the same value. Pier 20 is not tied to it.">
+<defs>
+  <marker id="knot" markerWidth="16" markerHeight="16" refX="8" refY="8" markerUnits="userSpaceOnUse"><circle cx="8" cy="8" r="7" fill="#ff5a3c"/></marker>
+  <pattern id="bars" width="28" height="19" patternUnits="userSpaceOnUse"><path d="M0 2H28M0 8H28M0 15H28" stroke="#08272d" stroke-width="3"/><path d="M0 11.5H28" stroke="#08272d"/></pattern>
+  <g id="case">
+    <path d="M55 20V10q0-6 6-6h28q6 0 6 6v10" fill="none" stroke="currentColor" stroke-width="8"/>
+    <rect y="18" width="150" height="100" rx="12"/>
+    <path d="M32 18V118M118 18V118" stroke="#f4f8f6" stroke-width="5" opacity=".55"/>
+  </g>
+</defs>
+
+<!-- the one place -->
+<path class="fact w" d="M76 80H470L585 195V405L470 520H76Q56 520 56 500V100Q56 80 76 80Z"/>
+<path class="fact n" d="M44 14H346Q366 14 366 34V240L262 308H128L24 240V34Q24 14 44 14Z"/>
+<g id="words">
+  <text class="b" x="84" y="130">Skerrow Ferries</text>
+  <text x="84" y="166">Free baggage per passenger</text>
+  <g id="num">
+    <text class="big new" x="76" y="378">23</text>
+    <text class="big old" x="76" y="378">20</text>
+    <text class="kg" x="356" y="378">kg</text>
+    <text class="was new" x="360" y="290">20</text>
+    <text class="was old" x="360" y="290">23</text>
+    <path d="M352 278L420 270" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text id="once" class="b" x="84" y="480">Written once, here</text>
+</g>
+
+<!-- the places that read it -->
+<g id="ticket">
+  <path class="paper" d="M10 0H50a10 10 0 0 0 20 0H270q10 0 10 10V150q0 10-10 10H70a10 10 0 0 0-20 0H10q-10 0-10-10V10Q0 0 10 0Z"/>
+  <path d="M60 18V146" stroke="#9ccaca" stroke-width="3" stroke-dasharray="6 7"/>
+  <rect x="16" y="19" width="28" height="122" fill="url(#bars)"/>
+  <text class="b" x="78" y="38">Day ticket</text>
+  <text x="78" y="75">Ardo to Linmoor</text>
+  <text x="78" y="130">Bags</text>
+  <g class="slot"><rect x="164" y="100" width="100" height="44" rx="6"/><text class="new" x="214" y="132">23 kg</text><text class="old" x="214" y="132">20 kg</text></g>
+</g>
+
+<g id="sign">
+  <path class="mist" d="M0 0H220V8H182V32H174V8H46V32H38V8H0Z"/>
+  <rect class="paper" y="30" width="220" height="210" rx="10"/>
+  <text class="b" x="16" y="66">Boarding</text>
+  <use class="bag" href="#case" transform="translate(16 82) scale(.68)"/>
+  <g class="slot"><rect x="16" y="178" width="100" height="44" rx="6"/><text class="new" x="66" y="210">23 kg</text><text class="old" x="66" y="210">20 kg</text></g>
+  <text x="130" y="208">free</text>
+</g>
+
+<g id="phone">
+  <rect width="190" height="240" rx="24" stroke="#9ccaca" stroke-width="3"/>
+  <rect class="paper" x="10" y="10" width="170" height="220" rx="15"/>
+  <text class="b m" x="95" y="56">Your trip</text>
+  <text class="m" x="95" y="98">You can bring</text>
+  <g class="slot"><rect x="45" y="120" width="100" height="44" rx="6"/><text class="new" x="95" y="152">23 kg</text><text class="old" x="95" y="152">20 kg</text></g>
+  <text class="m" x="95" y="201">for free</text>
+</g>
+
+<g id="scale">
+  <rect class="mist" x="112" y="90" width="26" height="160"/>
+  <rect class="paper" width="250" height="100" rx="12"/>
+  <g class="slot"><rect x="16" y="28" width="100" height="44" rx="6"/><text class="new" x="66" y="60">23 kg</text><text class="old" x="66" y="60">20 kg</text></g>
+  <text class="b" x="130" y="40">Check-in</text>
+  <text x="130" y="80">limit</text>
+  <use class="bag" href="#case" transform="translate(50 122)"/>
+  <rect class="paper" x="8" y="240" width="234" height="22" rx="7"/>
+</g>
+
+<!-- same digits, different fact: no string -->
+<g id="pier">
+  <path d="M22 -16H42V176H22ZM128 -16H148V176H128Z" fill="#2b8389"/>
+  <rect class="mist" y="-4" width="170" height="130" rx="8"/>
+  <text class="b m" x="85" y="26">Pier</text>
+  <text class="pier20 m" x="85" y="109">20</text>
+  <path d="M-16 176q12-14 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#9ccaca" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="note" class="note">
+  <text class="b" y="0">Same number,</text>
+  <text y="37">different fact: not tied.</text>
+</g>
+
+<!-- twine: wide -->
+<g class="w">
+  <circle class="ring" cx="545" cy="300" r="19"/>
+  <g class="twine">
+    <path id="a" pathLength="100" d="M545 300C610 180 874 330 874 204"/>
+    <path id="b" pathLength="100" d="M545 300C680 340 840 262 1016 260"/>
+    <path id="c" pathLength="100" d="M545 300C700 420 820 500 986 490"/>
+    <path id="d" pathLength="100" d="M545 300C560 480 560 652 705 652"/>
+  </g>
+  <g class="run"><use href="#a"/><use href="#b"/><use href="#c"/><use href="#d"/></g>
+</g>
+<!-- twine: phone -->
+<g class="n">
+  <circle class="ring" cx="195" cy="282" r="13"/>
+  <g class="twine">
+    <path id="e" pathLength="100" d="M195 282C196 336 198 418 174 418"/>
+    <path id="f" pathLength="100" d="M195 282C204 346 198 450 224 450"/>
+    <path id="g" pathLength="100" d="M195 282C206 424 184 530 221 530"/>
+    <path id="h" pathLength="100" d="M195 282C190 484 206 598 136 598"/>
+  </g>
+  <g class="run"><use href="#e"/><use href="#f"/><use href="#g"/><use href="#h"/></g>
+</g>
+</svg>
+</main>
+</body>
+</html>

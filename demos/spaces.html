@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five Widths of Nothing</title>
+<style id="core">
+.spaces {
+  --spaces-size: clamp(64px, 20vw, 150px); /* type size of the specimen rows */
+  --spaces-ink: #0a120e;                   /* letters and rules */
+  --spaces-fill: rgb(255 0 144 / .6);      /* tint laid over the gap */
+  --spaces-link: #d4006c;                  /* chain on the non-breaking gap */
+  color: var(--spaces-ink);
+  font: 700 1rem/1.2 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+
+/* The gap: wrap any blank character in it. It takes the font's own width,
+   or set --w to pin an exact one. */
+.spaces__gap {
+  display: inline-block;
+  width: var(--w, auto);
+  white-space: pre;
+  background: var(--spaces-fill);
+}
+/* Stays truly inline, so U+00A0 really holds its neighbours on one line */
+.spaces__gap--keep {
+  display: inline;
+  position: relative;
+  background: linear-gradient(var(--spaces-fill) 0 0) center / 100% .95em no-repeat;
+}
+.spaces__gap--keep::after {
+  --chain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M16 2H8a6 6 0 0 0 0 12h8M24 2h8a6 6 0 0 1 0 12h-8M13 8h14' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  content: "";
+  position: absolute;
+  top: 1.07em;
+  left: 50%;
+  width: .95em;
+  height: .38em;
+  translate: -50% 0;
+  background: var(--spaces-link);
+  -webkit-mask: var(--chain);
+  mask: var(--chain);
+}
+
+/* Specimen rows: name, letters, width */
+.spaces__rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid; }
+.spaces__row {
+  display: grid;
+  grid-template-columns: var(--spaces-label, 5.5rem) 1fr auto;
+  align-items: center;
+  border-top: 1px solid;
+}
+.spaces__pair { font-size: var(--spaces-size); line-height: .9; white-space: nowrap; }
+.spaces__code { display: block; font: 400 max(12px, .8rem)/1.4 ui-monospace, Menlo, Consolas, monospace; }
+
+/* Same words, same measure: one breaks, one holds */
+.spaces__fit { font-size: calc(var(--spaces-size) * .57); line-height: .95; margin-top: 1.5rem; }
+.spaces__line {
+  position: relative;
+  box-sizing: border-box;
+  width: 5.2em;
+  margin: 0;
+  padding: .1em .2em;
+  border: 1px solid;
+}
+.spaces__line + .spaces__line { border-top: 0; padding-bottom: .5em; }
+.spaces__line .spaces__code { position: absolute; right: .7rem; bottom: .5rem; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #a8efce; }
+.page {
+  --u: min(1vw, 1.6vh);
+  display: grid;
+  grid-template: auto 1fr / calc(52 * var(--u)) calc(37.05 * var(--u));
+  column-gap: calc(5 * var(--u));
+  place-content: center;
+  min-height: 100vh;
+}
+.page > .sheet {
+  --spaces-size: calc(12.5 * var(--u));
+  --spaces-label: calc(11 * var(--u));
+  display: contents;
+}
+.spaces__rows { grid-area: 1 / 1 / 3 / 2; }
+.page .spaces__fit { grid-area: 2 / 2; align-self: end; margin: 0; }
+.page .spaces__name { font-size: max(18px, 2 * var(--u)); }
+.page .spaces__em { font-size: max(12px, 1.25 * var(--u)); }
+.page .spaces__code { font-size: max(12px, 1.1 * var(--u)); }
+
+.glyphs { grid-area: 1 / 2; }
+.glyphs header {
+  display: flex;
+  justify-content: space-between;
+  height: 28px;
+  font-size: max(13px, 1.25 * var(--u));
+  line-height: 1;
+}
+.glyphs ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: solid;
+  border-width: 1px 0 0 1px;
+}
+.glyphs li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding-top: 5px;
+  border: solid;
+  border-width: 0 1px 1px 0;
+  font-size: calc(2.9 * var(--u));
+  line-height: 1;
+}
+.glyphs .on { background: #effff7; }
+.glyphs small { font: 400 max(12px, .95 * var(--u))/1 ui-monospace, Menlo, Consolas, monospace; }
+
+@media (max-width: 759px) {
+  .page { display: block; padding: 20px; }
+  .page > .sheet { --spaces-size: 21vw; --spaces-label: 56px; display: block; }
+  .page .spaces__fit { font-size: calc((100vw - 40px) / 5.2); margin-top: 28px; }
+  .glyphs { margin-top: 28px; }
+  .glyphs li { font-size: 7vw; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<!-- use:start -->
+<div class="spaces sheet">
+  <ol class="spaces__rows">
+    <li class="spaces__row"><span class="spaces__name">hair <span class="spaces__code">U+200A</span></span><span class="spaces__pair">H<span class="spaces__gap" style="--w:.0625em">&#x200A;</span>H</span><span class="spaces__em">1/16 em</span></li>
+    <li class="spaces__row"><span class="spaces__name">thin <span class="spaces__code">U+2009</span></span><span class="spaces__pair">H<span class="spaces__gap" style="--w:.2em">&#x2009;</span>H</span><span class="spaces__em">1/5 em</span></li>
+    <li class="spaces__row"><span class="spaces__name">word <span class="spaces__code">U+0020</span></span><span class="spaces__pair">H<span class="spaces__gap">&#x20;</span>H</span><span class="spaces__em">≈ 1/4 em</span></li>
+    <li class="spaces__row"><span class="spaces__name">en <span class="spaces__code">U+2002</span></span><span class="spaces__pair">H<span class="spaces__gap" style="--w:.5em">&#x2002;</span>H</span><span class="spaces__em">1/2 em</span></li>
+    <li class="spaces__row"><span class="spaces__name">em <span class="spaces__code">U+2003</span></span><span class="spaces__pair">H<span class="spaces__gap" style="--w:1em">&#x2003;</span>H</span><span class="spaces__em">1 em</span></li>
+  </ol>
+  <div class="spaces__fit">
+    <p class="spaces__line">Walk 20<span class="spaces__gap">&#x20;</span>km<span class="spaces__code">U+0020</span></p>
+    <p class="spaces__line">Walk 20<span class="spaces__gap spaces__gap--keep">&#xA0;</span>km<span class="spaces__code">U+00A0</span></p>
+  </div>
+</div>
+<!-- use:end -->
+<section class="glyphs spaces" aria-label="Glyph table">
+  <header><span>Glyphs</span><span>18 / 642</span></header>
+  <ol>
+    <li class="on"><small>0020</small><span class="spaces__gap">&#x20;</span></li>
+    <li><small>0021</small>!</li>
+    <li><small>0022</small>"</li>
+    <li><small>0023</small>#</li>
+    <li><small>0024</small>$</li>
+    <li class="on"><small>00A0</small><span class="spaces__gap">&#xA0;</span></li>
+    <li class="on"><small>2002</small><span class="spaces__gap" style="--w:.5em">&#x2002;</span></li>
+    <li class="on"><small>2003</small><span class="spaces__gap" style="--w:1em">&#x2003;</span></li>
+    <li><small>2004</small><span class="spaces__gap" style="--w:.333em">&#x2004;</span></li>
+    <li><small>2005</small><span class="spaces__gap" style="--w:.25em">&#x2005;</span></li>
+    <li><small>2006</small><span class="spaces__gap" style="--w:.167em">&#x2006;</span></li>
+    <li><small>2007</small><span class="spaces__gap" style="--w:.556em">&#x2007;</span></li>
+    <li><small>2008</small><span class="spaces__gap" style="--w:.278em">&#x2008;</span></li>
+    <li class="on"><small>2009</small><span class="spaces__gap" style="--w:.2em">&#x2009;</span></li>
+    <li class="on"><small>200A</small><span class="spaces__gap" style="--w:.0625em">&#x200A;</span></li>
+    <li><small>2013</small>–</li>
+    <li><small>2014</small>—</li>
+    <li><small>2018</small>‘</li>
+  </ol>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vesper No. 4</title>
+<style id="core">
+.gradient-mesh-aurora-evolved {
+  --height: 100vh;      /* full screen; try 24rem for a banner */
+  --deep: #04323e;      /* darkest pool */
+  --teal: #0a6470;      /* lit side of the dark */
+  --mint: #9df2d2;
+  --lilac: #b59cf4;
+  --violet: #7560d8;    /* shadow inside the fold */
+  --peach: #ffb48e;
+  --glow: #fff0dc;      /* brightest crest */
+  --softness: 1cqmax;   /* melt: .7cqmax = silkier folds, 1.5cqmax = mist */
+  --pace: 22s;          /* one drift, there or back */
+  position: relative;
+  box-sizing: border-box;
+  width: 100vw;         /* a real width, so it never collapses in flex or grid */
+  max-width: 100%;
+  height: var(--height);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background:
+    radial-gradient(at 88% 12%, var(--teal), transparent 60%),
+    var(--deep);
+}
+/* each <i> is one fold: blur outside, shape and colour inside */
+.gradient-mesh-aurora-evolved > i {
+  position: absolute;
+  inset: -20%;
+  filter: blur(calc(var(--b) * var(--softness)));
+  will-change: transform;
+  animation: gradient-mesh-aurora-evolved calc(var(--pace) * var(--t, 1)) ease-in-out -9s infinite alternate;
+}
+.gradient-mesh-aurora-evolved > i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  clip-path: polygon(var(--shape));
+}
+.gradient-mesh-aurora-evolved > :nth-child(1) {
+  --b: 5; --x: 2%; --y: -2%; --k: 3deg; --t: 1.2;
+  --fill: linear-gradient(120deg, #8b8df0, var(--lilac) 45%, #d3a5ee 75%, var(--lilac));
+  --shape: 0 0, 47% 0, 56% 16%, 57% 30%, 69% 41%, 100% 46%, 100% 100%, 60% 100%, 49% 83%, 41% 66%, 29% 56%, 0 51%;
+}
+.gradient-mesh-aurora-evolved > :nth-child(2) {
+  --b: 4; --x: -2%; --y: 2.5%; --k: -4deg;
+  --fill: linear-gradient(100deg, #ff9fb0 12%, var(--peach) 45%, #ffc9a0 70%, #ff9fa8);
+  --shape: 0 11%, 21% 17%, 36% 21%, 46% 36%, 59% 47%, 79% 50%, 100% 61%, 100% 89%, 77% 89%, 61% 80%, 49% 61%, 39% 44%, 24% 34%, 0 33%;
+}
+.gradient-mesh-aurora-evolved > :nth-child(3) {
+  --b: 2.8; --x: 1.5%; --y: 2%; --k: -3deg; --t: .8;
+  --fill: linear-gradient(110deg, transparent 8%, var(--violet) 40%, var(--violet) 58%, transparent 82%);
+  --shape: 0 34%, 24% 37%, 39% 47%, 49% 64%, 61% 83%, 74% 93%, 70% 98%, 56% 84%, 44% 67%, 34% 53%, 21% 44%, 0 41%;
+}
+.gradient-mesh-aurora-evolved > :nth-child(4) {
+  --b: 3.6; --x: -2.5%; --y: -1.5%; --k: 4deg; --t: .9;
+  --fill: linear-gradient(115deg, #46bfc4 10%, var(--mint) 42%, #b9f5e4 60%, #8fd3ee 85%);
+  --shape: 0 40%, 21% 46%, 36% 53%, 44% 67%, 56% 80%, 74% 89%, 100% 93%, 86% 100%, 50% 100%, 41% 84%, 34% 69%, 21% 57%, 0 54%;
+}
+.gradient-mesh-aurora-evolved > :nth-child(5) {
+  --b: 2.2; --x: -2%; --y: 2.5%; --k: -4deg;
+  --fill: linear-gradient(95deg, transparent 14%, #ffd6e4 32%, var(--glow) 52%, #ffe0d6 66%, transparent 88%);
+  --shape: 0 16%, 24% 20%, 37% 24%, 46% 38%, 59% 49%, 80% 53%, 100% 64%, 100% 69%, 79% 60%, 57% 56%, 44% 45%, 34% 30%, 21% 24%, 0 23%;
+}
+.gradient-mesh-aurora-evolved > :nth-child(6) {
+  --b: 3.4; --x: 3%; --y: 2%; --k: 5deg; --t: .7;
+  --fill: linear-gradient(160deg, var(--mint) 5%, #57cfcb 24%, #2a8f9c 40%);
+  --shape: 69% 0, 71% 14%, 79% 24%, 100% 31%, 100% 19%, 89% 11%, 83% 0;
+}
+/* iridescent sheen, then a fine grain that keeps the blends free of banding */
+.gradient-mesh-aurora-evolved::before,
+.gradient-mesh-aurora-evolved::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(45% 55% at 82% 78%, #ff7fc0, transparent),
+    radial-gradient(40% 50% at 34% 8%, #6fe3ff, transparent),
+    radial-gradient(30% 45% at 52% 46%, #fff, transparent);
+}
+.gradient-mesh-aurora-evolved::after {
+  opacity: .22;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes gradient-mesh-aurora-evolved {
+  from { transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)) skewY(calc(var(--k) * -1)) scale(.98, 1.03); }
+  to   { transform: translate(var(--x), var(--y)) skewY(var(--k)) scale(1.05, .97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-mesh-aurora-evolved > i { animation: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #04323e; }
+/* clips the soft shade behind the words, so the page never grows past the window */
+.field {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.field > div { --height: 100%; }
+.note {
+  position: absolute;
+  left: 40px;
+  bottom: 36px;
+  z-index: 2;
+  margin: 0;
+  color: #fff;
+  font: 400 13px/1.6 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .04em;
+}
+/* lets the dark pool gather under the words */
+.note::before {
+  content: "";
+  position: absolute;
+  inset: -6rem -7rem -6rem -9rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, #04323ee6, #04323ec4 40%, #04323e4d 72%, transparent);
+}
+.note b { font-weight: 600; margin-right: .9em; }
+@media (max-width: 600px) {
+  .note { left: 22px; bottom: 26px; }
+  .note b { display: block; }
+}
+</style>
+</head>
+<body>
+<main class="field">
+<!-- use:start -->
+<div class="gradient-mesh-aurora-evolved" role="img" aria-label="Soft drifting light in peach, lilac, mint and teal">
+  <i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<!-- use:end -->
+<p class="note"><b>Vesper No. 4</b><span>fig skin, cold iris, sea air</span></p>
+</main>
+</body>
+</html>

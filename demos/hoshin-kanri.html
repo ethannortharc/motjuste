@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Line ferries: one light, three teams</title>
+<style id="scene">
+:root{--ink:#14262f;--sea:#9ccbe0;--beam:#fdf1bd;--lamp:#ffcf33;--talk:#a80f6d;--met:#17607c;--dim:#655f3c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{position:relative;min-height:100vh;background:var(--sea);color:var(--ink);font:17px/1.25 "Gill Sans","Gill Sans Nova","Segoe UI",Ubuntu,sans-serif;-webkit-text-size-adjust:100%}
+.beam{position:absolute;inset:0;background:var(--beam);clip-path:polygon(calc(50% - 150px) 0,calc(50% + 320px) 0,calc(100% + 170px) 70%,100% 100%,0 100%,0 70%)}
+main{position:relative;min-height:100vh;max-width:1440px;margin:auto;padding:0 40px 34px;display:flex;flex-direction:column;justify-content:space-between}
+.row{display:grid;grid-template-columns:170px 1fr;align-items:center}
+.k b{display:block;font-size:19px}
+.k{font-size:16px}
+
+h1{justify-self:center;width:470px;height:228px;padding-top:34px;border-radius:0 0 235px 235px;background:var(--lamp);font-size:70px;line-height:.98;font-weight:700;letter-spacing:-.02em;text-align:center}
+.goal{text-align:center;font-size:46px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+s{color:var(--dim);font-weight:400;text-decoration:line-through 2px var(--talk)}
+.goal b,h3 b{color:var(--talk)}
+
+.toss{display:grid;grid-template-columns:1fr 110px 1fr;gap:18px;align-items:center;margin-left:170px;font-size:21px;line-height:1.15}
+.toss p{max-width:200px}
+.toss p:first-child{justify-self:end;text-align:right}
+.toss p:last-child{color:var(--talk);font-weight:600}
+.toss small{display:block;font-size:15px;font-weight:400;margin-bottom:3px}
+
+.loop{position:relative;width:110px;height:100px}
+.loop svg{display:block;width:100%;height:100%}
+.loop i{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--talk);box-shadow:0 0 0 3px var(--beam);offset-path:path("M55 8C5 20 5 80 55 92C105 80 105 20 55 8");offset-rotate:0deg;offset-distance:75%;animation:toss 7s ease-in-out infinite}
+article .loop{width:82.5px;height:75px}
+article .loop i{width:14px;height:14px;offset-path:path("M41.25 6C3.75 15 3.75 60 41.25 69C78.75 60 78.75 15 41.25 6")}
+article:nth-of-type(2) .loop i{animation-delay:-2.4s}
+article:nth-of-type(3) .loop i{animation-delay:-4.7s}
+@keyframes toss{0%,8%{offset-distance:0%}42%,58%{offset-distance:50%}92%,100%{offset-distance:100%}}
+
+.teams{display:grid;grid-template-columns:142px repeat(3,1fr);grid-template-rows:repeat(4,auto);gap:12px 28px}
+.teams>.k{grid-column:1;grid-row:2}
+.teams>.m{grid-row:3/5}
+article{grid-row:1/5;display:grid;grid-template-rows:subgrid;justify-items:center;text-align:center}
+article:nth-of-type(1){grid-column:2}
+article:nth-of-type(2){grid-column:3}
+article:nth-of-type(3){grid-column:4}
+h3{font-size:24px;line-height:1.15;font-weight:600}
+h3 small{display:block;font-size:16px;font-weight:400;margin-bottom:2px}
+ol{list-style:none;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+li{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:13px;line-height:1;box-shadow:inset 0 0 0 1px #a89e68;color:var(--dim)}
+li:nth-child(-n+5){background:var(--met);color:#fff;box-shadow:none;font-weight:600}
+.miss li:nth-child(5){background:var(--talk);box-shadow:0 0 0 2px var(--beam),0 0 0 4px var(--talk)}
+.fix{justify-self:stretch;margin:-7px 0 0 calc(37.5% - 1px);padding:12px 0 0 10px;border-left:2px solid var(--talk);color:var(--talk);font-size:16px;line-height:1.2;text-align:left}
+.fix b{display:block}
+.m span{display:block;margin-top:3px}
+.m span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:var(--met)}
+.m span+span::before{background:var(--talk)}
+.off{position:absolute;right:40px;top:30px;text-align:right;color:#1b4559;font-size:16px;line-height:1.35}
+.off b{display:block}
+.off span{display:block}
+
+@media (max-width:1000px){
+.beam{clip-path:polygon(calc(50% - 160px) 0,calc(50% + 160px) 0,100% 190px,100% 100%,0 100%,0 190px)}
+main{max-width:480px;padding:0 22px 24px;gap:14px}
+.row,.teams{display:block}
+.k{text-align:center;font-size:15px}
+.k b{display:inline;font-size:16px;margin-right:4px}
+.row:first-child .k{position:absolute;top:14px;left:0;right:0}
+h1{width:320px;height:158px;margin:auto;padding-top:40px;border-radius:0 0 160px 160px;font-size:45px}
+.goal{font-size:31px;margin-top:2px}
+.toss{margin:0;grid-template-columns:1fr 110px 1fr;gap:8px;font-size:17px}
+.toss small{font-size:14px}
+article{display:grid;grid-template:auto auto/82px 1fr;gap:4px 12px;align-items:center;justify-items:start;text-align:left;margin-top:10px}
+h3{font-size:21px}
+h3 small{font-size:15px}
+ol,.fix{grid-column:1/3}
+.fix{margin-top:-3px}
+.m{margin-top:16px}
+.m span{display:inline-block;margin:0 0 0 8px}
+.m span::before{margin-right:5px}
+.off{position:static;text-align:center;color:var(--dim);font-size:15px}
+.off b,.off span{display:inline}
+.off span+span::before{content:"· "}
+}
+@media (prefers-reduced-motion:reduce){.loop i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="l" viewBox="0 0 110 100">
+<path d="M55 8C5 20 5 80 55 92" fill="none" stroke="#14262f" stroke-width="2"/>
+<path d="M55 92C105 80 105 20 55 8" fill="none" stroke="#a80f6d" stroke-width="2"/>
+<path d="M10 45h15l-7.500 13z" fill="#14262f"/>
+<path d="M85 55h15l-7.500-13z" fill="#a80f6d"/>
+</symbol>
+</svg>
+<div class="beam"></div>
+<main>
+<section class="row">
+<p class="k"><b>Three years</b> the board</p>
+<h1>No diesel<br>by 2029</h1>
+</section>
+
+<div class="toss">
+<p><small>Board asks</small>4 electric ferries</p>
+<div class="loop"><svg aria-hidden="true"><use href="#l"/></svg><i></i></div>
+<p><small>Fleet answers</small>2, if the piers get chargers</p>
+</div>
+
+<section class="row">
+<p class="k"><b>This year</b> the fleet</p>
+<h2 class="goal"><s>4</s> <b>2</b> of 6 ferries go electric</h2>
+</section>
+
+<section class="teams">
+<p class="k"><b>Team goals</b> one each</p>
+<article>
+<div class="loop"><svg aria-hidden="true"><use href="#l"/></svg><i></i></div>
+<h3><small>Yard</small>Refit 2 ferries by <s>May</s> <b>July</b></h3>
+<ol><li>J<li>F<li>M<li>A<li>M<li>J<li>J<li>A<li>S<li>O<li>N<li>D</ol>
+</article>
+<article class="miss">
+<div class="loop"><svg aria-hidden="true"><use href="#l"/></svg><i></i></div>
+<h3><small>Piers</small>Install <s>6</s> <b>4</b> chargers</h3>
+<ol><li>J<li>F<li>M<li>A<li>M<li>J<li>J<li>A<li>S<li>O<li>N<li>D</ol>
+<p class="fix"><b>Cable is late</b>Borrow a power barge</p>
+</article>
+<article>
+<div class="loop"><svg aria-hidden="true"><use href="#l"/></svg><i></i></div>
+<h3><small>Crew</small>Retrain <s>40</s> <b>30</b> skippers</h3>
+<ol><li>J<li>F<li>M<li>A<li>M<li>J<li>J<li>A<li>S<li>O<li>N<li>D</ol>
+</article>
+<p class="k m"><b>Monthly check</b><span>on target</span><span>missed</span></p>
+</section>
+
+<p class="off"><b>Not on the plan:</b> <span>timetables</span> <span>tickets</span> <span>the café</span></p>
+</main>
+</body>
+</html>

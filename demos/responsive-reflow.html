@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pip &amp; Paddle, spring screens</title>
+<style id="core">
+.responsive-reflow{
+  --ink:#0a3a42;    /* text and device outlines */
+  --paper:#fff;     /* page inside the devices */
+  --a:#0d5f69;      /* block colours, the same at every width */
+  --b:#58cbc8;
+  --c:#ff7f68;
+  --d:#cdeeea;
+  --e:#ffd8cb;
+  --frame:7px;      /* outline thickness */
+  --pad:clamp(8px,2.4cqi,15px); /* gutters, follow the screen width */
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:22px 14px;
+  max-width:524px;margin:auto;color:var(--ink);
+  font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;line-height:1.35}
+.responsive-reflow *{box-sizing:border-box;margin:0}
+.responsive-reflow a{color:inherit;text-decoration:none}
+.responsive-reflow a:hover{text-decoration:underline}
+.responsive-reflow :focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+/* The page: it reads the width of its screen, not of the window */
+.responsive-reflow__screen{container-type:inline-size;display:grid;grid-template:auto 1fr/minmax(0,1fr);
+  width:100%;overflow:hidden;background:var(--paper);border:var(--frame) solid var(--ink);border-radius:18px}
+.responsive-reflow__bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:2px 6px;padding:10px var(--pad) 2px}
+.responsive-reflow__bar strong{font-size:clamp(12px,8cqi,16px);white-space:nowrap}
+.responsive-reflow__toggle{display:none;appearance:none;flex:none;width:22px;height:24px;cursor:pointer;
+  background:repeating-linear-gradient(var(--ink) 0 3px,#0000 3px 6px) center/18px 15px no-repeat}
+.responsive-reflow__nav{display:flex;gap:12px;font-size:clamp(12px,2.4cqi,14px);font-weight:600}
+.responsive-reflow__grid{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:var(--pad);padding:var(--pad)}
+.responsive-reflow__block{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;
+  padding:var(--pad);border-radius:10px;background:var(--b)}
+.responsive-reflow__block:nth-child(1){grid-column:1/-1;align-items:center;background:var(--a);color:var(--paper)}
+.responsive-reflow__block:nth-child(3){background:var(--c)}
+.responsive-reflow__block:nth-child(4){background:var(--d)}
+.responsive-reflow__block:nth-child(5){background:var(--e)}
+.responsive-reflow__block:target{box-shadow:inset 0 0 0 3px var(--ink)}
+.responsive-reflow__block b{grid-row:1/3;width:.72em;font-size:clamp(26px,20cqi,36px);font-weight:800;line-height:1}
+.responsive-reflow__block h2{font-size:clamp(13px,2.7cqi,17px);line-height:1.25}
+.responsive-reflow__block:first-child h2{font-size:clamp(15px,6cqi,30px);line-height:1.1}
+.responsive-reflow__block p{font-size:clamp(12px,7cqi,13px)}
+.responsive-reflow__block svg{grid-column:1/-1;display:block;width:100%;height:auto;margin-top:6px}
+
+/* Breakpoints suit these small frames; for a full page try 600px and 1000px */
+@container (width < 180px){
+  .responsive-reflow__toggle{display:block}
+  .responsive-reflow__nav{display:none}
+  .responsive-reflow__toggle:checked ~ .responsive-reflow__nav{display:grid;gap:0;position:absolute;z-index:1;
+    inset:100% var(--pad) auto;padding:6px 12px;border-radius:10px;background:var(--ink);color:var(--paper);line-height:2.3}
+}
+@container (width >= 180px){
+  .responsive-reflow__grid{--cols:2}
+  .responsive-reflow__block:not(:first-child){grid-template:1fr auto auto/minmax(0,1fr)}
+  .responsive-reflow__block b{grid-row:auto;font-size:clamp(36px,9cqi,56px)}
+}
+@container (width >= 310px){
+  .responsive-reflow__grid{--cols:4}
+  .responsive-reflow__block:first-child{grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr)}
+  .responsive-reflow__block svg{grid-area:1/3;margin:0}
+  .responsive-reflow__block p{font-size:clamp(12px,2.3cqi,15px)}
+}
+
+/* The devices */
+.responsive-reflow__device{display:flex;flex-direction:column;align-items:center;min-width:0}
+.responsive-reflow__device figcaption{order:2;margin-top:10px;font-size:14px;font-weight:600}
+.responsive-reflow__device--phone .responsive-reflow__screen{border-radius:24px}
+.responsive-reflow__device--desktop{grid-column:1/-1;order:-1}
+.responsive-reflow__device--desktop .responsive-reflow__screen{border-radius:12px;resize:horizontal;min-width:134px;max-width:100%} /* drag the corner */
+.responsive-reflow__device--desktop::before{content:"";order:1;width:130px;height:28px;background:var(--ink);
+  clip-path:polygon(36% 0,64% 0,67% 76%,100% 76%,100% 100%,0 100%,0 76%,33% 76%)}
+@media (min-width:900px){
+  .responsive-reflow{grid-template-columns:190px 320px minmax(0,1fr);gap:28px;align-items:end;max-width:1216px}
+  .responsive-reflow__device--desktop{grid-column:auto;order:0}
+  .responsive-reflow__device--desktop::before{width:170px;height:40px}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#e6f6f4;color:#0a3a42;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{box-sizing:border-box;min-height:100vh;padding:20px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:18px;overflow:clip;isolation:isolate}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;width:100%;max-width:524px;margin:auto}
+.top h1{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.top p{margin:0;font-size:14px;font-weight:500}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;z-index:-1;inset:calc(100% - 52px) -50vw -60vh;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 14'%3E%3Cpath d='M0 14V7Q20-3 40 7T80 7V14Z' fill='%238cdcd8'/%3E%3C/svg%3E") 0 0/80px 14px repeat-x,
+  linear-gradient(#8cdcd8,#8cdcd8) 0 13px/100% 100% no-repeat}
+.stage figcaption{display:flex;align-items:center;gap:9px}
+.stage figcaption::before{content:"";width:calc(var(--n)*9px - 3px);height:14px;background:repeating-linear-gradient(90deg,currentColor 0 6px,#0000 6px 9px)}
+.stage figure:nth-of-type(1){--n:1}
+.stage figure:nth-of-type(2){--n:2}
+.stage figure:nth-of-type(3){--n:4}
+.stage section{transition:opacity .25s}
+@media (hover:hover){
+  .stage:has(section:nth-child(1):hover) section:not(:nth-child(1)),
+  .stage:has(section:nth-child(2):hover) section:not(:nth-child(2)),
+  .stage:has(section:nth-child(3):hover) section:not(:nth-child(3)),
+  .stage:has(section:nth-child(4):hover) section:not(:nth-child(4)),
+  .stage:has(section:nth-child(5):hover) section:not(:nth-child(5)){opacity:.35}
+}
+@media (min-width:900px){
+  main{padding:24px 32px 32px;gap:30px}
+  .top{max-width:1216px}
+  .top h1{font-size:32px}
+  .top p{font-size:16px}
+  .stage figure:nth-of-type(2) > div{min-height:530px}
+  .stage figure:nth-of-type(3) > div{min-height:492px}
+}
+@media (prefers-reduced-motion:reduce){.stage section{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><h1>Pip &amp; Paddle opens for spring</h1><p>Final screens, blocks A to E</p></header>
+<div class="stage">
+<!-- use:start -->
+<div class="responsive-reflow">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="rr-kayak" fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M10 20h38M146 12h42M18 80h34M136 82h46" stroke-width="3" style="stroke:var(--b)"/>
+    <g transform="rotate(-7 100 45)">
+      <path d="M4 45C45 21 155 21 196 45C155 69 45 69 4 45Z" stroke="none" style="fill:var(--c)"/>
+      <path d="M24 45h38M138 45h38" stroke-width="2.5"/>
+      <ellipse cx="100" cy="45" rx="27" ry="11" stroke-width="3" style="fill:var(--ink)"/>
+      <path d="M75 8 125 82" stroke-width="4"/>
+      <path d="M71 3 80 16M120 74 129 87" stroke-width="9"/>
+    </g></g></defs></svg>
+
+  <figure class="responsive-reflow__device responsive-reflow__device--phone">
+    <div class="responsive-reflow__screen">
+      <header class="responsive-reflow__bar"><strong>Pip &amp; Paddle</strong>
+        <input class="responsive-reflow__toggle" type="checkbox" aria-label="Menu">
+        <nav class="responsive-reflow__nav"><a href="#p-b">Boats</a><a href="#p-c">Learn</a><a href="#p-d">Tours</a></nav></header>
+      <div class="responsive-reflow__grid">
+        <section class="responsive-reflow__block"><b>A</b><h2>Kayaks by the hour</h2><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#rr-kayak"/></svg></section>
+        <section class="responsive-reflow__block" id="p-b"><b>B</b><h2>Boats</h2><p>Solo or pair, $18 an hour</p></section>
+        <section class="responsive-reflow__block" id="p-c"><b>C</b><h2>Learn</h2><p>Two calm hours, ages 8 up</p></section>
+        <section class="responsive-reflow__block" id="p-d"><b>D</b><h2>Tours</h2><p>Dusk paddle every Friday</p></section>
+        <section class="responsive-reflow__block"><b>E</b><h2>Find us</h2><p>Slip 9, Otter Quay, from 8 am</p></section>
+      </div>
+    </div>
+    <figcaption>Phone</figcaption>
+  </figure>
+
+  <figure class="responsive-reflow__device responsive-reflow__device--tablet">
+    <div class="responsive-reflow__screen">
+      <header class="responsive-reflow__bar"><strong>Pip &amp; Paddle</strong>
+        <input class="responsive-reflow__toggle" type="checkbox" aria-label="Menu">
+        <nav class="responsive-reflow__nav"><a href="#t-b">Boats</a><a href="#t-c">Learn</a><a href="#t-d">Tours</a></nav></header>
+      <div class="responsive-reflow__grid">
+        <section class="responsive-reflow__block"><b>A</b><h2>Kayaks by the hour</h2><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#rr-kayak"/></svg></section>
+        <section class="responsive-reflow__block" id="t-b"><b>B</b><h2>Boats</h2><p>Solo or pair, $18 an hour</p></section>
+        <section class="responsive-reflow__block" id="t-c"><b>C</b><h2>Learn</h2><p>Two calm hours, ages 8 up</p></section>
+        <section class="responsive-reflow__block" id="t-d"><b>D</b><h2>Tours</h2><p>Dusk paddle every Friday</p></section>
+        <section class="responsive-reflow__block"><b>E</b><h2>Find us</h2><p>Slip 9, Otter Quay, from 8 am</p></section>
+      </div>
+    </div>
+    <figcaption>Tablet</figcaption>
+  </figure>
+
+  <figure class="responsive-reflow__device responsive-reflow__device--desktop">
+    <div class="responsive-reflow__screen">
+      <header class="responsive-reflow__bar"><strong>Pip &amp; Paddle</strong>
+        <input class="responsive-reflow__toggle" type="checkbox" aria-label="Menu">
+        <nav class="responsive-reflow__nav"><a href="#d-b">Boats</a><a href="#d-c">Learn</a><a href="#d-d">Tours</a></nav></header>
+      <div class="responsive-reflow__grid">
+        <section class="responsive-reflow__block"><b>A</b><h2>Kayaks by the hour</h2><svg viewBox="0 0 200 90" aria-hidden="true"><use href="#rr-kayak"/></svg></section>
+        <section class="responsive-reflow__block" id="d-b"><b>B</b><h2>Boats</h2><p>Solo or pair, $18 an hour</p></section>
+        <section class="responsive-reflow__block" id="d-c"><b>C</b><h2>Learn</h2><p>Two calm hours, ages 8 up</p></section>
+        <section class="responsive-reflow__block" id="d-d"><b>D</b><h2>Tours</h2><p>Dusk paddle every Friday</p></section>
+        <section class="responsive-reflow__block"><b>E</b><h2>Find us</h2><p>Slip 9, Otter Quay, from 8 am</p></section>
+      </div>
+    </div>
+    <figcaption>Desktop</figcaption>
+  </figure>
+</div>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

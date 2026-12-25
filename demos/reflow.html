@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slack Water, page 12</title>
+<style id="core">
+.reflow {
+  --reflow-accent: #ff7417;          /* moved words and their paths */
+  --reflow-rule: #1b1b1a59;          /* column edge */
+  --reflow-size: clamp(20px, 2.9vw, 40px);
+  --reflow-measure: 13em;            /* column width, first setting */
+  --reflow-measure-after: 13em;      /* column width, second setting */
+  --reflow-font: Helvetica, Arial, "Liberation Sans", sans-serif;
+  --reflow-weight: 700;              /* the changed phrase: weight */
+  --reflow-scale: 1em;               /* the changed phrase: size */
+  --reflow-face: var(--reflow-font); /* the changed phrase: typeface */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  font: 400 var(--reflow-size)/1.8 var(--reflow-font);
+  color: #1b1b1a;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.reflow__text {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--reflow-measure);
+  margin: 0 1em;                     /* room for the paths */
+  padding: .5em 0 0;
+  background:
+    linear-gradient(var(--reflow-rule) 0 0) 0 0 / 100% 1px,
+    linear-gradient(var(--reflow-rule) 0 0) 0 0 / 1px .35em,
+    linear-gradient(var(--reflow-rule) 0 0) 100% 0 / 1px 100%;
+  background-repeat: no-repeat;
+}
+.reflow__text--after { width: var(--reflow-measure-after); }
+.reflow__text--after .reflow__phrase {
+  font: var(--reflow-weight) var(--reflow-scale)/0 var(--reflow-face);
+}
+.reflow__moved {
+  display: inline-block;
+  line-height: 1.2;
+  color: inherit;
+  background: var(--reflow-accent);
+  box-shadow: .1em 0 var(--reflow-accent), -.1em 0 var(--reflow-accent);
+}
+/* path: out of the line above, back through the gap, into this line */
+.reflow__text--after .reflow__moved::before {
+  content: "";
+  position: absolute;                /* no top: it stays with its word */
+  left: -.95em;
+  right: -.95em;
+  height: 2.2em;
+  margin-top: -1.3em;
+  pointer-events: none;
+  background: var(--reflow-accent);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95 220' fill='none' stroke='black' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M95 102H60a46.5 46.5 0 0 0 0 93H78M62 178l18 17-18 17'/%3E%3C/svg%3E") 0 0 / .95em 2.2em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95 220' fill='none' stroke='black' stroke-width='7.5'%3E%3Cpath d='M14 15H38a43.5 43.5 0 0 1 0 87H0'/%3E%3Ccircle cx='14' cy='15' r='4'/%3E%3C/svg%3E") 100% 0 / .95em 2.2em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 220' preserveAspectRatio='none'%3E%3Cpath d='M0 98.25h1v7.5H0z'/%3E%3C/svg%3E") .93em 0 / calc(100% - 1.86em) 2.2em no-repeat;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 34px 5vw 36px;
+  background: #e7e7e4;
+  color: #1b1b1a;
+  font: 16px/1.4 Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+header, .settings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 24px;
+}
+header b { font-size: 20px; letter-spacing: -.01em; }
+header span, .settings p { color: #5a5a56; }
+.settings p { margin: 0; }
+
+.reflow {
+  --reflow-size: min(3vw, 5vh);
+  --label: "Second setting, bold phrase, six lines";
+  align-self: center;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  margin: 1em -1em 0;
+}
+.reflow__text::before {
+  content: "First setting, regular, five lines";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: 9px;
+  font-size: max(13px, .4em);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.reflow__text--after::before { content: var(--label); }
+.reflow__text--after { transition: width .4s; }
+.reflow__phrase { transition: font-size .4s; }
+.reflow__moved::before { transition: opacity .25s .3s; }
+
+/* the second setting, one change at a time */
+body:has(#regular:checked) .reflow {
+  --reflow-weight: 400;
+  --label: "Second setting, regular, five lines";
+}
+body:has(#regular:checked) .reflow__moved::before { opacity: 0; transition: none; }
+body:has(#large:checked) .reflow {
+  --reflow-weight: 400;
+  --reflow-scale: 1.25em;
+  --label: "Second setting, larger phrase, six lines";
+}
+body:has(#mono:checked) .reflow {
+  --reflow-weight: 400;
+  --reflow-scale: .82em;
+  --reflow-face: Menlo, Consolas, "Liberation Mono", monospace;
+  --label: "Second setting, monospace phrase, six lines";
+}
+body:has(#narrow:checked) .reflow {
+  --reflow-weight: 400;
+  --reflow-measure-after: 12.2em;
+  --label: "Second setting, narrower column, six lines";
+}
+body:has(#narrow:checked) .reflow__text--after { margin-right: 1.8em; }
+body:has(#narrow:checked) .reflow__text--after::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: .8em;
+  border-top: 1px dashed #1b1b1a99;
+}
+
+.options { display: flex; border: 1px solid #1b1b1a; }
+.options label { position: relative; flex: 1; cursor: pointer; }
+.options label + label { border-left: 1px solid #1b1b1a; }
+.options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.options span { display: block; padding: 9px 20px; text-align: center; }
+.options label:hover span { background: #d6d6d2; }
+.options input:checked + span { background: #1b1b1a; color: #fff; }
+.options input:focus-visible + span { outline: 3px solid #ff7417; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  body { padding: 18px 9.7vw 20px; font-size: 14px; }
+  header b { font-size: 17px; }
+  .reflow {
+    --reflow-size: min(6.2vw, 3.1vh);
+    display: block;
+    margin: 0 -1em;
+  }
+  .reflow__text { margin-top: 34px; }
+  .settings { display: block; }
+  .settings p { display: none; }
+  .options span { padding: 10px 0; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reflow *, .reflow *::before { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header><b>Slack Water</b><span>Page 12</span></header>
+
+<!-- use:start -->
+<div class="reflow">
+  <p class="reflow__text">The <span class="reflow__phrase">night ferry slips out</span> <mark class="reflow__moved">past</mark> the sleeping harbour <mark class="reflow__moved">walls</mark> and swings its green <mark class="reflow__moved">lamp</mark> towards the outer <mark class="reflow__moved">islands,</mark> where a window is <mark class="reflow__moved">still lit.</mark></p>
+  <p class="reflow__text reflow__text--after">The <span class="reflow__phrase">night ferry slips out</span> <mark class="reflow__moved">past</mark> the sleeping harbour <mark class="reflow__moved">walls</mark> and swings its green <mark class="reflow__moved">lamp</mark> towards the outer <mark class="reflow__moved">islands,</mark> where a window is <mark class="reflow__moved">still lit.</mark></p>
+</div>
+<!-- use:end -->
+
+<div class="settings">
+  <p id="which">Second setting</p>
+  <div class="options" role="radiogroup" aria-labelledby="which">
+    <label><input type="radio" name="set" id="regular"><span>Regular</span></label>
+    <label><input type="radio" name="set" id="bold" checked><span>Bold</span></label>
+    <label><input type="radio" name="set" id="large"><span>Large</span></label>
+    <label><input type="radio" name="set" id="mono"><span>Mono</span></label>
+    <label><input type="radio" name="set" id="narrow"><span>Narrow</span></label>
+  </div>
+</div>
+</body>
+</html>

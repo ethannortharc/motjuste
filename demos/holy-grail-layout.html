@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grey heron, Marshlight Bird Encyclopedia</title>
+<style id="core">
+.holy-grail-layout {
+  --left: clamp(10rem, 17%, 14rem);    /* left column width */
+  --right: clamp(11rem, 19%, 15.5rem); /* right column width */
+  --pad: 1.25rem;                      /* inner space of every region */
+  --bar: #42562f;                      /* header and footer */
+  --on-bar: #f4f6ea;                   /* text on header and footer */
+  --left-tint: #dde5cf;                /* left column background */
+  --right-tint: #d7e2e6;               /* right column background */
+  --paper: #fdfdfa;                    /* centre column background */
+  --ink: #232b1f;                      /* text */
+
+  display: grid;
+  grid-template:
+    "header header header" auto
+    "left   main   right" 1fr
+    "footer footer footer" auto
+    / var(--left) minmax(0, 1fr) var(--right);
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font: 1rem/1.5 "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+.holy-grail-layout > * { box-sizing: border-box; min-width: 0; padding: var(--pad); }
+
+.holy-grail-layout__header { grid-area: header; }
+.holy-grail-layout__main   { grid-area: main;  background: var(--paper); }
+.holy-grail-layout__left   { grid-area: left;  background: var(--left-tint); }
+.holy-grail-layout__right  { grid-area: right; background: var(--right-tint); }
+.holy-grail-layout__footer { grid-area: footer; }
+
+.holy-grail-layout__header,
+.holy-grail-layout__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem 2rem;
+  background: var(--bar);
+  color: var(--on-bar);
+}
+
+/* Narrow screens: one column, main content first */
+@media (max-width: 50rem) {
+  .holy-grail-layout {
+    grid-template:
+      "header" auto
+      "main" 1fr
+      "right" auto
+      "left" auto
+      "footer" auto
+      / minmax(0, 1fr);
+  }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #42562f; }
+.holy-grail-layout { --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.holy-grail-layout > * { padding-bottom: .85rem; }
+
+/* Region labels, drawn as dimension lines across each region */
+.holy-grail-layout__header { --label: "Header"; }
+.holy-grail-layout__left   { --label: "Index"; }
+.holy-grail-layout__main   { --label: "Article"; }
+.holy-grail-layout__right  { --label: "Facts"; }
+.holy-grail-layout__footer { --label: "Footer"; }
+.holy-grail-layout > *::after {
+  --l: linear-gradient(currentColor, currentColor) no-repeat;
+  content: var(--label);
+  margin-top: auto;
+  font: 12px/14px "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  letter-spacing: .04em;
+  text-align: center;
+  opacity: .8;
+  background:
+    linear-gradient(currentColor, currentColor) 0 50% / calc(50% - 2rem) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 50% / calc(50% - 2rem) 1px no-repeat,
+    linear-gradient(currentColor, currentColor) 0 50% / 1px 9px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 50% / 1px 9px no-repeat;
+}
+
+.holy-grail-layout__header { padding-top: .9rem; }
+.holy-grail-layout__footer { padding-top: .8rem; font-size: .95rem; }
+.holy-grail-layout__header::after,
+.holy-grail-layout__footer::after { flex: 0 0 100%; margin-top: .3rem; }
+.holy-grail-layout strong { font: 600 clamp(1.35rem, 2.2vw, 1.75rem)/1.2 var(--serif); }
+
+.holy-grail-layout__left,
+.holy-grail-layout__right { display: flex; flex-direction: column; }
+.holy-grail-layout h2 { margin: 0 0 .6rem; font: 600 1.3rem/1.3 var(--serif); }
+
+.holy-grail-layout ul { margin: 0 0 1rem; padding: 0; list-style: none; }
+.holy-grail-layout li { padding: .25rem 0; break-inside: avoid; }
+.holy-grail-layout [aria-current] {
+  margin: .15rem calc(var(--pad) * -1) .15rem -.6rem;
+  padding: .35rem .6rem;
+  border-radius: 5px 0 0 5px;
+  background: var(--paper);
+  font-weight: 700;
+}
+
+.holy-grail-layout dl { margin: 0 0 1rem; }
+.holy-grail-layout dt { padding-top: .45rem; border-top: 1px solid #a9bcc3; font-size: .9rem; color: #42545b; }
+.holy-grail-layout dd { margin: 0; padding-bottom: .5rem; font: 1.2rem/1.3 var(--serif); }
+
+.holy-grail-layout__main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(16rem, 1fr);
+  grid-auto-rows: auto;
+  column-gap: 2.25rem;
+  padding: 0 2.25rem .85rem;
+}
+.holy-grail-layout__main::before,
+.holy-grail-layout__main::after,
+.holy-grail-layout h1 { grid-column: 1 / -1; }
+.holy-grail-layout h1 { margin: 1.2rem 0 .5rem; font: 600 2.75rem/1.1 var(--serif); letter-spacing: -.015em; }
+.holy-grail-layout h1 i { margin-left: .3em; font-size: 1.35rem; font-weight: 400; letter-spacing: 0; color: #566b78; white-space: nowrap; }
+.holy-grail-layout__main p { margin: 0 0 1.1rem; font: 1.0625rem/1.5 var(--serif); }
+.holy-grail-layout__main::before {
+  content: "";
+  margin: 0 -2.25rem;
+  background: #cddbd6 80% 50% / cover no-repeat url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 808 330'>\
+<defs><g id='r' fill='none' stroke='%234c6338' stroke-width='4' stroke-linecap='round'><path d='M0 345C4 250-6 170 14 60M-2 345C-6 260-30 200-50 168M4 345C14 260 34 220 62 192'/><path d='M12 96L14 70' stroke='%236b4a2c' stroke-width='10'/></g></defs>\
+<path fill='%23cddbd6' d='M0 0H808V330H0Z'/><circle cx='500' cy='128' r='106' fill='%23f5ecd0'/>\
+<path fill='%23b9ccc1' d='M0 196C120 168 230 190 340 180S620 160 808 190V330H0Z'/><path fill='%239fb8a9' d='M0 222C160 206 300 220 460 212S700 204 808 216V330H0Z'/><path fill='%23bfd4d4' d='M0 240H808V330H0Z'/>\
+<path d='M150 262H290M330 280H440M620 260H700M210 308H340M600 306H680' stroke='%23fff' stroke-opacity='.65' stroke-width='2'/>\
+<path d='M250 74q10-9 17 2q8-10 19-4M300 98q7-6 12 1q6-7 13-3' fill='none' stroke='%23566b78' stroke-width='2.5' stroke-linecap='round'/>\
+<path d='M494 307H568M506 315H554M498 323H574' stroke='%23566b78' stroke-opacity='.4' stroke-width='3'/>\
+<g fill='none' stroke='%23fff' stroke-width='2'><ellipse cx='518' cy='297' rx='20' ry='4'/><ellipse cx='544' cy='299' rx='22' ry='4'/></g>\
+<path d='M524 206L527 250L518 297M542 210L549 252L543 299' fill='none' stroke='%238a6a2e' stroke-width='4.5' stroke-linejoin='round'/>\
+<path fill='%238fa3ad' d='M470 150C490 128 530 134 560 162C584 186 604 210 618 236C596 232 580 228 566 224C540 224 506 214 486 194C472 180 464 164 470 150Z'/>\
+<path fill='%23f7f8f4' d='M448 62C462 64 466 74 460 88C452 106 440 122 450 148C456 168 470 186 492 198C486 176 490 156 504 142C484 132 474 122 478 106C484 90 488 74 480 58C474 46 460 42 446 48Z'/>\
+<path fill='%23657b88' d='M494 152C520 138 552 164 572 188C590 210 606 226 618 236C590 228 556 216 530 202C508 190 490 172 494 152Z'/>\
+<path fill='%23303d46' d='M536 205C566 216 596 228 618 236C600 242 576 236 560 226C550 220 542 214 536 205Z'/>\
+<path fill='%23df9a2b' d='M447 48L386 60L448 62Z'/>\
+<path fill='%23232d35' d='M449 48C462 41 478 46 488 58C500 70 512 76 526 78C508 82 490 76 479 64C470 54 460 52 449 51Z'/><circle cx='453' cy='55' r='2.2' fill='%23232d35'/>\
+<path d='M464 84C454 106 445 122 455 150' fill='none' stroke='%23303d46' stroke-width='2.5' stroke-dasharray='6 5'/>\
+<use href='%23r' x='130'/><use href='%23r' x='190' y='62'/><use href='%23r' x='70' y='34'/><use href='%23r' x='724' y='30'/><use href='%23r' x='778' y='-4'/></svg>");
+}
+
+@media (max-width: 50rem) {
+  .holy-grail-layout__main { grid-template-columns: minmax(0, 1fr); padding-inline: var(--pad); }
+  .holy-grail-layout__main::before { margin-inline: calc(var(--pad) * -1); }
+  .holy-grail-layout h1 { font-size: 2.4rem; }
+  .holy-grail-layout ul { columns: 2; column-gap: 1.5rem; }
+  .holy-grail-layout [aria-current] { margin-right: 0; border-radius: 5px; }
+  .holy-grail-layout dl { display: grid; grid-template-columns: auto 1fr; }
+  .holy-grail-layout dt { padding-right: 1.5rem; }
+  .holy-grail-layout dd { padding-top: .35rem; border-top: 1px solid #a9bcc3; }
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="holy-grail-layout">
+  <header class="holy-grail-layout__header">
+    <strong>Marshlight Bird Encyclopedia</strong>
+    <span>Volume 3, birds of still water</span>
+  </header>
+  <main class="holy-grail-layout__main">
+    <h1>Grey heron <i>Ardea cinerea</i></h1>
+    <p>A tall, pale shape at the water’s edge, often taken for a post until it moves. The grey heron hunts by waiting. It stands in the shallows with its neck folded, then strikes in a fraction of a second for fish, frogs and the odd vole. Most feeding happens at dawn and dusk.</p>
+    <p>Look for the black eye stripe that trails into a loose crest, and the dark streaks down a white throat. In flight the neck is tucked back, the wings are deeply bowed and the legs reach well past the tail. Young birds are plainer, with a grey crown and a short crest.</p>
+  </main>
+  <aside class="holy-grail-layout__left" aria-label="Species index">
+    <h2>Species</h2>
+    <ul>
+      <li>Bittern</li>
+      <li>Black stork</li>
+      <li>Cattle egret</li>
+      <li>Common crane</li>
+      <li>Coot</li>
+      <li>Great egret</li>
+      <li aria-current="true">Grey heron</li>
+      <li>Kingfisher</li>
+      <li>Lapwing</li>
+      <li>Little egret</li>
+      <li>Moorhen</li>
+      <li>Night heron</li>
+      <li>Purple heron</li>
+      <li>Spoonbill</li>
+      <li>Water rail</li>
+    </ul>
+  </aside>
+  <aside class="holy-grail-layout__right" aria-label="Quick facts">
+    <h2>Quick facts</h2>
+    <dl>
+      <dt>Length</dt><dd>84–102 cm</dd>
+      <dt>Wingspan</dt><dd>155–195 cm</dd>
+      <dt>Weight</dt><dd>1–2 kg</dd>
+      <dt>Clutch</dt><dd>3–5 blue-green eggs</dd>
+      <dt>Nest</dt><dd>Sticks, high in trees</dd>
+      <dt>Call</dt><dd>A harsh “fraank”</dd>
+      <dt>Status</dt><dd>Least concern</dd>
+    </dl>
+  </aside>
+  <footer class="holy-grail-layout__footer">
+    <span>Fourth edition, revised each spring</span>
+    <span>Next entry: Kingfisher</span>
+  </footer>
+</div>
+<!-- use:end -->
+</body>
+</html>

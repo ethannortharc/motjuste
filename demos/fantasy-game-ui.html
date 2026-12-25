@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emberwarden: Traveller's Satchel</title>
+<style id="core">
+.fantasy-game-ui{
+  --metal-lit:#e6b56c;   /* bronze where it catches light */
+  --metal:#85562a;       /* bronze body */
+  --metal-dark:#351e0f;  /* bronze in shadow */
+  --gem:#d3262e;         /* stones set in the corners */
+  --ink:#2c1708;         /* writing on parchment */
+  --rail:16px;           /* frame thickness */
+  --corner:92px;         /* corner ornament size */
+  --pad:24px;            /* space inside the frame */
+  --width:340px;         /* widest the window may get */
+  --leather:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='700'><filter id='f' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.09' numOctaves='4'/><feDiffuseLighting surfaceScale='1.7' lighting-color='%23553420'><feDistantLight azimuth='225' elevation='55'/></feDiffuseLighting></filter><rect width='900' height='700' filter='url(%23f)'/></svg>");
+  --paper:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='f' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.025' numOctaves='5' seed='4'/><feDiffuseLighting surfaceScale='1.8' lighting-color='%23f7dca6'><feDistantLight azimuth='225' elevation='62'/></feDiffuseLighting></filter><rect width='700' height='700' filter='url(%23f)'/></svg>");
+  --bevel:#0d0704,var(--metal-lit) 14%,var(--metal) 32%,var(--metal-dark) 50%,var(--metal) 68%,var(--metal-lit) 86%,#0d0704;
+  --stud:radial-gradient(circle,var(--metal-lit) 1.5px,#0d0704 2.5px,transparent 3.5px);
+  position:relative;isolation:isolate;box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:space-between;
+  width:min(100%,var(--width));margin:24px auto;padding:calc(var(--rail) + var(--pad));
+  color:#f0d9ae;font:16px/1.35 "Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  background:
+    var(--stud) top/24px var(--rail) repeat-x,var(--stud) bottom/24px var(--rail) repeat-x,
+    var(--stud) left/var(--rail) 24px repeat-y,var(--stud) right/var(--rail) 24px repeat-y,
+    linear-gradient(var(--bevel)) top/100% var(--rail) no-repeat,linear-gradient(var(--bevel)) bottom/100% var(--rail) no-repeat,
+    linear-gradient(90deg,var(--bevel)) left/var(--rail) 100% no-repeat,linear-gradient(90deg,var(--bevel)) right/var(--rail) 100% no-repeat,
+    radial-gradient(transparent 35%,#000b),var(--leather) #3a2316;
+  box-shadow:0 0 0 2px #0d0704,0 22px 50px #000b;
+}
+.fantasy-game-ui *{box-sizing:border-box}
+.fantasy-game-ui p{margin:0;text-align:center}
+.fantasy-game-ui__corners{position:absolute;inset:-7px;pointer-events:none}
+.fantasy-game-ui__corners svg{position:absolute;top:0;left:0;width:var(--corner);height:var(--corner);transform:scale(var(--x,1),var(--y,1));filter:drop-shadow(0 0 4px #000)}
+.fantasy-game-ui__corners svg:nth-child(even){--x:-1;left:auto;right:0}
+.fantasy-game-ui__corners svg:nth-child(n+3){--y:-1;top:auto;bottom:0}
+.fantasy-game-ui__title{
+  position:relative;z-index:1;justify-self:center;margin:calc(-14px - var(--rail) - var(--pad)) 0 0;padding:9px 28px 10px;
+  font-size:21px;line-height:1.2;letter-spacing:.05em;text-align:center;color:#ffe2a6;text-shadow:0 2px 2px #000;
+  background:linear-gradient(90deg,var(--metal-lit) 7px,transparent 20px calc(100% - 20px),var(--metal-lit) calc(100% - 7px)),
+    linear-gradient(#0d0704,var(--metal-lit) 5%,var(--metal) 11%,var(--metal-dark) 17%,#1b0f07 50%,var(--metal-dark) 83%,var(--metal) 89%,var(--metal-lit) 95%,#0d0704);
+  clip-path:polygon(0 50%,16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%);
+}
+.fantasy-game-ui__crest{display:block;width:100%;height:205px;filter:drop-shadow(0 6px 10px #000)}
+.fantasy-game-ui__bar{
+  --fill:#d01f26;position:relative;display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 12px;overflow:hidden;
+  border:3px solid;border-color:var(--metal-lit) var(--metal) var(--metal-dark);border-radius:7px;background:#140b08;
+  box-shadow:0 0 0 2px #0d0704,0 3px 8px #000;color:#fff;font-size:15px;font-weight:700;text-shadow:0 1px 2px #000,0 0 4px #000;
+}
+.fantasy-game-ui__bar--mana{--fill:#1f62dc}
+.fantasy-game-ui__bar::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--value,100%);border-right:2px solid #fff9;
+  background:linear-gradient(100deg,transparent 42%,#fff6 50%,transparent 58%) 70% 0/250% 100%,linear-gradient(#fff7,#fff0 45%,#0007),var(--fill);
+  box-shadow:0 0 14px var(--fill);
+}
+.fantasy-game-ui__bar span{position:relative}
+.fantasy-game-ui__sheet{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:12px;padding:16px}
+.fantasy-game-ui__sheet::before,.fantasy-game-ui__tip::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(farthest-corner,transparent 50%,#6b3a1299),var(--paper) #e3c48c;
+  clip-path:polygon(0 3px,12% 0,27% 3px,41% 1px,58% 4px,73% 0,88% 3px,100% 1px,calc(100% - 3px) 22%,100% 43%,calc(100% - 4px) 61%,100% 82%,calc(100% - 2px) 100%,84% calc(100% - 3px),66% 100%,45% calc(100% - 4px),23% 100%,2px calc(100% - 2px),0 78%,4px 57%,1px 36%,3px 18%);
+}
+.fantasy-game-ui__slot{
+  --rarity:#a3978a;display:grid;place-items:center;align-self:start;aspect-ratio:1;margin:0;padding:0;font:inherit;
+  border:3px solid var(--rarity);border-radius:6px;background:radial-gradient(#55443a,#17100c 75%);
+  box-shadow:0 0 0 3px var(--metal-dark),0 0 0 4px var(--metal-lit),0 0 10px 4px var(--rarity),inset 0 0 14px var(--rarity);
+}
+.fantasy-game-ui__slot:empty{--rarity:#6b4a2c}
+.fantasy-game-ui__slot--uncommon{--rarity:#58c743}
+.fantasy-game-ui__slot--epic{--rarity:#b56bf5}
+.fantasy-game-ui__slot--legendary{--rarity:#ffbf35}
+.fantasy-game-ui__slot svg{color:var(--tint,#fff);aspect-ratio:1;height:auto}
+.fantasy-game-ui__slot>svg{grid-area:1/1;width:80%;transition:transform .2s;filter:drop-shadow(0 3px 3px #000)}
+.fantasy-game-ui__slot>small{grid-area:1/1;place-self:end;z-index:1;padding:0 6px 1px;color:#fff;font-size:15px;font-weight:700;text-shadow:0 0 3px #000,0 1px 3px #000}
+.fantasy-game-ui__slot:hover>svg{transform:scale(1.12)}
+.fantasy-game-ui__slot:focus-visible{outline:3px solid #fff3c4;outline-offset:4px}
+.fantasy-game-ui__tip{
+  position:absolute;z-index:2;inset:auto 0 calc(100% + 10px);display:grid;gap:6px;align-content:start;padding:16px 18px;
+  text-align:left;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s;filter:drop-shadow(0 6px 8px #000);
+}
+.fantasy-game-ui__slot:is(:hover,:focus-visible)>.fantasy-game-ui__tip{opacity:1;z-index:3}
+.fantasy-game-ui__tip b{font-size:21px;line-height:1.15}
+.fantasy-game-ui__tip i{justify-self:start;padding:1px 10px 2px;border-radius:3px;background:#22130a;color:var(--rarity);font-size:14px;font-style:normal}
+@media (prefers-reduced-motion:no-preference){
+  .fantasy-game-ui__bar::before{animation:fantasy-game-ui-shine 6s linear infinite}
+  .fantasy-game-ui__slot--legendary{animation:fantasy-game-ui-glow 4s ease-in-out infinite}
+}
+@keyframes fantasy-game-ui-shine{from{background-position:100% 0,0 0,0 0}to{background-position:0 0,0 0,0 0}}
+@keyframes fantasy-game-ui-glow{50%{box-shadow:0 0 0 3px var(--metal-dark),0 0 0 4px var(--metal-lit),0 0 18px 8px var(--rarity),inset 0 0 24px var(--rarity)}}
+</style>
+<style id="scene">
+body{
+  margin:0;min-height:100vh;box-sizing:border-box;padding:20px 12px;display:grid;align-content:center;justify-items:center;gap:36px;
+  background:radial-gradient(60% 55% at 50% 108%,#e0661f88,transparent),radial-gradient(50% 45% at 50% -5%,#ffb45a44,transparent),radial-gradient(transparent 30%,#05060acc),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'><filter id='f' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='6' seed='9'/><feDiffuseLighting surfaceScale='9' lighting-color='%23434650'><feDistantLight azimuth='250' elevation='50'/></feDiffuseLighting></filter><rect width='1600' height='1000' filter='url(%23f)'/></svg>") #1b1c22;
+}
+h1{
+  display:flex;align-items:center;gap:22px;margin:0;font:700 clamp(29px,7.6vw,52px)/1.15 "Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  letter-spacing:.1em;text-transform:uppercase;color:#f3c777;background:linear-gradient(#fff3c9 20%,#eab354 52%,#9a5a22 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 2px #000) drop-shadow(0 0 16px #ff8a2b66);
+}
+h1::before,h1::after{content:"";width:150px;height:9px;background:#e0a551;clip-path:polygon(0 50%,88% 38%,94% 0,100% 50%,94% 100%,88% 62%)}
+h1::after{transform:scaleX(-1)}
+.screen{display:grid;grid-template-columns:340px minmax(0,1fr);gap:36px;width:min(1180px,100vw - 64px)}
+.screen>*{margin:0}
+.satchel{--width:100%;--cols:4;--corner:122px}
+.satchel .fantasy-game-ui__sheet{width:calc(100% - 246px);padding:22px;gap:14px}
+.satchel .fantasy-game-ui__tip{inset:0 auto auto calc(100% + 22px);width:224px;min-height:100%;padding:22px 20px;gap:10px}
+.satchel .fantasy-game-ui__tip svg{width:158px;margin:0 auto 6px;filter:drop-shadow(0 5px 5px #3b1f0a99)}
+.satchel .worn>.fantasy-game-ui__tip{opacity:1}
+.fantasy-game-ui .purse{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}
+@media (max-width:1100px){
+  body{gap:32px}
+  h1::before,h1::after{display:none}
+  .screen{grid-template-columns:minmax(0,1fr);width:min(560px,100%);gap:40px}
+  .screen>*{--pad:14px;--width:100%;--corner:80px}
+  .screen .fantasy-game-ui__crest{height:150px}
+  .satchel .fantasy-game-ui__sheet{width:100%;margin-bottom:232px;padding:14px;gap:12px}
+  .satchel .fantasy-game-ui__tip{inset:calc(100% + 14px) 0 auto;width:auto;min-height:216px;padding:18px 16px;grid-template-columns:84px 1fr;column-gap:14px;gap:6px 14px}
+  .satchel .fantasy-game-ui__tip svg{width:84px;margin:0;grid-row:1/span 4}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ring" viewBox="0 0 64 64"><circle cx="32" cy="41" r="16" fill="none" stroke="#4a2a10" stroke-width="9"/><circle cx="32" cy="41" r="16" fill="none" stroke="#f0c063" stroke-width="6"/><path d="M20 13l7-8h10l7 8-12 14Z" fill="currentColor" stroke="#4a2a10" stroke-width="2"/><path d="M20 13h24M27 5l5 22 5-22" fill="none" stroke="#fff9"/></symbol>
+  <symbol id="bow" viewBox="0 0 64 64"><path d="M10 8L56 54" stroke="#f3e6c8" stroke-width="1.5"/><path d="M10 8C44 6 58 20 56 54" fill="none" stroke="#4a2611" stroke-width="8" stroke-linecap="round"/><path d="M10 8C44 6 58 20 56 54" fill="none" stroke="#b87437" stroke-width="4" stroke-linecap="round"/><path d="M12 52L54 10" stroke="#e8d3a4" stroke-width="3"/><path d="M60 4L56 18 46 8Z" fill="#dfe7ee"/><path d="M8 48l8-2 2 8-8 6Z" fill="currentColor"/></symbol>
+  <symbol id="scroll" viewBox="0 0 64 64"><path d="M15 10h34v44H15Z" fill="#ecd29a"/><path d="M21 22h22M21 29h22M21 36h14" stroke="#7a4a1c" stroke-width="2.5"/><path d="M12 10h40M12 54h40" stroke="#6e3f18" stroke-width="10" stroke-linecap="round"/><path d="M12 9h40M12 53h40" stroke="#f7e4b8" stroke-width="6" stroke-linecap="round"/><circle cx="43" cy="42" r="7" fill="currentColor" stroke="#0005" stroke-width="2"/></symbol>
+  <symbol id="key" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round"><path id="k" d="M27 27L55 55M45 45l8-8M53 53l7-7M20 9a11 11 0 1 0 .1 0Z" stroke="#1d1209" stroke-width="9"/><path d="M27 27L55 55M45 45l8-8M53 53l7-7M20 9a11 11 0 1 0 .1 0Z" stroke="currentColor" stroke-width="5"/></g></symbol>
+</svg>
+<h1>Emberwarden</h1>
+<main class="screen">
+<!-- use:start -->
+<section class="fantasy-game-ui">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <linearGradient id="fgu-metal" x2="1" y2="1"><stop style="stop-color:var(--metal-lit)"/><stop offset=".45" style="stop-color:var(--metal)"/><stop offset=".7" style="stop-color:var(--metal-lit)"/><stop offset="1" style="stop-color:var(--metal-dark)"/></linearGradient>
+    <symbol id="fgu-corner" viewBox="0 0 100 100">
+      <path d="M27 64C48 64 64 48 64 27M41 47a6 6 0 1 0 6-6" fill="none" stroke="#0d0704" stroke-width="7"/><path d="M27 64C48 64 64 48 64 27M41 47a6 6 0 1 0 6-6" fill="none" stroke="var(--metal-lit)" style="stroke:var(--metal-lit)" stroke-width="3"/>
+      <path d="M3 3H66l6 6 14 6-14 6-6 5H50c-2 10-12 22-24 24v16l-5 6-6 14-6-14-6-6Z" fill="url(#fgu-metal)" stroke="#0d0704" stroke-width="2"/>
+      <path d="M9 9H62l10 6-10 5H44C42 32 32 42 20 44v18l-5 10-6-10Z" fill="none" style="stroke:var(--metal-dark)" stroke-width="2"/>
+      <circle cx="22" cy="22" r="13" fill="url(#fgu-metal)" stroke="#0d0704" stroke-width="2"/><circle cx="22" cy="22" r="8" style="fill:var(--gem)" stroke="#0d0704" stroke-width="1.5"/><circle cx="19" cy="19" r="2.5" fill="#fffb"/>
+    </symbol>
+    <symbol id="fgu-dagger" viewBox="0 0 64 64"><path d="M21 35C22 16 40 4 60 4 46 10 36 26 31 45Z" fill="#c3d2de" stroke="#1d1209" stroke-width="1.5"/><path d="M26 38C28 22 42 9 60 4" fill="none" stroke="#fff" stroke-width="2"/><path d="M25 41L10 56" stroke="#5e2a1c" stroke-width="8"/><path d="M23 38l5 6M17 44l5 6M12 49l5 6" stroke="#c98d4d" stroke-width="1.5"/><path d="M15 30L36 51" stroke="#4a2a10" stroke-width="8" stroke-linecap="round"/><path d="M15 30L36 51" stroke="#f0c063" stroke-width="5" stroke-linecap="round"/><circle cx="9" cy="57" r="5" fill="currentColor" stroke="#f0c063" stroke-width="2"/></symbol>
+    <symbol id="fgu-potion" viewBox="0 0 64 64"><path d="M26 14h12v12c10 4 16 12 16 20 0 10-9 15-22 15S10 56 10 46c0-8 6-16 16-20Z" fill="#cfe6f455" stroke="#e4f1f8" stroke-width="2"/><path d="M13 41c6-4 12 3 19 0s13-3 19 0c3 11-6 17-19 17S10 52 13 41Z" fill="currentColor"/><path d="M26 3h12v10H26Z" fill="#a8703a"/><path d="M23 14h18" stroke="#f0c063" stroke-width="4"/><path d="M17 44c0-6 4-10 8-13" fill="none" stroke="#fffc" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="48" r="2.5" fill="#fff8"/><circle cx="43" cy="51" r="1.5" fill="#fff8"/></symbol>
+    <symbol id="fgu-rune" viewBox="0 0 64 64"><path d="M18 8l24-5 13 15-3 34-17 9-21-6L8 24Z" fill="#6c7280" stroke="#15171c" stroke-width="2"/><path d="M18 8l24-5 13 15-13-4-22 4L8 24Z" fill="#a3aab6"/><path d="M26 52V20l14 9-14 8 14 13" fill="none" stroke="#14161b" stroke-width="8"/><path d="M26 52V20l14 9-14 8 14 13" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+  </svg>
+  <div class="fantasy-game-ui__corners" aria-hidden="true"><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg></div>
+  <h2 class="fantasy-game-ui__title">Wren Ashgrove</h2>
+  <svg class="fantasy-game-ui__crest" viewBox="0 0 120 140" role="img" aria-label="Crest of a hooded ranger">
+    <path d="M60 3l53 14v53c0 35-25 57-53 68C32 127 7 105 7 70V17Z" fill="url(#fgu-metal)" stroke="#0d0704" stroke-width="2"/>
+    <path d="M60 12l45 12v46c0 29-21 48-45 58-24-10-45-29-45-58V24Z" fill="#7c1f1d" stroke="#0d0704" stroke-width="2"/><path d="M60 12l45 12v46c0 29-21 48-45 58Z" fill="#4f1214"/>
+    <path d="M60 22c23 9 30 34 28 58l12 15c-9 15-24 26-40 33-16-7-31-18-40-33l12-15c-2-24 5-49 28-58Z" fill="#3f7d55" stroke="#0b1a12" stroke-width="2"/><path d="M60 22c23 9 30 34 28 58l12 15c-9 15-24 26-40 33V104Z" fill="#265239"/>
+    <path d="M60 42c15 8 19 25 15 42-4 12-10 18-15 21-5-3-11-9-15-21-4-17 0-34 15-42Z" fill="#070b0a" stroke="#8fc79b" stroke-width="1.5"/>
+    <path d="M48 73l10 5-9 2ZM72 73l-10 5 9 2Z" fill="#ffbe4a"/><circle cx="60" cy="110" r="5" fill="#ffbe4a" stroke="#0b1a12" stroke-width="2"/>
+  </svg>
+  <p>Ranger of the Ninth Ember</p>
+  <div class="fantasy-game-ui__bar" style="--value:79%" role="meter" aria-label="Health" aria-valuenow="79"><span>Health</span><span>412 / 520</span></div>
+  <div class="fantasy-game-ui__bar fantasy-game-ui__bar--mana" style="--value:62%" role="meter" aria-label="Mana" aria-valuenow="62"><span>Mana</span><span>186 / 300</span></div>
+  <div class="fantasy-game-ui__sheet">
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--epic" style="--tint:#b56bf5"><svg><use href="#fgu-dagger"/></svg><span class="fantasy-game-ui__tip"><b>Thornbite</b><i>Epic</i><span>+21 damage, and a grudge.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--uncommon" style="--tint:#e8323a"><svg><use href="#fgu-potion"/></svg><span class="fantasy-game-ui__tip"><b>Hearthdraught</b><i>Uncommon</i><span>Restores 120 health.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--legendary" style="--tint:#ffb02e"><svg><use href="#fgu-rune"/></svg><span class="fantasy-game-ui__tip"><b>Rune of Cinders</b><i>Legendary</i><span>Arrows leave the bow alight.</span></span></button>
+  </div>
+</section>
+<!-- use:end -->
+<section class="fantasy-game-ui satchel">
+  <div class="fantasy-game-ui__corners" aria-hidden="true"><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg><svg><use href="#fgu-corner"/></svg></div>
+  <h2 class="fantasy-game-ui__title">Traveller’s Satchel</h2>
+  <div class="fantasy-game-ui__sheet">
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--uncommon" style="--tint:#e8323a"><svg><use href="#fgu-potion"/></svg><small>5</small><span class="fantasy-game-ui__tip"><svg><use href="#fgu-potion"/></svg><b>Hearthdraught</b><i>Uncommon</i><span>Restores 120 health. Tastes of smoke and plums.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--epic" style="--tint:#59e0ff"><svg><use href="#fgu-rune"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#fgu-rune"/></svg><b>Rune of Rime</b><i>Epic</i><span>Slows whatever it is carved upon.</span></span></button>
+    <button class="fantasy-game-ui__slot" style="--tint:#c9ced6"><svg><use href="#key"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#key"/></svg><b>Cellar Key</b><i>Common</i><span>Opens one door in Low Harrow. Nobody says which.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--legendary worn" style="--tint:#3fa9ff"><svg><use href="#fgu-dagger"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#fgu-dagger"/></svg><b>Moonfang</b><i>Legendary</i><strong>+34 damage<br>+12 frost</strong><span>Curved like the winter moon, and as cold.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--uncommon" style="--tint:#58c743"><svg><use href="#bow"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#bow"/></svg><b>Yewsong</b><i>Uncommon</i><span>+18 damage. Hums before rain.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--epic" style="--tint:#ff4f7b"><svg><use href="#ring"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#ring"/></svg><b>Widow’s Promise</b><i>Epic</i><span>+40 health while no ally stands near.</span></span></button>
+    <span class="fantasy-game-ui__slot"></span>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--uncommon" style="--tint:#2f7bff"><svg><use href="#fgu-potion"/></svg><small>3</small><span class="fantasy-game-ui__tip"><svg><use href="#fgu-potion"/></svg><b>Stillwater Vial</b><i>Uncommon</i><span>Restores 90 mana. Best drunk in silence.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--legendary" style="--tint:#c4202b"><svg><use href="#scroll"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#scroll"/></svg><b>The Warden’s Oath</b><i>Legendary</i><span>Read aloud once, and the gate will hold.</span></span></button>
+    <span class="fantasy-game-ui__slot"></span>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--uncommon" style="--tint:#8df06a"><svg><use href="#fgu-rune"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#fgu-rune"/></svg><b>Rune of Moss</b><i>Uncommon</i><span>Softens footsteps on stone.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--epic" style="--tint:#a944f0"><svg><use href="#fgu-potion"/></svg><small>1</small><span class="fantasy-game-ui__tip"><svg><use href="#fgu-potion"/></svg><b>Duskwine</b><i>Epic</i><span>Unseen for twelve breaths.</span></span></button>
+    <button class="fantasy-game-ui__slot" style="--tint:#e6a02c"><svg><use href="#fgu-potion"/></svg><small>2</small><span class="fantasy-game-ui__tip"><svg><use href="#fgu-potion"/></svg><b>Lamp Oil</b><i>Common</i><span>Burns for an hour. Do not drink.</span></span></button>
+    <button class="fantasy-game-ui__slot fantasy-game-ui__slot--epic" style="--tint:#ffd24a"><svg><use href="#key"/></svg><span class="fantasy-game-ui__tip"><svg><use href="#key"/></svg><b>Gilded Key</b><i>Epic</i><span>Warm to the touch near hidden things.</span></span></button>
+    <span class="fantasy-game-ui__slot"></span>
+    <span class="fantasy-game-ui__slot"></span>
+  </div>
+  <p class="purse"><span>12 of 16 pouches filled</span><span>1,284 embermarks</span></p>
+</section>
+</main>
+</body>
+</html>

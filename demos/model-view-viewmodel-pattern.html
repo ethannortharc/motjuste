@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gull Island ferry, 17:40</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10282c;--fog:#d5e3e0;--sun:#ffc629;--red:#d2361c;--sea:#2b7a76;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+body{background:var(--fog);color:var(--ink);font:600 14px/1.25 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}
+.stage{display:grid;width:100%;max-width:1560px;height:100vh;height:100dvh;min-height:700px;margin:auto;padding:12px;
+grid-template-columns:146px 40px minmax(0,1fr);
+grid-template-rows:auto 58px 72px 1fr 1fr 1.4fr 1fr}
+h2{font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+small{display:block;font-size:13px}
+p small{font-family:var(--mono);font-weight:500}
+p,header{align-self:center;min-width:0}
+
+/* data, no idea who is looking */
+.model{grid-area:1/1/2/4;--d:-8.8s;background:var(--ink);color:#fff;padding:14px 16px;
+display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.model header,.model .rule{grid-column:1/-1}
+.model small{color:#a9c6c3}
+.model p{align-self:end}
+.model b{display:block;font:500 26px/1.2 var(--mono)}
+.model .sold b{font-size:50px;line-height:.95;font-weight:600;color:var(--sun)}
+.model .rule b{font-size:14px}
+
+/* the go-between */
+.vm{grid-area:3/1/8/2;--d:-7.6s;background:var(--sun);padding:0 14px 0 9px;
+display:grid;grid-template-rows:subgrid}
+.strip{display:block;margin-top:4px;padding:7px 5px;background:#fff;font:600 13px/1.3 var(--mono);white-space:nowrap}
+.strip svg{display:block;width:100%;height:1.3em}
+.cmd .strip{background:var(--red);color:#fff}
+
+/* the screen */
+.view{grid-area:3/3/8/4;--d:-6.4s;background:var(--sea);border-radius:22px;
+display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+.view::before{content:"";grid-area:2/1/6/2;background:#fff;border-radius:15px;margin:0 8px 8px}
+.view header{grid-area:1/1;color:#fff;padding-left:18px}
+.view p{grid-column:1;padding:0 16px 0 28px}
+.view p:nth-of-type(1){grid-row:2}.view p:nth-of-type(2){grid-row:3}
+.view p:nth-of-type(3){grid-row:4}.view p:nth-of-type(4){grid-row:5}
+.view p small{font-family:inherit;font-weight:600;color:#3d6664}
+.time{display:block;font-size:38px;line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.left{font-size:19px;font-weight:700;white-space:nowrap}
+.boat{display:block;width:100%}
+.btn{position:relative;display:block;padding:12px 0;text-align:center;background:var(--red);color:#fff;
+border-radius:9px;font-size:15px;font-weight:700;white-space:nowrap}
+.btn svg{position:absolute;right:-9px;bottom:-15px;width:20px}
+
+/* two states of one value */
+.s{display:inline-grid}
+.s>*{grid-area:1/1}
+.a{opacity:0}
+
+/* wires */
+.w{--dx:100%;--dy:0%;--c:var(--ink);--g:var(--sun);position:relative;z-index:2;align-self:center;height:4px;background:var(--c)}
+.w.r{--dx:-100%;--c:var(--red);--g:var(--red)}
+.w::before,.w::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px}
+.w::before{left:-7px;border:3px solid var(--c);border-radius:50%;background:#fff}
+.w::after{right:-2px;background:var(--c);clip-path:polygon(0 0,100% 50%,0 100%)}
+.r::before{left:auto;right:-7px}
+.r::after{right:auto;left:-2px;transform:rotate(180deg)}
+.w span{position:absolute;bottom:11px;left:0;right:20px;text-align:center;font:600 12px/1 var(--mono)}
+.w.r span{color:#a92812}
+.w i{position:absolute;inset:0;transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5))}
+.w i::after{content:"";position:absolute;left:-9px;top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;
+background:var(--g);border:3px solid var(--ink)}
+.r i::after{left:auto;right:-9px}
+.bind{grid-column:2;grid-row:calc(var(--r) + 2);margin-right:-22px}
+
+@media (max-width:799px){
+.link{grid-area:2/1;--dx:0%;--dy:100%;width:4px;height:100%;margin-left:26px}
+.link.r{--dx:0%;--dy:-100%;margin-left:102px}
+.link::before{left:-5px;top:0}
+.link::after{left:-5px;right:auto;top:auto;bottom:-2px;transform:rotate(90deg)}
+.link.r::before{top:auto;bottom:-7px;right:auto}
+.link.r::after{bottom:auto;top:5px;transform:rotate(-90deg)}
+.link span{left:14px;right:auto;bottom:calc(50% - 6px)}
+.link i::after,.link.r i::after{left:-7px;right:auto;top:-9px}
+.link.r i::after{top:auto;bottom:-9px}
+}
+@media (min-width:800px){
+.stage{min-height:640px;padding:36px 40px;
+grid-template-columns:minmax(0,24fr) minmax(0,13fr) minmax(0,32fr) minmax(0,12fr) minmax(0,38fr);
+grid-template-rows:104px 1fr 1fr 1.6fr 1fr}
+h2{font-size:38px}
+small{font-size:16px}
+.model{grid-area:1/1/6/2;grid-template-columns:none;grid-template-rows:subgrid;gap:0;padding:0 24px}
+.model p{align-self:center}
+.model b{font-size:38px}
+.model .sold b{font-size:104px;line-height:.9;letter-spacing:-.06em}
+.model .rule b{font-size:16px}
+.vm{grid-area:1/3/6/4;padding:0 30px 0 26px}
+.strip{font-size:26px;padding:9px 12px;margin-top:6px}
+.view{grid-area:1/5/6/6;border-radius:38px}
+.view::before{margin:0 13px 13px;border-radius:26px}
+.view header{padding-left:32px}
+.view p{padding:0 38px 0 50px}
+.time{font-size:66px}
+.left{font-size:38px;letter-spacing:-.02em}
+.btn{font-size:22px;padding:17px 0;border-radius:14px}
+.btn svg{width:32px;right:-14px;bottom:-22px}
+.w{height:5px}
+.w::before,.w::after{width:20px;height:20px;margin-top:-10px}
+.w::before{left:-10px;border-width:4px}
+.r::before{left:auto;right:-10px}
+.w span{font-size:16px;bottom:16px;right:0}
+.link{grid-column:2;grid-row:var(--r)}
+.bind{grid-column:4;grid-row:var(--r);margin-right:-38px}
+.bind span{right:38px}
+.w i::after{width:26px;height:26px;left:-13px;top:calc(50% - 13px);border-width:4px}
+.r i::after{left:auto;right:-13px}
+}
+@media (prefers-reduced-motion:no-preference){
+.a{animation:a 12s step-end var(--d) infinite}
+.z{animation:z 12s step-end var(--d) infinite}
+.f{animation:f 6s ease-out var(--d) infinite}
+.w i{animation:go 6s ease-in-out var(--t) infinite}
+.w.r i{animation:cmd 12s ease-in-out var(--t) infinite}
+.btn{animation:tap 12s ease-out -11.3s infinite}
+}
+@keyframes a{0%{opacity:0}50%,100%{opacity:1}}
+@keyframes z{0%{opacity:1}50%,100%{opacity:0}}
+@keyframes f{0%{box-shadow:0 0 0 5px var(--sea)}20%,100%{box-shadow:0 0 0 0 transparent}}
+@keyframes go{0%{opacity:0;transform:translate(0,0)}2%{opacity:1;transform:translate(0,0)}
+17%{opacity:1;transform:translate(var(--dx),var(--dy))}20%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes cmd{0%{opacity:0;transform:translate(0,0)}1%{opacity:1;transform:translate(0,0)}
+8.5%{opacity:1;transform:translate(var(--dx),var(--dy))}10%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes tap{0%{transform:none;box-shadow:0 0 0 0 #d2361c99}2%{transform:scale(.95)}5%{transform:none}
+9%,100%{transform:none;box-shadow:0 0 0 14px #d2361c00}}
+</style>
+</head>
+<body>
+<main class="stage" role="img" aria-label="A ferry booking app in three parts. The Model stores departs 1060, sold 10, capacity 12. The ViewModel turns that into 17:40, 2 seats left and a seat map. The View is a screen bound to those values. Tapping Book a seat travels back through the ViewModel to the Model.">
+
+<section class="model">
+<header><h2>Model</h2><small>facts and rules</small></header>
+<p><small>departs</small><b>1060</b></p>
+<p class="sold"><small>sold</small><span class="s"><b class="a">9</b><b class="z">10</b></span></p>
+<p><small>capacity</small><b>12</b></p>
+<p class="rule"><small>book() only if</small><b>sold &lt; capacity</b></p>
+</section>
+
+<div class="w link" style="--r:3;--t:-2.6s"><span>changed</span><i></i></div>
+<div class="w link r" style="--r:5;--t:-9.8s"><span>book()</span><i></i></div>
+
+<section class="vm">
+<header><h2>ViewModel</h2><small>ready to show</small></header>
+<p><small>leaves</small><span class="strip">17:40</span></p>
+<p><small>seatsLeft</small><span class="strip f"><span class="s"><span class="a">3</span><span class="z">2</span></span> seats left</span></p>
+<p><small>seatMap</small><span class="strip f"><svg viewBox="0 0 141 20" preserveAspectRatio="none" fill="none" stroke-width="20" stroke-dasharray="9 3"><path d="M0 10H108" stroke="#10282c"/><path d="M108 10H141" stroke="#b9cfcb"/><path class="z" d="M108 10H117" stroke="#d2361c"/></svg></span></p>
+<p class="cmd"><small>command</small><span class="strip">book()</span></p>
+</section>
+
+<div class="w bind" style="--r:2"><span>bind</span></div>
+<div class="w bind" style="--r:3;--t:-1.4s"><span>bind</span><i></i></div>
+<div class="w bind" style="--r:4;--t:-1.4s"><span>bind</span><i></i></div>
+<div class="w bind r" style="--r:5;--t:-10.8s"><span>tap</span><i></i></div>
+
+<section class="view">
+<header><h2>View</h2><small>only draws</small></header>
+<p><small>Gull Island</small><span class="time">17:40</span></p>
+<p class="left"><span class="s"><span class="a">3</span><span class="z">2</span></span> seats left</p>
+<p><svg class="boat" viewBox="0 0 320 122">
+<defs><path id="s" d="M0 0h19a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H0z"/><g id="c"><use href="#s" y="28"/><use href="#s" y="72"/></g></defs>
+<path d="M20 14H232Q292 16 312 61Q292 106 232 108H20Q8 108 8 96V26Q8 14 20 14Z" fill="#e6f0ee" stroke="#2b7a76" stroke-width="5"/>
+<g fill="#10282c"><use href="#c" x="30"/><use href="#c" x="70"/><use href="#c" x="110"/><use href="#c" x="150"/><use href="#s" x="190" y="28"/></g>
+<g fill="#fff" stroke="#2b7a76" stroke-width="2.5"><use href="#s" x="190" y="72"/><use href="#c" x="230"/></g>
+<use class="z" href="#s" x="190" y="72" fill="#d2361c" stroke="#d2361c" stroke-width="2.5"/>
+</svg></p>
+<p><span class="btn">Book a seat<svg viewBox="0 0 24 30"><path d="M3 2v20l5-5 4 9 4-2-4-8h7z" fill="#fff" stroke="#10282c" stroke-width="2.4" stroke-linejoin="round"/></svg></span></p>
+</section>
+</main>
+</body>
+</html>

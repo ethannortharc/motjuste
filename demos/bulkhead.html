@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry booking, one pool flooded</title>
+<style id="scene">
+:root{--sky:#cfe1dc;--sea:#0f4c57;--ink:#0b2e36;--red:#c9412b;--cream:#fbf5e3;--lane:#ebe1c4;--busy:#d6c799;--sun:#ffc83d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky)}
+svg{display:block;width:100vw;height:100vh;height:100dvh;overflow:visible;font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Roboto Condensed","Segoe UI",Arial,sans-serif}
+.tall{display:none}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.sea{fill:var(--sea)}
+.red{fill:var(--red)}
+.cream,.onsea text,text.onsea{fill:var(--cream)}
+.sun,.onsea .sun{fill:var(--sun)}
+.ink{fill:var(--ink)}
+.lanes{fill:none;stroke:var(--lane);stroke-linecap:round}
+.wet .lanes{stroke:#1f6874}
+.held{fill:none;stroke:var(--sun);stroke-width:3}
+.call{fill:var(--ink);stroke:var(--cream)}
+.no{fill:var(--red);stroke:var(--cream)}
+.go{transform:translateY(var(--y));animation:go 8s linear var(--d) infinite}
+.back{transform:translateY(224px);animation:back 4.5s ease-in-out infinite}
+.stuck use{animation:bob 3.6s ease-in-out infinite alternate}
+.stuck use:nth-child(2n){animation-delay:-1.7s}
+.stuck use:nth-child(3n){animation-delay:-2.9s}
+.wave{animation:wave 9s linear infinite}
+@keyframes go{
+0%{transform:translateY(160px);opacity:0}
+6%{opacity:1}
+14%{transform:translateY(300px)}
+44%,52%{transform:translateY(652px)}
+94%{opacity:1}
+100%{transform:translateY(160px);opacity:0}}
+@keyframes back{
+0%{transform:translateY(130px);opacity:0}
+12%{opacity:1}
+38%,56%{transform:translateY(224px);opacity:1}
+84%{transform:translateY(150px);opacity:.9}
+100%{transform:translateY(130px);opacity:0}}
+@keyframes bob{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+@keyframes wave{to{transform:translateX(80px)}}
+.tall .go{transform:translateX(var(--x));animation-name:gox}
+.tall .back{transform:translateX(28px);animation-name:backx}
+.tall .stuck use{animation-name:bobx}
+@keyframes gox{
+0%{transform:translateX(6px);opacity:0}
+6%{opacity:1}
+14%{transform:translateX(66px)}
+44%,52%{transform:translateX(276px)}
+94%{opacity:1}
+100%{transform:translateX(6px);opacity:0}}
+@keyframes backx{
+0%{transform:translateX(6px);opacity:0}
+12%{opacity:1}
+38%,56%{transform:translateX(28px);opacity:1}
+84%{transform:translateX(10px);opacity:.9}
+100%{transform:translateX(6px);opacity:0}}
+@keyframes bobx{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@media (max-aspect-ratio:1/1){
+html,body{background:var(--sea)}
+.wide{display:none}
+.tall{display:block}}
+@media (prefers-reduced-motion:reduce){
+.go,.back,.stuck use,.wave,.tall .go,.tall .back,.tall .stuck use{animation:none}}
+</style>
+</head>
+<body>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ship in section stands for a ferry booking service. Its 24 threads are sealed into four pools of six. The Payments pool is flooded: all six threads are stuck and the seventh call is refused. Timetable, Cabin map and Weather keep answering.">
+<defs>
+<pattern id="wv" width="80" height="14" patternUnits="userSpaceOnUse" y="318"><path class="sea" d="M0 7Q20 -3 40 7T80 7V14H0Z"/></pattern>
+<path id="ln" class="lanes" stroke-width="18" d="M22.5 345V498M54.5 345V498M86.5 345V498M118.5 345V498M150.5 345V498M182.5 345V498"/>
+<g id="ok">
+<path class="cream" d="M0 270H134V244H199V270H205V530H0Z"/>
+<use href="#ln"/>
+<path d="M134 246L108 204" stroke="#0b2e36" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="pipe"><path d="M0 345V566" stroke="#d6c799" stroke-width="18" stroke-linecap="round"/><path d="M0 566V665" stroke="#fbf5e3" stroke-width="3"/></g>
+<circle id="c" r="9" stroke-width="4"/>
+<circle id="s" r="11" cy="425"/>
+<rect id="bar" y="665" width="205" height="10"/>
+</defs>
+
+<rect class="wave" x="-2080" y="318" width="5200" height="14" fill="url(#wv)"/>
+<rect class="sea" x="-2000" y="331" width="5200" height="2500"/>
+
+<text x="60" y="70" font-size="36" class="b">Ferry booking service</text>
+<text x="60" y="102" font-size="20">24 threads, sealed into 4 pools of 6</text>
+
+<path class="ink" d="M98 142h34v36H98z"/><path class="red" d="M98 151h34v11H98z"/>
+<path class="cream" d="M78 176H172V250H78z"/><path class="ink" d="M70 170H184V178H70zM90 192H172V210H90z"/>
+<path class="red" d="M56 245H1085L1242 203C1216 350 1160 520 1082 566H172C108 566 72 480 56 245Z"/>
+
+<use href="#ok" x="190"/><use href="#ok" x="640"/><use href="#ok" x="865"/>
+<use href="#pipe" x="340.5"/><use href="#pipe" x="372.5"/><use href="#pipe" x="822.5"/><use href="#pipe" x="1015.5"/><use href="#pipe" x="1047.5"/>
+<g font-size="21" class="b"><text x="204" y="310">4 of 6 free</text><text x="654" y="310">5 of 6 free</text><text x="879" y="310">4 of 6 free</text></g>
+
+<g class="wet" transform="translate(415)">
+<path class="sea" d="M0 270H205V530H198L188 541L199 553L189 568H15L4 552L14 540L6 530H0Z"/>
+<use href="#ln"/>
+<path class="held" d="M22.5 425V665M54.5 425V665M86.5 425V665M118.5 425V665M150.5 425V665M182.5 425V665"/>
+<g class="stuck sun"><use href="#s" x="22.5"/><use href="#s" x="54.5"/><use href="#s" x="86.5"/><use href="#s" x="118.5"/><use href="#s" x="150.5"/><use href="#s" x="182.5"/></g>
+<text class="b sun" style="fill:var(--sun)" x="14" y="312" font-size="25">6 of 6 stuck</text>
+<rect class="ink" x="126" y="237" width="79" height="12" rx="2"/>
+</g>
+<use href="#c" class="no back" x="581"/>
+<g font-size="19" class="b"><text x="606" y="180">7th call</text><text x="606" y="203" style="fill:#a02a17">refused at once</text></g>
+
+<use href="#bar" class="cream" x="190"/><use href="#bar" class="sun" x="415"/><use href="#bar" class="cream" x="640"/><use href="#bar" class="cream" x="865"/>
+<g class="onsea">
+<g font-size="24" class="b"><text x="190" y="705">Timetable</text><text x="415" y="705" class="sun">Payments</text><text x="640" y="705">Cabin map</text><text x="865" y="705">Weather</text></g>
+<g font-size="18"><text x="190" y="731">answers in 40 ms</text><text x="415" y="731" class="sun">no answer for 30 s</text><text x="640" y="731">answers in 90 ms</text><text x="865" y="731">answers in 60 ms</text></g>
+</g>
+
+<g class="call">
+<use href="#c" class="go" x="340.5" style="--y:420px;--d:-1s"/>
+<use href="#c" class="go" x="372.5" style="--y:610px;--d:-5s"/>
+<use href="#c" class="go" x="822.5" style="--y:460px;--d:-2.4s"/>
+<use href="#c" class="go" x="1015.5" style="--y:600px;--d:-6.2s"/>
+<use href="#c" class="go" x="1047.5" style="--y:390px;--d:-3.1s"/>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="The same ship seen from above. Payments is flooded with six stuck calls; the other three pools keep answering.">
+<defs>
+<path id="ml" class="lanes" stroke-width="10" d="M68 44H222M68 60H222M68 76H222M68 92H222M68 108H222M68 124H222"/>
+<g id="mok">
+<path class="cream" d="M54 0H236V136H54V133H39V99H54Z"/>
+<use href="#ml"/>
+<path d="M40 98L25 82" stroke="#fbf5e3" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="mp"><path d="M68 0H250" stroke="#d6c799" stroke-width="10" stroke-linecap="round"/><path d="M250 0H285" stroke="#fbf5e3" stroke-width="2"/></g>
+<circle id="mc" r="5.5" stroke-width="2.5"/>
+<circle id="ms" r="6.5" cx="150"/>
+<rect id="mb" x="284" width="6" height="136"/>
+</defs>
+
+<text class="b onsea" x="20" y="36" font-size="24">Ferry booking service</text>
+<text class="onsea" x="20" y="59" font-size="15">24 threads, sealed into 4 pools of 6</text>
+
+<path class="red" d="M145 74C215 104 250 145 250 190V740Q250 768 222 768H68Q40 768 40 740V190C40 145 75 104 145 74Z"/>
+<path class="cream" d="M112 146Q145 118 178 146V156H112Z"/><path class="ink" d="M118 146Q145 126 172 146Z"/>
+
+<use href="#mok" y="168"/><use href="#mok" y="464"/><use href="#mok" y="612"/>
+<use href="#mp" y="276"/><use href="#mp" y="292"/><use href="#mp" y="588"/><use href="#mp" y="720"/><use href="#mp" y="736"/>
+<g font-size="16" class="b"><text x="64" y="192">4 of 6 free</text><text x="64" y="488">5 of 6 free</text><text x="64" y="636">4 of 6 free</text></g>
+
+<g class="wet" transform="translate(0 316)">
+<path class="sea" d="M54 0H236V28L243 36L252 30V136L243 129L236 134V136H54Z"/>
+<use href="#ml"/>
+<path class="held" style="stroke-width:2" d="M150 44H285M150 60H285M150 76H285M150 92H285M150 108H285M150 124H285"/>
+<g class="stuck sun"><use href="#ms" y="44"/><use href="#ms" y="60"/><use href="#ms" y="76"/><use href="#ms" y="92"/><use href="#ms" y="108"/><use href="#ms" y="124"/></g>
+<text class="b" style="fill:var(--sun)" x="64" y="25" font-size="18">6 of 6 stuck</text>
+<rect class="cream" x="37" y="96" width="7" height="40" rx="1"/>
+<text class="b onsea" transform="translate(23 104) rotate(-90)" font-size="13.5">7th call refused</text>
+<use href="#mc" class="no back" y="118"/>
+</g>
+
+<use href="#mb" class="cream" y="168"/><use href="#mb" class="sun" y="316"/><use href="#mb" class="cream" y="464"/><use href="#mb" class="cream" y="612"/>
+<g class="onsea">
+<g font-size="16" class="b"><text x="299" y="232">Timetable</text><text x="299" y="372" class="sun">Payments</text><text x="299" y="528">Cabin map</text><text x="299" y="676">Weather</text></g>
+<g font-size="14"><text x="299" y="252">40 ms</text><text x="299" y="392" class="sun">no answer</text><text x="299" y="410" class="sun">for 30 s</text><text x="299" y="548">90 ms</text><text x="299" y="696">60 ms</text></g>
+</g>
+
+<g class="call">
+<use href="#mc" class="go" y="276" style="--x:120px;--d:-1s"/>
+<use href="#mc" class="go" y="292" style="--x:266px;--d:-5s"/>
+<use href="#mc" class="go" y="588" style="--x:170px;--d:-2.4s"/>
+<use href="#mc" class="go" y="720" style="--x:264px;--d:-6.2s"/>
+<use href="#mc" class="go" y="736" style="--x:100px;--d:-3.1s"/>
+</g>
+</svg>
+</body>
+</html>

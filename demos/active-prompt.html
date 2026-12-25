@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five tries at the snail</title>
+<style id="scene">
+:root{--ink:#17332e;--page:#dce8e2;--mark:#ffd53d;--pen:#2233b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:17px/1.24 "Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",sans-serif}
+main{display:grid;grid-template:"a b c" auto "l r s" minmax(0,1fr)/minmax(0,1.4fr) 120px minmax(0,1fr);row-gap:14px;height:100vh;min-height:740px;max-width:1480px;margin:auto;padding:28px 48px 36px}
+header{grid-area:a;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 14px 0 16px}
+h1,h2{font-size:22px;line-height:1.15;font-weight:600}
+header span{font-size:15px;text-align:right;white-space:nowrap}
+.b{grid-area:b;align-self:end;font-size:16px;font-weight:600;text-align:center;line-height:1.15;padding:0 6px}
+h2{grid-area:c;align-self:end}
+
+.ask{grid-area:l;list-style:none;display:grid;grid-template-rows:repeat(7,minmax(0,1fr))}
+.ask li{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;column-gap:14px;align-items:center;padding:0 14px 0 16px;box-shadow:inset 0 1px #aec4ba}
+.ask .hot{background:var(--mark);box-shadow:none}
+.hot+li{box-shadow:none}
+.t{display:flex;gap:5px}
+.t b,.out b{display:grid;place-items:center;width:48px;height:44px;border-radius:3px;background:#bccfc6;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.t .x{color:#fff;background:#c2256b}
+.t .x:nth-child(2){background:#5b3cc4}
+.t .x:nth-child(3){background:#0a716d}
+.t .x:nth-child(4){background:#bb420a}
+.t .x:nth-child(5){background:#1c5ab8}
+.ask i{font-style:normal;font-size:19px;text-align:right;color:#47645c}
+.hot i{font-size:27px;font-weight:700;color:var(--ink)}
+
+.way{grid-area:r;position:relative;z-index:1}
+.way svg{position:absolute;left:-1px;top:0;width:calc(100% + 2px);height:100%}
+.band{fill:var(--mark)}
+.dots{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-dasharray:0 18;vector-effect:non-scaling-stroke}
+
+.sheet{grid-area:s;display:grid;grid-template-rows:minmax(0,1.6fr) minmax(0,3.8fr) minmax(0,1.6fr) minmax(0,2.9fr) minmax(0,4.1fr);background:#fff repeating-linear-gradient(#e4ecf8 0 1px,transparent 1px 17px);position:relative}
+.sheet>*{padding:0 20px;display:flex;flex-direction:column;justify-content:center}
+.q{background:var(--mark)}
+.hand{position:relative;color:var(--pen);font:600 21px/34px "Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;align-items:flex-start}
+.ring{border:2.5px solid;border-radius:52% 46% 55% 44%/58% 48% 56% 46%;padding:0 16px;margin-left:-6px;line-height:32px}
+.pencil{position:absolute;right:22px;bottom:12px;width:130px;height:46px}
+.new{background:var(--ink);color:#fff;gap:10px}
+.new small{font-size:15px;color:#a9d3c5}
+.out{display:flex;align-items:center;gap:12px;font-size:19px}
+.out b{color:var(--ink);background:#fff;font-size:27px;width:56px;height:50px}
+
+@media (prefers-reduced-motion:no-preference){
+.dots{animation:go 1.6s linear infinite}
+.pencil{animation:write 3.2s ease-in-out infinite}
+.hot .x{animation:bob 3.6s ease-in-out infinite}
+.hot .x:nth-child(even){animation-delay:-1.8s}
+.hot .x:nth-child(3){animation-delay:-.9s}
+}
+@keyframes go{to{stroke-dashoffset:-18}}
+@keyframes write{50%{transform:translate(-14px,3px) rotate(-3deg)}}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+
+@media (max-width:1080px){
+body{font-size:16px}
+main{display:block;height:auto;min-height:0;max-width:620px;padding:20px 16px 24px}
+header{padding:0 12px 12px}
+h1{font-size:20px}
+header span{font-size:14px;white-space:normal;width:76px;flex:none}
+.ask{display:flex;flex-direction:column}
+.ask li{grid-template-columns:auto 1fr;row-gap:7px;padding:9px 12px 10px}
+.ask p{grid-column:1/-1}
+.ask li:nth-child(4),.ask li:nth-child(7){display:none}
+.ask .hot{order:1}
+.t b{height:32px;font-size:17px}
+.hot+li{box-shadow:inset 0 1px #aec4ba}
+.b,h2{background:var(--mark);margin:0 36px;text-align:center;font-size:16px;line-height:1.25}
+.b{padding:8px 8px 0}
+h2{padding:0 8px 10px;font-weight:400}
+.way{display:none}
+.sheet{display:block}
+.sheet>*{padding:12px}
+.hand{font-size:19px;line-height:30px}
+.pencil{right:14px;bottom:8px;width:112px;height:40px}
+.new{padding:16px 12px}
+.out{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Ask the model each question 5 times</h1><span>different answers</span></header>
+<p class="b">Least sure go to a person</p>
+<h2>Worked by hand, then used as the prompt</h2>
+
+<ol class="ask">
+<li><p>6 crates hold 4 lemons each. How many lemons?</p><span class="t"><b>24</b><b>24</b><b>24</b><b>24</b><b>24</b></span><i>1/5</i></li>
+<li><p>A ferry leaves at 9:40 and sails for 35 min. When does it land?</p><span class="t"><b>10:15</b><b>10:15</b><b class="x">10:05</b><b>10:15</b><b>10:15</b></span><i>2/5</i></li>
+<li class="hot"><p>A snail climbs 3 m by day, slips 2 m by night. Which day is it out of a 10 m well?</p><span class="t"><b class="x">10</b><b class="x">8</b><b class="x">7</b><b class="x">9</b><b class="x">5</b></span><i>5/5</i></li>
+<li><p>3 friends share 18 pears. How many each?</p><span class="t"><b>6</b><b>6</b><b>6</b><b>6</b><b>6</b></span><i>1/5</i></li>
+<li><p>One ticket costs 7. What do 8 tickets cost?</p><span class="t"><b>56</b><b>56</b><b>56</b><b class="x">54</b><b>56</b></span><i>2/5</i></li>
+<li class="hot"><p>A 20 m fence has a post every 4 m, ends included. How many posts?</p><span class="t"><b>5</b><b class="x">6</b><b>5</b><b class="x">4</b><b class="x">7</b></span><i>4/5</i></li>
+<li><p>31 riders are on a bus, 12 get off. How many stay?</p><span class="t"><b>19</b><b>19</b><b>19</b><b>19</b><b>19</b></span><i>1/5</i></li>
+</ol>
+
+<div class="way" aria-hidden="true"><svg viewBox="0 0 100 140" preserveAspectRatio="none">
+<path class="band" d="M0 40C50 40 50 0 100 0V16C50 16 50 60 0 60Z"/>
+<path class="band" d="M0 100C50 100 50 54 100 54V70C50 70 50 120 0 120Z"/>
+<path class="dots" d="M0 50C50 50 50 8 100 8"/>
+<path class="dots" d="M0 110C50 110 50 62 100 62"/>
+</svg></div>
+
+<section class="sheet">
+<p class="q">A snail climbs 3 m by day, slips 2 m by night. Which day is it out of a 10 m well?</p>
+<div class="hand">
+<span>Day and night: 3 − 2 = 1 m up.</span>
+<span>After 7 nights it sits at 7 m.</span>
+<span>Next day: 7 + 3 = 10 m, out!</span>
+<span class="ring">Day 8</span>
+<svg class="pencil" viewBox="0 0 130 46" aria-hidden="true"><g transform="rotate(-11 4 38)">
+<path d="M4 38L28 28V48Z" fill="#f0cfa0"/><path d="M4 38L12 34.700V41.300Z" fill="#2233b8"/>
+<path d="M28 28H104V48H28Z" fill="#2233b8"/><path d="M28 34.500H104V41H28Z" fill="#5868e0"/>
+<path d="M104 28H111V48H104Z" fill="#b9c4c0"/><path d="M111 28H118Q123 28 123 33V43Q123 48 118 48H111Z" fill="#e0698f"/>
+</g></svg>
+</div>
+<p class="q">A 20 m fence has a post every 4 m, ends included. How many posts?</p>
+<div class="hand">
+<span>20 ÷ 4 = 5 gaps between posts.</span>
+<span>One more post closes the end.</span>
+<span class="ring">5 + 1 = 6 posts</span>
+</div>
+<div class="new">
+<small>New question for the model</small>
+<p>A 30 m path has a lamp every 5 m, ends included. How many lamps?</p>
+<p class="out"><span>30 ÷ 5 = 6 gaps, then 6 + 1 =</span><b>7</b></p>
+</div>
+</section>
+</main>
+</body>
+</html>

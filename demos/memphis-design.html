@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wobble Rink, 11–13 June</title>
+<style id="core">
+.memphis-design {
+  --pink: #ff3d8b;    /* ground, left */
+  --teal: #00b8a9;    /* ground, right */
+  --yellow: #ffd500;  /* loudest accent */
+  --paper: #fffaf0;   /* light half of every pattern */
+  --ink: #111;        /* dark half, hard shadows */
+  --width: 100vw;     /* panel width, never wider than its parent */
+  --height: min(100svh, 50rem);  /* panel height */
+  --u: max(min(1cqh, .625cqw), min(1cqw, .5cqh));  /* drawing unit, scales with the panel */
+  --shadow: calc(1.2 * var(--u));  /* hard shadow offset */
+  position: relative; overflow: hidden; container-type: size; box-sizing: border-box;
+  width: var(--width); max-width: 100%; height: var(--height); min-height: 20rem; color: var(--ink);
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23111' stroke-width='5'><path d='M20 40l14-14M92 24q8-14 16 0t16 0M152 82v18M46 102l18 6M104 128l10 16H94zM22 156l6 12M158 150l14 8'/></svg>"),
+    linear-gradient(105deg, var(--pink) 60%, var(--teal) calc(60% + 1px));
+}
+/* A shape: --x/--y is its centre, --w its width in units, --r its tilt.
+   The pattern sits on ::before, so the shadow always falls the same way. */
+.memphis-design__shape {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+  width: calc(var(--w) * var(--u)); aspect-ratio: var(--ratio, 1);
+  filter: drop-shadow(var(--shadow) var(--shadow) 0 var(--ink));
+}
+.memphis-design__shape::before {
+  content: ""; position: absolute; inset: 0; box-sizing: border-box;
+  rotate: var(--r, 0deg); background: var(--fill, var(--yellow));
+}
+.memphis-design__shape--disc { --x: 71%; --y: 58%; --w: 60; }
+.memphis-design__shape--disc::before { border-radius: 50%; }
+.memphis-design__shape--terrazzo { --x: 88%; --y: 19%; --w: 40; --r: 14deg; --ratio: .8; }
+.memphis-design__shape--terrazzo::before {
+  border: calc(.8 * var(--u)) solid var(--ink);
+  background: var(--paper) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'><path fill='%23ff3d8b' d='M12 18l22-8 10 16-18 12zM98 92l20 4-6 20-18-6zM70 140l16-6 8 12-16 8z'/><path fill='%2300b8a9' d='M66 20l18 6-4 18-20-4zM20 98l16-10 12 14-14 12zM128 132l18-4 4 16-16 6z'/><path fill='%23ffd500' d='M112 14l22 8-10 16-14-6zM56 78l20-6 4 16-18 6zM16 138l18-2 2 16-16 4z'/><path fill='%23111' d='M132 58l14 6-6 14-14-4zM40 56l10 4-4 10-12-4zM92 60l9 9-11 7zM64 112l12 2-4 11zM106 132l9 4-7 8zM142 102l9 5-9 7z'/></svg>") 0 0 / calc(20 * var(--u)) calc(20 * var(--u));
+}
+.memphis-design__shape--triangle { --x: 66.5%; --y: 42%; --w: 30; --r: -14deg; --ratio: 1.1; }
+.memphis-design__shape--triangle::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(0deg, var(--ink) 0 calc(1.7 * var(--u)), var(--paper) 0 calc(3.4 * var(--u)));
+}
+.memphis-design__shape--checker { --x: 50%; --y: 82%; --w: 38; --r: -16deg; --ratio: 2; }
+.memphis-design__shape--checker::before {
+  border: calc(.8 * var(--u)) solid var(--ink); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0 / calc(7 * var(--u)) calc(7 * var(--u));
+}
+.memphis-design__shape--zigzag { --x: 16.5%; --y: 7.5%; --w: 34; --ratio: 5; }
+.memphis-design__shape--zigzag::before {
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 48'><path fill='none' stroke='%23000' stroke-width='13' d='M6 35l19-22 19 22 19-22 19 22 19-22 19 22 19-22 19 22 19-22 19 22 19-22 19 22'/></svg>") 0 0 / 100% 100%;
+}
+.memphis-design__shape--squiggle { --x: 95.5%; --y: 70%; --w: 32; --r: 90deg; --ratio: 3.92; --fill: var(--pink); }
+.memphis-design__shape--squiggle::before {
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 50'><path fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' d='M14 25a14 14 0 0 1 28 0a14 14 0 0 0 28 0a14 14 0 0 1 28 0a14 14 0 0 0 28 0a14 14 0 0 1 28 0a14 14 0 0 0 28 0'/></svg>") 0 0 / 100% 100%;
+}
+/* Title: every word on its own crooked block */
+.memphis-design__title {
+  position: absolute; left: 5%; top: 14%; margin: 0;
+  display: flex; flex-direction: column; align-items: flex-start;
+  font: 900 calc(18 * var(--u))/1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.04em; text-transform: uppercase;
+}
+.memphis-design__title span {
+  padding: .02em .18em; rotate: -5deg;
+  color: var(--yellow); background: var(--ink); box-shadow: var(--shadow) var(--shadow) 0 var(--teal);
+}
+.memphis-design__title span + span {
+  margin: .14em 0 0 .3em; rotate: 3deg; font-size: 1.333em;
+  color: var(--ink); background: var(--yellow); box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+  text-shadow: .035em .035em 0 var(--pink);
+}
+/* Tall panels get their own collision */
+@container (max-aspect-ratio: 1/1) {
+  .memphis-design__shape--disc { --x: 60%; --y: 53%; --w: 68; }
+  .memphis-design__shape--terrazzo { --x: 88%; --y: 37%; --w: 46; }
+  .memphis-design__shape--triangle { --x: 38%; --y: 44%; --w: 38; }
+  .memphis-design__shape--checker { --x: 22%; --y: 72%; --w: 56; }
+  .memphis-design__shape--zigzag { --x: 26%; --y: 5%; --w: 40; }
+  .memphis-design__shape--squiggle { --x: 93%; --y: 82%; --w: 40; }
+  .memphis-design__title { left: 4%; top: 9%; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #ff3d8b; }
+.poster {
+  --u: max(min(1cqh, .625cqw), min(1cqw, .5cqh));
+  position: relative; overflow: hidden; container-type: size;
+  height: 100svh; min-height: 560px;
+}
+.poster .memphis-design { --width: 100%; --height: 100%; }
+.skate {
+  position: absolute; left: 76.2%; top: 58%; translate: -50% -50%; rotate: 6deg;
+  width: calc(58.75 * var(--u)); height: auto; overflow: visible;
+  filter: drop-shadow(calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 #111);
+  animation: rock 3.2s ease-in-out infinite alternate;
+}
+.skate__wheel { animation: roll 7s linear infinite; }
+@keyframes rock { from { rotate: 3deg } to { rotate: 8deg } }
+@keyframes roll { to { transform: rotate(-360deg) } }
+.info {
+  position: absolute; left: 5%; bottom: 5.5%; color: #111;
+  font: 700 max(14px, calc(2.3 * var(--u)))/1.45 "Helvetica Neue", Arial, sans-serif;
+}
+.info p { margin: 0; }
+.info__slab {
+  width: max-content; padding: .3em 1.1em .9em;
+  background: #fffaf0; border: calc(.5 * var(--u)) solid #111;
+  box-shadow: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 #111;
+}
+.info .info__date {
+  font: 900 calc(6.2 * var(--u))/1.42 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.info .info__tag {
+  position: relative; width: max-content; margin: 0 0 0 3.4em; padding: .35em .8em; rotate: -2deg;
+  color: #fff; background: #5b35e8;
+}
+@container (max-aspect-ratio: 1/1) {
+  .skate { left: 58%; top: 54.5%; width: calc(72 * var(--u)); }
+  .info { left: 4%; bottom: 3.5%; }
+  .info .info__date { font-size: calc(9 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skate, .skate__wheel { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="poster">
+<!-- use:start -->
+<section class="memphis-design">
+  <span class="memphis-design__shape memphis-design__shape--terrazzo"></span>
+  <span class="memphis-design__shape memphis-design__shape--disc"></span>
+  <span class="memphis-design__shape memphis-design__shape--triangle"></span>
+  <span class="memphis-design__shape memphis-design__shape--checker"></span>
+  <span class="memphis-design__shape memphis-design__shape--zigzag"></span>
+  <span class="memphis-design__shape memphis-design__shape--squiggle"></span>
+  <span class="memphis-design__shape memphis-design__shape--squiggle" style="--x:61%;--y:6%;--w:22;--r:-8deg;--fill:var(--teal)"></span>
+  <h1 class="memphis-design__title"><span>Wobble</span> <span>Rink</span></h1>
+</section>
+<!-- use:end -->
+<svg class="skate" viewBox="0 0 470 540" aria-hidden="true">
+  <defs>
+    <g id="wheel">
+      <circle r="52" fill="#ffd500"/>
+      <path fill="#111" stroke="none" d="M0 0V-52A52 52 0 0 1 52 0ZM0 0V52A52 52 0 0 1-52 0Z"/>
+      <circle r="17" fill="#ff3d8b"/>
+    </g>
+  </defs>
+  <g stroke="#111" stroke-width="8" stroke-linejoin="round">
+    <path fill="#111" d="M78 424h94l-47 54zM288 424h94l-47 54z"/>
+    <path fill="#ff5a1f" d="M14 424h40v16a20 20 0 0 1-40 0z"/>
+    <path fill="#fffaf0" d="M20 390A160 160 0 0 1 180 230H230V40H420V390Z"/>
+    <path fill="#ff3d8b" d="M20 390A160 160 0 0 1 180 230V390Z"/>
+    <path fill="#00b8a9" d="M420 250V390H280Z"/>
+    <circle cx="362" cy="160" r="36" fill="#ff5a1f"/>
+    <path fill="none" stroke-width="13" stroke-linejoin="miter" d="M234 92l54 22-54 22 54 22-54 22 54 22-54 22"/>
+    <path fill="#5b35e8" d="M214 12h222v50H214z"/>
+    <path fill="#ffd500" d="M8 390h424v34H8z"/>
+    <g transform="translate(125 478)"><use class="skate__wheel" href="#wheel"/></g>
+    <g transform="translate(335 478)"><use class="skate__wheel" href="#wheel"/></g>
+  </g>
+</svg>
+<div class="info">
+  <div class="info__slab">
+    <p class="info__date">11–13 June</p>
+    <p>Roller disco, three nights running</p>
+    <p>Old Tram Depot, Quay Street</p>
+  </div>
+  <p class="info__tag">£14 a night, skates included</p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dandelion Lane Seed Library</title>
+<style id="scene">
+:root{--ink:#17332b;--mint:#d8e8df;--poppy:#f0562f;--rust:#8c2a16;--night:#231a38;--lilac:#b9aef0;--corn:#f3d36b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mint)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+svg{overflow:visible}
+.defs{position:absolute}
+.wide,.tall{display:block;width:100vw;height:100vh}
+.tall{display:none}
+text{fill:var(--ink)}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.h{font-weight:700}
+.c{text-anchor:middle}
+.call{fill:#b2310f;font-weight:700}
+.slab{fill:var(--poppy)}
+.slot{fill:#6d1f0f}
+.slabtext text{fill:#2a0d06;font-weight:700;text-anchor:middle}
+.cart{fill:var(--rust)}
+.cart+text,.cart+text+text{fill:#ffe6d8;text-anchor:middle}
+.track{fill:none;stroke:#5d8374;stroke-width:3;stroke-linecap:round}
+.cable{stroke:#8a7cc4;stroke-width:5}
+.night{fill:var(--night)}
+.pale{fill:#cfc7f3}
+
+.wide{--d:translate(-485px,0px);--mid:translate(-230px,0px);--c:translate(-345px,0px);--cm:translate(-147px,0px);--u:translate(44px,0px)}
+.tall{--d:translate(0px,-174px);--mid:translate(0px,-110px);--c:translate(0px,-204px);--cm:translate(0px,-112px);--u:translate(0px,22px)}
+
+/* resting state: first store plugged in, second one pulled out */
+.p{transform:var(--mid)}
+.chip{transform:var(--cm)}
+.b{transform:var(--u);opacity:.6}
+.b .chip{transform:none}
+.n6{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+.ask{animation:ask 10s ease-in-out infinite}
+.p1{animation:bring 10s ease-in-out infinite}
+.p2{animation:send 10s ease-in-out infinite}
+.dock{animation:dock 20s ease-in-out infinite}
+.dock .chip{animation:chip 20s ease-in-out infinite}
+.n7{animation:seven 20s linear infinite}
+.n6{animation:six 20s linear infinite}
+.b,.b .chip,.b .n7,.b .n6{animation-delay:-10s}
+}
+@keyframes ask{0%{opacity:0;transform:var(--d)}4%,6%{opacity:1;transform:var(--d)}18%,100%{opacity:1;transform:none}}
+@keyframes bring{0%,34%{opacity:1;transform:none}50%,60%{opacity:1;transform:var(--d)}64%{opacity:0;transform:var(--d)}65%{opacity:0;transform:none}66%,100%{opacity:1;transform:none}}
+@keyframes send{0%,60%{opacity:0;transform:var(--d)}64%,65%{opacity:1;transform:var(--d)}78%,100%{opacity:1;transform:none}}
+@keyframes dock{0%,46%{transform:none;opacity:1}50%,96%{transform:var(--u);opacity:.6}100%{transform:none;opacity:1}}
+@keyframes chip{0%,10%{transform:none}17%,38%{transform:var(--c)}45%,100%{transform:none}}
+@keyframes seven{0%,30%{opacity:1}30.1%,60%{opacity:0}60.1%,100%{opacity:1}}
+@keyframes six{0%,30%{opacity:0}30.1%,60%{opacity:1}60.1%,100%{opacity:0}}
+
+@media (max-width:899px),(max-aspect-ratio:1/1){
+.wide{display:none}
+.tall{display:block}
+}
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+<defs>
+<g id="pk">
+<path d="M-26-34h52v68h-52z" fill="#fffaf0" stroke="#17332b" stroke-width="2"/>
+<path d="M-26-34h52v11h-52z" fill="#2f7a61" stroke="#17332b" stroke-width="2"/>
+<g fill="#f0562f"><circle cx="-7" cy="-7" r="8"/><circle cx="7" cy="-7" r="8"/><circle cy="-12" r="7"/><circle cy="-1" r="7"/></g>
+<circle cy="-7" r="4" fill="#231a38"/>
+</g>
+<g id="tag">
+<path d="M-42-17h72l12 17-12 17h-72z" fill="#17332b"/>
+<text class="m c" x="-4" y="6" font-size="18" style="fill:#fff">poppy</text>
+</g>
+<g id="row">
+<path d="M-56-18H56V18H-56z" fill="#e4deff"/>
+<path d="M22-18V18" stroke="#231a38" stroke-width="2"/>
+<text class="m c" x="-17" y="6" font-size="18">poppy</text>
+</g>
+<g id="obj">
+<path d="M-56-18H56V18H-56z" fill="#fff0b8"/>
+<text class="m c" x="-15" y="6" font-size="18">{poppy:</text>
+<text class="m c" x="45" y="6" font-size="18">}</text>
+</g>
+<g id="db">
+<path d="M-75-70V70a75 25 0 0 0 150 0V-70z" fill="#b9aef0"/>
+<ellipse cy="-70" rx="75" ry="25" fill="#ddd6ff"/>
+<path d="M-75-24a75 25 0 0 0 150 0M-75 40a75 25 0 0 0 150 0" fill="none" stroke="#7365b3" stroke-width="3"/>
+<text class="h c" y="34" font-size="36">SQL</text>
+</g>
+<g id="file">
+<path d="M-66-90H26L66-50V90H-66z" fill="#f3d36b"/>
+<path d="M26-90V-50H66z" fill="#b98f22"/>
+<text class="h c" y="22" font-size="36">JSON</text>
+<path d="M-44 44H44M-44 60H16" stroke="#b98f22" stroke-width="4"/>
+</g>
+<path id="v" class="slot" d="M510-36h12v72h-12z"/>
+<path id="w" class="slot" d="M-30 330h60v9h-60z"/>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Lending code calls find and update on one interface. Behind it, either an SQL or a JSON file implementation is plugged in, and the lending code stays the same.">
+<path class="night" d="M585-2000H5000V3000H585z"/>
+
+<text class="h c pale" x="1152" y="100" font-size="36" style="fill:#e4deff">Storage</text>
+<g class="dock">
+<path class="cable" d="M900 270H1130"/>
+<g class="chip"><g transform="translate(1130 270)"><use href="#row"/><g class="m c" font-size="18"><text class="n7" x="39" y="6">7</text><text class="n6" x="39" y="6">6</text></g></g></g>
+<path class="slot" d="M634 254h30v32h-30z"/>
+<path class="cart" d="M660 205h250v130H660z"/>
+<text class="m" x="785" y="258" font-size="18">SELECT … FROM seeds</text>
+<text class="m" x="785" y="294" font-size="18">UPDATE seeds SET …</text>
+<use href="#db" x="1130" y="270"/>
+</g>
+<text class="pale" x="700" y="422" font-size="24" style="fill:#cfc7f3">Either one plugs in</text>
+<g class="dock b">
+<path class="cable" d="M900 560H1130"/>
+<g class="chip"><g transform="translate(1130 560)"><use href="#obj"/><g class="m c" font-size="18"><text class="n7" x="31" y="6">7</text><text class="n6" x="31" y="6">6</text></g></g></g>
+<path class="slot" d="M634 544h30v32h-30z"/>
+<path class="cart" d="M660 495h250v130H660z"/>
+<text class="m" x="785" y="548" font-size="18">readString(…)</text>
+<text class="m" x="785" y="584" font-size="18">writeString(…)</text>
+<use href="#file" x="1130" y="560"/>
+</g>
+
+<text class="h" x="56" y="100" font-size="36">Lending desk</text>
+<g class="m" font-size="22">
+<text x="56" y="204">var seed = <tspan class="call">seeds.find</tspan>("poppy");</text>
+<text x="56" y="324">if (seed.packets() &gt; 0)</text>
+<text x="82" y="444"><tspan class="call">seeds.update</tspan>(seed.lendOne());</text>
+</g>
+<path class="track" d="M58 250H512M58 490H512"/>
+<g class="ask"><use href="#tag" x="585" y="250"/></g>
+<g class="p p1"><g transform="translate(585 250)"><use href="#pk"/><text class="h c" y="27" font-size="19">7</text></g></g>
+<g class="p p2"><g transform="translate(585 490)"><use href="#pk"/><text class="h c" y="27" font-size="19">6</text></g></g>
+<text class="h" x="56" y="664" font-size="24">No SQL on this side.</text>
+<text x="56" y="698" font-size="22">Storage changes, this code stays.</text>
+
+<path class="slab" d="M510-2000h150v5000h-150z"/>
+<use href="#v" y="250"/><use href="#v" y="370"/><use href="#v" y="490"/><use href="#v" y="610"/>
+<path class="slot" d="M650 246h10v48h-10zM650 536h10v48h-10z"/>
+<g class="slabtext" font-size="30">
+<text x="585" y="100" font-size="36">seeds</text>
+<text x="587" y="260">find</text>
+<text x="587" y="380">save</text>
+<text x="587" y="500">update</text>
+<text x="587" y="620">delete</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Lending code calls find and update on one interface. Below it, either an SQL or a JSON file implementation is plugged in, and the lending code stays the same.">
+<path class="night" d="M-2000 380H3000V4000H-2000z"/>
+
+<g class="dock">
+<path class="cable" d="M101 500V674"/>
+<g class="chip"><g transform="translate(101 674) scale(.75)"><use href="#row"/><g class="m c" font-size="18"><text class="n7" x="39" y="6">7</text><text class="n6" x="39" y="6">6</text></g></g></g>
+<path class="slot" d="M87 414h28v20h-28z"/>
+<path class="cart" d="M16 430h170v80H16z"/>
+<text class="m" x="101" y="465" font-size="13">SELECT … FROM seeds</text>
+<text class="m" x="101" y="489" font-size="13">UPDATE seeds SET …</text>
+<use href="#db" transform="translate(101 674) scale(.62)"/>
+</g>
+<g class="dock b">
+<path class="cable" d="M289 500V674"/>
+<g class="chip"><g transform="translate(289 674) scale(.73)"><use href="#obj"/><g class="m c" font-size="18"><text class="n7" x="31" y="6">7</text><text class="n6" x="31" y="6">6</text></g></g></g>
+<path class="slot" d="M275 414h28v20h-28z"/>
+<path class="cart" d="M204 430h170v80H204z"/>
+<text class="m" x="289" y="465" font-size="13">readString(…)</text>
+<text class="m" x="289" y="489" font-size="13">writeString(…)</text>
+<use href="#file" transform="translate(289 674) scale(.65)"/>
+</g>
+<text class="c" x="195" y="784" font-size="16" style="fill:#cfc7f3">Either one plugs in</text>
+
+<text class="h" x="38" y="46" font-size="24">Lending desk</text>
+<g class="m" font-size="15">
+<text x="38" y="88">var seed = <tspan class="call">seeds.find</tspan>("poppy");</text>
+<text x="38" y="114">if (seed.packets() &gt; 0)</text>
+<text x="56" y="140"><tspan class="call">seeds.update</tspan>(seed.lendOne());</text>
+</g>
+<path class="track" d="M31 83H18V166H49V332M244 154V332"/>
+<g class="ask"><use href="#tag" transform="translate(49 380) scale(.76)"/></g>
+<g class="p p1"><g transform="translate(49 380) scale(.85)"><use href="#pk"/><text class="h c" y="27" font-size="19">7</text></g></g>
+<g class="p p2"><g transform="translate(244 380) scale(.85)"><use href="#pk"/><text class="h c" y="27" font-size="19">6</text></g></g>
+<text class="h" x="98" y="242" font-size="16">No SQL on</text>
+<text class="h" x="98" y="263" font-size="16">this side.</text>
+
+<path class="slab" d="M-2000 330h5000v100h-5000z"/>
+<use href="#w" x="49"/><use href="#w" x="146"/><use href="#w" x="244"/><use href="#w" x="341"/>
+<path class="slot" d="M81 423h40v7h-40zM269 423h40v7h-40z"/>
+<g class="slabtext" font-size="18">
+<text x="49" y="364">find</text>
+<text x="146" y="364">save</text>
+<text x="244" y="364">update</text>
+<text x="341" y="364">delete</text>
+<text x="195" y="407" font-size="25">seeds</text>
+</g>
+</svg>
+</body>
+</html>

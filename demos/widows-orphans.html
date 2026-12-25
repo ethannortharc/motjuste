@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Salt Lantern, page proofs</title>
+<style id="core">
+.widows-orphans {
+  --size: 20px;            /* text size, the whole spread scales with it */
+  --measure: 12.8em;       /* width of one column */
+  --lines: 13;             /* lines per column */
+  --margin: 1.9em;         /* white space on each side of a column */
+  --paper: #fbf5e6;
+  --ink: #2b251d;
+  --widow: #cf1f68;        /* last line alone at the top */
+  --widow-tint: #ffb5d1;
+  --orphan: #1d5cc9;       /* first line alone at the foot, or a leftover word */
+  --orphan-tint: #aed0ff;
+  display: grid;
+  grid-template-columns: var(--measure) var(--measure);
+  column-gap: calc(2 * var(--margin));
+  width: max-content;
+  padding: 2.8em var(--margin);
+  font: var(--size)/1.5 Georgia, Gelasio, "Times New Roman", serif;
+  color: var(--ink);
+  background: linear-gradient(90deg, #0000 43%, #6b4a1f1c 49%, #6b4a1f4d 50%, #fff9 50.2%, #0000 55%) var(--paper);
+}
+.widows-orphans__text {
+  grid-area: 2 / 1 / auto / span 2;
+  height: calc(var(--lines) * 1lh + 2px);
+  columns: 2;
+  column-gap: inherit;
+  column-fill: auto;
+  white-space: nowrap;     /* lines end at each <br>; remove for running text */
+  orphans: 1;              /* lets a paragraph leave one line behind */
+  widows: 1;               /* lets a paragraph send one line ahead */
+}
+.widows-orphans p { margin: 0; }
+.widows-orphans p + p { text-indent: 1em; }
+.widows-orphans mark {
+  padding-block: .182em;
+  color: inherit;
+  background: var(--tint);
+  box-shadow: 4px 0 var(--tint), -4px 0 var(--tint);
+}
+.widows-orphans__widow { --tint: var(--widow-tint); }
+.widows-orphans__orphan { --tint: var(--orphan-tint); }
+
+/* tags: above the right column, below the left one, beside the leftover word */
+.widows-orphans::before,
+.widows-orphans::after,
+.widows-orphans__runt::after {
+  content: "orphan";
+  padding: .3em .55em;
+  font: 600 max(12px, .62em)/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  background: var(--orphan);
+}
+.widows-orphans::before {
+  content: "widow";
+  grid-area: 1 / 2;
+  justify-self: start;
+  margin-left: -4px;
+  border-radius: 3px 3px 0 0;
+  background: var(--widow);
+}
+.widows-orphans::after {
+  grid-area: 3 / 1;
+  justify-self: end;
+  margin: -2px -4px 0 0;
+  border-radius: 0 0 3px 3px;
+}
+.widows-orphans__runt::after {
+  margin-left: 1em;
+  border-radius: 3px;
+  line-height: 0;
+  vertical-align: .08em;
+}
+
+/* the cure: at least two lines stay together on either side of a break */
+.widows-orphans--kept .widows-orphans__text { orphans: 2; widows: 2; text-wrap: pretty; }
+.widows-orphans--kept::before,
+.widows-orphans--kept::after { visibility: hidden; }
+.widows-orphans--kept mark {
+  background: none;
+  box-shadow: none;
+  text-decoration: underline 2px var(--tint);
+  text-underline-offset: .22em;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  gap: 22px;
+  padding: 20px 0;
+  color: #f3ead6;
+  background: #24403a;
+  font-family: Georgia, Gelasio, "Times New Roman", serif;
+}
+h1 { margin: 0; font-size: 32px; font-weight: 400; line-height: .98; letter-spacing: -.02em; }
+h1 br { display: none; }
+header p { margin: 8px 0 0; font-size: 15px; font-style: italic; color: #c3d2c4; }
+figure { margin: 0; --s: clamp(12px, 3.05vw, 20px); --m: clamp(.2em, calc((100vw - 24px - 25.6em) / 4), 1.9em); }
+.book { position: relative; width: max-content; border-radius: 3px; box-shadow: 0 0 0 1px #d9cba8, 0 3px 0 1px #e9dec3, 0 6px 0 1px #cdbd97, 0 26px 44px -10px #0a1a16b3; }
+.book .widows-orphans { --size: var(--s); --margin: var(--m); border-radius: 3px; }
+.run { position: absolute; top: 12px; left: 5.5%; font-size: 12px; line-height: 1.2; font-style: italic; color: #6f6048; }
+.run:nth-of-type(even) { left: auto; right: 5.5%; }
+.run:nth-of-type(n+3) { top: auto; bottom: 12px; font-style: normal; }
+figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 14px; line-height: 1.3; }
+figcaption span { font-style: italic; color: #c3d2c4; }
+
+@media (min-width: 1220px) {
+  body { grid-template: auto 1fr / auto auto; gap: 0 44px; padding: 24px 0; }
+  figure { --s: max(20px, min(1.72vw, 2.75vh)); --m: 1.9em; }
+  .first { grid-area: 1 / 1 / span 2; }
+  .second { --s: max(14px, min(1.094vw, 1.75vh)); --m: 1.3em; align-self: end; }
+  header { grid-area: 1 / 2; }
+  h1 { font-size: max(60px, min(5.6vw, 9vh)); }
+  h1 br { display: inline; }
+  header p { margin: 14px 0 24px; font-size: 17px; }
+  .first .run { top: 22px; font-size: 14px; }
+  .first .run:nth-of-type(n+3) { top: auto; bottom: 22px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Salt <br>Lantern</h1>
+  <p>Chapter three, pages 46 and 47</p>
+</header>
+
+<figure class="first">
+  <div class="book">
+<!-- use:start -->
+<div class="widows-orphans">
+  <div class="widows-orphans__text">
+    <p class="widows-orphans__runt">The ferry came in late,<br>low in the water, one lamp<br>lit and nobody at the rail.<br>Ines counted the bells and<br>set the kettle on the stove<br><mark class="widows-orphans__orphan">again.</mark></p>
+    <p>No one had crossed from<br>the north shore since the<br>first frost. The ice kept its<br>own calendar there, and the<br>harbour book showed only<br>blank pages for the month.</p>
+    <p><mark class="widows-orphans__orphan">“Who steers it?” she said</mark><br><mark class="widows-orphans__widow">to the window.</mark></p>
+    <p>The boat gave no answer.<br>Rope slid over the bollard<br>and drew itself tight, neat<br>as a stitch, while the gulls<br>turned their backs to the<br>wind and waited for bread.</p>
+    <p>She took the long coat<br>from its hook and walked<br>down the wet steps, holding<br>the lantern out before her<br>as if the light could find<br>its own way across.</p>
+  </div>
+</div>
+<!-- use:end -->
+    <span class="run">The Salt Lantern</span><span class="run">Low Water</span><span class="run">46</span><span class="run">47</span>
+  </div>
+  <figcaption>First proof, 9 March <span>sent back</span></figcaption>
+</figure>
+
+<figure class="second">
+  <div class="book">
+    <div class="widows-orphans widows-orphans--kept">
+      <div class="widows-orphans__text">
+        <p>The ferry came in late, low<br>in the water, one lamp lit<br>and nobody at the rail. Ines<br>counted the bells and set the<br>kettle on the stove <mark class="widows-orphans__orphan">again.</mark></p>
+        <p>No one had crossed from<br>the north shore since the<br>first frost. The ice kept its<br>own calendar there, and the<br>harbour book showed only<br>blank pages for the month.</p>
+        <p><mark class="widows-orphans__orphan">“Who steers it?” she said</mark><br><mark class="widows-orphans__widow">to the window.</mark></p>
+        <p>The boat gave no answer.<br>Rope slid over the bollard<br>and drew itself tight, neat<br>as a stitch, while the gulls<br>turned their backs to the<br>wind and waited for bread.</p>
+        <p>She took the long coat<br>from its hook and walked<br>down the wet steps, holding<br>the lantern out before her<br>as if the light could find<br>its own way across.</p>
+      </div>
+    </div>
+    <span class="run">The Salt Lantern</span><span class="run">Low Water</span><span class="run">46</span><span class="run">47</span>
+  </div>
+  <figcaption>Second proof, 16 March <span>passed for press</span></figcaption>
+</figure>
+</body>
+</html>

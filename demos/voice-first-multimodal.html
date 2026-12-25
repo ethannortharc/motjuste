@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tansy, kitchen helper</title>
+<style id="core">
+.voice-first-multimodal{
+  --listen:#f5c24c;   /* screen colour while hearing you */
+  --think:#3a1a2c;    /* screen colour while working */
+  --speak:#cbdfae;    /* screen colour while replying */
+  --ink:#2c1210;      /* text on the light screens */
+  --height:580px;     /* minimum screen height */
+  --gap:28px;         /* space between screens */
+  --pad:28px;         /* inner margin of a screen */
+  --tempo:1;          /* 2 = half speed, .5 = double */
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--gap);
+  max-width:calc(1020px + 2*var(--gap));margin:auto;
+  font:500 16px/1.35 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;
+}
+.voice-first-multimodal *{box-sizing:border-box;margin:0}
+.voice-first-multimodal__screen{position:relative;display:flex;flex-direction:column;gap:20px;overflow:hidden;
+  width:100%;max-width:360px;min-height:var(--height);margin-inline:auto;padding:24px var(--pad);
+  border-radius:40px;background:var(--ground);color:var(--fg)}
+.voice-first-multimodal--listening{--ground:var(--listen);--fg:var(--ink);--live:#c22f14}
+.voice-first-multimodal--thinking{--ground:var(--think);--fg:#ffe6d8;--live:#ff9d86}
+.voice-first-multimodal--speaking{--ground:var(--speak);--fg:#15301f;--live:#1f6a45}
+.voice-first-multimodal__state{display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.voice-first-multimodal__icon{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the live signal: bars = your voice, dots = working, wave = its voice */
+.voice-first-multimodal__signal{position:relative;flex:1;min-height:130px;margin-inline:calc(-1*var(--pad))}
+.voice-first-multimodal__signal>*{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--live);stroke-linecap:round}
+.voice-first-multimodal__bars{display:flex;align-items:center;gap:8px;padding-inline:var(--pad)}
+.voice-first-multimodal__bars i{flex:1;height:calc(var(--v)*92%);border-radius:9px;background:var(--live);animation:vfm-bar calc(.9s*var(--tempo)) ease-in-out infinite alternate} /* --v is loudness, 0 to 1: feed it live audio */
+.voice-first-multimodal__bars i:nth-child(2n){animation-duration:calc(.7s*var(--tempo));animation-delay:-.4s}
+.voice-first-multimodal__bars i:nth-child(3n){animation-duration:calc(1.2s*var(--tempo));animation-delay:-.9s}
+.voice-first-multimodal__ring circle{stroke-width:19;stroke-dasharray:.01 119.99;animation:vfm-dot calc(1.8s*var(--tempo)) ease-in-out infinite}
+.voice-first-multimodal__ring circle:nth-child(2){stroke-width:14;stroke-dashoffset:-30;animation-delay:calc(-1.35s*var(--tempo))}
+.voice-first-multimodal__ring circle:nth-child(3){stroke-width:10;stroke-dashoffset:-60;animation-delay:calc(-.9s*var(--tempo))}
+.voice-first-multimodal__ring circle:nth-child(4){stroke-width:6;stroke-dashoffset:-90;animation-delay:calc(-.45s*var(--tempo))}
+.voice-first-multimodal__wave g{transform-origin:0 50%;animation:vfm-breathe calc(2.3s*var(--tempo)) ease-in-out infinite alternate}
+.voice-first-multimodal__wave use{stroke-width:9px;transform-origin:0 50%;animation:vfm-flow calc(3.6s*var(--tempo)) linear infinite}
+.voice-first-multimodal__wave use:nth-child(1){scale:1 .3;opacity:.35;stroke-width:5px;animation-duration:calc(7s*var(--tempo))}
+.voice-first-multimodal__wave use:nth-child(2){scale:1 -.62;opacity:.5;stroke-width:6px;animation-duration:calc(5s*var(--tempo));animation-direction:reverse}
+
+/* the screen confirms what was said */
+.voice-first-multimodal__words{min-height:152px}
+.voice-first-multimodal__heard{font-size:36px;font-weight:600;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.voice-first-multimodal__heard+p{margin-top:8px}
+.voice-first-multimodal__heard em{font-style:normal;white-space:nowrap;text-decoration:underline dotted 3px;text-underline-offset:6px}
+.voice-first-multimodal__heard em::after{content:"";display:inline-block;width:4px;height:.9em;margin-left:6px;vertical-align:-.1em;background:var(--live);animation:vfm-caret 1.1s steps(1) infinite}
+.voice-first-multimodal__answer{padding:16px 20px 18px;border-radius:24px;background:#fffef4}
+.voice-first-multimodal__answer strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:28px;line-height:1;letter-spacing:-.02em}
+.voice-first-multimodal__answer b{font-size:72px;letter-spacing:-.04em}
+
+/* the same tasks by touch or typing */
+.voice-first-multimodal__alt{display:flex;flex-wrap:wrap;gap:10px}
+.voice-first-multimodal__alt label{position:relative;display:grid;place-items:center;height:54px;border-radius:27px;font-size:18px;font-weight:600;cursor:pointer}
+.voice-first-multimodal__alt label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.voice-first-multimodal__key,.voice-first-multimodal__field{background:color-mix(in srgb,currentColor 13%,transparent)}
+.voice-first-multimodal__key{width:54px}
+.voice-first-multimodal__key:hover{background:color-mix(in srgb,currentColor 24%,transparent)}
+.voice-first-multimodal__tap{flex:1;background:var(--fg);color:var(--ground)}
+.voice-first-multimodal__tap:hover{opacity:.88}
+.voice-first-multimodal__alt label:has(:checked){background:none;color:var(--fg);box-shadow:inset 0 0 0 2px}
+.voice-first-multimodal__alt label:has(:focus-visible),.voice-first-multimodal__field:focus-visible{outline:3px solid var(--live);outline-offset:2px}
+.voice-first-multimodal__tap input:checked+span,.voice-first-multimodal__tap input:not(:checked)~span+span{display:none}
+.voice-first-multimodal__field{display:none;flex:1 0 100%;width:100%;height:50px;padding:0 18px;border:0;border-radius:25px;color:inherit;font:inherit}
+.voice-first-multimodal__field::placeholder{color:inherit;opacity:.8}
+.voice-first-multimodal__key:has(:checked)~.voice-first-multimodal__field{display:block}
+
+@keyframes vfm-bar{from{transform:scaleY(.4)}}
+@keyframes vfm-dot{0%,100%{stroke-width:6}50%{stroke-width:21}}
+@keyframes vfm-flow{to{transform:translateX(-160px)}}
+@keyframes vfm-breathe{from{transform:scaleY(.6)}}
+@keyframes vfm-caret{60%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.voice-first-multimodal *,.voice-first-multimodal ::after{animation:none!important}}
+</style>
+<style id="scene">
+body{margin:0;color:#ffeadb;background:#a9472a conic-gradient(#ac4a2c 25%,#a34326 0 50%,#ac4a2c 0 75%,#a34326 0) 50% 0/240px 240px;font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif}
+main{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;align-content:center;gap:28px;max-width:1080px;margin:auto;padding:24px 20px 32px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
+h1{margin:0;font-size:clamp(27px,3vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+header p{margin:0;font-size:18px;font-weight:600}
+.phones{min-width:0}
+.phones .voice-first-multimodal{--height:0px;--gap:34px}
+.phones .voice-first-multimodal__screen{box-shadow:0 0 0 7px #1d0c09,0 24px 40px -8px #4a1405b0}
+@media (max-width:659px){
+  .phones .voice-first-multimodal__words{min-height:0}
+}
+@media (min-width:660px){
+  main{padding:32px 32px 40px;gap:34px}
+  .phones .voice-first-multimodal{--gap:54px;--height:clamp(540px,calc(100svh - 168px),680px)}
+  .phones .voice-first-multimodal__screen{padding-top:52px;border-radius:44px;box-shadow:0 0 0 9px #1d0c09,0 0 0 11px #6b2c1a,0 34px 50px -6px #4a1405b0}
+  .phones .voice-first-multimodal__screen::before{content:"";position:absolute;top:13px;left:50%;width:84px;height:23px;margin-left:-42px;border-radius:12px;background:#1d0c09}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Hands full of flour? Just ask.</h1><p>Tansy, kitchen helper</p></header>
+<div class="phones">
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="vfm-mic"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g>
+  <path id="vfm-dots" stroke-width="3.5" d="M5 12h.01M12 12h.01M19 12h.01"/>
+  <path id="vfm-speaker" d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>
+  <g id="vfm-keys"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M8 14.5h8"/></g>
+  <path id="vfm-sine" vector-effect="non-scaling-stroke" d="M0 100q40-150 80 0t80 0 80 0 80 0 80 0 80 0 80 0"/>
+</defs></svg>
+<div class="voice-first-multimodal">
+  <section class="voice-first-multimodal__screen voice-first-multimodal--listening">
+    <p class="voice-first-multimodal__state" role="status">Listening <svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-mic"/></svg></p>
+    <div class="voice-first-multimodal__signal" aria-hidden="true"><div class="voice-first-multimodal__bars"><i style="--v:.16"></i><i style="--v:.34"></i><i style="--v:.6"></i><i style="--v:.38"></i><i style="--v:.8"></i><i style="--v:.55"></i><i style="--v:.94"></i><i style="--v:.7"></i><i style="--v:1"></i><i style="--v:.58"></i><i style="--v:.84"></i><i style="--v:.44"></i><i style="--v:.64"></i><i style="--v:.3"></i><i style="--v:.18"></i></div></div>
+    <div class="voice-first-multimodal__words"><p class="voice-first-multimodal__heard">How long do I rest the <em>dough?</em></p></div>
+    <div class="voice-first-multimodal__alt">
+      <label class="voice-first-multimodal__key"><input type="checkbox" aria-label="Type instead"><svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-keys"/></svg></label>
+      <label class="voice-first-multimodal__tap"><input type="checkbox"><span>Start timer</span><span>Timer running</span></label>
+      <input class="voice-first-multimodal__field" type="text" placeholder="Type your question" aria-label="Your question">
+    </div>
+  </section>
+  <section class="voice-first-multimodal__screen voice-first-multimodal--thinking">
+    <p class="voice-first-multimodal__state" role="status">Thinking <svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-dots"/></svg></p>
+    <div class="voice-first-multimodal__signal" aria-hidden="true"><svg class="voice-first-multimodal__ring" viewBox="-76 -76 152 152"><circle r="57.296"/><circle r="57.296"/><circle r="57.296"/><circle r="57.296"/></svg></div>
+    <div class="voice-first-multimodal__words"><p class="voice-first-multimodal__heard">How long do I rest the dough?</p><p>Checking your focaccia recipe</p></div>
+    <div class="voice-first-multimodal__alt">
+      <label class="voice-first-multimodal__key"><input type="checkbox" aria-label="Type instead"><svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-keys"/></svg></label>
+      <label class="voice-first-multimodal__tap"><input type="checkbox"><span>Start timer</span><span>Timer running</span></label>
+      <input class="voice-first-multimodal__field" type="text" placeholder="Change the question" aria-label="Your question">
+    </div>
+  </section>
+  <section class="voice-first-multimodal__screen voice-first-multimodal--speaking">
+    <p class="voice-first-multimodal__state" role="status">Speaking <svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-speaker"/></svg></p>
+    <div class="voice-first-multimodal__signal" aria-hidden="true"><svg class="voice-first-multimodal__wave" viewBox="0 0 320 200" preserveAspectRatio="none"><g><use href="#vfm-sine"/><use href="#vfm-sine"/><use href="#vfm-sine"/></g></svg></div>
+    <div class="voice-first-multimodal__words"><div class="voice-first-multimodal__answer"><strong><b>45</b> minutes</strong><p>Cover the dough and leave it somewhere warm.</p></div></div>
+    <div class="voice-first-multimodal__alt">
+      <label class="voice-first-multimodal__key"><input type="checkbox" aria-label="Type instead"><svg class="voice-first-multimodal__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#vfm-keys"/></svg></label>
+      <label class="voice-first-multimodal__tap"><input type="checkbox"><span>Start timer</span><span>Timer running</span></label>
+      <input class="voice-first-multimodal__field" type="text" placeholder="Type a follow-up" aria-label="Your question">
+    </div>
+  </section>
+</div>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

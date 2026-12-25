@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry ferry: how booking 208 gets its fare</title>
+<style id="scene">
+:root{
+  --sea:#0f3d45; --ice:#eaf3f1; --foam:#8ccabd; --hull:#bd3827; --sun:#ffd23f;
+  --op:128px; --leafw:148px; --leafh:84px; --disc:58px; --big:108px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  position:relative;background:var(--sea);color:var(--ice);font-family:var(--sans);
+}
+
+/* the grammar */
+.grammar{position:absolute;left:3%;top:36px}
+.grammar h2{font-size:17px;font-weight:600;color:var(--foam);margin-bottom:12px}
+.grammar dl{
+  display:grid;grid-template-columns:auto auto;gap:8px 16px;
+  align-items:center;justify-content:start;font-size:clamp(14px,1.5vw,20px);
+}
+.grammar dt{
+  justify-self:start;padding:3px 13px;font-weight:700;color:var(--sea);
+  background:var(--foam);border-radius:3px;
+}
+.grammar dt.o{background:var(--ice);border-radius:99px}
+.grammar dd{font-family:var(--mono)}
+
+/* the tree */
+.tree{position:relative;flex:1;min-height:540px}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.tree path{fill:none;vector-effect:non-scaling-stroke}
+.edge{stroke:var(--foam);stroke-width:3}
+.stem{stroke:#5b9296;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.n,.v,.dot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.n{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:var(--leafw);height:var(--leafh);border-radius:4px;
+  background:var(--foam);color:var(--sea);
+  font:700 26px/1.2 var(--mono);white-space:nowrap;
+  animation:pulse 12s var(--t,0s) infinite;
+}
+.n b{font:600 17px/1.3 var(--sans)}
+.n.o{width:var(--op);height:var(--op);border-radius:50%;background:var(--ice);padding-bottom:8px}
+.v{
+  display:grid;place-items:center;width:var(--disc);height:var(--disc);border-radius:50%;
+  background:var(--sun);color:var(--sea);box-shadow:inset 0 0 0 3px var(--sun);
+  font:700 calc(var(--disc)*.48)/1 var(--sans);
+}
+.tree .v{animation:f1 12s infinite}
+.tree .v.b{animation-name:f2}
+.tree .v.c{animation-name:f3;width:var(--big);height:var(--big);font-size:calc(var(--big)*.52)}
+.dot{
+  width:16px;height:16px;border-radius:50%;background:var(--sun);opacity:0;
+  animation:go 12s var(--t) infinite linear;
+}
+.call{
+  position:absolute;top:10%;right:calc(30% + var(--big)/2 + 14px);transform:translateY(-50%);
+  font:500 clamp(13px,1.7vw,22px)/1.2 var(--mono);white-space:nowrap;
+}
+
+/* the sentence, and the booking it is read against */
+.row{display:grid;grid-template-columns:repeat(5,20%);align-items:center;justify-items:center}
+.say{
+  height:110px;background:var(--ice);color:var(--sea);
+  font:700 clamp(22px,5vw,72px)/1 var(--mono);
+}
+.say :nth-child(even){color:var(--hull)}
+.book{height:80px;background:var(--hull);color:#fff;font-size:19px;font-weight:600}
+.book .v{position:static;transform:none}
+.book p{grid-column:2/5}
+
+@keyframes f1{0%,9%,100%{background:var(--sea);color:var(--sun)}12%,94%{background:var(--sun);color:var(--sea)}}
+@keyframes f2{0%,28%,100%{background:var(--sea);color:var(--sun)}31%,94%{background:var(--sun);color:var(--sea)}}
+@keyframes f3{0%,45%,100%{background:var(--sea);color:var(--sun)}49%,94%{background:var(--sun);color:var(--sea)}}
+@keyframes pulse{0%,12%,100%{box-shadow:0 0 0 0 var(--sun)}4%,7%{box-shadow:0 0 0 6px var(--sun)}}
+@keyframes go{
+  0%{left:var(--x);top:var(--y);opacity:1}
+  16%{left:var(--x2);top:var(--y2);opacity:1}
+  16.1%,100%{left:var(--x2);top:var(--y2);opacity:0}
+}
+
+@media (max-width:820px){
+  :root{--op:76px;--leafw:70px;--leafh:54px;--disc:36px;--big:66px}
+  .grammar{position:static;padding:16px 16px 6px}
+  .grammar h2{font-size:14px;margin-bottom:8px}
+  .grammar dl{gap:5px 12px}
+  .grammar dt{padding:1px 10px}
+  .tree{min-height:440px}
+  .n{font-size:15px}
+  .n b{font-size:13px}
+  .n.o{padding-bottom:4px}
+  .dot{width:11px;height:11px}
+  .say{height:64px}
+  .book{height:54px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .n,.dot,.tree .v{animation:none}
+}
+</style>
+</head>
+<body>
+<section class="grammar">
+  <h2>One class per rule</h2>
+  <dl>
+    <dt class="o">Add</dt><dd>expr + expr</dd>
+    <dt class="o">Multiply</dt><dd>expr × expr</dd>
+    <dt>Number</dt><dd>digits</dd>
+    <dt>Name</dt><dd>a booking field</dd>
+  </dl>
+</section>
+
+<main class="tree">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path class="stem" d="M10 86V100M30 60V100M50 86V100M70 34V100M90 60V100"/>
+    <path class="edge" d="M10 86L30 60L50 86M30 60L70 34L90 60M70 34V10"/>
+  </svg>
+
+  <i class="dot" style="--x:10%;--y:86%;--x2:30%;--y2:60%;--t:.4s"></i>
+  <i class="dot" style="--x:50%;--y:86%;--x2:30%;--y2:60%;--t:.4s"></i>
+  <i class="dot" style="--x:30%;--y:60%;--x2:70%;--y2:34%;--t:2.7s"></i>
+  <i class="dot" style="--x:90%;--y:60%;--x2:70%;--y2:34%;--t:2.7s"></i>
+  <i class="dot" style="--x:70%;--y:34%;--x2:70%;--y2:10%;--t:4.9s"></i>
+
+  <p class="call">evaluate(booking) =</p>
+  <div class="v c" style="--x:70%;--y:10%">47</div>
+
+  <div class="n o" style="--x:70%;--y:34%;--t:4.5s"><b>Add</b>42 + 5</div>
+  <div class="v b" style="--x:50%;--y:47%">42</div>
+  <div class="v b" style="--x:80%;--y:47%">5</div>
+
+  <div class="n o" style="--x:30%;--y:60%;--t:2.2s"><b>Multiply</b>3 × 14</div>
+  <div class="n" style="--x:90%;--y:60%;--t:2.2s"><b>Name</b>tax</div>
+  <div class="v" style="--x:20%;--y:73%">3</div>
+  <div class="v" style="--x:40%;--y:73%">14</div>
+
+  <div class="n" style="--x:10%;--y:86%"><b>Name</b>seats</div>
+  <div class="n" style="--x:50%;--y:86%"><b>Number</b>14</div>
+</main>
+
+<footer>
+  <div class="row say"><span>seats</span><span>×</span><span>14</span><span>+</span><span>tax</span></div>
+  <div class="row book"><span class="v">3</span><p>looked up in booking 208</p><span class="v">5</span></div>
+</footer>
+</body>
+</html>

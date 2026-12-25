@@ -1,0 +1,25 @@
+# Pages: our own files only, no script or style inside the page.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=()
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+# Demos were written by a model and may come from contributors: styles only,
+# no scripts, no network, and only our own pages may frame them. The first line
+# takes the page policy off, or a browser would apply both.
+/demo/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=86400
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/still/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/words.json
+  Cache-Control: public, max-age=3600
+

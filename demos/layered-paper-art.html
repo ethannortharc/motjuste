@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Quiet Grotto</title>
+<style id="core">
+.layered-paper-art {
+  /* sheets, front to back */
+  --card-1: #dcf3ec;
+  --card-2: #b0e1dc;
+  --card-3: #7dcad0;
+  --card-4: #4baec3;
+  --card-5: #2d8bb0;
+  --card-6: #206896;
+  --card-7: #184878;
+  --card-8: #0f2756;
+  /* accent card, front to back */
+  --accent-1: #ffd2aa;
+  --accent-2: #f57e62;
+  --accent-3: #c4506a;
+  --shadow: #020c22; /* tint of every cast shadow */
+  --fibre: .8;       /* paper texture, 0 = smooth card */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.layered-paper-art > svg { display: block; width: 100%; height: auto; }
+
+/* One piece of card: a sheet with an opening, or a group of cut shapes.
+   Set its paper with style="color:var(--card-n)". Paint back to front. */
+.layered-paper-art__card {
+  color: var(--card-1);
+  fill: currentColor;
+  fill-rule: evenodd; /* inner outlines become holes */
+  filter: url(#layered-paper-art-cut);
+}
+.layered-paper-art feDropShadow { flood-color: var(--shadow); }
+
+/* Fibre: one small noise tile laid over the finished stack */
+.layered-paper-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--fibre);
+  mix-blend-mode: hard-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06 .4' numOctaves='3' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeComposite in2='a' operator='arithmetic' k2='.4' k3='.6'/%3E%3CfeColorMatrix values='0 0 0 .8 .1 0 0 0 .8 .1 0 0 0 .8 .1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { --kelp: #2b9a94; width: 1280px; height: 800px; background: var(--card-2); }
+/* the inner stack sits behind the two front sheets, on the same coordinates */
+.board .layered-paper-art { position: absolute; left: 120px; top: 80px; width: 1040px; height: 650px; }
+.board .layered-paper-art::after { content: none; } /* the board's own fibre covers it */
+.board > .front { position: absolute; inset: 0; height: 800px; }
+</style>
+</head>
+<body>
+<div class="board layered-paper-art">
+<!-- use:start -->
+<div class="layered-paper-art">
+<svg viewBox="120 80 1040 650" role="img" aria-label="A whale gliding through a sea cave, cut from card">
+  <defs>
+    <!-- lit cut edge + contact shadow + soft shadow; the region must cover the viewBox -->
+    <filter id="layered-paper-art-cut" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1400" height="920" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx="1.4" dy="1.8" result="inset"/>
+      <feFlood flood-color="#fff" flood-opacity=".5"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feComposite in2="inset" operator="out" result="edge"/>
+      <feDropShadow in="SourceGraphic" dx="2" dy="3" stdDeviation="2.5" flood-opacity=".36"/>
+      <feDropShadow dx="5" dy="10" stdDeviation="13" flood-opacity=".5" result="card"/>
+      <feMerge><feMergeNode in="card"/><feMergeNode in="edge"/></feMerge>
+    </filter>
+    <path id="layered-paper-art-fish" d="M0 0C10-12 28-12 40-2L54-11C51-3 51 5 54 12L40 3C28 12 10 11 0 0ZM9-3a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+    <path id="layered-paper-art-coral" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M0 10V-60C0-90-6-110-4-140M0-30C-10-60-46-52-50-104M-42-76C-62-78-76-90-76-114M-2-84C-22-90-30-104-30-130M0-46C14-74 50-62 52-116M46-86C66-84 80-98 80-124M0-96C14-104 22-116 22-142"/>
+  </defs>
+
+  <path class="layered-paper-art__card" style="color:var(--card-8)" d="M-30-30H1310V830H-30Z"/>
+  <path class="layered-paper-art__card" style="color:var(--card-7)" d="M-30-30H1310V830H-30ZM362 408C366 380 398 364 428 352S504 335 538 325S614 304 650 302S730 296 764 308S840 332 856 358S876 400 876 424S844 470 812 478S736 488 700 490S616 492 580 492S486 486 454 478S358 436 362 408Z"/>
+
+  <g transform="translate(440 334) scale(.9)">
+    <path class="layered-paper-art__card" style="color:var(--card-4)" d="M0 78C8 30 70 6 140 10C210 14 252 48 300 52C328 52 346 42 354 22C338 20 320 6 316-16C340-14 358-6 366 6C378-6 398-10 420-6C412 12 394 26 376 28C372 62 340 92 296 104C240 122 180 138 120 136C60 134 4 118 0 78ZM88 76a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/>
+    <path class="layered-paper-art__card" d="M2 84C40 96 90 92 128 108C160 122 190 128 214 124C180 136 150 138 120 136C60 134 8 120 2 84Z"/>
+    <path fill="none" stroke="var(--card-4)" stroke-width="2.5" stroke-linecap="round" d="M22 101C60 108 96 106 132 122M42 115C70 119 96 119 118 128"/>
+    <path class="layered-paper-art__card" style="color:var(--card-5)" d="M122 104C128 140 156 168 198 174C194 146 176 118 154 102Z"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-1)">
+    <use href="#layered-paper-art-fish" transform="translate(752 450) scale(.55)"/>
+    <use href="#layered-paper-art-fish" transform="translate(796 428) scale(.6)"/>
+    <use href="#layered-paper-art-fish" transform="translate(800 460) scale(.5)"/>
+  </g>
+
+  <path class="layered-paper-art__card" style="color:var(--card-6)" d="M-30-30H1310V830H-30ZM336 410C338 374 364 360 392 344S462 322 500 312S580 290 620 284S692 266 730 272S805 290 835 306S892 344 904 372S914 418 908 446S878 488 840 498S752 510 710 512S612 514 570 514S478 508 440 500S372 484 356 462S334 446 336 410Z"/>
+  <path class="layered-paper-art__card" style="color:var(--card-5)" d="M-30-30H1310V830H-30ZM294 415C294 370 316 352 340 322S408 288 450 278S528 266 570 258S635 230 680 232S758 242 800 254S876 282 906 306S950 357 958 395S968 458 944 490S885 528 840 536S745 546 700 548S595 550 550 550S450 544 410 532S338 514 318 484S294 460 294 415Z"/>
+  <g class="layered-paper-art__card" style="color:var(--accent-3)">
+    <use href="#layered-paper-art-coral" transform="translate(436 604) scale(.8)"/>
+    <use href="#layered-paper-art-coral" transform="translate(806 606) scale(-.72 .72)"/>
+  </g>
+  <path class="layered-paper-art__card" style="color:var(--card-4)" d="M-30-30H1310V830H-30ZM244 420C244 365 268 348 286 310S345 262 390 248S475 232 520 226S590 194 640 192S720 198 770 208S845 220 890 234S952 280 970 320S1010 380 1016 420S1022 475 1000 510S950 558 900 570S805 582 750 586S645 590 590 590S480 586 430 580S345 563 310 535S244 475 244 420Z"/>
+  <path class="layered-paper-art__card" style="color:var(--card-3)" d="M-30-30H1310V830H-30ZM190 410C190 350 211 335 225 290S280 230 330 205S420 180 470 182S540 154 600 146S690 150 740 160S825 176 880 176S970 205 1000 250S1044 320 1052 370S1088 430 1086 470S1060 540 1020 575S935 616 880 622S780 630 720 636S615 634 560 632S455 628 400 626S310 620 270 585S222 540 212 500S190 470 190 410Z"/>
+</svg>
+</div>
+<!-- use:end -->
+
+<svg class="front" viewBox="0 0 1280 800" aria-hidden="true">
+  <defs>
+    <path id="fan" d="M-70 0C-90-60-50-110 0-110C50-110 90-60 70 0ZM0-20C-7-50-7-75 0-94C7-75 7-50 0-20ZM-16-20C-34-42-40-60-38-78C-24-68-16-46-16-20ZM16-20C34-42 40-60 38-78C24-68 16-46 16-20ZM-34-16C-50-24-58-38-58-54C-44-46-36-32-34-16ZM34-16C50-24 58-38 58-54C44-46 36-32 34-16Z"/>
+    <path id="kelp" d="M-12 10C-34-50 22-84-8-150C-16-176-4-200 6-220C2-190 34-170 22-132C8-88 30-44 14 10Z"/>
+  </defs>
+
+  <!-- standing on the third sheet -->
+  <g class="layered-paper-art__card" style="color:var(--accent-1)">
+    <use href="#fan" transform="translate(446 708) scale(.85)"/>
+    <use href="#layered-paper-art-coral" transform="translate(850 712) scale(.8)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-2)">
+    <use href="#layered-paper-art-coral" transform="translate(338 708) scale(1.05)"/>
+    <use href="#fan" transform="translate(950 704) scale(1.15)"/>
+  </g>
+  <path class="layered-paper-art__card" style="color:var(--card-2)" d="M-30-30H1310V830H-30ZM128 400C128 335 160 313 172 268S207 196 262 158S370 128 430 132S540 96 610 92S725 118 790 124S900 100 960 108S1038 160 1068 210S1102 300 1112 350S1150 410 1150 460S1123 555 1088 600S1020 650 960 664S860 676 800 684S690 690 630 690S510 678 450 680S350 678 290 668S198 620 178 570S128 465 128 400Z"/>
+
+  <!-- standing on the second sheet -->
+  <g class="layered-paper-art__card" style="color:var(--kelp)">
+    <use href="#kelp" transform="translate(352 790) scale(.95)"/>
+    <use href="#kelp" transform="translate(392 790) scale(-.7 .7)"/>
+    <use href="#kelp" transform="translate(938 790) scale(.8)"/>
+    <use href="#kelp" transform="translate(1122 780) scale(-1.15 1.15)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-1)">
+    <use href="#fan" transform="translate(236 768) scale(1.4)"/>
+    <use href="#layered-paper-art-fish" transform="translate(216 318)"/>
+    <use href="#layered-paper-art-fish" transform="translate(276 286) scale(.8)"/>
+    <use href="#layered-paper-art-fish" transform="translate(268 350) scale(.85)"/>
+    <use href="#layered-paper-art-fish" transform="translate(190 372) scale(.7)"/>
+    <use href="#layered-paper-art-fish" transform="translate(328 322) scale(.65)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-2)">
+    <use href="#layered-paper-art-coral" transform="translate(1036 772) scale(1.45)"/>
+  </g>
+  <path class="layered-paper-art__card" d="M-30-30H1310V830H-30ZM72 400C72 330 102 305 112 250S130 160 190 110S300 88 360 88S450 52 530 48S660 80 720 84S825 50 900 50S1035 75 1090 120S1152 215 1160 270S1208 350 1208 420S1168 520 1158 570S1140 650 1080 690S960 712 900 712S800 752 720 752S590 716 530 716S420 746 350 742S215 710 170 660S126 590 118 540S72 470 72 400ZM48 84a21 21 0 1 0 42 0a21 21 0 1 0-42 0M104 46a10 10 0 1 0 20 0a10 10 0 1 0-20 0M36 134a8 8 0 1 0 16 0a8 8 0 1 0-16 0M1186 88a23 23 0 1 0 46 0a23 23 0 1 0-46 0M1160 46a10 10 0 1 0 20 0a10 10 0 1 0-20 0M1222 144a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/>
+
+  <!-- in front of everything -->
+  <g class="layered-paper-art__card" style="color:var(--kelp)">
+    <use href="#kelp" transform="translate(52 822) scale(1.45)"/>
+    <use href="#kelp" transform="translate(108 822) scale(-1.05 1.05)"/>
+    <use href="#kelp" transform="translate(1238 822) scale(-1.5 1.5)"/>
+    <use href="#kelp" transform="translate(1180 822) scale(1.15)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-3)">
+    <use href="#fan" transform="translate(318 834)"/>
+    <use href="#layered-paper-art-coral" transform="translate(1024 838) scale(.8)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-2)">
+    <use href="#layered-paper-art-coral" transform="translate(176 826) scale(1.6)"/>
+    <use href="#layered-paper-art-fish" transform="translate(1040 184) scale(1.6)"/>
+    <use href="#layered-paper-art-fish" transform="translate(1122 232) scale(1.05)"/>
+  </g>
+  <g class="layered-paper-art__card" style="color:var(--accent-1)">
+    <use href="#fan" transform="translate(1158 832) scale(1.7)"/>
+  </g>
+</svg>
+</div>
+</body>
+</html>

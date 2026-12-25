@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidemark: see how far every change reaches</title>
+<style id="core">
+.dark-glow-saas-style {
+  --page: #07080c;                      /* near-black, slightly blue */
+  --glow: #5650f2;                      /* the one spotlight colour */
+  --glow-strength: .74;                 /* 0 to 1 */
+  --hairline: rgb(255 255 255 / .11);   /* every border */
+  --title-to: #777c9c;                  /* heading fades from white to this */
+  --muted: rgb(255 255 255 / .66);      /* secondary text */
+  --tilt: 23deg;                        /* how far the window leans back */
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(40px, 7vw, 84px) 20px 0;
+  background: var(--page); color: #fff; text-align: center;
+  font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.dark-glow-saas-style * { box-sizing: border-box; }
+.dark-glow-saas-style__pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 4px 13px 4px 11px;
+  border: 1px solid var(--hairline); border-radius: 99px;
+  background: rgb(255 255 255 / .045); color: rgb(255 255 255 / .8); font-size: 13px;
+}
+.dark-glow-saas-style__pill::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: color-mix(in oklab, var(--glow), white 40%); box-shadow: 0 0 10px 2px var(--glow);
+}
+.dark-glow-saas-style__title {
+  max-width: 13em; margin: 18px 0 10px; padding-bottom: .1em;
+  font-size: clamp(38px, 4.7vw, 68px); font-weight: 600; line-height: 1.05;
+  letter-spacing: -.035em; text-wrap: balance;
+  background: linear-gradient(#fff 32%, var(--title-to)); -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
+.dark-glow-saas-style__lede { max-width: 33em; margin: 0; color: rgb(255 255 255 / .74); font-size: clamp(16px, 1.35vw, 18px); line-height: 1.5; text-wrap: balance; }
+.dark-glow-saas-style__actions { display: flex; gap: 10px; margin: 22px 0 0; }
+.dark-glow-saas-style__actions a {
+  padding: 9px 17px; border: 1px solid var(--hairline); border-radius: 9px;
+  background: rgb(255 255 255 / .06); color: #fff; font-weight: 550; text-decoration: none; transition: background .2s;
+}
+.dark-glow-saas-style__actions a:hover { background: rgb(255 255 255 / .13); }
+.dark-glow-saas-style__actions a:first-child { background: #f3f3fa; color: #0b0c12; }
+.dark-glow-saas-style__actions a:first-child:hover { background: #d6d6ea; }
+.dark-glow-saas-style a:focus-visible { outline: 2px solid #b9b6ff; outline-offset: 3px; }
+
+/* the spotlight sits behind the top edge of the window */
+.dark-glow-saas-style__stage { position: relative; flex: 1 0 auto; display: grid; width: min(100%, 980px); max-height: 640px; margin-top: 40px; text-align: left; }
+.dark-glow-saas-style__stage::before {
+  content: ""; position: absolute; z-index: -1; inset: -140px 9% auto; height: 320px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow), white 28%), var(--glow));
+  filter: blur(76px); opacity: var(--glow-strength);
+}
+.dark-glow-saas-style__window {
+  display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--hairline); border-radius: 14px;
+  background: linear-gradient(rgb(20 20 32 / .95), rgb(9 10 15 / .95) 60%);
+  box-shadow: inset 0 1px rgb(255 255 255 / .24);
+  transform: perspective(1200px) rotateX(var(--tilt)); transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(#000 48%, transparent 97%); mask-image: linear-gradient(#000 48%, transparent 97%);
+}
+.dark-glow-saas-style__bar { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--hairline); color: var(--muted); }
+.dark-glow-saas-style__bar strong { flex: 1; color: #fff; font-weight: 550; }
+.dark-glow-saas-style__cards { display: grid; grid-template-columns: 210px minmax(0, 1fr) 232px; align-items: start; gap: 12px; padding: 14px; }
+.dark-glow-saas-style__card { min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: 10px; background: rgb(255 255 255 / .025); }
+.dark-glow-saas-style__card p { margin: 12px 0; }
+.dark-glow-saas-style__row {
+  --fill: 0%;                           /* length of the lit part of the rule */
+  display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; color: var(--muted);
+  background: linear-gradient(#8d88ff, #8d88ff) 0 100% / var(--fill) 2px no-repeat, linear-gradient(var(--hairline), var(--hairline)) 0 100% / 100% 1px no-repeat;
+}
+.dark-glow-saas-style__row :first-child { color: #fff; font-weight: 500; }
+pre.dark-glow-saas-style__card { overflow-x: auto; color: rgb(255 255 255 / .8); font: clamp(12px, 3.2vw, 14px)/23px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.dark-glow-saas-style :is(ins, del) { display: block; margin: 0 -14px; padding: 0 14px; text-decoration: none; background: rgb(84 214 166 / .11); color: #bdf0dc; }
+.dark-glow-saas-style del { background: rgb(255 98 122 / .13); color: #f3b6c0; }
+
+@media (max-width: 900px) {
+  .dark-glow-saas-style { --tilt: 13deg; }
+  .dark-glow-saas-style__wide { display: none; }
+  .dark-glow-saas-style__cards { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+  pre.dark-glow-saas-style__card { padding: 10px 8px; }
+  .dark-glow-saas-style :is(ins, del) { margin: 0 -8px; padding: 0 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dark-glow-saas-style__stage::before { animation: dark-glow-saas-style-breathe 7s ease-in-out infinite alternate; }
+  @keyframes dark-glow-saas-style-breathe { from { opacity: calc(var(--glow-strength) * .78); transform: scaleX(.94); } }
+}
+</style>
+<style id="scene">
+html { color-scheme: dark; background: #07080c; }
+body { margin: 0; }
+body > .dark-glow-saas-style { min-height: 100svh; box-sizing: border-box; padding-top: 88px; }
+.nav {
+  position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 28px;
+  height: 58px; padding: 0 max(20px, calc(50% - 560px)); border-bottom: 1px solid rgb(255 255 255 / .07);
+  font: 14px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.nav a { color: rgb(255 255 255 / .68); text-decoration: none; border-radius: 4px; transition: color .2s; }
+.nav a:hover { color: #fff; }
+.nav a:focus-visible { outline: 2px solid #b9b6ff; outline-offset: 5px; }
+.nav .logo { display: flex; align-items: center; gap: 9px; margin-right: auto; color: #fff; font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+.logo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (max-width: 640px) { .nav .more { display: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 7q4.500-5 9 0t9 0"/><path d="M2 12.500q4.500-5 9 0t9 0" opacity=".6"/><path d="M2 18h18" opacity=".32"/></svg>
+    Tidemark
+  </a>
+  <a class="more" href="#">Product</a>
+  <a class="more" href="#">Pricing</a>
+  <a class="more" href="#">Docs</a>
+  <a href="#">Sign in</a>
+</nav>
+<!-- use:start -->
+<section class="dark-glow-saas-style">
+  <p class="dark-glow-saas-style__pill">Reach maps, now in open beta</p>
+  <h1 class="dark-glow-saas-style__title">See how far every change reaches</h1>
+  <p class="dark-glow-saas-style__lede">Tidemark traces each pull request through your codebase and marks every file it will touch, before you merge.</p>
+  <p class="dark-glow-saas-style__actions"><a href="#">Start a review</a><a href="#">See a sample</a></p>
+  <div class="dark-glow-saas-style__stage">
+    <div class="dark-glow-saas-style__window">
+      <div class="dark-glow-saas-style__bar"><span>#482</span><strong>Retry failed webhook deliveries</strong><span class="dark-glow-saas-style__wide">Needs review</span></div>
+      <div class="dark-glow-saas-style__cards">
+        <div class="dark-glow-saas-style__card dark-glow-saas-style__wide">
+          <div class="dark-glow-saas-style__row"><span>Reach</span><span>24 calls</span></div>
+          <div class="dark-glow-saas-style__row" style="--fill:92%"><span>queue.ts</span><span>12</span></div>
+          <div class="dark-glow-saas-style__row" style="--fill:54%"><span>notify.ts</span><span>7</span></div>
+          <div class="dark-glow-saas-style__row" style="--fill:31%"><span>webhooks.ts</span><span>4</span></div>
+          <div class="dark-glow-saas-style__row" style="--fill:8%"><span>audit.ts</span><span>1</span></div>
+        </div>
+<pre class="dark-glow-saas-style__card"> async function deliver(hook: Hook) {
+   const body = sign(hook.payload)<del>-  return post(hook, body)</del><ins>+  for (let n = 0; n &lt; hook.tries; n++) {
++    const res = await post(hook, body)
++    if (res.ok) return res
++    await sleep(backoff(n))
++  }
++  throw new DeliveryError(hook.id)</ins> }</pre>
+        <div class="dark-glow-saas-style__card dark-glow-saas-style__wide">
+          <div class="dark-glow-saas-style__row"><span>Ilse Marrow</span><span>line 6</span></div>
+          <p>The last failed try still sleeps before it throws. Can we skip that wait?</p>
+          <div class="dark-glow-saas-style__row"><span>Checks</span><span>3 of 4</span></div>
+          <div class="dark-glow-saas-style__row"><span>Approvals</span><span>1 of 2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- use:end -->
+</body>
+</html>

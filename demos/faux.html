@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wrenfield Press, proof 14</title>
+<style id="core">
+.faux {
+  --faux-font: Baskerville, Georgia, "Times New Roman", "Liberation Serif", serif; /* needs its own italic and bold */
+  --faux-size: clamp(6rem, 16.5vw, 13.25rem); /* size of the words */
+  --faux-slant: 14deg;    /* mechanical slant put on the roman */
+  --faux-smear: .055em;   /* outline added to thicken the regular */
+  --faux-ink: #16171a;    /* words and captions */
+  --faux-mark: #c8006b;   /* rings, notes, missing files */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 40%)), 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem) 3rem;
+  padding: 1rem clamp(24px, 3.75vw, 48px);
+  color: var(--faux-ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.faux__side { margin: 0; min-width: 0; }
+.faux__label {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: .4rem;
+  font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em;
+}
+.faux__file {
+  padding: .3em .65em; border: 1.5px solid var(--faux-ink); border-radius: 3px;
+  background: var(--faux-ink); color: #fff;
+  font: 500 13px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0;
+}
+.faux__side--missing .faux__label { color: var(--faux-mark); }
+.faux__side--missing .faux__file { border: 1.5px dashed; background: none; color: inherit; }
+
+.faux__word {
+  --tilt: 0deg;
+  margin: 0;
+  font: 400 var(--faux-size)/1 var(--faux-font);
+  font-synthesis: none; /* the real cuts must be real */
+  white-space: nowrap;
+  transform: skewX(calc(-1 * var(--tilt))); transform-origin: 0 84%;
+}
+.faux__word::before { /* baseline rule */
+  content: ""; display: inline-block; width: 100%; margin-right: -100%;
+  border-bottom: 1px solid; opacity: .3;
+}
+.faux__word--italic { font-style: italic; }
+.faux__word--bold { font-weight: 700; }
+.faux__word--slanted { --tilt: var(--faux-slant); margin-bottom: 3.6rem; }
+.faux__word--smeared { -webkit-text-stroke: var(--faux-smear) currentColor; margin-bottom: 3.6rem; }
+
+/* ring round a letter, with a line down to its note */
+.faux__mark { --y: 63%; --ring: 50%; --drop: 3.4rem; position: relative; display: inline-block; }
+.faux__mark ~ .faux__mark { --drop: 1.9rem; }
+.faux__mark--foot { --y: 92%; --ring: 34%; }
+.faux__mark::before {
+  content: ""; position: absolute; left: 50%; top: var(--y);
+  box-sizing: border-box; height: var(--ring); aspect-ratio: 1;
+  border: max(2px, .014em) solid var(--faux-mark); border-radius: 50%;
+  transform: translate(-50%, -50%) skewX(var(--tilt));
+}
+.faux__mark::after {
+  content: attr(data-note); position: absolute; left: 50%; top: calc(var(--y) + var(--ring) / 2);
+  box-sizing: border-box; height: calc(100% + var(--drop) - var(--y) - var(--ring) / 2);
+  display: flex; align-items: flex-end; padding-left: .5em;
+  border-left: 1.5px solid var(--faux-mark); color: var(--faux-mark);
+  font: 500 14px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-text-stroke: 0;
+  transform: skewX(var(--tilt)); transform-origin: 0 0;
+}
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr;
+  background: #e6e7e5;
+}
+.sheet {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem;
+  padding: 14px clamp(24px, 3.75vw, 48px) 0;
+  color: #4b4d50;
+  font: 400 14px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.sheet h1, .sheet p { margin: 0; font: inherit; }
+.sheet h1 { color: #16171a; font-weight: 600; }
+main { display: grid; align-items: center; min-width: 0; }
+@media (max-width: 700px) { main { align-items: start; } }
+</style>
+</head>
+<body>
+<header class="sheet">
+  <h1>Wrenfield Press, proof 14</h1>
+  <p>Corrections marked</p>
+</header>
+<main>
+<!-- use:start -->
+<div class="faux">
+  <figure class="faux__side">
+    <figcaption class="faux__label">Real <span class="faux__file">italic.woff2 loaded</span></figcaption>
+    <p class="faux__word faux__word--italic">fable</p>
+  </figure>
+  <figure class="faux__side faux__side--missing">
+    <figcaption class="faux__label">Fake <span class="faux__file">italic.woff2 missing</span></figcaption>
+    <p class="faux__word faux__word--slanted"><span class="faux__mark faux__mark--foot" data-note="no tail on the f">f</span><span class="faux__mark" data-note="still the roman a">a</span>ble</p>
+  </figure>
+  <figure class="faux__side">
+    <figcaption class="faux__label">Real <span class="faux__file">bold.woff2 loaded</span></figcaption>
+    <p class="faux__word faux__word--bold">fable</p>
+  </figure>
+  <figure class="faux__side faux__side--missing">
+    <figcaption class="faux__label">Fake <span class="faux__file">bold.woff2 missing</span></figcaption>
+    <p class="faux__word faux__word--smeared">f<span class="faux__mark" data-note="counter clogged">a</span>bl<span class="faux__mark" data-note="hairline swollen">e</span></p>
+  </figure>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerrow Night Ferry, what happened to booking 7c41</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sea:#d3dfe0;--ink:#10242e;--sheet:#fbfdfc;--quiet:#5a6a71;--flag:#ffd33d;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif
+}
+.bk{--c:#1b4f96}.cb{--c:#0b7466}.py{--c:#c42d1b}.ml{--c:#6b3a7d}
+body{background:var(--sea);color:var(--ink);font-family:var(--sans)}
+main{
+  min-height:100vh;display:grid;
+  grid-template-columns:clamp(190px,19.5vw,360px) minmax(0,1fr) 60vw
+}
+
+/* the four services */
+.svc{list-style:none;display:grid;grid-template-rows:repeat(4,1fr)}
+.svc li{
+  align-self:center;height:116px;padding:0 12px 0 28px;
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  background:var(--c);color:#fff
+}
+.svc b{font-size:32px;line-height:1.1;letter-spacing:-.01em}
+.svc span{font-size:16px}
+.svc .py{
+  color:var(--c);border:4px solid var(--c);border-left:0;
+  background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(196,45,27,.13) 11px 14px)
+}
+.svc .py b{text-decoration:line-through;text-decoration-thickness:3px}
+.svc .py span{font-weight:600;color:#9c2010}
+
+/* pipes carrying log lines */
+.wires{position:relative}
+.wires svg{position:absolute;inset:0;width:100%;height:100%}
+.wires path{fill:none;vector-effect:non-scaling-stroke}
+.pipe path{stroke:var(--c);stroke-width:14}
+.pipe .void{stroke:var(--sea);stroke-width:8}
+.flow path{
+  stroke:#fff;stroke-width:4;stroke-dasharray:30 7 12 7 20 24;
+  animation:run 3.2s linear infinite
+}
+.flow path:nth-child(2){stroke-dasharray:14 7 34 7 10 28}
+.flow path:nth-child(3){stroke-dasharray:22 7 9 7 9 46}
+@keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+/* the one central log */
+.log{
+  background:var(--sheet);border-left:10px solid var(--ink);
+  padding:28px 34px 30px 28px;display:flex;flex-direction:column;min-width:0
+}
+.top{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.top b{font-weight:700}
+.find{
+  margin:12px 0 18px;height:80px;padding:0 20px;
+  border:4px solid var(--ink);background:#fff;
+  display:flex;align-items:center;gap:16px
+}
+.find svg{width:36px;height:36px;flex:none;fill:none;stroke:var(--ink);stroke-width:4}
+.find strong{font:700 44px/1 var(--mono);background:var(--flag);padding:4px 8px}
+.find i{width:3px;height:44px;margin-left:-8px;background:var(--ink);animation:blink 1.4s steps(1) infinite}
+.find span{margin-left:auto;font-size:19px;font-weight:600;text-align:right}
+@keyframes blink{50%{opacity:0}}
+
+.rows{list-style:none;flex:1;display:flex;flex-direction:column;gap:4px;font:17px/1.25 var(--mono)}
+.rows li{
+  flex:1 0 38px;display:grid;grid-template-columns:104px 84px minmax(0,1fr);
+  column-gap:16px;align-items:center;color:var(--quiet)
+}
+.rows b{
+  align-self:stretch;display:flex;align-items:center;padding-left:12px;
+  border-left:6px solid var(--c);color:var(--c);font-weight:500
+}
+.rows .hit{background:var(--flag);color:var(--ink)}
+.rows .hit b{background:var(--c);color:#fff;font-weight:700}
+.rows mark{background:none;color:inherit;font-weight:700}
+.rows .last{flex:2.3 0 88px;background:var(--c);color:#fff}
+.rows .last b{background:#fff;color:var(--c)}
+.last p{font-size:24px;font-weight:700}
+.last mark{background:var(--flag);color:var(--ink);padding:0 5px;margin-left:-5px}
+.last small{display:block;margin-top:5px;font:600 17px/1.25 var(--sans)}
+
+@media (max-width:1100px) and (min-width:861px){
+  .rows{font-size:15px}
+  .last p{font-size:19px}
+  .find span{font-size:16px}
+}
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 76px 1fr}
+  .svc{grid-template:auto/repeat(4,1fr)}
+  .svc li{height:88px;margin:0 4px;padding:10px 4px 0;align-items:center;text-align:center;gap:3px}
+  .svc b{font-size:16px}
+  .svc span{font-size:12px;line-height:1.25}
+  .svc .py{border:3px solid var(--c);border-top:0}
+  .svc .py b{text-decoration-thickness:2px}
+  .wires g{transform:matrix(0,1,1,0,0,0)}
+  .pipe path{stroke-width:7}
+  .pipe .void{stroke-width:3}
+  .flow path{stroke-width:2}
+  .log{border-left:0;border-top:7px solid var(--ink);padding:14px 12px}
+  .top{font-size:13px}
+  .find{height:56px;margin:8px 0 10px;padding:0 12px;gap:10px;border-width:3px}
+  .find svg{width:24px;height:24px}
+  .find strong{font-size:26px;padding:3px 6px}
+  .find i{height:28px;margin-left:-5px}
+  .find span{font-size:13px}
+  .rows{font-size:13px;gap:3px}
+  .rows li{flex-basis:32px;grid-template-columns:66px 58px minmax(0,1fr);column-gap:7px}
+  .rows b{font-size:12px;padding-left:6px;border-left-width:4px}
+  .rows time{font-size:12px}
+  .rows .last{flex-basis:78px}
+  .last p{font-size:15px}
+  .last small{font-size:13px;margin-top:3px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flow path,.find i{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <ul class="svc" aria-label="Four services">
+    <li class="bk"><b>booking</b><span>running</span></li>
+    <li class="cb"><b>cabin</b><span>running</span></li>
+    <li class="py"><b>payment</b><span>crashed 02:14:09</span></li>
+    <li class="ml"><b>mail</b><span>running</span></li>
+  </ul>
+
+  <div class="wires">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Log lines flow from every running service into one log. The pipe from payment is empty.">
+      <g class="pipe">
+        <path class="bk" d="M0 12.5C45 12.5 32 47 76 47H100"/>
+        <path class="cb" d="M0 37.5C45 37.5 32 49 76 49H100"/>
+        <path class="py" d="M0 62.5C45 62.5 32 51 76 51H100"/>
+        <path class="void" d="M0 62.5C45 62.5 32 51 76 51H100"/>
+        <path class="ml" d="M0 87.5C45 87.5 32 53 76 53H100"/>
+      </g>
+      <g class="flow">
+        <path d="M0 12.5C45 12.5 32 47 76 47H100"/>
+        <path d="M0 37.5C45 37.5 32 49 76 49H100"/>
+        <path d="M0 87.5C45 87.5 32 53 76 53H100"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="log" aria-label="Central log, searched for booking 7c41">
+    <div class="top"><b>Skerrow Night Ferry</b><span>every service, one log</span></div>
+    <div class="find">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="15" r="11"/><path d="M23 23L34 34"/></svg>
+      <strong>7c41</strong><i></i>
+      <span>7 lines, 4 services</span>
+    </div>
+    <ol class="rows">
+      <li class="cb"><b>cabin</b><time>02:14:05</time><p>fares refreshed</p></li>
+      <li class="bk hit"><b>booking</b><time>02:14:06</time><p><mark>7c41</mark> two berths requested</p></li>
+      <li class="ml"><b>mail</b><time>02:14:06</time><p>queue empty</p></li>
+      <li class="cb hit"><b>cabin</b><time>02:14:07</time><p><mark>7c41</mark> berth 218 held</p></li>
+      <li class="py hit"><b>payment</b><time>02:14:08</time><p><mark>7c41</mark> card charge started</p></li>
+      <li class="py hit last"><b>payment</b><time>02:14:09</time><p><mark>7c41</mark> killed, out of memory<small>service down, its lines kept</small></p></li>
+      <li class="bk"><b>booking</b><time>02:14:10</time><p>7b90 timetable viewed</p></li>
+      <li class="bk hit"><b>booking</b><time>02:14:11</time><p><mark>7c41</mark> no reply from payment</p></li>
+      <li class="cb hit"><b>cabin</b><time>02:14:12</time><p><mark>7c41</mark> berth 218 released</p></li>
+      <li class="ml hit"><b>mail</b><time>02:14:12</time><p><mark>7c41</mark> apology mail sent</p></li>
+      <li class="cb"><b>cabin</b><time>02:14:13</time><p>7b93 berth 104 held</p></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

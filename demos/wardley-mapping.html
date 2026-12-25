@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tide Street Bakery: behind the 7 am loaf</title>
+<style id="scene">
+:root{--ink:#1c2145;--red:#a81c0c;--g:46px;--f:84px;--d:24px;--o:19px;--t:19px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--ink);font:500 var(--t)/1.15 "Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",Calibri,sans-serif}
+main{position:relative;height:100vh;min-height:620px;padding:0 0 var(--f) var(--g);overflow:hidden}
+.land{position:absolute;inset:0 0 0 var(--g);background:linear-gradient(90deg,#fdf3cf 25%,#fae5a3 0 50%,#f5d070 0 75%,#edb83c 0)}
+.see{position:absolute;left:0;top:0;bottom:0;width:var(--g);display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0;color:#fdf3cf;font-size:17px}
+.see b{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;white-space:nowrap}
+.see i{flex:1;width:2px;background:linear-gradient(#fdf3cf,#fdf3cf44)}
+.map{position:relative;height:100%}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.map>svg path{fill:none;stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
+header{position:absolute;left:26px;top:20px;width:44%}
+h1{font-size:42px;font-weight:600;line-height:1;letter-spacing:-.01em}
+header p{font-size:20px;margin-top:8px}
+.n{position:absolute;left:var(--x);top:var(--y)}
+.n::before{content:"";position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.n span{position:absolute;white-space:nowrap}
+.n em{display:block;font-style:normal;font-weight:700}
+.n br{display:none}
+.r span{left:var(--o);transform:translateY(-50%)}
+.u span{transform:translateY(-78%)}
+.l span{right:var(--o);text-align:right;transform:translateY(-50%)}
+.l.u span{transform:translateY(-85%)}
+.d span{top:var(--o);text-align:center;transform:translateX(-50%)}
+.who::before{display:none}
+.who svg{position:absolute;width:34px;height:34px;left:-17px;top:-17px;fill:var(--ink)}
+.need::before{background:var(--ink)}
+.need span{font-weight:700;font-size:1.2em}
+.new::before{background:var(--ink);box-shadow:0 0 0 6px #1c214522}
+.now::before{background:var(--red);border-color:var(--red)}
+.next::before{background:#fff8;border:3px dashed var(--red)}
+.now,.next{color:var(--red);font-weight:700}
+.path{position:absolute;left:37%;width:27%;top:58%}
+.path::before{content:"";position:absolute;left:0;right:calc(var(--d)/2 + 12px);top:-2px;border-top:4px dashed var(--red)}
+.path::after{content:"";position:absolute;right:calc(var(--d)/2 + 2px);top:-9px;border:9px solid transparent;border-left:14px solid var(--red);border-right:0}
+.go{position:absolute;left:0;width:100%;height:0;animation:go 11s ease-in-out infinite}
+.go::before{content:"";position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;background:var(--red)}
+.bar{position:absolute;left:50%;top:58%}
+.bar::before{content:"";position:absolute;left:-5px;top:-25px;width:10px;height:50px;background:var(--ink)}
+.bar span{position:absolute;left:-5px;bottom:31px;white-space:nowrap}
+.bar b{display:block}
+.drift{position:absolute;left:26px;right:18px;bottom:10px;display:flex;align-items:center;gap:12px;font-size:17px}
+.drift::after{content:"";width:0;margin-left:-12px;border:7px solid transparent;border-left:12px solid var(--ink);border-right:0}
+.drift i{flex:1;height:2px;background:var(--ink)}
+footer{position:absolute;left:var(--g);right:0;bottom:0;height:var(--f);display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+footer div{padding:12px 6px 0 26px;font-size:18px}
+footer div+div{border-left:2px solid var(--ink)}
+footer b{display:block;font-size:30px;line-height:1;margin-bottom:4px;font-weight:600}
+@keyframes go{
+0%,8%{transform:translateX(0);opacity:1}
+30%{transform:translateX(41%)}
+36%{transform:translateX(37%)}
+42%{transform:translateX(41%)}
+54%{transform:translateX(41%)}
+76%,92%{transform:translateX(100%);opacity:1}
+96%{transform:translateX(100%);opacity:0}
+96.1%{transform:translateX(0);opacity:0}
+100%{transform:translateX(0);opacity:1}}
+@media(max-width:760px){
+:root{--g:26px;--f:60px;--d:17px;--o:15px;--t:15px}
+.see{font-size:14px;padding:12px 0;gap:10px}
+header{left:10px;top:14px;width:43%}
+h1{font-size:24px}
+header p{font-size:14px;margin-top:5px}
+.n br{display:inline}
+.need span{font-size:1em}
+.map>svg path{stroke-width:2}
+.who svg{width:26px;height:26px;left:-13px;top:-13px}
+.new span{top:19px}
+.new em{white-space:normal}
+.next span{left:auto;right:-84px;top:21px}
+.bar::before{width:8px;left:-4px;height:42px;top:-21px}
+.bar span{bottom:26px;left:-4px}
+.path::before{border-top-width:3px}
+.path::after{border-width:7px 0 7px 10px;top:-7px}
+.drift{left:10px;right:10px;font-size:14px}
+footer div{padding:9px 2px 0 7px;font-size:13px}
+footer b{font-size:16px;margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.go{animation:none;transform:translateX(41%)}}
+</style>
+</head>
+<body>
+<main>
+<div class="land"></div>
+<div class="see"><b>Customers see it</b><i></i><b>Hidden from them</b></div>
+<div class="map">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M52 5V17L30 31 11 64 86 88M52 17 56 38 37 58 88 74M52 17 70 31 90 44"/></svg>
+<header><h1>Tide Street Bakery</h1><p>Everything behind one warm loaf</p></header>
+
+<div class="n r who" style="--x:52%;--y:5%"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="5.5"/><path d="M1 24a11 10.5 0 0 1 22 0z"/></svg><span>Early risers</span></div>
+<div class="n r u need" style="--x:52%;--y:17%"><span>Warm loaf by 7 am</span></div>
+<div class="n l u" style="--x:30%;--y:31%"><span>House <br>sourdough</span></div>
+<div class="n r u" style="--x:70%;--y:31%"><span>Bread ovens</span></div>
+<div class="n r" style="--x:56%;--y:38%"><span>Bike <br>delivery</span></div>
+<div class="n d" style="--x:90%;--y:44%"><span>Power</span></div>
+<div class="n d new" style="--x:11%;--y:64%"><span>Dough <br>forecast<em>Keep <br>building</em></span></div>
+<div class="n d" style="--x:88%;--y:74%"><span>Street maps</span></div>
+<div class="n d" style="--x:86%;--y:88%"><span>Weather data</span></div>
+
+<div class="path"></div>
+<div class="n l now" style="--x:37%;--y:58%"><span>Route <br>planner</span></div>
+<div class="n r next" style="--x:64%;--y:58%"><span>Buy, don’t build</span></div>
+<div class="path" style="background:none;border:0;clip-path:none" id="mover"><div class="go"></div></div>
+<div class="bar"><span><b>Inertia</b>“but we wrote it ourselves”</span></div>
+
+<div class="drift">Everything drifts this way<i></i></div>
+</div>
+<footer>
+<div><b>Genesis</b>brand new</div>
+<div><b>Custom</b>hand-built</div>
+<div><b>Product</b>off the shelf</div>
+<div><b>Commodity</b>on tap</div>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evening at Larkfold</title>
+<style id="core">
+.zero-interface{
+  --zi-width:min(100vw - 2rem,60rem); /* size of the room; height follows */
+  --zi-light:#ffbf78;      /* colour of the lamp and the gesture */
+  --zi-wall:#26303c;       /* surface everything dissolves into */
+  --zi-text:#fdf1df;       /* suggestion text */
+  --zi-pace:9s;            /* one appear-and-recede cycle */
+  --zi-dimmed:.34;         /* light level once accepted */
+  --zi-lamp-x:65.6%; --zi-lamp-y:33.5%;  /* light source */
+  --zi-ask-x:71.5%;  --zi-ask-y:26%;     /* suggestion */
+  display:block;position:relative;box-sizing:border-box;width:var(--zi-width);max-width:100%;flex:none;
+  aspect-ratio:8/5;container-type:inline-size;overflow:hidden;
+  background:var(--zi-wall);color:var(--zi-text);cursor:pointer;user-select:none;-webkit-user-select:none;
+  font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+}
+.zero-interface__yes{position:absolute;opacity:0;pointer-events:none}
+.zero-interface__light{
+  position:absolute;left:var(--zi-lamp-x);top:var(--zi-lamp-y);width:110cqi;aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(closest-side,#fff4df 3%,color-mix(in srgb,var(--zi-light) 58%,transparent) 6%,color-mix(in srgb,var(--zi-light) 30%,transparent) 20%,color-mix(in srgb,var(--zi-light) 11%,transparent) 50%,transparent);
+  transition:opacity 1.8s;animation:zi-breathe var(--zi-pace) ease-in-out infinite;
+}
+.zero-interface__trace{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  fill:none;stroke:var(--zi-light);stroke-linecap:round;
+  filter:drop-shadow(0 0 12px var(--zi-light));transition:opacity 1s;
+}
+.zero-interface__trace :nth-child(1){stroke-width:26;opacity:.13}
+.zero-interface__trace :nth-child(2){fill:var(--zi-light);stroke-width:2;opacity:.75}
+.zero-interface__trace :nth-child(3){stroke:#fff6e6;stroke-width:7;stroke-dasharray:24 200;stroke-dashoffset:-60;animation:zi-sweep var(--zi-pace) ease-in-out infinite}
+.zero-interface__trace :nth-child(4){fill:#fff6e6;stroke-width:10;stroke-opacity:.35}
+.zero-interface__ask{
+  position:absolute;left:var(--zi-ask-x);top:var(--zi-ask-y);isolation:isolate;
+  padding:.55em .9em .65em;font-size:max(16px,2.8cqi);line-height:1.2;white-space:nowrap;
+  text-shadow:0 0 .6em rgb(20 26 34/.55);transition:opacity .4s,visibility .4s;
+  animation:zi-ask var(--zi-pace) ease-in-out infinite;
+}
+.zero-interface__ask small{display:block;margin-bottom:.25em;font-size:max(13px,.47em);opacity:.88}
+.zero-interface__ask::before{ /* the edge nearest the light is firm, the far one is already gone */
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:1.5em;
+  border:1.5px solid rgb(255 240 215/.75);background:rgb(255 236 208/.2);transition:background .6s;
+  mask:linear-gradient(90deg,#000 20%,transparent 75%) 40% 0/160% 100%;
+  animation:zi-dissolve var(--zi-pace) ease-in-out infinite;
+}
+.zero-interface:hover .zero-interface__ask::before{background:rgb(255 236 208/.36)}
+.zero-interface__yes:focus-visible~.zero-interface__ask::before{mask:none;outline:2px solid var(--zi-light);outline-offset:4px}
+.zero-interface__ask--done,.zero-interface__yes:checked~.zero-interface__ask{visibility:hidden;opacity:0;animation:none}
+.zero-interface__yes:checked~.zero-interface__ask--done{visibility:visible;opacity:1;animation:zi-recede 6s .4s both}
+.zero-interface__yes:checked:focus-visible~.zero-interface__ask--done{animation:none}
+.zero-interface__yes:checked~.zero-interface__light{opacity:var(--zi-dimmed)}
+.zero-interface__yes:checked~.zero-interface__trace{opacity:0}
+@container (max-width:600px){.zero-interface__ask{left:auto;top:auto;right:3%;bottom:10%}}
+@keyframes zi-breathe{50%{scale:1.07}}
+@keyframes zi-sweep{0%{stroke-dashoffset:28}50%,100%{stroke-dashoffset:-104}}
+@keyframes zi-ask{0%,100%{opacity:.62}35%,75%{opacity:1}}
+@keyframes zi-dissolve{0%,100%{mask-position:90% 0}35%,70%{mask-position:15% 0}}
+@keyframes zi-recede{0%,100%{opacity:0}12%,60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .zero-interface *,.zero-interface ::before{animation:none!important;transition:none!important}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#232c37}
+.room{position:relative;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+.stage{
+  --u:min(max(100vw/1280,100vh/800),100vw/580);
+  position:absolute;left:50%;top:50%;width:calc(1280*var(--u));aspect-ratio:8/5;translate:-50% -50%;
+}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stage .zero-interface{position:absolute;inset:0;width:100%;max-width:none;background:none;overflow:visible}
+.lit{transition:opacity 1.8s}
+.stage:has(:checked) .lit{opacity:.34}
+@media (max-aspect-ratio:3/2){.stage .zero-interface{--zi-ask-x:36%;--zi-ask-y:4%}}
+@media (prefers-reduced-motion:reduce){.lit{transition:none}}
+</style>
+</head>
+<body>
+<main class="room"><div class="stage">
+<svg viewBox="0 0 1280 800" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="640"><stop stop-color="#202934"/><stop offset="1" stop-color="#34404e"/></linearGradient>
+    <linearGradient id="floor" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="960"><stop stop-color="#1d242e"/><stop offset="1" stop-color="#11161d"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3d5268"/><stop offset=".55" stop-color="#857f86"/><stop offset=".85" stop-color="#dc9c62"/></linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" x2="17" spreadMethod="reflect"><stop stop-color="#27313d"/><stop offset="1" stop-color="#46535f"/></linearGradient>
+    <linearGradient id="up" x2="0" y1="1" y2="0"><stop stop-color="#ffc583" stop-opacity=".5"/><stop offset="1" stop-color="#ffc583" stop-opacity="0"/></linearGradient>
+    <linearGradient id="down" x2="0" y2="1"><stop stop-color="#ffc583" stop-opacity=".42"/><stop offset="1" stop-color="#ffc583" stop-opacity=".04"/></linearGradient>
+    <radialGradient id="pool"><stop stop-color="#f0a860" stop-opacity=".55"/><stop offset="1" stop-color="#f0a860" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0-1400H1280V640H0z"/>
+  <path fill="url(#floor)" d="M0 640H1280V2200H0z"/>
+  <path fill="#3b4856" d="M0 624H1280v14H0z"/>
+  <!-- window -->
+  <path fill="url(#sky)" d="M92 120h220v340H92z"/>
+  <circle cx="158" cy="190" r="9" fill="#f6e6cd"/>
+  <path fill="#46505c" d="M92 412q60-34 116-10t104-20v78H92z"/>
+  <path fill="#2b343f" d="M92 438q90-26 220 2v20H92z"/>
+  <path fill="none" stroke="#1d252f" stroke-width="9" d="M92 120h220v340H92zM202 120v340M92 262h220"/>
+  <path fill="#46535f" d="M78 462h248v12H78z"/>
+  <path fill="url(#fold)" d="M44 92h62q-8 300 4 536H40zM298 92h54q-4 300 4 536h-66q14-240 8-536z"/>
+  <path stroke="#151b23" stroke-width="7" stroke-linecap="round" d="M26 90h344"/>
+  <!-- lamplight on wall and floor -->
+  <g class="lit">
+    <path filter="url(#soft)" fill="url(#up)" d="M802 230L716-60H964L878 230z"/>
+    <path filter="url(#soft)" fill="url(#down)" d="M786 306h108l118 330H668z"/>
+    <ellipse cx="830" cy="702" rx="400" ry="62" fill="url(#pool)"/>
+  </g>
+  <!-- low shelf -->
+  <path stroke="#141a22" stroke-width="7" d="M1010 660v36M1202 660v36"/>
+  <rect x="985" y="574" width="244" height="92" rx="5" fill="#1b232d"/>
+  <path stroke="#2d3844" stroke-width="2" d="M1107 582v76"/>
+  <path fill="#4a4a50" d="M1002 526h13v48h-13zM1032 520h16v54h-16z"/><path fill="#7a5a43" d="M1016 516h15v58h-15z"/><path fill="#36424f" d="M1050 530l12-4 14 46-12 3z"/>
+  <path fill="none" stroke="#151b23" stroke-width="3" stroke-linecap="round" d="M1172 530q-4-60-34-98M1172 530q2-64 30-112M1160 470q-20-10-34-8M1184 470q18-8 30-8"/>
+  <path fill="#545c66" d="M1163 526h18q0 12 9 20 6 14-6 28h-24q-12-14-6-28 9-8 9-20z"/>
+</svg>
+
+<!-- use:start -->
+<label class="zero-interface">
+  <input class="zero-interface__yes" type="checkbox" aria-label="Dim for reading">
+  <span class="zero-interface__light"></span>
+  <svg class="zero-interface__trace" viewBox="0 0 1280 800" aria-hidden="true">
+    <path d="M650 316C664 200 762 158 822 224"/>
+    <path d="M650 316C664 200 762 158 822 224 760 178 686 212 650 316z"/>
+    <path pathLength="100" d="M650 316C664 200 762 158 822 224"/>
+    <circle cx="650" cy="316" r="5"/>
+  </svg>
+  <span class="zero-interface__ask"><small>You’ve opened your book</small>Dim for reading?</span>
+  <span class="zero-interface__ask zero-interface__ask--done"><small>Lamp at a third</small>Good reading.</span>
+</label>
+<!-- use:end -->
+
+<svg viewBox="0 0 1280 800" role="img" aria-label="Someone in an armchair, book open, lifts a hand toward a floor lamp">
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ffd79c"/><stop offset=".55" stop-color="#ffe9c4"/><stop offset="1" stop-color="#f7b56c"/></linearGradient>
+    <path id="back" fill="currentColor" d="M396 654L350 424Q342 384 378 380 408 378 416 410L446 560V654z"/>
+    <g id="seat" fill="currentColor">
+      <path d="M422 648h16l-10 50h-8zM550 648h16l4 50h-8z"/>
+      <path d="M406 566Q406 540 432 540H552Q578 540 578 566V642Q578 656 564 656H420Q406 656 406 642z"/>
+    </g>
+    <g id="body" fill="currentColor">
+      <g transform="rotate(-7 446 404)">
+        <circle cx="419" cy="347" r="13"/>
+        <path d="M429 402C416 388 416 352 434 341 450 331 473 335 478 352L479 362 488 376Q488 381 481 381L482 387 479 391 480 397Q478 405 466 404L459 404 462 428H428z"/>
+      </g>
+      <path d="M412 440Q416 412 442 411 470 413 482 450 500 500 502 580H432Q406 500 412 440z"/>
+      <path d="M590 670h32q36 8 42 24h-76zM558 674h32q34 8 40 22h-74z"/>
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="36" d="M462 574L614 568 606 668M462 580L596 578 574 672"/>
+        <path stroke-width="25" d="M440 446L520 460 580 392M440 456L474 522 520 526"/>
+        <path stroke-width="15" d="M580 392L601 360"/>
+        <path stroke-width="6.5" d="M600 356L605 325M604 356L613 326M607 359L620 331M609 364L626 339M597 364L587 345"/>
+      </g>
+    </g>
+  </defs>
+  <!-- lamp -->
+  <path stroke="#12171e" stroke-width="7" d="M840 306V690"/>
+  <ellipse cx="840" cy="692" rx="46" ry="7" fill="#12171e"/>
+  <path fill="#5a4636" stroke="#5a4636" stroke-width="6" stroke-linejoin="round" d="M802 226H878L900 308H780z"/>
+  <g class="lit">
+    <path stroke="#ffc583" stroke-width="1.5" d="M843 314V684"/>
+    <path fill="url(#shade)" stroke="url(#shade)" stroke-width="6" stroke-linejoin="round" d="M802 226H878L900 308H780z"/>
+  </g>
+  <!-- chair and sitter: each shape has a lamp-coloured copy, nudged toward the light -->
+  <ellipse cx="535" cy="698" rx="170" ry="11" fill="#0b0f14" opacity=".55"/>
+  <g transform="translate(30)">
+    <use class="lit" href="#back" x="3" y="-2" color="#c98d57"/><use href="#back" color="#36424f"/>
+    <use class="lit" href="#body" x="3" y="-2" color="#ffc583"/><use href="#body" color="#10151c"/>
+    <path fill="#f0cfa0" d="M548 538L512 508Q533 498 549 516 566 493 596 498z"/>
+    <path fill="none" stroke="#7a4f33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M511 510L548 540 597 500"/>
+    <use class="lit" href="#seat" x="2.5" y="-2.5" color="#e0a066"/><use href="#seat" color="#2c3744"/>
+  </g>
+</svg>
+</div></main>
+</body>
+</html>

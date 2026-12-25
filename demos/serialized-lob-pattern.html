@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines saves her garden plan</title>
+<style id="scene">
+:root{--ink:#2b1a33;--plan:#5b2d6e;--bed:#7a5138;--tom:#c2351f;--bas:#2a7340;--squ:#f2b233}
+*{box-sizing:border-box}
+html,body{margin:0;background:#d3e2e6}
+body{color:var(--ink);font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{display:block;width:100%;height:100vh}
+.wide{min-height:620px}
+.tall{display:none;min-height:760px}
+text{fill:var(--ink)}
+.stem{fill:none;stroke:var(--ink);stroke-width:3}
+.thread path{fill:none;stroke:var(--c);stroke-width:7}
+.tall .thread path{stroke-width:5}
+.chunk rect{fill:var(--c);stroke:#fff;stroke-width:3;animation:ride 11s ease-in-out infinite}
+.tall .chunk rect{stroke-width:2}
+.chunk :nth-child(2){animation-delay:.14s}
+.chunk :nth-child(3){animation-delay:.28s}
+.chunk :nth-child(4){animation-delay:.42s}
+.chunk :nth-child(5){animation-delay:.56s}
+.chunk :nth-child(6){animation-delay:.7s}
+.p{--c:var(--plan)}.b{--c:var(--bed)}.t{--c:var(--tom)}.l{--c:var(--bas)}.s{--c:var(--squ)}
+.bar rect{fill:var(--c)}
+.bar text,.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:15.8px}
+.bar text{fill:#fff}
+.bar text.s{fill:var(--ink)}
+.tall .bar text{font-size:13.1px}
+.name{font-size:22px;font-weight:600}
+.tall .name{font-size:14px}
+.num{font-size:96px;font-weight:700}
+.unit{font-size:28px}
+.tall .num{font-size:58px}
+.tall .unit{font-size:21px}
+.head{font-size:18px}
+.cell{font-size:23px;font-weight:600}
+.way{font-size:20px}
+.tall .way{font-size:16px}
+.way path{fill:none;stroke:var(--ink);stroke-width:3.5}
+.tall .head{font-size:14px}
+.tall .cell{font-size:16px}
+.row{color:var(--ink);animation:commit 11s linear infinite}
+.row .edge{fill:none;stroke:currentColor;stroke-width:5}
+.row .tab{fill:currentColor}
+.row text{fill:#fff;font-size:18px;text-anchor:middle}
+.tall .row text{font-size:14px}
+.line{stroke:#a9c1c8;stroke-width:1.5}
+.save{animation:save 11s linear infinite}
+.load{animation:load 11s linear infinite}
+@keyframes ride{0%,4%{transform:translate(0,0)}40%,54%{transform:translate(var(--x,0px),var(--y,0px))}92%,100%{transform:translate(0,0)}}
+@keyframes commit{0%,42%{color:#2b1a33}46%,51%{color:#c2351f}56%,100%{color:#2b1a33}}
+@keyframes save{0%,44%{opacity:1}50%,94%{opacity:.6}100%{opacity:1}}
+@keyframes load{0%,46%{opacity:.6}54%,92%{opacity:1}98%,100%{opacity:.6}}
+@media (max-width:1000px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){
+.chunk rect,.row,.save,.load{animation:none}
+.chunk rect{transform:translate(calc(var(--x,0px)*.55),calc(var(--y,0px)*.55))}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="plan"><rect x="-44" y="-47" width="88" height="94" rx="3" fill="#5b2d6e"/><path d="M-31-33h26v66h-26zM7-33h26v66H7z" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M-18-20v42M20-20v42" stroke="#e3c8ef" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 20"/></g>
+<g id="bed"><rect x="-65" y="-38" width="130" height="76" rx="5" fill="#7a5138"/><path d="M-50-20H52M-50 0H52M-50 20H52" stroke="#5f3d29" stroke-width="12" stroke-linecap="round"/><path d="M-50-20H52M-50 0H52M-50 20H52" stroke="#b5d98c" stroke-width="8" stroke-linecap="round" stroke-dasharray=".1 20"/></g>
+<g id="tomato"><ellipse cy="5" rx="47" ry="42" fill="#c2351f"/><path d="M-34 4q2-17 16-23" fill="none" stroke="#f08a70" stroke-width="6" stroke-linecap="round"/><path d="M0-22l-28-10 15-8-5-13 16 7 4-12 5 12 15-7-5 13 15 8z" fill="#2a7340"/></g>
+<path id="leaf" d="M0 44C-36 22-34-20 0-48C34-20 36 22 0 44z"/>
+<g id="basil"><use href="#leaf" transform="rotate(-52 0 44) scale(.8) translate(0 11)" fill="#4c9a55"/><use href="#leaf" transform="rotate(52 0 44) scale(.8) translate(0 11)" fill="#4c9a55"/><use href="#leaf" fill="#2a7340"/><path d="M0 44V-30M0 18l-14-14M0 18l14-14M0-4l-11-11M0-4l11-11" fill="none" stroke="#b9dfa6" stroke-width="3"/></g>
+<g id="squash"><path d="M-4-28q0-16 12-22l7 7q-8 5-8 15z" fill="#2a7340"/><ellipse cx="-27" cy="7" rx="23" ry="34" fill="#dc9420"/><ellipse cx="27" cy="7" rx="23" ry="34" fill="#dc9420"/><ellipse cy="7" rx="24" ry="38" fill="#f2b233"/></g>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Six linked objects of a garden plan drop into one text value in a single cell of a database row">
+<text class="num" x="36" y="122">6</text><text class="unit" x="40" y="156">objects</text>
+<g class="way save"><path d="M52 200V320M43 309l9 11 9-11"/><text x="67" y="267">save</text></g>
+<g class="way load"><path d="M134 320V200M125 211l9-11 9 11"/><text x="149" y="267">load</text></g>
+<text class="num" x="36" y="444">1</text><text class="unit" x="40" y="478">value</text>
+
+<rect x="40" y="505" width="1200" height="236" fill="#f7fbfb"/>
+<rect x="40" y="505" width="1200" height="40" fill="#b4ccd3"/>
+<path class="line" d="M40 691H1240M100 505V741M208 505V741"/>
+<g class="head"><text x="56" y="531">id</text><text x="114" y="531">gardener</text><text x="276" y="531"><tspan font-weight="700">plan</tspan> CLOB</text></g>
+<g class="cell"><text x="60" y="601">7</text><text x="114" y="601">Ines</text></g>
+<g class="way"><text x="61" y="673">8</text><text x="114" y="673">Odd</text><text x="61" y="723">9</text><text x="114" y="723">Marit</text></g>
+<text class="mono" x="222" y="672" textLength="456">{"beds":[{"bed":"A","crops":[{"crop":"leek"}]}]}</text>
+<text class="mono" x="222" y="722" textLength="104">{"beds":[]}</text>
+
+<path class="stem" d="M260 100H377q20 0 20 20V245M260 100H919q20 0 20 20V245M397 245H558q20 0 20 20V395M397 245H734q20 0 20 20V395M939 245H1114q20 0 20 20V395"/>
+<g class="thread"><path class="p" d="M260 100V570"/><path class="b" d="M397 245V570"/><path class="t" d="M578 395V570"/><path class="l" d="M754 395V570"/><path class="b" d="M939 245V570"/><path class="s" d="M1134 395V570"/></g>
+<g class="chunk"><rect class="p" x="250" y="90" width="20" height="20" style="--y:485px"/><rect class="b" x="387" y="235" width="20" height="20" style="--y:340px"/><rect class="t" x="568" y="385" width="20" height="20" style="--y:190px"/><rect class="l" x="744" y="385" width="20" height="20" style="--y:190px"/><rect class="b" x="929" y="235" width="20" height="20" style="--y:340px"/><rect class="s" x="1124" y="385" width="20" height="20" style="--y:190px"/></g>
+<use href="#plan" transform="translate(260 100)"/><use href="#bed" transform="translate(397 245)"/><use href="#tomato" transform="translate(578 395)"/><use href="#basil" transform="translate(754 395)"/><use href="#bed" transform="translate(939 245)"/><use href="#squash" transform="translate(1134 395)"/>
+<g class="name"><text x="276" y="178">Plan</text><text x="413" y="312">Bed A</text><text x="594" y="474">tomato</text><text x="770" y="474">basil</text><text x="955" y="312">Bed B</text><text x="1150" y="474">squash</text></g>
+
+<g class="bar">
+<rect class="p" x="215" y="562" width="88" height="62"/><rect class="b" x="302.5" y="562" width="190.5" height="62"/><rect class="t" x="492.5" y="562" width="171.5" height="62"/><rect class="l" x="663.5" y="562" width="181" height="62"/><rect class="b" x="844" y="562" width="190.5" height="62"/><rect class="s" x="1034" y="562" width="200" height="62"/>
+<text x="218" y="598" textLength="83">{"beds":[</text><text x="304" y="598" textLength="187">{"bed":"A","crops":[</text><text x="494" y="598" textLength="168">{"crop":"tomato"},</text><text x="665" y="598" textLength="178">{"crop":"basil"}]},</text><text x="846" y="598" textLength="187">{"bed":"B","crops":[</text><text class="s" x="1036" y="598" textLength="195">{"crop":"squash"}]}]}</text></g>
+<g class="row"><rect class="edge" x="40" y="545" width="1200" height="96"/><rect class="tab" x="1012" y="640" width="230.5" height="34"/><text x="1127" y="663">one commit, whole row</text></g>
+<text class="name" x="222" y="776">Just the basil? Load all of it.</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Six linked objects of a garden plan flow into one text value in a single column of a database row">
+<text class="num" x="14" y="80">6</text><text class="unit" x="50" y="80">objects</text>
+<text class="num" x="196" y="80">1</text><text class="unit" x="232" y="80">value</text>
+<g class="way save"><path d="M16 144H62M53 136l9 8-9 8"/><text x="74" y="149">save</text></g>
+<g class="way load"><path d="M62 180H16M25 172l-9 8 9 8"/><text x="74" y="185">load</text></g>
+
+<rect x="196" y="118" width="182" height="552" fill="#f7fbfb"/><rect x="196" y="194" width="182" height="38" fill="#b4ccd3"/>
+<path class="line" d="M196 156H378"/>
+<g class="head"><text x="208" y="142">id</text><text x="208" y="180">gardener</text><text x="208" y="218"><tspan font-weight="700">plan</tspan> CLOB</text></g>
+<g class="cell"><text x="290" y="143">7</text><text x="290" y="181">Ines</text></g>
+
+<path class="stem" d="M36 268V330q0 10 10 10H80M36 268V546q0 10 10 10H80M80 340V402q0 10 10 10H118M80 340V474q0 10 10 10H118M80 556V618q0 10 10 10H118"/>
+<g class="thread"><path class="p" d="M36 268H204"/><path class="b" d="M80 340H204"/><path class="t" d="M118 412H204"/><path class="l" d="M118 484H204"/><path class="b" d="M80 556H204"/><path class="s" d="M118 628H204"/></g>
+<g class="chunk"><rect class="p" x="30" y="262" width="12" height="12" style="--x:178px"/><rect class="b" x="74" y="334" width="12" height="12" style="--x:134px"/><rect class="t" x="112" y="406" width="12" height="12" style="--x:96px"/><rect class="l" x="112" y="478" width="12" height="12" style="--x:96px"/><rect class="b" x="74" y="550" width="12" height="12" style="--x:134px"/><rect class="s" x="112" y="622" width="12" height="12" style="--x:96px"/></g>
+<use href="#plan" transform="translate(36 268) scale(.48)"/><use href="#bed" transform="translate(80 340) scale(.42)"/><use href="#tomato" transform="translate(118 412) scale(.42)"/><use href="#basil" transform="translate(118 484) scale(.42)"/><use href="#bed" transform="translate(80 556) scale(.42)"/><use href="#squash" transform="translate(118 628) scale(.42)"/>
+<g class="name"><text x="64" y="257">Plan</text><text x="114" y="329">Bed A</text><text x="143" y="401">tomato</text><text x="146" y="473">basil</text><text x="114" y="545">Bed B</text><text x="143" y="617">squash</text></g>
+
+<g class="bar"><rect class="p" x="200" y="232" width="174" height="72.5"/><rect class="b" x="200" y="304" width="174" height="72.5"/><rect class="t" x="200" y="376" width="174" height="72.5"/><rect class="l" x="200" y="448" width="174" height="72.5"/><rect class="b" x="200" y="520" width="174" height="72.5"/><rect class="s" x="200" y="592" width="174" height="74"/>
+<text x="205" y="273" textLength="71">{"beds":[</text><text x="205" y="345" textLength="157">{"bed":"A","crops":[</text><text x="205" y="417" textLength="141">{"crop":"tomato"},</text><text x="205" y="489" textLength="149">{"crop":"basil"}]},</text><text x="205" y="561" textLength="157">{"bed":"B","crops":[</text><text class="s" x="205" y="633" textLength="165">{"crop":"squash"}]}]}</text></g>
+<g class="row"><rect class="edge" x="196" y="118" width="182" height="552" style="stroke-width:4"/><rect class="tab" x="194" y="669" width="186" height="32"/><text x="287" y="690">one commit, whole row</text></g>
+<text class="unit" x="16" y="752">Just the basil? Load all of it.</text>
+</svg>
+</body>
+</html>

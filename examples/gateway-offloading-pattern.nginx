@@ -1,0 +1,27 @@
+limit_req_zone $binary_remote_addr zone=passengers:10m rate=60r/m;
+
+server {
+    listen 443 ssl;
+    server_name api.skerry-ferries.example;
+
+    # TLS ends here: renewing the certificate touches only these two files
+    ssl_certificate     /etc/nginx/tls/skerry.crt;
+    ssl_certificate_key /etc/nginx/tls/skerry.key;
+
+    # Sign-in, rate limit and log apply to every route below
+    auth_request /_signin;
+    limit_req    zone=passengers burst=10 nodelay;
+    access_log   /var/log/nginx/gateway.log combined;
+
+    # Services get plain HTTP that has already been checked
+    location /sailings { proxy_pass http://sailings:8080; }
+    location /tickets  { proxy_pass http://tickets:8080; }
+    location /cargo    { proxy_pass http://cargo:8080; }
+
+    location = /_signin {
+        internal;
+        proxy_pass http://signin:8080/verify;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+    }
+}

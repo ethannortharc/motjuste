@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Humble Hive Beekeepers' Co-op</title>
+<style id="core">
+.logo {
+  --logo-size: 160px;        /* height of the symbol; everything scales from it */
+  --logo-ink: #2b1a10;       /* outlines, body and lettering */
+  --logo-cut: #ffc01e;       /* stripes, eyes and smile */
+  --logo-wing: #fff6df;      /* wing fill */
+  --logo-gap: .1;            /* space between symbol and name, x size */
+  --logo-word: .95;          /* height of the name, x size */
+  --logo-direction: row;     /* row = side by side, column = stacked */
+  display: inline-flex;
+  flex-direction: var(--logo-direction);
+  align-items: center;
+  gap: calc(var(--logo-size) * var(--logo-gap));
+  vertical-align: middle;
+}
+.logo--reverse {             /* for dark backgrounds */
+  --logo-ink: #ffc01e;
+  --logo-cut: #2b1a10;
+}
+.logo__symbol,
+.logo__word { display: block; flex: none; }
+.logo__symbol { width: var(--logo-size); height: var(--logo-size); }
+.logo__word {
+  height: calc(var(--logo-size) * var(--logo-word));
+  width: calc(var(--logo-size) * var(--logo-word) * 315 / 161);
+}
+
+/* paint roles used inside the artwork */
+.logo__solid { fill: var(--logo-ink); stroke: var(--logo-ink); stroke-linejoin: round; }
+.logo__line  { fill: none; stroke: var(--logo-ink); stroke-linecap: round; stroke-linejoin: round; }
+.logo__wing  { fill: var(--logo-wing); stroke: var(--logo-ink); }
+.logo__cut   { fill: var(--logo-cut); }
+.logo__slit  { fill: none; stroke: var(--logo-cut); stroke-linecap: round; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #ffc01e;
+  overflow-x: hidden;
+}
+.hero { display: grid; place-items: center; line-height: 0; padding: 24px 0; }
+.hero .logo { --logo-size: min(25.5vw, 40vh); }
+
+.goods {
+  --k: min(.085vw, .14vh);
+  --logo-ink: #2b1a10;
+  --logo-cut: #ffc01e;
+  --logo-wing: #fff6df;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1.15fr 2.1fr 1.2fr 1fr;
+  padding: 0 1.5vw;
+  background: linear-gradient(to top, #f0a000 9vh, transparent 9vh);
+}
+.goods li { display: grid; place-items: end center; padding-bottom: 5vh; }
+.goods li > svg { display: block; width: calc(var(--w) * var(--k)); height: auto; }
+.cap { --logo-ink: #ffc01e; --logo-cut: #2b1a10; }
+
+.ink { fill: #2b1a10; }
+.cream { fill: #fff6df; }
+.honey { fill: #ffc01e; }
+.amber { fill: #e58600; }
+.brick { fill: #cf4a1f; }
+.mist { fill: #bfdcd6; }
+
+@media (max-width: 700px) {
+  .hero { padding: 20px 0 12px; }
+  .hero .logo {
+    --logo-direction: column;
+    --logo-size: min(50vw, 25vh);
+    --logo-word: .78;
+    --logo-gap: .06;
+  }
+  .goods {
+    --k: .134vw;
+    grid-template-columns: 1fr 2fr;
+    grid-auto-rows: 1fr;
+    padding: 0 8px;
+    background: linear-gradient(to top, #f0a000 34px, transparent 34px) 0 0 / 100% 50%;
+  }
+  .goods li { padding: 6px 0 18px; }
+  .goods li:nth-child(n+3) { --k: .158vw; }
+  .goods li:last-child { order: 1; }
+  .goods li:nth-child(3) { order: 2; }
+}
+</style>
+</head>
+<body>
+<h1 class="hero">
+<!-- use:start -->
+<span class="logo" role="img" aria-label="Humble Hive">
+  <svg class="logo__symbol" viewBox="4 -4 114 114" aria-hidden="true">
+    <g id="logo-symbol">
+      <g class="logo__wing" stroke-width="6">
+        <ellipse cx="66" cy="19" rx="10" ry="17" transform="rotate(12 66 19)"/>
+        <ellipse cx="45" cy="21" rx="11.5" ry="19" transform="rotate(-38 45 21)"/>
+      </g>
+      <path class="logo__line" stroke-width="5" d="M83 38Q86 24 97 22M91 48Q97 36 108 36"/>
+      <path class="logo__line" stroke-width="10" d="M98 22h0M109 36h0"/>
+      <path class="logo__solid" stroke-width="4" d="M28 60 10 70l18 10z"/>
+      <path class="logo__solid" stroke-width="10" d="M100 70 81 102.9H43L24 70l19-32.9h38z"/>
+      <path class="logo__slit" stroke-width="8" d="M41 52Q36 70 41 88M58 43.5Q51 70 58 96.5"/>
+      <path class="logo__slit" stroke-width="5" d="M74 75Q82 85 90 75"/>
+      <g class="logo__cut"><ellipse cx="74" cy="62" rx="4" ry="5"/><ellipse cx="89" cy="62" rx="4" ry="5"/></g>
+    </g>
+  </svg>
+  <svg class="logo__word" viewBox="0 0 315 161" aria-hidden="true">
+    <g id="logo-word">
+      <path class="logo__line" stroke-width="14" d="M7 7v60M43 7v60M7 37h36
+        M66 31v21a15 15 0 0 0 30 0V31
+        M119 67V44a13 13 0 0 1 26 0v23m0-23a13 13 0 0 1 26 0v23
+        M194 7v42a18 18 0 1 0 36 0a18 18 0 1 0-36 0
+        M251 7v60
+        M272 49h36a18 18 0 1 0-6 13.4
+        M7 94v60M43 94v60M7 124h36
+        M66 118v36
+        M86 118l16 36 16-36
+        M131 136h36a18 18 0 1 0-6 13.4"/>
+      <path class="logo__solid" stroke-width="0" d="M75.5 95.5l-4.7 8.2h-9.6l-4.7-8.2 4.7-8.2h9.6z"/>
+    </g>
+  </svg>
+</span>
+<!-- use:end -->
+</h1>
+
+<ul class="goods">
+  <li style="--w:200">
+    <svg viewBox="0 0 200 250" role="img" aria-label="Honey jar with the mark on its label">
+      <rect class="amber" x="12" y="30" width="176" height="220" rx="38"/>
+      <rect class="ink" x="32" width="136" height="38" rx="9"/>
+      <path d="M34 72q2-16 18-19" fill="none" stroke="#fff6df" stroke-width="7" stroke-linecap="round"/>
+      <rect class="cream" x="12" y="84" width="176" height="134"/>
+      <svg x="68" y="90" width="64" height="64" viewBox="4 -4 114 114"><use href="#logo-symbol"/></svg>
+      <svg x="48" y="158" width="104" height="53" viewBox="0 0 315 161"><use href="#logo-word"/></svg>
+    </svg>
+  </li>
+  <li style="--w:460">
+    <svg viewBox="0 0 460 236" role="img" aria-label="Delivery van with the mark on its side">
+      <path class="cream" d="M20 6h302v192H6V20A14 14 0 0 1 20 6zM326 50h62c10 0 17 4 22 13l28 53c11 4 18 13 18 26v56H326z"/>
+      <path class="mist" d="M342 66h41c5 0 8 2 10 6l22 42h-73z"/>
+      <path class="brick" d="M6 166h316v32H6zM326 166h130v32H326z"/>
+      <rect class="honey" x="444" y="140" width="12" height="18" rx="4"/>
+      <rect class="ink" x="342" y="130" width="22" height="6" rx="3"/>
+      <rect class="ink" x="2" y="194" width="456" height="11" rx="5"/>
+      <g class="ink"><circle cx="86" cy="203" r="33"/><circle cx="384" cy="203" r="33"/></g>
+      <g class="cream"><circle cx="86" cy="203" r="14"/><circle cx="384" cy="203" r="14"/></g>
+      <svg x="24" y="38" width="96" height="96" viewBox="4 -4 114 114"><use href="#logo-symbol"/></svg>
+      <svg x="129.6" y="40.4" width="178.4" height="91.2" viewBox="0 0 315 161"><use href="#logo-word"/></svg>
+    </svg>
+  </li>
+  <li style="--w:220">
+    <svg viewBox="0 0 220 226" role="img" aria-label="Cap with the symbol on its front, resting on a hive box">
+      <rect class="cream" x="14" y="140" width="192" height="86"/>
+      <rect class="brick" x="4" y="126" width="212" height="17" rx="3"/>
+      <rect class="amber" x="82" y="162" width="56" height="11" rx="5.500"/>
+      <path class="ink" d="M76 214h68v12H76z"/>
+      <rect class="ink" x="98" y="1" width="24" height="14" rx="6"/>
+      <path class="ink" d="M30 110C30 36 62 7 110 7s80 29 80 103z"/>
+      <path class="brick" d="M18 110C40 83 180 83 202 110c7 11 0 20-12 17-44-13-116-13-160 0-12 3-19-6-12-17z"/>
+      <svg class="cap" x="74" y="13" width="72" height="72" viewBox="4 -4 114 114"><use href="#logo-symbol"/></svg>
+    </svg>
+  </li>
+  <li style="--w:150">
+    <svg viewBox="0 0 150 250" role="img" aria-label="Phone with the symbol alone as an app icon">
+      <rect class="ink" width="150" height="250" rx="25"/>
+      <rect class="mist" x="8" y="8" width="134" height="234" rx="18"/>
+      <rect class="ink" x="55" y="15" width="40" height="9" rx="4.500"/>
+      <g fill="#fff" opacity=".5">
+        <rect x="80" y="38" width="50" height="50" rx="13"/>
+        <rect x="20" y="102" width="50" height="50" rx="13"/>
+        <rect x="80" y="102" width="50" height="50" rx="13"/>
+        <rect x="20" y="166" width="50" height="50" rx="13"/>
+        <rect x="80" y="166" width="50" height="50" rx="13"/>
+      </g>
+      <rect class="honey" x="18" y="36" width="54" height="54" rx="14"/>
+      <svg x="23" y="41" width="44" height="44" viewBox="4 -4 114 114"><use href="#logo-symbol"/></svg>
+      <rect class="ink" x="53" y="229" width="44" height="4" rx="2"/>
+    </svg>
+  </li>
+</ul>
+</body>
+</html>

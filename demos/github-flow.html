@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pellsay Ferry: fixing the first Sunday boat</title>
+<style id="scene">
+:root{--sea:#d3e5e3;--ink:#10303b;--coral:#e8472b;--rust:#a92b12;--dim:#3c5f64;--faint:#7fa3a3;--sun:#ffc93a;--ok:#0d6f5a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+.pic{display:block;width:100vw;height:100vh;height:100dvh;overflow:visible;
+  font-family:"Avenir Next","Segoe UI","Helvetica Neue",Ubuntu,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.r{fill:var(--rust)}
+.d{fill:var(--dim)}
+.w{fill:#fff}
+.ink{fill:var(--ink)}
+.line{fill:none;stroke:var(--coral)}
+.old{fill:none;stroke:var(--faint)}
+.tip{fill:var(--coral)}
+.tip2{fill:var(--faint)}
+.node{fill:#fff;stroke:var(--ink)}
+.commit{fill:#fff;stroke:var(--coral)}
+.v1{fill:#b4cdc9}
+.v2{fill:#e6d59d}
+.v3{fill:var(--sun)}
+.flash{fill:#fff;opacity:0;animation:flash 12s linear infinite}
+.dot{fill:none;stroke-linecap:round;stroke-dasharray:.01 300;stroke-dashoffset:var(--merge);animation:go 12s linear infinite}
+.dot .o{stroke:var(--ink)}
+.dot .i{stroke:var(--sun)}
+.tick{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:0;animation:tick 12s linear infinite}
+.wide{--gate:-34.1;--merge:-88.9}
+.tall{--gate:-30.8;--merge:-88.8}
+@keyframes go{
+  0%{stroke-dashoffset:0;opacity:0}
+  3%{stroke-dashoffset:0;opacity:1}
+  20%,44%{stroke-dashoffset:var(--gate)}
+  66%,70%{stroke-dashoffset:var(--merge)}
+  76%,94%{stroke-dashoffset:-100;opacity:1}
+  100%{stroke-dashoffset:-100;opacity:0}
+}
+@keyframes tick{
+  0%,2%{stroke-dashoffset:0}
+  5%,36%{stroke-dashoffset:40.5}
+  42%,100%{stroke-dashoffset:0}
+}
+@keyframes flash{0%,75%{opacity:0}78%{opacity:.75}90%,100%{opacity:0}}
+@media (max-width:900px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.tick,.flash{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="pw" pathLength="100" d="M250 502C330 502 320 230 420 230H900C990 230 980 502 1060 502V645"/>
+    <path id="pt" pathLength="100" d="M42 170C42 240 225 200 225 270V612C225 655 42 620 42 690H140"/>
+    <g id="card">
+      <rect x="8" y="10" width="360" height="350" fill="#10303b" opacity=".16"/>
+      <rect width="360" height="350" fill="#fff"/>
+      <text class="d" x="26" y="40" font-size="18">Pull request 48</text>
+      <text class="b" x="26" y="72" font-size="24">Fix the first Sunday boat</text>
+      <rect y="94" width="360" height="36" fill="#fbdcd4"/>
+      <rect y="130" width="360" height="36" fill="#cdeadd"/>
+      <text class="m" x="26" y="119" font-size="20">&#8722; sunday 08:00</text>
+      <text class="m b" x="26" y="155" font-size="20">+ sunday 09:30</text>
+      <g font-size="19">
+        <text x="26" y="205"><tspan class="b">Ines</tspan></text>
+        <text x="100" y="205">In winter too?</text>
+        <text x="26" y="239"><tspan class="b">Tomas</tspan></text>
+        <text x="100" y="239">Yes, checked both.</text>
+      </g>
+      <rect y="274" width="360" height="76" fill="#0d6f5a"/>
+      <path class="tick" d="M28 313l10 10 19-22"/>
+      <text class="b w" x="76" y="321" font-size="25">Approved by Ines</text>
+    </g>
+  </defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry website. A short branch leaves the single main line at 11:40, is reviewed and approved in a pull request, merges back at 14:02 and is live at 14:06, changing the first Sunday boat from 08:00 to 09:30.">
+  <rect class="v1" x="-2000" y="640" width="2190" height="2000"/>
+  <rect class="v2" x="190" y="640" width="870" height="2000"/>
+  <rect class="v3" x="1060" y="640" width="3000" height="2000"/>
+  <rect class="flash" x="1060" y="640" width="3000" height="2000"/>
+  <rect class="ink" x="-2000" y="476" width="6000" height="52"/>
+
+  <g stroke-width="8">
+    <path class="old" stroke-dasharray="5 11" d="M190 502C130 502 150 400 80 400H-2000"/>
+    <path class="old" d="M190 502V642"/>
+    <path class="old" d="M1120 502C1180 502 1150 400 1220 400H4000"/>
+  </g>
+  <path class="tip2" d="M175 640h30l-15 17z"/>
+  <use href="#pw" class="line" stroke-width="13"/>
+  <path class="tip" d="M1040 640h40l-20 22z"/>
+
+  <g class="node" stroke-width="5">
+    <circle cx="190" cy="502" r="12"/><circle cx="250" cy="502" r="12"/>
+    <circle cx="1060" cy="502" r="15"/><circle cx="1120" cy="502" r="12"/>
+  </g>
+  <g class="commit" stroke-width="6"><circle cx="430" cy="230" r="12"/><circle cx="486" cy="230" r="12"/></g>
+
+  <g class="dot"><use href="#pw" class="o" stroke-width="34"/><use href="#pw" class="i" stroke-width="22"/></g>
+  <use href="#card" x="540" y="60"/>
+
+  <text class="d" x="40" y="58" font-size="22">Pellsay Ferry website</text>
+  <text class="m r b" x="222" y="194" font-size="22">fix-sunday-first-boat</text>
+  <g font-size="22">
+    <text x="424" y="278" font-size="20">commits</text>
+    <text x="338" y="456"><tspan class="b">branch</tspan> 11:40</text>
+    <text x="540" y="44"><tspan class="b">review</tspan> 13:20</text>
+    <text x="984" y="456" text-anchor="end"><tspan class="b">merge</tspan> 14:02</text>
+    <text x="1088" y="592"><tspan class="b">deploy</tspan> 14:06</text>
+    <text class="d" x="212" y="592"><tspan class="b">deploy</tspan> 09:20</text>
+  </g>
+  <g class="d" font-size="18">
+    <text class="m d" x="40" y="380">dog-tickets</text>
+    <text class="d" x="40" y="432">deleted</text>
+    <text class="m d" x="1158" y="374">bike-racks</text>
+  </g>
+  <text class="w b" x="540" y="513" font-size="34">main</text>
+  <text class="w" x="640" y="511" font-size="24">always deployable</text>
+  <text class="b" x="540" y="733" font-size="34">live site</text>
+  <g font-size="20">
+    <text x="216" y="694">First Sunday boat</text>
+    <text x="1084" y="694">First Sunday boat</text>
+  </g>
+  <g class="b" font-size="56">
+    <text x="214" y="754">08:00</text>
+    <text x="1082" y="754">09:30</text>
+  </g>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A ferry website. A short branch leaves the single main line at 11:40, is reviewed and approved in a pull request, merges back at 14:02 and is live at 14:06, changing the first Sunday boat from 08:00 to 09:30.">
+  <rect class="v2" x="140" y="58" width="2000" height="70"/>
+  <rect class="v3" x="140" y="656" width="2000" height="70"/>
+  <rect class="flash" x="140" y="656" width="2000" height="70"/>
+  <rect class="ink" x="24" y="-1000" width="36" height="3000"/>
+
+  <g stroke-width="6">
+    <path class="old" stroke-dasharray="4 8" d="M42 92C42 10 225 40 225 -10V-1000"/>
+    <path class="old" d="M42 92H140"/>
+    <path class="old" d="M42 742C42 790 225 750 225 810V2000"/>
+  </g>
+  <path class="tip2" d="M140 81v22l12-11z"/>
+  <use href="#pt" class="line" stroke-width="9"/>
+  <path class="tip" d="M140 676v28l14-14z"/>
+
+  <g class="node" stroke-width="4">
+    <circle cx="42" cy="92" r="9"/><circle cx="42" cy="170" r="9"/>
+    <circle cx="42" cy="690" r="11"/><circle cx="42" cy="742" r="9"/>
+  </g>
+  <g class="commit" stroke-width="4"><circle cx="225" cy="272" r="8"/><circle cx="225" cy="295" r="8"/></g>
+
+  <g class="dot"><use href="#pt" class="o" stroke-width="23"/><use href="#pt" class="i" stroke-width="14"/></g>
+  <use href="#card" transform="translate(80 330) scale(.8)"/>
+
+  <text class="w" transform="translate(42 430) rotate(-90)" text-anchor="middle" y="6" font-size="17"><tspan class="b">main</tspan> &#160;always deployable</text>
+  <text class="m d" x="242" y="34" font-size="14">dog-tickets</text>
+  <text class="m d" x="244" y="780" font-size="14">bike-racks</text>
+  <text class="m r b" x="160" y="200" font-size="16">fix-sunday-first-boat</text>
+  <g font-size="15">
+    <text x="74" y="172"><tspan class="b">branch</tspan> 11:40</text>
+    <text x="244" y="289">commits</text>
+    <text x="80" y="318"><tspan class="b">review</tspan> 13:20</text>
+    <text x="242" y="639"><tspan class="b">merge</tspan> 14:02</text>
+    <text class="d b" x="70" y="83" font-size="14">deploy</text>
+    <text class="b" x="70" y="680" font-size="14">deploy</text>
+    <text x="70" y="710" font-size="14">14:06</text>
+    <text class="b" x="160" y="88">live site</text>
+    <text class="b" x="160" y="686">live site</text>
+  </g>
+  <g font-size="13">
+    <text x="160" y="109">First Sunday boat</text>
+    <text x="160" y="707">First Sunday boat</text>
+  </g>
+  <g class="b" font-size="30" text-anchor="end">
+    <text x="376" y="104">08:00</text>
+    <text x="376" y="702">09:30</text>
+  </g>
+</svg>
+</body>
+</html>

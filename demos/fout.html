@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skerrow Point Light</title>
+<style id="core">
+.fout {
+  --fout-fallback: Arial, Helvetica, sans-serif; /* what the browser shows first */
+  --fout-webfont: "Bodoni 72", "Bodoni MT", "Times New Roman", "Liberation Serif", serif; /* stands in for your web font */
+  --fout-condense: .84;   /* width of the web font, 1 = natural */
+  --fout-matched: .8;     /* fallback size when matched, like size-adjust: 80% */
+  --fout-cycle: 8s;       /* one load, swap and rest */
+  --fout-ink: #0c4744;
+  --fout-paper: #f3e6c6;
+  --fout-mark: #c8281e;   /* guides and arrow */
+  --fout-adjust: 1;
+  display: grid; gap: 24px 28px; color: var(--fout-ink);
+  /* the 40% floor keeps it to two columns at most */
+  grid-template-columns: repeat(auto-fit, minmax(max(40%, min(100%, 340px)), 1fr));
+}
+.fout:has(.fout__match:checked) { --fout-adjust: var(--fout-matched); }
+.fout * { box-sizing: border-box; margin: 0; }
+.fout > * { min-width: 0; }
+.fout__state { container-type: inline-size; }
+.fout__label { font: 700 15px/1.2 var(--fout-fallback); padding-bottom: 10px; }
+.fout__page { display: grid; padding: 7cqi; border-radius: 10px; background: var(--fout-paper); }
+
+/* the same copy, set in either typeface */
+.fout__copy {
+  --a: var(--fout-adjust);
+  grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start;
+  font-family: var(--fout-fallback);
+}
+.fout__copy > * { font-size: calc(var(--s) * var(--a)); line-height: calc(var(--s) * var(--l)); }
+.fout__head { --s: 10cqi; --l: 1.04; font-weight: 700; }
+.fout__head span { /* red tick at every line end */
+  padding-right: .14em;
+  background: linear-gradient(var(--fout-mark) 0 0) 100% 50% / 2px .8em no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.fout__text { --s: max(15.5px, 3.2cqi); --l: 1.5; padding: 16px 0 22px; }
+.fout__button {
+  --s: max(15px, 2.9cqi); --l: 1.4; position: relative; font-weight: 700; white-space: nowrap;
+  padding: calc(var(--s) * .6) calc(var(--s) * 1.2); background: var(--fout-ink); color: var(--fout-paper);
+}
+.fout__copy--loaded { --a: 1; font-family: var(--fout-webfont); }
+.fout__copy--loaded :is(.fout__head, .fout__text) {
+  width: calc(100% / var(--fout-condense)); transform: scaleX(var(--fout-condense)); transform-origin: 0 0;
+}
+
+/* old layout kept as a ghost, so the shift is measured by the browser itself */
+.fout__copy--ghost { visibility: hidden; }
+.fout__copy--ghost .fout__button {
+  visibility: visible; background: none; color: transparent; outline: 2px dashed var(--fout-mark); outline-offset: -2px;
+}
+.fout__copy:not(.fout__copy--loaded) .fout__button::after {
+  content: ""; position: absolute; top: 100%; left: 0; width: 93cqi; border-top: 1px dashed var(--fout-mark);
+}
+.fout__copy--ghost .fout__button::after { left: -7cqi; width: 100cqi; }
+.fout__shift {
+  --s: 14px; --l: 1.3; flex: 1 1 0; align-self: stretch; position: relative; display: flex; align-items: center;
+  margin: 0 -7cqi; padding-left: 54cqi; border-top: 1px solid var(--fout-mark);
+  font-family: var(--fout-fallback); font-weight: 700; color: var(--fout-mark);
+}
+.fout__shift::before { content: ""; position: absolute; left: 50cqi; top: 4px; bottom: 0; width: 2px; background: currentColor; }
+.fout__shift::after {
+  content: ""; position: absolute; left: calc(50cqi - 4px); top: 5px; width: 10px; height: 10px;
+  border: solid; border-width: 2px 0 0 2px; transform: rotate(45deg);
+}
+.fout:has(.fout__match:checked) .fout__shift { visibility: hidden; }
+
+/* live: text is readable while the bar fills, then the typeface swaps */
+.fout__live {
+  --size: clamp(22px, 3vw, 38px);
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 10px; white-space: nowrap;
+  font: 700 var(--size)/1 var(--fout-webfont); line-height: calc(var(--size) * 1.2);
+  animation: fout-swap var(--fout-cycle) step-end infinite;
+}
+.fout__live span { justify-self: start; font-size: max(13px, .42em); line-height: 1.3; padding: 3px 8px; border: 1px solid; }
+.fout__live small { grid-column: 1 / -1; font: 13px/1.3 var(--fout-fallback); }
+.fout__live i {
+  grid-column: 1 / -1; height: 6px; background: linear-gradient(var(--fout-ink) 0 0) 0 0 / 100% 100% no-repeat #0c474433;
+  animation: fout-load var(--fout-cycle) linear infinite;
+}
+.fout__option { display: flex; align-items: center; gap: 12px; font: 700 16px/1.3 var(--fout-fallback); cursor: pointer; }
+.fout__match { width: 24px; height: 24px; flex: none; accent-color: var(--fout-ink); cursor: pointer; }
+@keyframes fout-swap {
+  0% { font-family: var(--fout-fallback); font-size: calc(var(--size) * var(--fout-adjust)); }
+  45%, 100% { font-family: var(--fout-webfont); font-size: var(--size); }
+}
+@keyframes fout-load { 0% { background-size: 0 100%; } 20% { background-size: 38% 100%; } 30% { background-size: 52% 100%; } 45%, 100% { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .fout__live, .fout__live i { animation: none; } }
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; background: #b7d5ca; }
+main { box-sizing: border-box; width: 100%; max-width: 1232px; margin: auto; padding: 20px 24px; }
+main .fout__page {
+  padding-top: 31cqi;
+  background: var(--fout-paper) 0 0 / 100% auto no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160'%3E%3Cpath fill='%231c6f69' d='M0 0h600v160H0z'/%3E%3Cpath fill='%23f3e6c6' opacity='.28' d='M480 62L0 28v84zM480 62l120-14v28z'/%3E%3Cpath fill='%230c3a38' d='M0 140q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v20H0zM405 160l28-26 34-10h32l36 14 40 22z'/%3E%3Cpath fill='%23f3e6c6' d='M467 126l6-52h14l6 52zM467 70h26v5h-26zM470 55l10-10 10 10z'/%3E%3Cpath fill='%231c6f69' d='M471 91h18l1.500 13h-21z'/%3E%3Cpath fill='%23ffd276' d='M473 55h14v15h-14z'/%3E%3Cpath fill='%230c3a38' d='M0 0h600v22H0z'/%3E%3Cg fill='%23b7d5ca'%3E%3Ccircle cx='15' cy='11' r='3.500'/%3E%3Ccircle cx='28' cy='11' r='3.500'/%3E%3Ccircle cx='41' cy='11' r='3.500'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (min-width: 780px) {
+  /* carry the old button line across the gap */
+  main .fout__state:first-child .fout__button::after { width: calc(93cqi + 28px); }
+}
+@media (max-width: 779px) { main { padding: 16px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="fout">
+  <section class="fout__state">
+    <p class="fout__label">Before font loads</p>
+    <div class="fout__page">
+      <div class="fout__copy">
+        <h2 class="fout__head"><span>The lamp still turns at Skerrow Point</span></h2>
+        <p class="fout__text">Climb 142 steps to the lantern room, meet the last three keepers and watch the great lens sweep over nineteen miles of sea.</p>
+        <b class="fout__button">Plan your visit</b>
+      </div>
+    </div>
+  </section>
+  <section class="fout__state">
+    <p class="fout__label">After font loads</p>
+    <div class="fout__page">
+      <div class="fout__copy fout__copy--ghost" aria-hidden="true">
+        <h2 class="fout__head"><span>The lamp still turns at Skerrow Point</span></h2>
+        <p class="fout__text">Climb 142 steps to the lantern room, meet the last three keepers and watch the great lens sweep over nineteen miles of sea.</p>
+        <b class="fout__button">Plan your visit</b>
+      </div>
+      <div class="fout__copy fout__copy--loaded">
+        <h2 class="fout__head"><span>The lamp still turns at Skerrow Point</span></h2>
+        <p class="fout__text">Climb 142 steps to the lantern room, meet the last three keepers and watch the great lens sweep over nineteen miles of sea.</p>
+        <b class="fout__button">Plan your visit</b>
+        <p class="fout__shift">Button jumps up</p>
+      </div>
+    </div>
+  </section>
+  <div class="fout__live">
+    <strong>Skerrow Point Light</strong><span>Open till dusk</span>
+    <i></i>
+    <small>skerrow-condensed.woff2</small>
+  </div>
+  <label class="fout__option"><input class="fout__match" type="checkbox"> Size-match the fallback font</label>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

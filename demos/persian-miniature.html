@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Astronomer's Garden</title>
+<style id="core">
+.persian-miniature{
+  --lapis:#1f45a0;      /* night sky, tile stars */
+  --turquoise:#17a6a3;  /* tilework, dome */
+  --vermilion:#c2301f;  /* carpet, caps */
+  --gold:#e0ab35;       /* leaf, moon, flecks */
+  --mint:#c3e3bd;       /* meadow */
+  --lilac:#c0a2d3;      /* robes, rocks */
+  --rose:#eba898;       /* petals, brick */
+  --cypress:#17693f;    /* trees */
+  --paper:#f9efd8;      /* turbans, script clouds */
+  --skin:#f6d4b0;
+  --ink:#1b1930;        /* hairline drawing */
+  --margin:#1a2650;     /* dyed page around the picture */
+  display:block;
+  /* everything is drawn with one even hairline, no shadows */
+  stroke:var(--ink);
+  stroke-width:.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.persian-miniature pattern{stroke:none}
+/* flat patterns: they never tilt or shrink with distance */
+.persian-miniature__margin{fill:url(#pm-fleck);stroke:none}
+.persian-miniature__tile{fill:url(#pm-tile)}
+.persian-miniature__carpet{fill:url(#pm-carpet)}
+.persian-miniature__border{fill:url(#pm-border)}
+.persian-miniature__meadow{fill:url(#pm-meadow)}
+.persian-miniature__leaf{fill:var(--cypress);stroke:#8fd08a}
+/* line work */
+.persian-miniature__fine{fill:none}
+.persian-miniature__gilt{fill:none;stroke:var(--gold);stroke-width:1.8}
+/* dress a figure with --robe, --lining and --turban on its <use> */
+.persian-miniature__robe{fill:var(--robe,var(--turquoise))}
+.persian-miniature__lining{fill:var(--lining,var(--vermilion))}
+.persian-miniature__turban{fill:var(--turban,var(--paper))}
+/* script sits in a cream cloud cut out of the gold ground */
+.persian-miniature__verse{
+  font:19px "Noto Nastaliq Urdu","Urdu Typesetting","Geeza Pro","Noto Naskh Arabic",serif;
+  direction:rtl;
+  text-anchor:middle;
+  fill:var(--ink);
+  stroke:var(--paper);
+  stroke-width:9;
+  paint-order:stroke;
+}
+</style>
+<style id="scene">
+body{margin:0}
+.board{width:1280px;height:800px}
+.wood{fill:none;stroke:#70422a;stroke-width:4}
+</style>
+</head>
+<body>
+<svg class="board persian-miniature" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Musicians and an astronomer on a carpet in a walled garden at night">
+<rect class="persian-miniature__margin" width="1280" height="800"/>
+<!-- use:start -->
+<svg class="persian-miniature" x="130" y="20" width="1020" height="760" viewBox="130 20 1020 760">
+<defs>
+<g id="pm-bloom"><circle r="4" fill="none" stroke="var(--petal,var(--paper))" stroke-width="4.6" stroke-dasharray="0 5.03"/><circle r="2" fill="var(--gold)"/></g>
+<pattern id="pm-fleck" width="170" height="130" patternUnits="userSpaceOnUse"><path fill="var(--margin)" d="M0 0h170v130H0z"/><path fill="var(--gold)" d="M12 20l5-3 2 5zM48 9l4 1-2 4zM84 31l6-1-2 6zM128 14l4-2 1 5zM158 40l6 2-4 4zM31 58l3-4 4 5zM66 74l6 1-4 5zM108 60l4 1-3 4zM140 82l5-4 2 6zM10 98l5 1-3 4zM49 117l6-4 1 6zM92 104l4-1v5zM122 118l6 1-4 5z"/></pattern>
+<pattern id="pm-tile" width="36" height="36" patternUnits="userSpaceOnUse"><path fill="var(--turquoise)" d="M0 0h36v36H0z"/><path fill="var(--lapis)" stroke="var(--paper)" stroke-width="1.5" d="M18 0l5.3 5.3h7.4v7.4L36 18l-5.3 5.3v7.4h-7.4L18 36l-5.3-5.3H5.3v-7.4L0 18l5.3-5.3V5.3h7.4z"/><path stroke="var(--gold)" stroke-width="2" d="M18 11v14M11 18h14M13 13l10 10M23 13L13 23"/></pattern>
+<pattern id="pm-carpet" width="48" height="48" patternUnits="userSpaceOnUse"><path fill="var(--vermilion)" d="M0 0h48v48H0z"/><path class="persian-miniature__gilt" d="M0 24C8 6 16 6 24 24S40 42 48 24"/><use href="#pm-bloom" x="36" y="12"/><use href="#pm-bloom" x="12" y="36" style="--petal:#7fd0cc"/></pattern>
+<pattern id="pm-border" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="var(--lapis)" d="M0 0h24v24H0z"/><use href="#pm-bloom" x="12" y="12" style="--petal:var(--rose)"/></pattern>
+<pattern id="pm-meadow" width="84" height="72" patternUnits="userSpaceOnUse"><path fill="var(--mint)" d="M0 0h84v72H0z"/><path fill="none" stroke="var(--cypress)" stroke-width="1.5" d="M12 20q8 3 8 12V14M20 32q0-9 8-12M54 54q8 3 8 12V48M62 66q0-9 8-12"/><use href="#pm-bloom" x="20" y="13" style="--petal:var(--vermilion)"/><use href="#pm-bloom" x="62" y="47"/></pattern>
+<path id="pm-cypress" d="M0 0C-34-20-36-90 0-210C36-90 34-20 0 0Z"/>
+<g id="pm-head">
+<path d="M-9-15C-11-5-8 0-8 4L-3-3Z"/>
+<path fill="var(--skin)" d="M-3 3V-3C-7-6-8-10-8-16H9C9-6 6-1 3 0V3Z"/>
+<path fill="var(--vermilion)" d="M-1-30L0-42Q1.5-44 3-42L5-30Z"/>
+<path class="persian-miniature__turban" d="M-11-14C-18-25-9-33 1-32C12-32 18-24 12-14C5-19-5-19-11-14Z"/>
+<path class="persian-miniature__fine" d="M-5-12q2.500-2 5 0M3-12q2.500-2 4.500 0M-4-9.500h3M4-9.500h2.500M2-9l1 3.500H1.500M0-3h3M-12-17C-4-26 6-30 12-26M-13-22C-6-29 2-32 8-30"/>
+</g>
+<g id="pm-sitter">
+<path class="persian-miniature__robe" d="M-38 0C-46-14-30-27-17-30L-15-53C-9-60 9-60 15-53L17-30C32-27 46-14 38 0C20 5-20 5-38 0Z"/>
+<path class="persian-miniature__lining" d="M-6-57L0-44L6-57ZM-12-1C-4-13 12-19 32-16C26-6 10 1-12-1Z"/>
+<path class="persian-miniature__robe" d="M-15-53C-28-46-29-32-20-27L-3-31L-4-38H-14L-9-48ZM15-53C28-46 29-32 20-27L3-31L4-38H14L9-48Z"/>
+<path stroke="var(--gold)" stroke-width="2.4" d="M-29-8h.1M-20-15h.1M-8-18h.1M6-20h.1M20-22h.1M-21-40h.1M21-40h.1"/>
+<circle cy="-34" r="3.6" fill="var(--skin)"/><use href="#pm-head" y="-57"/>
+</g>
+</defs>
+<!-- page, sky, moon, garden -->
+<path class="persian-miniature__margin" d="M130 20h1020v760H130z"/>
+<path fill="var(--lapis)" stroke="var(--gold)" stroke-width="14" d="M163 57h954v686H163z"/>
+<circle cx="552" cy="142" r="37" fill="var(--gold)"/>
+<path class="persian-miniature__meadow" d="M170 270Q300 226 430 252T690 246 1110 250V736H170z"/>
+<g class="persian-miniature__leaf"><use href="#pm-cypress" transform="translate(440 304)scale(1.1 1.25)"/><use href="#pm-cypress" x="684" y="304"/></g>
+<!-- pavilion -->
+<path class="persian-miniature__tile" d="M780 250h290v350H780zM855 156h140v94H855z"/>
+<path class="persian-miniature__border" stroke="var(--gold)" d="M780 250h290v24H780zM812 300h226v300H812z"/>
+<path fill="var(--paper)" stroke="var(--gold)" stroke-width="3" d="M846 600V420C846 380 880 362 925 338C970 362 1004 380 1004 420V600Z"/>
+<path fill="var(--turquoise)" stroke="var(--paper)" d="M862 164C834 128 866 92 925 50C984 92 1016 128 988 164Z"/>
+<!-- carpets, seen straight from above -->
+<path class="persian-miniature__border" d="M225 392h490v236H225z"/>
+<path class="persian-miniature__carpet" stroke="var(--gold)" stroke-width="3" d="M250 417h440v186H250zM847 552h156v48H847z"/>
+<!-- figures: same size near and far -->
+<use href="#pm-sitter" transform="translate(925 594)scale(1.1)" style="--robe:var(--gold);--lining:var(--lapis)"/>
+<use href="#pm-sitter" transform="translate(306 496)scale(1.1)" style="--robe:var(--lapis);--lining:var(--gold)"/>
+<use href="#pm-sitter" transform="translate(606 612)scale(-1.1 1.1)" style="--robe:var(--lilac);--lining:var(--lapis)"/>
+<!-- script panel -->
+<path fill="var(--gold)" d="M170 64h230v96H170zM170 112h230"/>
+<g class="persian-miniature__verse" lang="fa"><text x="285" y="94">شب آمد، مه از باغ سر بر کشید</text><text x="285" y="142">نوازنده آهنگ دیگر شنید</text></g>
+</svg>
+<!-- use:end -->
+<defs>
+<pattern id="brick" width="20" height="12" patternUnits="userSpaceOnUse"><path fill="var(--rose)" d="M0 0h20v12H0z"/><path stroke="var(--paper)" stroke-width="1" d="M0 .5h20M0 6.5h20M5 0v6M15 6v6"/></pattern>
+<pattern id="leaf" width="10" height="12" patternUnits="userSpaceOnUse"><path fill="var(--cypress)" d="M0 0h10v12H0z"/><path fill="none" stroke="#6cbb70" d="M0 5q2.500-5 5 0q2.500-5 5 0M-2.500 11q2.500-5 5 0q2.500-5 5 0q2.500-5 5 0"/></pattern>
+<clipPath id="sky"><path d="M170 64V270Q300 226 430 252T690 246 1110 250V64z"/></clipPath>
+<path id="rock" fill="none" stroke-dasharray="0 50" d="M210 240Q300 200 430 236T690 226 1070 232"/>
+<g id="stander">
+<path d="M-12 3q-10 2-14-3l10-5zM8 3h14l-8-7z"/>
+<path class="persian-miniature__robe" d="M-12-82C-17-52-20-22-24-4Q0 5 24-4C20-26 17-56 12-82C6-88-6-88-12-82Z"/>
+<path class="persian-miniature__lining" d="M-5-86L0-74L5-86ZM2-50C6-30 10-14 12-1L-3 0C1-18 2-34 2-50ZM-15-56Q0-50 15-56V-50Q0-44-15-50Z"/>
+<path class="persian-miniature__robe" d="M-12-82C-26-72-26-58-16-54L-2-60-3-66-14-66-8-76ZM12-82C26-72 26-58 16-54L2-60 3-66 14-66 8-76Z"/>
+<path stroke="var(--gold)" stroke-width="2.4" d="M-14-36h.1M-9-22h.1M-16-12h.1M11-38h.1M15-22h.1M18-9h.1"/>
+<circle cy="-63" r="3.6" fill="var(--skin)"/><use href="#pm-head" y="-86"/>
+</g>
+<g id="tree" stroke="none"><path class="wood" d="M0 0C-6-40 10-60 0-100S4-150-6-185M1-60C20-80 30-90 34-125M2-95C-16-110-28-118-32-150"/>
+<use href="#pm-bloom" x="-6" y="-188"/><use href="#pm-bloom" x="34" y="-128"/><use href="#pm-bloom" x="-32" y="-152"/><use href="#pm-bloom" x="20" y="-80"/><use href="#pm-bloom" x="6" y="-126"/><use href="#pm-bloom" x="-26" y="-124"/>
+<g style="--petal:#e4577a"><use href="#pm-bloom" x="-12" y="-106"/><use href="#pm-bloom" x="30" y="-104"/><use href="#pm-bloom" x="4" y="-158"/><use href="#pm-bloom" x="-16" y="-142"/><use href="#pm-bloom" x="8" y="-60"/></g></g>
+<g id="candle"><path fill="var(--gold)" d="M-9 0H9L3-6V-18H7V-21H-7V-18H-3V-6Z"/><path fill="var(--paper)" d="M-3-21V-38H3V-21Z"/><path fill="#ffd95e" stroke="var(--vermilion)" d="M0-39C-7-46-1-50 0-58C2-50 7-46 0-39Z"/></g>
+<path id="cloud" fill="var(--paper)" stroke="var(--turquoise)" stroke-width="2" d="M0 0c6-14 24-10 22 2c10-14 28-4 20 8c14-6 22 4 40 0c-18 14-40 8-48 0c-8 8-20 4-18-4c-8 4-16 2-16-6z"/>
+<path id="duck" fill="var(--paper)" d="M0 0q12 9 24 0q3-5-1-8l5-1q-2-7-8-4q-3 3-1 8q-12-4-19 5z"/>
+<g id="vine"><path class="persian-miniature__gilt" d="M0 0C-90 65 90 125 0 190M-27 45c26-6 42 10 28 24s-28-2-13-10M27 145c-26 6-42-10-28-24s28 2 13 10M-22 62c-16 2-24 12-24 24 14 0 22-10 24-24M22 128c16-2 24-12 24-24-14 0-22 10-24 24"/>
+<use href="#pm-bloom" transform="scale(2)" style="--petal:var(--rose)"/><use href="#pm-bloom" transform="translate(-27 45)scale(1.5)" style="--petal:var(--gold)"/><use href="#pm-bloom" transform="translate(27 145)scale(1.5)" style="--petal:var(--turquoise)"/></g>
+<g id="side" stroke="none"><use href="#vine" x="80" y="115"/><use href="#vine" x="80" y="305"/><use href="#vine" x="80" y="495"/><use href="#pm-bloom" transform="translate(80 685)scale(2)" style="--petal:var(--rose)"/></g>
+</defs>
+<path class="persian-miniature__gilt" d="M20 20h1240v760H20z"/>
+<path fill="none" stroke="var(--turquoise)" stroke-width="5" d="M163 57h954v686H163z"/>
+<use href="#side"/><use href="#side" transform="translate(1280)scale(-1 1)"/>
+<!-- stars, moon, rocks -->
+<path stroke="var(--gold)" stroke-width="3.5" d="M420 92h.1M478 84h.1M492 178h.1M612 82h.1M632 180h.1M722 88h.1M762 158h.1M812 84h.1M836 134h.1M740 142h.1M190 178h.1M1030 86h.1M1086 104h.1M1046 160h.1M1092 172h.1"/>
+<circle class="persian-miniature__gilt" cx="552" cy="142" r="47" style="stroke-width:7" stroke-dasharray="1 10.3"/>
+<path class="persian-miniature__fine" d="M534 133q7-6 14 0M557 133q7-6 14 0M536 140q6 4 11 0M558 140q6 4 11 0M553 140l3 11h-5M546 160q7 5 14 0"/>
+<g clip-path="url(#sky)"><use href="#rock" stroke-width="82"/><use href="#rock" stroke="var(--lilac)" stroke-width="80"/><use href="#rock" y="-12" stroke="#dcc6e8" stroke-width="46"/></g>
+<use href="#cloud" x="708" y="112"/><use href="#cloud" x="1020" y="124"/>
+<g fill="url(#leaf)" stroke="#8fd08a"><use href="#pm-cypress" transform="translate(440 304)scale(1.1 1.25)"/><use href="#pm-cypress" x="684" y="304"/></g>
+<!-- wall and pavilion detail -->
+<path fill="url(#brick)" d="M170 300h610v48H170zM760 600h330v28H760zM855 168h140v75H855z"/>
+<path class="persian-miniature__border" d="M170 300h610v12H170zM855 156h140v14H855z"/>
+<path class="persian-miniature__tile" d="M864 184h26v59h-26zM960 184h26v59h-26zM889 396h72v72h-72z"/>
+<path stroke="var(--turquoise)" stroke-width="11" stroke-linecap="butt" stroke-dasharray="11 7" d="M782 244h288"/>
+<path fill="var(--lapis)" stroke="var(--gold)" d="M834 322h182v278h-12V420C1004 380 970 362 925 338C880 362 846 380 846 420V600h-12z"/>
+<path class="persian-miniature__gilt" d="M842 372c0-30 14-40 36-40s18 20 4 18M1008 372c0-30-14-40-36-40s-18 20-4 18M925 50C888 92 880 130 890 156M925 50C962 92 970 130 960 156M925 50V28M925 84c-22 24-22 46 0 66c22-20 22-42 0-66"/>
+<path stroke="var(--gold)" d="M900 243v-38q4-16 25-24q21 8 25 24v38z"/><circle cx="925" cy="42" r="5" fill="var(--gold)"/>
+<!-- listeners behind the wall and in the window -->
+<path fill="var(--vermilion)" d="M534 300q2-9 16-8q14-1 16 8z"/><path fill="var(--gold)" d="M578 300q2-9 16-8q14-1 16 8z"/><path fill="var(--turquoise)" d="M906 243q2-10 19-9q17-1 19 9z"/>
+<use href="#pm-head" x="550" y="292"/><use href="#pm-head" transform="translate(594 292)scale(-1 1)" style="--turban:#f3b9c4"/><use href="#pm-head" x="925" y="234"/>
+<!-- carpet detail -->
+<path stroke="var(--paper)" stroke-width="8" stroke-linecap="butt" stroke-dasharray="2 2" d="M221 392v236M719 392v236"/>
+<path fill="var(--turquoise)" stroke="var(--gold)" stroke-width="2" d="M250 417h30q-4 26-30 30zM690 417h-30q4 26 30 30zM250 603h30q-4-26-30-30zM690 603h-30q4-26 30-30z"/>
+<path fill="var(--lapis)" stroke="var(--gold)" stroke-width="2" d="M470 454C480 472 520 470 532 508C520 546 480 544 470 562C460 544 420 546 408 508C420 470 460 472 470 454Z"/><use href="#pm-bloom" transform="translate(470 508)scale(3.4)"/>
+<use href="#tree" x="212" y="386"/>
+<use href="#candle" x="300" y="386"/><use href="#candle" x="474" y="386"/><use href="#candle" x="690" y="386"/>
+<use href="#stander" x="376" y="384" style="--robe:var(--vermilion);--lining:var(--turquoise)"/>
+<path fill="var(--vermilion)" d="M365 313a5 5 0 0 1 10 0a5 5 0 0 1 10 0z"/><path fill="var(--gold)" d="M356 313h40l-7 7h-26z"/>
+<use href="#stander" transform="translate(620 384)scale(-1 1)" style="--robe:#7a4aa3;--lining:var(--gold)"/>
+<!-- astronomer's beard and astrolabe -->
+<g transform="translate(306 496)scale(1.1)"><path fill="#fff" d="M-7-65C-8-52-2-46 2-42C7-48 10-56 8-65Q2-59-7-65Z"/><circle cy="-32" r="12" fill="var(--gold)"/><path class="persian-miniature__fine" d="M0-44v24M-12-32h24M-8-32a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/><path stroke="var(--skin)" stroke-width="6" d="M-13-31h.1M13-31h.1"/></g>
+<!-- armillary sphere -->
+<g transform="translate(382 494)"><path fill="var(--gold)" d="M-13 0H13L3-7V-20H-3V-7Z"/><circle cy="-39" r="20" fill="var(--lapis)"/><g class="persian-miniature__gilt" transform="translate(0-39)rotate(24)"><circle r="20"/><ellipse rx="8" ry="20"/><ellipse rx="20" ry="7"/><path d="M0-25V25"/></g></g>
+<!-- lute, frame drum, reed flute -->
+<g transform="translate(334 612)scale(1.1)"><use href="#pm-sitter" style="--robe:#f0c75a;--lining:var(--cypress)"/><path class="wood" d="M4-36L-32-55l-3 7"/><ellipse rx="18" ry="12" transform="translate(10-32)rotate(28)" fill="#bd7430"/><circle cx="8" cy="-33" r="3.5"/><path stroke="var(--paper)" d="M20-27L-30-54M19-25L-29-52"/><path stroke="var(--skin)" stroke-width="7" d="M-15-46h.1M15-37h.1"/></g>
+<g transform="translate(624 496)scale(-1.1 1.1)"><use href="#pm-sitter" style="--lining:var(--paper)"/><circle cx="18" cy="-43" r="14" fill="var(--paper)" stroke="#70422a" stroke-width="3"/><circle cx="18" cy="-43" r="9" class="persian-miniature__gilt" stroke-dasharray="0 5.65"/><path stroke="var(--skin)" stroke-width="7" d="M6-36h.1M25-37h.1"/></g>
+<g transform="translate(606 612)scale(-1.1 1.1)"><path stroke-width="4.5" d="M3-59L27-26"/><path stroke="var(--gold)" stroke-width="2.8" d="M3-59L27-26"/><path stroke="var(--skin)" stroke-width="7" d="M11-48h.1M19-37h.1"/></g>
+<!-- fruit and flask -->
+<g transform="translate(470 606)"><g fill="var(--gold)"><circle cx="-20" cy="-17" r="6"/><circle cx="-4" cy="-17" r="6"/><circle cx="-12" cy="-23" r="6"/></g><path fill="var(--turquoise)" d="M-34-15H10Q6 1-6 1H-18Q-30 1-34-15Z"/><path fill="var(--paper)" d="M25-34h6v12q10 6 8 15t-11 8-11-8 8-15z"/><path stroke="var(--lapis)" stroke-width="2" d="M19-9h18M26-30h4"/></g>
+<!-- pool -->
+<path class="persian-miniature__tile" stroke="var(--gold)" d="M262 692l40-42h300l40 42-40 40H302z"/><path fill="#b4dce4" stroke="var(--gold)" stroke-width="2" d="M284 692l27-28h282l27 28-27 26H311z"/>
+<path fill="none" stroke="var(--lapis)" stroke-width="1.2" d="M312 682q8-6 16 0t16 0 16 0M326 704q8-6 16 0t16 0 16 0M524 680q8-6 16 0t16 0 16 0M536 704q8-6 16 0t16 0 16 0M424 706q8-6 16 0t16 0 16 0"/>
+<use href="#duck" x="396" y="692"/><use href="#duck" transform="translate(508 696)scale(-1 1)"/>
+<use href="#tree" transform="translate(212 730)scale(.8 .48)"/><use href="#tree" transform="translate(690 730)scale(.8 .48)"/><use href="#tree" transform="translate(842 730)scale(-.8 .48)"/>
+<use href="#stander" x="766" y="726" style="--robe:var(--cypress);--lining:var(--rose);--turban:#fbd98a"/>
+<!-- second script panel -->
+<path fill="var(--gold)" d="M880 640h230v96H880zM880 688h230"/>
+<g class="persian-miniature__verse" lang="fa"><text x="995" y="670">ستاره‌شمر چشم بر ماه دوخت</text><text x="995" y="718">چراغی ز گلبرگ شب برفروخت</text></g>
+</svg>
+</body>
+</html>

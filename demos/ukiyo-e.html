@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evening Shower at Matsuse</title>
+<style id="core">
+.ukiyo-e {
+  --paper: #efe4c9;  /* cream paper, also the snow and sails */
+  --sumi: #20242c;   /* ink of the key block: every outline */
+  --ai: #153f66;     /* Prussian blue */
+  --mizu: #9fbfc0;   /* thin blue wash for water */
+  --beni: #bf4934;   /* soft red */
+  --straw: #dcb96f;  /* hats, capes, timber */
+  --coat: var(--straw); /* set per figure to change the clothes */
+  --line: 2.2px;     /* outline weight */
+  --margin: 28px;    /* bare paper around the picture */
+  --type: clamp(20px, 3vw, 38px); /* size of the title */
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--margin);
+  background: var(--paper);
+  color: var(--sumi);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", "Songti SC", SimSun, serif;
+}
+.ukiyo-e > svg { display: block; width: 100%; height: auto; outline: 2px solid var(--sumi); }
+
+/* wood grain pressed over the whole sheet */
+.ukiyo-e::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  mix-blend-mode: multiply; opacity: .42;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 1.7 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='640' height='400' fill='%23efe4c9' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* flat colour block with its dark outline */
+.ukiyo-e__block { fill: var(--paper); stroke: var(--sumi); stroke-width: var(--line); stroke-linejoin: round; }
+.ukiyo-e__block--ai { fill: var(--ai); }
+.ukiyo-e__block--beni { fill: var(--beni); }
+.ukiyo-e__block--straw { fill: var(--straw); }
+.ukiyo-e__block--coat { fill: var(--coat); }
+.ukiyo-e__block--hill { fill: #4b7891; }
+.ukiyo-e__block--skin { fill: #e2b88f; }
+.ukiyo-e__line { fill: none; stroke: var(--sumi); stroke-width: 1.3px; stroke-linecap: round; }
+.ukiyo-e__far { fill: #58747d; }
+.ukiyo-e__water { fill: var(--mizu); }
+
+/* graded bands, ripples and rain: fills from the defs */
+.ukiyo-e__bokashi { fill: url(#ukiyo-e-ai); }
+.ukiyo-e__bokashi--beni { fill: url(#ukiyo-e-beni); }
+.ukiyo-e__ripple { fill: url(#ukiyo-e-ripple); }
+.ukiyo-e__rain { fill: url(#ukiyo-e-rain); }
+.ukiyo-e__stop { stop-color: var(--ai); }
+.ukiyo-e__stop--beni { stop-color: var(--beni); }
+
+/* vertical title box, signature and seal */
+.ukiyo-e__title, .ukiyo-e__sign {
+  position: absolute; right: calc(var(--margin) + 28px); z-index: 2; margin: 0;
+  writing-mode: vertical-rl; white-space: nowrap;
+  background: var(--paper); border: 2px solid var(--sumi);
+}
+.ukiyo-e__title { top: calc(var(--margin) + 24px); font-size: var(--type); }
+.ukiyo-e__title b { display: block; padding: .35em 0; line-height: 1.5; letter-spacing: .06em; font-weight: 600; }
+.ukiyo-e__title small { display: block; padding: .8em 0; font-size: max(12px, .47em); line-height: 1.75; letter-spacing: .18em; background: var(--beni); color: var(--paper); border-right: 2px solid var(--sumi); }
+.ukiyo-e__sign { bottom: calc(var(--margin) + 20px); display: flex; align-items: center; gap: 4px; padding: 7px 5px; font-size: max(13px, calc(var(--type) * .58)); line-height: 1.2; }
+.ukiyo-e__seal { height: 2.1em; padding: .22em; font-size: max(12px, .84em); font-weight: 700; line-height: 1.05; white-space: normal; word-break: break-all; background: var(--beni); color: var(--paper); border-radius: 4px; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; isolation: isolate; }
+.board .ukiyo-e { --type: 38px; }
+.board .figures { position: absolute; inset: 28px; z-index: 1; width: 1224px; height: 744px; padding: 0; background: none; }
+.timber { fill: #b88d4d; }
+.bark { fill: #74604c; }
+.pine { fill: #64805a; }
+.edge, .core { fill: none; stroke: var(--sumi); stroke-width: 11; }
+.core { stroke: var(--beni); stroke-width: 7; }
+.post.edge { stroke-width: 20; }
+.post.core { stroke: #b88d4d; stroke-width: 16; }
+.planks { fill: none; stroke: var(--sumi); stroke-width: 130; stroke-dasharray: 1.4 19; opacity: .75; }
+.needles { fill: none; stroke: var(--sumi); stroke-width: 44; stroke-dasharray: 1 3.6; }
+.foam { fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; }
+.ring { fill: none; stroke: var(--ai); stroke-width: 9; }
+</style>
+</head>
+<body>
+<main class="board">
+<!-- use:start -->
+<div class="ukiyo-e">
+  <svg viewBox="0 0 1224 744" role="img" aria-label="A ferryman in a straw hat crosses a river in the rain below a snowy peak">
+    <defs>
+      <linearGradient id="ukiyo-e-ai" x2="0" y2="1">
+        <stop class="ukiyo-e__stop"/><stop class="ukiyo-e__stop" offset=".3" stop-opacity=".9"/><stop class="ukiyo-e__stop" offset="1" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="ukiyo-e-beni" x2="0" y2="1">
+        <stop class="ukiyo-e__stop--beni" stop-opacity=".75"/><stop class="ukiyo-e__stop--beni" offset="1" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="ukiyo-e-ripple" width="132" height="40" patternUnits="userSpaceOnUse">
+        <path d="M4 12q15-9 30 0t30 0M72 31q14-8 28 0t28 0" fill="none" stroke="#efe4c9" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+      </pattern>
+      <pattern id="ukiyo-e-rain" width="76" height="320" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+        <path d="M8 0V210M27 100V320M27 0V40M46 30V250" stroke="#20242c" stroke-width="1.4" opacity=".55"/>
+        <path d="M64 170V320M64 0V90" stroke="#efe4c9" stroke-width="1.4" opacity=".6"/>
+      </pattern>
+      <g id="ukiyo-e-traveler">
+        <path class="ukiyo-e__block ukiyo-e__block--skin" d="M-10-48L-20-22L-31-5L-20 0L-9-20L3-44ZM2-48L13-25L9 0H25L20-8L25-28L15-50Z"/>
+        <path class="ukiyo-e__block ukiyo-e__block--ai" d="M-20-92C-26-70-24-52-18-36L21-38C25-60 25-80 18-98Z"/>
+        <path class="ukiyo-e__block ukiyo-e__block--coat" d="M-4-112C-26-100-34-74-37-50L-30-55L-26-46L-20-53L-14-44L-8-52L-2-44L4-53L10-46L15-56C21-76 23-96 18-110Z"/>
+        <path class="ukiyo-e__line" d="M-9-98L-25-62M-3-96L-12-60M4-94L0-60M11-92L9-60"/>
+        <path class="ukiyo-e__block ukiyo-e__block--straw" d="M-28-116Q2-134 8-138Q26-122 42-98Q4-92-28-116Z"/>
+        <path class="ukiyo-e__line" d="M8-138L-8-104M8-138L9-99M8-138L27-97"/>
+      </g>
+      <g id="ukiyo-e-sail">
+        <path class="ukiyo-e__block" d="M0 0V-46Q16-41 32-46V0Z"/>
+        <path class="ukiyo-e__block ukiyo-e__block--straw" d="M-12 1H46L36 12H-3Z"/>
+      </g>
+    </defs>
+    <rect class="ukiyo-e__bokashi" width="1224" height="270"/>
+    <rect class="ukiyo-e__bokashi--beni" transform="scale(1 -1)" y="-292" width="1224" height="130"/>
+    <path class="ukiyo-e__block ukiyo-e__block--hill" d="M470 288C620 262 700 170 762 92L776 84L792 90L806 82L822 92C880 176 980 262 1150 288Z"/>
+    <path class="ukiyo-e__block" d="M722 140Q742 118 762 92L776 84L792 90L806 82L822 92Q840 119 862 142L846 134L838 160L822 132L808 172L794 134L780 162L768 130L752 164L742 134Z"/>
+    <path class="ukiyo-e__far" d="M0 292V262q20-16 44-4q18-20 44 0q26-14 46 4q22-18 50 0q20-10 40 6q34-14 60 4q40-6 70 8q60 0 110 12zM1224 292V256q-24-18-50 2q-20-14-44 2q-26-16-52 4q-30-10-56 6q-40-2-70 10q-50 2-90 12z"/>
+    <rect class="ukiyo-e__water" y="290" width="1224" height="454"/>
+    <rect class="ukiyo-e__bokashi" transform="scale(1 -1)" y="-744" width="1224" height="400"/>
+    <rect class="ukiyo-e__ripple" y="300" width="1224" height="444"/>
+    <use href="#ukiyo-e-sail" x="236" y="342"/>
+    <use href="#ukiyo-e-sail" transform="translate(168 322) scale(.7)"/>
+    <path class="ukiyo-e__block ukiyo-e__block--beni" d="M806 652V622q20-16 42 0V656Z"/>
+    <use href="#ukiyo-e-traveler" transform="translate(900 656) scale(.88)"/>
+    <path class="ukiyo-e__block ukiyo-e__block--straw" d="M768 628C800 654 930 658 1006 624L1026 616L1006 664C940 678 830 678 792 664Z"/>
+    <path class="ukiyo-e__line" d="M782 645C830 666 940 668 1014 638"/>
+    <path class="ukiyo-e__line" style="stroke-width:4" d="M938 556L872 726"/>
+    <rect class="ukiyo-e__rain" width="1224" height="744"/>
+  </svg>
+  <p class="ukiyo-e__title" lang="ja"><b>松瀬橋夕立</b><small>水郷十二景</small></p>
+  <p class="ukiyo-e__sign" lang="ja">汐夢画<span class="ukiyo-e__seal">汐夢之印</span></p>
+</div>
+<!-- use:end -->
+<svg class="ukiyo-e figures" viewBox="0 0 1224 744" role="img" aria-label="Travelers with straw hats and umbrellas cross a red-railed arched bridge, seen past a pine">
+  <defs>
+    <path id="deck" d="M-20 616Q600 272 1244 506V570Q600 330-20 700Z"/>
+    <clipPath id="deck-clip"><use href="#deck"/></clipPath>
+    <path id="posts-far" d="M263 560V662M514 500V640M767 480V652M1021 500V648"/>
+    <path id="posts-near" d="M229 580V700M480 505V680M733 480V694M987 500V686M229 636H263M480 580H514M733 566H767M987 582H1021"/>
+    <path id="rail-far" d="M104 553v-45M229 502v-45M354 462v-45M480 433v-45M606 416v-45M733 411v-45M860 418v-45M987 435v-45M1115 465v-45M-20 578Q600 234 1244 468M-20 597Q600 253 1244 487"/>
+    <path id="rail-near" d="M104 634v-54M229 578v-54M354 535v-54M480 503v-54M606 484v-54M733 477v-54M860 482v-54M987 500v-54M1115 530v-54M-20 658Q600 288 1244 528M-20 680Q600 310 1244 550"/>
+    <g id="umbrella">
+      <path class="ukiyo-e__line" style="stroke-width:5" d="M-16-8V0H-4M4-8V0H16"/>
+      <path class="ukiyo-e__block ukiyo-e__block--coat" d="M-16-98C-24-60-24-30-27-7L17-7C19-36 20-66 16-98Z"/>
+      <path class="ukiyo-e__line" d="M4-56Q8-30 2-8M-12-56Q-10-30-14-8"/>
+      <path class="ukiyo-e__block ukiyo-e__block--beni" d="M-21-73H18V-57H-23Z"/>
+      <path class="ukiyo-e__block" d="M-46-104Q-30-146 12-150Q50-140 62-92Q8-76-46-104Z"/>
+      <path class="ring" d="M-37-117Q8-92 55-109"/>
+      <path class="ukiyo-e__line" d="M12-150L-28-96M12-150L-8-90M12-150L13-87M12-150L34-87M12-150L50-89M12-156V-148"/>
+    </g>
+    <g id="tuft">
+      <path class="ukiyo-e__block pine" d="M-46 0A46 46 0 0 1 46 0Q0 13-46 0Z"/>
+      <path class="needles" d="M-22 0A22 22 0 0 1 22 0"/>
+    </g>
+    <pattern id="scales" width="36" height="44" patternUnits="userSpaceOnUse">
+      <path class="ukiyo-e__line" d="M0 12q18 20 36 0M-18 34q18 20 36 0t36 0"/>
+    </pattern>
+  </defs>
+
+  <use href="#posts-far" class="post edge"/><use href="#posts-far" class="post core"/>
+  <use href="#posts-near" class="post edge"/><use href="#posts-near" class="post core"/>
+  <path class="foam" d="M208 698q21 13 42 0M459 678q21 13 42 0M712 692q21 13 42 0M966 684q21 13 42 0M452 690q28 15 56 0M705 704q28 15 56 0M959 696q28 15 56 0"/>
+
+  <use href="#deck" class="ukiyo-e__block ukiyo-e__block--straw"/>
+  <path class="planks" clip-path="url(#deck-clip)" d="M-20 658Q600 301 1244 538"/>
+  <path class="ukiyo-e__block timber" d="M-20 700Q600 330 1244 570V590Q600 350-20 720Z"/>
+  <use href="#rail-far" class="edge"/><use href="#rail-far" class="core"/>
+
+  <use href="#ukiyo-e-traveler" transform="translate(345 502) scale(1.14)"/>
+  <g transform="translate(502 466) scale(1.14)">
+    <path class="ukiyo-e__line" style="stroke-width:4" d="M34-80L-62-112"/>
+    <path class="ukiyo-e__block ukiyo-e__block--beni" d="M-58-112C-82-104-82-76-60-74C-38-76-38-104-58-112Z"/>
+    <path class="ukiyo-e__line" d="M-58-112Q-66-98-64-86M-58-112Q-52-100-52-90"/>
+    <use href="#ukiyo-e-traveler" style="--coat:var(--mizu)"/>
+  </g>
+  <use href="#umbrella" transform="translate(652 450) scale(1.14)" style="--coat:var(--ai)"/>
+  <use href="#ukiyo-e-traveler" transform="translate(846 452) scale(1.14)"/>
+  <use href="#umbrella" transform="translate(985 470) scale(-1.14 1.14)" style="--coat:#8d9a92"/>
+
+  <use href="#rail-near" class="edge"/><use href="#rail-near" class="core"/>
+  <rect class="ukiyo-e__rain" width="1224" height="744"/>
+
+  <g style="--line:3px">
+    <path class="ukiyo-e__block bark" d="M72 236C170 170 230 236 330 196C420 160 480 214 592 166C500 228 430 198 344 224C240 262 180 214 80 292Z"/>
+    <path class="ukiyo-e__line" style="stroke-width:6" d="M334 214Q362 252 414 264M190 226Q206 262 246 276"/>
+    <path id="trunk" class="ukiyo-e__block bark" d="M-10-10H72C58 80 98 170 80 270C62 370 30 440 52 560C62 640 40 700 58 760H-10Z"/>
+    <use href="#trunk" style="fill:none"/>
+    <path fill="url(#scales)" d="M-10-10H72C58 80 98 170 80 270C62 370 30 440 52 560C62 640 40 700 58 760H-10Z"/>
+    <use href="#tuft" transform="translate(292 22) scale(1.3 1)"/>
+    <use href="#tuft" transform="translate(208 40) scale(1.4 1.1)"/>
+    <use href="#tuft" transform="translate(116 66) scale(1.5 1.2)"/>
+    <use href="#tuft" transform="translate(262 158) scale(1.2 1)"/>
+    <use href="#tuft" transform="translate(424 150) scale(1.2 .95)"/>
+    <use href="#tuft" transform="translate(166 186) scale(1.4 1.1)"/>
+    <use href="#tuft" transform="translate(338 186) scale(1.4 1.1)"/>
+    <use href="#tuft" transform="translate(592 168) scale(1.1 .9)"/>
+    <use href="#tuft" transform="translate(510 188) scale(1.4 1.1)"/>
+    <use href="#tuft" transform="translate(238 222) scale(1.3 1)"/>
+    <use href="#tuft" transform="translate(424 218) scale(1.2 .9)"/>
+    <use href="#tuft" transform="translate(250 284) scale(1.1 .85)"/>
+    <use href="#tuft" transform="translate(420 274) scale(1.2 .9)"/>
+  </g>
+</svg>
+</main>
+</body>
+</html>

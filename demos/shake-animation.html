@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crabapple Treehouse Club</title>
+<style id="core">
+.shake-animation {
+  --shake-distance: 14px;   /* furthest jolt; keep near 4% of the width */
+  --shake-cycle: 3s;        /* the jolt fills the first 18%, then rest */
+  --shake-count: infinite;  /* 1 = one jolt after a rejected submit */
+  --shake-color: #b8143c;   /* outline, echoes and message */
+  --shake-radius: 14px;     /* corner shared by field and echoes */
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 27rem;
+  padding-inline: var(--shake-distance);
+}
+/* the two echoes stay put at the ends of the travel */
+.shake-animation::before,
+.shake-animation::after {
+  content: "";
+  grid-area: 1 / 1;
+  border: 2px solid color-mix(in srgb, var(--shake-color) 50%, transparent);
+  border-radius: var(--shake-radius);
+  background: color-mix(in srgb, var(--shake-color) 13%, transparent);
+  transform: translateX(calc(var(--shake-distance) * -1));
+}
+.shake-animation::after { transform: translateX(var(--shake-distance)); }
+
+.shake-animation__field {
+  grid-area: 1 / 1;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .7em .85em;
+  border: 3px solid var(--shake-color);
+  border-radius: var(--shake-radius);
+  background: #fff;
+  box-shadow: none;
+  color: #1f2a2a;
+  font: inherit;
+  font-size: 1.25rem;
+  animation: shake-animation var(--shake-cycle) ease-in-out var(--shake-count);
+}
+.shake-animation__field:focus-visible { outline: 3px solid #1f2a2a; outline-offset: 3px; }
+
+.shake-animation__message {
+  grid-area: 2 / 1;
+  margin: .8em 0 0;
+  color: var(--shake-color);
+  font-weight: 600;
+}
+@keyframes shake-animation {
+  0%, 18%, 100% { transform: translateX(0); }
+  2%  { transform: translateX(calc(var(--shake-distance) * -1)); }
+  5%  { transform: translateX(var(--shake-distance)); }
+  8%  { transform: translateX(calc(var(--shake-distance) * -.7)); }
+  11% { transform: translateX(calc(var(--shake-distance) * .5)); }
+  14% { transform: translateX(calc(var(--shake-distance) * -.25)); }
+}
+/* accepted input: everything settles */
+.shake-animation:has(.shake-animation__field:valid) { --shake-color: #23704a; }
+.shake-animation:has(.shake-animation__field:valid)::before,
+.shake-animation:has(.shake-animation__field:valid)::after { display: none; }
+.shake-animation__field:valid { animation: none; }
+.shake-animation__field:valid ~ .shake-animation__message { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shake-animation__field { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #dbe3d3;
+  color: #1f2a2a;
+  font: 18px/1.45 "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+main {
+  --wall: #eceeed;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 22px 124px;
+  overflow: hidden;
+}
+.tree { position: absolute; inset: 0; width: 100%; height: 100%; }
+.house { position: relative; width: 100%; max-width: 660px; }
+.roof {
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px -1px;
+  overflow: visible;
+}
+.door { padding: 22px 64px 38px; background: var(--wall); }
+h1 {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+.hint { margin: 8px 0 28px; color: #4d5a59; text-align: center; }
+
+.entry { --h: 92px; --d: 22px; position: relative; }
+.entry .shake-animation { --shake-distance: var(--d); --shake-radius: 18px; max-width: none; }
+.entry .shake-animation:focus-within { --shake-count: 1; }
+.door:has(button:active) .shake-animation__field { animation: none; }
+.entry .shake-animation__field { height: var(--h); padding: 0 28px; font-size: 36px; font-weight: 500; }
+.entry .shake-animation__message { margin-top: 16px; font-size: 20px; line-height: 32px; }
+
+.marks, .graph { position: absolute; fill: none; stroke: #b8143c; stroke-linecap: round; stroke-linejoin: round; }
+.marks { top: calc(var(--h) / 2 - 32px); left: -36px; width: 27px; height: 64px; stroke-width: 3.5; }
+.marks + .marks { left: auto; right: -36px; transform: scaleX(-1); }
+.graph { top: calc(var(--h) + 11px); right: var(--d); width: 126px; height: 42px; stroke-width: 2.5; }
+.door:has(input:valid) :is(.marks, .graph) { visibility: hidden; }
+
+button {
+  display: block;
+  width: calc(100% - 44px);
+  height: 58px;
+  margin: 26px auto 0;
+  border: 0;
+  border-radius: 18px;
+  background: #24443a;
+  color: #fff;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #18332b; }
+button:active { background: #10251f; }
+button:focus-visible { outline: 3px solid #24443a; outline-offset: 3px; }
+.yes, .door:has(input:valid) .no { display: none; }
+.door:has(input:valid) .yes { display: inline; }
+
+.deck {
+  position: relative;
+  margin: 0 -20px;
+  padding: 9px 12px;
+  border-radius: 4px;
+  background: #5b4333;
+  color: #f4e9d8;
+  font-weight: 600;
+  text-align: center;
+}
+.ladder {
+  position: absolute;
+  top: 100%;
+  right: 11%;
+  width: 62px;
+  height: 480px;
+  border: solid #94704b;
+  border-width: 0 5px;
+  background: repeating-linear-gradient(#0000 0 26px, #94704b 26px 34px);
+}
+@media (max-width: 600px) {
+  .door { padding: 14px 34px 30px; }
+  h1 { font-size: 27px; }
+  .hint { margin-bottom: 24px; font-size: 16px; }
+  .entry { --h: 72px; --d: 12px; }
+  .entry .shake-animation { --shake-radius: 15px; }
+  .entry .shake-animation__field { padding: 0 18px; font-size: 27px; }
+  .entry .shake-animation__message { margin-top: 12px; font-size: 16px; line-height: 26px; }
+  .marks { left: -25px; width: 20px; height: 48px; top: calc(var(--h) / 2 - 24px); }
+  .marks + .marks { right: -25px; }
+  .graph { width: 72px; height: 24px; top: calc(var(--h) + 13px); stroke-width: 3.5; }
+  button { width: calc(100% - 24px); }
+  .ladder { width: 48px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <svg class="tree" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="leaves" width="120" height="104" patternUnits="userSpaceOnUse">
+        <path id="leaf" d="M14 40q10-24 34-24q-6 26-34 24z" fill="#fff" opacity=".07"/>
+        <use href="#leaf" transform="rotate(100 62 44)"/>
+        <use href="#leaf" x="58" y="50"/>
+      </pattern>
+      <g id="crown">
+        <circle cx="640" cy="230" r="350"/>
+        <circle cx="330" cy="300" r="225"/>
+        <circle cx="960" cy="290" r="235"/>
+        <circle cx="205" cy="455" r="150"/>
+        <circle cx="1085" cy="470" r="155"/>
+        <circle cx="430" cy="490" r="150"/>
+        <circle cx="850" cy="490" r="150"/>
+      </g>
+    </defs>
+    <path d="M0 752Q640 690 1280 752V800H0Z" fill="#a9bb97"/>
+    <path d="M540 800Q596 752 590 480H690Q684 752 740 800Z" fill="#6d5240"/>
+    <use href="#crown" fill="#2f5d4b"/>
+    <use href="#crown" fill="#28503f" transform="translate(128 6) scale(.8)"/>
+    <use href="#crown" fill="url(#leaves)"/>
+  </svg>
+
+  <div class="house">
+    <svg class="roof" viewBox="0 0 700 140" aria-hidden="true">
+      <path d="M20 140 350 18 680 140Z" fill="#eceeed"/>
+      <path d="M4 134 350 12 696 134" fill="none" stroke="#33413f" stroke-width="24"/>
+      <circle cx="350" cy="90" r="35" fill="#1c2a29" stroke="#c9cfcd" stroke-width="5"/>
+      <path d="M329 114V73l9 7h24l9-7v41a34 34 0 0 1-42 0Z" fill="#a07b57"/>
+      <g fill="#f8e3a4"><circle cx="341" cy="92" r="8.5"/><circle cx="359" cy="92" r="8.5"/></g>
+      <g fill="#1c2a29"><circle cx="342" cy="93" r="4"/><circle cx="358" cy="93" r="4"/></g>
+      <path d="M346 100h8l-4 8z" fill="#e0a33c"/>
+    </svg>
+
+    <form class="door" method="dialog">
+      <h1><label for="word">What’s the secret word?</label></h1>
+      <p class="hint">Hint: the owl upstairs says it all night.</p>
+
+      <div class="entry">
+        <!-- use:start -->
+        <div class="shake-animation">
+          <input class="shake-animation__field" id="word" type="text" value="acorn" required
+            pattern="\s*[Hh][Oo][Oo][Tt]\s*" title="Ask the owl" aria-label="Secret word"
+            aria-describedby="word-error" autocomplete="off" spellcheck="false">
+          <p class="shake-animation__message" id="word-error">Not the secret word</p>
+        </div>
+        <!-- use:end -->
+        <svg class="marks" viewBox="0 0 24 56" aria-hidden="true"><path id="arcs" d="M20 5Q9 28 20 51M9 14Q2 28 9 42"/></svg>
+        <svg class="marks" viewBox="0 0 24 56" aria-hidden="true"><use href="#arcs"/></svg>
+        <svg class="graph" viewBox="0 0 126 42" aria-hidden="true">
+          <path d="M4 21H122" stroke="#9aa5a3" stroke-width="1.5" stroke-dasharray="2 5"/>
+          <path d="M4 21H16L25 4 37 38 49 9 60 30 70 16 78 21H122"/>
+          <g fill="#b8143c" stroke="none"><circle cx="4" cy="21" r="4"/><circle cx="122" cy="21" r="4"/></g>
+        </svg>
+      </div>
+
+      <button><span class="no">Knock again</span><span class="yes">Climb on up</span></button>
+    </form>
+
+    <div class="ladder"></div>
+    <div class="deck">Crabapple Treehouse Club</div>
+  </div>
+</main>
+</body>
+</html>

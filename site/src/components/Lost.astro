@@ -1,0 +1,11 @@
+---
+import Base from "./Base.astro";
+import { say, type Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+---
+<Base lang={lang} path="/404/" title={t("没有这个页面", "Page not found")} description={t("这个地址没有页面。", "There is no page at this address.")} noindex>
+  <div class="head"><div><h1>{t("这里没有页面", "There is no page here")}</h1><p>{t("词可能改了名字，按意思搜一下。", "The word may have been renamed. Look it up by what it means.")}</p></div></div>
+  <p><button class="btn btn--main" type="button" data-find>{t("找一个词", "Find a word")}</button></p>
+</Base>

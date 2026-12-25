@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dovecote Lane</title>
+<style id="core">
+.badge {
+  --badge-size: 2.25rem;    /* height of the marker; everything scales from it */
+  --badge-color: #d91c2e;   /* marker fill */
+  --badge-ink: #fff;        /* number or word */
+  --badge-ground: #fff;     /* page colour, draws the gap around the marker */
+  --badge-gap: .09;         /* gap width, as a share of the size */
+  --badge-overhang: .22;    /* how far it hangs past the corner, share of the size */
+
+  position: relative;
+  display: inline-grid;
+}
+
+.badge__mark {
+  position: absolute;
+  top: calc(var(--badge-size) * var(--badge-overhang) * -1);
+  right: calc(var(--badge-size) * var(--badge-overhang) * -1);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: var(--badge-size);   /* one digit is a circle, more becomes a pill */
+  height: var(--badge-size);
+  padding: 0 .36em;
+  border-radius: 999px;
+  background: var(--badge-color);
+  box-shadow: 0 0 0 calc(var(--badge-size) * var(--badge-gap)) var(--badge-ground);
+  color: var(--badge-ink);
+  font: 700 calc(var(--badge-size) * .56)/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* No content: a plain dot, centred on the same spot */
+.badge__mark:empty {
+  min-width: 0;
+  width: calc(var(--badge-size) * .5);
+  height: calc(var(--badge-size) * .5);
+  margin: calc(var(--badge-size) * .25);
+  padding: 0;
+}
+</style>
+<style id="scene">
+:root {
+  --ground: #bcdaea;
+  --ink: #17305c;
+  --icon: max(120px, min(19.5vw, 31vh));
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-content: center;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(3, var(--icon));
+  gap: calc(var(--icon) * .2) calc(var(--icon) * .36);
+}
+.intro { align-self: center }
+h1 {
+  margin: 0 0 .4em;
+  font-size: calc(var(--icon) * .19);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.intro p {
+  margin: 0;
+  font-size: max(15px, calc(var(--icon) * .078));
+  line-height: 1.4;
+}
+.app {
+  position: relative;
+  display: block;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.app input { position: absolute; inset: 0; margin: auto; opacity: 0 }
+.app .badge {
+  --badge-size: calc(var(--icon) * .28);
+  --badge-ground: var(--ground);
+  display: grid;
+  transition: transform .2s;
+}
+.app svg {
+  width: 100%;
+  height: auto;
+  border-radius: 23.4%;
+  box-shadow: 0 calc(var(--icon) * .045) 0 var(--lip);
+}
+.app:hover .badge { transform: translateY(-4px) }
+.app:active .badge { transform: translateY(3px) }
+.app :focus-visible + .badge svg { outline: 4px solid var(--ink); outline-offset: 5px }
+.name {
+  display: block;
+  margin-top: calc(var(--icon) * .1);
+  font-size: max(15px, calc(var(--icon) * .083));
+  font-weight: 600;
+  line-height: 1.2;
+}
+.app .badge__mark { transition: transform .25s cubic-bezier(.5, -.4, .7, 1) }
+.app :checked + .badge .badge__mark { transform: scale(0) }
+
+@media (max-width: 720px) {
+  :root { --icon: max(120px, min(38vw, 19vh)) }
+  main { grid-template-columns: repeat(2, var(--icon)); column-gap: calc(var(--icon) * .22) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app .badge__mark { animation: knock 7s ease-in-out infinite }
+  .app:nth-child(3) .badge__mark { animation-delay: 1.4s }
+  .app:nth-child(4) .badge__mark { animation-delay: 2.8s }
+  .app:nth-child(5) .badge__mark { animation-delay: 4.2s }
+  .app:nth-child(6) .badge__mark { animation-delay: 5.6s }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .badge, .app .badge__mark { transition: none }
+}
+@keyframes knock {
+  0%, 10%, 100% { scale: 1 }
+  4% { scale: 1.14 }
+  7% { scale: .97 }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <h1>Dovecote Lane</h1>
+    <p>The morning post has landed. Tap an icon to open it.</p>
+  </div>
+
+  <label class="app" style="--lip:#0c524d">
+    <input type="checkbox">
+    <!-- use:start -->
+    <span class="badge">
+      <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+        <rect width="120" height="120" rx="28" fill="#14756e"/>
+        <rect x="21" y="40" width="78" height="54" rx="7" fill="#efd8ab"/>
+        <path d="M26 40h68c4 0 5 4 2 6L64 72c-2.500 2-5.500 2-8 0L24 46c-3-2-2-6 2-6z" fill="#fffaf0"/>
+        <circle cx="60" cy="71" r="8" fill="#f4bd45"/>
+      </svg>
+      <span class="badge__mark">3</span>
+    </span>
+    <!-- use:end -->
+    <span class="name">Letters</span>
+  </label>
+
+  <label class="app" style="--lip:#d1952a">
+    <input type="checkbox">
+    <span class="badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect width="120" height="120" rx="28" fill="#f6c24d"/>
+        <path d="M60 30l36 16-36 16-36-16z" fill="#d8975a"/>
+        <path d="M24 46l36 16v40L24 86z" fill="#b56f37"/>
+        <path d="M96 46L60 62v40l36-16z" fill="#8f5226"/>
+        <path d="M38 39.800l8-3.600 36 16v14l-8 3.600v-14zM30 66l15 6.700v10L30 76z" fill="#fff0cf"/>
+      </svg>
+      <span class="badge__mark">12</span>
+    </span>
+    <span class="name">Parcels</span>
+  </label>
+
+  <label class="app" style="--lip:#123767">
+    <input type="checkbox">
+    <span class="badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect width="120" height="120" rx="28" fill="#1f569c"/>
+        <circle cx="60" cy="31" r="6" fill="#d99a2b"/>
+        <path d="M49 91a11 11 0 0 0 22 0z" fill="#fff4dc"/>
+        <path d="M60 32c-15 0-23 11-23 26v12c0 5-3 8-6 12-2 3 0 6 3 6h52c3 0 5-3 3-6-3-4-6-7-6-12V58c0-15-8-26-23-26z" fill="#f6c24d"/>
+        <path d="M46 70V58c0-8 3-13 8-15" fill="none" stroke="#fff0cf" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="badge__mark">99+</span>
+    </span>
+    <span class="name">Counter bell</span>
+  </label>
+
+  <label class="app" style="--lip:#5f4e94">
+    <input type="checkbox">
+    <span class="badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect width="120" height="120" rx="28" fill="#8673bd"/>
+        <g transform="rotate(-6 60 66)">
+          <path d="M32 34h56v64H32z" fill="#fffaf0" stroke="#8673bd" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"/>
+          <path d="M40 42h40v48H40z" fill="#bfe0ee"/>
+          <circle cx="67" cy="55" r="6.500" fill="#f6c24d"/>
+          <path d="M40 76c12-13 25-9 40-1v15H40z" fill="#14756e"/>
+          <path d="M40 84c14-6 26-5 40 1v5H40z" fill="#0c524d"/>
+        </g>
+      </svg>
+      <span class="badge__mark">New</span>
+    </span>
+    <span class="name">Stamps</span>
+  </label>
+
+  <label class="app" style="--lip:#dfc48f">
+    <input type="checkbox">
+    <span class="badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <rect width="120" height="120" rx="28" fill="#fff3d9"/>
+        <path d="M55 90v12h-7M67 89v13h-7" fill="none" stroke="#e5813c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M31 41l-12 6 12 4z" fill="#e5a02f"/>
+        <g fill="#8ba1c4">
+          <circle cx="42" cy="45" r="13.500"/>
+          <path d="M29 46c-2 16-1 44 27 46 16 0 24-4 32-8l16 4 2-10c-14-6-30-12-40-20-8-6-10-10-11-14z"/>
+        </g>
+        <path d="M28.500 56c7.500 5 21.500 3 29.500-5.800 2 2.800 5 5.800 8 7.800-11 12-28 13-37 8z" fill="#14756e"/>
+        <path d="M46 73c12-9 30-4 50 6-12 10-42 14-50-6z" fill="#566b94"/>
+        <path d="M72 73l-4 12M82 76l-4 8" stroke="#24345a" stroke-width="3.500" stroke-linecap="round"/>
+        <circle cx="39" cy="43" r="3.200" fill="#17213a" stroke="#fff3d9" stroke-width="1.800"/>
+      </svg>
+      <span class="badge__mark" role="img" aria-label="New activity"></span>
+    </span>
+    <span class="name">Pigeon loft</span>
+  </label>
+</main>
+</body>
+</html>

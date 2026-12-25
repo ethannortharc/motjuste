@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marzipan Row: birthday cake order</title>
+<style id="core">
+.stepper {
+  --stepper-accent: #cf1f45;   /* finished stages, current ring, filled line */
+  --stepper-surface: #fffafa;  /* inside the current marker, colour of the check */
+  --stepper-ink: #5a0f24;      /* labels */
+  --stepper-muted: #8f4458;    /* number and label of stages to come */
+  --stepper-idle: #fde3e8;     /* fill of markers to come */
+  --stepper-track: #f2a0b1;    /* line and outline still to be filled */
+  --stepper-halo: rgb(207 31 69 / .22); /* glow around the current marker */
+  --stepper-size: clamp(44px, 5vw, 64px); /* marker diameter */
+  --stepper-line: 6px;         /* line thickness */
+  display: flex;
+  isolation: isolate;
+  padding-top: calc(var(--stepper-size) * .3);
+  counter-reset: stepper;
+  color: var(--stepper-ink);
+  font: 600 clamp(14px, 1.45vw, 18px)/1.3 ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  font-synthesis: none;
+  text-align: center;
+}
+/* A stage is complete by default; the checked radio makes it current, all after it are upcoming. */
+.stepper__step {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: calc(var(--stepper-size) * .4);
+  counter-increment: stepper;
+  cursor: pointer;
+}
+.stepper__step input { position: absolute; top: 0; opacity: 0; }
+.stepper__step + .stepper__step::before { /* line from the previous marker */
+  content: "";
+  position: absolute;
+  top: calc((var(--stepper-size) - var(--stepper-line)) / 2);
+  right: 50%;
+  width: 100%;
+  height: var(--stepper-line);
+  background: var(--stepper-track) linear-gradient(var(--stepper-accent), var(--stepper-accent)) 0 0 / 100% 100% no-repeat;
+  transition: background-size .4s;
+}
+.stepper__marker {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--stepper-size);
+  height: var(--stepper-size);
+  border: calc(var(--stepper-size) * .07) solid var(--stepper-accent);
+  border-radius: 50%;
+  background: var(--stepper-accent);
+  color: var(--stepper-surface);
+  font-size: calc(var(--stepper-size) * .44);
+  line-height: 1;
+  transition: .3s;
+}
+.stepper__marker::before { content: counter(stepper); grid-area: 1 / 1; opacity: 0; }
+.stepper__marker::after { /* the check */
+  content: "";
+  grid-area: 1 / 1;
+  width: calc(var(--stepper-size) * .17);
+  height: calc(var(--stepper-size) * .36);
+  border: solid;
+  border-width: 0 calc(var(--stepper-size) * .09) calc(var(--stepper-size) * .09) 0;
+  translate: 0 -12%;
+  rotate: 45deg;
+}
+.stepper__step:has(:checked) .stepper__marker {
+  background: var(--stepper-surface);
+  color: var(--stepper-accent);
+  scale: 1.25;
+  box-shadow: 0 0 0 calc(var(--stepper-size) * .12) var(--stepper-halo);
+}
+.stepper__step:has(:checked) ~ .stepper__step { color: var(--stepper-muted); font-weight: 500; }
+.stepper__step:has(:checked) ~ .stepper__step::before { background-size: 0 100%; }
+.stepper__step:has(:checked) ~ .stepper__step .stepper__marker {
+  background: var(--stepper-idle);
+  border-color: var(--stepper-track);
+  color: inherit;
+}
+.stepper__step:has(:checked) .stepper__marker::before,
+.stepper__step:has(:checked) ~ .stepper__step .stepper__marker::before { opacity: 1; }
+.stepper__step:has(:checked) .stepper__marker::after,
+.stepper__step:has(:checked) ~ .stepper__step .stepper__marker::after { opacity: 0; }
+.stepper__step :focus-visible + .stepper__marker { outline: 3px solid var(--stepper-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .stepper__marker, .stepper__step::before { transition: none !important; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --red: #cf1f45; --round: ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  margin: 0; min-height: 100vh; display: grid; grid-template: auto auto 1fr / minmax(0, 1fr);
+  background: #fdc9d3; color: #5a0f24; font: 15px/1.4 system-ui, sans-serif; font-synthesis: none;
+}
+h1, h2, p { margin: 0; }
+h1, h2, b, .go, .back { font-family: var(--round); font-weight: 700; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 48px 0; }
+h1 { font-size: 21px; }
+.stepper { width: min(1100px, 100%); margin: 12px auto 22px; }
+main {
+  counter-reset: total; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 48px; align-items: end;
+  padding: 0 max(48px, (100% - 1240px) / 2) 36px;
+  background: linear-gradient(#f7a3b5, #f7a3b5) bottom / 100% 138px no-repeat;
+}
+.card { display: grid; padding: 30px; border-radius: 30px; background: #fffafa; }
+.panel { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; visibility: hidden; }
+h2 { font-size: 30px; line-height: 1.15; margin-bottom: 6px; }
+.opts { display: grid; gap: 12px; margin: 20px 0; }
+.opt {
+  display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 2px 10px; padding: 14px 16px;
+  border: 2px solid #f6d3da; border-radius: 20px; cursor: pointer;
+}
+.opt:hover { border-color: #f2a0b1; }
+.opt:has(:checked) { border-color: var(--red); background: #ffecf0; }
+.opt:has(:focus-visible) { outline: 3px solid #5a0f24; outline-offset: 2px; }
+.opt b { font-size: 16px; }
+.opt input { width: 22px; height: 22px; margin: 0; accent-color: var(--red); outline: 0; }
+.opt input:checked { counter-increment: total var(--p, 0); }
+.tiles { grid-template-columns: 1fr 1fr; }
+.tiles svg { width: 56px; height: 56px; margin-bottom: 4px; }
+.tiles b, .tiles span { grid-column: 1 / -1; }
+nav { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.go, .back { font-size: 16px; line-height: 22px; padding: 14px 26px; border: 0; border-radius: 99px; cursor: pointer; }
+.go { margin-left: auto; background: var(--red); color: #fff; }
+.go:hover { background: #a91336; }
+.back { padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
+.cake { text-align: center; }
+.cake svg { display: block; width: 100%; height: clamp(230px, 55vh, 560px); }
+.total { margin-top: 10px; font-size: 16px; }
+.total b { font-size: 24px; margin-left: 8px; }
+.total b::after { content: "£" counter(total); }
+#cake { --sponge: #efb866; transform-origin: 240px 304px; transition: transform .4s; }
+#cake g { transition: opacity .3s; }
+.t, .rest { opacity: 0; }
+body:has(#s1:checked) #p1, body:has(#s2:checked) #p2, body:has(#s3:checked) #p3, body:has(#s4:checked) #p4 { visibility: visible; }
+body:has(#berry:checked) .t-berry, body:has(#candle:checked) .t-candle, body:has(#sprinkle:checked) .t-sprinkle,
+body:has(#kiss:checked) .t-kiss, body:has(#s4:checked) .rest { opacity: 1; }
+body:has(#s1:checked) .deco, body:has(#s2:checked) .deco, body:has(#s4:checked) .bag { opacity: 0; }
+body:has(#small:checked) #cake { transform: scale(.8); }
+body:has(#large:checked) #cake { transform: scale(1.12); }
+body:has(#choc:checked) #cake { --sponge: #7a4030; }
+body:has(#pist:checked) #cake { --sponge: #a9b665; }
+[popover] { border: 0; border-radius: 30px; padding: 36px; width: min(380px, 90vw); background: #fffafa; color: inherit; text-align: center; }
+[popover]::backdrop { background: rgb(90 15 36 / .45); }
+[popover] .go { margin-top: 20px; }
+@media (max-width: 860px) {
+  header { padding: 16px 20px 0; }
+  header p { font-size: 13px; }
+  h1 { font-size: 18px; }
+  .stepper { margin: 8px 0 14px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 16px; background: none; }
+  .cake { order: -1; padding-bottom: 34px; background: linear-gradient(#f7a3b5, #f7a3b5) bottom / 100% 104px no-repeat; }
+  .cake svg { height: 250px; }
+  .total { margin-top: 4px; }
+  .card { margin: -20px 16px 0; padding: 22px 20px; border-radius: 26px; }
+  h2 { font-size: 25px; }
+  .opt { padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #cake, #cake g { transition: none; } }
+</style>
+</head>
+<body>
+<header><h1>Marzipan Row</h1><p>Birthday cakes, baked to order</p></header>
+
+<!-- use:start -->
+<div class="stepper" role="radiogroup" aria-label="Order progress">
+  <label class="stepper__step"><input type="radio" name="stage" id="s1"><span class="stepper__marker"></span>Size</label>
+  <label class="stepper__step"><input type="radio" name="stage" id="s2"><span class="stepper__marker"></span>Flavour</label>
+  <label class="stepper__step"><input type="radio" name="stage" id="s3" checked><span class="stepper__marker"></span>Decoration</label>
+  <label class="stepper__step"><input type="radio" name="stage" id="s4"><span class="stepper__marker"></span>Delivery</label>
+</div>
+<!-- use:end -->
+
+<main>
+<div class="card">
+  <section class="panel" id="p1">
+    <h2>How many are coming?</h2><p>Count the ones who always want seconds.</p>
+    <div class="opts">
+      <label class="opt"><b>Six slices</b><input type="radio" name="size" id="small" style="--p:26"><span>A small table, £26</span></label>
+      <label class="opt"><b>Twelve slices</b><input type="radio" name="size" style="--p:38" checked><span>A full living room, £38</span></label>
+      <label class="opt"><b>Twenty slices</b><input type="radio" name="size" id="large" style="--p:54"><span>The whole class, £54</span></label>
+    </div>
+    <nav><label class="go" for="s2">Choose a flavour</label></nav>
+  </section>
+  <section class="panel" id="p2">
+    <h2>What’s inside?</h2><p>Three layers of sponge with whipped cream between.</p>
+    <div class="opts">
+      <label class="opt"><b>Vanilla</b><input type="radio" name="flavour" checked><span>Golden and buttery, included</span></label>
+      <label class="opt"><b>Dark chocolate</b><input type="radio" name="flavour" id="choc" style="--p:3"><span>Made with strong coffee, £3 extra</span></label>
+      <label class="opt"><b>Pistachio</b><input type="radio" name="flavour" id="pist" style="--p:5"><span>Ground nuts, contains almond, £5 extra</span></label>
+    </div>
+    <nav><label class="back" for="s1">Back</label><label class="go" for="s3">Decorate it</label></nav>
+  </section>
+  <section class="panel" id="p3">
+    <h2>What goes on top?</h2><p>Pick as many as you like. We’re halfway round with the icing.</p>
+    <div class="opts tiles">
+      <label class="opt"><svg viewBox="0 0 40 48" aria-hidden="true"><use href="#i-berry"/></svg><input type="checkbox" id="berry" style="--p:6" checked><b>Strawberries</b><span>£6</span></label>
+      <label class="opt"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#i-candle" width="14" height="56" x="4"/><use href="#i-candle" width="14" height="56" x="21"/><use href="#i-candle" width="14" height="56" x="38"/></svg><input type="checkbox" id="candle" style="--p:3" checked><b>Candles</b><span>£3</span></label>
+      <label class="opt"><svg viewBox="0 0 56 56" fill="none" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path stroke="#cf1f45" d="M9 14l9 6M36 30l10-3M14 46l8-5"/><path stroke="#4fa37e" d="M30 8l-2 10M10 32l10 1M40 44l6 6"/><path stroke="#ffb52e" d="M42 12l7 6M28 40l1 10"/></svg><input type="checkbox" id="sprinkle" style="--p:2"><b>Sprinkles</b><span>£2</span></label>
+      <label class="opt"><svg viewBox="0 0 40 44" aria-hidden="true"><use href="#i-kiss"/></svg><input type="checkbox" id="kiss" style="--p:5"><b>Meringues</b><span>£5</span></label>
+    </div>
+    <nav><label class="back" for="s2">Back</label><label class="go" for="s4">Continue to delivery</label></nav>
+  </section>
+  <section class="panel" id="p4">
+    <h2>Where should it go?</h2><p>Boxed, ribboned and kept level all the way.</p>
+    <div class="opts">
+      <label class="opt"><b>I’ll collect it</b><input type="radio" name="way" checked><span>From the shop after 9 am, free</span></label>
+      <label class="opt"><b>Bring it to my door</b><input type="radio" name="way" style="--p:7"><span>Between 10 am and noon, £7</span></label>
+    </div>
+    <nav><label class="back" for="s3">Back</label><button class="go" popovertarget="done">Place the order</button></nav>
+  </section>
+</div>
+
+<div class="cake">
+<svg viewBox="0 0 480 400" role="img" aria-label="A cake on a stand, iced on the left half, bare sponge on the right">
+  <defs>
+    <symbol id="i-berry" viewBox="0 0 40 48"><path fill="#d81f45" d="M20 47C6 39 1 25 4 16 8 7 32 7 36 16 39 25 34 39 20 47Z"/><path stroke="#ffc9a8" stroke-width="2.4" stroke-linecap="round" d="M12 21v2M20 25v2M28 21v2M15 32v2M25 32v2"/><path fill="#3f8f4f" d="M20 1l3 6 10-1-6 6 3 6-10-4-10 4 3-6-6-6 10 1Z"/></symbol>
+    <symbol id="i-candle" viewBox="0 0 20 80"><path fill="#fffafa" stroke="#e98a9e" d="M5 26h10v53H5Z"/><path stroke="#cf1f45" stroke-width="4" d="M5 40l10-6M5 54l10-6M5 68l10-6"/><path stroke="#5a0f24" stroke-width="2" d="M10 26v-7"/><path fill="#ffb52e" d="M10 1C17 10 16 21 10 21S3 10 10 1Z"/></symbol>
+    <symbol id="i-kiss" viewBox="0 0 40 44"><path fill="#fffaf4" stroke="#e98a9e" stroke-width="1.5" d="M20 2C22 12 36 18 38 32 39 42 30 43 20 43S1 42 2 32C4 18 18 12 20 2Z"/><path fill="none" stroke="#f2a0b1" stroke-width="2.5" d="M8 22C16 28 27 25 32 19M3 33C16 40 31 36 37 29"/></symbol>
+    <clipPath id="side"><path d="M70 140V290A170 40 0 0 0 410 290V140Z"/></clipPath>
+    <clipPath id="right"><path d="M264 60H480V400H264Z"/></clipPath>
+  </defs>
+  <path fill="#f0d3d9" d="M204 345Q214 380 166 394H314Q266 380 276 345Z"/>
+  <ellipse cx="240" cy="314" rx="216" ry="44" fill="#e9c1ca"/><ellipse cx="240" cy="305" rx="216" ry="44" fill="#fffafa"/>
+  <g id="cake">
+    <g clip-path="url(#side)"><path style="fill:var(--sponge)" d="M70 140H410V340H70Z"/><path fill="none" stroke="#fff4ec" stroke-width="15" d="M70 192A170 40 0 0 0 410 192M70 242A170 40 0 0 0 410 242"/></g>
+    <ellipse cx="240" cy="140" rx="170" ry="40" style="fill:color-mix(in srgb,var(--sponge) 78%,#fff)"/>
+    <g class="deco">
+      <g class="rest"><g clip-path="url(#right)"><use href="#ice" transform="matrix(-1 0 0 1 480 0)"/></g></g>
+      <g id="ice">
+        <path fill="#fff4ec" d="M70 140A170 40 0 0 1 262 100.3C235 118 290 130 268 150S285 170 276 179C290 205 250 225 268 255S262 300 285 328.6A170 40 0 0 1 70 290Z"/>
+        <path fill="#ee5f7e" d="M70 140A170 40 0 0 1 262 100.3C235 118 290 130 268 150S285 170 276 179V212a11 11 0 0 1-22 0V198a9 9 0 0 0-18 0V232a11 11 0 0 1-22 0V196a9 9 0 0 0-18 0V215a11 11 0 0 1-22 0V194a9 9 0 0 0-18 0V226a11 11 0 0 1-22 0V188a9 9 0 0 0-18 0V204a11 11 0 0 1-22 0V176a6 6 0 0 0-12 0V186a6 6 0 0 1-12 0Z"/>
+        <path fill="none" stroke="#f58ba1" stroke-width="25" stroke-linecap="round" stroke-dasharray="0 23" d="M72 292A170 40 0 0 0 285 328"/>
+      </g>
+      <g class="t t-sprinkle" fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#cf1f45" d="M84 226l6 5M122 262l8-3M176 250l6 6M206 288l8-2M242 262l7 4"/><path stroke="#4fa37e" d="M102 246l2 8M150 280l8 2M192 268l6-5M228 246l-2 8M96 134l7-3M176 162l8 2"/><path stroke="#ffb52e" d="M88 270l7 2M144 248l5 6M170 288l6-5M240 288l5-6M150 112l7 3M226 160l7-3"/></g>
+      <g class="t t-candle"><use href="#i-candle" x="122" y="36" width="20" height="80"/><use href="#i-candle" x="174" y="32" width="20" height="80"/><use href="#i-candle" x="226" y="38" width="20" height="80"/></g>
+      <g class="t t-berry"><use href="#i-berry" x="84" y="98" width="46" height="55"/><use href="#i-berry" x="140" y="108" width="46" height="55"/><use href="#i-berry" x="198" y="112" width="46" height="55"/></g>
+      <g class="t t-kiss"><use href="#i-kiss" x="117" y="131" width="32" height="35"/><use href="#i-kiss" x="175" y="139" width="32" height="35"/><use href="#i-kiss" x="234" y="138" width="32" height="35"/></g>
+      <g class="bag" transform="translate(304 324) rotate(50)"><path fill="#7d6470" d="M-5 0H5L10-26H-10Z"/><path fill="#fffafa" d="M-11-24L-38-128Q0-146 38-128L11-24ZM-14-130L-26-164Q0-152 26-164L14-130Z"/><path fill="#f58ba1" d="M-11-24L-30-98Q0-110 30-98L11-24Z"/></g>
+    </g>
+  </g>
+</svg>
+<p class="total">Your cake so far <b></b></p>
+</div>
+</main>
+
+<div id="done" popover><h2>The oven is on</h2><p>We’ll ring you when your cake is boxed and ready.</p><button class="go" popovertarget="done" popovertargetaction="hide">Lovely</button></div>
+</body>
+</html>

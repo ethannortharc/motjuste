@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skarra Ferries, the 14:20 boat</title>
+<style id="scene">
+:root{--ink:#13232f;--sea:#d8e4e1;--track:#a9bebc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sea);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.25}
+svg{display:block}
+main{display:grid;height:100vh;min-height:740px;grid-template:minmax(0,1fr) max(84px,10.5vh) max(132px,16.5vh)/minmax(0,1fr)}
+.lanes{display:grid;grid-template-columns:270fr 530fr 304fr;column-gap:3.4%;padding:36px 48px 0}
+.lane{display:flex;flex-direction:column;align-items:center;min-width:0}
+.phone{--c:#f4b81c;--t:var(--ink);--w:56px;--h:40px;--p:-56px}
+.web{--c:#1f4fa3;--t:#fff;--w:300px;--h:120px;--p:-100px}
+.chat{--c:#c5361f;--t:#fff;--w:112px;--h:54px;--p:-112px}
+
+/* the three clients */
+.client{flex:none;height:max(276px,34.5vh);width:100%;background:#fff;border:4px solid var(--ink);overflow:hidden}
+.phone .client{width:178px;border-width:8px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.phone .client svg{width:104px;margin-bottom:18px}
+.time{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pier{font-size:27px;font-weight:600;margin-top:8px}
+.bar{background:var(--ink);color:#fff;height:34px;padding:4px 16px;font-size:16px;font-weight:600}
+table{width:100%;height:calc(100% - 34px);border-collapse:collapse;font-size:21px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:0 22px}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-size:15px;font-weight:600;color:#4b606c}
+tr+tr{border-top:1px solid #cdd8dc}
+td:first-child{font-weight:700}
+tr:nth-child(2){background:#dbe6f8}
+.chat .client{border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.chat p{font-size:19px;padding:11px 16px;border-radius:18px;max-width:88%}
+.ask{background:#e3eaec;align-self:flex-end;border-bottom-right-radius:3px!important}
+.say{background:var(--c);color:#fff;font-weight:600;align-self:flex-start;border-bottom-left-radius:3px!important}
+
+/* each backend and its fitted outlet */
+.pipe{flex:1 1 0;min-height:0;width:var(--w);background:var(--c);margin:-1px 0;overflow:hidden}
+.flow{animation:rise 5s linear infinite}
+@keyframes rise{to{transform:translateY(-64px)}}
+@keyframes left{to{transform:translateX(var(--p))}}
+.bff{flex:none;align-self:stretch;height:max(184px,23vh);background:var(--c);color:var(--t);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.web .bff{padding-left:26px}
+.bff b{font-size:29px;font-weight:800;line-height:1.1;letter-spacing:-.01em;margin-bottom:12px}
+code{font:600 17px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.bff small{font-size:15px;font-weight:600;margin-top:10px}
+
+/* shared services */
+.wires{padding:0 48px;min-width:0;min-height:0}
+.wires svg{width:100%;height:100%;overflow:visible}
+#w path,#v path{vector-effect:non-scaling-stroke}
+.wires use{fill:none;stroke-linejoin:round}
+.track{stroke:var(--track);stroke-width:10px}
+.dots{stroke:var(--ink);stroke-width:6px;stroke-linecap:round;stroke-dasharray:0 18;animation:go 1.6s linear infinite}
+@keyframes go{to{stroke-dashoffset:-18px}}
+.wires .tall{display:none}
+.quay{background:var(--ink);color:#eaf2f0;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:0 48px;list-style:none}
+.quay li{text-align:center}
+.quay li+li{border-left:2px solid #3d515e}
+.quay b{display:block;font-size:28px;font-weight:700}
+.quay span{font-size:16px;color:#b4c7c9}
+
+@media (max-width:960px){
+main{min-height:640px;grid-template:minmax(0,1fr)/minmax(0,1fr) 30px 48px}
+.lanes{grid-template:repeat(3,minmax(0,1fr))/minmax(0,1fr);gap:16px;padding:16px 0 16px 12px}
+.lane{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+.client{height:auto;border-width:3px}
+.phone .client{width:106px;height:176px;border-width:5px;border-radius:20px;justify-self:center}
+.phone .pipe{width:calc(100% + 60px);margin-left:-30px}
+.phone .client svg{width:66px;margin-bottom:12px}
+.phone .client{justify-self:end}
+.phone .pipe,.pipe{width:calc(100% + 2px);height:var(--h);margin:0 -1px}
+.flow{animation-name:left}
+.time{font-size:32px}
+.pier{font-size:18px;margin-top:4px}
+.bar{height:26px;padding:4px 8px;font-size:13px}
+table{height:auto;font-size:14px}
+tr{height:29px}
+th,td{padding:0 4px}
+th{font-size:12px}
+th:nth-child(2),td:nth-child(2){display:none}
+.chat .client{border-radius:14px;padding:8px;gap:8px}
+.chat p{font-size:13px;padding:7px 9px;border-radius:12px;max-width:94%}
+.bff,.web .bff{height:100%;padding:10px}
+.bff b{font-size:19px;margin-bottom:10px}
+code{font-size:12px}
+.bff small{font-size:12px}
+.wires{padding:16px 0}
+.wires .wide{display:none}
+.wires .tall{display:block}
+.track{stroke-width:8px}
+.dots{stroke-width:5px}
+.quay{grid-template:repeat(4,1fr)/1fr;padding:16px 0;justify-items:center}
+.quay li{writing-mode:vertical-rl;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.quay li+li{border-left:0;border-top:2px solid #3d515e}
+.quay b{font-size:17px;line-height:1.15}
+.quay span{font-size:12px;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){
+.flow,.dots{animation:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:960px){
+.flow{transform:translateX(-24px)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="p1" width="56" height="64" patternUnits="userSpaceOnUse"><path fill="#13232f" d="M14 10h28v8H14zM14 23h18v8H14z"/></pattern>
+<pattern id="p2" width="100" height="64" patternUnits="userSpaceOnUse"><path fill="#fff" d="M12 8h76v9H12zM12 23h76v9H12zM12 38h76v9H12z"/></pattern>
+<pattern id="p3" width="112" height="64" patternUnits="userSpaceOnUse"><path fill="#fff" d="M32 12h48a13 13 0 0 1 0 26H20V24a12 12 0 0 1 12-12z"/></pattern>
+</defs>
+</svg>
+<main>
+<div class="lanes">
+<section class="lane phone">
+<div class="client">
+<svg viewBox="0 0 90 54" aria-hidden="true"><path fill="#13232f" d="M4 26h82L76 42H14zM20 14h44v9H20zM47 2h11v9H47z"/><path fill="none" stroke="#f4b81c" stroke-width="5" stroke-linecap="round" d="M4 50h82"/></svg>
+<div class="time">14:20</div>
+<div class="pier">Pier 3</div>
+</div>
+<svg class="pipe" aria-hidden="true"><rect class="flow" width="600%" height="300%" fill="url(#p1)"/></svg>
+<div class="bff"><b>Phone backend</b><code>GET /next-boat</code><code>{ leaves, pier }</code><small>phone team, v7</small></div>
+</section>
+<section class="lane web">
+<div class="client">
+<div class="bar">Skarra Ferries</div>
+<table>
+<tr><th>Leaves</th><th>To</th><th>Seats</th><th>Fare</th></tr>
+<tr><td>14:20</td><td>Holm</td><td>38</td><td>€19</td></tr>
+<tr><td>16:05</td><td>Vesk</td><td>112</td><td>€24</td></tr>
+<tr><td>18:40</td><td>Holm</td><td>6</td><td>€19</td></tr>
+<tr><td>21:15</td><td>Vesk</td><td>90</td><td>€24</td></tr>
+</table>
+</div>
+<svg class="pipe" aria-hidden="true"><rect class="flow" width="600%" height="300%" fill="url(#p2)"/></svg>
+<div class="bff"><b>Web backend</b><code>GET /timetable</code><code>{ sailings, seats, fares }</code><small>web team, v31</small></div>
+</section>
+<section class="lane chat">
+<div class="client">
+<p class="ask">Is the sea rough? And what does a bike cost?</p>
+<p class="say">Calm all day. A bike is €6.</p>
+</div>
+<svg class="pipe" aria-hidden="true"><rect class="flow" width="600%" height="300%" fill="url(#p3)"/></svg>
+<div class="bff"><b>Chat backend</b><code>POST /ask</code><code>{ say }</code><small>chat team, v2</small></div>
+</section>
+</div>
+<div class="wires" aria-hidden="true">
+<svg class="wide" viewBox="0 0 1184 100" preserveAspectRatio="none">
+<defs><g id="w"><path d="M135 100V0"/><path d="M230 100V50H350V0"/><path d="M444 100V0"/><path d="M700 100V0"/><path d="M790 100V50H930V0"/><path d="M1036 100V0"/></g></defs>
+<use href="#w" class="track"/><use href="#w" class="dots"/>
+</svg>
+<svg class="tall" viewBox="0 0 30 768" preserveAspectRatio="none">
+<defs><g id="v"><path d="M30 96H0"/><path d="M30 160H15V290H0"/><path d="M30 335H0"/><path d="M30 440H0"/><path d="M30 548H0"/><path d="M30 672H0"/></g></defs>
+<use href="#v" class="track"/><use href="#v" class="dots"/>
+</svg>
+</div>
+<ul class="quay" aria-label="Shared services">
+<li><b>Sailings</b><span>41 fields</span></li>
+<li><b>Seats</b><span>18 fields</span></li>
+<li><b>Fares</b><span>26 fields</span></li>
+<li><b>Weather</b><span>33 fields</span></li>
+</ul>
+</main>
+</body>
+</html>

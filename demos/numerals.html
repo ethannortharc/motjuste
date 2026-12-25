@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmere Tide Almanac, specimen sheet</title>
+<style id="core">
+.numerals {
+  --numerals-lining: "Bodoni 72", Constantia, Cambria, "Libertinus Serif", "EB Garamond", "Noto Serif", serif; /* face for even figures */
+  --numerals-oldstyle: "Bodoni 72 Oldstyle", Constantia, Cambria, "Libertinus Serif", "EB Garamond", "Noto Serif", Georgia, serif; /* face for rising and dipping figures */
+  --numerals-weight: 700;
+  --numerals-ink: #14224a;   /* figures and labels */
+  --numerals-rule: #d4553a;  /* baseline, x-height and top rules */
+  --numerals-band: #f3da86;  /* zone between baseline and x-height */
+  --numerals-columns: 10;    /* figures per line */
+  --numerals-size: 16cqi;    /* figure size, relative to the width */
+  container-type: inline-size;
+  color: var(--numerals-ink);
+}
+.numerals__label {
+  margin: 0 0 10px;
+  font: 600 14px/1.3 system-ui, sans-serif;
+}
+.numerals__row {
+  display: grid;
+  grid-template-columns: repeat(var(--numerals-columns), minmax(0, 1fr));
+  row-gap: .14em;
+  margin: 0 0 20px;
+  font-size: var(--numerals-size);
+  font-weight: var(--numerals-weight);
+  line-height: 0; /* the ruled box below sets the height */
+  text-align: center;
+  white-space: nowrap;
+  overflow-x: clip;
+  isolation: isolate;
+}
+/* An empty inline-block stands on the baseline, so the rules fit any font */
+.numerals__row > span::before {
+  content: "";
+  display: inline-block;
+  box-sizing: content-box;
+  position: relative;
+  z-index: -1;
+  width: 300%;
+  height: .7em;
+  height: 1cap;
+  margin: 0 -150% -2px;
+  border: solid var(--numerals-rule);
+  border-width: 1px 0 2px;
+  background:
+    linear-gradient(var(--numerals-rule) 0 0) 0 calc(100% - 1ex) / 100% 1px no-repeat,
+    linear-gradient(var(--numerals-band) 0 0) 0 100% / 100% 1ex no-repeat;
+}
+
+/* The four kinds: the last two work on any text */
+.numerals--lining { font-family: var(--numerals-lining); font-variant-numeric: lining-nums; }
+.numerals--oldstyle { font-family: var(--numerals-oldstyle); font-variant-numeric: oldstyle-nums; }
+.numerals--oldstyle > span { padding-bottom: .27em; } /* room for 3 4 5 7 9 */
+.numerals--proportional { font-variant-numeric: proportional-nums; }
+.numerals--tabular { font-variant-numeric: tabular-nums; font-kerning: none; }
+
+@container (max-width: 600px) {
+  .numerals__row { --numerals-columns: 5; --numerals-size: 33cqi; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px max(5vw, (100vw - 1320px) / 2);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: 14px;
+  background: #fdf3c9;
+  color: #14224a;
+  font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header { display: flex; justify-content: space-between; gap: 20px; }
+header p, .tides p { margin: 0; }
+header p:first-child { font-weight: 700; }
+.tides {
+  --line: 50px;
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr;
+  padding: 16px 0 6px;
+  border-top: 2px solid;
+}
+.tides h2 { margin: 0 0 14px; font: 600 14px/1.3 system-ui, sans-serif; }
+.stations { font-size: 20px; line-height: var(--line); }
+.heights {
+  position: relative;
+  isolation: isolate;
+  width: max-content;
+  font-size: 48px;
+  line-height: var(--line);
+  white-space: nowrap;
+}
+/* Guides are spaced by real tabular glyph widths */
+.guides {
+  position: absolute;
+  inset: -6px auto -6px 0;
+  z-index: -1;
+  display: flex;
+  overflow: hidden;
+  border-right: 1px solid #d4553a;
+}
+.guides i { font-style: normal; box-shadow: inset 1px 0 #d4553a; }
+.guides i:nth-child(odd) { background: #f3da86; }
+.guides i::before { content: "0"; color: transparent; }
+.guides i:nth-child(5)::before { content: "."; }
+@media (max-width: 640px) {
+  body { padding: 20px; gap: 20px; }
+  .tides { --line: 34px; grid-template-columns: 1fr auto auto; column-gap: 22px; }
+  .tides h2 { font-size: 13px; }
+  .stations { font-size: 14px; }
+  .heights { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+<header><p>Saltmere Tide Almanac</p><p>Specimen sheet</p></header>
+<main>
+<!-- use:start -->
+<div class="numerals">
+  <p class="numerals__label">Lining</p>
+  <p class="numerals__row numerals--lining"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></p>
+  <p class="numerals__label">Oldstyle</p>
+  <p class="numerals__row numerals--oldstyle"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></p>
+</div>
+<!-- use:end -->
+</main>
+<section class="tides">
+  <div>
+    <h2>High water, cm</h2>
+    <p class="stations">Saltmere<br>Corrie Point<br>Wick Sands<br>Ebb Stair</p>
+  </div>
+  <div>
+    <h2>Proportional</h2>
+    <p class="heights numerals--proportional">1117.1<br>1048.6<br>1211.4<br>1390.8<span class="guides numerals--tabular" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+  </div>
+  <div>
+    <h2>Tabular</h2>
+    <p class="heights numerals--tabular">1117.1<br>1048.6<br>1211.4<br>1390.8<span class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+  </div>
+</section>
+</body>
+</html>

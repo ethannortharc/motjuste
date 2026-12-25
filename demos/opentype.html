@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostermill Bakehouse, winter menu</title>
+<style id="core">
+.opentype {
+  --face: "Hoefler Text", Constantia, "Palatino Linotype", "Libertinus Serif", "Linux Libertine O", "EB Garamond", "Noto Serif", serif; /* a font that carries the features */
+  --size: clamp(28px, 5.2cqi, 72px); /* sample size, follows the component's width */
+  --ink: #2a2522;    /* text */
+  --hot: #b8124f;    /* glyphs a feature has changed */
+  --rest: #857b70;   /* switch and rule when a feature is off */
+  --plain: #c9c1b5;  /* panel, features off */
+  --paper: #fcf9f3;  /* panel, features on */
+  --lead: 32px;      /* rule between panel and switch */
+  --cols: 1fr 1fr var(--lead) 48px 112px;
+  container-type: inline-size;
+  width: 100%;
+  color: var(--ink);
+  font: 15px/1.3 system-ui, sans-serif;
+}
+.opentype__heads, .opentype__row { display: grid; grid-template-columns: var(--cols); }
+.opentype__heads { margin: 0 0 10px; font-weight: 600; }
+.opentype__row { font-size: var(--size); cursor: pointer; }
+
+/* Baseline: every optional feature off */
+.opentype__off, .opentype__on {
+  grid-row: 1;
+  padding: .5em;
+  font-family: var(--face);
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-ligatures: no-common-ligatures;
+  font-variant-numeric: lining-nums;
+}
+.opentype__off { grid-column: 1; background: var(--plain); }
+.opentype__on {
+  grid-column: 2 / 4;
+  overflow: hidden;
+  overflow: clip;
+  background: linear-gradient(var(--paper) 0 0) no-repeat 0 / calc(100% - var(--lead)) 100%;
+}
+
+/* The features, one per switch */
+.opentype__row--liga :checked ~ .opentype__on mark { font-variant-ligatures: common-ligatures; }
+.opentype__row--smcp :checked ~ .opentype__on mark { font-variant-caps: small-caps; }
+.opentype__row--onum :checked ~ .opentype__on mark { font-variant-numeric: oldstyle-nums; }
+/* Many system fonts lack frac, so their own fraction glyph stands in.
+   If your font has it, use font-variant-numeric: diagonal-fractions on the mark. */
+.opentype__row--frac :checked ~ .opentype__on [data-glyph] { font-size: 0; }
+.opentype__row--frac :checked ~ .opentype__on [data-glyph]::after { content: attr(data-glyph); font-size: var(--size); }
+
+/* Marked glyphs, with a rule running to their switch */
+.opentype mark { position: relative; display: inline-block; background: none; color: inherit; }
+.opentype mark::before, .opentype__on mark::after {
+  content: ""; position: absolute; left: 0; top: calc(1.2em - 2px);
+  width: 100%; height: 4px; background: var(--rest);
+}
+.opentype__on mark::after { top: calc(1.2em - 1px); width: 100cqi; height: 2px; }
+.opentype :checked ~ .opentype__on mark { color: var(--hot); }
+.opentype :checked ~ .opentype__on mark::before, .opentype :checked ~ .opentype__on mark::after { background: var(--hot); }
+
+.opentype input {
+  appearance: none; -webkit-appearance: none;
+  grid-area: 1 / 4; align-self: end;
+  width: 48px; height: 28px; margin: 0 0 calc(.3em - 14px);
+  font: inherit; cursor: pointer; border-radius: 14px;
+  background: var(--rest) radial-gradient(circle, #fff 10px, transparent 10.5px) no-repeat 0 / 28px 100%;
+  transition: background-position .2s, background-color .2s;
+}
+.opentype input:checked { background-color: var(--hot); background-position: 100%; }
+.opentype input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.opentype__tag { grid-area: 1 / 5; align-self: end; margin: 0 0 calc(.3em - 20px) 14px; }
+.opentype__tag b, .opentype__tag small { display: block; white-space: nowrap; }
+.opentype__tag b { font: 600 20px/22px ui-monospace, Menlo, Consolas, monospace; }
+.opentype__tag small { font-size: 14px; line-height: 18px; }
+
+@container (max-width: 760px) {
+  .opentype__heads { display: flex; gap: 20px; }
+  .opentype__heads span { padding-left: 8px; border-left: 14px solid var(--plain); }
+  .opentype__heads span + span { border-color: var(--paper); }
+  .opentype__row { --size: clamp(26px, 9cqi, 60px); --lead: 14px; grid-template-columns: 1fr var(--lead) 84px; margin-bottom: 12px; }
+  .opentype__off { padding-inline: .4em; }
+  .opentype__on { grid-area: 2 / 1 / 3 / 3; padding-inline: .4em; }
+  .opentype input { grid-area: 2 / 3; }
+  .opentype__tag { grid-area: 1 / 3; align-self: center; margin: 0 0 0 14px; }
+  .opentype__tag small { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .opentype input { transition: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: grid; align-content: center; justify-items: center;
+  padding: 24px 32px;
+  background: #ded8ce; color: #2a2522;
+  font: 15px/1.4 system-ui, sans-serif;
+}
+main { width: 100%; max-width: 1360px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; flex-wrap: wrap; margin-bottom: 36px; }
+h1 { margin: 0; font: 400 30px/1.15 "Hoefler Text", Constantia, "Palatino Linotype", "Noto Serif", serif; }
+.top p, .foot { margin: 0; color: #5a5148; }
+.foot { margin-top: 24px; }
+@media (max-width: 800px) {
+  body { padding: 16px; }
+  .top { margin-bottom: 18px; }
+  h1 { font-size: 25px; }
+  .foot { margin-top: 14px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Ostermill Bakehouse</h1>
+    <p>Winter menu, card 12</p>
+  </header>
+  <!-- use:start -->
+  <div class="opentype">
+    <p class="opentype__heads"><span>Features off</span><span>Features on</span></p>
+    <label class="opentype__row opentype__row--liga">
+      <input type="checkbox" checked aria-label="Ligature">
+      <span class="opentype__tag"><b>liga</b><small>Ligature</small></span>
+      <span class="opentype__off" aria-hidden="true">Warm <mark>fi</mark>g loaf</span>
+      <span class="opentype__on">Warm <mark>fi</mark>g loaf</span>
+    </label>
+    <label class="opentype__row opentype__row--smcp">
+      <input type="checkbox" checked aria-label="Small caps">
+      <span class="opentype__tag"><b>smcp</b><small>Small caps</small></span>
+      <span class="opentype__off" aria-hidden="true">with <mark>dark rye</mark></span>
+      <span class="opentype__on">with <mark>dark rye</mark></span>
+    </label>
+    <label class="opentype__row opentype__row--frac">
+      <input type="checkbox" checked aria-label="Fraction">
+      <span class="opentype__tag"><b>frac</b><small>Fraction</small></span>
+      <span class="opentype__off" aria-hidden="true"><mark>3/4</mark> kilo each</span>
+      <span class="opentype__on"><mark><span data-glyph="¾">3/4</span></mark> kilo each</span>
+    </label>
+    <label class="opentype__row opentype__row--onum">
+      <input type="checkbox" checked aria-label="Old figures">
+      <span class="opentype__tag"><b>onum</b><small>Old figures</small></span>
+      <span class="opentype__off" aria-hidden="true">since <mark>1794</mark></span>
+      <span class="opentype__on">since <mark>1794</mark></span>
+    </label>
+  </div>
+  <!-- use:end -->
+  <p class="foot">One font on both sides. Press any line to switch its feature.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnlee: four tents, one wet night</title>
+<style id="core">
+.comparison-table-focus{
+  --accent:#ff7a1a;  /* your column and the button */
+  --ink:#17211f;     /* text, closing band */
+  --quiet:#4a5351;   /* rival text and marks */
+  --muted:#e9eceb;   /* rival columns */
+  --rivals:3;        /* how many rival columns */
+  --label:36%;       /* width of the feature column */
+  --row:42px;        /* row height */
+  --lift:28px;       /* how far your column rises above the rest */
+  --line:rgb(23 33 31/.13);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:20px;
+  color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.comparison-table-focus *{box-sizing:border-box}
+.comparison-table-focus :is(h1,h2,h3,p){margin:0}
+.comparison-table-focus__intro h1{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+.comparison-table-focus__intro p{margin-top:10px;max-width:22em;color:var(--quiet)}
+
+.comparison-table-focus__matrix{position:relative;isolation:isolate;padding-block:var(--lift) 12px}
+.comparison-table-focus__matrix::before{ /* the raised panel behind your column */
+  content:"";position:absolute;z-index:-1;inset-block:0;left:var(--label);
+  width:calc((100% - var(--label))/(var(--rivals) + 1));
+  border-radius:18px;background:var(--accent);box-shadow:0 16px 36px -10px rgb(176 72 0/.5)}
+.comparison-table-focus__table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:center}
+.comparison-table-focus__table :is(th,td){height:var(--row);padding:0;box-shadow:inset 0 1px var(--line)}
+.comparison-table-focus__table thead :is(th,td){height:60px;box-shadow:none;font-size:17px;font-weight:700;line-height:1.2}
+.comparison-table-focus__table thead td{width:var(--label)}
+.comparison-table-focus__table small{display:block;font-size:14px;font-weight:500}
+.comparison-table-focus__table :is(tbody,tfoot) th{padding-right:16px;text-align:left;font-weight:600;line-height:1.25}
+.comparison-table-focus__table tfoot :is(th,td){height:48px;font-weight:700}
+.comparison-table-focus__table :is(th,td):nth-child(n+3){color:var(--quiet);background:var(--muted) padding-box;border:0 solid transparent;border-width:0 3px}
+.comparison-table-focus__table thead :nth-child(n+3){border-radius:14px 14px 0 0}
+.comparison-table-focus__table tfoot :nth-child(n+3){border-radius:0 0 14px 14px}
+.comparison-table-focus__table thead th:nth-child(2){padding-bottom:14px;font-size:22px;font-weight:800}
+.comparison-table-focus__table tfoot td:nth-child(2){font-size:22px;font-weight:800}
+
+.comparison-table-focus__table [data-mark]::before{content:"";display:block;width:22px;height:22px;margin:auto;background:currentcolor;mask:var(--glyph) center/contain no-repeat}
+.comparison-table-focus__table [data-mark=yes]::before{content:"" / "Yes";--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L19.500 7'/%3E%3C/svg%3E")}
+.comparison-table-focus__table [data-mark=no]::before{content:"" / "No";opacity:.65;--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2.600' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E")}
+.comparison-table-focus__table [data-mark]:nth-child(2){background:radial-gradient(circle,#fff 15px,#fff0 15.5px)}
+
+.comparison-table-focus__details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px 32px}
+.comparison-table-focus__details h3{font-size:16px;line-height:1.4}
+.comparison-table-focus__details p{font-size:14.5px;color:var(--quiet)}
+.comparison-table-focus__cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 14px 14px 28px;border-radius:18px;background:var(--ink);color:#fff}
+.comparison-table-focus__cta h2{font-size:27px;line-height:1.15;letter-spacing:-.02em}
+.comparison-table-focus__button{padding:11px 26px;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:700;text-align:center;text-decoration:none}
+.comparison-table-focus__button:hover{background:#fff}
+.comparison-table-focus__button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (max-width:640px){
+  .comparison-table-focus{--label:33%;--row:44px;--lift:18px}
+  .comparison-table-focus__intro h1{font-size:38px}
+  .comparison-table-focus__table thead th:nth-child(n){font-size:13px;padding-bottom:0}
+  .comparison-table-focus__table small{font-size:12px}
+  .comparison-table-focus__table :is(tbody,tfoot) th{padding-right:8px;font-size:13.5px}
+  .comparison-table-focus__table tfoot td:nth-child(n){font-size:14px}
+  .comparison-table-focus__table :is(th,td):nth-child(n+3){border-width:0 2px}
+  .comparison-table-focus__cta{padding:20px}
+  .comparison-table-focus__button{flex:1}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr;color:#17211f;
+  font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(#fafaf800,#fafaf8 310px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='64' stroke='%23b9c6c6' stroke-width='1.300' stroke-linecap='round'%3E%3Cpath d='m16 4-5 16M50 32l-5 16M64 3l-3 10M27 44l-3 10'/%3E%3C/svg%3E") #dfe7e7}
+.bar,.page{width:min(1120px,100% - 32px);margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;height:52px}
+.bar a{color:inherit;text-decoration:none;font-weight:600}
+.bar a:hover{text-decoration:underline;text-underline-offset:4px}
+.bar a:focus-visible{outline:2px solid;outline-offset:4px;border-radius:2px}
+.bar .logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.bar nav{display:flex;gap:22px}
+.page{align-self:center;padding:6px 0 20px}
+
+/* a tent pitched on top of every column */
+.page .comparison-table-focus__matrix{margin-top:80px}
+.page thead th{position:relative}
+.page thead th::before{content:"";position:absolute;left:50%;bottom:100%;translate:-50% 0;width:54%;aspect-ratio:96/50;background:var(--tent) bottom/contain no-repeat}
+.page thead th:nth-child(2)::before{bottom:calc(100% + var(--lift));width:78%;aspect-ratio:140/74;--tent:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 74'%3E%3Cpath d='M52 7 3 73M98 15l40 58' stroke='%2317211f' stroke-width='1.200'/%3E%3Cpath d='M52 6 13 74h80z' fill='%23ffab69'/%3E%3Cpath d='m52 6 46 8 31 60H92z' fill='%23dc5200'/%3E%3Cpath d='M52 22 36 74h32z' fill='%2317211f'/%3E%3Cpath d='m52 22 16 52h10z' fill='%23fff4e6'/%3E%3C/svg%3E")}
+.page thead th:nth-child(3)::before{--tent:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 50'%3E%3Cpath d='M6 50a42 44 0 0 1 84 0z' fill='%23b7bfbd'/%3E%3Cpath d='M48 6c22 8 30 26 32 44h10A42 44 0 0 0 48 6' fill='%239fa9a6'/%3E%3Cpath d='M32 50a14 27 0 0 1 28 0z' fill='%23737e7b'/%3E%3C/svg%3E")}
+.page thead th:nth-child(4)::before{--tent:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 50'%3E%3Cpath d='M48 5 12 50h72z' fill='%23b7bfbd'/%3E%3Cpath d='m48 5 14 45h22z' fill='%239fa9a6'/%3E%3Cpath d='M48 17 37 50h20z' fill='%23737e7b'/%3E%3C/svg%3E")}
+.page thead th:nth-child(5)::before{--tent:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 50'%3E%3Cpath d='M28 12h36c18 0 28 18 28 38H28z' fill='%239fa9a6'/%3E%3Cpath d='M4 50c0-26 12-38 24-38s24 12 24 38z' fill='%23b7bfbd'/%3E%3Cpath d='M16 50c0-17 6-25 12-25s12 8 12 25z' fill='%23737e7b'/%3E%3C/svg%3E")}
+
+@media (min-width:1080px){ /* headline sits in the empty corner beside the tents */
+  .page :is(.comparison-table-focus__intro,.comparison-table-focus__matrix){grid-area:1/1}
+  .page .comparison-table-focus__intro{width:var(--label);padding-right:20px;align-self:start}
+}
+@media (max-width:640px){
+  .bar nav{gap:16px}
+  .page .comparison-table-focus__matrix{margin-top:22px}
+  .page thead th::before{width:74%}
+  .page thead th:nth-child(2)::before{width:112%}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M13 0 0 20h26z" fill="#ff7a1a"/><path d="M13 7 8 20h10z" fill="#17211f"/></svg>Tarnlee</a>
+  <nav><a href="#">Tents</a><a href="#">Repairs</a><a href="#">Shops</a></nav>
+</header>
+<main class="page">
+<!-- use:start -->
+<section class="comparison-table-focus">
+  <header class="comparison-table-focus__intro">
+    <h1>Four tents,<br>one wet night.</h1>
+    <p>Ours and three rivals, pitched side by side through eleven hours of rain.</p>
+  </header>
+  <div class="comparison-table-focus__matrix">
+    <table class="comparison-table-focus__table">
+      <thead><tr><td></td><th scope="col">Tarnlee<small>£289</small></th><th scope="col">Pellam<small>£345</small></th><th scope="col">Gorsey<small>£310</small></th><th scope="col">Tolven<small>£265</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Every seam taped</th><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="no"></td></tr>
+        <tr><th scope="row">Fly pitches before inner</th><td data-mark="yes"></td><td data-mark="no"></td><td data-mark="no"></td><td data-mark="yes"></td></tr>
+        <tr><th scope="row">5,000 mm groundsheet</th><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="no"></td><td data-mark="no"></td></tr>
+        <tr><th scope="row">Stands without pegs</th><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="no"></td></tr>
+        <tr><th scope="row">Two doors, two porches</th><td data-mark="yes"></td><td data-mark="yes"></td><td data-mark="no"></td><td data-mark="yes"></td></tr>
+        <tr><th scope="row">Packs under 2 kg</th><td data-mark="yes"></td><td data-mark="no"></td><td data-mark="no"></td><td data-mark="yes"></td></tr>
+        <tr><th scope="row">Free repairs for life</th><td data-mark="yes"></td><td data-mark="no"></td><td data-mark="yes"></td><td data-mark="no"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">By morning</th><td>7 of 7</td><td>4 of 7</td><td>3 of 7</td><td>3 of 7</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="comparison-table-focus__details">
+    <div><h3>Roof first, bedroom second</h3><p>The fly goes up on its own, so the inner never meets the rain.</p></div>
+    <div><h3>A floor that shrugs off puddles</h3><p>Kneel on it in standing water. Your sleeping bag stays none the wiser.</p></div>
+    <div><h3>Mended, not binned</h3><p>Send it back torn. It comes home sewn, taped and tested, at no charge.</p></div>
+  </div>
+  <div class="comparison-table-focus__cta">
+    <h2>Sleep dry this season</h2>
+    <a class="comparison-table-focus__button" href="#">Get the Tarnlee, £289</a>
+  </div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

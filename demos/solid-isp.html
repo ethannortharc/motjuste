@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiln wiring, before and after the cut</title>
+<style id="scene">
+:root{--ink:#29242a;--bone:#f3ede2;--red:#c4300f}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#0e3d45;font-family:"Gill Sans","Gill Sans Nova",Candara,"Trebuchet MS",sans-serif}
+main{display:grid;grid-template-columns:42fr 58fr;height:100vh;min-height:560px}
+section{min-width:0;min-height:0;padding:14px 10px}
+svg{display:block;width:100%;height:100%}
+.wide{background:#cdc4be;--fg:var(--ink);--hot:var(--red)}
+.cut{background:#0e3d45;--fg:var(--bone);--hot:#ff6d48}
+.wide .a{--c:#dc9c12}.wide .b{--c:#3ea595}.wide .c{--c:#c977a2}
+.cut .a{--c:#f5c04a}.cut .b{--c:#8fd6c6}.cut .c{--c:#eda9c8}
+text{font-size:22px;fill:var(--ink)}
+.t{font-size:36px;font-weight:700;fill:var(--fg)}
+.s{font-size:22px;fill:var(--fg)}
+.n{font-size:24px;font-weight:700}
+.m text,.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:21px}
+.wide .m text{fill:var(--bone)}
+.m .on,.w{fill:#fff!important}
+.m .on{font-weight:700}
+.mid text,.mid{text-anchor:middle}
+.box{fill:var(--c)}
+.use{fill:none;stroke:var(--c);stroke-width:6}
+.prong{fill:none;stroke:var(--c);stroke-width:13}
+.dead{fill:none;stroke:#857a75;stroke-width:2.2;stroke-dasharray:7 6}
+.stub{fill:none;stroke:#857a75;stroke-width:7}
+.port{fill:none;stroke-linecap:round;stroke-width:17;stroke:var(--ink)}
+.port.i{stroke-width:9;stroke:var(--bone)}
+.line{fill:none;stroke:var(--hot);stroke-width:4}
+.bead{fill:none;stroke:var(--hot);stroke-width:17;stroke-linecap:round;stroke-dasharray:.1 49.9;stroke-dashoffset:-25;animation:run 3.6s linear infinite}
+.r{fill:var(--red)}
+@keyframes run{from{stroke-dashoffset:-50}to{stroke-dashoffset:0}}
+@media (max-width:760px){
+main{display:block;height:auto;min-height:0}
+section{padding:10px 4px}
+svg{height:auto}
+}
+@media (prefers-reduced-motion:reduce){.bead{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="wide">
+<svg viewBox="0 0 640 760" role="img" aria-label="Three clients are each wired to all seven methods of one kiln interface. When calibrate changes, all three must rebuild.">
+<defs>
+<pattern id="brick" width="44" height="32" patternUnits="userSpaceOnUse"><path d="M0 1H44M0 17H44M10 1V17M32 17V33" fill="none" stroke="#d3c6b5" stroke-width="2"/></pattern>
+<path id="arch" d="M350 730V250a133 133 0 0 1 266 0V730Z"/>
+<g id="kiln">
+<path d="M538 104h34v50h-34z" fill="#d8cbb9"/>
+<use href="#arch" fill="#f3ede2"/><use href="#arch" fill="url(#brick)"/>
+<path d="M336 726h294v16H336z" fill="#a8988a"/>
+<path d="M441 164h84v42h-84z" fill="#f3ede2" stroke="#29242a" stroke-width="2.5"/>
+<text class="n" x="483" y="193" text-anchor="middle">Kiln</text>
+</g>
+<path id="seven" d="M150-42h16M150-28h16M150-14h16M150 0h16M150 14h16M150 28h16M150 42h16"/>
+<path id="body" d="M34-58H150V58H34L20 44V-44Z"/>
+<path id="flag" d="M20 17H150V48H24L20 44Z"/>
+<path id="h1" pathLength="100" d="M160 328C270 328 270 600 372 600"/>
+<path id="h2" pathLength="100" d="M160 508C270 508 270 600 372 600"/>
+<path id="h3" pathLength="100" d="M160 688C270 688 270 600 372 600"/>
+<path id="h4" pathLength="100" d="M160 635H372"/>
+</defs>
+<text class="t" x="20" y="54">One interface for everyone</text>
+<text class="s" x="20" y="90">Change calibrate(): three clients rebuild</text>
+<use href="#kiln"/>
+<path d="M372 226H594V704H372Z" fill="#29242a"/>
+<path class="dead" d="M164 300C270 300 270 480 372 480M164 314C270 314 270 540 372 540M164 342C270 342 270 660 372 660M164 438C270 438 270 300 372 300M164 452C270 452 270 360 372 360M164 466C270 466 270 420 372 420M164 522C270 522 270 660 372 660M164 618C270 618 270 300 372 300M164 632C270 632 270 360 372 360M164 646C270 646 270 420 372 420M164 660C270 660 270 480 372 480M164 674C270 674 270 540 372 540"/>
+<g class="stub"><use href="#seven" y="300"/><use href="#seven" y="480"/><use href="#seven" y="660"/></g>
+<path class="use a" d="M150 258C270 258 270 300 372 300M150 272C270 272 270 360 372 360M150 286C270 286 270 420 372 420"/>
+<path class="use b" d="M150 480H372M150 494C270 494 270 540 372 540"/>
+<path class="use c" d="M150 702C270 702 270 660 372 660"/>
+<g class="line"><use href="#h1"/><use href="#h2"/><use href="#h3"/></g>
+<g class="m">
+<path class="r" d="M372 578H594V622H372Z"/>
+<text x="394" y="260" font-weight="700">KilnOps</text>
+<text x="394" y="307">load()</text><text x="394" y="367">fire()</text><text x="394" y="427">unload()</text>
+<text x="394" y="487">readTemp()</text><text x="394" y="547">onOverheat()</text>
+<text class="on" x="394" y="607">calibrate()</text><text x="394" y="667">swapCoil()</text>
+</g>
+<path id="pl" class="port" d="M372 300h.1M372 360h.1M372 420h.1M372 480h.1M372 540h.1M372 600h.1M372 660h.1"/>
+<path class="port i" d="M372 300h.1M372 360h.1M372 420h.1M372 480h.1M372 540h.1M372 600h.1M372 660h.1"/>
+<use href="#h1" class="bead"/><use href="#h2" class="bead"/><use href="#h3" class="bead"/>
+<g class="mid">
+<g class="a" transform="translate(0 300)"><use href="#body" class="box"/><use href="#flag" class="r"/><text class="n" x="85" y="-26">Studio</text><text class="n" x="85" y="2">app</text><text class="w" x="85" y="39">rebuild</text></g>
+<g class="b" transform="translate(0 480)"><use href="#body" class="box"/><use href="#flag" class="r"/><text class="n" x="85" y="-26">Alarm</text><text class="n" x="85" y="2">panel</text><text class="w" x="85" y="39">rebuild</text></g>
+<g class="c" transform="translate(0 660)"><use href="#body" class="box"/><use href="#flag" class="r"/><text class="n" x="85" y="-26">Repair</text><text class="n" x="85" y="2">tablet</text><text class="w" x="85" y="39">rebuild</text></g>
+</g>
+</svg>
+</section>
+<section class="cut">
+<svg viewBox="0 0 640 760" role="img" aria-label="The same kiln with three small interfaces. Each client is wired only to the methods it uses, so changing calibrate reaches only the repair tablet.">
+<text class="t" x="20" y="54">One interface per client</text>
+<text class="s" x="20" y="90">Change calibrate(): one client rebuilds</text>
+<use href="#kiln"/>
+<path class="box a" d="M372 226H594V388H372Z"/>
+<path class="box b" d="M372 422H594V546H372Z"/>
+<path class="box c" d="M372 580H594V704H372Z"/>
+<path class="use a" d="M150 281H372M150 319H372M150 357H372"/>
+<path class="use b" d="M150 477H372M150 515H372"/>
+<path class="use c" d="M150 673H372"/>
+<use href="#h4" class="line"/>
+<path class="prong a" d="M148 281h22M148 319h22M148 357h22"/>
+<path class="prong b" d="M148 477h22M148 515h22"/>
+<path class="prong c" d="M148 635h22M148 673h22"/>
+<g class="m">
+<path class="r" d="M372 617H594V653H372Z"/>
+<text x="394" y="288">load()</text><text x="394" y="326">fire()</text><text x="394" y="364">unload()</text>
+<text x="394" y="484">readTemp()</text><text x="394" y="522">onOverheat()</text>
+<text class="on" x="394" y="642">calibrate()</text><text x="394" y="680">swapCoil()</text>
+</g>
+<text class="n" x="394" y="256">Firing</text><text class="n" x="394" y="452">Monitoring</text><text class="n" x="394" y="608">Servicing</text>
+<path class="port" d="M372 281h.1M372 319h.1M372 357h.1M372 477h.1M372 515h.1M372 635h.1M372 673h.1"/>
+<path class="port i" d="M372 281h.1M372 319h.1M372 357h.1M372 477h.1M372 515h.1M372 635h.1M372 673h.1"/>
+<use href="#h4" class="bead"/>
+<g class="mid">
+<g class="a" transform="translate(0 319)"><use href="#body" class="box"/><text class="n" x="85" y="-26">Studio</text><text class="n" x="85" y="2">app</text><text x="85" y="39">untouched</text></g>
+<g class="b" transform="translate(0 496)"><use href="#body" class="box"/><text class="n" x="85" y="-26">Alarm</text><text class="n" x="85" y="2">panel</text><text x="85" y="39">untouched</text></g>
+<g class="c" transform="translate(0 654)"><use href="#body" class="box"/><use href="#flag" class="r"/><text class="n" x="85" y="-26">Repair</text><text class="n" x="85" y="2">tablet</text><text class="w" x="85" y="39">rebuild</text></g>
+</g>
+</svg>
+</section>
+</main>
+</body>
+</html>

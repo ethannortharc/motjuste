@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern Island Ferry: seat booking</title>
+<style id="scene">
+:root{
+  --sea:#0b3140; --ink:#06222d;
+  --r4:#5aa3b0; --r3:#93c9cb; --r2:#d2ebe3; --core:#ffc02e; --swap:#ff8663;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --chart:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:var(--sea);color:#eef7f3;font-family:var(--sans);
+  display:grid;grid-template-columns:minmax(0,440px) auto;
+  grid-template-areas:"h s" "l s";grid-template-rows:1fr 1fr;
+  justify-content:center;column-gap:56px;row-gap:34px;padding:12px 40px;
+}
+header{grid-area:h;align-self:end}
+header p{font:italic 18px/1.4 var(--chart);color:var(--r3);margin-bottom:12px}
+h1{font-size:36px;line-height:1.4;font-weight:700;letter-spacing:-.015em}
+h1 span{display:block;text-wrap:balance}
+h1 span+span{color:var(--core)}
+
+/* the bottom spoke, read as a list */
+ol{grid-area:l;align-self:start;list-style:none}
+li{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  height:54px;padding:0 18px;color:var(--ink);font-size:16px;
+}
+li b{font-size:18px;font-weight:700}
+li:nth-child(1){background:var(--swap)}
+li:nth-child(2){background:var(--r3);margin-left:18px}
+li:nth-child(3){background:var(--r2);margin-left:36px}
+li:nth-child(4){background:var(--core);margin-left:54px;height:66px}
+li:nth-child(4) span{font-weight:700;font-size:18px}
+
+svg{
+  grid-area:s;align-self:center;display:block;height:auto;
+  width:clamp(520px,min(54vw,84vh),900px);
+}
+text{fill:var(--ink);text-anchor:middle;font-family:var(--sans);font-size:22px;font-weight:600}
+.name{font:italic 400 22px var(--chart)}
+.rule{font-size:26px;font-weight:700}
+.flow{
+  fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:.1 12;animation:inward 1.6s linear infinite;
+}
+.head{fill:var(--ink)}
+.slot{fill:#08222d;stroke:var(--r3);stroke-width:2;stroke-dasharray:6 6}
+.piece .w{fill:var(--swap);stroke:var(--sea);stroke-width:5}
+.piece .n{fill:var(--swap)}
+.piece{transform-origin:0 0;animation:swap 16s ease-in-out infinite}
+.a{--a:-34deg;transform:rotate(-34deg) translateY(114px)}
+.b{--a:34deg;transform:rotate(0deg) translateY(52px);animation-delay:-8s}
+
+@keyframes inward{to{stroke-dashoffset:-24.2}}
+@keyframes swap{
+  0%{transform:rotate(0deg) translateY(114px)}
+  7%,33%{transform:rotate(0deg) translateY(0)}
+  40%{transform:rotate(0deg) translateY(114px)}
+  47%,93%{transform:rotate(var(--a)) translateY(114px)}
+  100%{transform:rotate(0deg) translateY(114px)}
+}
+
+@media (max-width:900px){
+  body{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;padding:14px 0 16px;
+  }
+  header,ol{width:100%;max-width:560px;padding:0 16px}
+  header p{font-size:14px;margin-bottom:4px}
+  h1{font-size:23px}
+  svg{width:min(100vw,560px)}
+  text,.name{font-size:27px}
+  li{height:40px;padding:0 12px;font-size:14px}
+  li b,li:nth-child(4) span{font-size:15px}
+  li:nth-child(2){margin-left:10px}
+  li:nth-child(3){margin-left:20px}
+  li:nth-child(4){margin-left:30px;height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flow,.piece{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <p>Tern Island Ferry, seat booking</p>
+  <h1><span>Change the database.</span><span>The seat rule never notices.</span></h1>
+</header>
+
+<svg viewBox="0 0 800 912" role="img" aria-label="Four concentric rings of a ferry booking system. All arrows point inward to the seat rule in the centre. On the outer ring one database piece is being exchanged for another.">
+  <defs>
+    <path id="t4" d="M-340 0A340 340 0 0 1 340 0"/>
+    <path id="t3" d="M-251 0A251 251 0 0 1 251 0"/>
+    <path id="t2" d="M-164 0A164 164 0 0 1 164 0"/>
+    <path id="wedge" d="M-108 376.8A392 392 0 0 0 108 376.8L83.2 290.3A302 302 0 0 1-83.2 290.3Z"/>
+    <path id="heads" d="M-12 314L0 290L12 314ZM-12 226L0 202L12 226ZM-12 140L0 116L12 140Z"/>
+  </defs>
+  <g transform="translate(400 400)">
+    <circle r="392" fill="#5aa3b0"/>
+    <use href="#wedge" class="slot"/>
+    <circle r="302" fill="#93c9cb"/>
+    <circle r="214" fill="#d2ebe3"/>
+    <circle r="128" fill="#ffc02e"/>
+
+    <path class="flow" d="M263 263L99 99M-263 263L-99 99M263-263L99-99M-263-263L-99-99"/>
+    <g class="head">
+      <use href="#heads" transform="rotate(45)"/>
+      <use href="#heads" transform="rotate(135)"/>
+      <use href="#heads" transform="rotate(225)"/>
+      <use href="#heads" transform="rotate(315)"/>
+      <path d="M-12 226L0 204L12 226ZM-12 140L0 118L12 140Z"/>
+    </g>
+
+    <text class="name"><textPath href="#t4" startOffset="50%">Frameworks &amp; drivers</textPath></text>
+    <text class="name"><textPath href="#t3" startOffset="50%">Interface adapters</textPath></text>
+    <text class="name"><textPath href="#t2" startOffset="50%">Use cases</textPath></text>
+    <text class="name" y="-83">Entities</text>
+
+    <text><tspan x="-347" y="-9">Card</tspan><tspan x="-347" dy="1.42em">till</tspan></text>
+    <text><tspan x="-258" y="-9">Till</tspan><tspan x="-258" dy="1.42em">link</tspan></text>
+    <text><tspan x="-171" y="-9">Take</tspan><tspan x="-171" dy="1.42em">fare</tspan></text>
+    <text><tspan x="171" y="-9">Book</tspan><tspan x="171" dy="1.42em">seat</tspan></text>
+    <text><tspan x="258" y="-9">Seat</tspan><tspan x="258" dy="1.42em">form</tspan></text>
+    <text><tspan x="347" y="-9">Web</tspan><tspan x="347" dy="1.42em">page</tspan></text>
+    <text y="178">Cancel trip</text>
+    <text y="264">Booking store</text>
+
+    <text class="rule"><tspan x="0" y="-36">Never sell more</tspan><tspan x="0" y="2">seats than the</tspan><tspan x="0" y="40">boat has</tspan></text>
+    <path class="head" d="M-44 80H44L32 99H-32ZM-24 66H18V76H-24Z"/>
+
+    <g class="piece a">
+      <use href="#wedge" class="w"/>
+      <path class="n" d="M-15 307L0 285L15 307Z"/>
+      <text><tspan x="0" y="337">SQL</tspan><tspan x="0" dy="1.42em">database</tspan></text>
+    </g>
+    <g class="piece b">
+      <use href="#wedge" class="w"/>
+      <path class="n" d="M-15 307L0 285L15 307Z"/>
+      <text><tspan x="0" y="337">Cloud</tspan><tspan x="0" dy="1.42em">database</tspan></text>
+    </g>
+  </g>
+</svg>
+
+<ol>
+  <li><b>Any database</b><span>needs Booking store</span></li>
+  <li><b>Booking store</b><span>needs Cancel trip</span></li>
+  <li><b>Cancel trip</b><span>needs Seat rule</span></li>
+  <li><b>Seat rule</b><span>needs nothing</span></li>
+</ol>
+</body>
+</html>

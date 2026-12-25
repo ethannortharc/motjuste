@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing Cherry Pie</title>
+<style id="scene">
+:root{--ink:#35182d;--wall:#c9dabd;--light:#f8f1b6;--pink:#f4c6cd;--lid:#e39fac;--red:#b8163a;--pale:#f5f3e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font-family:"Gill Sans","Gill Sans MT","Trebuchet MS",Verdana,sans-serif;line-height:1.2}
+main{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+ul,ol{list-style:none}
+svg{display:block}
+
+/* the evidence, standing on a shelf */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:26px 52px 0;border-bottom:9px solid var(--ink)}
+h1{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.01em;padding-bottom:20px}
+.clues{display:flex;gap:44px}
+.clues li{display:flex;align-items:flex-end;gap:12px;font-size:20px}
+.clues svg{width:76px;height:76px;flex:none}
+.clues span{padding-bottom:20px;max-width:6.2em}
+
+/* three explanations on one counter */
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto}
+article{display:contents}
+.pile{grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:18px}
+.pile>*{position:relative}
+h2{font-size:27px;line-height:1.1;font-weight:700;text-align:center;margin-bottom:10px}
+.stack{width:100%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
+.who{height:142px;width:152px;overflow:visible}
+ol{width:min(244px,100% - 22px)}
+ol li{position:relative;margin-top:8px;min-height:36px;padding:7px 6px 9px;display:grid;place-items:center;text-align:center;font-size:17px;background:var(--pink);transform:translateX(calc(var(--o,0)*var(--k,2.6px)))}
+ol li::before{content:"";position:absolute;left:-4px;right:-4px;top:-8px;height:9px;background:var(--lid);border-radius:2px 2px 0 0}
+.tall li:nth-child(1){--o:-4}
+.tall li:nth-child(2){--o:3}
+.tall li:nth-child(3){--o:-3}
+.tall li:nth-child(4){--o:4}
+.pick ol li{background:var(--red);color:#fff}
+.pick ol li::before{background:#8d0c2a}
+
+.lamp{position:absolute;top:0;left:50%;width:120px;height:76px;margin-left:-60px}
+.cone{position:absolute;inset:70px 0 0;background:var(--light);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+
+.front{grid-row:2;background:var(--ink);color:var(--pale);padding:12px 12px 20px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.pick .front{background:var(--red);color:#fff}
+.n{display:flex;align-items:baseline;gap:9px;font-size:20px}
+.n b{font-size:50px;line-height:.95}
+.fit{display:flex;align-items:center;gap:7px;font-size:16px}
+.fit i{width:40px;height:40px;border-radius:50%;background:var(--pale);color:var(--ink);display:grid;place-items:center;border:2px solid var(--pale)}
+.fit svg{width:27px;height:27px}
+.fit .no{background:none;border:2px dashed #b48ba8;color:#b48ba8;position:relative}
+.fit .no::after{content:"";position:absolute;width:44px;height:3px;background:#f4c6cd;transform:rotate(-45deg)}
+.fit span{margin-left:6px}
+.v{font-size:19px}
+.pick .v{font-size:25px;line-height:1;font-weight:700;color:var(--light)}
+
+.tall .stack{animation:sway 7s ease-in-out infinite alternate}
+.tail{transform-origin:106px 142px;animation:swish 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+@keyframes swish{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+
+@media(max-width:760px){
+header{display:block;padding:18px 12px 0;border-bottom-width:6px}
+h1{font-size:31px;text-align:center;padding-bottom:8px}
+.clues{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.clues li{flex-direction:column;align-items:center;gap:2px;font-size:14px;text-align:center}
+.clues svg{width:46px;height:46px}
+.clues span{padding-bottom:9px;max-width:none}
+h2{font-size:17px;margin-bottom:7px}
+.who{height:94px;width:100px}
+ol li{font-size:13px;padding:5px 3px 6px;min-height:30px;--k:1px}
+.lamp{width:78px;height:50px;margin-left:-39px}
+.cone{top:46px}
+.front{padding:9px 5px 14px;gap:7px}
+.n{flex-direction:column;align-items:center;gap:0;font-size:14px}
+.n b{font-size:38px}
+.fit{flex-wrap:wrap;justify-content:center;gap:4px;font-size:13px}
+.fit i{width:32px;height:32px}
+.fit svg{width:21px;height:21px}
+.fit .no::after{width:34px}
+.fit span{margin:0;flex-basis:100%}
+.v{font-size:14px}
+.pick .v{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.tall .stack,.tail{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="pie" viewBox="0 0 48 48"><path d="M9 29a15 14 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/><path d="M3 32h42v4h-3l-5 12H11L6 36H3z" fill="currentColor"/></symbol>
+<symbol id="paw" viewBox="0 0 48 48"><g fill="currentColor"><path d="M24 23c8 0 14 9 14 15 0 5-4 7-8 6-4-1-8-1-12 0-4 1-8-1-8-6 0-6 6-15 14-15z"/><ellipse cx="7.500" cy="21" rx="4.500" ry="6.500" transform="rotate(-22 7.500 21)"/><ellipse cx="18" cy="11" rx="5" ry="7.500"/><ellipse cx="30" cy="11" rx="5" ry="7.500"/><ellipse cx="40.500" cy="21" rx="4.500" ry="6.500" transform="rotate(22 40.500 21)"/></g></symbol>
+<symbol id="win" viewBox="0 0 48 48"><path d="M7 4h35v36H7z" fill="none" stroke="currentColor" stroke-width="3.500"/><path d="M7 4l19 7v36L7 40z" fill="currentColor"/><path d="M11 10l11 4v11l-11-3zM11 26l11 3v11l-11-4z" fill="#f8f1b6"/></symbol>
+<pattern id="stripe" width="20" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h20v16H0z" fill="#f5f3e6"/><path d="M0 0h20v8H0z" fill="#35182d"/></pattern>
+</defs>
+</svg>
+<main>
+<header>
+<h1>Who took the pie?</h1>
+<ul class="clues">
+<li><svg aria-hidden="true"><use href="#pie"/></svg><span>Cherry pie gone</span></li>
+<li><svg aria-hidden="true"><use href="#paw"/></svg><span>Paw prints in flour</span></li>
+<li><svg aria-hidden="true"><use href="#win"/></svg><span>Window left ajar</span></li>
+</ul>
+</header>
+<section class="stage">
+
+<article>
+<div class="pile">
+<h2>A miscount</h2>
+<div class="stack">
+<svg class="who" viewBox="0 0 160 150" aria-hidden="true">
+<path d="M34 150q0-50 46-50t46 50z" fill="#f5f3e6"/>
+<path d="M68 98h24l-12 16z" fill="#35182d"/>
+<circle cx="80" cy="72" r="30" fill="#eeb79f"/>
+<path d="M52 58V40Q34 36 38 20 44 6 60 11 68-2 82 2 96-2 102 11 118 8 122 22 124 36 108 40V58z" fill="#f5f3e6"/>
+<path d="M52 52h56v8H52z" fill="#dcd8c2"/>
+<g fill="#35182d"><circle cx="69" cy="72" r="3.500"/><circle cx="91" cy="72" r="3.500"/><path d="M80 82q-8-5-18 4 10 5 18 0 8 5 18 0-10-9-18-4z"/><path d="M112 104h42v40h-42z"/></g>
+<path d="M120 113v22M127 113v22M134 113v22M141 113v22M116 131l31-14" stroke="#f5f3e6" stroke-width="2.500" fill="none"/>
+</svg>
+<ol><li>One pie never got baked</li></ol>
+</div>
+</div>
+<div class="front">
+<p class="n"><b>1</b> assumption</p>
+<div class="fit"><i><svg aria-hidden="true"><use href="#pie"/></svg></i><i class="no"><svg aria-hidden="true"><use href="#paw"/></svg></i><i class="no"><svg aria-hidden="true"><use href="#win"/></svg></i><span>explains 1 of 3</span></div>
+<p class="v">Out: doesn’t fit the clues</p>
+</div>
+</article>
+
+<article class="pick">
+<div class="pile">
+<div class="cone" style="position:absolute"></div>
+<svg class="lamp" style="position:absolute" viewBox="0 0 120 76" aria-hidden="true"><path d="M60 0v34" stroke="#35182d" stroke-width="4"/><path d="M48 32h24q30 10 34 40H14q4-30 34-40z" fill="#35182d"/><path d="M42 72h36a18 9 0 0 1-36 0z" fill="#f8f1b6"/></svg>
+<h2>A stray cat</h2>
+<div class="stack">
+<svg class="who" viewBox="0 0 160 150" aria-hidden="true">
+<path class="tail" d="M104 142q46 4 42-30-2-16 8-24" fill="none" stroke="#35182d" stroke-width="12" stroke-linecap="round"/>
+<g fill="#35182d"><path d="M62 54Q43 90 43 130q0 20 17 20h40q17 0 17-20 0-40-19-76z"/><path d="M51 30L54 3l19 14q7-2 14 0L106 3l3 27q4 12-3 22-10 13-26 13T54 52q-7-10-3-22z"/></g>
+<g fill="#f8f1b6"><ellipse cx="68" cy="37" rx="7" ry="6"/><ellipse cx="92" cy="37" rx="7" ry="6"/></g>
+<g fill="#35182d"><ellipse cx="69" cy="37" rx="2" ry="5.500"/><ellipse cx="91" cy="37" rx="2" ry="5.500"/></g>
+<path d="M76 46h8l-4 5z" fill="#f4c6cd"/>
+<path d="M80 150v-28M64 150v-9M96 150v-9" stroke="#c9dabd" stroke-width="2" fill="none"/>
+<path d="M60 49l-22-3M60 53l-21 5M100 49l22-3M100 53l21 5" stroke="#35182d" stroke-width="1.800"/>
+</svg>
+<ol><li>A stray was about</li><li>It was hungry</li></ol>
+</div>
+</div>
+<div class="front">
+<p class="n"><b>2</b> assumptions</p>
+<div class="fit"><i><svg aria-hidden="true"><use href="#pie"/></svg></i><i><svg aria-hidden="true"><use href="#paw"/></svg></i><i><svg aria-hidden="true"><use href="#win"/></svg></i><span>explains 3 of 3</span></div>
+<p class="v">Check this first</p>
+</div>
+</article>
+
+<article class="tall">
+<div class="pile">
+<h2>A crafty thief</h2>
+<div class="stack">
+<svg class="who" viewBox="0 0 160 150" aria-hidden="true">
+<path d="M36 150q0-50 44-50t44 50z" fill="url(#stripe)"/>
+<circle cx="80" cy="68" r="31" fill="#eeb79f"/>
+<path d="M47 56Q46 20 80 20t33 36z" fill="#35182d"/>
+<path d="M45 50h70v10H45z" fill="#6d4562"/>
+<path d="M49 64h62v9q-6 11-20 9-7-1-11-7-4 6-11 7-14 2-20-9z" fill="#35182d"/>
+<g fill="#f5f3e6"><ellipse cx="67" cy="72" rx="5" ry="4"/><ellipse cx="93" cy="72" rx="5" ry="4"/></g>
+<path d="M71 90q10 5 18-2" stroke="#35182d" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+<path d="M134 146V84" stroke="#6d4562" stroke-width="6" stroke-linecap="round"/>
+<use href="#paw" x="114" y="42" width="40" height="40" color="#35182d"/>
+<circle cx="133" cy="124" r="9" fill="#eeb79f"/>
+</svg>
+<ol><li>A thief was about</li><li>He wanted only pie</li><li>He owned fake paws</li><li>He stamped the flour</li><li>Nobody heard him</li></ol>
+</div>
+</div>
+<div class="front">
+<p class="n"><b>5</b> assumptions</p>
+<div class="fit"><i><svg aria-hidden="true"><use href="#pie"/></svg></i><i><svg aria-hidden="true"><use href="#paw"/></svg></i><i><svg aria-hidden="true"><use href="#win"/></svg></i><span>explains 3 of 3</span></div>
+<p class="v">Set aside, not disproved</p>
+</div>
+</article>
+
+</section>
+</main>
+</body>
+</html>

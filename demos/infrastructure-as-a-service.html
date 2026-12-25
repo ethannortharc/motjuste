@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One laptop, one busy Friday</title>
+<style id="scene">
+@property --n{syntax:"<number>";inherits:true;initial-value:24}
+@property --c{syntax:"<integer>";inherits:true;initial-value:24}
+@property --h{syntax:"<integer>";inherits:true;initial-value:20}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#12332e;--deep:#0b2420;--off:#2a5449;--hot:#ff6a3a;--glow:#ffe1b5;--pale:#dbe8de;--paper:#fcfbf5;--pad:max(48px,calc((100vw - 1440px)/2))}
+body{--n:24;--c:24;--h:20;min-height:100vh;display:grid;grid-template:200px 1fr/1fr calc(372px + var(--pad));background:var(--ink);color:var(--ink);font:15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;animation:n 36s linear -30.7s infinite,h 36s steps(24) -30.7s infinite}
+@keyframes n{
+0%,33.3%{--n:2;--c:2}
+34.5%,70.8%{--n:4;--c:4}
+72%,79.2%{--n:8;--c:8}
+80.5%,83.3%{--n:16;--c:16}
+85%,91.7%{--n:24;--c:24}
+93%,95.8%{--n:16;--c:16}
+97%,99%{--n:4;--c:4}
+100%{--n:2;--c:2}}
+@keyframes h{from{--h:0}to{--h:24}}
+@keyframes down{to{background-position:0 24px}}
+@keyframes along{to{background-position:24px 0}}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.shop{grid-area:1/1/2/3;background:var(--pale);padding:0 calc(var(--pad) + 412px) 0 var(--pad);display:flex;align-items:flex-end;gap:28px}
+.shop svg{flex:none;display:block}
+.flow{animation:dash 1.8s linear infinite}
+.who{flex:1;padding-bottom:30px}
+h1{font:700 38px/1.1 Rockwell,"Roboto Slab","Iowan Old Style",Georgia,serif;letter-spacing:-.01em}
+.who p{font-size:18px;line-height:1.35;margin-top:8px}
+.who b{color:#b93a10}
+.clock{flex:none;padding-bottom:30px;font-size:14px}
+.clock b{display:block;font-size:54px;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock b::before{counter-reset:h var(--h);content:counter(h,decimal-leading-zero) ":00"}
+
+.hall{grid-area:2/1;--t:clamp(18px,2.85vh,38px);--r:calc(12*var(--t) + 60px);padding:0 40px 0 var(--pad);color:var(--pale);display:flex;flex-direction:column;justify-content:space-between}
+.zones{position:relative;display:grid;grid-template-columns:1fr 150px 150px;gap:0 36px}
+.zones::before,.zone::before,.zone::after{position:absolute;left:24px}
+.zones::before{content:"";top:24px;right:122px;height:4px}
+.zones::before,.zone::after{background:linear-gradient(90deg,var(--glow) 6px,var(--hot) 0) 0 0/24px 4px;animation:along 1.8s linear infinite}
+.zone{position:relative}
+.zone::before{content:"";top:24px;width:4px;height:76px;background:linear-gradient(var(--glow) 6px,var(--hot) 0) 0 0/4px 24px;animation:down 1.8s linear infinite}
+.zone:first-child::before{top:0;height:100px}
+.head{height:100px;padding:36px 0 0 42px;font-size:14px;line-height:1.3;white-space:nowrap}
+.head b{display:block;font-size:25px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.n::before{counter-reset:c var(--c);content:counter(c)}
+.racks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.racks div{height:var(--r);padding:8px 6px;display:grid;gap:4px;background:var(--deep);border-radius:4px}
+.racks i{position:relative;height:var(--t);--a:var(--off);--l:#6b9a8a;--v:#1b3f37}
+.racks i,.racks i[style]::after{border-radius:2px;background:radial-gradient(circle at 9px 50%,var(--l) 2.4px,#0000 3px),repeating-linear-gradient(90deg,var(--v) 0 2px,#0000 2px 5px) right 7px center/27px 46% no-repeat,var(--a)}
+.racks i[style]::after{content:"";position:absolute;inset:0;--a:var(--hot);--l:#fff;--v:#b93a10;opacity:clamp(0,var(--n) - var(--k) + 1,1)}
+.g{display:grid;gap:12px 14px;grid-template-columns:1fr 1fr;color:var(--off)}
+.g svg{display:block;width:100%;height:calc((var(--r) - 36px)/4)}
+.on{color:var(--hot)}
+.net{grid-template-columns:repeat(3,1fr);gap:10px}
+.net svg{height:calc((var(--r) - 50px)/6)}
+.net .on{opacity:clamp(0,var(--n) - var(--k) + 1,1)}
+.floor{display:flex;align-items:flex-end;gap:24px;padding:20px 0 26px;color:#a9cbbd}
+.floor p{flex:1;max-width:25em;font-size:16px;color:var(--pale);align-self:center}
+.floor svg{flex:none;display:block}
+.fan{margin-left:auto}
+.fan+.fan{margin-left:-8px}
+.fan g{transform-box:view-box;transform-origin:32px 32px;animation:spin 9s linear infinite}
+
+.bill{grid-area:1/2/3/3;align-self:center;position:relative;margin:30px var(--pad) 40px 0;padding:26px 28px 18px;background:var(--paper);font:15px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.bill::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(135deg,var(--paper) 50%,#0000 0) 0 0/12px 12px,linear-gradient(225deg,var(--paper) 50%,#0000 0) 0 0/12px 12px}
+h2{font-size:21px;line-height:1.2}
+.bill small{display:block;font-size:13px;color:#46645c}
+.bars{position:relative;display:flex;align-items:flex-end;height:clamp(120px,21vh,210px);margin-top:14px;border-bottom:2px solid var(--ink)}
+.bars::before{content:"";position:absolute;top:0;bottom:0;width:calc(100%/24);left:calc(var(--h)*100%/24);background:#12332e30}
+.bars i{--v:4;position:relative;flex:1;height:calc(var(--v)*100%/24);padding:0 1px;background:var(--hot) content-box}
+.bars i:nth-child(-n+8){--v:2}
+.bars i:nth-child(18),.bars i:nth-child(19){--v:8}
+.bars i:nth-child(20),.bars i:nth-child(23){--v:16}
+.bars i:nth-child(21),.bars i:nth-child(22){--v:24}
+.axis{display:flex;justify-content:space-between;font-size:13px;margin:4px 0 14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px dashed #9db5ab}
+.row b{font-weight:600}
+.sum{border-top:2px solid var(--ink);padding:10px 0 0;font-size:17px}
+.sum b{font-size:50px;line-height:1.1;font-weight:700;letter-spacing:-.04em}
+
+@media(max-width:1050px){
+:root{--pad:20px}
+body{display:block}
+.shop{flex-wrap:wrap;gap:6px 12px;padding:18px 20px 0}
+.clock{order:-1;width:100%;padding:0;display:flex;align-items:baseline;gap:10px}
+.clock b{font-size:40px}
+.who{padding-bottom:18px}
+h1{font-size:23px}
+.who p{font-size:15px}
+.hall{--t:14px;padding:0 20px}
+.zones{display:block}
+.zones::before{display:none}
+.zone{padding:16px 0 0 44px}
+.zone::before,.zone:first-child::before{top:0;height:100%}
+.zone::after{content:"";width:20px;height:4px;bottom:20px}
+.zone:last-child::before{height:calc(100% - 20px)}
+.head{height:auto;padding:0 0 8px;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px}
+.head b{font-size:22px}
+.racks{gap:6px}
+.g{grid-template-columns:repeat(8,1fr);gap:5px}
+.g svg{height:42px}
+.net{grid-template-columns:repeat(9,1fr)}
+.net svg{height:30px}
+.floor{gap:16px;padding:24px 0}
+.floor p{font-size:14px}
+.fan{display:none}
+.bill{margin:0 auto 40px;width:calc(100% - 40px);max-width:460px;padding:22px 20px 14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="d"><path fill="currentColor" d="M4 12v48a26 9 0 0 0 52 0V12z"/><path fill="none" stroke="#12332e" stroke-width="3" d="M4 28a26 9 0 0 0 52 0M4 44a26 9 0 0 0 52 0"/><ellipse cx="30" cy="12" rx="26" ry="9" fill="currentColor"/><ellipse cx="30" cy="12" rx="26" ry="9" fill="#fff" opacity=".22"/></g>
+<g id="p"><rect x="1" y="1" width="42" height="42" rx="4" fill="currentColor"/><path fill="#0b2420" d="M9 34V18h7v-7h12v7h7v16z"/><path stroke="currentColor" stroke-width="2" d="M15 34v-7M20 34v-7M25 34v-7M30 34v-7"/></g>
+<g id="f"><circle cx="32" cy="32" r="29" fill="#0b2420" stroke="#2a5449" stroke-width="4"/><g fill="#7fae9d"><path id="b" d="M32 32C22 24 24 10 34 9c8 0 8 12-2 23z"/><use href="#b" transform="rotate(120 32 32)"/><use href="#b" transform="rotate(240 32 32)"/></g></g>
+</defs></svg>
+
+<section class="shop">
+<svg width="170" height="150" viewBox="0 0 170 150" aria-hidden="true">
+<path d="M50 89H34q-8 0-8 8v53" fill="none" stroke="#ff6a3a" stroke-width="4"/>
+<path class="flow" d="M50 89H34q-8 0-8 8v53" fill="none" stroke="#ffe1b5" stroke-width="4" stroke-dasharray="6 18"/>
+<path d="M150 118v32M136 149h28" stroke="#5f8578" stroke-width="5"/>
+<path d="M144 112h-30v34h-10" fill="none" stroke="#12332e" stroke-width="12" stroke-linejoin="round"/>
+<path d="M130 68q13-12 27 0l5 50h-34z" fill="#3f7565"/>
+<circle cx="141" cy="43" r="13" fill="#e9b48f"/><path d="M130 37q4-13 17-10 14 4 9 25-7-2-8-12-9 2-18-3z" fill="#12332e"/>
+<path d="M141 74l-19 14H95" fill="none" stroke="#2f5f51" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 95h92M46 95v55M98 95v55" stroke="#12332e" stroke-width="5"/>
+<path d="M92 90H52L40 56" fill="none" stroke="#12332e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<div class="who"><h1>Pip &amp; Lantern</h1><p>Owns one laptop.<br>Rents <b>the orange part</b>, by the hour.</p></div>
+<div class="clock">Friday<b></b>puppet tickets open at 20:00</div>
+</section>
+
+<section class="hall">
+<div class="zones">
+<div class="zone"><div class="head"><b><span class="n"></span> virtual servers</b>Compute</div>
+<div class="racks">
+<div><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i></div>
+<div><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i><i style="--k:20"></i><i style="--k:21"></i><i style="--k:22"></i><i style="--k:23"></i><i style="--k:24"></i></div>
+<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></div>
+<div class="zone"><div class="head"><b>300 GB</b>Storage</div>
+<div class="g" aria-hidden="true">
+<svg class="on" viewBox="0 0 60 72"><use href="#d"/></svg><svg class="on" viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg><svg viewBox="0 0 60 72"><use href="#d"/></svg>
+</div></div>
+<div class="zone"><div class="head"><b>120 GB</b>Network</div>
+<div class="g net" aria-hidden="true">
+<svg viewBox="0 0 44 44"><use href="#p"/><use href="#p" class="on" style="--k:1"/></svg><svg viewBox="0 0 44 44"><use href="#p"/><use href="#p" class="on" style="--k:6"/></svg><svg viewBox="0 0 44 44"><use href="#p"/><use href="#p" class="on" style="--k:12"/></svg><svg viewBox="0 0 44 44"><use href="#p"/><use href="#p" class="on" style="--k:20"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg><svg viewBox="0 0 44 44"><use href="#p"/></svg>
+</div></div>
+</div>
+<div class="floor">
+<svg width="114" height="94" viewBox="0 0 114 94" aria-hidden="true">
+<path d="M26 56l-8 34M34 56l7 34" stroke="#7fae9d" stroke-width="8" stroke-linecap="round"/>
+<path d="M19 32q11-9 22 0v28H19z" fill="#a9cbbd"/>
+<circle cx="31" cy="16" r="9" fill="#e9b48f"/><path d="M21 14q1-11 11-11 9 0 10 8h6v3z" fill="#a9cbbd"/>
+<path d="M33 37l12 10 16-5" fill="none" stroke="#dbe8de" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 36l6 46h44" fill="none" stroke="#7fae9d" stroke-width="4"/>
+<path d="M68 64h38v15H68zM68 46h38v15H68z" fill="#2a5449"/><path d="M74 54h4M74 72h4M90 54h11M90 72h11" stroke="#a9cbbd" stroke-width="3"/>
+<circle cx="70" cy="88" r="5" fill="#dbe8de"/><circle cx="102" cy="88" r="5" fill="#dbe8de"/>
+</svg>
+<p>Norrhall owns the building and every machine, and keeps them powered, cooled and repaired.</p>
+<svg class="fan" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g><use href="#f"/></g></svg>
+<svg class="fan" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g><use href="#f"/></g></svg>
+</div>
+</section>
+
+<section class="bill">
+<h2>Norrhall<br>Bill for Friday</h2>
+<small>Servers rented, hour by hour</small>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="axis"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<div class="row"><span>Compute<small>152 server-hours × €0.05</small></span><b>€7.60</b></div>
+<div class="row"><span>Storage<small>300 GB × €0.004</small></span><b>€1.20</b></div>
+<div class="row"><span>Network<small>120 GB × €0.02</small></span><b>€2.40</b></div>
+<div class="row"><span>Hardware bought</span><b>€0.00</b></div>
+<div class="row sum"><span>Total</span><b>€11.20</b></div>
+</section>
+</body>
+</html>

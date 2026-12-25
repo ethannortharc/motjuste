@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moorlight</title>
+<style id="core">
+.segmented-control {
+  --count: 3;              /* number of options, 2 to 5 */
+  --size: 1.25rem;         /* text size, everything scales with it */
+  --inset: .24em;          /* gap between container edge and raised segment */
+  --radius: 9em;           /* 9em is a pill, .7em a soft rectangle */
+  --track: #1d2958;        /* container */
+  --ink: #bcc7ec;          /* resting labels */
+  --raised: #f5eedb;       /* selected segment */
+  --raised-ink: #121a3d;   /* selected label */
+  --font: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--inset);
+  border-radius: var(--radius);
+  background: var(--track);
+  box-shadow: inset 0 .06em .2em #050a2480, inset 0 0 0 1px #ffffff14;
+  color: var(--ink);
+  font: 600 var(--size)/1 var(--font);
+}
+/* the raised segment: one piece that slides to the checked option */
+.segmented-control::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--inset) auto var(--inset) var(--inset);
+  width: calc((100% - 2 * var(--inset)) / var(--count));
+  border-radius: calc(var(--radius) - var(--inset));
+  background: var(--raised);
+  box-shadow: 0 .12em .4em #050a2499, inset 0 -.07em 0 #b9a97a66, inset 0 .05em 0 #fff;
+  outline: 1px solid transparent; /* visible in high-contrast mode */
+  transform: translateX(calc(var(--at, 0) * 100%));
+  transition: transform .32s cubic-bezier(.3, 1.2, .4, 1);
+}
+.segmented-control:has(> :nth-child(2) :checked) { --at: 1; }
+.segmented-control:has(> :nth-child(3) :checked) { --at: 2; }
+.segmented-control:has(> :nth-child(4) :checked) { --at: 3; }
+.segmented-control:has(> :nth-child(5) :checked) { --at: 4; }
+
+.segmented-control__option { position: relative; text-align: center; white-space: nowrap; }
+.segmented-control__option input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: pointer;
+}
+.segmented-control__option span {
+  display: block;
+  padding: .85em 1.1em;
+  border-radius: calc(var(--radius) - var(--inset));
+  transition: color .2s;
+}
+.segmented-control__option:hover span { color: #fff; }
+.segmented-control__option input:checked + span { color: var(--raised-ink); }
+.segmented-control__option input:focus-visible + span {
+  outline: .1em solid var(--raised-ink); outline-offset: -.24em;
+}
+/* hairline between two resting neighbours */
+.segmented-control__option + .segmented-control__option::before {
+  content: ""; position: absolute; inset: 30% auto 30% 0;
+  width: 1px; background: currentColor; opacity: .35; transition: opacity .2s;
+}
+.segmented-control__option:has(:checked)::before,
+.segmented-control__option:has(:checked) + .segmented-control__option::before { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-control::before, .segmented-control__option * { transition: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+html { background: #0a1130; }
+body {
+  color: #f5eedb;
+  font: 500 17px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='940' height='760' fill='none' stroke='%23dfe6ff' stroke-linecap='round'><path stroke-width='1.6' opacity='.5' d='M38 92h.01M122 300h.01M205 40h.01M268 505h.01M331 214h.01M402 88h.01M455 610h.01M520 330h.01M588 30h.01M640 470h.01M702 190h.01M760 640h.01M815 300h.01M884 118h.01M910 520h.01M70 660h.01'/><path stroke-width='2.8' opacity='.7' d='M90 190h.01M480 236h.01M664 100h.01M850 420h.01M180 590h.01'/></svg>"),
+    linear-gradient(#0a1130, #111b48 65%, #1a2860);
+}
+.sky {
+  --lit: #f5eedb; --dark: #27356f; --mute: #a7b4e0;
+  --e: var(--dark); --a: 90deg;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto auto 1fr; gap: 26px;
+  padding: 20px clamp(16px, 6.25vw, 80px) 24px;
+}
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; }
+header strong { font-size: 18px; font-weight: 600; }
+header span, .say p, dt { color: var(--mute); }
+.sky .segmented-control { --size: clamp(1.2rem, 2.6vw, 2.1rem); width: min(100%, 45rem); justify-self: center; }
+
+.view { display: none; grid-template-rows: auto 1fr; gap: 20px; }
+.sky:has([value=tonight]:checked) .tonight,
+.sky:has([value=week]:checked) .week,
+.sky:has([value=month]:checked) .month { display: grid; }
+h1 { font-size: clamp(28px, 3.5vw, 46px); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.say p { margin-top: 10px; max-width: 21em; }
+ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+
+/* a moon for day --d, first quarter falls on the 11th */
+.moon, .month li::before {
+  --c: cos((var(--d) - 11) * 12.19deg + 90deg);
+  content: ""; display: block; position: relative;
+  width: var(--m); aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+  background:
+    radial-gradient(circle at 66% 30%, #27356f1f 13%, #0000 14%),
+    radial-gradient(circle at 78% 52%, #27356f1a 9%, #0000 10%),
+    radial-gradient(circle at 60% 68%, #27356f1a 16%, #0000 17%),
+    radial-gradient(closest-side, var(--e) 99%, #0000) center / calc(max(var(--c), -1 * var(--c)) * 100%) 100% no-repeat,
+    linear-gradient(var(--a), var(--dark) 50%, var(--lit) 50.3%);
+  box-shadow: 0 0 calc(var(--m) * .45) #f5eedb1f;
+}
+
+.week { --m: clamp(40px, 10vw, 112px); --rise: 36vh; }
+.week ol { align-self: end; align-items: end; }
+.week li:nth-child(n+5) { --e: var(--lit); }
+.week .moon { --lift: calc((.5 - var(--c) / 2) * var(--rise)); margin-bottom: var(--lift); }
+.week .moon::after {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  width: 1px; height: var(--lift); background: linear-gradient(#f5eedbb0, #f5eedb30);
+}
+.week p { border-top: 1px solid #a7b4e059; padding-top: 10px; font-size: clamp(14px, 1.5vw, 18px); line-height: 1.4; color: var(--mute); }
+.week b { display: block; font-weight: 600; }
+.week li:nth-child(4) p, .month li:nth-child(11) { color: var(--lit); }
+
+.tonight { --m: min(60vw, 36vh); }
+.tonight .moon { align-self: center; }
+dl { display: flex; justify-content: space-between; gap: 20px; }
+dd { margin: 0; font-size: clamp(22px, 2.3vw, 30px); line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+.month { --m: clamp(34px, 5.2vw, 68px); }
+.month ol { align-self: center; row-gap: clamp(16px, 2.4vh, 22px); }
+.month li { font-size: 15px; line-height: 1.3; color: var(--mute); }
+.month li::before { margin-bottom: 7px; }
+.month li:nth-child(n+12):nth-child(-n+25) { --e: var(--lit); }
+.month li:nth-child(-n+3), .month li:nth-child(n+19) { --a: 270deg; }
+
+@media (min-width: 800px) {
+  .sky { gap: 38px; padding-block: 28px 36px; }
+  .say p { font-size: 19px; }
+  .week { --rise: 45vh; }
+  .week > * { grid-area: 1 / 1 / 3 / 2; }
+  .week .say { max-width: 40%; }
+  .tonight, .month { grid-template-columns: 1fr auto; column-gap: 5vw; }
+  .tonight { --m: min(38vw, 52vh); }
+  .tonight .moon { grid-area: 1 / 2 / 3 / 3; margin-right: 5vw; }
+  dl { align-self: end; justify-content: start; gap: 48px; }
+  .month ol { grid-area: 1 / 2 / 3 / 3; width: 58vw; max-width: 780px; }
+}
+</style>
+</head>
+<body>
+<main class="sky">
+  <header><strong>Moorlight</strong><span>Hollin Edge, clear until 02:00</span></header>
+
+  <!-- use:start -->
+  <div class="segmented-control" role="radiogroup" aria-label="Time range">
+    <label class="segmented-control__option"><input type="radio" name="range" value="tonight"><span>Tonight</span></label>
+    <label class="segmented-control__option"><input type="radio" name="range" value="week" checked><span>Week</span></label>
+    <label class="segmented-control__option"><input type="radio" name="range" value="month"><span>Month</span></label>
+  </div>
+  <!-- use:end -->
+
+  <section class="view tonight">
+    <div class="say"><h1>Thursday 11 February</h1><p>Half lit, and high in the south as the light goes.</p></div>
+    <i class="moon" style="--d:11"></i>
+    <dl>
+      <div><dt>Rises</dt><dd>10:38</dd></div>
+      <div><dt>Highest</dt><dd>18:14</dd></div>
+      <div><dt>Sets</dt><dd>01:57</dd></div>
+    </dl>
+  </section>
+
+  <section class="view week">
+    <div class="say"><h1>8–14 February</h1><p>Half lit by Thursday. Go early in the week for the darkest sky.</p></div>
+    <ol>
+      <li style="--d:8"><i class="moon"></i><p><b>Mon</b>20%</p></li>
+      <li style="--d:9"><i class="moon"></i><p><b>Tue</b>29%</p></li>
+      <li style="--d:10"><i class="moon"></i><p><b>Wed</b>39%</p></li>
+      <li style="--d:11"><i class="moon"></i><p><b>Thu</b>50%</p></li>
+      <li style="--d:12"><i class="moon"></i><p><b>Fri</b>61%</p></li>
+      <li style="--d:13"><i class="moon"></i><p><b>Sat</b>71%</p></li>
+      <li style="--d:14"><i class="moon"></i><p><b>Sun</b>80%</p></li>
+    </ol>
+  </section>
+
+  <section class="view month">
+    <div class="say"><h1>February</h1><p>Darkest around the 4th, full on the 18th.</p></div>
+    <ol>
+      <li style="--d:1">1</li><li style="--d:2">2</li><li style="--d:3">3</li><li style="--d:4">4</li><li style="--d:5">5</li><li style="--d:6">6</li><li style="--d:7">7</li>
+      <li style="--d:8">8</li><li style="--d:9">9</li><li style="--d:10">10</li><li style="--d:11">11</li><li style="--d:12">12</li><li style="--d:13">13</li><li style="--d:14">14</li>
+      <li style="--d:15">15</li><li style="--d:16">16</li><li style="--d:17">17</li><li style="--d:18">18</li><li style="--d:19">19</li><li style="--d:20">20</li><li style="--d:21">21</li>
+      <li style="--d:22">22</li><li style="--d:23">23</li><li style="--d:24">24</li><li style="--d:25">25</li><li style="--d:26">26</li><li style="--d:27">27</li><li style="--d:28">28</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

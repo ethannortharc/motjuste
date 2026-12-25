@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmere Tides: ten seconds at the gate</title>
+<style id="scene">
+:root{--fog:#d6e6e3;--ink:#10303a;--sea:#1c6470;--buoy:#ffc93c;--stop:#cf3526}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--sea);color:var(--ink);font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+.sky{background:var(--fog);overflow:hidden}
+.w{width:min(100%,max(900px,calc((100vh - 190px)*2.28)));margin:0 auto}
+header{padding:42px 26px 32px}
+h1{font-size:clamp(30px,5.4vw,88px);line-height:1.04;font-weight:700;letter-spacing:-.025em}
+header p{font-size:clamp(14px,1.75vw,26px);line-height:1.35;margin-top:6px}
+main{display:grid;grid-template-columns:1fr 1fr}
+main.w{margin-bottom:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+text{font-size:24px;font-weight:500;fill:var(--ink)}
+.b{font-weight:700}
+.big{font-size:30px;font-weight:700}
+.s{font-size:22px}
+.lt text,text.lt{fill:#fff}
+.gate{fill:var(--ink)}
+.sea{fill:var(--sea)}
+.stop{fill:var(--stop)}
+.line{fill:none;stroke:var(--ink);stroke-width:3}
+.back{fill:none;stroke:var(--stop);stroke-width:4;stroke-linejoin:round}
+.ok circle{fill:var(--buoy);stroke:var(--ink);stroke-width:3;transform-box:fill-box;transform-origin:center}
+.no circle{fill:var(--stop)}
+.ok text,.no text{font-weight:700;text-anchor:middle}
+.no text{fill:#fff}
+.run circle{fill:#fff;stroke:var(--ink);stroke-width:3;opacity:0}
+.now{opacity:0;stroke:var(--ink);stroke-width:2;fill:var(--ink)}
+.p1{--p:0s}
+.p2{--p:6s}
+@media (prefers-reduced-motion:no-preference){
+.run circle{animation:drop 12s linear calc(var(--p) + var(--d)) infinite}
+.run .x{animation-name:bounce}
+.ok circle{animation:land 12s ease-in-out calc(var(--p) + var(--d)) infinite}
+.now{animation:now 12s linear var(--p) infinite}
+}
+@keyframes drop{
+0%{opacity:1;transform:translate(0,0)}
+13%{opacity:1;transform:translate(0,350px)}
+14%,100%{opacity:0;transform:translate(0,350px)}
+}
+@keyframes bounce{
+0%{opacity:1;transform:translate(0,0);fill:#fff}
+6%{opacity:1;transform:translate(0,158px);fill:#fff}
+6.5%{fill:#cf3526}
+11%{opacity:1;transform:translate(40px,82px);fill:#cf3526}
+12%,100%{opacity:0;transform:translate(40px,82px);fill:#cf3526}
+}
+@keyframes land{
+0%,12%,17%,100%{transform:scale(1)}
+14%{transform:scale(1.16)}
+}
+@keyframes now{
+0%{opacity:.55;transform:translate(0,0)}
+50%{opacity:.55;transform:translate(640px,0)}
+50.1%,100%{opacity:0;transform:translate(640px,0)}
+}
+@media (max-width:760px){
+.w{width:100%}
+main{grid-template-columns:1fr}
+header{padding:14px 16px 10px}
+}
+</style>
+</head>
+<body>
+<div class="sky">
+<header class="w">
+<h1>At most 5 requests every 10 s</h1>
+<p>Counted per key, here kiosk-7 at Saltmere Tides</p>
+</header>
+<main class="w">
+
+<svg class="p1" viewBox="0 0 640 560" role="img" aria-label="From 09:00:00, kiosk-7 sends eight requests. Five pass through five openings to the service. Requests six, seven and eight hit a closed gate and are sent back with status 429.">
+<defs>
+<pattern id="tick" y="48" width="64" height="10" patternUnits="userSpaceOnUse"><path d="M1.5 0v10" stroke="#10303a" stroke-width="3"/></pattern>
+<g id="ruler"><rect y="48" width="640" height="10" fill="url(#tick)"/><path class="line" d="M0 58H640"/></g>
+<path id="comb" class="gate" d="M0 230h26v80H0zM74 230h20v80H74zM142 230h20v80h-20zM210 230h20v80h-20zM278 230h20v80h-20z"/>
+<g id="now"><path d="M0 58V230"/><circle cy="58" r="6"/></g>
+</defs>
+<path class="gate" d="M-2000 230H1v80H-2000z"/>
+<path class="sea" d="M-2000 452H640V560H-2000z"/>
+<use href="#ruler"/>
+<text x="26" y="34"><tspan class="b">09:00:00</tspan><tspan dx="14">kiosk-7 sends 8</tspan></text>
+<g class="now"><use href="#now"/></g>
+<path class="line" d="M50 58V410M118 58V410M186 58V410M254 58V410M322 58V410M392 58V226M476 58V226M560 58V226"/>
+<path class="back" d="M392 226L432 140M476 226L516 140M560 226L600 140"/>
+<use href="#comb"/>
+<path class="stop" d="M346 230H640v80H346z"/>
+<g class="lt"><text class="big" x="368" y="266">5 of 5 used</text><text class="s" x="368" y="295">429, retry at 09:00:10</text></g>
+<g class="run">
+<circle cx="50" cy="58" r="12" style="--d:.47s"/>
+<circle cx="118" cy="58" r="12" style="--d:1.11s"/>
+<circle cx="186" cy="58" r="12" style="--d:1.74s"/>
+<circle cx="254" cy="58" r="12" style="--d:2.38s"/>
+<circle cx="322" cy="58" r="12" style="--d:3.02s"/>
+<circle class="x" cx="392" cy="58" r="12" style="--d:3.68s"/>
+<circle class="x" cx="476" cy="58" r="12" style="--d:4.46s"/>
+<circle class="x" cx="560" cy="58" r="12" style="--d:5.25s"/>
+</g>
+<g class="ok">
+<circle cx="50" cy="428" r="22" style="--d:.47s"/><text x="50" y="436">1</text>
+<circle cx="118" cy="428" r="22" style="--d:1.11s"/><text x="118" y="436">2</text>
+<circle cx="186" cy="428" r="22" style="--d:1.74s"/><text x="186" y="436">3</text>
+<circle cx="254" cy="428" r="22" style="--d:2.38s"/><text x="254" y="436">4</text>
+<circle cx="322" cy="428" r="22" style="--d:3.02s"/><text x="322" y="436">5</text>
+</g>
+<g class="no">
+<circle cx="432" cy="140" r="22"/><text x="432" y="148">6</text>
+<circle cx="516" cy="140" r="22"/><text x="516" y="148">7</text>
+<circle cx="600" cy="140" r="22"/><text x="600" y="148">8</text>
+</g>
+<text class="big lt" x="26" y="514">Service gets 5</text>
+</svg>
+
+<svg class="p2" viewBox="0 0 640 560" role="img" aria-label="From 09:00:10 the count starts again at zero. Requests six, seven and eight are retried and pass. Two openings are left.">
+<path class="gate" d="M346 230H2640v80H346z"/>
+<path class="sea" d="M0 452H2640V560H0z"/>
+<use href="#ruler"/>
+<path class="line" d="M1.5 10V230"/>
+<text x="26" y="34"><tspan class="b">09:00:10</tspan><tspan dx="14">6, 7 and 8 try again</tspan></text>
+<g class="now"><use href="#now"/></g>
+<path class="line" d="M50 58V410M118 58V410M186 58V410"/>
+<use href="#comb"/>
+<g class="lt"><text class="big" x="368" y="266">3 of 5 used</text><text class="s" x="368" y="295">new window, new count</text></g>
+<text class="s" x="288" y="342" text-anchor="middle">2 left</text>
+<g class="run">
+<circle cx="50" cy="58" r="12" style="--d:.47s"/>
+<circle cx="118" cy="58" r="12" style="--d:1.11s"/>
+<circle cx="186" cy="58" r="12" style="--d:1.74s"/>
+</g>
+<g class="ok">
+<circle cx="50" cy="428" r="22" style="--d:.47s"/><text x="50" y="436">6</text>
+<circle cx="118" cy="428" r="22" style="--d:1.11s"/><text x="118" y="436">7</text>
+<circle cx="186" cy="428" r="22" style="--d:1.74s"/><text x="186" y="436">8</text>
+</g>
+<text class="big lt" x="26" y="514">Service gets 3</text>
+</svg>
+
+</main>
+</div>
+</body>
+</html>

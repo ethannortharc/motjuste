@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaning Rooms at Kessel Depot</title>
+<style id="core">
+.asymmetrical-layout {
+  --heavy: 7fr;        /* width of the weighty side */
+  --light: 3fr;        /* width of the quiet side */
+  --edge: 2.5rem;      /* outer margin and gutter */
+  --dot: 6rem;         /* size of the counterweight */
+  --paper: #d4d4cf;    /* empty space */
+  --ink: #11110f;      /* heavy shape and text */
+  --accent: #e63c1a;   /* counterweight colour */
+
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, var(--heavy)) minmax(0, var(--light));
+  grid-template-rows: repeat(6, 1fr); /* one row per step: both sides share these lines */
+  column-gap: var(--edge);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-right: var(--edge);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 .9375rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.asymmetrical-layout__mass {
+  grid-area: 1 / 1 / -1 / 2;
+  display: block;
+  width: 100%;
+  height: 0;
+  min-height: 100%; /* fills the rows without stretching them */
+  fill: currentColor;
+}
+.asymmetrical-layout__counter {
+  grid-area: 1 / 2;
+  align-self: end;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.asymmetrical-layout__note { grid-area: 4 / 2 / 6 / 3; }
+.asymmetrical-layout__foot { grid-area: 6 / 2; padding-bottom: var(--edge); }
+.asymmetrical-layout__title {
+  margin: -.1em 0 .24em -.05em; /* cap height meets the row line */
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 700;
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+.asymmetrical-layout p { margin: 0; }
+
+@media (max-width: 44rem) {
+  .asymmetrical-layout {
+    --edge: 1.5rem;
+    --dot: 4rem;
+    --drop: 50vh;      /* height of the heavy shape on phones */
+    grid-template-columns: minmax(0, var(--light)) minmax(0, var(--heavy));
+    grid-template-rows: var(--drop) auto 1fr;
+    gap: var(--edge) 1rem;
+  }
+  .asymmetrical-layout__mass { grid-area: 1 / 1 / 2 / -1; }
+  .asymmetrical-layout__counter {
+    grid-area: 1 / 2;
+    place-self: start end;
+    margin-top: calc(var(--drop) / 3 - var(--dot)); /* level with the second step */
+  }
+  .asymmetrical-layout__note { grid-area: 2 / 2; }
+  .asymmetrical-layout__foot { grid-area: 3 / 2; align-self: end; }
+  .asymmetrical-layout__title { font-size: 14vw; }
+}
+</style>
+<style id="scene">
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #d4d4cf; }
+.asymmetrical-layout { -webkit-font-smoothing: antialiased; }
+.asymmetrical-layout__note p { max-width: 21rem; text-wrap: pretty; }
+.asymmetrical-layout__foot p { margin-top: -.3em; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.asymmetrical-layout__foot strong { font-weight: 700; }
+::selection { background: #e63c1a; color: #11110f; }
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="asymmetrical-layout">
+  <svg class="asymmetrical-layout__mass" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 10H40L36 20H55L51 30H70L66 40H85L81 50H100L96 60H24L32 40H24L16 60H0Z"/>
+  </svg>
+  <span class="asymmetrical-layout__counter" aria-hidden="true"></span>
+  <div class="asymmetrical-layout__note">
+    <h1 class="asymmetrical-layout__title">Leaning<br>Rooms</h1>
+    <p>Nine full-scale rooms, each built a few degrees out of true. Walk them slowly and let the floor decide where you stop.</p>
+  </div>
+  <div class="asymmetrical-layout__foot">
+    <p><strong>14 March – 30 August</strong><br>Kessel Depot, Hall 3<br>Tuesday to Sunday, 10–18</p>
+  </div>
+</main>
+<!-- use:end -->
+</body>
+</html>

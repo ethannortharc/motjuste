@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lavender Sheet No. 7</title>
+<style id="core">
+/* One glyph name, three families, four axes. The axes carry the same names and
+   ranges as the variable font, where they are set with font-variation-settings:
+   "FILL" var(--fill), "wght" var(--wght), "GRAD" var(--grad), "opsz" var(--opsz) */
+.material-symbols {
+  --size: 9rem;      /* drawn size */
+  --ink: #2b1a63;    /* glyph colour */
+  --wght: 400;       /* weight, 100 to 700 */
+  --fill: 0;         /* fill, 0 or 1 */
+  --grad: 0;         /* grade, -25 to 200: fine change of thickness */
+  --opsz: 24;        /* optical size, 20 to 48: larger means finer strokes */
+
+  /* family: outlined unless a variant changes it */
+  --join: round;
+  --cap: butt;
+  --square: inline;
+  --soft: none;
+
+  width: var(--size);
+  height: var(--size);
+  color: var(--ink);
+  fill: currentColor;
+  fill-opacity: var(--fill);
+  stroke: currentColor;
+  stroke-width: calc((.2 + var(--wght) * .0045 + var(--grad) * .003) * (1.25 - var(--opsz) / 96) * 1px);
+  stroke-linejoin: var(--join);
+  stroke-linecap: var(--cap);
+  transition: stroke-width .3s, fill-opacity .3s;
+}
+.material-symbols--rounded {
+  --cap: round;
+  --square: none;
+  --soft: inline;
+}
+.material-symbols--sharp { --join: miter; }
+
+/* a glyph may hold two drawings; the family picks one */
+.material-symbols__square { display: var(--square); }
+.material-symbols__soft { display: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .material-symbols { transition: none; }
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;background:#e8e1f6;color:#21153f;font:500 16px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+code,.axis label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sheet{--wght:400;--fill:0;--grad:0;--opsz:24;--join:round;--cap:butt;--square:inline;--soft:none;--accent:#5b2be0;--line:#bfb0e2;
+  width:100%;max-width:1400px;min-height:min(100vh,880px);margin:auto;padding:32px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+.main{container-type:inline-size;display:grid;align-content:space-between;gap:26px}
+
+/* the whole sheet follows the chosen steps */
+.sheet .material-symbols{--ink:currentColor;--wght:inherit;--fill:inherit;--grad:inherit;--opsz:inherit}
+.axis .material-symbols,.type .material-symbols{--join:inherit;--cap:inherit;--square:inherit;--soft:inherit}
+.sheet:has(#w1:checked){--wght:100}
+.sheet:has(#w2:checked){--wght:200}
+.sheet:has(#w3:checked){--wght:300}
+.sheet:has(#w5:checked){--wght:500}
+.sheet:has(#w6:checked){--wght:600}
+.sheet:has(#w7:checked){--wght:700}
+.sheet:has(#i1:checked){--fill:1}
+.sheet:has(#g1:checked){--grad:-25}
+.sheet:has(#g3:checked){--grad:200}
+.sheet:has(#o1:checked){--opsz:20}
+.sheet:has(#o3:checked){--opsz:40}
+.sheet:has(#o4:checked){--opsz:48}
+.sheet:has(#f2:checked){--cap:round;--square:none;--soft:inline}
+.sheet:has(#f3:checked){--join:miter}
+
+.families{--s:23.5cqw;display:grid;grid-template-columns:repeat(3,var(--s) minmax(0,1fr));gap:14px 1.4cqw;align-items:end}
+.families .material-symbols{--size:var(--s);--g:#d9cff0;
+  background:radial-gradient(closest-side,#0000 82.6%,#b9a6e8 83.2% 83.8%,#0000 84.4%),
+    linear-gradient(var(--g) 1px,#0000 1px) 0 0/100% calc(var(--s)/12),
+    linear-gradient(90deg,var(--g) 1px,#0000 1px) 0 0/calc(var(--s)/12) 100%,#f7f3fe;
+  box-shadow:inset -1px -1px var(--g)}
+.families .material-symbols[style]{width:7.4cqw;height:7.4cqw;color:var(--accent);background:none;box-shadow:none}
+.families label{grid-column:span 2;display:flex;align-items:center;gap:8px;font-size:clamp(15px,2.5cqw,22px);font-weight:650;letter-spacing:-.01em;cursor:pointer}
+
+input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:10px;height:10px;margin:4px;border-radius:50%;background:#8d7bbd;cursor:pointer}
+input:checked{width:18px;height:18px;margin:0;background:var(--accent);box-shadow:0 0 0 4px #5b2be02e}
+input:focus-visible{outline:3px solid #21153f;outline-offset:3px}
+label:hover input:not(:checked){background:var(--accent)}
+
+.axis{--h:84px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:1px solid var(--line);padding-top:14px}
+.axis h2{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;font-size:17px;font-weight:650}
+.axis h2 code{font-size:13px;font-weight:500;color:#5f4d92}
+.axis label{position:relative;display:grid;grid-template-rows:var(--h) 18px auto;gap:9px;justify-items:center;align-items:end;font-size:13px;cursor:pointer}
+.axis label::before{content:"";position:absolute;top:calc(var(--h) + 17px);left:0;right:0;height:2px;background:var(--line)}
+.axis label:first-of-type::before{left:50%}
+.axis label:last-of-type::before{right:50%}
+.axis label:has(:checked){color:var(--accent);font-weight:700}
+.axis .material-symbols{--size:var(--h)}
+.minor{display:grid;grid-template-columns:2fr 3fr 4fr;gap:26px 36px}
+.minor .axis{--h:62px}
+.optical .material-symbols{--size:calc(var(--opsz)*1px)}
+
+.type{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px;border-radius:28px;background:#2b1a63;color:#f1ebff}
+.call{display:grid;justify-items:center;width:100%}
+.field{position:relative;width:100%;padding:14px 0;border-radius:12px;background:#f7f3fe;color:#21153f;text-align:center;font-size:40px;line-height:1.15;font-weight:600}
+/* every letter sits in a cell exactly 1em wide, so the lines below meet it */
+.field code{display:inline-block;width:4em;text-align:left;letter-spacing:calc(1em - 1ch);text-indent:calc((1em - 1ch)/2);white-space:nowrap}
+.field::after{content:"";position:absolute;left:calc(50% + 2.1em);top:16px;bottom:16px;width:3px;background:#5b2be0}
+.merge{display:block;margin:6px 0 2px;fill:none;stroke:#a994f5;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.call .material-symbols{--size:190px}
+.type ul{list-style:none;width:100%;margin:0;padding:0}
+.type li{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid #4c3a8c;font-size:15px}
+.type li::before{content:"";order:1;flex:1;height:9px;background:linear-gradient(#8a75d6,#8a75d6) 0 50%/100% 1px no-repeat}
+.type li .material-symbols{--size:32px;order:2}
+@media (prefers-reduced-motion:no-preference){
+  .field::after{animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{60%{opacity:0}}
+}
+@media (max-width:860px){
+  .sheet{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:28px}
+  .families label{gap:5px}
+  .axis{--h:44px}
+  .minor{grid-template-columns:2fr 3fr;column-gap:24px}
+  .minor .axis{--h:50px}
+  .optical{grid-column:1/-1}
+  .type{gap:20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="favorite" viewBox="0 0 24 24"><path d="M12 19.7C6.5 14.8 3 12 3 8.3A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 21 8.3c0 3.7-3.5 6.5-9 11.4z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path class="material-symbols__square" d="M3 19V5h6.5l2 2H21v12z"/><path class="material-symbols__soft" d="M3 17.5v-11Q3 5 4.5 5h4.4q.6 0 1 .4L11.5 7h8q1.5 0 1.5 1.5v9q0 1.5-1.5 1.5h-15Q3 19 3 17.5z"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path class="material-symbols__square" d="M6 20V4h12v16l-6-2.6z"/><path class="material-symbols__soft" d="M6 18.6V5.5Q6 4 7.5 4h9Q18 4 18 5.5v13.1q0 1-1 .6l-5-2.1-5 2.1q-1 .4-1-.6z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path fill="none" d="M4 9.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0zM13.4 13.4 20 20"/></symbol>
+  <symbol id="format_bold" viewBox="0 0 24 24"><path fill="none" d="M8 5h5.2a3.45 3.45 0 0 1 0 6.9H8zM8 11.9h6a3.55 3.55 0 0 1 0 7.1H8z"/></symbol>
+</svg>
+<main class="sheet">
+  <div class="main">
+    <div class="families" role="radiogroup" aria-label="Style">
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="home" viewBox="0 0 24 24">
+    <path class="material-symbols__square" d="M5 20V10l7-5.25L19 10v10h-4.5v-6h-5v6z"/>
+    <path class="material-symbols__soft" d="M5 18.5V11q0-1 .8-1.6l5-3.75q1.2-.9 2.4 0l5 3.75q.8.6.8 1.6v7.5q0 1.5-1.5 1.5h-2q-1 0-1-1v-4q0-1-1-1h-3q-1 0-1 1v4q0 1-1 1h-2Q5 20 5 18.5z"/>
+  </symbol>
+</svg>
+<svg class="material-symbols" role="img" aria-label="Home, outlined"><use href="#home"/></svg>
+<svg class="material-symbols" style="--fill:1;--size:4rem" aria-hidden="true"><use href="#home"/></svg>
+<svg class="material-symbols material-symbols--rounded" role="img" aria-label="Home, rounded"><use href="#home"/></svg>
+<svg class="material-symbols material-symbols--rounded" style="--fill:1;--size:4rem" aria-hidden="true"><use href="#home"/></svg>
+<svg class="material-symbols material-symbols--sharp" role="img" aria-label="Home, sharp"><use href="#home"/></svg>
+<svg class="material-symbols material-symbols--sharp" style="--fill:1;--size:4rem" aria-hidden="true"><use href="#home"/></svg>
+<!-- use:end -->
+      <label><input type="radio" name="f" id="f1" checked>Outlined</label>
+      <label><input type="radio" name="f" id="f2">Rounded</label>
+      <label><input type="radio" name="f" id="f3">Sharp</label>
+    </div>
+
+    <div class="axis" style="--n:7" role="radiogroup" aria-label="Weight">
+      <h2>Weight <code>wght</code></h2>
+      <label style="--wght:100"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w1">100</label>
+      <label style="--wght:200"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w2">200</label>
+      <label style="--wght:300"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w3">300</label>
+      <label style="--wght:400"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w4" checked>400</label>
+      <label style="--wght:500"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w5">500</label>
+      <label style="--wght:600"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w6">600</label>
+      <label style="--wght:700"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="w" id="w7">700</label>
+    </div>
+
+    <div class="minor">
+      <div class="axis" style="--n:2" role="radiogroup" aria-label="Fill">
+        <h2>Fill <code>FILL</code></h2>
+        <label style="--fill:0"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="i" id="i0" checked>0</label>
+        <label style="--fill:1"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="i" id="i1">1</label>
+      </div>
+      <div class="axis" style="--n:3" role="radiogroup" aria-label="Grade">
+        <h2>Grade <code>GRAD</code></h2>
+        <label style="--grad:-25"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="g" id="g1">−25</label>
+        <label style="--grad:0"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="g" id="g2" checked>0</label>
+        <label style="--grad:200"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="g" id="g3">200</label>
+      </div>
+      <div class="axis optical" style="--n:4" role="radiogroup" aria-label="Optical size">
+        <h2>Optical size <code>opsz</code></h2>
+        <label style="--opsz:20"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="o" id="o1">20</label>
+        <label style="--opsz:24"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="o" id="o2" checked>24</label>
+        <label style="--opsz:40"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="o" id="o3">40</label>
+        <label style="--opsz:48"><svg class="material-symbols" aria-hidden="true"><use href="#home"/></svg><input type="radio" name="o" id="o4">48</label>
+      </div>
+    </div>
+  </div>
+
+  <section class="type" aria-label="Glyphs by name">
+    <div class="call">
+      <div class="field"><code>home</code></div>
+      <svg class="merge" width="160" height="70" viewBox="0 0 160 70" aria-hidden="true"><path d="M20 2C20 34 80 20 80 48M60 2C60 26 80 24 80 48M100 2C100 26 80 24 80 48M140 2C140 34 80 20 80 48V66M71 57l9 9 9-9"/></svg>
+      <svg class="material-symbols" role="img" aria-label="Home icon"><use href="#home"/></svg>
+    </div>
+    <ul>
+      <li><code>favorite</code><svg class="material-symbols" aria-hidden="true"><use href="#favorite"/></svg></li>
+      <li><code>folder</code><svg class="material-symbols" aria-hidden="true"><use href="#folder"/></svg></li>
+      <li><code>bookmark</code><svg class="material-symbols" aria-hidden="true"><use href="#bookmark"/></svg></li>
+      <li><code>search</code><svg class="material-symbols" aria-hidden="true"><use href="#search"/></svg></li>
+      <li><code>format_bold</code><svg class="material-symbols" aria-hidden="true"><use href="#format_bold"/></svg></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

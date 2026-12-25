@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boat 31, above and below the waterline</title>
+<style id="scene">
+:root{--ink:#1b2745;--red:#c73822;--sun:#ffc62b;--air:#d9eae4;--foam:#f5f8ff;--pale:#afc0e8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink)}
+svg.v{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+.tall{display:none!important}
+@media (max-aspect-ratio:1/1){.wide{display:none!important}.tall{display:block!important}}
+text{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;fill:var(--ink)}
+.m,.m text,.m tspan{font-family:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.t{font-weight:700}
+.mid text,.mid tspan{text-anchor:middle}
+.air{fill:var(--air)}.sun{fill:var(--sun)}.deep{fill:var(--ink)}
+.db text,.db tspan{fill:var(--pale)}
+.db .t{fill:#fff}
+.db .on,.db .on tspan{fill:var(--ink);font-weight:700}
+.row{fill:var(--foam)}
+.grid{fill:none;stroke:#51659b;stroke-width:1.5}
+.l{fill:none;stroke:var(--ink);stroke-linejoin:round}
+.lo{fill:none;stroke:var(--pale)}
+.tip{fill:var(--ink)}.tipo{fill:var(--pale)}
+.up{fill:var(--red)}.dn{fill:var(--ink)}
+.flag text{fill:#fff}
+.c{fill:var(--red);stroke:#fff;stroke-width:2.5;transform:translate(0,-56px);animation:c 12s linear infinite}
+.s{fill:#fff;stroke:var(--ink);stroke-width:3;transform:translate(var(--d),var(--b));animation:s 12s linear infinite}
+.flag:nth-of-type(2) :is(.c,.s){animation-delay:-4s}
+.flag:nth-of-type(3) :is(.c,.s){animation-delay:-8s}
+.wide{--b:122px;--e:154px}
+.tall{--b:139px;--e:214px}
+.rock{animation:rock 7s ease-in-out infinite alternate}
+@keyframes c{
+0%,4%,100%{transform:translate(0,-82px)}
+20%,86%{transform:translate(0,-12px)}
+}
+@keyframes s{
+0%,20%,86%,100%{transform:translate(0,12px)}
+24%{transform:translate(0,34px)}
+40%{transform:translate(var(--d),var(--b))}
+46%,60%{transform:translate(var(--d),var(--e))}
+66%{transform:translate(var(--d),var(--b))}
+82%{transform:translate(0,34px)}
+}
+@keyframes rock{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+@media (prefers-reduced-motion:reduce){.c,.s,.rock{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="wave" width="56" height="12" patternUnits="userSpaceOnUse"><path d="M0 6q14-9 28 0t28 0" fill="none" stroke="#1b2745" stroke-width="3"/></pattern>
+<g id="boat">
+<path d="M-4-54V-206H4V-54z" fill="#1b2745"/>
+<path d="M4-206l42 11-42 11z" fill="#c73822"/>
+<path d="M-12-194V-66H-122Q-50-108-12-194z" fill="#fff"/>
+<path d="M12-176Q42-104 132-66H12z" fill="#ffc62b"/>
+<path d="M-152-54H170Q148-6 104 0H-112Q-142-8-152-54z" fill="#c73822"/>
+<path d="M-152-54H170l-4 9H-151z" fill="#1b2745"/>
+<text x="0" y="-14" text-anchor="middle" font-size="27" font-style="italic" style="fill:#fff">Marrow</text>
+</g>
+</defs>
+</svg>
+
+<svg class="v wide" viewBox="0 0 1280 800" role="img" aria-label="A Boat object floats above a yellow layer called BoatMapper. Its name, length and berth pass down through the layer, change form, and land in differently named columns of the boats table, and come back up the same way.">
+<rect class="air" x="-3000" y="-3000" width="8000" height="3400"/>
+<rect class="deep" x="-3000" y="540" width="8000" height="4000"/>
+<rect class="sun" x="-3000" y="360" width="8000" height="188"/>
+
+<text class="t" x="48" y="156" font-size="60">Boat</text>
+<text x="48" y="210" font-size="23">knows no SQL</text>
+<text class="t" x="48" y="450" font-size="44">Boat<tspan class="m">Mapper</tspan></text>
+<text x="48" y="498" font-size="23">knows both</text>
+
+<g transform="translate(780 222)"><use href="#boat" class="rock"/></g>
+<g transform="translate(360 216)"><rect width="872" height="12" fill="url(#wave)"/></g>
+
+<g class="mid">
+<text font-size="19"><tspan x="460" y="254">name</tspan><tspan x="780" y="254">length</tspan><tspan x="1090" y="254">berth</tspan></text>
+<text class="t" font-size="34"><tspan x="460" y="304">Marrow</tspan><tspan x="780" y="304">9.2 m</tspan><tspan x="1090" y="304">pier C, slot 4</tspan></text>
+</g>
+
+<g class="db m">
+<text class="t" x="48" y="648" font-size="50">boats</text>
+<text x="48" y="692" font-size="21">knows no Boat</text>
+<rect class="row" x="360" y="624" width="872" height="52"/>
+<path class="grid" d="M360 584H1232V756H360zM360 716H1232M460 584V756M650 584V756M950 584V756"/>
+<g class="mid">
+<text font-size="21"><tspan x="410" y="611">id</tspan><tspan x="555" y="611">nm</tspan><tspan x="805" y="611">berth_cd</tspan><tspan x="1090" y="611">len_cm</tspan></text>
+<text class="on" font-size="30"><tspan x="410" y="660">31</tspan><tspan x="555" y="660">Marrow</tspan><tspan x="805" y="660">C-04</tspan><tspan x="1090" y="660">920</tspan></text>
+<text font-size="20"><tspan x="410" y="703">32</tspan><tspan x="555" y="703">Tansy</tspan><tspan x="805" y="703">D-11</tspan><tspan x="1090" y="703">1140</tspan><tspan x="410" y="743">33</tspan><tspan x="555" y="743">Plover</tspan><tspan x="805" y="743">A-02</tspan><tspan x="1090" y="743">675</tspan></text>
+</g>
+</g>
+
+<path class="l" stroke-width="4" d="M460 330V448L555 536V548M780 330V448L1090 536V548M1090 330V448L805 536V548"/>
+<path class="lo" stroke-width="4" d="M555 548V568M805 548V568M1090 548V568"/>
+<path class="tip" d="M451 334l9-14 9 14zM771 334l9-14 9 14zM1081 334l9-14 9 14z"/>
+<path class="tipo" d="M546 565l9 14 9-14zM796 565l9 14 9-14zM1081 565l9 14 9-14z"/>
+
+<g class="mid" font-size="23">
+<g class="flag" transform="translate(460 414)" style="--d:95px">
+<circle class="c" r="11"/><rect class="s" x="-10" y="-10" width="20" height="20"/>
+<path class="up" d="M-62-34H62V0H-62z"/><path class="dn" d="M-62 0H62V34H-62z"/>
+<text y="-10">name</text><text class="m" y="24">nm</text>
+</g>
+<g class="flag" transform="translate(780 414)" style="--d:310px">
+<circle class="c" r="11"/><rect class="s" x="-10" y="-10" width="20" height="20"/>
+<path class="up" d="M-62-34H62V0H-62z"/><path class="dn" d="M-62 0H62V34H-62z"/>
+<text y="-10">metres</text><text class="m" y="24">cm</text>
+</g>
+<g class="flag" transform="translate(1090 414)" style="--d:-285px">
+<circle class="c" r="11"/><rect class="s" x="-10" y="-10" width="20" height="20"/>
+<path class="up" d="M-68-34H68V0H-68z"/><path class="dn" d="M-68 0H68V34H-68z"/>
+<text y="-10">pier, slot</text><text class="m" y="24">code</text>
+</g>
+</g>
+</svg>
+
+<svg class="v tall" viewBox="0 0 390 800" role="img" aria-label="A Boat object above, the boats table below, and BoatMapper between them translating name, length and berth in both directions.">
+<rect class="air" x="-3000" y="-3000" width="8000" height="3400"/>
+<rect class="deep" x="-3000" y="540" width="8000" height="4000"/>
+<rect class="sun" x="-3000" y="345" width="8000" height="210"/>
+
+<text class="t" x="16" y="100" font-size="38">Boat</text>
+<text x="16" y="136" font-size="15">knows no SQL</text>
+<text class="t" font-size="27"><tspan x="16" y="426">Boat</tspan><tspan class="m" x="16" y="461" font-size="25">Mapper</tspan></text>
+<text x="16" y="491" font-size="15">knows both</text>
+
+<g transform="translate(238 222) scale(.78)"><use href="#boat" class="rock"/></g>
+<g transform="translate(16 216)"><rect width="358" height="12" fill="url(#wave)"/></g>
+
+<g class="mid">
+<text font-size="14"><tspan x="150" y="252">name</tspan><tspan x="228" y="252">length</tspan><tspan x="318" y="252">berth</tspan></text>
+<text class="t" font-size="17"><tspan x="150" y="281">Marrow</tspan><tspan x="228" y="281">9.2 m</tspan><tspan x="318" y="281">pier C, slot 4</tspan></text>
+</g>
+
+<g class="db m">
+<text class="t" x="16" y="590" font-size="28">boats</text>
+<text x="16" y="616" font-size="13">knows no Boat</text>
+<rect class="row" x="16" y="664" width="358" height="44"/>
+<path class="grid" d="M16 632H374V776H16zM16 742H374M84 632V776M190 632V776M282 632V776"/>
+<g class="mid">
+<text font-size="14"><tspan x="50" y="653">id</tspan><tspan x="140" y="653">nm</tspan><tspan x="236" y="653">berth_cd</tspan><tspan x="328" y="653">len_cm</tspan></text>
+<text class="on" font-size="19"><tspan x="50" y="693">31</tspan><tspan x="140" y="693">Marrow</tspan><tspan x="236" y="693">C-04</tspan><tspan x="328" y="693">920</tspan></text>
+<text font-size="14"><tspan x="50" y="730">32</tspan><tspan x="140" y="730">Tansy</tspan><tspan x="236" y="730">D-11</tspan><tspan x="328" y="730">1140</tspan><tspan x="50" y="764">33</tspan><tspan x="140" y="764">Plover</tspan><tspan x="236" y="764">A-02</tspan><tspan x="328" y="764">675</tspan></text>
+</g>
+</g>
+
+<path class="l" stroke-width="3" d="M150 302V430L140 535V555M228 302V430L328 535V555M318 302V430L236 535V555"/>
+<path class="lo" stroke-width="3" d="M140 555V618M236 555V618M328 555V618"/>
+<path class="tip" d="M143 305l7-11 7 11zM221 305l7-11 7 11zM311 305l7-11 7 11z"/>
+<path class="tipo" d="M133 616l7 11 7-11zM229 616l7 11 7-11zM321 616l7 11 7-11z"/>
+
+<g class="mid" font-size="15">
+<g class="flag" transform="translate(150 396)" style="--d:-10px">
+<circle class="c" r="8"/><rect class="s" x="-7" y="-7" width="14" height="14"/>
+<path class="up" d="M-34-28H34V0H-34z"/><path class="dn" d="M-34 0H34V28H-34z"/>
+<text y="-9">name</text><text class="m" y="19">nm</text>
+</g>
+<g class="flag" transform="translate(228 396)" style="--d:100px">
+<circle class="c" r="8"/><rect class="s" x="-7" y="-7" width="14" height="14"/>
+<path class="up" d="M-36-28H36V0H-36z"/><path class="dn" d="M-36 0H36V28H-36z"/>
+<text y="-9">metres</text><text class="m" y="19">cm</text>
+</g>
+<g class="flag" transform="translate(318 396)" style="--d:-82px">
+<circle class="c" r="8"/><rect class="s" x="-7" y="-7" width="14" height="14"/>
+<path class="up" d="M-44-28H44V0H-44z"/><path class="dn" d="M-44 0H44V28H-44z"/>
+<text y="-9">pier, slot</text><text class="m" y="19">code</text>
+</g>
+</g>
+</svg>
+</body>
+</html>

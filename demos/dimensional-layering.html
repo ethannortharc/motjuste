@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidewalk: The Orlena Coast</title>
+<style id="core">
+.dimensional-layering{
+  --dl-shade:28 52 78;      /* shadow colour, r g b */
+  --dl-rise:2px;            /* how fast shadows grow with each level */
+  --dl-back:#b4c8d6;        /* furthest sheet */
+  --dl-low:#56718c;         /* second sheet */
+  --dl-front:#fffaf4;       /* nearest sheets and active items */
+  --dl-accent:#f2a27a;      /* main action */
+  --dl-ink:#21374d;         /* text */
+  --dl-radius:20px;         /* sheet corners */
+  --dl-height:660px;        /* height of the stack on wide screens */
+  display:grid;grid-template:repeat(24,minmax(0,1fr))/repeat(24,minmax(0,1fr));
+  height:var(--dl-height);isolation:isolate;color:var(--dl-ink);
+  font:500 1rem/1.5 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",sans-serif;
+}
+.dimensional-layering *{box-sizing:border-box;margin:0}
+/* Elevation: --level sets both the stacking order and the shadow */
+.dimensional-layering__layer,.dimensional-layering__item,.dimensional-layering__action{
+  --reach:calc(var(--level)*var(--level)*var(--dl-rise));
+  position:relative;z-index:var(--level);
+  box-shadow:0 calc(var(--level)*1px) calc(var(--level)*2px) rgb(var(--dl-shade)/.16),
+    0 var(--reach) calc(var(--reach)*2.4) calc(var(--level)*-1px) rgb(var(--dl-shade)/.38);
+  transition:box-shadow .3s,background-color .3s,margin .3s,padding .3s,translate .3s;
+}
+.dimensional-layering__layer{display:flex;flex-direction:column;padding:28px;border-radius:var(--dl-radius);background:var(--dl-front)}
+.dimensional-layering__layer--back{--level:1;grid-area:1/1/23/23;padding:20px 28px;background:var(--dl-back)}
+.dimensional-layering__layer--low{--level:2;--dl-focus:#fff;grid-area:4/2/25/10;padding-right:20%;background:var(--dl-low);color:var(--dl-front)}
+.dimensional-layering__layer--mid{--level:3;grid-area:6/9/20/18;padding:12px}
+.dimensional-layering__layer--top{--level:4;grid-area:11/16/25/25}
+.dimensional-layering__title{font-size:1.6rem;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.dimensional-layering__layer--back>.dimensional-layering__title{position:relative;font-size:clamp(1.6rem,3vw,2.4rem)}
+.dimensional-layering__text{margin-top:6px}
+.dimensional-layering__note{margin-top:auto;font-size:.875rem}
+.dimensional-layering__art{display:block;width:100%;flex:1 1 0;min-height:0;border-radius:10px}
+.dimensional-layering__layer--back>.dimensional-layering__art{position:absolute;inset:0;height:100%;border-radius:inherit}
+.dimensional-layering__caption{padding:10px 26% 4px 8px;line-height:1.35}
+.dimensional-layering small{display:block;font-size:.8125rem}
+.dimensional-layering__items{margin-top:14px}
+.dimensional-layering__items--row{display:flex;margin-block:auto 18px;padding:5px;border-radius:14px;background:rgb(var(--dl-shade)/.12)}
+/* The chosen item leaves its sheet and comes forward */
+.dimensional-layering__item{--level:0;display:block;padding:12px 12px 12px 0;border-radius:12px;line-height:1.4;font-weight:600;cursor:pointer}
+.dimensional-layering__items--row>.dimensional-layering__item{flex:1;padding:9px 4px;text-align:center}
+.dimensional-layering__item:has(:checked){--level:2;background:var(--dl-front);color:var(--dl-ink)}
+.dimensional-layering__layer--low .dimensional-layering__item:has(:checked){margin-left:-44px;padding-left:44px}
+.dimensional-layering__item:not(:has(:checked)):hover,.dimensional-layering__action:hover{translate:0 -2px}
+.dimensional-layering__action{--level:2;display:block;padding:13px;border-radius:14px;background:var(--dl-accent);text-align:center;font-weight:700;cursor:pointer}
+.dimensional-layering__action:has(:checked){--level:0;background:rgb(var(--dl-shade)/.12)}
+.dimensional-layering__action:has(:checked) span:first-of-type,.dimensional-layering__action:not(:has(:checked)) span+span,
+.dimensional-layering:not(:has(.dimensional-layering__action :checked)) .dimensional-layering__item--pending{display:none}
+.dimensional-layering input{position:absolute;opacity:0;pointer-events:none}
+.dimensional-layering label:has(:focus-visible){outline:3px solid var(--dl-focus,var(--dl-ink));outline-offset:2px}
+@media (max-width:960px){
+  .dimensional-layering{height:auto;max-width:480px;margin-inline:auto;grid-template-rows:6rem repeat(3,auto)}
+  .dimensional-layering__layer{padding:22px}
+  .dimensional-layering__layer--back{grid-area:1/1/5/25;margin-bottom:44px}
+  .dimensional-layering__layer--low{grid-area:2/2/3/21;padding:18px 22px 44px}
+  .dimensional-layering__layer--mid{grid-area:3/7/4/25;margin-top:-28px;padding:10px 10px 50px}
+  .dimensional-layering__layer--top{grid-area:4/2/5/24;margin-top:-42px}
+  .dimensional-layering__layer--mid>.dimensional-layering__art{flex:none;height:auto;aspect-ratio:2}
+  .dimensional-layering__caption{padding-right:8px}
+  .dimensional-layering__layer--low :is(.dimensional-layering__text,.dimensional-layering__note){display:none}
+  .dimensional-layering__items{margin-top:8px}
+  .dimensional-layering__items--row{margin-block:16px 14px}
+  .dimensional-layering__layer--low .dimensional-layering__item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;padding-block:9px}
+}
+@media (prefers-reduced-motion:reduce){.dimensional-layering *{transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;min-height:100svh;box-sizing:border-box;padding:24px max(24px,calc(50vw - 580px)) 40px;color:#21374d;
+  background:linear-gradient(155deg,#f8dfc9,#efc8a8 60%,#e6b794) fixed;
+  font:500 1rem/1.5 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.bar h1{margin:0;font-size:1.25rem;line-height:1.6;font-weight:700;letter-spacing:-.01em}
+.bar p{margin:0;font-size:.9375rem}
+.dimensional-layering{--dl-height:clamp(650px,100svh - 128px,780px)}
+@media (max-width:960px){
+  body{padding:12px 16px 48px}
+  .bar{max-width:480px;margin:0 auto 10px}
+}
+</style>
+</head>
+<body>
+<header class="bar"><h1>Tidewalk</h1><p>14 to 23 April</p></header>
+<main>
+<!-- use:start -->
+<div class="dimensional-layering">
+  <section class="dimensional-layering__layer dimensional-layering__layer--back">
+    <svg class="dimensional-layering__art" viewBox="0 0 1060 600" preserveAspectRatio="xMaxYMin slice" fill="none" stroke-linecap="round" aria-hidden="true">
+      <defs><path id="dl-land" d="M600 -20C590 40 650 62 712 70S800 104 808 150 872 186 880 232 850 300 900 340 960 470 1090 500V-20ZM486 640C470 566 540 536 606 546S716 572 700 640Z"/></defs>
+      <g stroke-linejoin="round"><use href="#dl-land" stroke="#c3d4df" stroke-width="64"/><use href="#dl-land" stroke="#d6e2e9" stroke-width="28"/></g>
+      <use href="#dl-land" fill="#f8e6d2"/>
+      <path d="M690 -10C700 30 780 36 830 62S880 130 920 160 940 260 980 300 1030 370 1080 380M790 -10C820 26 890 40 920 76S960 150 990 180 1020 260 1080 290M900 -10C930 30 990 50 1010 90S1040 150 1080 170M540 620C540 580 590 572 630 584S660 610 660 620" stroke="#e6c3a3" stroke-width="2"/>
+      <path d="M640 22C680 52 750 50 800 80S838 140 866 160 916 200 918 240 900 300 950 340 1000 420 1050 440" stroke="#21374d" stroke-width="4" stroke-dasharray=".1 10"/>
+      <g fill="#fffaf4" stroke="#21374d" stroke-width="4"><circle cx="640" cy="22" r="7"/><circle cx="918" cy="240" r="7"/><circle cx="950" cy="340" r="7"/><circle cx="838" cy="124" r="13" fill="#f2a27a"/></g>
+    </svg>
+    <h2 class="dimensional-layering__title">The Orlena Coast</h2>
+  </section>
+
+  <section class="dimensional-layering__layer dimensional-layering__layer--low">
+    <h2 class="dimensional-layering__title">Route</h2>
+    <p class="dimensional-layering__text">On foot, north to south</p>
+    <div class="dimensional-layering__items" role="radiogroup" aria-label="Stops">
+      <label class="dimensional-layering__item"><input type="radio" name="stop">Pebble Harbour <small>Day 1, 11 km</small></label>
+      <label class="dimensional-layering__item"><input type="radio" name="stop" checked>Lantern Steps <small>Day 3, 18 km</small></label>
+      <label class="dimensional-layering__item"><input type="radio" name="stop">Saltpan Flats <small>Day 5, 14 km</small></label>
+      <label class="dimensional-layering__item"><input type="radio" name="stop">Juniper Cove <small>Day 7, 16 km</small></label>
+      <label class="dimensional-layering__item dimensional-layering__item--pending"><input type="radio" name="stop">Heron Light <small>Day 9, 9 km</small></label>
+    </div>
+    <p class="dimensional-layering__note">The ferry home leaves at noon on day 10.</p>
+  </section>
+
+  <figure class="dimensional-layering__layer dimensional-layering__layer--mid">
+    <svg class="dimensional-layering__art" viewBox="0 0 420 290" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" role="img" aria-label="Lighthouse on a cliff at dusk, with steps down to the sea">
+      <defs><linearGradient id="dl-sky" x2="0" y2="1"><stop stop-color="#7896b2"/><stop offset=".6" stop-color="#f8cba8"/></linearGradient></defs>
+      <path fill="url(#dl-sky)" d="M0 0H420V290H0Z"/>
+      <circle cx="262" cy="136" r="30" fill="#fff1dc"/>
+      <path fill="#fff1dc" opacity=".28" d="M66 50L420 4V84L66 58Z"/>
+      <path fill="#93a9bb" d="M0 170C60 140 120 150 180 162S300 138 420 156V200H0Z"/>
+      <path fill="#6886a1" d="M0 174H420V290H0Z"/>
+      <path stroke="#ffe3c6" stroke-width="3" d="M232 187h60M246 199h36M224 212h76M250 226h30M238 241h48"/>
+      <path fill="#2f4a64" d="M0 130C40 118 90 122 130 128C160 134 150 170 178 188S190 240 226 256 260 280 270 290H0Z"/>
+      <path stroke="#f2a27a" stroke-width="3" d="M130 128C160 134 150 170 178 188S190 240 226 256"/>
+      <path stroke="#ffd9b8" stroke-width="3" d="M80 138h14v13h13v13h13v13h13v13h13v13h13v13h13v13h13v13h13v13h13"/>
+      <path fill="#fff1dc" d="M44 126L49 62H67L72 126Z"/><path fill="#56718c" d="M47 88H69L70.500 106H45.500Z"/>
+      <path fill="#f2a27a" d="M48 46H68V62H48Z"/><path fill="#2f4a64" d="M44 46L58 33L72 46Z"/>
+    </svg>
+    <figcaption class="dimensional-layering__caption"><b>Lantern Steps</b> <small>Low tide at 6:40, 212 steps</small></figcaption>
+  </figure>
+
+  <section class="dimensional-layering__layer dimensional-layering__layer--top">
+    <h2 class="dimensional-layering__title">Add stop</h2>
+    <p class="dimensional-layering__text"><b>Heron Light</b> is 9 km past Juniper Cove, flat sand all the way. The keeper lets two rooms.</p>
+    <div class="dimensional-layering__items dimensional-layering__items--row" role="radiogroup" aria-label="Length of stay">
+      <label class="dimensional-layering__item"><input type="radio" name="stay" checked>1 night</label>
+      <label class="dimensional-layering__item"><input type="radio" name="stay">2 nights</label>
+      <label class="dimensional-layering__item"><input type="radio" name="stay">3 nights</label>
+    </div>
+    <label class="dimensional-layering__action"><input type="checkbox"><span>Add to route</span><span>Added to route</span></label>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

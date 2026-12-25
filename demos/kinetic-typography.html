@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>High Board, shots 1 to 6</title>
+<style id="core">
+.kinetic-typography {
+  --size: clamp(1.5rem, 7.2vw, 6rem); /* type size; everything scales from it */
+  --dur: 6s;                 /* one full loop */
+  --step: .1s;               /* delay from one letter to the next */
+  --leap: .8em;              /* how high the last word jumps */
+  --at: 0s;                  /* start the loop this far in */
+  --play: running;
+  --ink: #f4efe1;
+  --accent: #ff7a52;         /* the word that jumps */
+  --ghost: 255 122 82;       /* its trail, as r g b */
+  --ground: #0a3c43;
+  padding: 1.3em .5em .4em;
+  background: var(--ground);
+  color: var(--ink);
+  font: 800 var(--size)/1.15 "Avenir Next", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.kinetic-typography--still { --play: paused; } /* freeze at --at */
+.kinetic-typography__lines, .kinetic-typography__leap, .kinetic-typography i { display: inline-block; }
+.kinetic-typography b { font-weight: inherit; }
+.kinetic-typography__squeeze { --move: kinetic-typography-squeeze; --mid: 1.5; } /* --mid: middle letter, from 0 */
+.kinetic-typography__swell { --move: kinetic-typography-swell; }
+.kinetic-typography__sink { --move: kinetic-typography-sink; }
+.kinetic-typography__leap { --move: kinetic-typography-leap; --step: .18s; margin-left: .2em; font-size: 2.6em; color: var(--accent); }
+
+.kinetic-typography i {
+  --i: 0;
+  font-style: normal;
+  transform-origin: 50% 80%; /* the baseline */
+  animation: var(--move) var(--dur) cubic-bezier(.5, 0, .2, 1) infinite both;
+  animation-delay: calc(var(--i) * var(--step) - var(--at));
+  animation-play-state: var(--play);
+}
+.kinetic-typography i:nth-child(2) { --i: 1; }
+.kinetic-typography i:nth-child(3) { --i: 2; }
+.kinetic-typography i:nth-child(4) { --i: 3; }
+.kinetic-typography i:nth-child(5) { --i: 4; }
+.kinetic-typography i:nth-child(6) { --i: 5; }
+.kinetic-typography i:nth-child(7) { --i: 6; }
+
+@keyframes kinetic-typography-squeeze {
+  0%, 6%, 57%, 100% { transform: none; }
+  16%, 44% { transform: translateX(calc((var(--mid) - var(--i)) * .16em)) scaleX(.62); }
+  52% { transform: scaleX(1.05); }
+}
+@keyframes kinetic-typography-swell {
+  0%, 14%, 54%, 100% { transform: none; }
+  26% { transform: scaleY(1.2); }
+  40% { transform: scaleY(1.25); }
+  49% { transform: scaleY(.92); }
+}
+@keyframes kinetic-typography-sink {
+  0%, 24%, 53%, 100% { transform: none; }
+  33%, 42% { transform: translateY(.1em) scale(1.05, .48); }
+  48% { transform: scale(.97, 1.1); }
+}
+@keyframes kinetic-typography-leap {
+  0%, 28%, 73%, 100% { transform: none; text-shadow: none; }
+  36% { transform: scale(1.04, .46); }
+  42% { transform: scale(1.06, .34); text-shadow: none; animation-timing-function: linear; }
+  47% {
+    transform: translateY(calc(var(--leap) * -.5)) rotate(-7deg) scale(.92, 1.14);
+    text-shadow: -.03em .13em rgb(var(--ghost) / .5), -.07em .26em rgb(var(--ghost) / .28), -.12em .39em rgb(var(--ghost) / .14);
+    animation-timing-function: ease-out;
+  }
+  53% {
+    transform: translateY(calc(var(--leap) * -1));
+    text-shadow: -.03em .08em rgb(var(--ghost) / .5), -.06em .17em rgb(var(--ghost) / .28), -.09em .27em rgb(var(--ghost) / .14);
+    animation-timing-function: ease-in;
+  }
+  59% {
+    transform: translateY(calc(var(--leap) * -.5)) rotate(5deg) scale(.96, 1.08);
+    text-shadow: -.03em -.12em rgb(var(--ghost) / .5), -.06em -.24em rgb(var(--ghost) / .28), -.09em -.36em rgb(var(--ghost) / .14);
+    animation-timing-function: linear;
+  }
+  63% { transform: scale(1.06, .74); text-shadow: none; }
+  68% { transform: translateY(-.06em) scale(.98, 1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-typography { --play: paused; --at: 3.36s; } /* rest mid-jump, still readable */
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  --u: 1; --line: #1d5a61; --dim: #9cc7c5;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); gap: 14px;
+  padding: 24px 48px 18px;
+  background: #06292f; color: var(--dim);
+  font: 500 13px/16px "Avenir Next", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+}
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding: 0; list-style: none; }
+.frame {
+  display: grid; place-items: center; height: 120px; margin-bottom: 6px;
+  background: #0a3c43; border: 1px solid var(--line); border-radius: 3px;
+  animation: lit 6s calc(var(--cue) - .3s) infinite;
+}
+@keyframes lit { 0%, 9% { background: #11565d; border-color: #ff7a52; } 20%, 100% { background: #0a3c43; border-color: var(--line); } }
+.frame .kinetic-typography { --at: var(--cue); --size: calc(var(--s) * var(--u)); padding: 0; background: none; }
+.frame .kinetic-typography__leap { margin: 0; }
+.shots li:last-child .kinetic-typography { align-self: end; padding-bottom: 4px; }
+.note { display: flex; justify-content: space-between; }
+.note b, .stage > p b { margin-right: .5em; color: #f4efe1; font-weight: 700; }
+
+.stage {
+  position: relative; display: grid; align-items: end; justify-content: center; padding-bottom: 12px;
+  background: #0a3c43; border: 1px solid var(--line); border-radius: 3px;
+}
+.stage > p { position: absolute; top: 14px; left: 18px; }
+.stage .kinetic-typography { --size: min(7.4vw, 11.9vh); padding: 0; background: none; }
+
+.chart { --lab: 84px; position: relative; overflow: hidden; }
+.row, .axis { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); }
+.row { padding-bottom: 6px; }
+.row div, .axis div { background: repeating-linear-gradient(90deg, #17505700 0 0, #1d5a61 0 1px, #0000 1px calc(100% / 6)); }
+.row div { margin-bottom: -6px; padding-bottom: 6px; }
+.row i {
+  --i: 0; display: block; height: 3px; margin: 0 0 1px calc(var(--from) + var(--i) * var(--by, 1.667%));
+  width: var(--len); border-radius: 2px; background: #5fb0ae;
+}
+.row i:nth-child(2) { --i: 1; } .row i:nth-child(3) { --i: 2; } .row i:nth-child(4) { --i: 3; }
+.row i:nth-child(5) { --i: 4; } .row i:nth-child(6) { --i: 5; } .row i:nth-child(7) { --i: 6; }
+.row--jump { --by: 3%; color: #ff9a7a; }
+.row--jump i { background: linear-gradient(90deg, #8f4c3d 31%, #ff7a52 0 78%, #8f4c3d 0); }
+.axis div { display: grid; grid-template-columns: repeat(6, 1fr); font-size: 12px; }
+.axis span { padding-left: 6px; }
+.chart::after {
+  content: ""; position: absolute; inset: 0 0 0 var(--lab);
+  border-left: 2px solid #f4efe1; animation: sweep 6s linear infinite;
+}
+@keyframes sweep { to { transform: translateX(100%); } }
+
+@media (max-width: 700px) {
+  body { --u: .62; gap: 12px; padding: 14px 16px; }
+  .shots { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .shots li { grid-column: span 2; }
+  .shots li:nth-child(-n+2) { grid-column: span 3; }
+  .frame { height: 74px; margin-bottom: 4px; }
+  .stage { justify-content: start; padding-left: 16px; }
+  .stage > p { left: auto; right: 14px; }
+  .stage .kinetic-typography { --size: min(11.4vw, 5.6vh); }
+  .stage .kinetic-typography__leap { display: block; margin: .7em 0 0; }
+  .chart { --lab: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame, .chart::after { animation: none; }
+  .chart::after { transform: translateX(56%); }
+}
+</style>
+</head>
+<body>
+<ol class="shots">
+  <li style="--cue:1.15s;--s:62px"><div class="frame"><div class="kinetic-typography kinetic-typography--still" aria-hidden="true"><b class="kinetic-typography__squeeze"><i>h</i><i>o</i><i>l</i><i>d</i></b></div></div><p class="note"><span><b>1</b>pull in</span>1.1 s</p></li>
+  <li style="--cue:1.62s;--s:52px"><div class="frame"><div class="kinetic-typography kinetic-typography--still" aria-hidden="true"><b class="kinetic-typography__swell"><i>b</i><i>r</i><i>e</i><i>a</i><i>t</i><i>h</i><i>,</i></b></div></div><p class="note"><span><b>2</b>fill up</span>1.6 s</p></li>
+  <li style="--cue:1.9s;--s:62px"><div class="frame"><div class="kinetic-typography kinetic-typography--still" aria-hidden="true"><b class="kinetic-typography__sink"><i>t</i><i>h</i><i>e</i><i>n</i></b></div></div><p class="note"><span><b>3</b>sink</span>1.9 s</p></li>
+  <li style="--cue:2.5s;--s:24px"><div class="frame"><div class="kinetic-typography kinetic-typography--still" aria-hidden="true"><b class="kinetic-typography__leap"><i>j</i><i>u</i><i>m</i><i>p</i></b></div></div><p class="note"><span><b>4</b>wait</span>2.5 s</p></li>
+  <li style="--cue:3.36s;--s:21px"><div class="frame"><div class="kinetic-typography kinetic-typography--still" aria-hidden="true"><b class="kinetic-typography__leap"><i>j</i><i>u</i><i>m</i><i>p</i></b></div></div><p class="note"><span><b>5</b>go</span>3.4 s</p></li>
+</ol>
+
+<main class="stage">
+  <p><b>6</b>land</p>
+<!-- use:start -->
+<div class="kinetic-typography" role="img" aria-label="hold your breath, then jump">
+  <span class="kinetic-typography__lines">
+    <b class="kinetic-typography__squeeze"><i>h</i><i>o</i><i>l</i><i>d</i></b>
+    <b class="kinetic-typography__squeeze"><i>y</i><i>o</i><i>u</i><i>r</i></b><br>
+    <b class="kinetic-typography__swell"><i>b</i><i>r</i><i>e</i><i>a</i><i>t</i><i>h</i><i>,</i></b><br>
+    <b class="kinetic-typography__sink"><i>t</i><i>h</i><i>e</i><i>n</i></b>
+  </span>
+  <b class="kinetic-typography__leap"><i>j</i><i>u</i><i>m</i><i>p</i></b>
+</div>
+<!-- use:end -->
+</main>
+
+<div class="chart" aria-hidden="true">
+  <div class="row" style="--from:6%;--len:51%"><span>hold your</span><div><i></i><i></i><i></i><i></i></div></div>
+  <div class="row" style="--from:14%;--len:40%"><span>breath,</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="row" style="--from:24%;--len:29%"><span>then</span><div><i></i><i></i><i></i><i></i></div></div>
+  <div class="row row--jump" style="--from:28%;--len:45%"><span>jump</span><div><i></i><i></i><i></i><i></i></div></div>
+  <div class="axis"><span></span><div><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span><span>5 s</span></div></div>
+</div>
+</body>
+</html>

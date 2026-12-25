@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orlenna, drawn once</title>
+<style id="core">
+.typeface{
+  --typeface-ground:#35102f;  /* field behind everything */
+  --typeface-ink:#ffdbe6;     /* the drawn letters and labels */
+  --typeface-line:#f5b83d;    /* connecting lines and accents */
+  --typeface-letter:40cqi;    /* height of the central letter */
+  --typeface-object:20cqi;    /* size of each carrier */
+  container-type:inline-size;
+  box-sizing:border-box;
+  width:100%;
+  margin:0;
+  padding:24px;
+  background:var(--typeface-ground);
+  color:var(--typeface-ink);
+  font:clamp(14px,1.3cqi,20px)/1.35 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+}
+.typeface__map{
+  display:grid;
+  grid-template:29cqi auto / 24cqi 1fr 24cqi;
+  grid-auto-flow:column;
+}
+.typeface svg{display:block;overflow:visible}
+.typeface__design{
+  grid-area:1/2/3/3;
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:2cqi;
+}
+.typeface__letter{height:var(--typeface-letter);aspect-ratio:700/730;fill:currentColor}
+.typeface__set{height:calc(var(--typeface-letter)*.15);aspect-ratio:3060/730;margin-top:2cqi;fill:currentColor}
+.typeface__guides,.typeface__lines path{fill:none;stroke:currentColor;vector-effect:non-scaling-stroke}
+.typeface__guides{opacity:.3}
+.typeface__lines{color:var(--typeface-line)}
+.typeface__lines path{stroke-width:1.5}
+.typeface__lines path + path{stroke-width:10;stroke-linecap:round}
+.typeface__lines--narrow{display:none}
+.typeface__carrier{display:flex;flex-direction:column;align-items:center}
+.typeface__carrier svg{width:var(--typeface-object);aspect-ratio:1;filter:drop-shadow(0 .6cqi .8cqi #0006)}
+.typeface__label{margin:8px 0;text-align:center}
+.typeface__label b{display:block;font-weight:600}
+.typeface__ext{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
+@container (max-width:700px){
+  .typeface__map{
+    --typeface-letter:58cqi;
+    --typeface-object:36cqi;
+    grid-template:auto / 1fr 1fr;
+    grid-auto-flow:row;
+    row-gap:10cqi;
+  }
+  .typeface__design{grid-area:2/1/3/3;padding:0}
+  .typeface__carrier:nth-child(-n+3){flex-direction:column-reverse}
+  .typeface__label{margin:6px 0 0}
+  .typeface__carrier:nth-child(-n+3) .typeface__label{margin:0 0 6px}
+  .typeface__lines--wide{display:none}
+  .typeface__lines--narrow{display:inline}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#35102f}
+.typeface{width:min(100%,158vh)}
+@media (max-width:700px){.typeface{width:100%;padding:16px}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<figure class="typeface">
+  <div class="typeface__map">
+    <div class="typeface__design">
+      <svg class="typeface__letter" viewBox="0 -10 700 730" role="img" aria-label="Capital R, drawn large">
+        <defs>
+          <path id="typeface-r" fill-rule="evenodd" d="M10 0H370C520 0 600 70 600 188C600 290 530 352 420 366C520 380 556 430 562 520C567 610 576 676 618 676C648 676 660 645 664 596L686 598C682 668 650 710 580 710C480 710 452 650 446 540C440 430 410 386 310 386H200V620C200 664 214 678 250 678H285V700H10V678H40C76 678 90 664 90 620V80C90 36 76 22 40 22H10ZM200 22V364H340C440 364 478 296 478 188S440 22 340 22Z"/>
+          <path id="typeface-stem" d="M10 0H285V22H250C214 22 200 36 200 80V620C200 664 214 678 250 678H285V700H10V678H40C76 678 90 664 90 620V80C90 36 76 22 40 22H10Z"/>
+          <path id="typeface-bowl" d="M200 0H370C520 0 600 70 600 188S520 386 370 386H200V364H340C440 364 478 296 478 188S440 22 340 22H200Z"/>
+          <linearGradient id="typeface-lead" x2="1" y2="1"><stop stop-color="#a9a6b3"/><stop offset="1" stop-color="#76727f"/></linearGradient>
+          <pattern id="typeface-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1M0 0V1" stroke="#0b252d" stroke-width=".22"/></pattern>
+        </defs>
+        <path class="typeface__guides" stroke-dasharray="3 5" d="M-90 0H790M-90 700H790M90-50V750M200-50V750"/>
+        <use href="#typeface-r"/>
+        <g class="typeface__lines typeface__lines--wide">
+          <path d="M90 230L-260 120M90 480L-260 680M600 188L960 120M562 520L960 680"/>
+          <path d="M90 230h.1M90 480h.1M600 188h.1M562 520h.1"/>
+        </g>
+        <g class="typeface__lines typeface__lines--narrow">
+          <path d="M50 0L35-220M541 50L650-220M12 700L-40 1300M686 600L730 1300"/>
+          <path d="M50 0h.1M541 50h.1M12 700h.1M686 600h.1"/>
+        </g>
+      </svg>
+      <svg class="typeface__set" viewBox="0 -15 3060 730" role="img" aria-label="P, B, D, zero and exclamation mark in the same style">
+        <use href="#typeface-stem"/><use href="#typeface-bowl"/>
+        <g transform="translate(730)"><use href="#typeface-stem"/><use href="#typeface-bowl"/><path d="M200 364H390C545 364 630 420 630 532S545 700 390 700H200V678H360C465 678 505 625 505 532S465 386 360 386H200Z"/></g>
+        <g transform="translate(1490)"><use href="#typeface-stem"/><path d="M200 0H340C540 0 660 130 660 350S540 700 340 700H200V678H320C470 678 530 560 530 350S470 22 320 22H200Z"/></g>
+        <path transform="translate(2290)" fill-rule="evenodd" d="M240-10C390-10 470 140 470 350S390 710 240 710 10 560 10 350 90-10 240-10ZM240 12C160 12 135 130 135 350S160 688 240 688 345 570 345 350 320 12 240 12Z"/>
+        <path transform="translate(2900)" d="M75-10C125-10 140 30 135 90L88 480H62L15 90C10 30 25-10 75-10ZM75 570a70 70 0 1 0 .1 0Z"/>
+      </svg>
+      <p class="typeface__label"><b>The design</b>Orlenna, drawn once</p>
+    </div>
+
+    <div class="typeface__carrier">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#4d4957" d="M140 14l40 44v124l-40-44z"/>
+        <path fill="#625e6c" d="M30 138h110l40 44H70z"/>
+        <path fill="#2c2933" d="M52 162h110l8 9H60z"/>
+        <path fill="url(#typeface-lead)" d="M30 14h110v124H30z"/>
+        <g fill="#45414e"><use href="#typeface-r" transform="translate(137 30) scale(-.14 .14)"/><use href="#typeface-r" transform="translate(135 28) scale(-.14 .14)"/></g>
+        <use href="#typeface-r" fill="#f3f1f7" transform="translate(133 26) scale(-.14 .14)"/>
+      </svg>
+      <p class="typeface__label"><b>Carried in lead</b>cast 1911</p>
+    </div>
+
+    <div class="typeface__carrier">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g transform="rotate(-4 100 100)">
+          <rect x="14" y="20" width="172" height="160" rx="4" fill="#0e070d"/>
+          <path d="M23 32H180M23 168H180" stroke="#8a5a7f" stroke-width="10" stroke-dasharray="9 9.4"/>
+          <rect x="30" y="44" width="140" height="112" rx="3" fill="#1c1019" stroke="#4a3044"/>
+          <use href="#typeface-r" fill="#ffe7b0" transform="translate(52 51) scale(.14)"/>
+        </g>
+      </svg>
+      <p class="typeface__label"><b>Carried on film</b>exposed 1964</p>
+    </div>
+
+    <div class="typeface__carrier">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <rect x="10" y="10" width="180" height="180" rx="12" fill="#d9cbd8"/>
+        <g transform="translate(20 20) scale(8.889)">
+          <path fill="#15434d" d="M0 0h18v18H0z"/>
+          <g transform="translate(2 2)" fill="#93f5d9">
+            <path d="M0 0h10v1H0zM2 1h2v12H2zM0 13h6v1H0zM9 1h2v1H9zM10 2h2v3h-2zM9 5h2v1H9zM8 6h2v1H8zM4 7h6v1H4zM9 8h2v5H9zM13 12h1v1h-1zM10 13h3v1h-3z"/>
+            <path opacity=".45" d="M10 0h1v1h-1zM1 1h1v1H1zM11 1h1v1h-1zM11 5h1v1h-1zM10 6h1v1h-1zM8 8h1v1H8zM1 12h1v1H1zM4 12h1v1H4zM9 13h1v1H9zM13 13h1v1h-1z"/>
+          </g>
+          <path fill="url(#typeface-grid)" d="M0 0h18v18H0z"/>
+        </g>
+      </svg>
+      <p class="typeface__label"><b>Carried by pixels</b>lit 1985</p>
+    </div>
+
+    <div class="typeface__carrier">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="#fff5f3" d="M40 8h84l36 36v148H40z"/>
+        <path fill="#d9b4c5" d="M124 8v36h36z"/>
+        <use href="#typeface-r" fill="#35102f" transform="translate(53 52) scale(.135)"/>
+        <path fill="#f5b83d" d="M40 158h120v34H40z"/>
+        <text class="typeface__ext" x="100" y="182" fill="#35102f">.otf</text>
+      </svg>
+      <p class="typeface__label"><b>Carried in a font file</b>installed 2009</p>
+    </div>
+  </div>
+</figure>
+<!-- use:end -->
+</body>
+</html>

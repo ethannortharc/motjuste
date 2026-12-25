@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dunebook: Kettle Erg, day 6</title>
+<style id="core">
+.fluent-acrylic {
+  --tint: 58 30 54;        /* side pane and menu tint, RGB */
+  --tint-strength: .6;     /* 0 = clear glass, 1 = solid */
+  --blur: 32px;            /* how far the backdrop melts */
+  --grain: .2;             /* noise opacity */
+  --base: 35 26 34;        /* main window colour, RGB */
+  --base-strength: .88;    /* the rest is wallpaper hue */
+  --light: 255 236 214;    /* edge light, RGB */
+  --light-x: 70%;          /* where the light sits across an item */
+  --reach: 150px;          /* how far the light spreads */
+  --radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(210px, 28%) 1fr;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--light) / .34);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgb(40 16 40 / .25), 0 28px 60px rgb(40 16 40 / .42);
+  color: #fff5ec;
+  color-scheme: dark;
+  accent-color: rgb(var(--light));
+  font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+/* Blurred, tinted, grained: side panes and menus */
+.fluent-acrylic__pane {
+  position: relative;
+  padding: 18px 12px;
+  background: rgb(var(--tint) / var(--tint-strength));
+  box-shadow: inset -1px 0 rgb(var(--light) / .13);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.5);
+  backdrop-filter: blur(var(--blur)) saturate(1.5);
+}
+.fluent-acrylic__pane::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  opacity: var(--grain); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3 0 0 0 -1.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.fluent-acrylic__pane > h2 { margin: 2px 12px 16px; font-size: 17px; }
+/* Nearly opaque, only a breath of wallpaper */
+.fluent-acrylic__base {
+  padding: 36px 40px;
+  background: rgb(var(--base) / var(--base-strength));
+  -webkit-backdrop-filter: blur(80px) saturate(1.6);
+  backdrop-filter: blur(80px) saturate(1.6);
+}
+/* Rows whose 1px edge catches the light */
+.fluent-acrylic__item {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .25s;
+}
+.fluent-acrylic__item input { margin: 0; }
+.fluent-acrylic__item small { grid-column: 2; font-size: 12.5px; opacity: .84; }
+.fluent-acrylic__item::after {
+  content: ""; position: absolute; inset: 0; padding: 1px;
+  border-radius: inherit; pointer-events: none;
+  background: radial-gradient(var(--reach) circle at var(--light-x) var(--from, 50%), rgb(var(--light)), rgb(var(--light) / .1));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: var(--glow, 0);
+  transition: opacity .25s;
+}
+/* --near marks the row that is lit while no pointer is around */
+.fluent-acrylic__item:is(:hover, :has(:focus-visible)),
+.fluent-acrylic__pane:not(:hover) .fluent-acrylic__item--near { --glow: 1; background-color: rgb(var(--light) / .12); }
+.fluent-acrylic__item:has(+ .fluent-acrylic__item:hover),
+.fluent-acrylic__pane:not(:hover) .fluent-acrylic__item:has(+ .fluent-acrylic__item--near) { --glow: .6; --from: calc(100% + 16px); }
+.fluent-acrylic__item:hover + .fluent-acrylic__item,
+.fluent-acrylic__pane:not(:hover) .fluent-acrylic__item--near + .fluent-acrylic__item { --glow: .6; --from: -16px; }
+/* Stand-in wallpaper: swap for your own image */
+.fluent-acrylic__desk {
+  padding: clamp(20px, 6vw, 64px);
+  background:
+    radial-gradient(circle at 7% 32%, #fff0d6 0 46px, #0000 47px),
+    radial-gradient(90% 70% at 88% 112%, #6f4c78 0 99.6%, #0000),
+    radial-gradient(80% 75% at 12% 118%, #e58f66 0 99.6%, #0000),
+    linear-gradient(#a888b0, #f4b184 65%, #fbd9b2);
+}
+@media (max-width: 760px) { .fluent-acrylic { grid-template-columns: 1fr; } }
+@media (prefers-reduced-transparency: reduce) { .fluent-acrylic { --tint-strength: .92; } }
+@media (prefers-reduced-motion: reduce) { .fluent-acrylic__item, .fluent-acrylic__item::after { transition: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+html { background: #c98a80; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; }
+.wall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.app { position: relative; width: min(1010px, 84%); }
+.app::before { /* the sun, half behind the side pane */
+  content: ""; position: absolute; z-index: -1; left: -68px; top: 62px;
+  width: 136px; height: 136px; border-radius: 50%; background: #fff3dc;
+}
+.wall, .app::before { transition: filter .8s; }
+body:has(#dawn:checked) :is(.wall, .app::before), body:has(#dawn:checked) .app::before { filter: hue-rotate(-34deg) saturate(.95) brightness(1.04); }
+body:has(#blue:checked) .wall, body:has(#blue:checked) .app::before { filter: hue-rotate(196deg) saturate(.8) brightness(.8); }
+
+.app .fluent-acrylic__desk { padding: 0; background: none; }
+.app .fluent-acrylic__desk > .fluent-acrylic { grid-template-columns: 280px 1fr; min-height: 590px; }
+.app .fluent-acrylic__base { padding: 46px 48px 300px; }
+.app h1 { margin: 0 0 14px; font: 600 34px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+.app h1 + p { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.6; color: #eaddd6; }
+.app aside h2 { margin: 6px 12px 22px; font-size: 19px; letter-spacing: -.01em; }
+.app aside label { font-weight: 600; }
+.app aside small { font-weight: 400; }
+
+/* colour keys, shared by the rows and the sketch */
+[name=before], .before { --key: #ffe9cf; }
+[name=slip], .slip { --key: #ffae78; }
+[name=wind], .wind { --key: #cfb0ea; }
+[name=beds], .beds { --key: #dcb46a; }
+[name=tracks], .tracks { --key: #ff9c9c; }
+.app input {
+  appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--key, #ffe9cf); outline-offset: 3px; cursor: pointer;
+}
+.app input:checked { background: var(--key, #ffe9cf); }
+
+.app aside:not(:hover) .fluent-acrylic__item--near::before {
+  content: ""; position: absolute; left: 70%; top: 48%; width: 19px; height: 27px; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 27'%3E%3Cpath d='M1.5 1.5v19l4.6-4.2 3.2 7.6 3.6-1.5-3.2-7.4h6.3z' fill='%23fff' stroke='%23291b2b' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;
+}
+
+.sketch { position: absolute; left: 328px; right: 48px; bottom: 32px; width: calc(100% - 376px); height: auto; }
+.sketch g { fill: none; stroke: var(--key); stroke-width: 2; stroke-linecap: round; transition: opacity .3s; }
+.app:has([name=before]:not(:checked)) .before,
+.app:has([name=slip]:not(:checked)) .slip,
+.app:has([name=wind]:not(:checked)) .wind,
+.app:has([name=beds]:not(:checked)) .beds,
+.app:has([name=tracks]:not(:checked)) .tracks { opacity: 0; }
+.keys { position: absolute; right: 20px; top: 20px; fill: none; stroke: #eaddd6; }
+
+.sky { position: absolute; right: -58px; bottom: -48px; width: 214px; min-height: 0; grid-template-columns: 1fr; }
+.sky .fluent-acrylic__pane { padding: 10px 8px 8px; }
+.sky p { margin: 0 12px 6px; font-size: 13px; }
+.sky label { white-space: nowrap; }
+.sky label:has(:checked) { background-color: rgb(var(--light) / .14); }
+
+@media (max-width: 760px) {
+  body { place-items: start center; padding: 78px 0 52px; }
+  .app { width: calc(100% - 28px); }
+  .app::before { left: auto; right: 34px; top: -58px; width: 116px; height: 116px; }
+  .app .fluent-acrylic__desk > .fluent-acrylic { grid-template-columns: 1fr; min-height: 0; }
+  .app aside { padding: 14px 10px; }
+  .app aside h2 { margin: 2px 12px 10px; }
+  .app aside small, .keys, .sky p { display: none; }
+  .app .fluent-acrylic__base { padding: 24px 22px calc(39vw + 44px); }
+  .app h1 { font-size: 25px; margin-bottom: 10px; }
+  .app h1 + p { font-size: 15px; line-height: 1.55; }
+  .sketch { left: 22px; right: 22px; bottom: 38px; width: calc(100% - 44px); }
+  .sky { right: 12px; left: 12px; width: auto; bottom: -28px; }
+  .sky .fluent-acrylic__pane { display: flex; gap: 4px; padding: 7px; }
+  .sky label { flex: auto; column-gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .wall, .app::before, .sketch g { transition: none; } }
+</style>
+</head>
+<body>
+<svg class="wall" viewBox="0 0 1280 800" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="air" x2="0" y2="1"><stop stop-color="#9d81ab"/><stop offset=".28" stop-color="#eba98c"/><stop offset=".5" stop-color="#fcd9b0"/></linearGradient>
+    <linearGradient id="lit" x2=".3" y2="1"><stop stop-color="#ffc38d"/><stop offset="1" stop-color="#dc8262"/></linearGradient>
+    <linearGradient id="dim" x2=".2" y2="1"><stop stop-color="#94688f"/><stop offset="1" stop-color="#5c3f69"/></linearGradient>
+  </defs>
+  <path fill="url(#air)" d="M0 0h1280v800H0z"/>
+  <path fill="#dfa295" d="M0 372C150 318 290 336 430 376S720 300 880 330s270 40 400-24v494H0z"/>
+  <path fill="#bd8297" d="M0 418C90 392 190 420 300 440S760 380 900 410s260 30 380-30v420H0z"/>
+  <path fill="url(#lit)" d="M0 540C130 500 240 420 340 404 470 430 640 520 820 560v240H0z"/>
+  <path fill="url(#dim)" d="M340 404C470 430 640 520 820 560v240H230c10-90 150-130 140-220-6-60-60-100-30-176z"/>
+  <path fill="url(#lit)" d="M620 640C840 590 1060 470 1194 392c30 20 60 30 86 38v370H620z"/>
+  <path fill="url(#dim)" d="M1194 392c30 20 60 30 86 38v370h-190c0-80 110-130 116-220 4-70-46-110-12-188z"/>
+  <path fill="url(#lit)" d="M0 668c200 6 380 26 560 56 240 30 480 20 720-46v122H0z"/>
+  <path fill="url(#dim)" d="M560 724c240 30 480 20 720-46v122H470c10-34 110-40 90-76z"/>
+  <path fill="none" stroke="#b9654f" stroke-opacity=".45" stroke-width="2" d="M0 700c150 0 300 14 450 38M0 726c150 0 290 12 430 32M0 754c140 0 270 8 400 24M0 782c120 0 220 4 320 12"/>
+</svg>
+
+<main class="app">
+<!-- use:start -->
+<div class="fluent-acrylic__desk">
+  <div class="fluent-acrylic">
+    <aside class="fluent-acrylic__pane">
+      <h2>Dunebook</h2>
+      <label class="fluent-acrylic__item"><input type="checkbox" name="before" checked>Last night’s crest<small>Tent-peg line</small></label>
+      <label class="fluent-acrylic__item fluent-acrylic__item--near"><input type="checkbox" name="slip" checked>Slip face<small>33°, still loose</small></label>
+      <label class="fluent-acrylic__item"><input type="checkbox" name="wind" checked>Wind<small>West, 14 knots</small></label>
+      <label class="fluent-acrylic__item"><input type="checkbox" name="beds" checked>Old bedding<small>Four bands</small></label>
+      <label class="fluent-acrylic__item"><input type="checkbox" name="tracks">Beetle tracks<small>Two sets, uphill</small></label>
+    </aside>
+    <section class="fluent-acrylic__base">
+      <h1>The crest moved again overnight</h1>
+      <p>Forty centimetres east since yesterday, measured from the tent pegs. The lee side is soft to the knee, and older bands show where the wind has cut into the slope.</p>
+    </section>
+  </div>
+</div>
+<!-- use:end -->
+
+<svg class="keys" width="84" height="12" aria-hidden="true"><path d="M0 6.500h10M37.500 1.500h9v9h-9zM74 1.500l9 9m0-9l-9 9"/></svg>
+
+<svg class="sketch" viewBox="0 14 640 240" role="img" aria-label="Field sketch of a dune in cross-section">
+  <defs>
+    <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffb98a" stop-opacity=".34"/><stop offset="1" stop-color="#ffb98a" stop-opacity=".03"/></linearGradient>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><path stroke="#ffae78" stroke-width="2.600" d="M0 3h7"/></pattern>
+    <path id="dune" d="M0 236C130 228 240 140 330 82Q352 68 368 80L478 208Q500 234 540 236H640"/>
+    <path id="gust" d="M20 176C100 166 170 124 236 78m-15 2 15-2-6 14"/>
+  </defs>
+  <use href="#dune" fill="url(#sand)"/>
+  <g class="beds"><path d="M296 118Q336 190 398 235M252 148Q280 200 328 235M204 178Q222 212 256 235M154 205Q164 224 184 235"/></g>
+  <g class="slip"><path stroke="none" fill="url(#hatch)" d="M368 80L478 208Q500 234 540 236H492L344 86Z"/></g>
+  <g class="before"><path stroke-dasharray="2 7" d="M60 214C150 190 220 132 296 80Q318 66 334 78L444 206Q462 230 490 236"/></g>
+  <g class="tracks"><path stroke-width="4" stroke-dasharray="0 10" d="M70 233C160 206 236 160 316 106M84 239C172 214 246 168 324 114"/></g>
+  <use href="#dune" fill="none" stroke="#fff5ec" stroke-width="2.500"/>
+  <g class="wind"><use href="#gust"/><use href="#gust" x="22" y="-28"/><use href="#gust" x="44" y="-56"/><path d="M404 66c62 4 112 44 108 88-4 30-42 24-38-2 2-10 10-14 18-12"/></g>
+</svg>
+
+<div class="fluent-acrylic sky">
+  <div class="fluent-acrylic__pane" role="radiogroup" aria-label="Time of day">
+    <p>Time of day</p>
+    <label class="fluent-acrylic__item"><input type="radio" name="sky" id="dusk" checked>Dusk</label>
+    <label class="fluent-acrylic__item"><input type="radio" name="sky" id="dawn">Dawn</label>
+    <label class="fluent-acrylic__item"><input type="radio" name="sky" id="blue">Blue hour</label>
+  </div>
+</div>
+</main>
+</body>
+</html>

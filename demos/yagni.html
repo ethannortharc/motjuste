@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oda's order export: one tool, five maybes</title>
+<style id="scene">
+:root{--ink:#3d1c49;--sun:#f3c744;--steel:#e4edf1;--paper:#fffdf6;--ask:#c22a17}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sun)}
+body{overflow:hidden;font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Candara,"Trebuchet MS",sans-serif}
+.defs{position:absolute;width:0;height:0}
+.pic{display:block;width:100%;height:100vh;height:100dvh}
+.phone{display:none}
+text{fill:var(--ink)}
+.mid{text-anchor:middle}
+.b{font-weight:700}
+.ask{fill:var(--ask);font-weight:700}
+.paper{fill:var(--paper)}
+.blade{fill:var(--steel);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.bevel{fill:none;stroke:var(--ink);stroke-width:2;opacity:.35}
+.handle{fill:var(--ink)}
+.inlay{fill:none;stroke:var(--sun);stroke-width:2;opacity:.45}
+.pin{fill:var(--sun)}
+.name{fill:var(--sun)}
+.line{fill:none;stroke:var(--ask);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dot{fill:var(--ask);animation:ask 5s ease-in-out infinite}
+.wide .dot{--d:150px}
+.phone .dot{--d:32px}
+.maybe use{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:9 6;animation:sink 15s ease-in-out infinite}
+.maybe g:nth-child(1) use{animation-delay:1s}
+.maybe g:nth-child(2) use{animation-delay:4s}
+.maybe g:nth-child(3) use{animation-delay:7s}
+.maybe g:nth-child(4) use{animation-delay:10s}
+.maybe g:nth-child(5) use{animation-delay:13s}
+@keyframes ask{
+  0%{transform:translateY(0);opacity:0}
+  12%{transform:translateY(0);opacity:1}
+  60%{transform:translateY(var(--d));opacity:1}
+  72%,100%{transform:translateY(var(--d));opacity:0}
+}
+@keyframes sink{
+  0%,20%,100%{transform:translateY(0);opacity:1}
+  8%,12%{transform:translateY(64px);opacity:.3}
+}
+@media (max-aspect-ratio:1/1){
+  .wide{display:none}
+  .phone{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .dot,.maybe use{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <pattern id="torn" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H10L5 7Z" fill="#fffdf6"/></pattern>
+    <path id="cork" d="M0 20V-80C0 -98 26 -94 26 -108S-26 -121 -26 -135S26 -148 26 -162S-26 -175 -26 -189S0 -206 0 -232"/>
+    <g id="snips"><path d="M-12 20V-90L-34 -226L7 -96"/><path d="M12 20V-90L34 -226L-7 -96"/><circle cy="-76" r="5" stroke-dasharray="none"/></g>
+    <g id="lens"><path d="M-9 20V-138M9 20V-138"/><circle cy="-184" r="43"/><circle cy="-184" r="31"/></g>
+    <path id="driver" d="M-12 20V-146L-21 -166V-228H21V-166L12 -146V20"/>
+    <path id="saw" d="M-18 20V-206Q-18 -230 6 -230L20 -218L8 -200L20 -182L8 -164L20 -146L8 -128L20 -110L8 -92L20 -74L8 -56V20"/>
+  </defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A pocketknife named order export. Its one real blade, CSV export, was requested by Oda. Five other tools, PDF, Excel, plugins, themes and sync, are only dashed outlines because nobody asked for them.">
+  <rect class="paper" x="80" y="80" width="400" height="200.5"/>
+  <rect x="80" y="280" width="400" height="10" fill="url(#torn)"/>
+  <text x="110" y="124" font-size="20">Oda, Crumb Lane Bakery</text>
+  <text x="110" y="186" font-size="36">“Friday’s orders</text>
+  <text x="110" y="232" font-size="36">as a <tspan class="ask">CSV</tspan>, please.”</text>
+
+  <path class="line" d="M270 296V458M258 444L270 459L282 444"/>
+  <circle class="dot" cx="270" cy="300" r="9"/>
+
+  <text class="mid" x="880" y="128" font-size="36">But what if they want…</text>
+  <g class="mid" font-size="26">
+    <text x="640" y="206">PDF?</text>
+    <text x="760" y="206">Excel?</text>
+    <text x="880" y="206">Plugins?</text>
+    <text x="1000" y="206">Themes?</text>
+    <text x="1120" y="206">Sync?</text>
+  </g>
+  <g class="maybe">
+    <g transform="translate(640 458)"><use href="#cork"/></g>
+    <g transform="translate(760 458)"><use href="#snips"/></g>
+    <g transform="translate(880 458)"><use href="#lens"/></g>
+    <g transform="translate(1000 458)"><use href="#driver"/></g>
+    <g transform="translate(1120 458)"><use href="#saw"/></g>
+  </g>
+
+  <path class="blade" d="M580 468H250C180 468 105 500 72 556C130 584 200 592 270 592H580Z"/>
+  <path class="bevel" d="M112 556C170 572 220 575 280 575H545"/>
+  <path d="M450 488h72q-8 12 -36 12t-36 -12z" fill="#3d1c49" opacity=".4"/>
+  <text class="mid b" x="318" y="546" font-size="42"><tspan class="ask">CSV</tspan> export</text>
+
+  <rect class="handle" x="545" y="455" width="655" height="150" rx="75"/>
+  <rect class="inlay" x="557" y="467" width="631" height="126" rx="63"/>
+  <circle class="pin" cx="612" cy="530" r="13"/>
+  <circle class="pin" cx="1133" cy="530" r="13"/>
+  <text class="name mid" x="872" y="546" font-size="50">order export</text>
+
+  <text class="b" x="80" y="690" font-size="40">Oda asked. Built.</text>
+  <text x="80" y="730" font-size="23">One tool to test and look after.</text>
+  <text class="b" x="600" y="690" font-size="40">Nobody asked. Not built.</text>
+  <text x="600" y="730" font-size="23">Add one the day somebody asks.</text>
+</svg>
+
+<svg class="pic phone" viewBox="0 0 390 800" role="img" aria-label="A pocketknife named order export with one real blade, CSV, requested by Oda. Five other tools are only dashed outlines because nobody asked for them.">
+  <rect class="paper" x="20" y="20" width="350" height="100.5"/>
+  <rect x="20" y="120" width="350" height="10" fill="url(#torn)"/>
+  <text x="38" y="46" font-size="16">Oda, Crumb Lane Bakery</text>
+  <text x="38" y="76" font-size="23">“Friday’s orders</text>
+  <text x="38" y="104" font-size="23">as a <tspan class="ask">CSV</tspan>, please.”</text>
+
+  <path class="line" d="M62 132V170M54 161L62 171L70 161"/>
+  <circle class="dot" cx="62" cy="134" r="6"/>
+
+  <path class="blade" d="M24 420V262C24 225 40 197 62 179C88 197 100 228 100 262V420Z"/>
+  <path class="bevel" d="M89 252V388"/>
+  <text class="ask mid" x="58" y="318" font-size="27">CSV</text>
+  <text class="mid" x="58" y="340" font-size="17">export</text>
+
+  <text class="b" x="122" y="248" font-size="24">Oda asked.</text>
+  <text class="b" x="122" y="276" font-size="24">Built.</text>
+  <text x="122" y="302" font-size="16">One tool to test and look after.</text>
+
+  <text x="122" y="398" font-size="22">But what if they want…</text>
+  <g class="maybe">
+    <g transform="translate(100 440) rotate(90) scale(.62)"><use href="#cork"/></g>
+    <g transform="translate(100 496) rotate(90) scale(.62)"><use href="#snips"/></g>
+    <g transform="translate(100 552) rotate(90) scale(.62)"><use href="#lens"/></g>
+    <g transform="translate(100 608) rotate(90) scale(.62)"><use href="#driver"/></g>
+    <g transform="translate(100 662) rotate(90) scale(.62)"><use href="#saw"/></g>
+  </g>
+  <g font-size="20">
+    <text x="264" y="447">PDF?</text>
+    <text x="264" y="503">Excel?</text>
+    <text x="264" y="559">Plugins?</text>
+    <text x="264" y="615">Themes?</text>
+    <text x="264" y="669">Sync?</text>
+  </g>
+
+  <rect class="handle" x="20" y="392" width="84" height="380" rx="42"/>
+  <rect class="inlay" x="28" y="400" width="68" height="364" rx="34"/>
+  <circle class="pin" cx="62" cy="432" r="8"/>
+  <circle class="pin" cx="62" cy="732" r="8"/>
+  <text class="name mid" transform="translate(72 582) rotate(-90)" font-size="32">order export</text>
+
+  <text class="b" x="122" y="716" font-size="24">Nobody asked.</text>
+  <text class="b" x="122" y="743" font-size="24">Not built.</text>
+  <text x="122" y="768" font-size="16">Add one the day somebody asks.</text>
+</svg>
+</body>
+</html>

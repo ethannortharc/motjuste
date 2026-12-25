@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOING, a climbing gym for kids</title>
+<style id="core">
+.vibrant-and-block-based {
+  --lime: #c6ff00;
+  --orange: #ff5c00;
+  --violet: #6b00ff;
+  --cyan: #00e5ff;
+  --ink: #0b0b0f;    /* type and buttons */
+  --gap: 24px;       /* space between blocks */
+  --row: 13rem;      /* smallest block height */
+  --pace: 7s;        /* one pattern loop */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--row), auto);
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  color: var(--ink);
+  font: 700 1.0625rem/1.3 system-ui, sans-serif;
+}
+.vibrant-and-block-based * { box-sizing: border-box; margin: 0; }
+
+/* Blocks: flat colour that shifts on hover or when linked to */
+.vibrant-and-block-based__block {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(20px, 2.2vw, 32px) clamp(20px, 1.9vw, 32px);
+  background-color: var(--bg);
+  transition: background-color .25s;
+}
+.vibrant-and-block-based__block:is(:hover, :target) { background-color: var(--shift); }
+.vibrant-and-block-based__block--lime   { --bg: var(--lime);   --shift: var(--cyan); }
+.vibrant-and-block-based__block--orange { --bg: var(--orange); --shift: var(--cyan); }
+.vibrant-and-block-based__block--violet { --bg: var(--violet); --shift: var(--ink); }
+.vibrant-and-block-based__block--cyan   { --bg: var(--cyan);   --shift: var(--lime); }
+.vibrant-and-block-based__block--wide { grid-area: span 2 / span 3; }
+.vibrant-and-block-based__block--tall { grid-row: span 2; }
+
+/* Oversized type: --size is a share of the block's width */
+.vibrant-and-block-based__big {
+  font: 900 max(var(--size, 27cqi), 28px)/.9 "Arial Black", system-ui, sans-serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.vibrant-and-block-based__word { display: block; width: 100%; overflow: visible; }
+.vibrant-and-block-based__ball {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: vibrant-and-block-based-bounce 1s cubic-bezier(.2, .6, .4, 1) infinite alternate;
+}
+.vibrant-and-block-based__button {
+  padding: 1em .5em;
+  border-radius: 9em;
+  background: var(--ink);
+  color: var(--lime);
+  font: 900 11cqi/1 "Arial Black", system-ui, sans-serif;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.vibrant-and-block-based__button:hover { background: var(--violet); color: #fff; transform: scale(1.03, .95); }
+.vibrant-and-block-based__button:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+
+/* Patterns: two tiled shape layers, each sliding by exactly one cell */
+.vibrant-and-block-based__block--pattern::before,
+.vibrant-and-block-based__block--pattern::after {
+  --cell: 33.4cqi;   /* tile size */
+  content: "";
+  position: absolute;
+  inset: calc(var(--cell) * -1);
+  background: var(--a);
+  mask: var(--tile-a) 0 0 / var(--cell) var(--cell);
+  transform: translate(0);
+  animation: vibrant-and-block-based-slide var(--pace) linear infinite;
+}
+.vibrant-and-block-based__block--pattern::after { background: var(--b); mask-image: var(--tile-b); }
+.vibrant-and-block-based__block--zigzag {
+  --a: var(--cyan); --b: var(--orange);
+  --tile-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M-20 30 0 10 20 30 40 10 60 30' fill='none' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E");
+  --tile-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M-20 50 0 30 20 50 40 30 60 50M-20 10 0-10 20 10 40-10 60 10' fill='none' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E");
+}
+.vibrant-and-block-based__block--halves {
+  --a: var(--violet); --b: var(--ink);
+  --tile-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0z'/%3E%3C/svg%3E");
+  --tile-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M-20 20a20 20 0 0 0 40 0zM20 20a20 20 0 0 0 40 0z'/%3E%3C/svg%3E");
+}
+.vibrant-and-block-based__block--halves::after { animation-direction: reverse; }
+.vibrant-and-block-based__block--dots {
+  --a: var(--lime); --b: #fff; --x: 0; --y: 1;
+  --tile-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='10' cy='10' r='8.5'/%3E%3Ccircle cx='10' cy='30' r='8.5'/%3E%3C/svg%3E");
+  --tile-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='30' cy='20' r='8.5'/%3E%3C/svg%3E");
+}
+.vibrant-and-block-based__block--dots::after { animation-direction: reverse; }
+
+@keyframes vibrant-and-block-based-slide {
+  to { transform: translate(calc(var(--cell) * var(--x, 1)), calc(var(--cell) * var(--y, 0))); }
+}
+@keyframes vibrant-and-block-based-bounce {
+  from { transform: translateY(0) scale(1.07, .86); }
+  20% { transform: translateY(-8px) scale(1); }
+  to { transform: translateY(-44px) scale(1); }
+}
+@media (max-width: 760px) {
+  .vibrant-and-block-based { --gap: 16px; --row: 10.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vibrant-and-block-based__block--wide,
+  .vibrant-and-block-based__block--tall { grid-area: auto / span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibrant-and-block-based *, .vibrant-and-block-based *::before, .vibrant-and-block-based *::after { animation: none; transition: none; }
+}
+</style>
+<style id="scene">
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #fff;
+}
+main { flex: 1; display: grid; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 24px;
+  color: #0b0b0f;
+  font: 800 1.0625rem/24px system-ui, sans-serif;
+}
+.top nav { display: flex; gap: 24px; }
+.top a { color: inherit; text-decoration: none; box-shadow: 0 3px #ff5c00; }
+.top a:hover { box-shadow: 0 3px #6b00ff; color: #6b00ff; }
+.top a:focus-visible { outline: 3px solid #6b00ff; outline-offset: 5px; }
+@media (max-width: 760px) {
+  body { padding: 16px; gap: 16px; }
+  .top { font-size: .9375rem; }
+  .top nav { gap: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <span>Climbing for ages 3 to 12</span>
+  <nav aria-label="Main"><a href="#hours">Hours</a><a href="#free">Free climb</a></nav>
+</header>
+<main>
+<!-- use:start -->
+<div class="vibrant-and-block-based">
+  <section class="vibrant-and-block-based__block vibrant-and-block-based__block--lime vibrant-and-block-based__block--wide">
+    <h1>
+      <svg class="vibrant-and-block-based__word" viewBox="0 0 420 140" role="img" aria-label="BOING" fill="currentColor" fill-rule="evenodd">
+        <path d="M0 0H43a35 35 0 0 1 0 70a35 35 0 0 1 0 70H0zM34 22v26a13 13 0 0 0 0-26zM34 92v26a13 13 0 0 0 0-26z"/>
+        <path class="vibrant-and-block-based__ball" d="M85 92a48 48 0 0 1 96 0a48 48 0 0 1-96 0zM116 92a17 17 0 0 0 34 0a17 17 0 0 0-34 0z"/>
+        <path d="M188 0h38v140h-38zM233 140V0h34l22 62V0h34v140h-34l-22-62v62z"/>
+        <path d="M330 45a45 45 0 0 1 90 0v3h-34v-1a11 11 0 0 0-22 0v46a11 11 0 0 0 22 0v-4h-12v-23h46v29a45 45 0 0 1-90 0z"/>
+      </svg>
+    </h1>
+    <p class="vibrant-and-block-based__big" style="--size:4.6cqi">Climb up. Fall off. Bounce back.</p>
+  </section>
+  <div class="vibrant-and-block-based__block vibrant-and-block-based__block--violet vibrant-and-block-based__block--pattern vibrant-and-block-based__block--zigzag"></div>
+  <section id="free" class="vibrant-and-block-based__block vibrant-and-block-based__block--orange vibrant-and-block-based__block--tall">
+    <h2 class="vibrant-and-block-based__big">First climb free</h2>
+    <p>Harness, helmet and a very soft landing included.</p>
+    <a class="vibrant-and-block-based__button" href="#hours">Come climb</a>
+  </section>
+  <section id="hours" class="vibrant-and-block-based__block vibrant-and-block-based__block--orange">
+    <h2 class="vibrant-and-block-based__big" style="--size:45cqi">9–6</h2>
+    <p>Open every day. Last climb at five.</p>
+  </section>
+  <div class="vibrant-and-block-based__block vibrant-and-block-based__block--cyan vibrant-and-block-based__block--pattern vibrant-and-block-based__block--halves"></div>
+  <div class="vibrant-and-block-based__block vibrant-and-block-based__block--violet vibrant-and-block-based__block--pattern vibrant-and-block-based__block--dots"></div>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

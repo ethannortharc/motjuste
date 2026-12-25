@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Line seat desk</title>
+<style id="scene">
+:root{--ink:#0c323a;--sea:#d3e4e0;--in:#f4734a;--out:#f6c145;--foam:#fbf8ec;--rim:#2f918c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{min-height:100vh;color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;min-height:640px}
+.tall{display:none;width:100%;max-width:560px;height:auto;margin:auto}
+text{fill:var(--ink);font-size:17px}
+.m{text-anchor:middle}.e{text-anchor:end}
+.serif,.port,.h{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.h{font-size:32px;font-weight:700}
+.serif,.port,.k{fill:var(--foam)}
+.serif{font-size:42px;font-weight:700}
+.port{font-size:18px}
+.k{font-size:15px;opacity:.75}
+.rule{fill:var(--out);font-size:21px;font-weight:600}
+.code{font:600 15px ui-monospace,Menlo,Consolas,monospace}
+.ad{font-size:25px;font-weight:700}
+.core{fill:var(--ink);stroke:var(--rim);stroke-width:10;stroke-linejoin:round}
+.in{fill:var(--in)}.out{fill:var(--out)}
+.spare{fill:var(--foam);stroke-width:4;stroke-linejoin:round}
+.spare.in{fill:var(--foam);stroke:var(--in)}
+.spare.out{fill:var(--foam);stroke:#dc9f16}
+.cable{fill:none;stroke:var(--ink);stroke-width:3}
+.lane{fill:none;stroke:var(--foam);stroke-width:2;stroke-dasharray:3 6;opacity:.6}
+.thing{fill:#fff;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
+.tok{animation:go 9s linear infinite both}
+.sq{stroke:var(--ink);stroke-width:2.5}
+.dot{fill:var(--foam)}
+.s2{animation-delay:1.9s}.s3{animation-delay:4.2s}.s4{animation-delay:6.2s}
+.seat{fill:var(--out);animation:lit 9s linear infinite both}
+@keyframes go{
+0%{opacity:0;transform:translate(calc(var(--x,0px)*-1),calc(var(--y,0px)*-1))}
+2%{opacity:1}
+15%{opacity:1}
+17%,100%{opacity:0;transform:translate(var(--x,0px),var(--y,0px))}
+}
+@keyframes lit{0%,36%{opacity:0}39%,96%{opacity:1}100%{opacity:0}}
+@media (max-width:1020px){
+.wide{display:none}.tall{display:block}
+.tall text{font-size:14px}
+.tall .h{font-size:17px}
+.tall .serif{font-size:25px}
+.tall .port{font-size:16px}
+.tall .rule{font-size:14px}
+.tall .code{font-size:13px}
+.tall .ad{font-size:16px}
+.tall .core{stroke-width:8}
+}
+@media (prefers-reduced-motion:reduce){.tok,.seat{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="p" x="-60" y="-96" width="24" height="24" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="18" height="18" fill="#2a6268"/></pattern>
+<g id="deck">
+<path d="M-72-108 0-150 72-108V108H-72Z" fill="#164b53" stroke="#8cc4bc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-60-96H60V96H-60Z" fill="url(#p)"/>
+<path d="M-57-84H57M-57-60H57M-57-36H57M-57-12h18" stroke="#8cc4bc" stroke-width="18" stroke-dasharray="18 6"/>
+</g>
+<path id="plug" d="M-44 0 9-37.3V-56H140V56H9V37.3Z"/>
+<path id="plugv" d="M0 21.4-24.2-8H-35V-60H130V-8H24.2Z"/>
+<g id="phone"><rect x="-27" y="-44" width="54" height="88" rx="8"/><path d="M-16-28H16M-16-16H6"/><path d="M-16 12H16V26H-16Z" fill="#f4734a"/></g>
+<g id="gate"><path d="M-46 44H46"/><path d="M14-14H-44" stroke-width="13"/><path d="M8-14H-42" stroke="#fff" stroke-width="7" stroke-dasharray="9 8"/><path d="M12-36H38V44H12Z"/><circle cx="25" cy="-18" r="5" fill="#f4734a"/></g>
+<g id="mail"><path d="M-46-32H46V32H-46Z"/><path d="M-46-32 0 8 46-32"/></g>
+<g id="db"><path d="M-44-28V28A44 15 0 0 0 44 28V-28"/><path d="M-44 0A44 15 0 0 0 44 0" fill="none"/><ellipse cy="-28" rx="44" ry="15" fill="#f6c145"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry booking core in a six-sided shell. Web and gate plugs fit its left sockets, email and SQL plugs fit its right sockets, and spare plugs of the same shape wait below.">
+<text class="h" x="40" y="130">Driving</text><text x="40" y="157">they call the core</text>
+<text class="h e" x="1240" y="130">Driven</text><text class="e" x="1240" y="157">the core calls them</text>
+
+<path class="core" d="M640 100 900 250V286L840 328 900 370V430L840 472 900 514V550L640 700 380 550V514L440 472 380 430V370L440 328 380 286V250Z"/>
+<text class="serif m" x="640" y="226">Ferry booking</text>
+<path class="lane" d="M448 328H566M448 472H566M714 328H832M714 472H832"/>
+<use href="#deck" x="640" y="414"/>
+<rect class="seat" x="607" y="393" width="18" height="18"/>
+<g class="m">
+<text class="port" x="506" y="306">book a seat</text><text class="k" x="506" y="355">port</text>
+<text class="port" x="506" y="450">check in</text><text class="k" x="506" y="499">port</text>
+<text class="port" x="774" y="306">send ticket</text><text class="k" x="774" y="355">port</text>
+<text class="port" x="774" y="450">save booking</text><text class="k" x="774" y="499">port</text>
+<text class="rule" x="640" y="562">40 seats, never 41</text>
+<text class="k" x="640" y="592">No web, no SQL in here</text>
+</g>
+
+<path class="cable" d="M85 328H240M85 472H240M1040 328H1195M1040 472H1195"/>
+<g style="--x:48px"><rect class="tok sq in" x="162" y="320" width="16" height="16"/></g>
+<g style="--x:54px"><circle class="tok dot s2" cx="506" cy="328" r="9"/><circle class="tok dot s3" cx="774" cy="328" r="9"/><circle class="tok dot s3" cx="774" cy="472" r="9"/></g>
+<g style="--x:44px"><rect class="tok sq out s4" x="1092" y="320" width="16" height="16"/><rect class="tok sq out s4" x="1092" y="464" width="16" height="16"/></g>
+
+<g class="in">
+<use href="#plug" transform="translate(380 328) scale(-1 1)"/><path d="M228 314h13v28h-13z"/>
+<use href="#plug" transform="translate(380 472) scale(-1 1)"/><circle cx="240" cy="472" r="14"/>
+</g>
+<g class="out">
+<use href="#plug" x="900" y="328"/><path d="M1039 310 1055 328 1039 346Z"/>
+<use href="#plug" x="900" y="472"/><path d="M1039 452h14v14h-14zM1039 478h14v14h-14z"/>
+</g>
+<use class="spare in" href="#plug" transform="translate(344 632) scale(-1 1)"/>
+<use class="spare out" href="#plug" x="936" y="632"/>
+
+<g class="m">
+<text class="ad" x="305" y="326">Web</text><text x="305" y="349">adapter</text>
+<text class="ad" x="305" y="470">Gate</text><text x="305" y="493">adapter</text>
+<text class="ad" x="975" y="326">Email</text><text x="975" y="349">adapter</text>
+<text class="ad" x="975" y="470">SQL</text><text x="975" y="493">adapter</text>
+<text class="ad" x="270" y="630">Keypad</text><text x="270" y="653">adapter</text>
+<text class="ad" x="1010" y="630">Memory</text><text x="1010" y="653">adapter</text>
+<text class="code" x="171" y="311">POST /seats</text><text class="code" x="178" y="455">scan QR</text>
+<text class="code" x="1101" y="311">SMTP</text><text class="code" x="1101" y="455">INSERT</text>
+<text x="85" y="270">phone</text><text x="85" y="544">pier gate</text>
+<text x="1195" y="270">inbox</text><text x="1195" y="544">database</text>
+</g>
+<text x="40" y="628">Same plug,</text><text x="40" y="651">if the scan fails</text>
+<text x="1098" y="628">Same plug,</text><text x="1098" y="651">for the tests</text>
+<g class="thing"><use href="#phone" x="85" y="328"/><use href="#gate" x="85" y="472"/><use href="#mail" x="1195" y="328"/><use href="#db" x="1195" y="472"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ferry booking core in a six-sided shell. Web and gate plugs fit its top sockets, email and SQL plugs fit its bottom sockets, and a spare plug of the same shape waits below.">
+<text x="22" y="23"><tspan class="h">Driving</tspan> they call the core</text>
+<path class="core" d="M108 194H124L152 228 180 194H210L238 228 266 194H282L369 344 282 494H266L238 460 210 494H180L152 460 124 494H108L21 344Z"/>
+<path class="lane" d="M152 236V290M238 236V290M152 414V452M238 414V452"/>
+<text class="port e" x="140" y="258">book<tspan x="140" dy="18">a seat</tspan></text>
+<text class="port" x="250" y="258">check<tspan x="250" dy="18">in</tspan></text>
+<text class="port e" x="140" y="428">send<tspan x="140" dy="18">ticket</tspan></text>
+<text class="port" x="250" y="428">save<tspan x="250" dy="18">booking</tspan></text>
+<text class="k m" x="195" y="268">ports</text><text class="k m" x="195" y="440">ports</text>
+<text class="serif m" x="195" y="314">Ferry booking</text>
+<g transform="translate(187 356) rotate(90) scale(.44)"><use href="#deck"/><rect class="seat" x="-33" y="-21" width="18" height="18"/></g>
+<text class="rule m" x="195" y="406">40 seats, never 41</text>
+
+<path class="cable" d="M104 64V136M286 64V136M104 552V632M286 552V632"/>
+<g style="--y:15px"><rect class="tok sq in" x="97" y="101" width="14" height="14"/><circle class="tok dot s3" cx="152" cy="434" r="7"/><circle class="tok dot s3" cx="238" cy="434" r="7"/><rect class="tok sq out s4" x="97" y="575" width="14" height="14"/><rect class="tok sq out s4" x="279" y="575" width="14" height="14"/></g>
+<g style="--y:20px"><circle class="tok dot s2" cx="152" cy="262" r="7"/></g>
+
+<g class="in">
+<use href="#plugv" transform="translate(152 194) scale(-1 1)"/><path d="M94 127h20v8H94z"/>
+<use href="#plugv" x="238" y="194"/><circle cx="286" cy="135" r="9"/>
+</g>
+<g class="out">
+<use href="#plugv" transform="translate(152 494) scale(-1)"/><path d="M92 553h24l-12 10z"/>
+<use href="#plugv" transform="translate(238 494) scale(1 -1)"/><path d="M273 553h9v9h-9zM290 553h9v9h-9z"/>
+</g>
+<use class="spare out" href="#plugv" transform="translate(238 728) scale(1 -1)"/>
+<g class="m">
+<text class="ad" x="104" y="166">Web adapter</text><text class="ad" x="286" y="166">Gate adapter</text>
+<text class="ad" x="104" y="534">Email adapter</text><text class="ad" x="286" y="534">SQL adapter</text>
+<text class="ad" x="286" y="768">Memory adapter</text>
+</g>
+<text class="code" x="118" y="113">POST /seats</text><text class="code" x="300" y="113">scan QR</text>
+<text class="code" x="118" y="587">SMTP</text><text class="code" x="300" y="587">INSERT</text>
+<text x="130" y="69">phone</text><text x="317" y="69">pier gate</text>
+<text x="138" y="637">inbox</text><text x="318" y="637">database</text>
+<text x="22" y="686"><tspan class="h">Driven</tspan> the core calls them</text>
+<text x="22" y="758">Same plug,<tspan x="22" dy="19">for the tests</tspan></text>
+<g class="thing"><use href="#phone" transform="translate(104 64) scale(.6)"/><use href="#gate" transform="translate(286 64) scale(.6)"/><use href="#mail" transform="translate(104 632) scale(.6)"/><use href="#db" transform="translate(286 632) scale(.6)"/></g>
+</svg>
+</body>
+</html>

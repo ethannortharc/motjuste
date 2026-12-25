@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry tickets, version 13</title>
+<style id="scene">
+:root{--sea:#c9dee4;--land:#f4e4b4;--ink:#12304a;--hot:#c0136c;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{min-height:100vh;display:grid;place-items:center}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;min-height:620px}
+.tall{display:none;width:100%;max-width:560px;height:auto}
+text{font-family:var(--mono);fill:var(--ink);font-size:18px}
+.c{font-size:22px}
+.b{font-weight:700}
+.s{fill:#0a6670}
+.place{font:700 30px "Avenir Next","Segoe UI",system-ui,Helvetica,Arial,sans-serif}
+.w{fill:#fff}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.sheet{fill:#fff}
+.old{fill:#a5c3cc}
+.rule{stroke:var(--sea);stroke-width:2}
+.gone{fill:#f8dcea}
+.was{fill:#8a0f50}
+.cut{text-decoration:line-through}
+.hot{fill:var(--hot)}
+.big{font-size:44px;font-weight:700;fill:#fff}
+.land{fill:var(--land);stroke:var(--ink);stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}
+.box{fill:var(--ink)}
+.lamp{fill:#8fd0c8}
+.gate{fill:#fff;stroke:var(--ink);stroke-width:4}
+.net{fill:none;stroke:var(--ink);stroke-width:3}
+.ghost{fill:#fbf3da;stroke:var(--hot);stroke-width:2.5;stroke-dasharray:7 5}
+.pink{fill:#a50d5b}
+.wire{fill:none;stroke:var(--hot);stroke-width:5}
+.dot{fill:none;stroke:var(--ink);stroke-width:18;stroke-linecap:round;stroke-dasharray:.1 300;opacity:0;animation:go 9s linear infinite}
+.new{animation:build 9s ease-in-out infinite}
+@keyframes build{0%,52%{opacity:1}57%,85%{opacity:0}91%,100%{opacity:1}}
+@keyframes go{0%,58%{opacity:0;stroke-dashoffset:0}61%{opacity:1;stroke-dashoffset:0}84%{opacity:1;stroke-dashoffset:-98}87%,100%{opacity:0;stroke-dashoffset:-98}}
+.tall text{font-size:13px}
+.tall .c{font-size:15px}
+.tall .big{font-size:30px}
+.tall .place{font-size:21px}
+.tall .wire{stroke-width:4}
+.tall .dot{stroke-width:13}
+.t14{font-size:14px}
+@media (max-width:899px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.new{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="env">
+<rect class="land" width="448" height="300" rx="4"/>
+<path class="net" d="M204 106C280 106 270 176 330 176M204 176H330M204 246C280 246 270 176 330 176"/>
+<circle class="gate" cx="368" cy="176" r="48"/>
+<text class="b mid" x="368" y="173">gate</text>
+<text class="mid" x="368" y="195">443</text>
+<text class="end" x="424" y="43">dock 10.0.4.0/24</text>
+<rect class="box" x="28" y="78" width="176" height="56"/>
+<rect class="box" x="28" y="148" width="176" height="56"/>
+<text class="w" x="46" y="112">ticket-1</text>
+<text class="w" x="46" y="182">ticket-2</text>
+<path class="lamp" d="M168 98h16v16h-16zM168 168h16v16h-16z"/>
+<rect class="ghost" x="29" y="219" width="174" height="54"/>
+<text class="pink" x="46" y="252">ticket-3</text>
+</g>
+<g id="add">
+<rect class="hot" x="27" y="217" width="178" height="58"/>
+<text class="w" x="46" y="252">ticket-3</text>
+<path class="w" d="M168 238h16v16h-16z"/>
+</g>
+<g id="env2">
+<rect class="land" width="165" height="288" rx="3"/>
+<path class="net" d="M66 80V114M82 80V170M98 80V218"/>
+<circle class="gate" cx="82" cy="64" r="26" style="stroke-width:3"/>
+<text class="b mid" x="82" y="68">gate</text>
+<rect class="box" x="14" y="112" width="137" height="38"/>
+<rect class="box" x="14" y="164" width="137" height="38"/>
+<text class="w" x="26" y="136">ticket-1</text>
+<text class="w" x="26" y="188">ticket-2</text>
+<path class="lamp" d="M127 125h12v12h-12zM127 177h12v12h-12z"/>
+<rect class="ghost" x="15" y="217" width="135" height="36"/>
+<text class="pink" x="26" y="240">ticket-3</text>
+<text class="mid" x="82" y="275">dock 10.0.4.0/24</text>
+</g>
+<g id="add2">
+<rect class="hot" x="13" y="215" width="139" height="40"/>
+<text class="w" x="26" y="240">ticket-3</text>
+<path class="w" d="M127 229h12v12h-12z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="30 40 1220 676" role="img" aria-label="Version 13 of a file changes the server count from 2 to 3. Applying it adds the same third server to both Test and Live.">
+<path class="old" d="M152 74h80v40h-80zM238 74h80v40h-80z"/>
+<path class="sheet" d="M56 66h90v44h470v580H56z"/>
+<text class="b" x="79" y="97">v13</text>
+<text x="176" y="100">v12</text>
+<text x="262" y="100">v11</text>
+<text x="96" y="152">ferry-tickets.infra</text>
+<path class="rule" d="M96 172H590"/>
+<text class="c"><tspan class="b" x="96" y="214">subnet</tspan> <tspan class="s">"dock"</tspan> {<tspan x="122" y="247">range = </tspan><tspan class="s">"10.0.4.0/24"</tspan><tspan x="96" y="280">}</tspan></text>
+<text class="c"><tspan class="b" x="96" y="326">server</tspan> <tspan class="s">"ticket"</tspan> {<tspan x="122" y="484">memory = </tspan><tspan class="s">"4 GB"</tspan><tspan x="96" y="517">}</tspan></text>
+<text class="c"><tspan class="b" x="96" y="563">balancer</tspan> <tspan class="s">"gate"</tspan> {<tspan x="122" y="596">port = 443</tspan><tspan x="122" y="629">to = server.ticket</tspan><tspan x="96" y="662">}</tspan></text>
+<path class="gone" d="M56 342h560v38H56z"/>
+<text class="c was" x="72" y="368">−</text>
+<text class="c was cut" x="122" y="368">count = 2</text>
+<path class="hot" d="M56 380h560l24 34-24 34H56z"/>
+<text class="big" x="72" y="429">+ count = 3</text>
+<text class="w end" x="596" y="420"># summer rush</text>
+
+<use href="#env" x="776" y="66"/>
+<use href="#env" x="776" y="390"/>
+<text class="place" x="804" y="110">Test</text>
+<text class="place" x="804" y="434">Live</text>
+<path class="wire" d="M636 414H660M694 400V324q0-12 12-12H804M694 430V624q0 12 12 12H804"/>
+<path class="dot" pathLength="100" d="M694 400V324q0-12 12-12H804"/>
+<path class="dot" pathLength="100" d="M694 430V624q0 12 12 12H804"/>
+<use class="new" href="#add" x="776" y="66"/>
+<use class="new" href="#add" x="776" y="390"/>
+<rect class="box" x="652" y="392" width="84" height="44" rx="22"/>
+<text class="w b mid" x="694" y="420">apply</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 796" role="img" aria-label="Version 13 of a file changes the server count from 2 to 3. Applying it adds the same third server to both Test and Live.">
+<path class="old" d="M78 22h52v24H78zM134 22h52v24h-52z"/>
+<path class="sheet" d="M14 16h60v28h302v380H14z"/>
+<text class="b" x="32" y="36">v13</text>
+<text x="92" y="39">v12</text>
+<text x="148" y="39">v11</text>
+<text x="40" y="66">ferry-tickets.infra</text>
+<path class="rule" d="M40 78H360"/>
+<text class="c"><tspan class="b" x="40" y="102">subnet</tspan> <tspan class="s">"dock"</tspan> {<tspan x="58" y="125">range = </tspan><tspan class="s">"10.0.4.0/24"</tspan><tspan x="40" y="148">}</tspan></text>
+<text class="c"><tspan class="b" x="40" y="177">server</tspan> <tspan class="s">"ticket"</tspan> {<tspan x="58" y="286">memory = </tspan><tspan class="s">"4 GB"</tspan><tspan x="40" y="309">}</tspan></text>
+<text class="c"><tspan class="b" x="40" y="338">balancer</tspan> <tspan class="s">"gate"</tspan> {<tspan x="58" y="361">port = 443</tspan><tspan x="58" y="384">to = server.ticket</tspan><tspan x="40" y="407">}</tspan></text>
+<path class="gone" d="M14 186h362v26H14z"/>
+<text class="c was" x="25" y="204">−</text>
+<text class="c was cut" x="58" y="204">count = 2</text>
+<path class="hot" d="M14 212h362v50H14z"/>
+<text class="big" x="22" y="247">+ count = 3</text>
+<text class="w end" x="364" y="241"># summer rush</text>
+
+<use href="#env2" x="14" y="490"/>
+<use href="#env2" x="211" y="490"/>
+<text class="place" x="26" y="517">Test</text>
+<text class="place" x="223" y="517">Live</text>
+<path class="wire" d="M374 237H383V446q0 10-10 10H220M195 465V725M165 725H225"/>
+<path class="dot" pathLength="100" d="M195 465V725H165"/>
+<path class="dot" pathLength="100" d="M195 465V725H225"/>
+<use class="new" href="#add2" x="14" y="490"/>
+<use class="new" href="#add2" x="211" y="490"/>
+<rect class="box" x="158" y="441" width="74" height="30" rx="15"/>
+<text class="w b mid" x="195" y="460">apply</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kestrel Lane Wall Chart</title>
+<style id="core">
+.uppercase-lowercase {
+  --capital: #d92f16;   /* colour of the capitals */
+  --small: #17223b;     /* colour of the small letters and rules */
+  --paper: #ffc82e;     /* background */
+  --band: #fff0bd;      /* stripe from baseline to x-height */
+  --letters: 14cqi;     /* size of the letter pairs */
+  --sentence: 6cqi;     /* size of the sentence */
+  --tracking: .14em;    /* extra spacing for small all-capital text */
+  container-type: inline-size;
+  display: flex; flex-wrap: wrap; align-content: space-evenly;
+  gap: 1.25rem 0; padding-block: 1.25rem;
+  color: var(--small); background: var(--paper);
+  font-family: "Avenir Next", Avenir, "Century Gothic", "URW Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 700;
+}
+/* A ruled line of pairs. The rules follow the font's own cap height and x-height. */
+.uppercase-lowercase__lines {
+  flex: 1 1 20rem; display: flex; align-items: baseline;
+  font-size: var(--letters); line-height: 1.4;
+}
+.uppercase-lowercase__lines::before {
+  content: ""; flex: 0 0 100%; margin-right: -100%;
+  height: .71em; height: 1cap;
+  background:
+    linear-gradient(90deg, var(--small) 60%, transparent 0) 0 calc(100% - 1ex) / 16px 2px round no-repeat,
+    linear-gradient(var(--band) 0 0) bottom / 100% 1ex no-repeat;
+  box-shadow: 0 -2px var(--small), 0 3px var(--small);
+}
+.uppercase-lowercase__lines span { flex: 1 1 0; text-align: center; }
+.uppercase-lowercase__lines span::first-letter,
+.uppercase-lowercase__text b { color: var(--capital); }
+
+.uppercase-lowercase__bar {
+  flex: 0 0 100%; box-sizing: border-box; padding-inline: 5cqi;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+}
+/* Small text set in capitals gets more open tracking. */
+.uppercase-lowercase__label { font-size: .8125rem; text-transform: uppercase; letter-spacing: var(--tracking); }
+.uppercase-lowercase__text {
+  flex: 0 0 100%; box-sizing: border-box; margin: 0; padding-inline: 5cqi;
+  font-size: var(--sentence); line-height: 1.15; text-wrap: balance;
+}
+.uppercase-lowercase__text b { font-weight: inherit; }
+
+/* The switch changes the case with text-transform only. */
+.uppercase-lowercase__switch { display: flex; border: 2px solid; border-radius: 99px; padding: 3px; }
+.uppercase-lowercase__switch label { position: relative; padding: .3em .8em; border-radius: 99px; line-height: 1.3; }
+.uppercase-lowercase__switch input { position: absolute; inset: 0; margin: 0; appearance: none; border-radius: inherit; cursor: pointer; }
+.uppercase-lowercase__switch label:hover { background: var(--band); }
+.uppercase-lowercase__switch label:has(:checked) { color: var(--band); background: var(--small); }
+.uppercase-lowercase__switch input:focus-visible { outline: 3px solid var(--capital); outline-offset: 2px; }
+.uppercase-lowercase:has([value="upper"]:checked) .uppercase-lowercase__text { text-transform: uppercase; letter-spacing: .02em; color: var(--capital); }
+.uppercase-lowercase:has([value="lower"]:checked) .uppercase-lowercase__text { text-transform: lowercase; }
+.uppercase-lowercase:has([value="lower"]:checked) .uppercase-lowercase__text b { color: inherit; }
+
+@container (max-width: 639px) {
+  .uppercase-lowercase__lines { font-size: calc(var(--letters) * 2); }
+  .uppercase-lowercase__text { font-size: calc(var(--sentence) * 1.8); }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  display: grid; grid-template: auto 1fr auto / minmax(0, 1fr);
+  color: #17223b; background: #ffc82e;
+  font-family: "Avenir Next", Avenir, "Century Gothic", "URW Gothic", "Trebuchet MS", sans-serif;
+}
+.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
+  padding: 1.75rem 5vw 0;
+  font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em;
+}
+.strip {
+  margin: 0; padding: 1.6rem 2rem;
+  display: grid; grid-template-columns: repeat(26, 1fr); row-gap: .5rem;
+  color: #fff0bd; background: #17223b;
+  font-size: 1.25rem; font-weight: 600; line-height: 1.4; text-align: center;
+}
+.strip i { font-style: normal; }
+.strip i::first-letter { color: #ffc82e; }
+@media (max-width: 1100px) { .strip { grid-template-columns: repeat(13, 1fr); } }
+@media (max-width: 639px) {
+  .top { padding-top: 1.1rem; font-size: .75rem; letter-spacing: .1em; }
+  .strip { grid-template-columns: repeat(9, 1fr); padding: 1.1rem 1.1rem; font-size: 1.125rem; row-gap: .3rem; }
+}
+</style>
+</head>
+<body>
+<header class="top"><span>Kestrel Lane School</span><span>Wall chart 7</span></header>
+
+<!-- use:start -->
+<section class="uppercase-lowercase">
+  <div class="uppercase-lowercase__lines"><span>Aa</span><span>Bb</span></div>
+  <div class="uppercase-lowercase__lines"><span>Gg</span><span>Qq</span></div>
+  <div class="uppercase-lowercase__bar">
+    <span class="uppercase-lowercase__label">Nature diary, page 12</span>
+    <div class="uppercase-lowercase__switch" role="radiogroup" aria-label="Letter case">
+      <label><input type="radio" name="case" value="mixed" aria-label="As written" checked>Aa</label>
+      <label><input type="radio" name="case" value="upper" aria-label="All capitals">AA</label>
+      <label><input type="radio" name="case" value="lower" aria-label="All small letters">aa</label>
+    </div>
+  </div>
+  <p class="uppercase-lowercase__text"><b>O</b>tters sleep in <b>O</b>rkney</p>
+</section>
+<!-- use:end -->
+
+<p class="strip"><i>Aa</i> <i>Bb</i> <i>Cc</i> <i>Dd</i> <i>Ee</i> <i>Ff</i> <i>Gg</i> <i>Hh</i> <i>Ii</i> <i>Jj</i> <i>Kk</i> <i>Ll</i> <i>Mm</i> <i>Nn</i> <i>Oo</i> <i>Pp</i> <i>Qq</i> <i>Rr</i> <i>Ss</i> <i>Tt</i> <i>Uu</i> <i>Vv</i> <i>Ww</i> <i>Xx</i> <i>Yy</i> <i>Zz</i></p>
+</body>
+</html>

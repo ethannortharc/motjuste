@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>High tide at Skerrow</title>
+<style id="scene">
+:root{--ink:#16283a;--hot:#b80f66;--land:#f2d98f;--shoal:#c6e2e8;--deep:#edf6f5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--deep)}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.w{width:100%;height:100vh;min-height:620px}
+.t{display:none;width:100%;height:100vh;min-height:min(205vw,1000px)}
+text{fill:var(--ink);font-size:18px;font-weight:500}
+.b{font-weight:700}
+.q{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-style:italic;font-weight:500}
+.hot{fill:var(--hot)}
+.lit{fill:#fff}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.ink{fill:var(--ink)}
+.paper{fill:#fff}
+.sheet{fill:#fff;stroke:var(--ink);stroke-width:2}
+.shoal{fill:var(--shoal);stroke:var(--shoal);stroke-linejoin:round}
+.w .shoal{stroke-width:120px}
+.t .shoal{stroke-width:14px}
+.land{fill:var(--land);stroke:var(--ink);stroke-width:2}
+.route{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:11 9}
+.t .route{stroke-width:3;stroke-dasharray:8 7}
+.lane{fill:none;stroke:var(--ink);stroke-width:2}
+.lane.back{stroke:var(--hot)}
+.ask,.ans{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5));animation:ask 4.5s ease-in-out infinite}
+.ans{animation-name:ans}
+.ring{fill:none;stroke:#fff;stroke-width:4;opacity:.9;animation:ring 4.5s ease-in-out infinite}
+.boat{animation:bob 5s ease-in-out infinite}
+@keyframes ask{
+0%{transform:translate(0,0);opacity:0}
+5%{transform:translate(0,0);opacity:1}
+36%,46%{transform:translate(var(--x),var(--y));opacity:1}
+52%,100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes ans{
+0%,44%{transform:translate(0,0);opacity:0}
+51%{transform:translate(0,0);opacity:1}
+86%,94%{transform:translate(var(--x),var(--y));opacity:1}
+100%{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes ring{0%,32%,68%,100%{opacity:.15}42%,54%{opacity:1}}
+@keyframes bob{50%{transform:translateY(3px)}}
+@media (max-width:859px){.w{display:none}.t{display:block}}
+@media (prefers-reduced-motion:reduce){.ask,.ans,.ring,.boat{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="coastW" d="M-2000-2000H840V40C800 120 748 130 765 215C782 290 748 330 754 420C760 520 798 560 762 630C726 700 560 676 420 700C280 722 160 690-40 712L-2000 760Z"/>
+<path id="coastT" d="M-2000-2000H2400V60L400 84C340 96 300 110 292 160C284 210 298 250 280 288C264 318 210 316 208 360C206 420 214 480 222 515C228 580 180 590 130 583C80 576 40 592-20 584L-2000 600Z"/>
+<path id="isle" d="M-110 20C-115-50-50-90 10-85C70-80 112-40 110 15C108 70 50 100-10 98C-70 96-106 70-110 20Z"/>
+
+<g id="station">
+<path class="ink" d="M-19 32L-12-75H12L19 32ZM-16-97H16V-79H-16ZM-20-101L0-124L20-101Z"/>
+<path fill="#fff" d="M-13.500-52H13.500L15-30H-15ZM-16.500-8H16.500L18 14H-18ZM-9-94H9V-82H-9Z"/>
+<text class="b m" y="66" style="font-size:24px">Tide model</text>
+</g>
+
+<g id="boat">
+<path class="ink" d="M-23 0H23L15 13H-15ZM-2-34H1V0H-2Z"/>
+<path class="sheet" d="M4-31L20-5H4Z"/>
+</g>
+
+<g id="log">
+<text class="b" x="18" y="33" style="font-size:20px">Harbour desk</text>
+<text x="18" y="68">09:00</text><path class="ink" d="M78 54H156V70H78Z"/><text class="b" x="164" y="68">840 ms</text>
+<text x="18" y="102">09:04</text><use href="#hit" y="102"/>
+<text x="18" y="136">09:11</text><use href="#hit" y="136"/>
+</g>
+<g id="hit"><path class="hot" d="M78-14H82V2H78Z"/><text class="b hot" x="92">2 ms</text></g>
+
+<path id="tide" d="M0 0C14-15 28-15 42 0S70 15 84 0S112-15 126 0S154 15 168 0" fill="none" stroke-linecap="round"/>
+
+<g id="rack">
+<rect class="ink" width="245" height="332" rx="5"/>
+<text class="b lit" x="14" y="26" style="font-size:21px">Shelf</text>
+<rect class="hot" x="12" y="36" width="221" height="130" rx="3"/>
+<rect class="ring" x="12" y="36" width="221" height="130" rx="3"/>
+<text class="b lit" x="27" y="64" style="font-size:25px">Skerrow</text>
+<text class="lit e" x="219" y="64" style="font-size:22px">4.1 m</text>
+<text class="b lit" x="25" y="129" style="font-size:54px">14:20</text>
+<use href="#tide" x="38" y="149" stroke="#fff" stroke-width="3"/>
+<rect class="paper" x="12" y="176" width="221" height="68" rx="3"/>
+<text class="b" x="27" y="219" style="font-size:25px">Orrin</text>
+<text class="e" x="219" y="219" style="font-size:25px">15:05</text>
+<rect x="12" y="254" width="221" height="68" rx="3" fill="#0a1520"/>
+<g transform="translate(36)">
+<rect x="12" y="254" width="221" height="68" rx="3" fill="#dfe5e6" stroke="#16283a" stroke-width="2" stroke-dasharray="6 5"/>
+<text class="b" x="27" y="297" style="font-size:25px">Vell</text>
+<text class="e" x="219" y="297" style="font-size:25px">13:40</text>
+</g>
+</g>
+
+<g id="q"><circle class="sheet" r="14"/><text class="b m" y="6.500">?</text></g>
+<g id="a"><rect class="hot" x="-19" y="-12" width="38" height="24" rx="3"/><use href="#tide" transform="translate(-13)scale(.155 .5)" stroke="#fff" stroke-width="5"/></g>
+</defs>
+</svg>
+
+<svg class="w" viewBox="0 0 1280 800" role="img" aria-label="A harbour desk asks for the tide at Skerrow. The first ask went to a far tide model and took 840 ms. Every later ask is answered from the shelf beside the desk in 2 ms.">
+<use href="#coastW" class="shoal"/>
+<use href="#isle" class="shoal" x="1120" y="225"/>
+<use href="#coastW" class="land"/>
+<use href="#isle" class="land" x="1120" y="225"/>
+<text class="q" x="40" y="128" style="font-size:44px">When is high tide at Skerrow?</text>
+
+<path class="route" d="M717 330C880 330 760 640 930 680S1220 560 1130 328"/>
+<use href="#station" x="1120" y="225"/>
+<g transform="translate(1151 404)"><use class="boat" href="#boat"/></g>
+<text class="e" x="1116" y="412">idle since 09:00</text>
+<text class="b m" x="985" y="512" style="font-size:72px">840 ms</text>
+<text class="m" x="985" y="572" style="font-size:22px">first ask, once</text>
+
+<rect class="sheet" x="40" y="276" width="240" height="230"/>
+<use href="#log" x="40" y="276"/>
+<text x="58" y="446">09:26</text><use href="#hit" x="40" y="446"/>
+<text x="58" y="480">09:31</text><use href="#hit" x="40" y="480"/>
+
+<text class="b hot m" x="375" y="290" style="font-size:64px">2 ms</text>
+<path class="lane" d="M282 330H466M457 324L466 330L457 336"/>
+<path class="lane back" d="M468 362H284M293 356L284 362L293 368"/>
+<text class="m" x="375" y="404" style="font-size:20px">every ask after</text>
+
+<use href="#rack" x="470" y="240"/>
+<text x="512" y="602">longest unused, next out</text>
+<g transform="translate(300 330)"><use class="ask" href="#q" style="--x:150px;--y:0px"/></g>
+<g transform="translate(446 362)"><use class="ans" href="#a" style="--x:-142px;--y:0px"/></g>
+</svg>
+
+<svg class="t" viewBox="0 0 390 800" role="img" aria-label="A harbour desk asks for the tide at Skerrow. The first ask went to a far tide model and took 840 ms. Every later ask is answered from the shelf beside the desk in 2 ms.">
+<use href="#coastT" class="shoal"/>
+<use href="#coastT" class="land"/>
+<g transform="translate(195 722)scale(.75)"><use href="#isle" class="shoal"/><use href="#isle" class="land"/></g>
+<text class="q" x="20" y="42" style="font-size:24px">When is high tide at Skerrow?</text>
+
+<path class="route" d="M198 345C330 340 372 380 370 470S330 640 264 670"/>
+<g transform="translate(195 722)scale(.75)"><use href="#station"/></g>
+<g transform="translate(341 592)scale(.85)"><use class="boat" href="#boat"/></g>
+<text class="e" x="314" y="600" style="font-size:15px">idle since 09:00</text>
+<text class="b m" x="290" y="442" style="font-size:36px">840 ms</text>
+<text class="m" x="290" y="478" style="font-size:16px">first ask, once</text>
+
+<rect class="sheet" x="20" y="64" width="240" height="160"/>
+<use href="#log" x="20" y="64"/>
+
+<path class="lane" d="M56 226V301M50 292L56 301L62 292"/>
+<path class="lane back" d="M100 303V228M94 237L100 228L106 237"/>
+<text class="b hot" x="140" y="258" style="font-size:40px">2 ms</text>
+<text x="141" y="292" style="font-size:16px">every ask after</text>
+
+<g transform="translate(20 304)scale(.72)"><use href="#rack"/></g>
+<text x="22" y="566" style="font-size:15px">longest unused, next out</text>
+<g transform="translate(56 241)"><use class="ask" href="#q" style="--x:0px;--y:45px"/></g>
+<g transform="translate(100 288)"><use class="ans" href="#a" style="--x:0px;--y:-46px"/></g>
+</svg>
+</body>
+</html>

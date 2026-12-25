@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Waggle Lane, pets looking for a home</title>
+<style id="core">
+.wireframe{
+  --wireframe-paper:#f4f4f4;  /* sheet */
+  --wireframe-line:#7c7c7c;   /* outlines and crosses */
+  --wireframe-fill:#e3e3e3;   /* image areas and buttons */
+  --wireframe-bar:#bcbcbc;    /* lines of text */
+  --wireframe-strong:#8c8c8c; /* headline bars */
+  --wireframe-ink:#4c4c4c;    /* plain labels */
+  --wireframe-stroke:2px;     /* line weight */
+  --wireframe-title:clamp(28px,3.2vw,46px); /* headline size the bars stand for */
+  --wireframe-body:17px;      /* body size the bars stand for */
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:64px minmax(0,1.4fr) 60px minmax(0,1fr);
+  gap:20px;min-height:max(100svh,700px);padding:10px 48px 28px;
+  background:var(--wireframe-paper);color:var(--wireframe-ink);
+  font:14px/20px system-ui,sans-serif;
+}
+.wireframe,.wireframe *{box-sizing:border-box}
+/* image area: a box with both diagonals */
+.wireframe__image{
+  --l:transparent calc(50% - var(--wireframe-stroke)/2),var(--wireframe-line) calc(50% - var(--wireframe-stroke)/2) calc(50% + var(--wireframe-stroke)/2),transparent calc(50% + var(--wireframe-stroke)/2);
+  display:flex;align-items:center;padding:16px;
+  border:var(--wireframe-stroke) solid var(--wireframe-line);
+  background:linear-gradient(to top right,var(--l)),linear-gradient(to bottom right,var(--l)),var(--wireframe-fill);
+}
+/* text: one bar per line, the last one shorter */
+.wireframe__text{--lines:1;--last:60%;--bar:var(--wireframe-bar);width:100%;font-size:var(--wireframe-body);line-height:1.5}
+.wireframe__text::before,.wireframe__text::after{
+  content:"";display:block;height:calc((var(--lines) - 1)*1lh);
+  background:linear-gradient(transparent 24%,var(--bar) 24% 74%,transparent 74%) 0 0/100% 1lh;
+}
+.wireframe__text::after{width:var(--last);height:1lh}
+.wireframe__text--title{--bar:var(--wireframe-strong);font-size:var(--wireframe-title);line-height:1.1}
+.wireframe__button{
+  display:grid;place-items:center;height:48px;padding:0 28px;
+  border:var(--wireframe-stroke) solid var(--wireframe-line);background:var(--wireframe-fill);
+}
+.wireframe__logo{display:flex;align-items:center;gap:12px}
+.wireframe__logo .wireframe__image{width:44px;height:44px;padding:0}
+.wireframe__nav{grid-column:span 2;display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
+.wireframe__nav .wireframe__text{width:64px;--last:100%;justify-self:center}
+.wireframe__nav + .wireframe__button{place-self:center end}
+.wireframe__hero{grid-column:span 2}
+.wireframe__copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.wireframe__copy .wireframe__button{margin-top:auto}
+.wireframe__search{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border:var(--wireframe-stroke) solid var(--wireframe-line)}
+.wireframe__field{display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.wireframe__field::after{content:"";border:6px solid transparent;border-top:8px solid var(--wireframe-line);border-bottom:0}
+.wireframe__field + *{border-width:0 0 0 var(--wireframe-stroke);border-left:var(--wireframe-stroke) solid var(--wireframe-line);height:auto}
+.wireframe__card{display:flex;flex-direction:column}
+.wireframe__card .wireframe__image{flex:1;margin-bottom:10px}
+.wireframe__card .wireframe__text{font-size:15px;line-height:20px}
+.wireframe__card .wireframe__text--title{font-size:20px;line-height:28px;--last:40%}
+@media (max-width:900px){
+  .wireframe{--wireframe-title:26px;--wireframe-body:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:48px 212px 240px 52px 176px 176px;gap:14px;padding:10px 16px 24px}
+  .wireframe__nav,.wireframe__field + .wireframe__field{display:none}
+  .wireframe__logo,.wireframe__nav + .wireframe__button,.wireframe__hero{order:-1}
+  .wireframe__search{grid-template-columns:1fr 1fr}
+  .wireframe__button{height:44px;padding:0 20px}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#ffe9cf}
+.stage{position:relative}
+.done{
+  --ink:#3d1a26;--coral:#ff7356;--butter:#ffc65c;
+  position:absolute;inset:0;clip-path:inset(0 0 0 50%);box-sizing:border-box;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:64px minmax(0,1.4fr) 60px minmax(0,1fr);
+  gap:20px;padding:10px 48px 28px;background:#ffe9cf;color:var(--ink);
+  font:500 17px/1.5 ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN","Avenir Next",Nunito,"Segoe UI",system-ui,sans-serif;
+}
+.done *{box-sizing:border-box;margin:0}
+.done svg{display:block;width:100%;height:100%}
+.done a{color:inherit;text-decoration:none}
+.done :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.done nav{grid-area:1/2/2/4;display:grid;grid-template-columns:repeat(4,1fr);place-items:center;font-weight:700;font-size:16px}
+.done nav a:first-child{grid-column:3}
+.done nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.done .btn{display:grid;place-items:center;height:48px;padding:0 24px;border-radius:99px;background:var(--coral);font-size:16px;font-weight:800;white-space:nowrap;transition:background .2s}
+.done .btn:hover{background:var(--butter)}
+.done .visit{grid-area:1/4;place-self:center end;background:var(--ink);color:#ffe9cf}
+.done .visit:hover{background:#6a2f3f}
+.done .hero{grid-area:2/2/3/4;border-radius:32px;background:var(--coral);overflow:hidden}
+.done .copy{grid-area:2/4;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.done h1{font-size:clamp(28px,3.2vw,46px);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.done .copy .btn{margin-top:auto}
+.done .search{grid-area:3/1/4/-1;display:grid;grid-template-columns:repeat(4,1fr);border-radius:99px;background:#fff}
+.done select{grid-column:3;appearance:none;-webkit-appearance:none;min-width:0;padding:0 44px 0 24px;border:0;border-radius:0;color:inherit;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%233d1a26' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 22px center no-repeat}
+.done .search .btn{grid-column:4;height:auto;margin:6px}
+.done .card{grid-area:4/3;display:flex;flex-direction:column}
+.done .card + .card{grid-column:4}
+.done .pic{flex:1;min-height:0;margin-bottom:10px;border-radius:24px;background:var(--butter);overflow:hidden}
+.done .card + .card .pic{background:#ff9d86}
+.done h2{font-size:20px;line-height:28px;font-weight:800}
+.done .card p{font-size:15px;line-height:20px}
+@media (max-width:900px){
+  .done{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:48px 212px 240px 52px 176px 176px;gap:14px;padding:10px 16px 24px;font-size:14px}
+  .done nav,.done select{display:none}
+  .done .btn{height:44px;padding:0 18px;font-size:15px}
+  .done .visit{grid-area:1/2}
+  .done .hero{grid-area:2/1/3/-1;border-radius:24px}
+  .done .copy{grid-area:3/2}
+  .done h1{font-size:26px}
+  .done .search{grid-area:4/1/5/-1;grid-template-columns:1fr 1fr}
+  .done .search .btn{grid-column:2;margin:5px}
+  .done .card{grid-area:5/2}
+  .done .card + .card{grid-area:6/2}
+  .done .pic{border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){.done .btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- use:start -->
+<div class="wireframe" role="img" aria-label="Layout plan of a pet adoption page">
+  <div class="wireframe__logo"><div class="wireframe__image"></div>Logo</div>
+  <div class="wireframe__nav">
+    <div class="wireframe__text"></div><div class="wireframe__text"></div><div class="wireframe__text"></div><div class="wireframe__text"></div>
+  </div>
+  <div class="wireframe__button">Button</div>
+  <div class="wireframe__copy">
+    <div class="wireframe__text wireframe__text--title" style="--lines:3"></div>
+    <div class="wireframe__text" style="--lines:3"></div>
+    <div class="wireframe__button">Button</div>
+  </div>
+  <div class="wireframe__image wireframe__hero">Photo</div>
+  <div class="wireframe__copy">
+    <div class="wireframe__text wireframe__text--title" style="--lines:3"></div>
+    <div class="wireframe__text" style="--lines:3"></div>
+    <div class="wireframe__button">Button</div>
+  </div>
+  <div class="wireframe__search">
+    <div class="wireframe__field">Species</div><div class="wireframe__field">Size</div><div class="wireframe__field">Age</div>
+    <div class="wireframe__button">Search</div>
+  </div>
+  <div class="wireframe__card"><div class="wireframe__image"></div><div class="wireframe__text wireframe__text--title"></div><div class="wireframe__text"></div></div>
+  <div class="wireframe__card"><div class="wireframe__image"></div><div class="wireframe__text wireframe__text--title"></div><div class="wireframe__text"></div></div>
+  <div class="wireframe__card"><div class="wireframe__image"></div><div class="wireframe__text wireframe__text--title"></div><div class="wireframe__text"></div></div>
+  <div class="wireframe__card"><div class="wireframe__image"></div><div class="wireframe__text wireframe__text--title"></div><div class="wireframe__text"></div></div>
+</div>
+<!-- use:end -->
+<main class="done">
+  <nav><a href="#friends">Foster</a><a href="#friends">Stories</a></nav>
+  <a class="btn visit" href="#friends">Book a visit</a>
+  <div class="hero">
+    <svg viewBox="0 0 400 340" role="img" aria-label="Biscuit, a cream dog with brown ears">
+      <circle cx="200" cy="170" r="158" fill="#ffc65c"/>
+      <path d="M84 340C88 268 140 238 200 238S312 268 316 340Z" fill="#f3d3ac"/>
+      <path d="M138 258Q200 296 262 258" fill="none" stroke="#3d1a26" stroke-width="17"/>
+      <circle cx="200" cy="292" r="16" fill="#ff7356"/>
+      <path d="M200 46C266 46 294 94 294 150 294 216 256 252 200 252S106 216 106 150C106 94 134 46 200 46Z" fill="#fff6ea"/>
+      <ellipse cx="247" cy="126" rx="33" ry="43" fill="#c8733f" transform="rotate(-14 247 126)"/>
+      <path d="M256 62C306 40 350 92 344 164 341 206 312 216 299 190 285 162 292 108 256 62Z" fill="#7c3a2b"/>
+      <circle cx="243" cy="134" r="12" fill="#3d1a26"/><circle cx="247" cy="129" r="4" fill="#fff"/>
+      <ellipse cx="200" cy="194" rx="58" ry="42" fill="#fff"/>
+      <path d="M182 208H218V226a18 18 0 0 1-36 0Z" fill="#ff7356"/>
+      <path d="M200 184V202Q216 222 238 207M200 202Q184 222 162 207" fill="none" stroke="#3d1a26" stroke-width="5" stroke-linecap="round"/>
+      <path d="M173 162Q200 146 227 162 225 186 200 191 175 186 173 162Z" fill="#3d1a26"/>
+    </svg>
+  </div>
+  <div class="copy">
+    <h1>Biscuit<br>wants your<br>sofa.</h1>
+    <p>Four years old, house-trained, and a champion at doing very little.</p>
+    <a class="btn" href="#friends">Meet Biscuit</a>
+  </div>
+  <div class="search">
+    <select aria-label="Age"><option>Any age</option><option>Under a year</option><option>One to seven</option><option>Eight and up</option></select>
+    <a class="btn" href="#friends">Find a friend</a>
+  </div>
+  <article class="card" id="friends">
+    <div class="pic"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax" aria-hidden="true">
+      <path d="M40 130Q44 98 100 98T160 130Z" fill="#3d1a26"/>
+      <path d="M54 80L50 16 82 36Q100 31 118 36L150 16 146 80Q142 116 100 116T54 80Z" fill="#3d1a26"/>
+      <path d="M59 30L74 40 61 50ZM141 30L126 40 139 50Z" fill="#ff7356"/>
+      <g fill="#ffe9cf"><circle cx="80" cy="70" r="10"/><circle cx="120" cy="70" r="10"/></g>
+      <g fill="#3d1a26"><ellipse cx="81" cy="70" rx="3.5" ry="8"/><ellipse cx="119" cy="70" rx="3.5" ry="8"/></g>
+      <path d="M94 85H106L100 92Z" fill="#ff7356"/>
+      <path d="M70 90L44 86M70 96L46 99M130 90L156 86M130 96L154 99" stroke="#ffe9cf" stroke-width="2" stroke-linecap="round"/>
+    </svg></div>
+    <h2>Olive</h2><p>Cat, two years old</p>
+  </article>
+  <article class="card">
+    <div class="pic"><svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMax" aria-hidden="true">
+      <g fill="#fff6ea"><path d="M46 130Q52 102 100 102T154 130Z"/>
+      <ellipse cx="82" cy="40" rx="13" ry="34" transform="rotate(-8 82 40)"/><ellipse cx="120" cy="40" rx="13" ry="34" transform="rotate(12 120 40)"/>
+      <ellipse cx="100" cy="86" rx="42" ry="34"/></g>
+      <g fill="#ff9d86"><ellipse cx="82" cy="42" rx="6" ry="23" transform="rotate(-8 82 42)"/><ellipse cx="120" cy="42" rx="6" ry="23" transform="rotate(12 120 42)"/>
+      <circle cx="72" cy="96" r="7"/><circle cx="128" cy="96" r="7"/></g>
+      <g fill="#3d1a26"><circle cx="82" cy="82" r="5.5"/><circle cx="118" cy="82" r="5.5"/><path d="M94 90H106L100 96Z"/></g>
+      <path d="M100 96V101Q106 107 112 102M100 101Q94 107 88 102" fill="none" stroke="#3d1a26" stroke-width="2.5" stroke-linecap="round"/>
+    </svg></div>
+    <h2>Pudding</h2><p>Rabbit, ten months old</p>
+  </article>
+</main>
+</div>
+</body>
+</html>

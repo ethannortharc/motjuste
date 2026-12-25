@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skepnote, the hive log for beekeepers</title>
+<style id="core">
+.feature-rich-showcase{
+  --accent:#ffc21a;      /* hero, icon fill, closing button */
+  --ink:#17130a;         /* text, buttons, closing band */
+  --paper:#fff;          /* cards and use-case band */
+  --columns:3;           /* cards per row on wide screens */
+  --lift:10px;           /* how far a card rises on hover */
+  --radius:14px;         /* card corners */
+  --wide:1136px;         /* content width */
+  --rest:0 2px 0 rgb(80 45 0/.2);
+  --raised:0 24px 32px -8px rgb(80 45 0/.55);
+  --gutter:max(20px,calc(50% - var(--wide)/2));
+  display:flex;flex-direction:column;background:var(--accent);color:var(--ink);
+  font:16px/1.4 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+.feature-rich-showcase :where(*){box-sizing:border-box;margin:0;padding:0;list-style:none}
+.feature-rich-showcase__hero{padding:6px var(--gutter) 26px}
+.feature-rich-showcase__hero h1{font-size:clamp(38px,4.7vw,64px);line-height:1;font-weight:800;letter-spacing:-.035em}
+.feature-rich-showcase__hero div{display:flex;align-items:center;gap:22px;margin-top:18px}
+.feature-rich-showcase__hero p{max-width:26em;font-size:17px;font-weight:500}
+.feature-rich-showcase__cta{flex:none;display:inline-block;padding:12px 22px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700;line-height:20px;text-decoration:none;transition:transform .2s}
+.feature-rich-showcase__cta:hover{transform:translateY(-2px)}
+.feature-rich-showcase a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.feature-rich-showcase__grid{flex:1;display:grid;grid-template-columns:repeat(var(--columns),1fr);grid-auto-rows:1fr;gap:14px;margin:0 var(--gutter) 28px}
+.feature-rich-showcase__grid li{display:grid}
+.feature-rich-showcase__card{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--radius);background:var(--paper);color:inherit;text-decoration:none;box-shadow:var(--rest);transition:transform .3s,box-shadow .3s}
+.feature-rich-showcase__card:is(:hover,:focus-visible),
+.feature-rich-showcase__grid:not(:hover) .feature-rich-showcase__card--raised{z-index:1;transform:translateY(calc(var(--lift)*-1));box-shadow:var(--raised)}
+.feature-rich-showcase__card svg{flex:none;width:56px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.feature-rich-showcase__card svg :first-child{fill:var(--accent)}
+.feature-rich-showcase__card h2{font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.feature-rich-showcase__card p{margin-top:3px;font-size:15px}
+
+.feature-rich-showcase__uses{display:grid;grid-template-columns:1.1fr 3fr;gap:32px;align-items:center;padding:20px var(--gutter);background:var(--paper)}
+.feature-rich-showcase__uses h2{margin-bottom:12px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.feature-rich-showcase__uses ul{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-rich-showcase__uses li{padding-left:18px;border-left:3px solid var(--accent);font-size:15px}
+.feature-rich-showcase__uses b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.03em}
+.feature-rich-showcase__proof{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;padding:14px var(--gutter);background:color-mix(in srgb,var(--accent) 34%,var(--paper))}
+.feature-rich-showcase__proof blockquote{font-size:20px;line-height:1.3;font-weight:700}
+.feature-rich-showcase__proof figcaption{font-size:14px}
+.feature-rich-showcase__proof ul{display:flex;flex-wrap:wrap;gap:8px 32px;font-weight:700;white-space:nowrap}
+.feature-rich-showcase__close{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gutter);background:var(--ink);color:var(--paper)}
+.feature-rich-showcase__close h2{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.feature-rich-showcase__close a{background:var(--accent);color:var(--ink);outline-color:var(--paper)!important}
+
+@media (max-width:860px){
+  .feature-rich-showcase{--columns:2}
+  .feature-rich-showcase__card{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+  .feature-rich-showcase__card svg{width:46px}
+  .feature-rich-showcase__card h2{font-size:18px}
+  .feature-rich-showcase__hero div,.feature-rich-showcase__proof,.feature-rich-showcase__close{flex-direction:column;align-items:flex-start}
+  .feature-rich-showcase__uses,.feature-rich-showcase__uses ul{grid-template-columns:1fr}
+  .feature-rich-showcase :is(.feature-rich-showcase__uses,.feature-rich-showcase__proof,.feature-rich-showcase__close){padding-block:28px}
+}
+/* Reveal: tied to scrolling where supported, otherwise once on load */
+@keyframes feature-rich-showcase-reveal{from{opacity:.2;translate:0 36px}}
+@media (prefers-reduced-motion:no-preference){
+  .feature-rich-showcase li{animation:feature-rich-showcase-reveal .7s ease-out backwards}
+  @supports (animation-timeline:view()){
+    .feature-rich-showcase li{animation-timeline:view();animation-range:entry 0% entry 80%}
+  }
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;background:#ffc21a;color:#17130a;font:600 15px/1.4 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.nav{display:flex;align-items:center;gap:28px;height:60px;padding:0 max(20px,calc(50% - 568px))}
+.nav a{color:inherit;text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav a:first-child{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.nav svg{width:26px}
+/* the hive stands behind the cards, so the root lets the page colour through */
+.feature-rich-showcase{flex:1;position:relative;background:none}
+.hive{position:absolute;top:62px;right:max(20px,calc(50% - 568px));width:300px;height:256px;overflow:visible;font-size:14px}
+.hive .lid{transform-box:fill-box;transform-origin:100% 100%;transform:rotate(5deg)}
+.feature-rich-showcase__proof li:nth-child(1){font-family:Georgia,"Times New Roman",serif;font-size:18px}
+.feature-rich-showcase__proof li:nth-child(2){font-size:14px;line-height:25px;letter-spacing:.1em;text-transform:uppercase}
+.feature-rich-showcase__proof li:nth-child(3){font-family:Georgia,"Times New Roman",serif;font-size:18px;font-style:italic}
+@media (max-width:1119px){.hive{display:none}}
+@media (max-width:860px){.nav a:nth-child(2),.nav a:nth-child(3){display:none}}
+@media (min-width:861px){
+  .feature-rich-showcase__grid{position:relative}
+  .feature-rich-showcase__grid::after{content:"";position:absolute;z-index:2;left:63.4%;top:31%;width:28px;height:34px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34'%3E%3Cpath d='M3 2v24l6-5 4 10 5-2-4-10h8z' fill='%2317130a' stroke='white' stroke-width='2.500' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
+  .feature-rich-showcase__grid:hover::after{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hive .lid{animation:lid 7s ease-in-out infinite alternate}
+  .hive use{animation:bob 3.500s ease-in-out infinite alternate}
+  .hive use+use{animation-delay:-2s}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:861px){
+  .feature-rich-showcase__grid::after{animation:point 13.500s ease-in-out infinite}
+  .feature-rich-showcase__grid:not(:hover) li:is(:nth-child(2),:nth-child(4),:nth-child(6)) a{animation:lift 13.500s ease-in-out infinite}
+  .feature-rich-showcase__grid:not(:hover) li:nth-child(6) a{animation-delay:-9s}
+  .feature-rich-showcase__grid:not(:hover) li:nth-child(4) a{animation-delay:-4.500s}
+}
+/* nothing scrolls in a tall window, so the reveal plays once on load */
+@media (prefers-reduced-motion:no-preference) and (min-width:861px) and (min-height:790px){
+  .feature-rich-showcase li{animation-timeline:auto;animation-range:normal}
+  .feature-rich-showcase li:nth-child(3n+2){animation-delay:.1s}
+  .feature-rich-showcase li:nth-child(3n){animation-delay:.2s}
+}
+@keyframes lid{from{transform:rotate(2deg)}to{transform:rotate(6deg)}}
+@keyframes bob{from{translate:0 -4px}to{translate:5px 5px}}
+@keyframes lift{
+  0%,25%,100%{z-index:1;transform:translateY(calc(var(--lift)*-1));box-shadow:var(--raised)}
+  32%,95%{z-index:0;transform:none;box-shadow:var(--rest)}
+}
+@keyframes point{
+  0%,25%,100%{left:63.4%;top:31%}
+  33%,58%{left:97.2%;top:84%}
+  67%,91%{left:29.500%;top:84%}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a href="#top" id="top"><svg viewBox="0 0 26 28" aria-hidden="true"><path d="M13 1 25 7.500v13L13 27 1 20.500v-13z" fill="#17130a"/><path d="M7 11h12M7 17h12" stroke="#ffc21a" stroke-width="3"/></svg>Skepnote</a>
+  <a href="#features">Features</a><a href="#keepers">Keepers</a><a href="#start">Sign in</a>
+</nav>
+
+<svg class="hive" viewBox="0 0 300 256" fill="#17130a" role="img" aria-label="A hive whose boxes show its latest log: queen seen Tuesday, 31.4 kilograms">
+  <defs><g id="bee"><path d="M-3-5C-12-20 2-22 2-6 6-20 18-15 6-4z" fill="#fff" stroke="#17130a" stroke-width="2"/><ellipse rx="13" ry="8"/><path d="M-4-7V7M3-7V7" stroke="#ffc21a" stroke-width="3"/></g></defs>
+  <path d="M4 58C-30 62-34 22-62 24S-96 52-130 34" fill="none" stroke="#17130a" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+  <use href="#bee" x="-48" y="22"/><use href="#bee" x="-140" y="30"/>
+  <rect class="lid" y="36" width="300" height="25" rx="5"/>
+  <path d="M11.500 65.500h277v73h-277zM11.500 138.500h277v116h-277z" fill="#fff" stroke="#17130a" stroke-width="3"/>
+  <g font-size="22" font-weight="800"><text x="28" y="98">Hive 3</text><text x="272" y="98" text-anchor="end">31.4 kg</text></g>
+  <text x="28" y="121">Queen seen Tuesday</text><text x="272" y="121" text-anchor="end">+1.2 kg</text>
+  <path d="M13 196l40-6 38 5 40-17 38 4 40-17 38 2 40-13v99H13z" fill="#ffc21a"/>
+  <path d="M13 196l40-6 38 5 40-17 38 4 40-17 38 2 40-13" fill="none" stroke="#17130a" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+
+<!-- use:start -->
+<main class="feature-rich-showcase">
+  <header class="feature-rich-showcase__hero">
+    <h1>Know your hives<br>before you lift the lid.</h1>
+    <div>
+      <a class="feature-rich-showcase__cta" href="#start">Start your hive log</a>
+      <p>Skepnote turns hive-side notes into a weekly plan: what to check, what to feed, when to harvest.</p>
+    </div>
+  </header>
+
+  <ul class="feature-rich-showcase__grid" id="features">
+    <li><a class="feature-rich-showcase__card" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="24" rx="7"/><path d="M10 22v2a14 14 0 0 0 28 0v-2M24 38v6M16 44h16"/></svg>
+      <div><h2>Voice inspections</h2><p>Take notes with your gloves on.</p></div></a></li>
+    <li><a class="feature-rich-showcase__card feature-rich-showcase__card--raised" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36 5 14l11 8 8-14 8 14 11-8-3 22z"/><path d="M9 43h30"/></svg>
+      <div><h2>Queen timeline</h2><p>Her age, line and last sighting.</p></div></a></li>
+    <li><a class="feature-rich-showcase__card" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h24v21H12z"/><path d="M12 15.500h24M21 10h6M21 21h6M6 26h36M10 26 7 43h34l-3-17M24 39v-5l4-3"/></svg>
+      <div><h2>Hive weight</h2><p>See the nectar flow in kilos.</p></div></a></li>
+    <li><a class="feature-rich-showcase__card" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42c0-20 6-30 16-30s16 10 16 30z"/><path d="M10 31h28M13 21h22M20 42v-3a4 4 0 0 1 8 0v3M7 18l-3-2M13 10l-2-4M41 18l3-2M35 10l2-4"/></svg>
+      <div><h2>Swarm warnings</h2><p>Know when space runs out.</p></div></a></li>
+    <li><a class="feature-rich-showcase__card" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="16"/><path d="m33 33 10 10M14 22a7 5 0 0 1 14 0 7 5 0 0 1-14 0M16 17l-2-4M26 17l2-4M21 16v-4"/></svg>
+      <div><h2>Mite counts</h2><p>Log a count, learn when to treat.</p></div></a></li>
+    <li><a class="feature-rich-showcase__card" href="#keepers">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24c3 3 4 5 4 9v15a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V23c0-4 1-6 4-9z"/><path d="M13 5h22v9H13zM16 23h16v12H16zM20 29h8"/></svg>
+      <div><h2>Harvest labels</h2><p>Batch and date on every jar.</p></div></a></li>
+  </ul>
+
+  <section class="feature-rich-showcase__uses" id="keepers">
+    <div><h2>Fits the way you keep</h2><a class="feature-rich-showcase__cta" href="#start">Start your hive log</a></div>
+    <ul>
+      <li><b>2 hives</b>In the garden, learn what a normal week looks like.</li>
+      <li><b>20 hives</b>At the club, hand over without a phone call.</li>
+      <li><b>200 hives</b>On the farm, plan the round before the van leaves.</li>
+    </ul>
+  </section>
+
+  <section class="feature-rich-showcase__proof" aria-label="From our keepers">
+    <figure><blockquote>“I stopped opening hives just to look.”</blockquote><figcaption>Maren Oakhollow, 14 hives, third season</figcaption></figure>
+    <ul><li>Thornby Bee Club</li><li>Hollin Vale</li><li>Osier Lane Honey</li></ul>
+  </section>
+
+  <footer class="feature-rich-showcase__close" id="start">
+    <h2>Your first two hives are free.</h2>
+    <a class="feature-rich-showcase__cta" href="#start">Start your hive log</a>
+  </footer>
+</main>
+<!-- use:end -->
+</body>
+</html>

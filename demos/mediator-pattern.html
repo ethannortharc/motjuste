@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The ferry calls the harbour tower</title>
+<style id="scene">
+:root{--ink:#12303a;--sea:#a9d0c8;--mist:#c6e2db;--sun:#ffcf33;--red:#d13a20;--chalk:#fbfdf9;--deep:#2f7f86}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+.defs{position:absolute;width:0;height:0}
+.pic{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+.tall{display:none}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",Candara,system-ui,sans-serif;font-weight:600;fill:var(--ink)}
+.mid{text-anchor:middle}
+.name{font-size:30px;font-weight:700;text-anchor:middle}
+.tall .name{font-size:22px}
+.none{font-size:22px;text-anchor:middle}
+.tall .none{font-size:16px}
+.ink{fill:var(--ink)}.sun{fill:var(--sun)}.chalk{fill:var(--chalk)}.red{fill:var(--red)}.deep{fill:var(--deep)}
+.line{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.sea{fill:none;stroke:var(--chalk);stroke-width:5;stroke-linecap:round}
+.wire{fill:none;stroke:var(--ink);stroke-width:5;marker-end:url(#tip)}
+.pulse{fill:none;stroke:var(--sun);stroke-width:13;stroke-linecap:round}
+.pulse use{stroke-dasharray:8 200;stroke-dashoffset:-78}
+.pulse use:first-child{stroke:var(--red)}
+.cut{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:3 11;stroke-linecap:round;opacity:.6}
+.x{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round}
+.leaf{transform:rotate(-52deg)}
+.glow{fill:#fff2a6}
+.row{fill:var(--chalk);opacity:.4}
+@media (max-width:760px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:no-preference){
+.pulse use{animation:run 12s linear infinite both}
+.pulse use:nth-child(2),.r1{animation-delay:2s}
+.pulse use:nth-child(3),.r2{animation-delay:4s}
+.pulse use:nth-child(4),.r3{animation-delay:6s}
+.row{animation:say 12s ease-in-out infinite both}
+.r1{animation-delay:1.7s}.r2{animation-delay:3.7s}.r3{animation-delay:5.7s}
+.leaf{animation:lift 12s ease-in-out infinite}
+.glow{animation:shine 12s ease-in-out infinite}
+.halt{animation:halt 12s ease-in-out infinite}
+.bob{animation:bob 6s ease-in-out infinite}
+}
+@keyframes run{0%{stroke-dashoffset:8;opacity:0}1.5%{opacity:1}14.5%{opacity:1}16%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes say{0%{opacity:.4}3%,15%{opacity:1}19%,100%{opacity:.4}}
+@keyframes lift{0%,47%{transform:rotate(0deg)}60%,95%{transform:rotate(-52deg)}100%{transform:rotate(0deg)}}
+@keyframes shine{0%,63%{opacity:.12}68%,96%{opacity:1}100%{opacity:.12}}
+@keyframes halt{0%,30%{fill:#7f9a99}33%,96%{fill:#d13a20}100%{fill:#7f9a99}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path class="ink" d="M0 0L10 5L0 10Z"/></marker>
+
+<path id="sea" class="sea" d="M-130 8q13-10 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0"/>
+
+<g id="ferry">
+<g class="bob">
+<path class="ink" d="M14-142h26v32h-26z"/><path class="sun" d="M14-134h26v9h-26z"/>
+<path class="chalk" d="M-52-116H56v30H-52zM-86-88H78v40H-86z"/>
+<path d="M-38-101H46" fill="none" stroke="#12303a" stroke-width="10" stroke-dasharray="14 9"/>
+<path d="M-72-68H66" fill="none" stroke="#12303a" stroke-width="12" stroke-dasharray="12 9"/>
+<path class="red" d="M-118-50H122L94 6H-100Z"/>
+<path d="M-111-36H114" stroke="#fbfdf9" stroke-width="5"/>
+</g>
+<use href="#sea"/>
+</g>
+
+<g id="half">
+<path class="ink" d="M-130-54h68v13h-68zM-84-54h30V6h-30z"/>
+<g transform="translate(-62 -48)"><rect class="leaf" x="0" y="-6" width="61" height="13" fill="#fbfdf9" stroke="#12303a" stroke-width="4"/><circle class="sun" r="7" stroke="#12303a" stroke-width="4"/></g>
+</g>
+<g id="bridge"><use href="#half"/><use href="#half" transform="scale(-1 1)"/><use href="#sea"/></g>
+
+<g id="tram">
+<path class="line" d="M-122-112H108M-22-86L0-110L22-86" stroke-width="4"/>
+<circle class="ink" cx="-62" cy="-13" r="12"/><circle class="ink" cx="58" cy="-13" r="12"/>
+<rect class="chalk" x="-108" y="-86" width="212" height="68" rx="13"/>
+<path class="deep" d="M-108-44H104v13q0 13-13 13H-95q-13 0-13-13z"/>
+<path d="M-94-64H92" fill="none" stroke="#12303a" stroke-width="24" stroke-dasharray="30 9"/>
+<path class="line" d="M-126 2H130M122 0V-66"/>
+<circle class="halt red" cx="122" cy="-76" r="12" stroke="#12303a" stroke-width="4"/>
+</g>
+
+<g id="lamp"><circle class="glow" cy="-96" r="27"/><path class="line" d="M0-30V-84"/><circle class="chalk" cy="-96" r="11" stroke="#12303a" stroke-width="4"/></g>
+<g id="quay">
+<use href="#lamp" x="-80"/><use href="#lamp"/><use href="#lamp" x="80"/>
+<path class="ink" d="M-124-32H124V4H-124z"/><path d="M-112-14H116" stroke="#2f7f86" stroke-width="8" stroke-dasharray="32 17"/>
+</g>
+
+<g id="cab">
+<path class="line" d="M0-44V-76M-15-70a17 17 0 0 1 0-22M15-70a17 17 0 0 0 0-22M-27-62a32 32 0 0 1 0-38M27-62a32 32 0 0 0 0-38" stroke-width="4"/>
+<circle class="red" cy="-81" r="7"/>
+<path class="sun" d="M-200 0H200L170 230H-170Z"/>
+<path class="ink" d="M-220 0L-180-44H180L220 0Z"/>
+<text class="mid" y="-13" font-size="26" style="fill:#fbfdf9">Harbour tower</text>
+<text class="mid" y="40" font-size="25">When the ferry calls:</text>
+<rect class="row r1" x="-150" y="58" width="300" height="46" rx="6"/>
+<rect class="row r2" x="-150" y="112" width="300" height="46" rx="6"/>
+<rect class="row r3" x="-150" y="166" width="300" height="46" rx="6"/>
+<g class="ink"><circle cx="-122" cy="81" r="16"/><circle cx="-122" cy="135" r="16"/><circle cx="-122" cy="189" r="16"/></g>
+<g class="mid" font-size="21"><text x="-122" y="88" style="fill:#ffcf33">1</text><text x="-122" y="142" style="fill:#ffcf33">2</text><text x="-122" y="196" style="fill:#ffcf33">3</text></g>
+<g font-size="28"><text x="-92" y="91">Stop the tram</text><text x="-92" y="145">Lift the bridge</text><text x="-92" y="199">Light the quay</text></g>
+</g>
+
+<g id="p0"><rect class="red" x="-70" y="-20" width="140" height="40" rx="8"/><text class="mid" y="8" font-size="23" style="fill:#fff">Arriving</text></g>
+<g id="tag"><circle class="ink" r="14"/></g>
+<g id="p1"><rect class="sun" x="-62" y="-20" width="124" height="40" rx="8"/><use href="#tag" x="-39"/><text class="mid" x="-39" y="7" font-size="19" style="fill:#ffcf33">1</text><text x="-16" y="8" font-size="23">Stop</text></g>
+<g id="p2"><rect class="sun" x="-62" y="-20" width="124" height="40" rx="8"/><use href="#tag" x="-39"/><text class="mid" x="-39" y="7" font-size="19" style="fill:#ffcf33">2</text><text x="-16" y="8" font-size="23">Lift</text></g>
+<g id="p3"><rect class="sun" x="-80" y="-20" width="160" height="40" rx="8"/><use href="#tag" x="-57"/><text class="mid" x="-57" y="7" font-size="19" style="fill:#ffcf33">3</text><text x="-34" y="8" font-size="23">Light up</text></g>
+</defs></svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry tells the harbour tower it is arriving. The tower tells the tram to stop, the bridge to lift and the quay lamps to light up. Ferry and bridge have no direct line.">
+<circle cx="640" cy="400" r="335" fill="#c6e2db"/>
+<path class="cut" d="M334 150H606M946 150H674"/><path class="x" d="M629 139l22 22m0-22l-22 22"/>
+<text class="none" x="640" y="118">no direct line</text>
+<path class="chalk" d="M592 505H688L708 712H572Z"/><path class="deep" d="M625 560h30v26h-30zM625 606h30v26h-30z"/><path class="ink" d="M622 712v-46h36v46zM500 728q140-46 280 0z"/>
+<g class="wire">
+<path id="d0" pathLength="100" d="M190 298V329Q190 345 206 345H436"/>
+<path id="d1" pathLength="100" d="M810 455H1074Q1090 455 1090 471V526"/>
+<path id="d2" pathLength="100" d="M824 345H1074Q1090 345 1090 329V304"/>
+<path id="d3" pathLength="100" d="M470 455H206Q190 455 190 471V516"/>
+</g>
+<g class="pulse"><use href="#d0"/><use href="#d1"/><use href="#d2"/><use href="#d3"/></g>
+<use href="#cab" transform="translate(640 280)"/>
+<use href="#p0" transform="translate(310 345)"/><use href="#p1" transform="translate(960 455)"/><use href="#p2" transform="translate(960 345)"/><use href="#p3" transform="translate(315 455)"/>
+<use href="#ferry" transform="translate(190 230)"/><use href="#bridge" transform="translate(1090 230)"/>
+<use href="#quay" transform="translate(190 660)"/><use href="#tram" transform="translate(1090 660)"/>
+<text class="name" x="190" y="278">Ferry</text><text class="name" x="1090" y="278">Bridge</text>
+<text class="name" x="190" y="704">Quay lamps</text><text class="name" x="1090" y="704">Tram</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A ferry tells the harbour tower it is arriving. The tower tells the tram, the bridge and the quay lamps what to do. Ferry and bridge have no direct line.">
+<circle cx="195" cy="425" r="188" fill="#c6e2db"/>
+<path class="cut" d="M100 78V64Q100 52 112 52H172M290 104V64Q290 52 278 52H218"/><path class="x" d="M187 44l16 16m0-16l-16 16"/>
+<text class="none" x="195" y="30">no direct line</text>
+<path class="chalk" d="M179 515H211L215 752H175Z"/><path class="ink" d="M120 768q75-34 150 0z"/>
+<g class="wire">
+<path id="m0" pathLength="100" d="M100 216V290"/>
+<path id="m1" pathLength="100" d="M290 515V598"/>
+<path id="m2" pathLength="100" d="M290 312V226"/>
+<path id="m3" pathLength="100" d="M100 515V594"/>
+</g>
+<g class="pulse"><use href="#m0"/><use href="#m1"/><use href="#m2"/><use href="#m3"/></g>
+<use href="#cab" transform="translate(195 340) scale(.8)"/>
+<use href="#p0" transform="translate(100 249) scale(.8)"/><use href="#p1" transform="translate(290 562) scale(.8)"/><use href="#p2" transform="translate(290 260) scale(.8)"/><use href="#p3" transform="translate(100 562) scale(.8)"/>
+<use href="#ferry" transform="translate(100 175) scale(.62)"/><use href="#bridge" transform="translate(290 175) scale(.62)"/>
+<use href="#quay" transform="translate(100 690) scale(.62)"/><use href="#tram" transform="translate(290 690) scale(.62)"/>
+<text class="name" x="100" y="205">Ferry</text><text class="name" x="290" y="205">Bridge</text>
+<text class="name" x="100" y="720">Quay lamps</text><text class="name" x="290" y="720">Tram</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Line: three seats on the 08:40</title>
+<style id="scene">
+:root{
+  --sea:#0e3a45;--ink:#06262e;--sun:#ffc531;--pick:#ff6a45;
+  --sans:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --cols:236px minmax(36px,96fr) minmax(360px,468fr) 130px 250px;
+  --side:max(40px,calc(50vw - 590px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;min-height:100dvh;display:grid;
+  grid-template-rows:auto 1fr 3fr 1fr;
+  font-family:var(--sans);color:var(--ink);background:#c9dedb;
+}
+.heads,.lane{display:grid;grid-template-columns:var(--cols);padding-inline:var(--side)}
+.heads{padding-block:14px 0;font-size:16px;font-weight:600}
+.heads span:nth-child(2){grid-column:3}
+.heads span:nth-child(3){grid-column:5}
+.lane{align-items:center;padding-block:16px}
+.lane:last-child{background:#a5c6c5}
+
+/* request */
+.req i{display:block;font:600 16px/22px var(--mono)}
+.req b{display:block;font:700 36px/1.1 var(--mono);letter-spacing:-.01em}
+
+/* wires */
+.wire{position:relative;height:6px;background:var(--sea)}
+.wire::after{
+  content:"";position:absolute;top:-7px;left:40%;width:20px;height:20px;
+  border-radius:50%;background:inherit;
+  animation:go 8s linear var(--d,0s) infinite both;
+}
+.out{background:#e2482a}
+
+/* controllers */
+.ctl{position:relative;z-index:1;background:var(--sun)}
+.ctl h2{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.lane:not(.mid) .ctl{padding:17px 24px}
+.ctl p{font-size:17px;line-height:1.3;margin-top:3px}
+
+/* views */
+.view{background:#fff;border:4px solid #e2482a;padding:15px 16px}
+.view b{display:block;font-size:22px;line-height:1.15}
+.view p{font-size:16px;line-height:1.35;margin-top:4px}
+
+/* the lane in action */
+.mid{background:var(--sea);color:#fff;align-items:start;align-content:center}
+.mid .req{padding-top:66px}
+.mid .req i{margin-bottom:8px;color:#b5d3d4}
+.mid .req b{font-size:72px;line-height:72px;letter-spacing:0}
+.mid .req p{margin-top:20px;padding-left:14px;border-left:4px solid var(--sun);font:18px/28px var(--mono)}
+.mid .req span{display:block}
+.mid .req span+span{font-weight:700;color:var(--sun)}
+.mid .wire{margin-top:129px;background:#fff}
+.mid .ctl{height:372px;color:var(--ink)}
+.mid h2{height:84px;padding:0 26px;font-size:38px;line-height:84px}
+.mid dl div{
+  --a:var(--sun);--b:#fff2c2;
+  height:96px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;
+  background:var(--a);border-top:2px solid var(--ink);
+  animation:lit 8s ease-in-out 1.2s infinite both;
+}
+.mid dl div:nth-child(2){animation-delay:2.5s}
+.mid dl div:nth-child(3){--a:var(--pick);--b:#ffa98f;animation-delay:3.8s}
+.mid dt{font-size:20px}
+.mid dd{font:700 28px/1 var(--mono)}
+
+.fork{display:block;fill:none;stroke:var(--pick);stroke-width:6}
+.fork .no{stroke:#7ea6aa;stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.fork .dot{
+  stroke-width:22;stroke-linecap:round;stroke-dasharray:.1 200;stroke-dashoffset:-45;
+  animation:fly 8s linear 5.1s infinite both;
+}
+.tall{display:none}
+
+.views{height:372px;display:flex;flex-direction:column;justify-content:space-between}
+.mid .view{height:170px;padding:0;color:var(--ink);border-color:var(--pick);animation:land 8s ease-out 6.2s infinite both}
+.view code{display:block;padding:5px 16px 8px;font:700 17px/22px var(--mono);background:var(--pick)}
+.mid .view b{font-size:29px;padding:13px 16px 0}
+.mid .view p{padding:0 16px}
+.mid .ghost{background:none;border:3px dashed #7ea6aa;color:#b5d3d4;animation:none}
+.ghost code{background:none;font-weight:400}
+
+@keyframes go{0%{left:0;opacity:0}2%{opacity:1}14%{left:calc(100% - 20px);opacity:1}16%,100%{left:calc(100% - 20px);opacity:0}}
+@keyframes down{0%{top:0;opacity:0}2%{opacity:1}14%{top:calc(100% - 16px);opacity:1}16%,100%{top:calc(100% - 16px);opacity:0}}
+@keyframes lit{0%,20%,100%{background:var(--a)}5%,14%{background:var(--b)}}
+@keyframes fly{0%{stroke-dashoffset:0;opacity:0}2%{opacity:1}14%{stroke-dashoffset:-100;opacity:1}16%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes land{0%,24%,100%{box-shadow:0 0 0 0 rgba(255,106,69,0)}5%,14%{box-shadow:0 0 0 9px rgba(255,106,69,.42)}}
+
+@media (max-width:1129px){
+  :root{--cols:84px minmax(6px,1fr) 158px minmax(6px,1fr) 70px;--side:max(16px,calc(50vw - 240px))}
+  body{grid-template-rows:auto auto 1fr auto}
+  .heads{font-size:13px;padding-top:10px}
+  .heads span:nth-child(3){grid-column:4/-1;text-align:right}
+  .lane{padding-block:12px}
+  .req i{font-size:12px;line-height:16px}
+  .req b{font-size:14px;letter-spacing:0}
+  .wire{height:4px}
+  .wire::after{width:12px;height:12px;top:-4px}
+  .lane:not(.mid) .ctl{padding:10px 8px}
+  .ctl h2{font-size:13px}
+  .ctl p{font-size:12px}
+  .view{border-width:3px;padding:7px 5px}
+  .view b{font-size:12px;line-height:1.25}
+  .lane:not(.mid) .view p{display:none}
+
+  .mid{grid-template-columns:minmax(0,1fr);padding-block:18px}
+  .mid .req{padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:end}
+  .mid .req i{grid-column:1/-1;font-size:13px;margin:0}
+  .mid .req b{font-size:46px;line-height:52px}
+  .mid .req p{margin:0 0 4px;font-size:15px;line-height:22px;padding-left:10px}
+  .mid .wire{width:5px;height:32px;margin:4px 0 0 66px}
+  .mid .wire::after{width:15px;height:15px;left:-5px;top:8px;animation-name:down}
+  .mid .ctl{height:auto}
+  .mid h2{height:54px;line-height:54px;font-size:25px;padding:0 16px}
+  .mid dl div{height:54px;padding:0 16px}
+  .mid dt{font-size:16px}
+  .mid dd{font-size:20px}
+  .wide{display:none}
+  .tall{display:block;width:100%;height:auto}
+  .fork{stroke-width:5}
+  .fork .dot{stroke-width:15}
+  .views{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mid .view{height:142px}
+  .view code{font-size:14px;padding:4px 11px 6px}
+  .mid .view b{font-size:20px;padding:10px 11px 0}
+  .mid .view p{font-size:13px;padding:0 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::after,.mid dl div,.mid .view,.fork .dot{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="heads"><span>Request</span><span>Its own controller</span><span>View it picks</span></header>
+
+<section class="lane">
+  <div class="req"><i>GET</i><b>/timetable</b></div>
+  <div class="wire" style="--d:.8s"></div>
+  <div class="ctl"><h2>TimetableController</h2><p>picks timetable.jsp</p></div>
+  <div class="wire out" style="--d:2.4s"></div>
+  <div class="view"><b>Sailings today</b><p>08:40, 10:15, 13:30</p></div>
+</section>
+
+<section class="lane mid">
+  <div class="req"><i>POST</i><b>/book</b><p><span>sailing=08:40</span><span>seats=3</span></p></div>
+  <div class="wire"></div>
+  <div class="ctl">
+    <h2>BookController</h2>
+    <dl>
+      <div><dt>reads</dt><dd>seats=3</dd></div>
+      <div><dt>asks Sailings</dt><dd>2 left</dd></div>
+      <div><dt>picks</dt><dd>full.jsp</dd></div>
+    </dl>
+  </div>
+  <svg class="fork wide" width="130" height="372" viewBox="0 0 130 372" aria-hidden="true">
+    <path class="no" d="M14 324C92 324 40 85 124 85"/>
+    <path d="M0 324H126M108 309l17 15-17 15"/>
+    <path class="dot" pathLength="100" d="M0 324H118"/>
+  </svg>
+  <svg class="fork tall" viewBox="0 0 340 48" aria-hidden="true">
+    <path class="no" d="M170 6C170 36 82 12 82 43"/>
+    <path d="M170 0C170 36 258 8 258 46M247 34l11 11 11-11"/>
+    <path class="dot" pathLength="100" d="M170 0C170 36 258 8 258 40"/>
+  </svg>
+  <div class="views">
+    <div class="view ghost"><code>ticket.jsp</code><b>Your ticket</b><p>3 seats on the 08:40</p></div>
+    <div class="view"><code>full.jsp</code><b>Sailing full</b><p>Only 2 seats left on the 08:40</p></div>
+  </div>
+</section>
+
+<section class="lane">
+  <div class="req"><i>POST</i><b>/cancel</b></div>
+  <div class="wire" style="--d:4s"></div>
+  <div class="ctl"><h2>CancelController</h2><p>picks refund.jsp</p></div>
+  <div class="wire out" style="--d:5.6s"></div>
+  <div class="view"><b>Refund sent</b><p>€42 to your card</p></div>
+</section>
+</body>
+</html>

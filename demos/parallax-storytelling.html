@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Something on the Line</title>
+<style id="core">
+.parallax-storytelling{
+  --height:100dvh;   /* size of the scrolling window */
+  --chapters:3;      /* how many chapters the marker counts */
+  --accent:#ec4a2c;  /* marker frame, focus ring */
+  --light:#fff4d6;   /* copy, thread, marker edge */
+  --mood:linear-gradient(#ffcb45,#ffe08a 16.66%,#1f9d93 16.66%,#0e6f69 33%,#0a5552 50%,#07333c 66%,#050f1f 82%,#03060f); /* scenery, first chapter to last */
+  position:relative;width:100%;height:var(--height);container-type:size;contain-intrinsic-size:90vw var(--height);overflow:hidden auto;
+  background:var(--mood) local;color:var(--light);
+  font:700 16px/1.3 Futura,"Century Gothic","Avenir Next","URW Gothic",system-ui,sans-serif;
+}
+.parallax-storytelling:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
+.parallax-storytelling__track{position:relative}
+.parallax-storytelling__chapter{position:relative;height:100cqh;view-timeline:--chapter}
+/* --lag: 0 moves with the page, .5 at half speed (far), -.3 faster (near) */
+.parallax-storytelling__layer{--lag:0;position:absolute;inset:0;width:100%;height:100%}
+.parallax-storytelling__layer--front{z-index:2}
+.parallax-storytelling__layer--fade{mask-image:linear-gradient(#000 var(--fade,62%),#0000)}
+.parallax-storytelling__copy{position:absolute;z-index:3;top:var(--top,10%);left:160px;right:16px;color:var(--text,var(--light))}
+.parallax-storytelling__copy :is(h2,p){margin:0}
+.parallax-storytelling__copy h2{margin:.3em 0 .24em;padding-bottom:.18em;font-size:clamp(27px,3.8cqw,60px);line-height:1.12;letter-spacing:-.015em;white-space:pre-line}
+/* the thread runs through every chapter, the hero stays in view on it */
+.parallax-storytelling__thread{--unit:max(100cqw / 1280,100cqh / 800);position:absolute;z-index:1;left:calc(50% + var(--unit)*100);top:calc(50cqh + var(--unit)*14);bottom:calc(50cqh - var(--unit)*106);padding-top:calc(var(--unit)*36);border-left:2px solid var(--light)}
+.parallax-storytelling__hero{display:block;position:sticky;top:calc(50cqh - var(--unit)*70);width:calc(var(--unit)*100);margin-left:calc(var(--unit)*-50 - 1px)}
+/* chapter marker */
+.parallax-storytelling__rail{position:absolute;z-index:4;inset:0 auto 0 32px;width:84px}
+.parallax-storytelling__rail>div{position:sticky;top:20cqh;height:60cqh;display:grid;grid-auto-rows:1fr;box-sizing:border-box;border:3px solid var(--light);border-radius:10px;background:var(--mood)}
+.parallax-storytelling__rail a{position:relative;display:grid;place-items:center;color:inherit;text-decoration:none;font-size:13px}
+.parallax-storytelling__rail a:focus-visible{outline:3px solid var(--light);outline-offset:-8px}
+.parallax-storytelling__rail svg{width:70%;max-height:56%}
+.parallax-storytelling__rail span{position:absolute;bottom:9px}
+@container (width < 700px){
+  .parallax-storytelling__rail{left:12px;width:38px}
+  .parallax-storytelling__rail span{display:none}
+  .parallax-storytelling__copy{top:10%;left:66px}
+}
+@supports (animation-timeline:view()){
+  .parallax-storytelling__track{overflow:clip}
+  .parallax-storytelling__rail>div::after{content:"";position:absolute;inset:0 -9px auto;height:calc(100%/var(--chapters));box-sizing:border-box;border:4px solid var(--accent);border-radius:12px;pointer-events:none;animation:parallax-storytelling-mark linear both;animation-timeline:scroll()}
+}
+@media (prefers-reduced-motion:no-preference){
+  .parallax-storytelling{scroll-behavior:smooth}
+  @supports (animation-timeline:view()){
+    .parallax-storytelling__layer{animation:parallax-storytelling-drift linear both;animation-timeline:--chapter}
+    /* scrolling wipes the copy in, line after line */
+    .parallax-storytelling__copy :is(h2,p){mask:linear-gradient(#000 40%,#0000 60%) 0 0/100% 300% no-repeat;animation:parallax-storytelling-reveal linear both;animation-timeline:view();animation-range:cover 8% cover 42%}
+  }
+  /* no scroll timelines: real 3D depth gives the same speeds */
+  @supports not (animation-timeline:view()){
+    .parallax-storytelling{perspective:100px;perspective-origin:100% 100%}
+    .parallax-storytelling :is(.parallax-storytelling__track,.parallax-storytelling__chapter){transform-style:preserve-3d}
+    .parallax-storytelling__layer{--k:calc(1/(1 - max(0,var(--lag))));transform-origin:100% 100%;transform:translateZ(calc(100px*(1 - var(--k)))) scale(var(--k))}
+  }
+}
+@keyframes parallax-storytelling-drift{
+  from{transform:translateY(calc(var(--lag)*-100%))}
+  75%{opacity:1}
+  to{transform:translateY(calc(var(--lag)*100%));opacity:0}
+}
+@keyframes parallax-storytelling-reveal{from{mask-position:0 100%;transform:translateY(70px)}}
+@keyframes parallax-storytelling-mark{to{transform:translateY(calc((var(--chapters) - 1)*100%))}}
+</style>
+<style id="scene">
+html,body{margin:0;height:100%;background:#03060f}
+body{overflow:hidden}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<section class="parallax-storytelling" tabindex="0" aria-label="Something on the Line, a story in three chapters">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="ps-ray" x2="0" y2="1"><stop stop-color="#fff4d6" stop-opacity="0"/><stop offset=".4" stop-color="#fff4d6" stop-opacity=".17"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></linearGradient>
+<linearGradient id="ps-lit"><stop stop-color="#f2603a"/><stop offset=".45" stop-color="#b8352f"/><stop offset="1" stop-color="#3a1230"/></linearGradient>
+<radialGradient id="ps-glow"><stop stop-color="#ffe08a" stop-opacity=".95"/><stop offset=".22" stop-color="#ffb84a" stop-opacity=".36"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+<pattern id="ps-snow" width="170" height="190" patternUnits="userSpaceOnUse"><g fill="#fff4d6" opacity=".4"><circle cx="20" cy="30" r="2"/><circle cx="96" cy="78" r="1.4"/><circle cx="146" cy="16" r="1.2"/><circle cx="56" cy="142" r="2.4"/><circle cx="138" cy="160" r="1.5"/></g></pattern>
+<path id="ps-wave" d="M0 0q40-26 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0V420H0Z"/>
+<g id="ps-boat"><path fill="#10303a" d="M54 4h80v9H54zM147-48h4V50h-4z"/><path fill="#fff4d6" d="M62 13h64v37H62z"/><path fill="#ec4a2c" d="M151-48l36 13-36 13zM4 50h192q-16 54-56 56H56Q18 102 4 50z"/><path fill="#fff4d6" d="M4 50h192l-4 13H8z"/><circle cx="80" cy="31" r="8" fill="#10303a"/><circle cx="108" cy="31" r="8" fill="#10303a"/></g>
+<g id="ps-k1"><path fill="none" stroke="currentColor" stroke-width="7" d="M50 100Q35 75 50 50T50 0"/><path fill="currentColor" d="M50 78Q15 80 4 40 40 42 50 78zM50 30Q85 32 96-8 60-6 50 30z"/></g>
+<g id="ps-k2"><use href="#ps-k1"/><use href="#ps-k1" y="100"/></g>
+<g id="ps-k4"><use href="#ps-k2"/><use href="#ps-k2" y="200"/></g>
+<g id="ps-kelp"><path fill="currentColor" d="M50 6Q36-28 52-60 66-28 50 6z"/><use href="#ps-k4"/><use href="#ps-k4" y="400"/></g>
+<path id="ps-minnow" d="M0 0q14-13 32 0l12-8v16L32 0Q14 13 0 0z"/>
+<g id="ps-fish"><path fill="none" stroke="#b8352f" stroke-width="6" d="M202 66Q214-4 152 0"/><path fill="url(#ps-lit)" d="M56 122Q84 60 178 60q98 0 138 62l50-38q-16 48 4 102l-54-34q-44 78-140 78-92 0-136-54l110-26z"/><path fill="#fff4d6" d="M62 124l10 24 8-19 10 22 8-17 10 18 6-13zM48 174l6-24 12 20 8-22 12 17 8-18 10 14z"/><path fill="#3a1230" d="M196 158q44 0 56 38-44 4-56-38z"/><circle cx="154" cy="102" r="16" fill="#fff4d6"/><circle cx="152" cy="96" r="7" fill="#10303a"/><circle cx="150" r="22" fill="#ffe08a" opacity=".45"/><circle cx="150" r="13" fill="#fff9e4"/></g>
+</defs></svg>
+
+<div class="parallax-storytelling__track">
+<article class="parallax-storytelling__chapter" id="surface" style="--text:#10303a">
+  <svg class="parallax-storytelling__layer" style="--lag:.6" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff6d2"><circle cx="830" cy="195" r="158" opacity=".4"/><circle cx="830" cy="195" r="104"/></g></svg>
+  <svg class="parallax-storytelling__layer" style="--lag:.4" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f0a03c" d="M150 410l130-62 90 30 100-42 150 74zM890 410l150-112 80 50 80-32 80 44v50z"/><path stroke="#fff6d2" stroke-width="26" stroke-linecap="round" d="M1010 112h120M1060 138h140"/></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--fade" style="--lag:.2" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ps-wave" x="-60" y="388" fill="#6fcab2"/></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--fade" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ps-boat" transform="translate(650 326) scale(.9)"/><use href="#ps-wave" y="412" fill="#1f9d93"/></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--front parallax-storytelling__layer--fade" style="--lag:-.25;--fade:80%" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#ps-wave" x="-30" y="626" fill="#0a5552" opacity=".5"/></svg>
+  <div class="parallax-storytelling__copy"><p>Chapter one, 0 m</p>
+<h2>Since noon,
+something had been
+tugging at the line.</h2>
+    <p>Scroll to follow it down ↓</p></div>
+</article>
+
+<article class="parallax-storytelling__chapter" id="kelp" style="--top:28%">
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--fade" style="--lag:.5" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="url(#ps-ray)" d="M690 0L430 800h190L800 0zM880 0L800 800h210L980 0zM480 0L120 800h130L560 0z"/><g color="#168074"><use href="#ps-kelp" transform="translate(230 290) scale(.6)"/><use href="#ps-kelp" transform="translate(450 215) scale(.6)"/><use href="#ps-kelp" transform="translate(570 330) scale(.6)"/><use href="#ps-kelp" transform="translate(830 235) scale(.6)"/><use href="#ps-kelp" transform="translate(1000 310) scale(.6)"/><use href="#ps-kelp" transform="translate(1150 200) scale(.6)"/></g></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--fade" style="--lag:.25" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g color="#1f8a68"><use href="#ps-kelp" transform="translate(130 400) scale(.9)"/><use href="#ps-kelp" transform="translate(890 190) scale(.9)"/><use href="#ps-kelp" transform="translate(1080 330) scale(.9)"/></g><g fill="#ffcb45"><use href="#ps-minnow" x="560" y="560"/><use href="#ps-minnow" x="618" y="588"/><use href="#ps-minnow" x="550" y="606"/><use href="#ps-minnow" x="500" y="580"/><use href="#ps-minnow" x="604" y="630"/></g></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--front parallax-storytelling__layer--fade" style="--lag:-.35;--fade:78%" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g color="#04252a"><use href="#ps-kelp" transform="translate(-70 150) scale(1.7)"/><use href="#ps-kelp" transform="translate(380 640) scale(1.4)"/><use href="#ps-kelp" transform="translate(790 560) scale(1.5)"/><use href="#ps-kelp" transform="translate(1130 90) scale(1.8)"/></g></svg>
+  <div class="parallax-storytelling__copy"><p>Chapter two, 30 m</p>
+<h2>So Ines went after it,
+hand over hand, until
+daylight turned green.</h2></div>
+</article>
+
+<article class="parallax-storytelling__chapter" id="trench" style="--top:24%">
+  <svg class="parallax-storytelling__layer" style="--lag:.3" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#0c2440" d="M0 270l90-60 60 130 110 50 40 180 120 80 50 150H0zM1280 180l-100 60-50 160-120 70-50 150-110 70-30 110h460z"/><path fill="url(#ps-snow)" d="M0 0h1280v800H0z"/></svg>
+  <svg class="parallax-storytelling__layer" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="740" cy="520" r="350" fill="url(#ps-glow)"/><use href="#ps-fish" transform="translate(575 520) scale(1.1)"/></svg>
+  <svg class="parallax-storytelling__layer parallax-storytelling__layer--front" style="--lag:-.3" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#010308" d="M0 650l70-40 40 85 80 30 110 25 160 25 240 6 200-12 140-35 70-94 60-20 30 80 80-40v140H0z"/></svg>
+  <div class="parallax-storytelling__copy"><p>Chapter three, 4,000 m</p>
+<h2>At the very bottom,
+somebody had left
+a lamp on.</h2></div>
+</article>
+
+<div class="parallax-storytelling__thread" aria-hidden="true"><svg class="parallax-storytelling__hero" viewBox="0 0 90 134"><path fill="none" stroke="#fff4d6" stroke-width="12" stroke-linecap="round" d="M26 66L10 84M64 66l16 18"/><path fill="#fff4d6" d="M22 54h46q10 38-2 50l-4 18H48v-16h-6v16H28l-4-18Q12 92 22 54z"/><path fill="#ec4a2c" d="M18 84h54v9H18z"/><path fill="#10303a" d="M24 120h19v12H20zM47 120h19l4 12H47z"/><circle cx="45" cy="30" r="28" fill="#f0a03c"/><path fill="#c9742a" d="M20 52h50v9H20z"/><circle cx="45" cy="31" r="17" fill="#10303a"/><path fill="none" stroke="#fff4d6" stroke-width="4" stroke-linecap="round" d="M35 30q1-8 8-10"/></svg></div>
+
+<nav class="parallax-storytelling__rail" aria-label="Chapters"><div>
+  <a href="#surface" aria-label="Surface"><svg viewBox="0 -50 200 160" aria-hidden="true"><use href="#ps-boat"/></svg><span>Surface</span></a>
+  <a href="#kelp" aria-label="Kelp"><svg viewBox="-60 -60 220 370" aria-hidden="true" color="#3fb58a"><use href="#ps-k4"/><use href="#ps-k4" x="-62" y="90"/><use href="#ps-k4" x="62" y="60"/></svg><span>Kelp</span></a>
+  <a href="#trench" aria-label="Trench"><svg viewBox="30 -24 345 260" aria-hidden="true"><use href="#ps-fish"/></svg><span>Trench</span></a>
+</div></nav>
+</div>
+</section>
+<!-- use:end -->
+</body>
+</html>

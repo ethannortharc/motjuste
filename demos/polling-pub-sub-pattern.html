@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The river gauge at Osk Landing</title>
+<style id="scene">
+:root{--bg:#e3ebe6;--ink:#12343b;--soft:#3d5d64;--water:#4b979d;--msg:#ffcb1f;--kept:#dbb033}
+html,body{margin:0;background:var(--bg)}
+main{min-height:100vh;overflow:hidden}
+svg{font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{overflow:visible;margin:0 auto}
+.wide{display:block;width:100%;height:100vh;min-height:620px;
+--gx:220px;--mx:358px;--cx:520px;--y1:232px;--y2:292px;--yc:260px;--bx:770px;--by:260px;--dx:180px;--dy:0px}
+.tall{display:none;width:min(100%,560px);height:auto;
+--gx:99px;--mx:204px;--cx:322px;--y1:130px;--y2:170px;--yc:150px;--bx:322px;--by:452px;--dx:0px;--dy:112px}
+@media(max-width:900px){.wide{display:none}.tall{display:block}}
+.h{font-size:24px;font-weight:700}
+.s{font-size:18px;fill:var(--soft)}
+.n{font-size:24px;font-weight:700}
+.tall .h{font-size:18px}
+.tall .s{font-size:14px}
+.tall .n{font-size:17px}
+.m{text-anchor:middle}
+.on{fill:var(--bg)}
+.wide .s.on,.tall .s.on{fill:#a9c6c5}
+.line{fill:none;stroke:var(--ink);stroke-width:2.5}
+.ask-l{stroke-dasharray:3 6}
+.slot{fill:none;stroke:#7fa3a5;stroke-width:2;stroke-dasharray:6 6}
+.kept{fill:var(--kept)}
+.msg{fill:var(--msg)}
+.water{fill:var(--water);fill-opacity:.86}
+.rip{fill:none;stroke:#a8d0cf;stroke-width:3;stroke-linecap:round}
+.blank{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+
+.ask{transform:translate(var(--mx),var(--y1));animation:ask 7s linear -9.4s infinite}
+.same{transform:translate(var(--mx),var(--y2));animation:same 14s linear -9.4s infinite}
+.new{transform:translate(var(--bx),var(--by));animation:new 14s linear -9.4s infinite}
+.copy{transform:translate(calc(var(--dx)*.83),calc(var(--dy)*.83));animation:copy 14s linear infinite}
+.c1{animation-delay:-11.1s}
+.c2{animation-delay:-1.7s}
+.c3{animation-delay:-5.5s}
+.hand{animation:hand 7s linear -9.4s infinite}
+.was{opacity:0;animation:was 14s linear -9.4s infinite}
+.now{animation:now 14s linear -9.4s infinite}
+.rise{animation:rise 14s ease-in-out -9.4s infinite}
+@keyframes ask{0%{transform:translate(var(--cx),var(--y1))}24%,100%{transform:translate(var(--gx),var(--y1))}}
+@keyframes same{0%,12%{transform:translate(var(--gx),var(--y2))}27%,100%{transform:translate(var(--cx),var(--y2))}}
+@keyframes new{
+0%,59%{transform:translate(var(--gx),var(--y2));opacity:0}
+60%{transform:translate(var(--gx),var(--y2));opacity:1}
+75%{transform:translate(var(--cx),var(--y2))}
+76%{transform:translate(var(--cx),var(--yc))}
+86%,97%{transform:translate(var(--bx),var(--by));opacity:1}
+99.9%,100%{transform:translate(var(--bx),var(--by));opacity:0}}
+@keyframes copy{0%{transform:none;opacity:1}14%{transform:translate(var(--dx),var(--dy));opacity:1}16%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes hand{to{transform:rotate(360deg)}}
+@keyframes was{0%,42%{opacity:1}42.1%,100%{opacity:0}}
+@keyframes now{0%,42%{opacity:0}42.1%,100%{opacity:1}}
+@keyframes rise{0%,38%,100%{transform:translateY(8px)}44%,95%{transform:none}}
+@media(prefers-reduced-motion:reduce){.ask,.same,.new,.copy,.hand,.was,.now,.rise{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="ticks" width="70" height="40" patternUnits="userSpaceOnUse"><path d="M0 0h70v40H0z" fill="#fff"/><path d="M0 0h26v20H0z" fill="#12343b"/></pattern>
+<rect id="c" x="-50" y="-23" width="100" height="46" rx="3"/>
+<rect id="k" x="-30" y="-15" width="60" height="30" rx="2"/>
+<g id="dial"><circle r="81" fill="#fff" stroke="#12343b" stroke-width="6"/><circle r="66" fill="none" stroke="#12343b" stroke-width="10" pathLength="120" stroke-dasharray="1.2 8.8" stroke-dashoffset=".6"/></g>
+<g id="siren"><path d="M-5 0H5V50H-5zM-16 50H16V44H-16zM-9-32H9V0H-9zM-13-26L-52-44V12L-13-6zM13-26L52-44V12L13-6z"/></g>
+<g id="ferry"><path d="M-54 10H54L40 38H-40zM-34-12H36V6H-34zM-16-30H14V-16H-16zM20-40H32V-16H20z"/><path d="M-26-6h10v7h-10zM-10-6H0v7h-10zM6-6h10v7H6zM22-6h8v7h-8z" fill="#e3ebe6"/><path d="M-54 47q9-7 18 0t18 0 18 0 18 0 18 0 18 0" fill="none" stroke="#4b979d" stroke-width="4"/></g>
+<g id="map"><path d="M-50-30L-17-42 17-30 50-42V30L17 42-17 30-50 42z"/><path d="M-50 14C-26 20-26-12 0-8S24 12 50-14" fill="none" stroke="#6fbcc0" stroke-width="11"/><path d="M-17-42V30M17-30V42" stroke="#e3ebe6" stroke-width="2.5"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A clock-driven poller asks a river gauge for changes every 30 seconds and puts each new reading on a broker topic. A siren, a ferry board and a flood map each read the topic at their own position.">
+<g transform="translate(90 130)"><path d="M0 0H70V1500H0z" fill="url(#ticks)"/></g>
+<g class="n m"><text x="143" y="211">4</text><text x="143" y="411">3</text><text x="143" y="611">2</text></g>
+<g class="rise"><path class="water" d="M-1500 520H700V2400H-1500z"/><path class="rip" d="M212 556h70M300 556h22M430 596h96M548 596h20M250 652h120M20 600h44M470 712h80M196 736h54"/></g>
+<text class="h" x="90" y="70">River gauge</text><text class="s" x="90" y="98">cannot call out</text>
+
+<path d="M680-1500H860V2400H680z"/>
+<text class="h m on" x="770" y="70">Broker</text><text class="s m on" x="770" y="98">river-levels</text>
+<use href="#c" class="slot" x="770" y="190"/><use href="#c" class="slot" x="770" y="260"/>
+<g class="kept"><use href="#c" x="770" y="330"/><use href="#c" x="770" y="400"/><use href="#c" x="770" y="470"/><use href="#c" x="770" y="540"/><use href="#c" x="770" y="610"/><use href="#c" x="770" y="680"/><use href="#c" x="770" y="750"/></g>
+<text class="n m"><tspan x="770" y="338">2.38</tspan><tspan x="770" y="408">2.36</tspan><tspan x="770" y="478">2.33</tspan><tspan x="770" y="548">2.30</tspan><tspan x="770" y="618">2.28</tspan><tspan x="770" y="688">2.25</tspan><tspan x="770" y="758">2.23</tspan></text>
+<path class="on" d="M861 246L834 260 861 274zM861 456L834 470 861 484zM861 666L834 680 861 694z"/>
+
+<path class="line ask-l" d="M520 232H290"/><path class="line" d="M280 292H520M520 260H672M850 260H990M850 470H990M850 680H990"/>
+<path d="M282 232l14-8v16zM440 292l-14-8v16zM680 260l-14-8v16z"/>
+<text class="s m" x="359" y="202">anything new?</text>
+
+<g class="ask"><circle r="17" class="blank"/><text class="n m" y="8">?</text></g>
+<g class="same"><use href="#c" class="blank"/><text class="n m" y="8">same</text></g>
+<g class="new"><use href="#c" class="msg"/><text class="n m" y="8">2.41</text></g>
+<g transform="translate(770 260)"><g class="copy c1"><use href="#c" class="msg"/><text class="n m" y="8">2.41</text></g></g>
+<g transform="translate(770 470)"><g class="copy c2"><use href="#c" class="msg"/><text class="n m" y="8">2.33</text></g></g>
+<g transform="translate(770 680)"><g class="copy c3"><use href="#c" class="msg"/><text class="n m" y="8">2.25</text></g></g>
+
+<path d="M160 212H280V318H160z"/><g class="h m on"><text class="was" x="220" y="273">2.38 m</text><text class="now" x="220" y="273">2.41 m</text></g>
+<g transform="translate(520 260)"><use href="#dial"/><path class="hand" d="M-4 12L-2.5-56H2.5L4 12z"/><circle r="8"/></g>
+<text class="h m" x="520" y="386">Poller</text><text class="s m" x="520" y="413">asks every 30 s</text>
+
+<text class="h" x="998" y="70">Subscribers</text><text class="s" x="998" y="98">don’t know the poller</text>
+<use href="#siren" x="1050" y="260"/><use href="#ferry" x="1050" y="470"/><use href="#map" x="1050" y="680"/>
+<text class="h"><tspan x="1120" y="256">Siren</tspan><tspan x="1120" y="466">Ferry board</tspan><tspan x="1120" y="676">Flood map</tspan></text>
+<text class="s"><tspan x="1120" y="282">up to date</tspan><tspan x="1120" y="492">catching up</tspan><tspan x="1120" y="702">just restarted</tspan></text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A poller asks a river gauge for changes every 30 seconds and puts each new reading on a broker topic, which three subscribers read at their own position.">
+<g transform="translate(24 72)"><path d="M0 0H40V302H0z" fill="url(#ticks)"/></g>
+<g class="rise"><path class="water" d="M-900 290H232L192 384H-900z"/><path class="rip" d="M84 312h40M134 312h12M110 340h60"/></g>
+<text class="h" x="24" y="36">River gauge</text><text class="s" x="24" y="56">cannot call out</text>
+<text class="h m" x="322" y="36">Poller</text><text class="s m" x="322" y="56">asks every 30 s</text>
+
+<path d="M-900 372H1300V500H-900z"/>
+<text class="h on" x="20" y="406">Broker</text><text class="s on" x="86" y="406">river-levels</text>
+<use href="#k" class="slot" x="322" y="452"/>
+<g class="kept"><use href="#k" x="254" y="452"/><use href="#k" x="186" y="452"/><use href="#k" x="118" y="452"/><use href="#k" x="50" y="452"/></g>
+<text class="n m" y="458"><tspan x="254">2.38</tspan><tspan x="186">2.36</tspan><tspan x="118">2.33</tspan><tspan x="50">2.30</tspan></text>
+<path class="on" d="M312 501L322 480 332 501zM176 501L186 480 196 501zM40 501L50 480 60 501z"/>
+
+<path class="line ask-l" d="M322 130H142"/><path class="line" d="M134 170H322M322 150V366M322 492V590M186 492V590M50 492V590"/>
+<path d="M136 130l11-6v12zM277 170l-11-6v12zM322 373l-6-11h12z"/>
+<text class="s m" x="204" y="106">anything new?</text>
+
+<g class="ask"><circle r="12" class="blank"/><text class="n m" y="6">?</text></g>
+<g class="same"><use href="#k" class="blank"/><text class="n m" y="5">same</text></g>
+<g class="new"><use href="#k" class="msg"/><text class="n m" y="6">2.41</text></g>
+<g transform="translate(322 452)"><g class="copy c1"><use href="#k" class="msg"/><text class="n m" y="6">2.41</text></g></g>
+<g transform="translate(186 452)"><g class="copy c2"><use href="#k" class="msg"/><text class="n m" y="6">2.36</text></g></g>
+<g transform="translate(50 452)"><g class="copy c3"><use href="#k" class="msg"/><text class="n m" y="6">2.30</text></g></g>
+
+<path d="M64 112H134V190H64z"/><g class="h m on"><text class="was" x="99" y="157">2.38</text><text class="now" x="99" y="157">2.41</text></g>
+<g transform="translate(322 150) scale(.571)"><use href="#dial"/><path class="hand" d="M-5 12L-3.5-56H3.5L5 12z"/><circle r="9"/></g>
+
+<use href="#siren" transform="translate(322 636) scale(.76)"/><use href="#ferry" transform="translate(186 636) scale(.76)"/><use href="#map" transform="translate(50 636) scale(.76)"/>
+<text class="h m" y="702"><tspan x="322">Siren</tspan><tspan x="186">Ferry board</tspan><tspan x="54">Flood map</tspan></text>
+<text class="s m" y="722"><tspan x="322">up to date</tspan><tspan x="186">catching up</tspan><tspan x="54">just restarted</tspan></text>
+<text class="s m" x="195" y="768">Subscribers don’t know the poller</text>
+</svg>
+</main>
+</body>
+</html>

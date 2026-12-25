@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loomwright: Harbour Blanket</title>
+<style id="core">
+.ribbon-toolbar{
+  --row:32px;        /* one small button; the band is three of these tall */
+  --accent:#0f7c79;  /* active tab, pressed state, solid part of icons */
+  --tint:#cfe8e5;    /* pressed background, soft part of icons */
+  --bar:#dde2e4;     /* strip behind the tabs */
+  --band:#f8f9f9;    /* the band and the active tab */
+  --line:#c3cacd;    /* dividers */
+  --ink:#26333a;     /* text and icon outlines */
+  position:relative;display:flex;flex-wrap:wrap;width:100%;container-type:inline-size;
+  background:var(--bar);color:var(--ink);font:14px/1.2 system-ui,"Segoe UI",sans-serif;
+}
+/* tabs: radio + label + band, repeated */
+.ribbon-toolbar__pick,.ribbon-toolbar input:has(+ svg){position:absolute;opacity:0;pointer-events:none}
+.ribbon-toolbar__tab{padding:11px 18px 10px;border-top:3px solid transparent;border-radius:4px 4px 0 0;font-weight:500;cursor:pointer}
+.ribbon-toolbar__pick:first-child + .ribbon-toolbar__tab{margin-left:10px}
+.ribbon-toolbar__tab:hover{background:#ffffff80}
+.ribbon-toolbar__pick:checked + .ribbon-toolbar__tab{background:var(--band);border-color:var(--accent);color:var(--accent)}
+.ribbon-toolbar__band{display:none;order:1;flex:1 0 100%;flex-wrap:wrap;overflow:hidden;background:var(--band);border-bottom:1px solid var(--line)}
+.ribbon-toolbar__pick:checked + .ribbon-toolbar__tab + .ribbon-toolbar__band{display:flex}
+/* groups: divider on the right, name (from aria-label) at the bottom */
+.ribbon-toolbar__group{position:relative;display:flex;justify-content:center;gap:4px;padding:8px 12px 30px;box-shadow:0 -1px var(--line)}
+.ribbon-toolbar__group::before{content:"";position:absolute;inset:10px auto 8px 100%;width:1px;background:var(--line)}
+.ribbon-toolbar__group::after{content:attr(aria-label);position:absolute;inset:auto 0 7px;text-align:center;font-size:12px;color:#5a676d}
+/* commands: one large, or a stack that starts a new column after three */
+.ribbon-toolbar__stack{display:grid;grid-template-rows:repeat(3,var(--row));grid-auto-flow:column;gap:0 2px}
+.ribbon-toolbar__big,.ribbon-toolbar__stack > *{display:flex;align-items:center;gap:8px;padding:0 9px;border:0;border-radius:5px;background:none;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.ribbon-toolbar__big{flex-direction:column;justify-content:center;height:calc(var(--row)*3);min-width:calc(var(--row)*2.2)}
+.ribbon-toolbar svg{flex:none;width:20px;height:20px;color:var(--accent);fill:var(--tint);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.ribbon-toolbar__big svg{width:calc(var(--row)*1.4);height:calc(var(--row)*1.4);stroke-width:1}
+.ribbon-toolbar__stack input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.ribbon-toolbar__stack [type=radio]{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--swatch);outline:0}
+.ribbon-toolbar__big:hover,.ribbon-toolbar__stack > :hover{background:#e4e9ea}
+.ribbon-toolbar__group :is(:active,:has([type=radio]:checked,:checked + svg)):is(button,label){background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.ribbon-toolbar :is(button:focus-visible,label:has(:focus-visible)),
+.ribbon-toolbar__pick:focus-visible + .ribbon-toolbar__tab{outline:2px solid var(--accent);outline-offset:-3px}
+/* short of room: small buttons keep only their icon (title and aria-label still name them), then groups share rows */
+@container (max-width:1100px){
+  .ribbon-toolbar__group{padding-inline:8px}
+  .ribbon-toolbar__big{min-width:calc(var(--row)*2);padding:0 6px}
+  .ribbon-toolbar__stack > [title]{width:var(--row);padding:0;justify-content:center}
+  .ribbon-toolbar__stack span{display:none}
+}
+@container (max-width:660px){
+  .ribbon-toolbar__group{flex-grow:1}
+  .ribbon-toolbar__tab{padding-inline:14px}
+}
+</style>
+<style id="scene">
+body{--yarn:#14807c;--linen:#efe8d9;--warp:var(--linen);--weft:var(--yarn);--z:1;--top:112px;--side:112px;
+  margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#c9d0d3;color:#26333a;font:13px/1.2 system-ui,"Segoe UI",sans-serif}
+body:has([value=madder]:checked){--yarn:#b5452d}
+body:has([value=walnut]:checked){--yarn:#76523a}
+body:has([name=invert]:checked){--warp:var(--yarn);--weft:var(--linen)}
+body:has([name=threading]:not(:checked)){--top:0px}
+body:has([name=treadling]:not(:checked)){--side:0px}
+body:has([name=grid]:not(:checked)) .grid,body:has([name=frame]:not(:checked)) .frame{display:none}
+.title,.status{display:flex;align-items:center;gap:10px;padding:0 20px;background:#dde2e4}
+.title{height:42px;font-size:14px}
+.title svg{width:20px;height:20px;fill:#0f7c79}
+.title span{color:#55636a}
+.title span:last-child,.status span:last-child{margin-left:auto}
+.status{height:30px;gap:24px;border-top:1px solid #b9c1c4;color:#45535a}
+.ribbon-toolbar{--row:38px;font-size:15px;box-shadow:0 3px 12px #26333a26;z-index:1}
+.draft{flex:1;display:grid;grid-template:calc(var(--top)*var(--z)) minmax(120px,1fr)/minmax(0,1fr) calc(var(--side)*var(--z));gap:10px;padding:26px 33px 0}
+.draft svg{display:block;width:100%;height:100%;min-height:0;background:#fdfdfc}
+.draft svg > rect{transform:scale(var(--z))}
+.cloth{order:1}.treadles{order:2}
+.mark{stroke:#1b434b;fill:none}
+.warp{stroke:var(--warp)}.weft{stroke:var(--weft)}
+body:has([name=zoom]:checked){--z:1.5}
+@media (max-width:700px){
+  body{--z:.857}
+  .title,.status{padding:0 14px}
+  .ribbon-toolbar{--row:34px;font-size:14px}
+  .draft{padding:16px 16px 0;gap:8px}
+}
+</style>
+</head>
+<body>
+<header class="title"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h9v9H0zM11 11h9v9h-9zM11 0h3v9h-3zM17 0h3v9h-3zM0 11h3v9H0zM6 11h3v9H6z"/></svg><b>Loomwright</b><span>Harbour Blanket</span><span>Saved</span></header>
+
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="rt-spool" viewBox="0 0 24 24"><path fill="currentColor" d="M7 6h10v12H7z"/><path d="M5 3h14v3H5zM5 18h14v3H5zM7 9.5L17 8M7 12.5L17 11M7 15.5L17 14"/></symbol>
+<symbol id="rt-draft" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path fill="currentColor" d="M3 3h6v6H3zM9 9h6v6H9zM15 15h6v6h-6z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+<symbol id="rt-motif" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"/><path fill="currentColor" d="M12 7l5 5-5 5-5-5z"/></symbol>
+<symbol id="rt-tiles" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8v8H3z"/><path d="M13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></symbol>
+<symbol id="rt-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="rt-cut" viewBox="0 0 24 24"><path d="M8 16L17 3M16 16L7 3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></symbol>
+<symbol id="rt-knot" viewBox="0 0 24 24"><path d="M2 12h20"/><circle fill="currentColor" cx="12" cy="12" r="4"/></symbol>
+<symbol id="rt-twist" viewBox="0 0 24 24"><path fill="none" d="M3 7c9 0 9 10 18 10M3 17c9 0 9-10 18-10"/></symbol>
+<symbol id="rt-mirror" viewBox="0 0 24 24"><path d="M10 5v14H3z"/><path fill="currentColor" d="M14 5v14h7z"/></symbol>
+<symbol id="rt-rotate" viewBox="0 0 24 24"><path fill="none" d="M19 12a7 7 0 1 1-3-5.7M17 2v5h-5"/></symbol>
+<symbol id="rt-invert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" d="M12 4a8 8 0 0 1 0 16z"/></symbol>
+<symbol id="rt-across" viewBox="0 0 24 24"><path fill="currentColor" d="M3 7h7v10H3z"/><path d="M14 7h7v10h-7z"/></symbol>
+<symbol id="rt-down" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v7H7z"/><path d="M7 14h10v7H7z"/></symbol>
+<symbol id="rt-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h7v11H3z"/><path d="M14 10h7v11h-7z"/></symbol>
+</svg>
+<div class="ribbon-toolbar">
+<input class="ribbon-toolbar__pick" type="radio" name="rt-tab" id="rt-yarn"><label class="ribbon-toolbar__tab" for="rt-yarn">Yarn</label>
+<div class="ribbon-toolbar__band">
+  <div class="ribbon-toolbar__group" role="group" aria-label="Cone">
+    <button class="ribbon-toolbar__big"><svg><use href="#rt-spool"/></svg>Add cone</button>
+    <div class="ribbon-toolbar__stack">
+      <button title="Ply"><svg><use href="#rt-twist"/></svg><span>Ply</span></button>
+      <button title="Join"><svg><use href="#rt-knot"/></svg><span>Join</span></button>
+      <button title="Trim"><svg><use href="#rt-cut"/></svg><span>Trim</span></button>
+    </div>
+  </div>
+</div>
+<input class="ribbon-toolbar__pick" type="radio" name="rt-tab" id="rt-weave" checked><label class="ribbon-toolbar__tab" for="rt-weave">Weave</label>
+<div class="ribbon-toolbar__band">
+  <div class="ribbon-toolbar__group" role="group" aria-label="Thread">
+    <button class="ribbon-toolbar__big"><svg><use href="#rt-spool"/></svg>Add warp</button>
+    <div class="ribbon-toolbar__stack">
+      <label title="Lagoon" style="--swatch:#14807c"><input type="radio" name="yarn" value="lagoon" aria-label="Lagoon" checked><span>Lagoon</span></label>
+      <label title="Madder" style="--swatch:#b5452d"><input type="radio" name="yarn" value="madder" aria-label="Madder"><span>Madder</span></label>
+      <label title="Walnut" style="--swatch:#76523a"><input type="radio" name="yarn" value="walnut" aria-label="Walnut"><span>Walnut</span></label>
+      <button title="Cut"><svg><use href="#rt-cut"/></svg><span>Cut</span></button>
+      <button title="Knot"><svg><use href="#rt-knot"/></svg><span>Knot</span></button>
+      <button title="Twist"><svg><use href="#rt-twist"/></svg><span>Twist</span></button>
+    </div>
+  </div>
+  <div class="ribbon-toolbar__group" role="group" aria-label="Pattern">
+    <button class="ribbon-toolbar__big"><svg><use href="#rt-draft"/></svg>Draft</button>
+    <button class="ribbon-toolbar__big"><svg><use href="#rt-motif"/></svg>Motif</button>
+    <div class="ribbon-toolbar__stack">
+      <button title="Mirror"><svg><use href="#rt-mirror"/></svg><span>Mirror</span></button>
+      <button title="Rotate"><svg><use href="#rt-rotate"/></svg><span>Rotate</span></button>
+      <label title="Invert"><input type="checkbox" name="invert" aria-label="Invert"><svg><use href="#rt-invert"/></svg><span>Invert</span></label>
+    </div>
+  </div>
+  <div class="ribbon-toolbar__group" role="group" aria-label="Repeat">
+    <label class="ribbon-toolbar__big"><input type="checkbox" name="frame" checked><svg><use href="#rt-tiles"/></svg>Outline</label>
+    <div class="ribbon-toolbar__stack">
+      <button title="Across"><svg><use href="#rt-across"/></svg><span>Across</span></button>
+      <button title="Down"><svg><use href="#rt-down"/></svg><span>Down</span></button>
+      <button title="Half drop"><svg><use href="#rt-drop"/></svg><span>Half drop</span></button>
+    </div>
+  </div>
+  <div class="ribbon-toolbar__group" role="group" aria-label="View">
+    <label class="ribbon-toolbar__big"><input type="checkbox" name="zoom"><svg><use href="#rt-zoom"/></svg>Zoom</label>
+    <div class="ribbon-toolbar__stack">
+      <label><input type="checkbox" name="threading" checked>Threading</label>
+      <label><input type="checkbox" name="treadling" checked>Treadling</label>
+      <label><input type="checkbox" name="grid" checked>Grid</label>
+    </div>
+  </div>
+</div>
+<input class="ribbon-toolbar__pick" type="radio" name="rt-tab" id="rt-loom"><label class="ribbon-toolbar__tab" for="rt-loom">Loom</label>
+<div class="ribbon-toolbar__band">
+  <div class="ribbon-toolbar__group" role="group" aria-label="Shafts">
+    <button class="ribbon-toolbar__big"><svg><use href="#rt-draft"/></svg>Tie-up</button>
+    <div class="ribbon-toolbar__stack">
+      <button title="Lower"><svg><use href="#rt-down"/></svg><span>Lower</span></button>
+      <button title="Swap"><svg><use href="#rt-mirror"/></svg><span>Swap</span></button>
+      <button title="Reset"><svg><use href="#rt-rotate"/></svg><span>Reset</span></button>
+    </div>
+  </div>
+</div>
+</div>
+<!-- use:end -->
+
+<main class="draft">
+<svg class="cloth" role="img" aria-label="Woven cloth with a diamond pattern">
+<defs>
+<pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="scale(14)">
+<path fill="#1b2f35" d="M0 0h14v14H0z"/>
+<g fill="none" stroke-width="14" stroke-dasharray=".86 .14"><path class="weft" d="M7 .07v14"/><path stroke="#17363f" d="M7 6.07v3"/><path stroke="#fff" stroke-opacity=".2" stroke-dasharray=".22 .78" d="M7 .22v14"/></g>
+<g id="ends" fill="none"><path id="end" class="warp" stroke-width=".86" d="M.5 0v1m0 2v1m0 2v3m0 2v1M1.5 0v2m0 2v1m0 2v1m0 2v1m0 2v1M2.5 0v3m0 2v1m0 3v1m0 2v2M3.5 1v3m0 2v1m0 1v1m0 2v3M4.5 2v3m0 2v1m0 2v3M5.5 0v1m0 2v3m0 3v3M6.5 1v1m0 2v3m0 1v3m0 2v1M7.5 2v1m0 2v5m0 2v1"/></g>
+<use href="#ends" transform="matrix(-1 0 0 1 15 0)"/>
+<path stroke="#000" stroke-opacity=".12" stroke-width="14" stroke-dasharray=".2 .8" d="M.7 7h14"/>
+</pattern>
+<pattern id="thread" width="14" height="8" patternUnits="userSpaceOnUse" patternTransform="scale(14)"><path id="point" class="mark" d="M0 7.5h1m0-1h1m0-1h1m0-1h1m0-1h1m0-1h1m0-1h1m0-1h1m0 1h1m0 1h1m0 1h1m0 1h1m0 1h1m0 1h1"/></pattern>
+<pattern id="tread" width="8" height="14" patternUnits="userSpaceOnUse" patternTransform="scale(14)"><use href="#point" transform="matrix(0 1 -1 0 8 0)"/></pattern>
+<pattern id="tie" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="scale(14)"><path style="stroke:#0f7c79" d="M.5 2v1m0 2v3M1.5 1v1m0 2v3M2.5 0v1m0 2v3M3.5 2v3m0 2v1M4.5 1v3m0 2v1M5.5 0v3m0 2v1M6.5 0v2m0 2v1m0 2v1M7.5 0v1m0 2v1m0 2v2"/></pattern>
+<pattern id="cell" width="14" height="14" patternUnits="userSpaceOnUse"><path fill="none" stroke="#b4bfc3" d="M0 .5h14M.5 0v14"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#weave)"/>
+<rect class="frame" x="14" y="14" width="196" height="196" fill="none" stroke="#10262c" stroke-width="5"/>
+<rect class="frame" x="14" y="14" width="196" height="196" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 5"/>
+</svg>
+<svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#thread)"/><rect class="grid" width="100%" height="100%" fill="url(#cell)"/></svg>
+<svg aria-hidden="true"><rect width="112" height="112" fill="url(#tie)"/><rect class="grid" width="112" height="112" fill="url(#cell)"/></svg>
+<svg class="treadles" aria-hidden="true"><rect width="112" height="100%" fill="url(#tread)"/><rect class="grid" width="112" height="100%" fill="url(#cell)"/></svg>
+</main>
+<footer class="status"><span>8 shafts, 8 treadles</span><span>14 ends × 14 picks</span></footer>
+</body>
+</html>

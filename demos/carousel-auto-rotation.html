@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarn Head Observatory</title>
+<style id="core">
+/* One animation is the timer: it steps --at, and every slide, dot and arrow derives its place from it.
+   Script-free limit: to announce slides to screen readers, mirror the current title into an aria-live region. */
+@property --at { syntax: "<number>"; inherits: true; initial-value: 0; }
+.carousel-auto-rotation {
+  --count: 4;          /* number of slides */
+  --dwell: 6s;         /* time each slide stays */
+  --move: .9s;         /* time a change takes */
+  --lead: 0;           /* part of the first timer already run, 0 to 1 */
+  --width: 66%;        /* slide width; the rest shows the neighbours */
+  --height: clamp(340px, 66vh, 620px);
+  --ink: #1b1238;      /* buttons, dots, text */
+  --accent: #e8552d;   /* timer ring */
+  --veil: #e6e2f1;     /* tint over the neighbours, usually the page colour */
+  --play: running; --say: "Playing"; --from: 0; --clock: car-1;
+  content-visibility: auto; contain-intrinsic-size: auto 700px; /* rests the timer when offscreen */
+  color: var(--ink); font: 16px/1.45 Optima, Candara, "Noto Sans", "Segoe UI", sans-serif;
+}
+.carousel-auto-rotation__clock { animation: var(--clock) calc(var(--dwell) * var(--count)) steps(var(--count)) calc(var(--dwell) * var(--lead) * -1) infinite var(--play); }
+/* identical on purpose: a new name restarts the timer after a manual move */
+@keyframes car-1 { to { --at: var(--count); stroke-dashoffset: 0; } }
+@keyframes car-2 { to { --at: var(--count); stroke-dashoffset: 0; } }
+@keyframes car-3 { to { --at: var(--count); stroke-dashoffset: 0; } }
+@keyframes car-4 { to { --at: var(--count); stroke-dashoffset: 0; } }
+.carousel-auto-rotation:has(#car-2:checked) { --from: 1; --clock: car-2; }
+.carousel-auto-rotation:has(#car-3:checked) { --from: 2; --clock: car-3; }
+.carousel-auto-rotation:has(#car-4:checked) { --from: 3; --clock: car-4; }
+/* going back to the slide that was picked last */
+.carousel-auto-rotation:has(.carousel-auto-rotation__dot:checked:active),
+.carousel-auto-rotation:has(#car-1:checked):has([for=car-1]:active),
+.carousel-auto-rotation:has(#car-2:checked):has([for=car-2]:active),
+.carousel-auto-rotation:has(#car-3:checked):has([for=car-3]:active),
+.carousel-auto-rotation:has(#car-4:checked):has([for=car-4]:active) { --clock: none; }
+
+/* --depth: 1 = current, 0 = neighbour, -1 = behind */
+.carousel-auto-rotation :is(article, label, input) { --i: 0; }
+.carousel-auto-rotation :is(article, label, input):nth-child(2) { --i: 1; }
+.carousel-auto-rotation :is(article, label, input):nth-child(3) { --i: 2; }
+.carousel-auto-rotation :is(article, label, input):nth-child(4) { --i: 3; }
+.carousel-auto-rotation :is(.carousel-auto-rotation__slide, .carousel-auto-rotation__dot, .carousel-auto-rotation__step label) {
+  --turn: calc((var(--i) - var(--from) - var(--at) - var(--shift, 0)) * 360deg / var(--count));
+  --depth: cos(var(--turn));
+}
+.carousel-auto-rotation__stage { display: grid; place-items: center; height: var(--height); overflow: hidden; isolation: isolate; }
+.carousel-auto-rotation__slide {
+  grid-area: 1 / 1; position: relative; width: var(--width); height: 100%; overflow: hidden; border-radius: 20px;
+  transform: translateX(calc(sin(var(--turn)) * 96%)) scale(calc(.86 + .14 * var(--depth)));
+  z-index: calc(var(--depth) * 10); transition: transform, z-index;
+}
+.carousel-auto-rotation__slide::after { content: ""; position: absolute; inset: 0; background: var(--veil); opacity: calc(.36 - .36 * var(--depth)); pointer-events: none; transition: opacity; }
+.carousel-auto-rotation__slide svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carousel-auto-rotation__copy { position: absolute; inset: auto 0 0; padding: 90px clamp(20px, 3vw, 40px) clamp(20px, 3vw, 36px); color: #fff; background: linear-gradient(#0d082600, #0d0826d9 65%); opacity: max(0, var(--depth)); transition: opacity; }
+.carousel-auto-rotation :is(.carousel-auto-rotation__slide, .carousel-auto-rotation__slide::after, .carousel-auto-rotation__copy), .carousel-auto-rotation__slide::after { transition-duration: var(--move); transition-timing-function: cubic-bezier(.6, 0, .2, 1); }
+.carousel-auto-rotation__copy > * { margin: 0; max-width: 27rem; }
+.carousel-auto-rotation__copy h2 { margin: 6px 0 8px; font-size: clamp(26px, 3.2vw, 42px); font-weight: 500; line-height: 1.08; text-wrap: balance; }
+
+.carousel-auto-rotation__bar { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: 14px; width: var(--width); margin: 22px auto 0; }
+.carousel-auto-rotation__dots { display: flex; margin-left: -8px; }
+.carousel-auto-rotation__dot { appearance: none; box-sizing: content-box; margin: 0; padding: 8px; height: 8px; width: calc(8px + 22px * max(0, var(--depth))); border-radius: 12px; background: var(--ink) content-box; opacity: calc(.32 + .68 * max(0, var(--depth))); cursor: pointer; transition: width .4s, opacity .4s; }
+.carousel-auto-rotation__step { --shift: 1; position: relative; isolation: isolate; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); transition: background .2s; }
+.carousel-auto-rotation__step--prev { --shift: -1; rotate: 180deg; }
+.carousel-auto-rotation__step:hover { background: var(--accent); }
+.carousel-auto-rotation__step label { position: absolute; inset: 0; border-radius: 50%; z-index: calc(var(--depth) * 10); cursor: pointer; }
+.carousel-auto-rotation__step::after { content: ""; position: absolute; z-index: 20; inset: 21px 24px 21px 18px; border: solid #fff; border-width: 3px 3px 0 0; rotate: 45deg; pointer-events: none; }
+.carousel-auto-rotation__toggle { position: relative; width: 76px; height: 76px; border-radius: 50%; }
+.carousel-auto-rotation__toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.carousel-auto-rotation__toggle svg { display: block; fill: none; stroke: var(--ink); stroke-width: 3; pointer-events: none; }
+.carousel-auto-rotation__toggle circle { stroke-opacity: .16; }
+.carousel-auto-rotation__toggle circle + circle { stroke: var(--accent); stroke-opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; rotate: -90deg; transform-origin: 50% 50%; animation: var(--clock) var(--dwell) linear calc(var(--dwell) * var(--lead) * -1) infinite var(--play); }
+.carousel-auto-rotation__tri, .carousel-auto-rotation__toggle :checked + svg .carousel-auto-rotation__bars { display: none; }
+.carousel-auto-rotation__toggle :checked + svg .carousel-auto-rotation__tri { display: inline; fill: var(--ink); stroke: none; }
+.carousel-auto-rotation__status { margin: 0; text-align: right; }
+.carousel-auto-rotation__status::before { content: var(--say); }
+.carousel-auto-rotation__dot:focus-visible, .carousel-auto-rotation__toggle:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; opacity: 1; }
+
+/* hold while someone is looking, then the explicit pause */
+.carousel-auto-rotation:has(.carousel-auto-rotation__dot:focus-visible) { --play: paused; --say: "Paused while you look"; }
+@media (hover: hover) {
+  .carousel-auto-rotation:has(:is(.carousel-auto-rotation__stage, .carousel-auto-rotation__dots, .carousel-auto-rotation__step):hover) { --play: paused; --say: "Paused while you look"; }
+}
+.carousel-auto-rotation.carousel-auto-rotation:has(.carousel-auto-rotation__toggle :checked) { --play: paused; --say: "Paused"; }
+@media (max-width: 700px) {
+  .carousel-auto-rotation { --width: 80%; }
+  .carousel-auto-rotation__step--prev { grid-column: 2; }
+  .carousel-auto-rotation__dots { grid-area: 2 / 1 / auto / -1; margin: 0 auto; }
+  .carousel-auto-rotation__status { grid-area: 3 / 1 / auto / -1; text-align: center; margin-top: -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-auto-rotation__clock, .carousel-auto-rotation__toggle circle + circle { animation: none; stroke-dashoffset: .5; }
+  .carousel-auto-rotation *, .carousel-auto-rotation__slide::after { transition: none !important; }
+  .carousel-auto-rotation__toggle { opacity: .5; pointer-events: none; }
+  .carousel-auto-rotation__status { --say: "Moves only when you do"; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100svh; background: #e6e2f1; color: #1b1238; font: 16px/1.45 Optima, Candara, "Noto Sans", "Segoe UI", sans-serif; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 24px 40px 22px; }
+header * { margin: 0; }
+h1 { font-size: 23px; font-weight: 600; line-height: 1.3; }
+.carousel-auto-rotation { --height: max(340px, calc(100svh - 216px)); padding-bottom: 24px; }
+.carousel-auto-rotation:has(#car-2:checked) { --lead: .45; }
+@media (max-width: 700px) {
+  header { display: block; text-align: center; padding: 18px 20px 16px; }
+  .carousel-auto-rotation { --height: max(340px, calc(100svh - 288px)); }
+}
+</style>
+</head>
+<body>
+<header><h1>Tarn Head Observatory</h1><p>Open nights, Thursday to Sunday</p></header>
+<main>
+<!-- use:start -->
+<section class="carousel-auto-rotation" aria-roledescription="carousel" aria-label="Coming up at the dome">
+  <div class="carousel-auto-rotation__clock">
+    <div class="carousel-auto-rotation__stage">
+      <article class="carousel-auto-rotation__slide" style="background:linear-gradient(#35195f,#c9487c 55%,#ffab73 82%)">
+        <svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="car-s" width="260" height="190" patternUnits="userSpaceOnUse"><path d="M20 34h0M94 118h0M151 22h0M228 87h0M183 160h0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M58 76h0M122 64h0M203 40h0M36 158h0M246 140h0M132 176h0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></pattern>
+            <path id="car-l" d="M0 470C160 415 300 500 480 455S800 405 1000 460V600H0Z"/>
+            <radialGradient id="car-h" cx=".32" cy=".3" r=".85"><stop offset=".4" stop-color="#1a0b3d" stop-opacity="0"/><stop offset="1" stop-color="#1a0b3d" stop-opacity=".9"/></radialGradient>
+            <linearGradient id="car-b" x2="0" y2="1"><stop offset=".1" stop-color="#ffe0ac"/><stop offset=".26" stop-color="#f7a56a"/><stop offset=".36" stop-color="#ffd49c"/><stop offset=".5" stop-color="#ee865c"/><stop offset=".62" stop-color="#fbbd84"/><stop offset=".85" stop-color="#c25c7c"/></linearGradient>
+            <linearGradient id="car-t" x1="1" x2="0"><stop stop-color="#f2fff6"/><stop offset="1" stop-color="#9ff0dc" stop-opacity="0"/></linearGradient>
+            <clipPath id="car-f"><path d="M500 210h600v200H500z"/></clipPath>
+          </defs>
+          <path fill="url(#car-s)" opacity=".6" d="M0 0h1000v190H0z"/>
+          <circle cx="810" cy="300" r="180" fill="#ffc48a"/>
+          <use href="#car-l" fill="#8d2f6e" transform="matrix(-1 0 0 1 1000 -34)"/>
+          <path d="M700 360a110 110 0 0 1 220 0v14h-10v90H710v-90h-10z" fill="#2a1450"/>
+          <path d="M800 251q22-3 42 4 22 46 24 105h-46q-2-62-20-109z" fill="#ffe2a4"/>
+          <use href="#car-l" fill="#1f1040"/>
+        </svg>
+        <div class="carousel-auto-rotation__copy"><p>1 of 4 · Thursday, 18:30</p><h2>Doors open as the sun goes down</h2><p>Come early and watch the roof roll back while the sky is still warm.</p></div>
+      </article>
+      <article class="carousel-auto-rotation__slide" style="background:linear-gradient(#120c36,#4b2496 52%,#c676de 84%)">
+        <svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <path fill="url(#car-s)" d="M0 0h1000v380H0z"/>
+          <g transform="rotate(-17 800 210)">
+            <g id="car-r" fill="none" stroke="#ffe3c2"><ellipse cx="800" cy="210" rx="166" ry="38" stroke-width="20"/><ellipse cx="800" cy="210" rx="192" ry="48" stroke-width="6" opacity=".75"/></g>
+            <circle cx="800" cy="210" r="114" fill="url(#car-b)"/><circle cx="800" cy="210" r="114" fill="url(#car-h)"/>
+            <use href="#car-r" clip-path="url(#car-f)"/>
+          </g>
+          <use href="#car-l" fill="#7a3db4" transform="matrix(-1 0 0 1 1000 -40)"/>
+          <use href="#car-l" fill="#22124f"/>
+        </svg>
+        <div class="carousel-auto-rotation__copy"><p>2 of 4 · Tonight, 21:40</p><h2>A ringed planet, low over the moor</h2><p>At its brightest until spring. The big refractor is yours for ten minutes.</p></div>
+      </article>
+      <article class="carousel-auto-rotation__slide" style="background:linear-gradient(#052536,#0d6470 55%,#74c9b6 84%)">
+        <svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <path fill="url(#car-s)" d="M0 0h1000v380H0z"/>
+          <path d="M868 236 60 20Q470 230 846 282z" fill="url(#car-t)" opacity=".8"/><path d="M860 240 180 210Q560 300 846 280z" fill="url(#car-t)" opacity=".4"/>
+          <circle cx="852" cy="258" r="52" fill="#d9fff0" opacity=".25"/><circle cx="852" cy="258" r="26" fill="#fff"/>
+          <use href="#car-l" fill="#0c5560" transform="matrix(-1 0 0 1 1000 -40)"/>
+          <use href="#car-l" fill="#05222e"/>
+        </svg>
+        <div class="carousel-auto-rotation__copy"><p>3 of 4 · From 3 March, 05:15</p><h2>One comet, eleven clear mornings</h2><p>Bring a flask. We unlock the east terrace an hour before sunrise.</p></div>
+      </article>
+      <article class="carousel-auto-rotation__slide" style="background:linear-gradient(#0c1740,#2c50ae 55%,#9ab6f2 84%)">
+        <svg viewBox="0 0 1000 560" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <path fill="url(#car-s)" d="M0 0h1000v380H0z"/>
+          <circle cx="810" cy="220" r="150" fill="#fbf0d8"/>
+          <g fill="#dccbab"><circle cx="752" cy="170" r="34"/><circle cx="826" cy="136" r="17"/><circle cx="800" cy="246" r="44"/><circle cx="716" cy="252" r="16"/><circle cx="886" cy="206" r="24"/><circle cx="858" cy="312" r="20"/></g>
+          <circle cx="810" cy="220" r="151" fill="url(#car-h)"/>
+          <use href="#car-l" fill="#2b4796" transform="matrix(-1 0 0 1 1000 -40)"/>
+          <use href="#car-l" fill="#0d1840"/>
+        </svg>
+        <div class="carousel-auto-rotation__copy"><p>4 of 4 · Saturday, 20:00</p><h2>Walk the rim of a waxing moon</h2><p>Follow the shadow line from crater to crater with a guide at your side.</p></div>
+      </article>
+    </div>
+    <div class="carousel-auto-rotation__bar">
+      <div class="carousel-auto-rotation__dots" role="radiogroup" aria-label="Choose a slide">
+        <input class="carousel-auto-rotation__dot" type="radio" name="car" id="car-1" aria-label="Slide 1">
+        <input class="carousel-auto-rotation__dot" type="radio" name="car" id="car-2" aria-label="Slide 2" checked>
+        <input class="carousel-auto-rotation__dot" type="radio" name="car" id="car-3" aria-label="Slide 3">
+        <input class="carousel-auto-rotation__dot" type="radio" name="car" id="car-4" aria-label="Slide 4">
+      </div>
+      <div class="carousel-auto-rotation__step carousel-auto-rotation__step--prev" title="Previous"><label for="car-1"></label><label for="car-2"></label><label for="car-3"></label><label for="car-4"></label></div>
+      <div class="carousel-auto-rotation__toggle">
+        <input type="checkbox" aria-label="Pause the slides">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="16" pathLength="1"/><path class="carousel-auto-rotation__bars" d="M14.5 12v12M21.5 12v12"/><path class="carousel-auto-rotation__tri" d="M14 11l12 7-12 7z"/></svg>
+      </div>
+      <div class="carousel-auto-rotation__step" title="Next"><label for="car-1"></label><label for="car-2"></label><label for="car-3"></label><label for="car-4"></label></div>
+      <p class="carousel-auto-rotation__status"></p>
+    </div>
+  </div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

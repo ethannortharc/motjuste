@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerrow Ferries: three programs, three endings</title>
+<style id="scene">
+:root{--page:#e8efeb;--ink:#14262e;--sea:#0a5864;--foam:#9be0da;--prog:#ffc52e}
+*{box-sizing:border-box;margin:0}
+body{min-height:max(100vh,680px);display:flex;flex-direction:column;background:var(--page);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%}
+h1{font-size:22px;line-height:1.25;font-weight:500;padding:18px 24px 16px}
+h1 b{font-weight:700}
+main{flex:1;display:grid;grid-template-columns:300fr 330fr 640fr;gap:10px}
+section{min-width:0;display:flex;flex-direction:column}
+h2{display:flex;align-items:baseline;gap:12px;padding:20px 24px 22px;font-size:21px;line-height:1;font-weight:600}
+h2 b{font-size:136px;line-height:.76;font-weight:800;letter-spacing:-.03em}
+.art{display:block;width:100%;flex:1 1 0;min-height:0}
+.art text{font-size:17px;font-weight:500}
+.art .n{font-size:22px;font-weight:700}
+.art .m{font-weight:700}
+.foot{margin-top:-1px;min-height:202px;padding:4px 24px 22px;display:flex;flex-direction:column;color:#fff}
+.foot strong{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.foot p{font-size:16px;line-height:1.35;margin-top:4px}
+.foot svg{display:block;width:100%;height:36px;margin-top:auto}
+.foot small{font-size:14px;line-height:1.3;margin-top:7px}
+.s .foot{background:var(--ink)}
+.p .foot{background:var(--sea)}
+.e{background:var(--sea);color:#fff}
+.e h2,.e .foot{padding-left:32px;padding-right:32px}
+.e h2 b,.e strong{color:var(--prog)}
+.e .foot strong{font-size:50px;line-height:1.05}
+.e .foot p{font-size:18px}
+.yel{fill:var(--prog)}.ink{fill:var(--ink)}.sea{fill:var(--sea)}.wht{fill:#fff}
+.ring{fill:var(--prog);stroke:var(--sea);stroke-width:4}
+.next{opacity:.45;animation:grow 20s linear infinite}
+.boat{transform:rotate(22deg);transform-origin:0 0;animation:sail 20s linear infinite}
+.lid{animation:fit 9s ease-in-out infinite}
+.tide{animation:tide 7s ease-in-out infinite}
+@keyframes sail{from{transform:rotate(22deg)}to{transform:rotate(382deg)}}
+@keyframes grow{0%,81%,100%{opacity:1}15%,56%{opacity:0}}
+@keyframes fit{0%,66%,100%{transform:translateY(0)}80%,85%{transform:translateY(-14px)}}
+@keyframes tide{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (max-width:900px){
+main{grid-template-columns:1fr 1fr}
+.e{grid-column:1/-1}
+.art{flex:none;height:240px}
+.e .art{height:380px}
+}
+@media (max-width:520px){
+h1{font-size:19px;padding:16px 20px 14px}
+main{grid-template-columns:minmax(0,1fr)}
+h2,.e h2{padding:14px 20px 16px}
+h2 b{font-size:92px}
+.art{height:220px}
+.e .art{height:auto;aspect-ratio:480/324}
+.foot,.e .foot{min-height:0;padding:4px 20px 20px}
+.foot svg{margin-top:12px}
+.e .foot strong{font-size:42px}
+.e .foot p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.next,.boat,.lid,.tide{animation:none}}
+</style>
+</head>
+<body>
+<h1><b>Skerrow Ferries runs three programs.</b> When is each one done?</h1>
+<main>
+
+<section class="s">
+<h2><b>S</b>Specification</h2>
+<svg class="art" viewBox="0 0 300 240" preserveAspectRatio="xMinYMid meet" role="img" aria-label="The knots converter fits its specification tooth for tooth, with no gap">
+<path class="ink" d="M0 900V120H20V146H58V120H84V96H120V146H170V120H200V96H236V140H268V120H300V96H340V146H380V120H900V900Z"/>
+<g class="lid">
+<path class="yel" d="M0-900V120H20V146H58V120H84V96H120V146H170V120H200V96H236V140H268V120H300V96H340V146H380V120H900V-900Z"/>
+<text class="n ink" x="24" y="50">Knots converter</text>
+<text class="ink" x="24" y="75">10 in, 18.52 out</text>
+</g>
+<text class="m wht" x="24" y="180">The spec</text>
+<text class="wht" x="24" y="204">1 knot = 1.852 km/h</text>
+</svg>
+<div class="foot">
+<strong>Done.</strong>
+<p>It equals the spec. There is nothing more to ask of it.</p>
+<svg viewBox="0 0 240 36" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect y="24" width="9" height="12" fill="url(#t)"/></svg>
+<small>1 release in ten years</small>
+</div>
+</section>
+
+<section class="p">
+<h2><b>P</b>Problem</h2>
+<svg class="art" viewBox="0 0 300 240" preserveAspectRatio="xMinYMid meet" role="img" aria-label="The smooth curve of the tide forecast lies close to the ragged real tide, with a small gap">
+<path class="yel" d="M0-900V120q37.5 40 75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0V-900Z"/>
+<text class="n ink" x="24" y="50">Tide forecast</text>
+<text class="ink" x="24" y="75">a simple model of the sea</text>
+<g class="tide">
+<path class="sea" d="M0 900V128L19 141 28 150 37 145 56 151 66 134 75 129 94 113 103 122 112 120 122 124 131 109 150 128 160 142 169 139 187 153 200 148 206 141 216 131 225 126 240 112 250 106 262 110 275 112 287 113 300 128 319 141 328 150 337 145 356 151 366 134 375 129 394 113 403 122 412 120 422 124 431 109 450 128 460 142 469 139 487 153 500 148 506 141 516 131 525 126 540 112 550 106 562 110 575 112 587 113 600 128V900Z"/>
+<path d="M112 102V120M106 102h12" stroke="#14262e" stroke-width="2.5" fill="none"/>
+<path d="M112 121V162" stroke="#fff" stroke-width="2" fill="none"/>
+<text class="m wht" x="24" y="180">9 cm off today</text>
+<text class="wht" x="24" y="204">from the real tide</text>
+</g>
+</svg>
+<div class="foot">
+<strong>Good enough.</strong>
+<p>Judged by how well it fits the sea, not by a spec.</p>
+<svg viewBox="0 0 240 36" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M0 36V24L54 21V36Z" fill="url(#t)"/></svg>
+<small>6 releases in ten years</small>
+</div>
+</section>
+
+<section class="e">
+<h2><b>E</b>Embedded</h2>
+<svg class="art" viewBox="0 0 480 324" role="img" aria-label="The booking system sits inside the harbour. Release 61 brings twice the cars, the port adds a night boat, and that calls for release 62">
+<defs>
+<pattern id="t" width="9" height="36" patternUnits="userSpaceOnUse"><rect width="5" height="36" fill="#ffc52e"/></pattern>
+<path id="b" d="M0-98C40-104 78-84 92-46C104-12 98 30 76 62C52 92 14 100-24 94C-62 88-92 62-98 22C-104-20-84-60-54-82C-36-94-18-96 0-98Z"/>
+<path id="v" d="M-5-8L5 0L-5 8" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<g transform="translate(240 162)">
+<g fill="none" stroke-width="4">
+<path d="M-92-92A130 130 0 1 1-92 92" stroke="#9be0da"/>
+<path d="M-92 92A130 130 0 0 1-92-92" stroke="#ffc52e"/>
+</g>
+<use href="#v" y="-130" stroke="#9be0da"/>
+<use href="#v" stroke="#9be0da" transform="rotate(90) translate(0 -130)"/>
+<use href="#v" stroke="#9be0da" transform="rotate(180) translate(0 -130)"/>
+<use href="#v" stroke="#ffc52e" transform="rotate(270) translate(0 -130)"/>
+
+<use class="yel next" href="#b"/>
+<use href="#b" fill="none" stroke="#ffc52e" stroke-width="2.5" stroke-dasharray="7 6"/>
+<use class="ring" href="#b" transform="rotate(40) scale(.86)"/>
+<use class="ring" href="#b" transform="rotate(115) scale(.73)"/>
+<use class="ring" href="#b" transform="rotate(200) scale(.6)"/>
+<text class="n ink" y="8" text-anchor="middle">Booking</text>
+
+<g stroke="#0a5864" stroke-width="4">
+<circle class="yel" cx="-92" cy="-92" r="10"/>
+<circle cx="92" cy="-92" r="10" fill="#9be0da"/>
+<circle cx="92" cy="92" r="10" fill="#9be0da"/>
+<circle class="yel" cx="-92" cy="92" r="10"/>
+</g>
+
+<g class="boat"><g transform="translate(0 -130)">
+<path d="M-25-10H9Q22-8 29 0Q22 8 9 10H-25Z" fill="#fff" stroke="#14262e" stroke-width="2"/>
+<path class="ink" d="M7-6h5v12h-5z"/>
+<path d="M-20-5h9v4h-9zM-7-5h9v4h-9zM-20 2h9v4h-9zM-7 2h9v4h-9z" fill="#0a5864"/>
+</g></g>
+
+<g text-anchor="end">
+<text class="m yel" x="-100" y="-138">Release 61:</text>
+<text class="yel" x="-100" y="-116">book by phone</text>
+<text class="m yel" x="-100" y="127">Release 62:</text>
+<text class="yel" x="-100" y="149">night fares</text>
+</g>
+<text class="m wht" x="100" y="-138">Twice the cars</text>
+<text class="wht" x="100" y="-116">turn up</text>
+<text class="m wht" x="100" y="127">The port adds</text>
+<text class="wht" x="100" y="149">a night boat</text>
+</g>
+</svg>
+<div class="foot">
+<strong>Never done.</strong>
+<p>Using it changes the harbour, and the harbour changes it.</p>
+<svg viewBox="0 0 556 36" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M0 36V24L549 2V36Z" fill="url(#t)"/><path d="M550 35V2h4V35Z" fill="none" stroke="#ffc52e"/></svg>
+<small>61 releases in ten years, each one bigger, and number 62 on its way</small>
+</div>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio Brakk 104.7</title>
+<style id="core">
+.brutalism {
+  --brutalism-line: 6px;           /* thickness of every outer border */
+  --brutalism-ink: #000;           /* text and borders */
+  --brutalism-paper: #fff;         /* bare page */
+  --brutalism-a: #ff0;             /* headline block */
+  --brutalism-b: #f00;             /* block jammed into the headline */
+  --brutalism-c: #00f;             /* block under the table */
+  --brutalism-link: #00e;          /* browser-default link blue */
+  --brutalism-title: 31cqi;        /* headline size, narrow */
+  --brutalism-title-wide: 20cqi;   /* headline size, wide */
+  container-type: inline-size;
+  background: var(--brutalism-paper);
+  color: var(--brutalism-ink);
+  font: 700 16px/1.1 Arial, Helvetica, sans-serif;
+}
+.brutalism, .brutalism * { box-sizing: border-box; border-radius: 0; transition: none; }
+.brutalism a { color: var(--brutalism-link); text-decoration: underline; }
+.brutalism a:hover { background: var(--brutalism-ink); color: var(--brutalism-a); }
+.brutalism :focus-visible { outline: 4px solid var(--brutalism-b); outline-offset: 2px; }
+
+.brutalism__page { --s: var(--brutalism-title); }
+.brutalism__hero, .brutalism__tag, .brutalism__block { border: var(--brutalism-line) solid var(--brutalism-ink); }
+.brutalism__hero {
+  position: relative; width: fit-content;
+  padding: calc(var(--s) * .07) calc(var(--s) * .1) calc(var(--s) * .07) calc(var(--s) * .07);
+  background: var(--brutalism-a);
+}
+.brutalism__title { margin: 0; font-size: var(--s); line-height: .78; letter-spacing: -.05em; white-space: nowrap; }
+/* sits in the hole the short second line leaves, and breaks out of the block */
+.brutalism__tag {
+  position: absolute; left: calc(var(--s) * 1.94); top: calc(var(--s) * .835);
+  width: calc(var(--s) * 1.2); height: calc(var(--s) * .79); margin: 0;
+  padding: calc(var(--s) * .05) calc(var(--s) * .16) 0 calc(var(--s) * .05);
+  background: var(--brutalism-b); font-size: max(14px, calc(var(--s) * .078));
+}
+.brutalism__tag b { display: block; font-size: calc(var(--s) * .26); line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
+
+.brutalism__table {
+  position: relative; z-index: 1; width: calc(100% - 24px); margin: -10px 0 0 24px;
+  border: var(--brutalism-line) solid; border-collapse: collapse;
+  background: var(--brutalism-paper); font-size: clamp(17px, 1.75cqi, 26px); text-align: left;
+}
+.brutalism__table :is(th, td) { padding: .45em; border: 4px solid var(--brutalism-ink); }
+.brutalism__table th { padding-block: 6px; font-size: 14px; }
+.brutalism__table tbody tr:hover, .brutalism__table [aria-current] { background: var(--brutalism-ink); color: var(--brutalism-paper); }
+.brutalism__table :is(tr:hover, [aria-current]) a { color: var(--brutalism-a); }
+
+.brutalism__block {
+  position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  margin: calc(var(--brutalism-line) * -1) 24px 0 0; padding: 14px;
+  background: var(--brutalism-c); color: var(--brutalism-paper); font-size: clamp(24px, 3cqi, 44px);
+}
+.brutalism__block p { margin: 0; }
+.brutalism__buttons { display: flex; flex-wrap: wrap; font-size: 16px; }
+.brutalism__button {
+  display: flex; align-items: center; gap: 6px; margin: 0 -4px -4px 0; padding: 12px 8px;
+  border: 4px solid var(--brutalism-ink); background: #ccc; color: var(--brutalism-ink); cursor: pointer;
+}
+.brutalism__button input { appearance: none; width: 13px; height: 13px; margin: 0; border: 3px solid; color: inherit; }
+.brutalism__button input:checked { background: currentColor; }
+.brutalism__button:hover, .brutalism__button:has(:checked) { background: var(--brutalism-ink); color: var(--brutalism-paper); }
+
+@container (min-width: 960px) {
+  .brutalism__page { --s: var(--brutalism-title-wide); display: grid; grid-template: auto 1fr / auto minmax(0, 1fr); }
+  .brutalism__hero { grid-row: 1 / 3; align-self: start; }
+  .brutalism__table { width: calc(100% - 1.1cqi); margin: 2.2cqi 0 0 -1.2cqi; }
+  .brutalism__block { margin-inline: 5cqi 0; padding: 20px; }
+}
+</style>
+<style id="scene">
+html { color-scheme: light; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: #000; font: 20px/1.2 "Times New Roman", Times, serif; }
+.bar { display: flex; flex-wrap: wrap; border-bottom: 6px solid; }
+.bar > * { display: flex; align-items: center; min-height: 54px; padding: 0 18px; box-sizing: border-box; }
+.bar strong { background: #000; color: #fff; font: 700 26px/1 Arial, Helvetica, sans-serif; letter-spacing: -.03em; }
+.bar a { border-right: 6px solid #000; color: #00e; }
+.bar a:hover, .bar a:focus-visible { background: #000; color: #ff0; outline: 0; }
+.bar span { margin-left: auto; }
+
+.brutalism { position: relative; z-index: 1; --brutalism-title-wide: min(20cqi, calc((100vh - 164px) / 2.48)); }
+/* the volume buttons repaint the wall, at once */
+.brutalism:has([value="2"]:checked) { --brutalism-a: #0f0; }
+.brutalism:has([value="3"]:checked) { --brutalism-a: #f0f; }
+
+.static {
+  flex: 1; display: flex; align-items: center; min-height: 86px;
+  background:
+    repeating-linear-gradient(90deg, #000 0 6px, #0000 6px 17px),
+    repeating-linear-gradient(90deg, #000 0 3px, #0000 3px 29px),
+    repeating-linear-gradient(90deg, #000 0 22px, #0000 22px 131px), #fff;
+}
+.static p { margin: 0 0 0 132px; padding: 8px 14px; border: 6px solid; background: #fff; }
+
+@media (min-width: 960px) { .brutalism__block { margin-bottom: -28px; } }
+@media (max-width: 959px) {
+  .bar strong { flex: 1 0 100%; }
+  .bar a { flex: 1; justify-content: center; min-height: 44px; padding: 0 8px; }
+  .bar a:last-of-type { border-right: 0; }
+  .bar span { display: none; }
+  .static { padding: 24px 0; }
+  .static p { margin: 0 12px 0 48px; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <strong>RADIO BRAKK 104.7</strong>
+  <a href="#hours">Tonight</a>
+  <a href="#volume">Volume</a>
+  <a href="#post">Send tapes</a>
+  <span>Page last edited by hand at 01:36</span>
+</header>
+
+<!-- use:start -->
+<section class="brutalism">
+  <div class="brutalism__page">
+    <div class="brutalism__hero">
+      <h1 class="brutalism__title">NOISE<br>ALL<br>NIGHT</h1>
+      <p class="brutalism__tag"><b>ON AIR</b> Fridge Choir until 02:15</p>
+    </div>
+    <table class="brutalism__table" id="hours">
+      <thead><tr><th>TIME</th><th>WHAT</th><th>HOW</th></tr></thead>
+      <tbody>
+        <tr><td>22:00</td><td><a href="#hours">Feedback Kitchen</a></td><td>LOUD</td></tr>
+        <tr><td>23:30</td><td><a href="#hours">Drill Hour</a></td><td>WORSE</td></tr>
+        <tr aria-current="true"><td>01:00</td><td><a href="#hours">Fridge Choir</a></td><td>HUM</td></tr>
+        <tr><td>02:15</td><td><a href="#hours">Tape Eats Tape</a></td><td>LOUD</td></tr>
+        <tr><td>04:00</td><td><a href="#hours">One Long Note</a></td><td>SORE</td></tr>
+        <tr><td>05:30</td><td><a href="#hours">Birds, Distorted</a></td><td>STOP</td></tr>
+      </tbody>
+    </table>
+    <div class="brutalism__block" id="volume">
+      <p>Phone 555-0147. Hold it against something broken.</p>
+      <div class="brutalism__buttons" role="radiogroup" aria-label="Volume">
+        <label class="brutalism__button"><input type="radio" name="volume" value="1" checked>LOUD</label>
+        <label class="brutalism__button"><input type="radio" name="volume" value="2">LOUDER</label>
+        <label class="brutalism__button"><input type="radio" name="volume" value="3">TOO LOUD</label>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- use:end -->
+
+<footer class="static" id="post">
+  <p>Tapes to: Pump House 4, Low Quay. We play all of them. We return none.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slipcast Yard, studio timetable</title>
+<style id="core">
+.calendar-view {
+  --from: 8;            /* first hour shown */
+  --to: 20;             /* last hour; keep one rail <li> per hour */
+  --time: 13.4;         /* current time in hours, 13.4 = 13:24 */
+  --hour: 2.75rem;      /* smallest height of one hour */
+  --rail: 3.25rem;      /* width of the hour scale */
+  --head: 3.75rem;      /* height of the weekday row */
+  --wheel: #b05535;     /* one colour per calendar */
+  --glaze: #a3c6b3;
+  --firing: #485766;
+  --now: #d61f2c;       /* today and the current-time line */
+  --today: #fff;        /* today's column */
+  --paper: #f7f2ea;
+  --ink: #2e2925;
+  --soft: #6b6056;
+  --line: #ddd2c3;
+  --font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  font: .8125rem/1.25 var(--font); font-variant-numeric: tabular-nums;
+}
+:where(.calendar-view *) { box-sizing: border-box; margin: 0; padding: 0; font: inherit; list-style: none; }
+.calendar-view b { font-weight: 600; }
+
+/* toolbar: title, view switch, colour key that filters */
+.calendar-view__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; padding: .5rem .75rem; }
+.calendar-view__title { margin-inline-end: auto; font-size: 1.5rem; font-weight: 600; }
+.calendar-view__switch, .calendar-view__key { display: flex; gap: 1rem; }
+.calendar-view__switch { gap: 0; border: 1px solid var(--ink); border-radius: 4px; }
+.calendar-view label { position: relative; display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.calendar-view label:has(:focus-visible) { outline: 2px solid var(--now); outline-offset: 2px; }
+.calendar-view input { appearance: none; outline: 0; cursor: pointer; }
+.calendar-view__switch label { padding: .35rem .75rem; }
+.calendar-view__switch label:has(:checked) { background: var(--ink); color: var(--paper); }
+.calendar-view__switch input { position: absolute; inset: 0; }
+.calendar-view__key input { width: .9rem; height: .9rem; border: 2px solid var(--fill); border-radius: 3px; }
+.calendar-view__key input:checked { background: var(--fill); }
+
+/* week and day */
+.calendar-view__week, .calendar-view__month { flex: 1; min-height: calc(var(--head) + (var(--to) - var(--from)) * var(--hour)); }
+.calendar-view__week { position: relative; isolation: isolate; display: grid; grid: auto / auto-flow minmax(0, 1fr); padding: var(--head) 0 0 var(--rail); }
+.calendar-view__rail { position: absolute; z-index: 1; inset: var(--head) 0 0; display: flex; flex-direction: column; }
+.calendar-view__rail li { flex: 1; padding-inline-end: calc(100% - var(--rail) * .86); font-size: .75rem; line-height: 0; text-align: right; white-space: nowrap; color: var(--soft); }
+.calendar-view__rail li::before { content: ""; display: block; position: absolute; left: var(--rail); right: 0; border-top: 1px solid var(--line); }
+.calendar-view__day { position: relative; border-inline-start: 1px solid var(--line); }
+.calendar-view__day h3 { position: absolute; bottom: 100%; padding: 0 clamp(3px, 5%, .6rem) .3rem; color: var(--soft); }
+.calendar-view__day h3 b { display: block; font-size: 1.375rem; line-height: 1.75rem; color: var(--ink); }
+.calendar-view [aria-current] { background: var(--today); }
+.calendar-view [aria-current] > h3 > b, .calendar-view li[aria-current] > b { display: block; width: 1.75rem; border-radius: 50%; background: var(--now); color: #fff; font-size: 1rem; line-height: 1.75rem; text-align: center; }
+
+/* anything placed by time: --start and --hours are decimal hours */
+.calendar-view__event, .calendar-view__now, .calendar-view__rail .calendar-view__clock { position: absolute; top: calc((var(--start) - var(--from)) / (var(--to) - var(--from)) * 100%); }
+.calendar-view__event {
+  z-index: 2; container-type: inline-size;
+  height: calc(var(--hours) / (var(--to) - var(--from)) * 100% - 2px);
+  left: calc(var(--lane, 0) / var(--lanes, 1) * 100% + 1px);  /* overlaps: --lane 0, 1… of --lanes */
+  width: calc(100% / var(--lanes, 1) - 3px);
+  padding: .35rem clamp(3px, 5%, .6rem); border-radius: 4px;
+  background: var(--fill); color: var(--on, #fff);
+}
+.calendar-view__event > * { display: block; }
+.calendar-view__event :not(b) { font-size: .75rem; }
+.calendar-view__now, .calendar-view__clock { --start: var(--time); }
+.calendar-view__now { z-index: 3; inset-inline: 0; margin-top: -1px; border-top: 2px solid var(--now); }
+.calendar-view__now::before { content: ""; position: absolute; left: -5px; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--now); }
+.calendar-view__rail .calendar-view__clock { inset-inline: 0; color: var(--now); font-weight: 600; --line: rgb(214 31 44 / .35); }
+
+/* month */
+.calendar-view__month { display: none; grid: auto-flow minmax(0, 1fr) / repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); padding-top: 1.75rem; }
+.calendar-view__month > li { position: relative; padding: .3rem; border: solid var(--line); border-width: 1px 0 0 1px; }
+.calendar-view__month > li::before { content: attr(data-day); position: absolute; bottom: calc(100% + .4rem); color: var(--soft); }
+.calendar-view__out { color: var(--soft); background: rgb(0 0 0 / .03); }
+.calendar-view__month .calendar-view__event { position: static; display: flex; justify-content: space-between; width: auto; height: auto; margin-top: 3px; padding-block: .15rem; }
+
+/* colours, filters, view switch */
+.calendar-view [data-cal=wheel] { --fill: var(--wheel); }
+.calendar-view [data-cal=glaze] { --fill: var(--glaze); --on: var(--ink); }
+.calendar-view [data-cal=firing] { --fill: var(--firing); }
+.calendar-view:has([value=wheel]:not(:checked)) p[data-cal=wheel],
+.calendar-view:has([value=glaze]:not(:checked)) p[data-cal=glaze],
+.calendar-view:has([value=firing]:not(:checked)) p[data-cal=firing],
+.calendar-view:has([value=day]:checked) .calendar-view__day:not([aria-current]),
+.calendar-view:has([value=month]:checked) .calendar-view__week { display: none; }
+.calendar-view:has([value=month]:checked) .calendar-view__month { display: grid; }
+
+/* narrow blocks drop the note, then the time, then turn the title */
+@container (max-width: 105px) { .calendar-view__event span { display: none; } }
+@container (max-width: 56px) { .calendar-view__event time { display: none; } .calendar-view__event b { font-size: .75rem; } }
+@container (max-width: 30px) { .calendar-view__event b { writing-mode: vertical-rl; } }
+@media (max-width: 40rem) { .calendar-view { --rail: 2.6rem; } }
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 1.5rem 1rem .75rem; background: #f7f2ea; color: #2e2925; font: .875rem/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.yard { display: flex; align-items: center; gap: .6rem; padding: .9rem .75rem .35rem; }
+.yard h1 { margin: 0 auto 0 0; font: 600 1.25rem/1.2 Optima, Candara, "Avenir Next", sans-serif; }
+.yard p { margin: 0; color: #6b6056; text-align: right; }
+.calendar-view { flex: 1; }
+.calendar-view__title { font: 400 2rem/1.1 Optima, Candara, "Avenir Next", sans-serif; }
+@media (max-width: 40rem) {
+  body { padding: 0 0 .75rem; }
+  .yard { padding-top: .6rem; }
+  .yard p { font-size: .75rem; }
+  .calendar-view__title { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<header class="yard">
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#b05535" d="M12 3h8v3c0 3 7 6 7 13 0 6-4 10-7 10h-8c-3 0-7-4-7-10 0-7 7-10 7-13z"/><path fill="#a3c6b3" d="M12 3h8v3c0 3 7 6 7 13-4 3-7-2-11 1s-7 1-11-1c0-7 7-10 7-13z"/></svg>
+  <h1>Slipcast Yard</h1>
+  <p>Twelve wheels, two kilns, open till eight</p>
+</header>
+<!-- use:start -->
+<section class="calendar-view" aria-label="Timetable">
+  <div class="calendar-view__bar">
+    <h2 class="calendar-view__title">May 2026</h2>
+    <div class="calendar-view__switch" role="radiogroup" aria-label="Range">
+      <label><input type="radio" name="calendar-view" value="day">Day</label>
+      <label><input type="radio" name="calendar-view" value="week" checked>Week</label>
+      <label><input type="radio" name="calendar-view" value="month">Month</label>
+    </div>
+    <div class="calendar-view__key" role="group" aria-label="Show">
+      <label data-cal="wheel"><input type="checkbox" value="wheel" checked>Wheel classes</label>
+      <label data-cal="glaze"><input type="checkbox" value="glaze" checked>Glazing</label>
+      <label data-cal="firing"><input type="checkbox" value="firing" checked>Firings</label>
+    </div>
+  </div>
+  <div class="calendar-view__week">
+    <ol class="calendar-view__rail">
+      <li>08:00</li><li>09:00</li><li>10:00</li><li>11:00</li><li>12:00</li><li>13:00</li><li>14:00</li><li>15:00</li><li>16:00</li><li>17:00</li><li>18:00</li><li>19:00</li>
+      <li class="calendar-view__clock">13:24</li>
+    </ol>
+    <section class="calendar-view__day"><h3>Mon <b>11</b></h3>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:9;--hours:2.5"><b>Wheel one</b><time>09:00–11:30</time><span>Centring and first pulls</span></p>
+      <p class="calendar-view__event" data-cal="firing" style="--start:13;--hours:5"><b>Kiln one</b><time>13:00–18:00</time><span>Bisque, cone 06</span></p>
+    </section>
+    <section class="calendar-view__day"><h3>Tue <b>12</b></h3>
+      <p class="calendar-view__event" data-cal="glaze" style="--start:10;--hours:2"><b>Glaze lab</b><time>10:00–12:00</time><span>Test tiles, ash glazes</span></p>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:17;--hours:2.5"><b>Wheel two</b><time>17:00–19:30</time><span>Lidded jars</span></p>
+    </section>
+    <section class="calendar-view__day"><h3>Wed <b>13</b></h3>
+      <p class="calendar-view__event" data-cal="firing" style="--start:8.5;--hours:4.5"><b>Kiln two</b><time>08:30–13:00</time><span>Stoneware, cone 6</span></p>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:15;--hours:3"><b>Open wheel</b><time>15:00–18:00</time><span>Members, bring a towel</span></p>
+    </section>
+    <section class="calendar-view__day" aria-current="date"><h3>Thu <b>14</b></h3>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:9;--hours:2.5"><b>Wheel one</b><time>09:00–11:30</time><span>Bowls and trimming</span></p>
+      <i class="calendar-view__now"></i>
+      <p class="calendar-view__event" data-cal="glaze" style="--start:14;--hours:2.5;--lanes:2"><b>Glaze lab</b><time>14:00–16:30</time><span>Dipping and wax resist</span></p>
+      <p class="calendar-view__event" data-cal="firing" style="--start:14.5;--hours:4.5;--lane:1;--lanes:2"><b>Kiln one</b><time>14:30–19:00</time><span>Celadon, reduction</span></p>
+    </section>
+    <section class="calendar-view__day"><h3>Fri <b>15</b></h3>
+      <p class="calendar-view__event" data-cal="firing" style="--start:10;--hours:4"><b>Raku yard</b><time>10:00–14:00</time><span>Outdoors, closed shoes</span></p>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:16;--hours:2.5"><b>Wheel one</b><time>16:00–18:30</time><span>Pulling handles</span></p>
+    </section>
+    <section class="calendar-view__day"><h3>Sat <b>16</b></h3>
+      <p class="calendar-view__event" data-cal="wheel" style="--start:9.5;--hours:4.5;--lanes:2"><b>Open wheel</b><time>09:30–14:00</time><span>All levels</span></p>
+      <p class="calendar-view__event" data-cal="glaze" style="--start:11;--hours:2.5;--lane:1;--lanes:2"><b>Glaze bar</b><time>11:00–13:30</time><span>Drop in</span></p>
+    </section>
+    <section class="calendar-view__day"><h3>Sun <b>17</b></h3>
+      <p class="calendar-view__event" data-cal="glaze" style="--start:11;--hours:3"><b>Slip table</b><time>11:00–14:00</time><span>Trailing and marbling</span></p>
+    </section>
+  </div>
+  <ol class="calendar-view__month">
+    <li class="calendar-view__out" data-day="Mon">27</li>
+    <li class="calendar-view__out" data-day="Tue">28</li>
+    <li class="calendar-view__out" data-day="Wed">29</li>
+    <li class="calendar-view__out" data-day="Thu">30</li>
+    <li data-day="Fri">1<p class="calendar-view__event" data-cal="firing"><b>Raku</b><time>10:00</time></p></li>
+    <li data-day="Sat">2<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:30</time></p></li>
+    <li data-day="Sun">3</li>
+    <li>4</li>
+    <li>5<p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>10:00</time></p></li>
+    <li>6<p class="calendar-view__event" data-cal="firing"><b>Kiln</b><time>08:30</time></p></li>
+    <li>7<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:00</time></p></li>
+    <li>8</li>
+    <li>9<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:30</time></p></li>
+    <li>10</li>
+    <li>11<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:00</time></p><p class="calendar-view__event" data-cal="firing"><b>Kiln</b><time>13:00</time></p></li>
+    <li>12<p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>10:00</time></p><p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>17:00</time></p></li>
+    <li>13<p class="calendar-view__event" data-cal="firing"><b>Kiln</b><time>08:30</time></p><p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>15:00</time></p></li>
+    <li aria-current="date"><b>14</b><p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:00</time></p><p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>14:00</time></p><p class="calendar-view__event" data-cal="firing"><b>Kiln</b><time>14:30</time></p></li>
+    <li>15<p class="calendar-view__event" data-cal="firing"><b>Raku</b><time>10:00</time></p><p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>16:00</time></p></li>
+    <li>16<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:30</time></p><p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>11:00</time></p></li>
+    <li>17<p class="calendar-view__event" data-cal="glaze"><b>Slip</b><time>11:00</time></p></li>
+    <li>18</li>
+    <li>19<p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>10:00</time></p></li>
+    <li>20<p class="calendar-view__event" data-cal="firing"><b>Kiln</b><time>08:30</time></p></li>
+    <li>21<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>09:00</time></p></li>
+    <li>22</li><li>23</li><li>24</li><li>25</li>
+    <li>26<p class="calendar-view__event" data-cal="wheel"><b>Wheel</b><time>17:00</time></p></li>
+    <li>27</li>
+    <li>28<p class="calendar-view__event" data-cal="glaze"><b>Glaze</b><time>14:00</time></p></li>
+    <li>29</li><li>30</li><li>31</li>
+  </ol>
+</section>
+<!-- use:end -->
+</body>
+</html>

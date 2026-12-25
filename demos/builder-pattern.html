@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lights, one set of orders</title>
+<style id="scene">
+:root{--ink:#10263d;--sky:#d6e8ec;--sea:#7fb6c9;--lamp:#ffd23f;--night:#1a4068;--deep:#0f2b47}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--ink);font-family:Optima,Candara,"Gill Sans","Gill Sans MT","Noto Sans",sans-serif}
+main{display:grid;grid-template-columns:repeat(4,1fr) 1.45fr;height:100vh;height:100dvh;min-height:460px;overflow:hidden}
+section{display:grid;grid-template-rows:minmax(0,1fr) 84px minmax(0,1fr);min-width:0;min-height:0;--d:0s}
+section:nth-child(2){--d:2s}
+section:nth-child(3){--d:4s}
+section:nth-child(4){--d:6s}
+section:nth-child(5){--d:8s}
+
+.c{position:relative;overflow:hidden;min-width:0;min-height:0;background:linear-gradient(to top,var(--sea) 15.33%,transparent 0) var(--sky);animation:glow 10s var(--d) infinite}
+section+section .c{border-left:1px dashed #10263d38}
+.c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.old{opacity:.36}
+.new{animation:place 10s var(--d) infinite}
+
+code{position:relative;display:grid;place-items:center;background:var(--ink);color:#fff;font:600 clamp(13px,1.7vw,30px)/1 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap;animation:call 10s var(--d) infinite}
+code::after{content:"";position:absolute;right:5px;top:50%;width:10px;height:10px;margin-top:-5px;border:solid #7fb6c9;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+h2{position:absolute;left:24px;top:22px;font-size:clamp(19px,2.6vw,44px);font-weight:700;line-height:1.05;white-space:nowrap}
+.name{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:clamp(13px,1.6vw,20px);line-height:1;white-space:nowrap}
+
+.fin .c{background:linear-gradient(to top,var(--deep) 15.33%,transparent 0) var(--night);border:0!important;animation:none}
+.fin code{background:var(--lamp);color:var(--ink);font-size:clamp(17px,2.5vw,42px);animation:none}
+.fin code::after{display:none}
+.beam{fill:var(--lamp);opacity:.6;animation:shine 10s var(--d) infinite}
+.lit{fill:var(--lamp)}
+
+@keyframes call{0%,21%,100%{background:var(--ink);color:#fff}3%,18%{background:var(--lamp);color:var(--ink)}}
+@keyframes glow{0%,21%,100%{background-color:var(--sky)}3%,18%{background-color:#f3fafa}}
+@keyframes place{0%,11%,100%{transform:translateY(0)}4%{transform:translateY(-13px)}}
+@keyframes shine{0%,22%,100%{opacity:.6}5%,16%{opacity:1}}
+
+@media (max-width:760px){
+main{grid-template-columns:none;grid-template-rows:repeat(4,minmax(0,1fr)) minmax(0,1.4fr);min-height:640px}
+section{grid-template-rows:none;grid-template-columns:minmax(0,1fr) 134px minmax(0,1fr)}
+section+section .c{border-left:0;border-top:1px dashed #10263d38}
+code{font-size:14px}
+.fin code{font-size:20px}
+code::after{right:50%;top:auto;bottom:7px;margin:0 -5px 0 0;transform:rotate(135deg)}
+h2{left:0;right:0;top:14px;text-align:center;font-size:20px}
+.name{bottom:3px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+.c,code,.new,.beam{animation:none}
+.beam{opacity:.95}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<path id="rock" d="M8 260L26 246H134L152 260Z" fill="#d9b765"/>
+<path id="shoal" d="M16 272Q80 254 144 272Z" fill="#d9b765"/>
+
+<g id="s1" fill="#fbf8ee" stroke="#16324f" stroke-width="2">
+<path d="M34 235H126V248H34ZM42 222H118V235H42Z"/>
+<path d="M57 235v13M80 235v13M103 235v13M68 222v13M92 222v13" stroke-width="1.5"/>
+</g>
+<g id="s2">
+<path d="M50 222L61 92H99L110 222Z" fill="#fbf8ee"/>
+<path d="M52.7 190L55.2 160H104.8L107.3 190ZM57.8 130L60.3 100H99.7L102.2 130Z" fill="#2f78a8"/>
+<path d="M50 222L61 92H99L110 222Z" fill="none" stroke="#16324f" stroke-width="2"/>
+<path d="M73 222V206a7 7 0 0 1 14 0V222ZM76 139h8v12h-8Z" fill="#16324f"/>
+</g>
+<g id="s3" stroke="#16324f" stroke-width="2">
+<path d="M61 92L53 82H107L99 92Z" fill="#2f78a8"/>
+<path d="M48 77H112V83H48Z" fill="#fbf8ee"/>
+<path d="M50 77V65H110V77M60 65V77M100 65V77" fill="none"/>
+</g>
+<g id="s4" stroke="#16324f" stroke-width="2">
+<path d="M66 44H94V77H66Z" fill="#eef7f8"/>
+<path d="M75 44V77M85 44V77M80 31V17" fill="none"/>
+<path d="M61 44Q80 14 99 44Z" fill="#2f78a8"/>
+</g>
+
+<g id="t1" fill="none" stroke="#d8402c" stroke-width="4">
+<path d="M48 226L38 265M112 226L122 265M70 226L67 265M90 226L93 265"/>
+<path d="M45 238L93 252M115 238L67 252" stroke-width="2"/>
+<path d="M36 219H124V227H36Z" fill="#d8402c" stroke="none"/>
+</g>
+<g id="t2" fill="none" stroke="#d8402c">
+<path d="M76 92H84V219H76Z" fill="#fff" stroke="#16324f" stroke-width="1.5"/>
+<path d="M50 220L106 188L58 156L102 124L66 92M110 220L54 188L102 156L62 124L94 92M54 188H106M58 156H102M62 124H98" stroke-width="2.2"/>
+<path d="M50 220L66 92M110 220L94 92" stroke-width="4.5"/>
+</g>
+<g id="t3" fill="none" stroke="#d8402c" stroke-width="2.4">
+<path d="M46 86H114V93H46Z" fill="#d8402c" stroke="none"/>
+<path d="M48 86V70H112V86M48 86L64 70L80 86L96 70L112 86"/>
+</g>
+<g id="t4" stroke="#d8402c" stroke-width="2.6">
+<path d="M64 50H96V86H64Z" fill="#eef7f8"/>
+<path d="M64 50L96 86M96 50L64 86M80 28V15" fill="none" stroke-width="2"/>
+<path d="M57 50L80 27L103 50Z" fill="#d8402c"/>
+</g>
+
+<path id="beam" d="M80 61L-190 22V100ZM80 61L350 22V100Z"/>
+<path id="lit" d="M68 46H92V75H68Z"/>
+</defs>
+</svg>
+
+<main aria-label="The same five calls, given to a stone crew and a steel crew, raise two different lighthouses">
+<section>
+<div class="c"><h2>Stone crew</h2><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#rock"/><use class="new" href="#s1"/></svg></div>
+<code>.foundation(6)</code>
+<div class="c"><h2>Steel crew</h2><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#shoal"/><use class="new" href="#t1"/></svg></div>
+</section>
+<section>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#rock"/><use class="old" href="#s1"/><use class="new" href="#s2"/></svg></div>
+<code>.tower(24)</code>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#shoal"/><use class="old" href="#t1"/><use class="new" href="#t2"/></svg></div>
+</section>
+<section>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#rock"/><g class="old"><use href="#s1"/><use href="#s2"/></g><use class="new" href="#s3"/></svg></div>
+<code>.gallery()</code>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#shoal"/><g class="old"><use href="#t1"/><use href="#t2"/></g><use class="new" href="#t3"/></svg></div>
+</section>
+<section>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#rock"/><g class="old"><use href="#s1"/><use href="#s2"/><use href="#s3"/></g><use class="new" href="#s4"/></svg></div>
+<code>.lamp("white")</code>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#shoal"/><g class="old"><use href="#t1"/><use href="#t2"/><use href="#t3"/></g><use class="new" href="#t4"/></svg></div>
+</section>
+<section class="fin">
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use class="beam" href="#beam"/><use href="#rock"/><use href="#s1"/><use href="#s2"/><use href="#s3"/><use href="#s4"/><use class="lit" href="#lit"/></svg><p class="name">Gull Rock Light</p></div>
+<code>.build()</code>
+<div class="c"><svg viewBox="0 0 160 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use class="beam" href="#beam" y="7"/><use href="#shoal"/><use href="#t1"/><use href="#t2"/><use href="#t3"/><use href="#t4"/><use class="lit" href="#lit" y="7"/></svg><p class="name">Tern Shoal Light</p></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halden Grotesk Bold: drawn for 41 languages</title>
+<style id="core">
+/* The full letter is set in the mark colour. Its bare base letter
+   (data-base) is laid exactly on top, so only the mark stays bright. */
+.diacritics {
+  --size: 240px;        /* letter size */
+  --mark: #f03a17;      /* colour of the mark and its pointer */
+  --base: #a9c7b8;      /* colour of the letter underneath */
+  --label: #17362b;     /* colour of the name */
+  --label-size: 17px;   /* size of the name */
+  --level: .655;        /* pointer height above the baseline, in letter sizes */
+  --tuck: .09;          /* how far the pointer reaches in over the letter */
+  --lead: .17;          /* pointer length */
+  display: inline-flex;
+  align-items: baseline;
+  font: 700 var(--size)/.95 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  white-space: nowrap;
+}
+.diacritics--below {    /* marks that hang under the letter */
+  --level: -.14;
+  --tuck: .14;
+}
+.diacritics__glyph {
+  position: relative;
+  display: inline-block;
+  color: var(--mark);
+}
+.diacritics__glyph::after {
+  content: attr(data-base);
+  content: attr(data-base) / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--base);
+  -webkit-text-stroke: .008em currentColor; /* hides the coloured fringe */
+}
+.diacritics__name {
+  position: relative;
+  bottom: calc(var(--size) * var(--level) - .27em);
+  margin-left: calc(var(--size) * var(--tuck) * -1);
+  color: var(--label);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+.diacritics__name::before {
+  content: "";
+  display: inline-block;
+  width: calc(var(--size) * var(--lead));
+  height: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--mark);
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  --s: min(22vw, 35vh);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 56px 28px;
+  background: #dcf1e7;
+  color: #17362b;
+  font: 500 16px/1.4 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+h1 { font: inherit; font-weight: 700; }
+header p, .sound { color: #466457; }
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  align-content: space-evenly;
+}
+main .diacritics { --size: var(--s); }
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  margin-top: calc(var(--s) * .17);
+  padding-left: calc(var(--s) * .04);
+}
+.word {
+  --mark: #f03a17;
+  --base: #17362b;
+  font-size: 19px;
+  font-weight: 700;
+}
+.sound { font-size: 15px; white-space: nowrap; }
+@media (max-width: 760px) {
+  body { --s: min(37vw, 19vh); padding: 22px 20px 18px; }
+  header { font-size: 13px; }
+  main { grid-template-columns: repeat(2, auto); }
+  main .diacritics { --label-size: 13px; }
+  .word { font-size: 17px; }
+  .sound { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Halden Grotesk Bold</h1>
+  <p>Drawn for 41 languages</p>
+</header>
+<main>
+  <figure>
+    <!-- use:start -->
+    <span class="diacritics">
+      <span class="diacritics__glyph" data-base="e">é</span>
+      <span class="diacritics__name">acute</span>
+    </span>
+    <!-- use:end -->
+    <figcaption>
+      <span class="word" lang="fr">caf<span class="diacritics__glyph" data-base="e">é</span></span>
+      <span class="sound">/ə/ → /e/</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <span class="diacritics">
+      <span class="diacritics__glyph" data-base="n">ñ</span>
+      <span class="diacritics__name">tilde</span>
+    </span>
+    <figcaption>
+      <span class="word" lang="es">ma<span class="diacritics__glyph" data-base="n">ñ</span>ana</span>
+      <span class="sound">/n/ → /ɲ/</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <span class="diacritics">
+      <span class="diacritics__glyph" data-base="u">ü</span>
+      <span class="diacritics__name">diaeresis</span>
+    </span>
+    <figcaption>
+      <span class="word" lang="de"><span class="diacritics__glyph" data-base="u">ü</span>ber</span>
+      <span class="sound">/uː/ → /yː/</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <span class="diacritics diacritics--below">
+      <span class="diacritics__glyph" data-base="c">ç</span>
+      <span class="diacritics__name">cedilla</span>
+    </span>
+    <figcaption>
+      <span class="word" lang="fr">gar<span class="diacritics__glyph" data-base="c">ç</span>on</span>
+      <span class="sound">/k/ → /s/</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <span class="diacritics" style="--level:.68;--tuck:.12">
+      <span class="diacritics__glyph" data-base="a">å</span>
+      <span class="diacritics__name">ring</span>
+    </span>
+    <figcaption>
+      <span class="word" lang="sv">spr<span class="diacritics__glyph" data-base="a">å</span>k</span>
+      <span class="sound">/ɑː/ → /oː/</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <span class="diacritics diacritics--below">
+      <span class="diacritics__glyph" data-base="s">ș</span>
+      <span class="diacritics__name">comma below</span>
+    </span>
+    <figcaption>
+      <span class="word" lang="ro">ora<span class="diacritics__glyph" data-base="s">ș</span></span>
+      <span class="sound">/s/ → /ʃ/</span>
+    </figcaption>
+  </figure>
+</main>
+</body>
+</html>

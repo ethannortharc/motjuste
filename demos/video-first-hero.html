@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarrow Kayak School</title>
+<style id="core">
+@property --vfh-sec { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.video-first-hero {
+  --vfh-height: 100svh;        /* height of the hero */
+  --vfh-loop: 12s;             /* length of the footage loop */
+  --vfh-poster: 4.5s;          /* frame shown first, and as the still poster */
+  --vfh-shade: 3 24 32;        /* overlay colour, r g b */
+  --vfh-shade-strength: .84;   /* overlay strength behind the copy */
+  --vfh-accent: #ffcf8a;       /* button and progress line */
+  --vfh-pad: clamp(24px, 4.4vw, 64px);   /* space around the copy */
+  --vfh-pause: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+  --vfh-play: polygon(10% 0, 100% 50%, 10% 100%);
+  --vfh-state: running; --vfh-icon: var(--vfh-pause);
+  position: relative; isolation: isolate; overflow: hidden; box-sizing: border-box;
+  display: grid; grid-template-columns: 1fr auto; align-content: end; align-items: end; gap: 24px;
+  min-height: var(--vfh-height); padding: 96px var(--vfh-pad) calc(var(--vfh-pad) * .8);
+  color: #fff; background: rgb(var(--vfh-shade));
+  font-family: "Avenir Next", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+.video-first-hero:has(.video-first-hero__toggle:checked) { --vfh-state: paused; --vfh-icon: var(--vfh-play); }
+.video-first-hero__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.video-first-hero::before {    /* the overlay that keeps the copy readable */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(to top, rgb(var(--vfh-shade) / var(--vfh-shade-strength)), transparent 64%),
+    linear-gradient(to right, rgb(var(--vfh-shade) / calc(var(--vfh-shade-strength) * .6)), transparent 62%);
+}
+.video-first-hero__title { margin: 0; font-size: clamp(2.7rem, 6.6vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+.video-first-hero__text { margin: 1.1em 0 1.5em; max-width: 44ch; font-size: clamp(1.0625rem, 1.5vw, 1.375rem); line-height: 1.45; }
+.video-first-hero__cta { display: inline-block; padding: 1em 1.6em; border-radius: 99px; background: var(--vfh-accent); color: rgb(var(--vfh-shade)); font-size: 1.0625rem; font-weight: 600; line-height: 1.1; text-decoration: none; transition: background .2s; }
+.video-first-hero__cta:hover { background: #fff; }
+.video-first-hero__cta:focus-visible, .video-first-hero__toggle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.video-first-hero__controls { display: flex; align-items: center; gap: 14px; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.video-first-hero__toggle { appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 54px; height: 54px; margin: 0; border: 2px solid; border-radius: 50%; color: #fff; background: rgb(var(--vfh-shade) / .5); cursor: pointer; transition: background .2s, color .2s; }
+.video-first-hero__toggle::before { content: ""; width: 17px; height: 19px; background: currentColor; clip-path: var(--vfh-icon); }
+.video-first-hero__toggle:hover { background: #fff; color: rgb(var(--vfh-shade)); }
+.video-first-hero__time { counter-reset: vfh-sec var(--vfh-sec); white-space: nowrap; }
+.video-first-hero__time::before { content: "0:" counter(vfh-sec, decimal-leading-zero) " / "; }
+.video-first-hero__muted { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.video-first-hero__progress { position: absolute; inset: auto 0 0; height: 5px; background: rgb(255 255 255 / .28); }
+.video-first-hero__progress::after { content: ""; display: block; height: 100%; background: var(--vfh-accent); transform-origin: 0 0; }
+
+/* one clock for everything that moves; --n = repeats per loop */
+.video-first-hero__flow, .video-first-hero__bob, .video-first-hero__row, .video-first-hero__dash,
+.video-first-hero__time, .video-first-hero__progress::after {
+  animation: vfh-flow calc(var(--vfh-loop) / var(--n, 1)) linear calc(var(--vfh-poster) * -1) infinite;
+  animation-play-state: var(--vfh-state);
+}
+.video-first-hero__progress::after { animation-name: vfh-fill; }
+.video-first-hero__time { animation-name: vfh-count; animation-timing-function: steps(12); }
+@keyframes vfh-fill { from { transform: scaleX(0); } }
+@keyframes vfh-count { from { --vfh-sec: 0; } to { --vfh-sec: 12; } }
+
+/* drawn stand-in footage: drop these when real footage is in place */
+.video-first-hero__bob { animation-name: vfh-bob; animation-timing-function: ease-in-out; }
+.video-first-hero__row { animation-name: vfh-row; animation-timing-function: ease-in-out; }
+.video-first-hero__dash { animation-name: vfh-dash; stroke-dasharray: 30 16 12 14; }
+@keyframes vfh-flow { to { transform: translateX(700px); } }
+@keyframes vfh-bob { 50% { transform: translateY(-7px) rotate(1.6deg); } }
+@keyframes vfh-row { 0%, 100% { transform: rotate(-30deg); } 50% { transform: rotate(30deg); } }
+@keyframes vfh-dash { to { stroke-dashoffset: -72px; } }
+
+@media (max-width: 700px) { .video-first-hero { grid-template-columns: 1fr; gap: 20px; } }
+@media (prefers-reduced-motion: reduce) {   /* still poster; the button may start it */
+  .video-first-hero { --vfh-state: paused; --vfh-icon: var(--vfh-play); }
+  .video-first-hero:has(.video-first-hero__toggle:checked) { --vfh-state: running; --vfh-icon: var(--vfh-pause); }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #03181f; }
+.site { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px clamp(24px, 4.4vw, 64px) 44px; background: linear-gradient(rgb(3 24 32 / .62), transparent); font: 500 1rem/1.3 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.site a { color: #fff; text-decoration: none; }
+.site a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.site__name { display: flex; align-items: center; gap: 11px; font-size: 1.125rem; font-weight: 600; }
+.site__name svg { width: 34px; fill: none; stroke: #ffcf8a; stroke-width: 2.4; stroke-linecap: round; }
+.site nav { display: flex; gap: 34px; }
+.site nav a { padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+.site nav a:hover { border-color: #ffcf8a; }
+@media (max-width: 700px) {
+  .site nav { gap: 20px; }
+  .site nav a:nth-child(n+3) { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="site__name" href="#top"><svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 9q15 9 30 0M9 18 25 2"/></svg>Tarrow</a>
+  <nav aria-label="Main"><a href="#lessons">Lessons</a><a href="#tides">Tides</a><a href="#trips">Day trips</a><a href="#find">Find us</a></nav>
+</header>
+<main id="top">
+<!-- use:start -->
+<section class="video-first-hero">
+  <!-- Real footage: swap this drawing for a video element with the same class,
+       set to autoplay, muted, loop and playsinline, with a poster image.
+       Call its play() and pause() when the toggle changes. -->
+  <svg class="video-first-hero__media" viewBox="0 0 1400 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="vfh-sky" x2="0" y2="1"><stop stop-color="#17404f"/><stop offset=".5" stop-color="#6b979c"/><stop offset=".82" stop-color="#eeb794"/><stop offset="1" stop-color="#ffd3a2"/></linearGradient>
+      <radialGradient id="vfh-sun"><stop stop-color="#fff3d2"/><stop offset=".25" stop-color="#ffe0a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf96" stop-opacity="0"/></radialGradient>
+      <linearGradient id="vfh-lit" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="260"><stop stop-color="#d9fff0" stop-opacity=".5"/><stop offset=".3" stop-color="#8fe0d3" stop-opacity=".08"/><stop offset="1" stop-color="#02161e" stop-opacity=".5"/></linearGradient>
+      <linearGradient id="vfh-trail" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="400" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <pattern id="vfh-foam" width="700" height="140" patternUnits="userSpaceOnUse"><path d="M40 30q60-14 130 4M210 62q50 14 120 0M400 26q40 12 90 2M520 74q70-16 140 0M90 104q60 12 110-2M330 112q80-12 150 4" fill="none" stroke="#eafff8" stroke-opacity=".2" stroke-width="2.5" stroke-linecap="round"/></pattern>
+      <path id="vfh-w" d="M-720 0h20c80 2 130-10 176-38c24 24 74 36 150 34c70-2 110-6 150-24c30 18 90 28 224 28c80 2 130-10 176-38c24 24 74 36 150 34c70-2 110-6 150-24c30 18 90 28 224 28c80 2 130-10 176-38c24 24 74 36 150 34c70-2 110-6 150-24c30 18 90 28 224 28c80 2 130-10 176-38c24 24 74 36 150 34c70-2 110-6 150-24c30 18 90 28 224 28c80 2 130-10 176-38c24 24 74 36 150 34c70-2 110-6 150-24c30 18 90 28 224 28V600H-720Z"/>
+      <g id="vfh-wave"><use href="#vfh-w"/><use href="#vfh-w" fill="url(#vfh-foam)"/><use href="#vfh-w" fill="url(#vfh-lit)" stroke="#e6fff5" stroke-opacity=".4" stroke-width="1.5"/></g>
+    </defs>
+
+    <path fill="url(#vfh-sky)" d="M0 0h1400v345H0z"/>
+    <path fill="#ffd5ae" opacity=".42" d="M150 190q250-26 540-6q-270 20-540 6zM620 132q210-20 430 0q-220 14-430 0zM760 226q180-16 400-2q-200 16-400 2z"/>
+    <circle cx="1060" cy="312" r="330" fill="url(#vfh-sun)"/>
+    <circle cx="1060" cy="312" r="27" fill="#fff8e4"/>
+    <path fill="#85a09f" d="M0 236 90 226 170 240 280 232 360 258 470 262 540 288 660 296 760 316 880 326 960 345H0Z"/>
+    <path fill="#2c5a66" d="M0 138 96 146 138 176 214 182 240 232 306 244 330 292 392 304 420 345H0Z"/>
+    <path fill="#1d4753" d="M1400 52 1352 66 1334 98 1296 108 1278 160 1262 176 1250 246 1226 262 1216 306 1196 345H1400ZM1132 345 1140 286 1150 272 1168 278 1176 312 1186 345Z"/>
+    <path fill="#e79a72" opacity=".55" d="M214 182 240 232 306 244 330 292 392 304 420 345H330L300 290 236 268ZM1296 108 1278 160 1262 176 1250 246 1226 262 1216 306 1196 345H1258L1282 250 1290 180ZM1352 66 1334 98 1322 210 1300 345H1328L1352 220 1348 130ZM1132 345 1140 286 1150 272 1152 345Z"/>
+    <path fill="#a9bfae" d="M0 340h1400v90H0z"/>
+
+    <g fill="#74aaa5" transform="translate(-120 372) scale(.55 .24)"><use class="video-first-hero__flow" href="#vfh-wave"/></g>
+    <g fill="#4a9698" transform="translate(-300 408) scale(.62 .42)"><use class="video-first-hero__flow" href="#vfh-wave"/></g>
+    <g fill="#2f8289" transform="translate(-450 456) scale(.72 .6)"><use class="video-first-hero__flow" href="#vfh-wave"/></g>
+    <g fill="#1d6b76" transform="translate(-80 532) scale(.85 .85)"><use class="video-first-hero__flow" href="#vfh-wave"/></g>
+    <g fill="none" stroke="#ffe9c0" stroke-linecap="round">
+      <path class="video-first-hero__dash" style="--n:4" stroke-width="2.5" d="M1022 349h80M1004 358h104M1030 367h84M990 377h128M1016 388h70"/>
+      <path class="video-first-hero__dash" style="--n:3" stroke-width="4" opacity=".85" d="M982 401h150M1010 416h96M964 432h170M996 449h90M950 468h84M972 508h170M1006 530h120M940 552h150"/>
+    </g>
+
+    <g transform="translate(1140 476)">
+      <ellipse cx="6" cy="17" rx="152" ry="8" fill="#062a35" opacity=".5"/>
+      <g fill="none" stroke="url(#vfh-trail)" stroke-width="4" stroke-linecap="round">
+        <path class="video-first-hero__dash" style="--n:12" d="M118 13C200 20 290 15 400 24"/>
+        <path class="video-first-hero__dash" style="--n:9" d="M92 22C180 36 280 36 390 48"/>
+        <path class="video-first-hero__dash" style="--n:10" stroke-width="2.5" d="M150 3C220 4 300 0 400 4M60 30C150 50 240 54 350 70"/>
+      </g>
+      <g class="video-first-hero__bob" style="--n:3">
+        <path fill="#f65f33" d="M-158-16C-120-6-90-4-60-6H70C100-5 130-9 152-18C140 4 110 14 60 15H-70C-115 14-142 2-158-16Z"/>
+        <path fill="#b2371f" d="M-150-8C-110 5 110 6 146-11C132 6 108 14 60 15H-70C-112 14-138 4-150-8Z"/>
+        <path fill="#0d2b36" d="M-26-6q30-9 60 0z"/>
+        <path fill="#ffc94d" d="M-14-8C-18-34-12-54 3-55C17-54 23-38 21-8Z"/>
+        <circle cx="-5" cy="-66" r="9.5" fill="#a5674a"/>
+        <path fill="#fbf5e6" d="M-15-68a10 10 0 0 1 20 0l1 3H-23z"/>
+        <g transform="translate(-6 -38)"><g class="video-first-hero__row" style="--n:4">
+          <path stroke="#fbf5e6" stroke-width="4" d="M-92 0H92"/>
+          <path fill="none" stroke="#0f3340" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M-28 0 12-7 32 0"/>
+          <path fill="#ffc94d" d="M-120 0q14-13 36-6v12q-22 7-36-6zM82 0q14-13 36-6v12q-22 7-36-6z"/>
+        </g></g>
+      </g>
+      <path fill="#fff" opacity=".85" d="M-128 13C-150 15-172 9-186 2C-168 4-156 0-146-5Z"/>
+    </g>
+
+    <g fill="#12525f" transform="translate(-560 628) scale(1 1.2)"><use class="video-first-hero__flow" style="--n:2" href="#vfh-wave"/></g>
+    <g fill="#0b3c49" transform="translate(-260 762) scale(1.3 1.7)"><use class="video-first-hero__flow" style="--n:2" href="#vfh-wave"/></g>
+  </svg>
+
+  <div class="video-first-hero__content">
+    <h1 class="video-first-hero__title">Paddle out before breakfast</h1>
+    <p class="video-first-hero__text">Small-group sea kayaking from Tarrow Cove. We launch at first light and have you back on the slipway by eight.</p>
+    <a class="video-first-hero__cta" href="#book">Book a first lesson</a>
+  </div>
+
+  <div class="video-first-hero__controls">
+    <input class="video-first-hero__toggle" type="checkbox" aria-label="Pause or play background video">
+    <span class="video-first-hero__time" aria-hidden="true">0:12</span>
+    <svg class="video-first-hero__muted" viewBox="0 0 24 24" role="img" aria-label="Sound is off"><path fill="currentColor" d="M3 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="m15.5 9.5 5 5m0-5-5 5"/></svg>
+  </div>
+  <span class="video-first-hero__progress"></span>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

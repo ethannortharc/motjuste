@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnwick camp kettle</title>
+<style id="core">
+/* [class…] selectors: a class that starts with a digit would need escaping as .\33 d-… */
+@property --turn{syntax:"<number>";inherits:true;initial-value:35}
+@property --sway{syntax:"<number>";inherits:true;initial-value:0}
+@property --drag{syntax:"<number>";inherits:true;initial-value:0}
+@property --zoom{syntax:"<number>";inherits:true;initial-value:1}
+@property --enamel{syntax:"<color>";inherits:true;initial-value:#cf3d26}
+[class~="3d-product-preview"]{
+  --width:min(94vw,860px); /* size of the whole viewer */
+  --height:600px;
+  --enamel-1:#cf3d26;      /* the four finishes */
+  --enamel-2:#1f5f4a;
+  --enamel-3:#2c5796;
+  --enamel-4:#eadfc6;
+  --idle:14;               /* idle sway, degrees each way */
+  --line:#2b3032;          /* orbit ring and arrows */
+  --ink:#1d2123;           /* controls */
+  --turn:35;--zoom:1;--enamel:var(--enamel-1);--speck:#fff;
+  --lit:color-mix(in oklab,var(--enamel),#fff 36%);--deep:color-mix(in oklab,var(--enamel),#14060a 54%);
+  position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);
+  width:var(--width);max-width:100%;height:var(--height);container-type:size;overflow:clip;border-radius:20px;
+  timeline-scope:--orbit;color:var(--ink);font:500 13px/1.3 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(75% 70% at 50% 42%,#fafbfa,#e3e7e6 62%,#d3d9d8);
+  transition:--turn .9s cubic-bezier(.3,.7,.2,1),--zoom .5s ease-out,--enamel .4s;
+  &:has([value="0"]:checked){--turn:0}
+  &:has([value="90"]:checked){--turn:90}
+  &:has([value="145"]:checked){--turn:145}
+  &:has([value="180"]:checked){--turn:180}
+  &:has([value="1.4"]:checked){--zoom:1.4}
+  &:has([value="1.8"]:checked){--zoom:1.8}
+  &:has([value=e2]:checked){--enamel:var(--enamel-2)}
+  &:has([value=e3]:checked){--enamel:var(--enamel-3)}
+  &:has([value=e4]:checked){--enamel:var(--enamel-4);--speck:#4a4033}
+  &:has([type=checkbox]:checked){--line:#fff;background:
+    linear-gradient(105deg,#0000 28%,#fff6 28% 39%,#0000 39% 41%,#fff6 41% 52%,#0000 52%) 0 0/100% 40% no-repeat,
+    linear-gradient(#d9d1c2 40%,#7d5637 40% 40.7%,#bd9166 40.7%,#99693f);& [class$=__ghost]{opacity:0}}
+  & input{appearance:none;margin:0;cursor:pointer}
+  & :focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
+  & [class$=__view]{position:relative;place-self:center;width:min(104cqw,(100cqh - 130px)*1.2);aspect-ratio:57/44;transform:scale(var(--zoom));transform-origin:50% 56%}
+  /* --yaw = chosen stop + idle sway + swipe; every moving part reads it */
+  & [class$=__view]>svg{--yaw:calc(var(--turn) + var(--sway) + var(--drag));position:relative;display:block;width:100%;height:100%;animation:pp-sway 6s ease-in-out infinite alternate;
+    background:radial-gradient(25% 9.3% at 50.7% 82.3%,#1b232599 30%,#1b23252b 70%,#0000),radial-gradient(37% 12.3% at 52.5% 83%,#1b232555 30%,#1b232518 70%,#0000)}
+  & [class$=__orbit]{position:absolute;inset:65.9% 6.14% 4.55%;border:2px solid color-mix(in srgb,var(--line),#0000 55%);border-radius:50%}
+  & [class$=__orbit] input{position:absolute;z-index:1;left:calc(50% + 50%*cos(var(--a)*1deg));top:calc(50% + 50%*sin(var(--a)*1deg));width:32px;height:32px;border-radius:50%;translate:-50% -50%;transition:scale .2s;background:radial-gradient(circle,#fff 4px,var(--line) 4.6px 6.4px,#0000 7px);
+    &:hover{scale:1.3}
+    &:checked{background:radial-gradient(circle,var(--line) 8px,#0000 8.6px)}}
+  & [class$=__ring]{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  & [class$=__speck]{transform:translateX(calc(var(--yaw)*-2.3px))}
+  & [class$=__drag]{display:none;position:absolute;inset:0;overflow:auto hidden;overscroll-behavior-x:contain;scroll-timeline:--orbit x;cursor:grab;
+    &::before{content:"";display:block;width:260%;height:1px}
+    &::-webkit-scrollbar{height:8px}
+    &::-webkit-scrollbar-track{margin-inline:37%;border-radius:8px;background:#0000001a}
+    &::-webkit-scrollbar-thumb{border-radius:8px;background:var(--line)}}
+  & [class$=__bar]{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;width:min(100% - 24px,900px);margin:0 auto 24px;padding:14px 16px 14px 28px;border-radius:22px;background:#fff}
+  & [class$=__swatches]{display:flex;gap:16px;
+    & label{display:grid;justify-items:center;gap:7px;cursor:pointer}
+    & input{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fffc,#fff0 38%) var(--chip);box-shadow:inset 0 0 0 1px #0002}
+    & input:checked{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--ink)}}
+  & [class$=__zoom]{display:flex;align-items:center;font-size:24px;line-height:1;
+    &::before{content:"−"}
+    &::after{content:"+"}
+    & input{width:46px;height:34px;background:radial-gradient(circle,var(--ink) var(--dot,4px),#0000 calc(var(--dot,4px) + .6px)),linear-gradient(#c3c9ca 0 0) 50%/100% 4px no-repeat}
+    & input:checked{--dot:12px}}
+  & [class$=__ar]{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 26px;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;font-weight:600;
+    & input{position:absolute;inset:0;border-radius:inherit}
+    & svg{width:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+    &:hover{background:#3a4245}
+    &:has(:checked){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px}}
+}
+/* 3D parts: x = distance from the axis, y = height, projected at the current yaw */
+[class$="3d-product-preview__turn"],[class$="3d-product-preview__decal"]{--c:cos((var(--yaw) + var(--g,0) + var(--d,0))*1deg);--s:calc(sin((var(--yaw) + var(--g,0) + var(--d,0))*1deg)*.26);opacity:clamp(0,var(--o,999) + var(--s)*999,1)}
+[class$="3d-product-preview__decal"]{--o:0;transform:matrix(calc(var(--s)/.26),calc(var(--c)*-.26),0,1,calc(var(--c)*128),calc(66 + var(--s)*128))}
+[class$="3d-product-preview__spout"]{--u:calc((var(--i) + var(--k,0))/15);--t:calc(var(--u)*(1.45 - .45*var(--u)));--x:calc(112 + 94*var(--t));--y:calc(88 - 88*var(--t) - 32*var(--t)*var(--t));--r:calc(31 - 18*var(--t))}
+[class$="3d-product-preview__spout"],[class$="3d-product-preview__dot"]{fill:var(--flat,var(--fill,url(#pp-tube)));transform:translate(calc(var(--x)*var(--c)*1px),calc((var(--y) + var(--x)*var(--s))*1px)) scale(var(--r,1))}
+[class$="3d-product-preview__rod"]{--dx:calc((var(--u) - var(--x))*var(--c));--dy:calc(var(--v) - var(--y) + (var(--u) - var(--x))*var(--s));fill:var(--flat,var(--fill));transform:translate(calc(var(--x)*var(--c)*1px),calc((var(--y) + var(--x)*var(--s))*1px)) rotate(atan2(var(--dy),var(--dx))) scaleX(hypot(var(--dx),var(--dy)))}
+@container (max-width:640px){
+  [class~="3d-product-preview"]{
+    & [class$=__view]{width:min(104cqw,(100cqh - 180px)*1.2)}
+    & [class$=__bar]{padding:14px;margin-bottom:12px;gap:14px 8px}
+    & [class$=__swatches]{gap:9px;& input{width:36px;height:36px}}
+    & [class$=__zoom]{font-size:20px;& input{width:30px}}
+    & [class$=__ar]{flex:1 0 100%;height:54px;padding:0}
+  }
+}
+@keyframes pp-sway{from{--sway:calc(var(--idle)*-1)}to{--sway:var(--idle)}}
+@keyframes pp-orbit{from{--drag:0}to{--drag:360}}
+@supports (timeline-scope:--a){ /* swipe or scrub for a full turn */
+  [class~="3d-product-preview"]{
+    & [class$=__drag]{display:block}
+    & [class$=__view]>svg{animation:pp-sway 6s ease-in-out infinite alternate,pp-orbit 1s linear both;animation-timeline:auto,--orbit}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  [class~="3d-product-preview"]{--idle:0;transition:none;& [class$=__view]>svg{animation-play-state:paused,running}}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#e3e7e6;color:#1d2123;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{position:relative;height:100dvh;min-height:600px}
+main>[class~="3d-product-preview"]{--width:100%;--height:100%;border-radius:0}
+header{position:absolute;z-index:3;top:44px;left:48px;pointer-events:none}
+h1{margin:4px 0 12px;font-size:60px;font-weight:600;line-height:1;letter-spacing:-.035em}
+header p{margin:0;font-size:17px;color:#454c4e}
+header .price{font-size:24px;font-weight:600;color:#1d2123}
+dl{position:absolute;z-index:3;top:48px;right:48px;width:150px;margin:0;font-size:15px;line-height:1.35;pointer-events:none}
+dt{color:#545c5e}
+dd{margin:0 0 14px;font-weight:600;font-size:17px}
+@media (max-width:1040px){dl{display:none}}
+@media (max-width:900px){
+  main{display:flex;flex-direction:column}
+  main>[class~="3d-product-preview"]{--height:auto;flex:1;min-height:0}
+  header{position:static;display:grid;grid-template-columns:1fr auto;align-items:end;padding:16px 20px 14px;background:#fff}
+  header p:first-child{grid-column:1/-1;font-size:15px}
+  h1{margin:2px 0 0;font-size:38px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><p>Camp kettle, 1.6 litres</p><h1>Tarnwick</h1><p class="price">£64</p></header>
+<!-- use:start -->
+<div class="3d-product-preview">
+  <div class="3d-product-preview__view">
+    <div class="3d-product-preview__orbit" role="radiogroup" aria-label="Viewing angle">
+      <input type="radio" name="turn" value="0" style="--a:0" aria-label="Right">
+      <input type="radio" name="turn" value="35" style="--a:35" aria-label="Front right" checked>
+      <input type="radio" name="turn" value="90" style="--a:90" aria-label="Front">
+      <input type="radio" name="turn" value="145" style="--a:145" aria-label="Front left">
+      <input type="radio" name="turn" value="180" style="--a:180" aria-label="Left">
+    </div>
+    <svg viewBox="-285 -205 570 440" role="img" aria-label="Enamel camp kettle">
+      <linearGradient id="pp-coat" y2=".3"><stop style="stop-color:var(--enamel)"/><stop offset=".25" style="stop-color:var(--lit)"/><stop offset=".5" style="stop-color:var(--enamel)"/><stop offset=".95" style="stop-color:var(--deep)"/></linearGradient>
+      <linearGradient id="pp-tube" href="#pp-coat" x2="0" y2="1"/>
+      <linearGradient id="pp-wood" x2="0" y2="1"><stop offset=".2" stop-color="#d9a36b"/><stop offset="1" stop-color="#693c1c"/></linearGradient>
+      <pattern id="pp-speck" width="76" height="68" patternUnits="userSpaceOnUse"><path style="stroke:var(--speck)" stroke-width="2.4" stroke-linecap="round" opacity=".55" d="M9 12h.1M47 27h.1M22 51h.1M68 58h.1M30 8h.1M63 9h.1M35 38h.1M5 62h.1"/></pattern>
+      <clipPath id="pp-clip"><use href="#pp-body"/></clipPath>
+      <path class="3d-product-preview__ring" d="M139.8 203.9A250 65 0 0 1-139.8 203.9M124 219 139.8 203.9 120 195M-124 219-139.8 203.9-120 195"/>
+      <g class="3d-product-preview__ghost"><use href="#pp-parts" style="--g:-60;--flat:#1b2325" opacity=".08"/><use href="#pp-parts" style="--g:-30;--flat:#1b2325" opacity=".15"/></g>
+      <g id="pp-parts">
+        <g id="pp-arm" class="3d-product-preview__turn">
+          <g id="pp-beads"><circle class="3d-product-preview__spout" r="1" style="--i:0"/><circle class="3d-product-preview__spout" r="1" style="--i:1"/><circle class="3d-product-preview__spout" r="1" style="--i:2"/><circle class="3d-product-preview__spout" r="1" style="--i:3"/></g>
+          <use href="#pp-beads" style="--k:4"/><use href="#pp-beads" style="--k:8"/><use href="#pp-beads" style="--k:12"/>
+          <ellipse class="3d-product-preview__dot" rx="15" ry="6" style="--x:206;--y:-40;--fill:#16191a"/>
+          <g id="pp-bail">
+            <circle class="3d-product-preview__dot" r="9" style="--x:92;--y:-20;--fill:#24282a"/>
+            <rect class="3d-product-preview__rod" y="-4" width="1" height="8" style="--x:92;--y:-20;--u:50;--v:-170;--fill:#4b5254"/>
+            <circle class="3d-product-preview__dot" r="9" style="--x:50;--y:-170;--fill:url(#pp-wood)"/>
+            <rect class="3d-product-preview__rod" y="-9" width="1" height="18" style="--x:50;--y:-170;--u:-2;--v:-170;--fill:url(#pp-wood)"/>
+          </g>
+        </g>
+        <use href="#pp-bail" class="3d-product-preview__turn" style="--d:180"/>
+      </g>
+      <path id="pp-body" fill="url(#pp-coat)" d="M-118 150A118 31 0 0 0 118 150C138 120 138 70 122 30C108-10 84-30 72-42A72 19 0 0 0-72-42C-84-30-108-10-122 30C-138 70-138 120-118 150Z"/>
+      <g clip-path="url(#pp-clip)"><rect class="3d-product-preview__speck" x="-300" y="-70" width="1900" height="260" fill="url(#pp-speck)"/></g>
+      <g class="3d-product-preview__decal" style="--d:80"><circle r="25" fill="#f8f4ea"/><path fill="#24282a" d="M-17 10-5-9 2 2 7-4 17 10Z"/></g>
+      <path fill="url(#pp-coat)" d="M-66-46C-60-78-28-92 0-92C28-92 60-78 66-46A66 17 0 0 1-66-46Z"/>
+      <path fill="#fff" opacity=".5" d="M-100 42C-109 70-109 100-101 126C-94 131-87 133-80 134C-88 104-87 66-74 20C-86 25-95 32-100 42ZM-46-64C-40-76-26-83-12-85C-14-79-30-74-38-61Z"/>
+      <path fill="none" stroke="#24282a" stroke-width="6" stroke-linecap="round" d="M0-88V-98M-69-45A69 18 0 0 0 69-45M-118 149A118 31 0 0 0 118 149"/>
+      <ellipse cy="-108" rx="16" ry="12" fill="url(#pp-wood)"/>
+      <use href="#pp-parts" style="--o:0"/>
+    </svg>
+    <div class="3d-product-preview__drag" tabindex="0" role="group" aria-label="Swipe sideways to turn"></div>
+  </div>
+  <div class="3d-product-preview__bar">
+    <div class="3d-product-preview__swatches" role="radiogroup" aria-label="Colour">
+      <label><input type="radio" name="enamel" value="e1" style="--chip:var(--enamel-1)" checked>Rowan</label>
+      <label><input type="radio" name="enamel" value="e2" style="--chip:var(--enamel-2)">Pine</label>
+      <label><input type="radio" name="enamel" value="e3" style="--chip:var(--enamel-3)">Lake</label>
+      <label><input type="radio" name="enamel" value="e4" style="--chip:var(--enamel-4)">Oat</label>
+    </div>
+    <div class="3d-product-preview__zoom" role="radiogroup" aria-label="Zoom">
+      <input type="radio" name="zoom" value="1" aria-label="1×" checked><input type="radio" name="zoom" value="1.4" aria-label="1.4×"><input type="radio" name="zoom" value="1.8" aria-label="1.8×">
+    </div>
+    <label class="3d-product-preview__ar"><input type="checkbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V2h5M17 2h5v5M22 17v5h-5M7 22H2v-5M12 6l5 3v6l-5 3-5-3V9zM7 9l5 3 5-3M12 12v6"/></svg>View in your room</label>
+  </div>
+</div>
+<!-- use:end -->
+<dl><dt>Weight</dt><dd>780 g</dd><dt>Height</dt><dd>21 cm</dd><dt>Shell</dt><dd>Steel, two coats</dd></dl>
+</main>
+</body>
+</html>

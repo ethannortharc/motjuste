@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry desk: one ticket, two shapes</title>
+<style id="scene">
+:root{--sea:#bfd6df;--band:#97b8c6;--ink:#14213a;--slot:#33466b;--tk:#ffc93c;--leaf:#1b4a37;--mint:#a8e3ba}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+.pic{display:block;width:100vw;height:100vh;height:100dvh}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.m text,text.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;fill:var(--leaf)}
+.l{font-size:20px}
+.v{font-size:31px;font-weight:700}
+.h{font-size:42px;font-weight:800}
+.m .h{font-size:33px}
+.m .v{font-size:30px}
+.c{font-size:22px;font-weight:500}
+.r{font-size:20px;font-weight:600}
+.e{text-anchor:end}
+.mid{text-anchor:middle}
+.k text{fill:#fff}
+.k .a{fill:var(--tk)}
+.k .m{fill:var(--mint);font-size:19px}
+.t1{fill:var(--tk)}.t2{fill:#eeb01f}.t3{fill:#d9960f}
+.p1{fill:#fff}.p2{fill:#e2ede5}.p3{fill:#cbdcd1}
+.bar{fill:#d8eedd}
+.ink{fill:var(--ink)}.band{fill:var(--band)}.slot{fill:var(--slot)}
+.ln{fill:none;stroke:var(--ink);stroke-width:2}
+.arr{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hair{stroke:#fff;stroke-opacity:.2;stroke-width:1.5}
+.slit{stroke:#fff;stroke-width:4;stroke-linecap:round}
+.holes{stroke:var(--sea);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 36}
+.code{stroke:var(--ink);stroke-dasharray:3 4 7 3 2 5 9 4 2 3}
+.go{transform:translateX(127px);animation:go 11s -6.35s linear infinite}
+.back{transform:translateX(-93px);animation:back 11s -4.65s linear infinite}
+.down{transform:translateY(93px);animation:down 9s -5.3s linear infinite}
+.up{transform:translateY(-65px);animation:up 9s -3.7s linear infinite}
+@keyframes go{from{transform:translateX(0)}to{transform:translateX(220px)}}
+@keyframes back{from{transform:translateX(0)}to{transform:translateX(-220px)}}
+@keyframes down{from{transform:translateY(0)}to{transform:translateY(158px)}}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-158px)}}
+@media (max-aspect-ratio:1/1){
+.wide{display:none}.tall{display:block}
+.l,.c{font-size:13px}
+.v{font-size:19px}
+.h{font-size:27px}
+.m .h{font-size:22px}
+.m .v{font-size:18px}
+.r{font-size:15px}
+.k .m{font-size:13px}
+.arr{stroke-width:3.5}
+.holes{stroke-width:9;stroke-dasharray:0 21}
+}
+@media (prefers-reduced-motion:reduce){.go,.back,.down,.up{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="a"><path fill="#ffc93c" d="M0 0H46V10a5 5 0 0 0 0 10V30H0V20a5 5 0 0 0 0-10Z"/><path stroke="#14213a" stroke-width="3.5" d="M10 11h26M10 19h16"/></g>
+<g id="b"><path fill="#fff" d="M0 0H46V30H0Z"/><path fill="#a8e3ba" d="M0 0H46V9H0ZM0 21H46V30H0Z"/><path stroke="#1b4a37" stroke-width="4" stroke-dasharray="6 2" d="M7 15h32"/></g>
+<g id="ah"><use href="#a" x="12"/><use href="#a" x="70"/><use href="#a" x="128"/></g>
+<g id="bh"><use href="#b" x="12"/><use href="#b" x="70"/><use href="#b" x="128"/></g>
+<g id="av"><use href="#a" y="8"/><use href="#a" y="50"/><use href="#a" y="92"/></g>
+<g id="bv"><use href="#b" y="8"/><use href="#b" y="50"/><use href="#b" y="92"/></g>
+<g id="sw" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="#a8e3ba" d="M-14-6H14M9-11l5 5-5 5"/><path stroke="#ffc93c" d="M14 6H-14M-9 1l-5 5 5 5"/></g>
+<path id="T" d="M48 130H420V226a14 14 0 0 0 0 28V570a14 14 0 0 0 0 28V670H48V598a14 14 0 0 0 0-28V254a14 14 0 0 0 0-28Z"/>
+<path id="P" d="M860 130H1232V670H860Z"/>
+<path id="t" d="M24 30H366V86a10 10 0 0 0 0 20V250H24V106a10 10 0 0 0 0-20Z"/>
+<path id="p" d="M24 566H366V750H24Z"/>
+</defs></svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="Ferry tickets on the left and harbour manifest lines on the right. A block in the middle turns each into the other, field by field, in both directions.">
+<clipPath id="L"><path d="M420 100H640V700H420Z"/></clipPath>
+<clipPath id="R"><path d="M640 100H860V700H640Z"/></clipPath>
+<use href="#T" class="t3" x="16" y="-28"/><use href="#T" class="t2" x="8" y="-14"/><use href="#T" class="t1"/>
+<path class="ln" stroke-dasharray="7 7" d="M70 240H400M70 584H400"/>
+<path class="code" stroke-width="40" d="M80 628H388"/>
+<text class="h" x="80" y="203">Ticket</text>
+<text class="l" x="80" y="272">passenger</text><text class="v" x="80" y="314">Ada Lindqvist</text>
+<text class="l" x="80" y="356">departs</text><text class="v" x="80" y="398">07:30</text>
+<text class="l" x="80" y="440">bikes</text><text class="v" x="80" y="482">2</text>
+<text class="l" x="80" y="524">fare</text><text class="v" x="80" y="566">€18.50</text>
+<text class="c" x="48" y="712">has never seen a manifest</text>
+
+<use href="#P" class="p3" x="-16" y="-28"/><use href="#P" class="p2" x="-8" y="-14"/><use href="#P" class="p1"/>
+<path class="bar" d="M888 250H1204V334H888ZM888 418H1204V502H888ZM888 586H1204V670H888Z"/>
+<path class="holes" d="M874 148V653M1218 148V653"/>
+<g class="m">
+<text class="h" x="908" y="201">ManifestLine</text>
+<text class="l" x="908" y="272">name</text><text class="v" x="908" y="314">Lindqvist/Ada</text>
+<text class="l" x="908" y="356">dep</text><text class="v" x="908" y="398">0730</text>
+<text class="l" x="908" y="440">cargo</text><text class="v" x="908" y="482">BK02</text>
+<text class="l" x="908" y="524">cents</text><text class="v" x="908" y="566">001850</text>
+</g>
+<text class="c" x="860" y="712">has never seen a ticket</text>
+
+<path class="ln" stroke-opacity=".5" d="M420 295H480M420 379H480M420 463H480M420 547H480M800 295H860M800 379H860M800 463H860M800 547H860"/>
+<path class="band" d="M420 166H860V214H420ZM420 601H860V649H420Z"/>
+<rect class="ink" x="480" y="100" width="320" height="600" rx="5"/>
+<path class="slot" d="M480 166H800V214H480ZM480 601H800V649H480Z"/>
+<path class="hair" d="M500 337H780M500 421H780M500 505H780"/>
+<path class="arr" d="M502 238H778M768 229l10 9-10 9M778 580H502M512 571l-10 9 10 9"/>
+<g clip-path="url(#L)">
+<g class="go"><use href="#ah" x="200" y="175"/><use href="#ah" x="420" y="175"/></g>
+<g class="back"><use href="#ah" x="420" y="610"/><use href="#ah" x="640" y="610"/></g>
+</g>
+<g clip-path="url(#R)">
+<g class="go"><use href="#bh" x="420" y="175"/><use href="#bh" x="640" y="175"/></g>
+<g class="back"><use href="#bh" x="640" y="610"/><use href="#bh" x="860" y="610"/></g>
+</g>
+<path class="slit" d="M640 164V216M640 599V651"/>
+<g class="k">
+<text class="mid" x="640" y="144" font-size="26" font-weight="700">Only this knows both</text>
+<text class="r a e" x="612" y="302">First Last</text><text class="r m" x="668" y="302">Last/First</text>
+<text class="r a e" x="612" y="386">hh:mm</text><text class="r m" x="668" y="386">hhmm</text>
+<text class="r a e" x="612" y="470">number</text><text class="r m" x="668" y="470">BK + nn</text>
+<text class="r a e" x="612" y="554">euros</text><text class="r m" x="668" y="554">cents</text>
+<text class="c mid" x="640" y="683">whole lists, either way</text>
+</g>
+<use href="#sw" x="640" y="295"/><use href="#sw" x="640" y="379"/><use href="#sw" x="640" y="463"/><use href="#sw" x="640" y="547"/>
+</svg>
+
+<svg class="pic tall" viewBox="0 -10 390 800" role="img" aria-label="A ferry ticket above and a harbour manifest line below. A block in between turns each into the other, field by field, in both directions.">
+<clipPath id="U"><path d="M0 250H390V408H0Z"/></clipPath>
+<clipPath id="D"><path d="M0 408H390V566H0Z"/></clipPath>
+<use href="#t" class="t3" y="-14"/><use href="#t" class="t2" y="-7"/><use href="#t" class="t1"/>
+<path class="ln" stroke-dasharray="5 5" d="M42 96H350"/>
+<path class="code" stroke-width="26" d="M44 222H346"/>
+<text class="h" x="44" y="72">Ticket</text><text class="c e" x="348" y="72">has never seen a manifest</text>
+<text class="l" x="44" y="114">passenger</text><text class="v" x="44" y="139">Ada Lindqvist</text>
+<text class="l" x="222" y="114">departs</text><text class="v" x="222" y="139">07:30</text>
+<text class="l" x="44" y="165">bikes</text><text class="v" x="44" y="190">2</text>
+<text class="l" x="222" y="165">fare</text><text class="v" x="222" y="190">€18.50</text>
+
+<use href="#p" class="p3" y="14"/><use href="#p" class="p2" y="7"/><use href="#p" class="p1"/>
+<path class="bar" d="M46 628H344V682H46Z"/>
+<path class="holes" d="M35 584V732M355 584V732"/>
+<g class="m">
+<text class="h" x="56" y="593">ManifestLine</text>
+<text class="l" x="56" y="645">name</text><text class="v" x="56" y="670">Lindqvist/Ada</text>
+<text class="l" x="222" y="645">dep</text><text class="v" x="222" y="670">0730</text>
+<text class="l" x="56" y="701">cargo</text><text class="v" x="56" y="726">BK02</text>
+<text class="l" x="222" y="701">cents</text><text class="v" x="222" y="726">001850</text>
+</g>
+<text class="c" x="56" y="617">has never seen a ticket</text>
+
+<path class="band" d="M21 250H75V566H21ZM315 250H369V566H315Z"/>
+<rect class="ink" x="12" y="290" width="366" height="236" rx="4"/>
+<path class="slot" d="M21 290H75V526H21ZM315 290H369V526H315Z"/>
+<path class="arr" d="M88 340V478M82 471l6 7 6-7M303 478V340M297 347l6-7 6 7"/>
+<g clip-path="url(#U)">
+<g class="down"><use href="#av" x="25" y="92"/><use href="#av" x="25" y="250"/></g>
+<g class="up"><use href="#av" x="319" y="250"/><use href="#av" x="319" y="408"/></g>
+</g>
+<g clip-path="url(#D)">
+<g class="down"><use href="#bv" x="25" y="250"/><use href="#bv" x="25" y="408"/></g>
+<g class="up"><use href="#bv" x="319" y="408"/><use href="#bv" x="319" y="566"/></g>
+</g>
+<path class="slit" d="M20 408H76M314 408H370"/>
+<g class="k">
+<text class="mid" x="195" y="318" font-size="17" font-weight="700">Only this knows both</text>
+<text class="r a e" x="171" y="359">First Last</text><text class="r m" x="211" y="359">Last/First</text>
+<text class="r a e" x="171" y="395">hh:mm</text><text class="r m" x="211" y="395">hhmm</text>
+<text class="r a e" x="171" y="431">number</text><text class="r m" x="211" y="431">BK + nn</text>
+<text class="r a e" x="171" y="467">euros</text><text class="r m" x="211" y="467">cents</text>
+<text class="c mid" x="195" y="507">whole lists, either way</text>
+</g>
+<use href="#sw" x="191" y="354"/><use href="#sw" x="191" y="390"/><use href="#sw" x="191" y="426"/><use href="#sw" x="191" y="462"/>
+</svg>
+</body>
+</html>

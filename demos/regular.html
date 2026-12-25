@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mooring Serif, sheet 3</title>
+<style id="core">
+.regular {
+  --regular-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; /* needs real bold and italic cuts */
+  --regular-weight: 400;      /* the standard weight */
+  --regular-style: normal;    /* upright; "italic" would be the 400 italic */
+  --regular-size: 24cqi;      /* main word, relative to the block's width */
+  --regular-ink: #000;        /* main word and its tag */
+  --regular-kin: #b3b9bd;     /* the bold and italic relatives */
+  --regular-note: #62696e;    /* small tags */
+
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem 0;
+  margin: 0;
+  color: var(--regular-ink);
+  font-family: var(--regular-font);
+  font-weight: var(--regular-weight);
+  font-style: var(--regular-style);
+}
+.regular__word {
+  flex: 0 0 100%;
+  margin: 0 0 0 -.025em;
+  font-size: var(--regular-size);
+  line-height: .95;
+  white-space: nowrap;
+}
+.regular__tag,
+.regular__kin {
+  flex: 1 1 17rem;
+  margin: 0;
+}
+.regular__tag {
+  font-size: clamp(1.75rem, 4.2cqi, 4rem);
+  line-height: 1.2;
+}
+.regular__kin {
+  color: var(--regular-kin);
+  font-size: clamp(3.25rem, 9cqi, 9rem);
+  line-height: 1.1;
+}
+.regular__kin--bold { font-weight: 700; }
+.regular__kin--italic { font-style: italic; }
+.regular__kin small {
+  display: block;
+  margin-top: .25rem;
+  color: var(--regular-note);
+  font-size: 1.125rem;
+  font-weight: var(--regular-weight);
+  font-style: var(--regular-style);
+  line-height: 1.4;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+.sheet {
+  display: grid;
+  align-content: space-between;
+  gap: 1.75rem;
+  width: min(100%, 158svh);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3.1vw, 2.5rem) clamp(1.25rem, 3.75vw, 3rem);
+}
+/* drafting lines at the baseline and x-height of the main word */
+.sheet .regular__word::before {
+  content: "";
+  display: inline-block;
+  width: 100%;
+  height: calc(1ex + 2px);
+  margin: 0 -100% -1px 0;
+  border: solid #a5d5ee;
+  border-width: 2px 0;
+}
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 0;
+  color: #000;
+  font: 400 clamp(1.0625rem, 1.6vw, 1.25rem)/1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.text p { flex: 1 1 17rem; margin: 0; }
+.text p:first-child { padding-right: clamp(0rem, 5vw, 4rem); }
+.text i, .text b, .text p + p { color: #62696e; }
+</style>
+</head>
+<body>
+<main class="sheet">
+<!-- use:start -->
+<figure class="regular">
+  <p class="regular__kin regular__kin--bold">Harbour <small>700 / normal</small></p>
+  <p class="regular__kin regular__kin--italic">Harbour <small>400 / italic</small></p>
+  <p class="regular__word">Harbour</p>
+  <figcaption class="regular__tag">400 / normal</figcaption>
+  <p class="regular__kin regular__kin--bold regular__kin--italic">Harbour <small>700 / italic</small></p>
+</figure>
+<!-- use:end -->
+<div class="text">
+  <p>The <i>Petrel</i> leaves the east steps <b>at six</b>. Bring a coat, a paper for the crossing and small change for the tea urn.</p>
+  <p>Mooring Serif<br>Sheet 3 of 12</p>
+</div>
+</main>
+</body>
+</html>

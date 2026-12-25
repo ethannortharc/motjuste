@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knife lesson, 40 minutes, four questions</title>
+<style id="scene">
+:root{--ink:#14262e;--why:#cf2e20;--what:#1d4260;--how:#8fbcaa;--if:#f3c52f;--t:32s}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#e4ebee;color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,Helvetica,Arial,sans-serif}
+main{min-height:100vh;max-width:1360px;margin:0 auto;padding:22px 40px 18px;display:grid;
+grid-template-columns:1fr min(664px,calc(100vh - 104px)) 1fr;grid-template-rows:auto 1fr 1fr;
+grid-template-areas:"t t t" "d w a" "c w b";column-gap:8px}
+header{grid-area:t;text-align:center;font-size:19px;padding-bottom:8px}
+h1{display:inline;font-size:26px;font-weight:700;letter-spacing:-.01em;margin-right:10px}
+.wheel{grid-area:w;width:100%;align-self:center;display:block}
+section{padding:26px 0}
+.a{grid-area:a;padding-left:22px;--c:var(--why);--n:#fff;--i:0}
+.b{grid-area:b;padding-left:22px;--c:var(--what);--n:#fff;--i:1}
+.c{grid-area:c;--c:var(--how);--n:var(--ink);--i:2}
+.d{grid-area:d;--c:var(--if);--n:var(--ink);--i:3}
+.b,.c{align-self:end}
+h2{font:800 58px/1 "Avenir Next Condensed","Roboto Condensed","Arial Narrow","Segoe UI",sans-serif;white-space:nowrap;letter-spacing:-.015em;display:flex;align-items:center;gap:12px}
+h2 b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:var(--n);font-size:23px;line-height:36px;text-align:center;letter-spacing:0}
+.bar{display:block;height:6px;width:200px;margin:12px 0 14px;background:#c3d0d5}
+.bar::after{content:"";display:block;height:100%;background:var(--c);transform-origin:0 0}
+.who{font-size:16px;font-weight:600;margin-bottom:5px;color:#40565f}
+.say{font-size:20px;line-height:1.34;max-width:250px}
+
+svg text{font:700 25px "Avenir Next","Segoe UI",system-ui,Helvetica,Arial,sans-serif;fill:var(--ink)}
+svg .hub{font-size:32px;font-weight:800;text-anchor:middle}
+.trail{stroke-dasharray:40 40;stroke-dashoffset:15}
+.now{transform:rotate(225deg)}
+.q3{transform:translate(-5px,5px)}
+.q1{--x:5px;--y:-5px;--i:0}.q2{--x:5px;--y:5px;--i:1}.q3{--x:-5px;--y:5px;--i:2}.q4{--x:-5px;--y:-5px;--i:3}
+
+@media (prefers-reduced-motion:no-preference){
+.now{animation:turn var(--t) linear -4s infinite}
+.trail{animation:trail var(--t) linear -4s infinite}
+.q{animation:step var(--t) ease-in-out infinite;animation-delay:calc(var(--i)*8s - 36s)}
+.bar::after{animation:fill var(--t) linear infinite;animation-delay:calc(var(--i)*8s - 36s)}
+.stroke{animation:hone 3.2s ease-in-out infinite alternate}
+}
+@keyframes turn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes trail{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@keyframes step{0%,25%,100%{transform:translate(0,0)}3%,22%{transform:translate(var(--x),var(--y))}}
+@keyframes fill{0%{transform:scaleX(0)}25%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes hone{from{transform:translateX(-9px)}to{transform:translateX(11px)}}
+
+@media (max-width:1000px){
+main{max-width:560px;padding:14px 16px 16px;grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"t" "w" "a" "b" "c" "d";align-content:start}
+header{font-size:15px;padding-bottom:4px}
+h1{font-size:20px;margin-right:6px}
+.wheel{max-width:min(350px,100%);margin:0 auto 6px}
+section,.a,.b{padding:7px 0;display:grid;grid-template-columns:132px 1fr;grid-template-rows:auto 1fr;column-gap:12px;align-self:start}
+h2{font-size:28px;gap:7px;grid-area:1/1}
+h2 b{width:23px;height:23px;line-height:23px;font-size:15px}
+.bar{grid-area:2/1;width:122px;height:4px;margin:6px 0 0}
+.txt{grid-area:1/2/3/3}
+.who{font-size:13px;margin-bottom:1px}
+.say{font-size:14.5px;line-height:1.28;max-width:none}
+svg text{font-size:27px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Sharpening a kitchen knife</h1> one 40-minute lesson</header>
+
+<svg class="wheel" viewBox="0 0 680 680" role="img" aria-label="A lesson clock in four quarters: a dull knife crushing a tomato, the edge drawn in section, the knife on a whetstone, then other tools to try">
+<defs>
+<clipPath id="A"><path d="M3-3V-256A256 256 0 0 1 256-3Z"/></clipPath>
+<clipPath id="B"><path d="M3 3H256A256 256 0 0 1 3 256Z"/></clipPath>
+<clipPath id="C"><path d="M-3 3V256A256 256 0 0 1-256 3Z"/></clipPath>
+<clipPath id="D"><path d="M-3-3H-256A256 256 0 0 1-3-256Z"/></clipPath>
+<rect id="bg" x="-260" y="-260" width="520" height="520"/>
+<g id="knife">
+<path d="M0 0H-100Q-160 4-185 36Q-120 43 0 42Z" fill="#f5f9fa"/>
+<path d="M-185 36Q-120 43 0 42V32Q-110 33-185 36Z" fill="#a9bbc2"/>
+<path d="M-2-1H82Q92 0 91 12Q90 25 80 24L0 20Z" fill="#14262e"/>
+<path d="M22 11h.1M46 11h.1M70 12h.1" stroke="#a9bbc2" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="half"><path d="M-7 4L0-68Q10-36 7 4Z" fill="#f5f9fa"/><path d="M0 2V30" stroke="#14262e" stroke-width="8"/><circle cy="43" r="12" fill="none" stroke="#14262e" stroke-width="7"/></g>
+<path id="drop" d="M0-11Q8 0 0 5Q-8 0 0-11Z"/>
+</defs>
+<g transform="translate(340 340)">
+
+<g class="q q1"><g clip-path="url(#A)">
+<use href="#bg" fill="#f8b7a5"/>
+<path d="M0-44H260V0H0Z" fill="#7b2a22"/>
+<use href="#knife" transform="translate(166 -166) scale(.78)"/>
+<path d="M44-44Q60-54 90-52H196Q226-53 238-44Z" fill="#ee6a4e"/>
+<path d="M62-86C62-128 88-146 112-134C126-127 148-127 162-134C188-146 212-128 212-86C212-56 190-45 137-45C84-45 62-56 62-86Z" fill="#cf2e20"/>
+<path d="M118-128Q124-112 116-98M137-127V-104M156-128Q150-112 159-98" fill="none" stroke="#8f1a12" stroke-width="4" stroke-linecap="round"/>
+<path d="M78-90Q79-108 90-116" fill="none" stroke="#f8b7a5" stroke-width="6" stroke-linecap="round"/>
+<path d="M186-130l3-14 5 12 14-3-9 11 10 9-14-2-4 12-4-12-13 1 9-9Z" fill="#3f7a45"/>
+<g fill="#cf2e20"><use href="#drop" transform="translate(42 -92) rotate(-60)"/><use href="#drop" transform="translate(30 -66) rotate(-80) scale(.8)"/><use href="#drop" transform="translate(231 -80) rotate(65)"/></g>
+</g></g>
+
+<g class="q q2"><g clip-path="url(#B)">
+<use href="#bg" fill="#1d4260"/>
+<path d="M91 0V73L125 200L159 73V0Z" fill="#dbe8ee"/>
+<path d="M91 73L125 200L159 73Z" fill="#8fb4c8"/>
+<path d="M125 0V232" stroke="#1d4260" stroke-width="2.5" stroke-dasharray="9 6"/>
+<path d="M125 200V214" stroke="#fff" stroke-width="2.5"/>
+<path d="M125 98A102 102 0 0 1 151 101" fill="none" stroke="#cf2e20" stroke-width="5"/>
+<path d="M155 98H170M88 189L117 199" stroke="#fff" stroke-width="2.5"/>
+<path d="M126 194Q127 205 117 204" fill="none" stroke="#f3c52f" stroke-width="5" stroke-linecap="round"/>
+<text x="175" y="107" style="fill:#fff">15°</text>
+<text x="83" y="195" text-anchor="end" style="fill:#fff">burr</text>
+</g></g>
+
+<g class="q q3"><g clip-path="url(#C)">
+<use href="#bg" fill="#8fbcaa"/>
+<path d="M-260 180H0V260H-260Z" fill="#4f8272"/>
+<path d="M-178 150H-22V180H-178Z" fill="#33484f"/>
+<path d="M-178 140H-22V152H-178Z" fill="#b9ccd0"/>
+<g class="stroke"><use href="#knife" transform="translate(-78 113) scale(.65)"/></g>
+<path d="M-158 91H-82M-148 82L-159 91L-148 100M-92 82L-81 91L-92 100" fill="none" stroke="#14262e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="-120" y="75" text-anchor="middle">10 ×</text>
+<g fill="#e4f2f3"><use href="#drop" x="-150" y="172"/><use href="#drop" x="-104" y="194"/><use href="#drop" x="-52" y="174"/></g>
+</g></g>
+
+<g class="q q4"><g clip-path="url(#D)">
+<use href="#bg" fill="#f3c52f"/>
+<path d="M-128-92H-214Q-230-90-233-68q5 8 10 0t0 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0q5 8 10.500 0Z" fill="#f5f9fa"/>
+<path d="M-130-93H-76Q-68-92-69-82Q-70-73-78-73H-130Z" fill="#14262e"/>
+<g transform="translate(-68 -166)"><use href="#half" transform="rotate(24)"/><use href="#half" transform="rotate(-24)"/><circle r="4" fill="#14262e"/></g>
+<rect x="-160" y="-191" width="20" height="40" rx="6" fill="#14262e"/>
+<path d="M-157-151H-143V-112L-157-122Z" fill="#f5f9fa"/>
+<path d="M-157-122L-143-112V-130H-157Z" fill="#a9b7b0"/>
+</g></g>
+
+<circle r="60" fill="#e4ebee"/>
+<g class="hub-n"><text class="hub" x="22" y="-10">1</text><text class="hub" x="22" y="34">2</text><text class="hub" x="-22" y="34">3</text><text class="hub" x="-22" y="-10">4</text></g>
+<path d="M0-52V52M-52 0H52" stroke="#a9bbc2" stroke-width="2"/>
+
+<g fill="none" transform="rotate(-90)">
+<circle r="294" stroke="#14262e" stroke-width="8" pathLength="400" stroke-dasharray="1.200 8.800" stroke-dashoffset=".6"/>
+<circle r="272" stroke="#c3d0d5" stroke-width="6"/>
+<circle class="trail" r="272" stroke="#14262e" stroke-width="6" pathLength="40"/>
+</g>
+<g class="now"><path d="M-10-287L17-272L-10-257Z" fill="#14262e" stroke="#e4ebee" stroke-width="3" stroke-linejoin="round"/></g>
+<text y="-308" text-anchor="middle">0 min</text>
+<text x="304" y="9">10</text>
+<text y="327" text-anchor="middle">20</text>
+<text x="-304" y="9" text-anchor="end">30</text>
+</g>
+</svg>
+
+<section class="a"><h2><b>1</b>Why?</h2><i class="bar"></i><div class="txt"><p class="who">Innovative learner</p><p class="say">A dull edge slips off the tomato and into your thumb.</p></div></section>
+<section class="b"><h2><b>2</b>What?</h2><i class="bar"></i><div class="txt"><p class="who">Analytic learner</p><p class="say">Two 15° bevels meet. A burr says you reached the edge.</p></div></section>
+<section class="c"><h2><b>3</b>How?</h2><i class="bar"></i><div class="txt"><p class="who">Common-sense learner</p><p class="say">Ten strokes a side on the wet stone. Now you try.</p></div></section>
+<section class="d"><h2><b>4</b>What if?</h2><i class="bar"></i><div class="txt"><p class="who">Dynamic learner</p><p class="say">It’s a bread knife? Scissors? A chisel? Work out what changes.</p></div></section>
+</main>
+</body>
+</html>

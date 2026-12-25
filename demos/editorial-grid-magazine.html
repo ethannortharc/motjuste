@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>White Harvest · Brackwater 31</title>
+<style id="core">
+.editorial-grid-magazine {
+  --columns: 1fr 2.1fr 1.2fr;               /* narrow, broad, narrow */
+  --paper: #f5f0e5;
+  --ink: #1d1b19;
+  --accent: #b3341f;                        /* drop cap and pull quote */
+  --text: clamp(17px, 1.33vw, 21px);        /* body size, sets the scale */
+  --leading: calc(var(--text) * 1.47);
+  --cap-lines: 5;                           /* depth of the drop cap */
+  --margin: clamp(20px, 3.75vw, 72px);      /* page margin, image bleeds over it */
+  --gap: clamp(20px, 2.2vw, 44px);
+  --hang: 10vw;                             /* how far the quote cuts into the image */
+  --display: Didot, "Bodoni 72", "Bodoni MT", Georgia, "Times New Roman", serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", "Gill Sans", "Segoe UI", Helvetica, sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--gap) * .8) var(--gap);
+  padding: calc(var(--margin) * .4) var(--margin) calc(var(--margin) * .6);
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text)/var(--leading) var(--serif);
+}
+.editorial-grid-magazine :where(h1, p, figure, blockquote) { margin: 0; }
+.editorial-grid-magazine__title { font: 400 22vw/.82 var(--display); letter-spacing: -.035em; }
+.editorial-grid-magazine__deck { font-size: 1.28em; line-height: 1.25; font-style: italic; text-wrap: pretty; }
+.editorial-grid-magazine__byline {
+  margin-top: 14px; padding-top: 10px; border-top: 1px solid;
+  font: 600 13px/1.5 var(--sans); letter-spacing: .02em;
+}
+.editorial-grid-magazine__cap {
+  float: left; margin-right: .06em; color: var(--accent);
+  height: calc(var(--cap-lines) * var(--leading));
+  font: 400 calc(var(--cap-lines) * var(--leading) * 1.27)/calc(var(--cap-lines) * var(--leading)) var(--display);
+}
+@supports (text-box: trim-both cap alphabetic) {   /* exact cap-to-baseline fit */
+  .editorial-grid-magazine__cap { height: auto; margin-top: calc(var(--leading) * .29); text-box: trim-both cap alphabetic; }
+}
+.editorial-grid-magazine__side { font-size: .88em; line-height: 1.47; hyphens: auto; }
+.editorial-grid-magazine__image {
+  position: relative; overflow: hidden;
+  min-height: clamp(230px, 24vw, 460px);
+  margin-inline: calc(var(--margin) * -1) !important;
+}
+.editorial-grid-magazine__image > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.editorial-grid-magazine__image figcaption {
+  position: absolute; left: 0; bottom: 0;
+  padding: 7px 14px 7px var(--margin);
+  background: var(--paper); font: 13px/1.3 var(--sans);
+}
+.editorial-grid-magazine__quote {
+  position: relative; padding-block: 14px; background: var(--paper); color: var(--accent);
+  font: 400 clamp(36px, 3.1vw, 58px)/1.05 var(--display);
+  letter-spacing: -.015em; text-indent: -.4em; padding-left: .4em; text-wrap: balance;
+}
+.editorial-grid-magazine__quote cite {
+  display: block; margin-top: 8px; color: var(--ink);
+  font: 600 13px/1.4 var(--sans); letter-spacing: .02em; text-indent: 0;
+}
+@media (min-width: 900px) {
+  .editorial-grid-magazine {
+    grid-template: "title title title" auto "intro lead side" auto "image image end" 1fr / var(--columns);
+  }
+  .editorial-grid-magazine__title { grid-area: title; font-size: 14vw; }
+  .editorial-grid-magazine__intro { grid-area: intro; }
+  .editorial-grid-magazine__lead { grid-area: lead; }
+  .editorial-grid-magazine__side { grid-area: side; }
+  .editorial-grid-magazine__side--end { grid-area: end; }
+  .editorial-grid-magazine__image {
+    grid-area: image;
+    margin: 0 0 calc(var(--margin) * -.6) calc(var(--margin) * -1) !important;
+  }
+  .editorial-grid-magazine__quote {
+    margin: 24px 0 0 calc((var(--gap) + var(--hang)) * -1) !important;
+    padding-left: 38px;
+  }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100svh; display: grid; grid-template: auto 1fr / minmax(0, 1fr); background: #f5f0e5; color: #1d1b19; }
+.folio {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin: 0 clamp(20px, 3.75vw, 72px); padding: 17px 0 9px; border-bottom: 1px solid;
+  font: 600 13px/1.4 "Avenir Next", "Gill Sans", "Segoe UI", Helvetica, sans-serif;
+}
+.folio span:nth-child(2) { font-weight: 400; }
+</style>
+</head>
+<body>
+<header class="folio"><span>Brackwater</span><span>Issue 31, late summer</span><span>48</span></header>
+<!-- use:start -->
+<article class="editorial-grid-magazine">
+  <h1 class="editorial-grid-magazine__title">White Harvest</h1>
+  <figure class="editorial-grid-magazine__image">
+    <svg viewBox="0 0 900 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A raker in a wide hat crosses a patchwork of salt pans, the red sun reflected in the water">
+      <defs><g id="salt-cone"><path fill="#1d1b19" opacity=".4" d="M28 5 56 0 124 15z"/><path fill="#fbf8f0" d="M0 0 28-46 56 0Q28 11 0 0z"/><path fill="#c8b79e" d="M28-46 56 0Q46 5 33 5z"/></g></defs>
+      <path fill="#5f7678" d="M0 0h900v360H0z"/>
+      <g transform="skewX(-20)">
+        <path fill="#2c3e42" d="M120 0h170v70H120zM930 0h150v70H930zM560 70h140v80H560zM90 150h240v95H90zM650 245h250v115H650z"/>
+        <path fill="#dda68e" d="M400 0h200v70H400zM0 70h200v80H0zM780 150h200v95H780zM240 245h230v115H240z"/>
+        <path fill="#d9c49c" d="M600 0h160v70H600zM340 70h220v80H340zM520 150h260v95H520z"/>
+      </g>
+      <circle cx="400" cy="172" r="134" style="fill:var(--accent)"/>
+      <g transform="skewX(-20)">
+        <path fill="#fbf8f0" d="M290 0h110v70H290zM700 70h200v80H700zM470 245h180v115H470zM900 245h200v115H900z"/>
+        <path fill="none" stroke="#efe6d3" stroke-width="6" d="M0 70h1100M0 150h1100M0 245h1100M120 0v70M290 0v70M400 0v70M600 0v70M760 0v70M930 0v70M200 70v80M340 70v80M560 70v80M700 70v80M900 70v80M90 150v95M330 150v95M520 150v95M780 150v95M980 150v95M240 245v115M470 245v115M650 245v115M900 245v115"/>
+      </g>
+      <g fill="#1d1b19">
+        <path d="M371 166h28l13 56h-54zM366 220h13l-2 42h-10zM391 220h13l3 42h-10z"/>
+        <circle cx="385" cy="155" r="9"/>
+        <path fill="#fbf8f0" d="M357 152 385 131 413 152z"/>
+        <path fill="none" stroke="#1d1b19" stroke-width="7" stroke-linecap="round" d="M376 173 412 199M394 172 436 214"/>
+        <path fill="none" stroke="#1d1b19" stroke-width="4" d="M352 158 522 272M508 288 534 254"/>
+      </g>
+      <use href="#salt-cone" x="560" y="296"/><use href="#salt-cone" x="634" y="304"/><use href="#salt-cone" x="596" y="338"/>
+    </svg>
+    <figcaption>Pan fourteen, an hour after sunrise</figcaption>
+  </figure>
+  <div class="editorial-grid-magazine__intro">
+    <p class="editorial-grid-magazine__deck">On the Salgueira flats, eleven families still rake the sea by hand, one shallow pan at a time.</p>
+    <p class="editorial-grid-magazine__byline">Words by Inês Falgar<br>Pictures by Tomas Reek</p>
+  </div>
+  <p class="editorial-grid-magazine__lead"><span class="editorial-grid-magazine__cap">B</span>efore first light the pans at Salgueira are the colour of slate, and so still that Marta Vilar tests them with a fingertip. She walks the clay ridges barefoot, a rake twice her height on one shoulder, reading each square of water for the skin that means salt. Some mornings there is none. On others the whole flat has turned overnight, white to the sea wall, and eleven families have until noon to bring it in.</p>
+  <p class="editorial-grid-magazine__side">The work has barely changed. Sea water is let in at the spring tide and led through forty-two basins, each a little shallower than the last. Wind does most of it. By August the brine is down to a hand’s depth and faintly pink, and crystals begin to knit at the corners. Pull too early and they melt; too late and they set like stone.</p>
+  <div class="editorial-grid-magazine__side editorial-grid-magazine__side--end">
+    <blockquote class="editorial-grid-magazine__quote">“You don’t make salt. You agree to wait for it.”<cite>Amadeu Roque, raker</cite></blockquote>
+    <p>At noon the rakes go down. Forty cones stand along the ridge, and by evening the pans are filling again. Nobody counts them until they are dry.</p>
+  </div>
+</article>
+<!-- use:end -->
+</body>
+</html>

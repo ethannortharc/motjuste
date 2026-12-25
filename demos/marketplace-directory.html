@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shedshare: rent a garden workshop nearby</title>
+<style id="core">
+.marketplace-directory {
+  --leaf: #2e5e3a;   /* hero and selected states */
+  --clay: #b5482a;   /* search button and host invitation */
+  --cream: #fcf5e7;  /* page */
+  --ink: #232c1d;    /* text and focus ring */
+  --width: 1140px;   /* content width */
+  --cols: 4;         /* listings per row */
+  --turn: 18s;       /* one full carousel loop */
+  --display: Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Heading", Georgia, serif;
+  --next: translateX(calc(-100% - 24px));
+  --run: running;
+  display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px;
+  font: 15px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--cream);
+}
+.marketplace-directory * { box-sizing: border-box; }
+.marketplace-directory > * { padding-inline: max(20px, (100% - var(--width)) / 2); }
+.marketplace-directory :is(h1, h2, p, ul) { margin: 0; padding: 0; list-style: none; }
+.marketplace-directory h2 { font: 700 22px/1.2 var(--display); }
+.marketplace-directory :focus-visible, .marketplace-directory label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.marketplace-directory label { position: relative; }
+.marketplace-directory [type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+/* hero: the search bar is the ground everything stands on */
+.marketplace-directory__hero { display: grid; grid-template-columns: 1fr auto; align-items: end; padding-block: 8px 28px; background: var(--leaf); color: #fff; }
+.marketplace-directory__hero h1 { font: 700 clamp(36px, 4.1vw, 54px)/1.02 var(--display); letter-spacing: -.02em; }
+.marketplace-directory__hero p { margin: 10px 0 22px; font-size: 17px; }
+.marketplace-directory__art { display: block; width: min(640px, 50vw); height: auto; }
+.marketplace-directory__search { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr 1fr auto; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 14px 30px #0005; }
+.marketplace-directory__search label { padding: 7px 18px; border-left: 1px solid #ddd6c4; font-size: 13px; font-weight: 700; }
+.marketplace-directory__search label:first-child { border: 0; }
+.marketplace-directory__search :is(input, select) { display: block; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 18px; font-weight: 400; }
+.marketplace-directory__search ::placeholder { color: #666c5e; opacity: 1; }
+.marketplace-directory__search button { padding: 12px 36px; border: 0; border-radius: 10px; background: var(--clay); color: #fff; font: 700 18px/1.4 var(--display); cursor: pointer; }
+
+/* categories filter the listings */
+.marketplace-directory__chips { display: flex; gap: 10px; }
+.marketplace-directory__chips label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; border: 1.5px solid #d9cba9; border-radius: 99px; background: #fff; font-weight: 600; }
+.marketplace-directory__chips label:hover { border-color: var(--leaf); }
+.marketplace-directory__chips svg { width: 22px; height: 22px; }
+.marketplace-directory label:has([type=radio]:checked) { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+
+/* featured carousel: Play, Pause and page numbers are one radio group */
+.marketplace-directory__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.marketplace-directory__controls { display: flex; padding: 3px; border-radius: 99px; background: #efe2c5; font-size: 14px; font-weight: 600; }
+.marketplace-directory__controls label { padding: 4px 12px; border-radius: 99px; }
+.marketplace-directory__view { overflow: hidden; overflow: clip; }
+.marketplace-directory__track { display: flex; gap: 24px; transition: transform .5s; animation: marketplace-directory-turn var(--turn) ease-in-out infinite var(--run); }
+.marketplace-directory__page { flex: 0 0 100%; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 18px 24px; }
+.marketplace-directory__page a { display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 0 8px; color: inherit; font-size: 14px; text-decoration: none; }
+.marketplace-directory__page b { font-size: 15px; }
+.marketplace-directory__page :is(svg, img) { grid-column: 1 / -1; width: 100%; aspect-ratio: 176 / 100; margin-bottom: 9px; border-radius: 12px; background: linear-gradient(#0000 87%, #7f9f55 0) var(--sky, #dfe8c8); }
+.marketplace-directory__page a:hover b { text-decoration: underline; }
+.marketplace-directory__page a:focus-visible { outline-offset: -3px; }
+.marketplace-directory__page use + use { transform: translate(124px, 64px) scale(.28); }
+@keyframes marketplace-directory-turn { 0%, 45%, 100% { transform: none; } 50%, 95% { transform: var(--next); } }
+.marketplace-directory__featured:has([value=pause]:checked, .marketplace-directory__view:hover) { --run: paused; }
+.marketplace-directory__featured:has([value="1"]:checked) .marketplace-directory__track { animation: none; }
+.marketplace-directory__featured:has([value="2"]:checked) .marketplace-directory__track { animation: none; transform: var(--next); }
+.marketplace-directory__track:has(> :first-child :focus-visible) { animation: none !important; transform: none !important; }
+.marketplace-directory__track:has(> :last-child :focus-visible) { animation: none; transform: var(--next); }
+.marketplace-directory:not(:has([value=all]:checked)) .marketplace-directory__track { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); animation: none; transform: none; }
+.marketplace-directory:not(:has([value=all]:checked)) .marketplace-directory__page { display: contents; }
+.marketplace-directory:not(:has([value=all]:checked)) .marketplace-directory__controls { visibility: hidden; }
+.marketplace-directory:has([value=pottery]:checked) [data-kind]:not([data-kind=pottery]),
+.marketplace-directory:has([value=wood]:checked) [data-kind]:not([data-kind=wood]),
+.marketplace-directory:has([value=bikes]:checked) [data-kind]:not([data-kind=bikes]),
+.marketplace-directory:has([value=print]:checked) [data-kind]:not([data-kind=print]),
+.marketplace-directory:has([value=plants]:checked) [data-kind]:not([data-kind=plants]) { display: none; }
+
+/* trust for guests, invitation for hosts */
+.marketplace-directory__foot { display: grid; grid-template-columns: 1fr auto; gap: 24px; margin-top: auto; }
+.marketplace-directory__foot > * { display: flex; align-items: center; gap: 14px 22px; padding: 16px 20px; border-radius: 14px; font-size: 13px; }
+.marketplace-directory__foot h2 { font-size: 19px; }
+.marketplace-directory__trust { background: #dfe8c8; }
+.marketplace-directory__trust > svg { flex: none; width: 38px; height: 38px; }
+.marketplace-directory__trust ul { flex: 1; display: flex; justify-content: space-between; gap: 8px 18px; }
+.marketplace-directory__trust b { display: block; font-size: 14px; }
+.marketplace-directory__host { justify-content: space-between; background: var(--clay); color: #fff; }
+.marketplace-directory__host a { flex: none; padding: 11px 18px; border-radius: 10px; background: var(--cream); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .marketplace-directory { --cols: 2; }
+  .marketplace-directory__hero, .marketplace-directory__foot { grid-template-columns: minmax(0, 1fr); }
+  .marketplace-directory__hero p { margin-bottom: 14px; }
+  .marketplace-directory__art { width: 100%; }
+  .marketplace-directory__search { grid-template-columns: 1fr 1fr; }
+  .marketplace-directory__search :is(label:first-child, button) { grid-column: 1 / -1; }
+  .marketplace-directory__search label { padding-inline: 12px; }
+  .marketplace-directory__search label:nth-child(2) { border-left: 0; }
+  .marketplace-directory__chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .marketplace-directory__chips label { flex-direction: column; gap: 2px; min-height: 58px; border-radius: 14px; }
+  .marketplace-directory__page { column-gap: 14px; }
+  .marketplace-directory__trust, .marketplace-directory__trust ul { flex-wrap: wrap; }
+  .marketplace-directory__trust ul { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { /* still first page, stepped by hand */
+  .marketplace-directory__track { animation: none; transition: none; }
+  .marketplace-directory__controls label:nth-child(-n+2) { display: none; }
+  .marketplace-directory__controls:has([value=play]:checked) label:nth-child(3) { background: var(--leaf); color: #fff; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #fcf5e7; }
+body > main { flex: 1; }
+.top { display: flex; align-items: center; gap: 28px; height: 58px; padding-inline: max(20px, (100% - 1140px) / 2); background: #2e5e3a; font: 600 15px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.top a { color: #fff; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.top a:focus-visible { outline: 3px solid #ffe08a; outline-offset: 4px; }
+.top a:first-child { margin-right: auto; font: 700 23px/1 Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Heading", Georgia, serif; }
+@media (max-width: 600px) { .top a:nth-child(2), .top a:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a href="#home">Shedshare</a><a href="#how">How it works</a><a href="#messages">Messages</a><a href="#sign-in">Sign in</a></header>
+<!-- use:start -->
+<main class="marketplace-directory">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<pattern id="boards" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0v8" stroke="#000" stroke-opacity=".25"/></pattern>
+<symbol id="shed-a" viewBox="0 0 176 100"><path d="M50 90V42l38-26 38 26v48z" style="fill:var(--w)"/><path d="M50 90V42l38-26 38 26v48z" fill="url(#boards)"/><path d="M42 46 88 14l46 32" fill="none" stroke-width="7" style="stroke:var(--r)"/><path d="M60 54h22v36H60z" style="fill:var(--d)"/><path d="M94 53h22v18H94zM105 53v18M94 62h22" fill="#ffe08a" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="shed-b" viewBox="0 0 176 100"><path d="M40 46h96v44H40z" style="fill:var(--w)"/><path d="M40 46h96v44H40z" fill="url(#boards)"/><path d="m34 48 12-28h84l12 28z" style="fill:var(--r)"/><path d="M50 55h32v35H50z" style="fill:var(--d)"/><path d="M66 55v35" stroke="#0005"/><path d="M94 57h32v16H94zM110 57v16" fill="#ffe08a" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="shed-c" viewBox="0 0 176 100"><path d="M46 90V30l84 14v46z" style="fill:var(--w)"/><path d="M46 90V30l84 14v46z" fill="url(#boards)"/><path d="m40 27 96 17" stroke-width="7" style="stroke:var(--r)"/><path d="M102 55h18v35h-18z" style="fill:var(--d)"/><path d="M56 50h38v22H56zM75 50v22" fill="#ffe08a" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="pot" viewBox="0 0 24 24"><path d="M8 3h8v3c4 3 5 6 5 9 0 4-3 7-5 7H8c-2 0-5-3-5-7 0-3 1-6 5-9z" fill="#c9623d"/><path d="M4 13h16" stroke="#fbeed3" stroke-width="2"/></symbol>
+<symbol id="logs" viewBox="0 0 24 24"><g fill="#e2ae72" stroke="#7a4a26" stroke-width="1.6"><circle cx="12" cy="7.500" r="5"/><circle cx="6.500" cy="17" r="5"/><circle cx="17.500" cy="17" r="5"/></g></symbol>
+<symbol id="bike" viewBox="0 0 24 24"><path d="M10 16.500a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0zm13 0a4.500 4.500 0 1 1-9 0 4.500 4.500 0 0 1 9 0zm-17.500 0L9 9h7l2.500 7.500M9 9l3 7.500H5.500M7 6h4M9 9 8 6m8 3-1-4h3" fill="none" stroke="currentColor" stroke-width="1.700"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M4 2h16v20H4z" fill="#fff" stroke="#7a4a26" stroke-width="1.500"/><circle cx="12" cy="10" r="4.500" fill="#c9623d"/><path d="M7 18h10" stroke="#2e5e3a" stroke-width="2"/></symbol>
+<symbol id="sprout" viewBox="0 0 24 24"><path d="M12 14C4 13 3 7 4 3c5 1 8 5 8 11 0-6 3-10 8-10 1 5-2 10-8 10z" fill="#6f9f4a"/><path d="M6 14h12l-2 8H8z" fill="#c9623d"/></symbol>
+</svg>
+<section class="marketplace-directory__hero">
+<div><h1>Rent the shed<br>next door</h1><p>Kilns, lathes and bike stands, by the hour.</p></div>
+<svg class="marketplace-directory__art" viewBox="0 0 388 90" aria-hidden="true"><path d="M0 90V62a25 20 0 0 1 48 0 25 26 0 0 1 49 0 25 18 0 0 1 48 0 25 28 0 0 1 49 0 25 18 0 0 1 48 0 25 26 0 0 1 49 0 25 20 0 0 1 48 0 25 24 0 0 1 49 0v28z" fill="#5c8c46"/>
+<use href="#shed-b" x="-24" width="176" height="100" style="--w:#f3dfb4;--r:#c9623d;--d:#48794a"/><use href="#shed-a" x="106" width="176" height="100" style="--w:#cf6a45;--r:#fbeed3;--d:#7d3019"/><use href="#shed-c" x="236" width="176" height="100" style="--w:#a9c47f;--r:#1d3a25;--d:#f0c25b"/>
+<use href="#pot" x="118" y="69" width="21" height="21"/><use href="#bike" x="238" y="62" width="32" height="32"/></svg>
+<!-- in production, replace method="dialog" with action="/search" -->
+<form class="marketplace-directory__search" role="search" method="dialog">
+<label>What<input name="what" placeholder="Wheel, lathe, bike stand"></label>
+<label>Where<input name="where" value="Fernhollow"></label>
+<label>When<select name="when"><option>Any weekend<option>Saturday<option>Evenings</select></label>
+<button>Search</button>
+</form>
+</section>
+<div class="marketplace-directory__chips" role="radiogroup" aria-label="Category">
+<label><input type="radio" name="kind" value="all" checked>All sheds</label>
+<label><input type="radio" name="kind" value="pottery"><svg aria-hidden="true"><use href="#pot"/></svg>Pottery</label>
+<label><input type="radio" name="kind" value="wood"><svg aria-hidden="true"><use href="#logs"/></svg>Woodwork</label>
+<label><input type="radio" name="kind" value="bikes"><svg aria-hidden="true"><use href="#bike"/></svg>Bikes</label>
+<label><input type="radio" name="kind" value="print"><svg aria-hidden="true"><use href="#sheet"/></svg>Printing</label>
+<label><input type="radio" name="kind" value="plants"><svg aria-hidden="true"><use href="#sprout"/></svg>Seedlings</label>
+</div>
+<section class="marketplace-directory__featured" aria-roledescription="carousel" aria-label="Featured sheds">
+<div class="marketplace-directory__bar"><h2>Featured near Fernhollow</h2>
+<div class="marketplace-directory__controls" role="radiogroup" aria-label="Slideshow">
+<label><input type="radio" name="show" value="play" checked>Play</label><label><input type="radio" name="show" value="pause">Pause</label><label><input type="radio" name="show" value="1" aria-label="Page 1">1</label><label><input type="radio" name="show" value="2" aria-label="Page 2">2</label>
+</div></div>
+<div class="marketplace-directory__view"><div class="marketplace-directory__track">
+<div class="marketplace-directory__page">
+<a href="#wheelhouse" data-kind="pottery" style="--w:#cf6a45;--r:#7d3019;--d:#fbeed3;--sky:#f7dca8"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-a"/><use href="#pot"/></svg><b>The Wheelhouse</b><span>★ 4.9</span><span>Hosted by Marit</span><b>£9/hr</b></a>
+<a href="#larch" data-kind="wood" style="--w:#7ba35f;--r:#2c4a30;--d:#f0c25b"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-b"/><use href="#logs"/></svg><b>Larch &amp; Lathe</b><span>★ 4.8</span><span>Hosted by Tobias</span><b>£12/hr</b></a>
+<a href="#spoke" data-kind="bikes" style="--w:#f6e6c3;--r:#b5482a;--d:#2e5e3a;--sky:#b7d2c4"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-c"/><use href="#bike"/></svg><b>Spoke End</b><span>★ 5.0</span><span>Hosted by Imani</span><b>£6/hr</b></a>
+<a href="#ink" data-kind="print" style="--w:#3d6e47;--r:#1d3a25;--d:#e08a62;--sky:#f3c7ab"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-a"/><use href="#sheet"/></svg><b>Ink Loft</b><span>★ 4.9</span><span>Hosted by Priya</span><b>£11/hr</b></a>
+</div>
+<div class="marketplace-directory__page">
+<a href="#kiln" data-kind="pottery" style="--w:#f0c25b;--r:#7d3019;--d:#b5482a;--sky:#cfe0d2"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-c"/><use href="#pot"/></svg><b>Kiln Corner</b><span>★ 4.7</span><span>Hosted by Owen</span><b>£10/hr</b></a>
+<a href="#fernside" data-kind="plants" style="--w:#d5e8dc;--r:#fff;--d:#7fae90;--sky:#f3c7ab"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-a"/><use href="#sprout"/></svg><b>Fernside</b><span>★ 4.9</span><span>Hosted by Beatriz</span><b>£5/hr</b></a>
+<a href="#chisel" data-kind="wood" style="--w:#cf6a45;--r:#2c4a30;--d:#f6e6c3"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-b"/><use href="#logs"/></svg><b>Chisel Yard</b><span>★ 4.8</span><span>Hosted by Hana</span><b>£14/hr</b></a>
+<a href="#patch" data-kind="bikes" style="--w:#7ba35f;--r:#b5482a;--d:#fbeed3;--sky:#f7dca8"><svg viewBox="0 0 176 100" aria-hidden="true"><use href="#shed-a"/><use href="#bike"/></svg><b>Patch &amp; Pump</b><span>★ 4.6</span><span>Hosted by Dev</span><b>£4/hr</b></a>
+</div>
+</div></div>
+</section>
+<div class="marketplace-directory__foot">
+<section class="marketplace-directory__trust">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 9 3v8c0 5-4 9-9 11-5-2-9-6-9-11V4z" fill="#2e5e3a"/><path d="m7.500 12 3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.200"/></svg>
+<h2>Safe to knock</h2>
+<ul><li><b>Verified hosts</b>ID and address checked</li><li><b>Payment held</b>Until you are inside</li><li><b>Tools covered</b>Up to £2,000 a visit</li></ul>
+</section>
+<section class="marketplace-directory__host"><div><h2>Shed sitting idle?</h2><p>Hosts keep 90% of each hire</p></div><a href="#list">List your shed</a></section>
+</div>
+</main>
+<!-- use:end -->
+</body>
+</html>

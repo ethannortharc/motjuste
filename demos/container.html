@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skarn Ferries: three apps, one server</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#10262e;--page:#dde8ea;--paper:#fbfdfc}
+body{background:var(--page);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+main{
+  --t:scaleY(.86);--b:translateY(20px);--flow:0 20px;--stem:0 16px;
+  position:relative;min-height:max(640px,100vh);padding:28px 48px;
+  display:grid;grid-template:1fr auto/repeat(3,minmax(0,1fr));gap:0 20px
+}
+/* the operating system: floor and walls in one piece */
+main::before{content:"";position:absolute;inset:128px 28px 28px;background:var(--ink);border-radius:0 0 10px 10px}
+section{position:relative;display:flex;flex-direction:column;min-width:0}
+section:nth-of-type(1){--hue:#93cbea;--u:40%}
+section:nth-of-type(2){--hue:#a8d6b4;--u:50%}
+section:nth-of-type(3){--hue:#ff7443;--u:100%}
+
+.img{
+  position:relative;height:64px;margin-bottom:36px;padding:21px 12px 0;
+  display:flex;gap:9px;align-items:center;justify-content:center;
+  font:600 18px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;
+  background:linear-gradient(transparent 8px,var(--page) 8px 11px,transparent 11px 19px,var(--page) 19px 22px,transparent 22px),var(--hue)
+}
+.img span{font:500 16px "Avenir Next","Segoe UI",system-ui,sans-serif}
+.img::after{
+  content:"";position:absolute;top:calc(100% + 4px);left:calc(50% - 6px);width:12px;height:32px;
+  background:linear-gradient(var(--ink) 12px,transparent 12px) 0 0/12px 20px;
+  animation:flow 1.8s linear infinite
+}
+
+.cell{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--paper)}
+h2{font-size:clamp(28px,3.5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.025em;padding:14px 22px 0}
+.see{font-size:16px;padding:4px 22px 6px}
+ul{list-style:none;padding:0 22px;font:500 17px/1.5 ui-monospace,Menlo,Consolas,monospace}
+li{border-left:4px solid var(--hue);padding-left:11px}
+.lim{display:flex;justify-content:space-between;gap:8px;padding:16px 22px 7px;font-size:clamp(15px,1.7vw,22px);line-height:1.2;white-space:nowrap}
+.lim b{font-weight:700}
+
+.run{position:relative;flex:1;min-height:180px;border-top:7px solid var(--ink)}
+.fill{position:absolute;left:0;right:0;bottom:0;height:var(--u);background:var(--hue);transform-origin:0 100%;animation:sway 5s ease-in-out infinite alternate}
+.stem{
+  position:absolute;left:calc(50% - 5px);top:50%;bottom:0;width:10px;border:solid var(--ink);border-width:0 3px;
+  background:linear-gradient(#fff 8px,var(--ink) 8px) 0 0/100% 16px;animation:stem 1.6s linear infinite
+}
+.pid{
+  position:absolute;left:calc(50% - 66px);top:calc(46% - 66px);width:132px;height:132px;border-radius:50%;
+  background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:14px;line-height:1.2;border:4px solid var(--ink)
+}
+.pid b{font-size:31px;letter-spacing:-.02em;line-height:1.1}
+.pid::before{content:"";position:absolute;inset:3px;border-radius:50%;border:5px dashed var(--hue);animation:spin 12s linear infinite}
+.up{
+  position:absolute;top:8px;left:8%;width:11%;height:96px;background:var(--ink);
+  clip-path:polygon(50% 0,100% 38%,68% 38%,68% 100%,32% 100%,32% 38%,0 38%);
+  animation:push 2.6s ease-in-out infinite
+}
+.up+.up{left:auto;right:8%}
+section:nth-of-type(3) .fill{animation:none}
+section:nth-of-type(3) .pid::before{animation-duration:5s}
+
+.host{position:relative;text-align:center;color:#c3dade;font-size:17px;line-height:1.2;padding:9px 0 0;white-space:nowrap}
+.host b{color:#fff}
+.os{
+  position:relative;grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  color:#fff;padding:12px 0 18px;white-space:nowrap
+}
+.os b{font-size:clamp(28px,3.6vw,46px);line-height:1.15;letter-spacing:-.025em}
+.os span{font-size:clamp(14px,1.5vw,19px);color:#c3dade}
+
+@keyframes flow{to{background-position:var(--flow)}}
+@keyframes stem{to{background-position:var(--stem)}}
+@keyframes sway{to{transform:var(--t)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes push{0%,100%{transform:var(--b)}45%,75%{transform:none}}
+
+/* phone: the same section drawing, turned on its side */
+@media (max-width:860px){
+  main{
+    --t:scaleX(.86);--b:translateX(-14px);--flow:-20px 0;--stem:-16px 0;
+    min-height:max(740px,100vh);padding:20px 10px;grid-template:repeat(3,minmax(0,1fr))/40px minmax(0,1fr);gap:10px 0
+  }
+  main::before{inset:10px 64px 10px 10px;border-radius:10px 0 0 10px}
+  section{grid-column:2;flex-direction:row-reverse}
+  .img{
+    writing-mode:vertical-rl;width:40px;height:auto;margin:0 0 0 14px;padding:0 13px 0 0;font-size:14px;
+    background:linear-gradient(to left,transparent 4px,var(--page) 4px 6px,transparent 6px 10px,var(--page) 10px 12px,transparent 12px),var(--hue)
+  }
+  .img span{font-size:14px}
+  .img::after{
+    top:calc(50% - 5px);left:-14px;width:14px;height:10px;
+    background:linear-gradient(90deg,var(--ink) 10px,transparent 10px) 0 0/20px 10px
+  }
+  h2{font-size:27px;padding:7px 12px 0}
+  .see{font-size:13px;padding:0 12px 3px}
+  ul{font-size:13px;line-height:1.4;padding:0 12px}
+  li{padding-left:8px}
+  .lim{flex-direction:row-reverse;font-size:15px;padding:7px 12px 5px}
+  .run{min-height:84px;border-top:0;border-right:7px solid var(--ink);background:#e9f0f1}
+  .fill{top:0;right:auto;height:auto;width:var(--u);transform-origin:0 0}
+  .stem{
+    left:0;top:calc(50% - 5px);bottom:auto;width:40px;height:10px;border-width:3px 0;
+    background:linear-gradient(90deg,#fff 8px,var(--ink) 8px) 0 0/16px 100%
+  }
+  .pid{left:26px;top:calc(50% - 39px);width:78px;height:78px;font-size:12px;border-width:3px}
+  .pid b{font-size:19px}
+  .pid::before{inset:1px;border-width:3px}
+  .up,.up+.up{
+    left:auto;right:7px;top:12%;width:88px;height:30%;
+    clip-path:polygon(100% 50%,66% 100%,66% 68%,0 68%,0 32%,66% 32%,66% 0)
+  }
+  .up+.up{top:auto;bottom:12%}
+  .host,.os{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .host{width:26px;padding:0;font-size:13px;line-height:26px}
+  .os{grid-column:1;grid-row:1/4;padding:0;align-items:center}
+  .os b{font-size:27px}
+  .os span{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="img"><span>image</span>tickets:3.2</div>
+    <div class="cell">
+      <h2>tickets</h2>
+      <p class="see">sees only these files</p>
+      <ul><li>/app/shop.js</li><li>/lib/pay.so</li><li>/etc/settings</li></ul>
+      <div class="lim"><b>max 1 CPU</b><span>uses 0.4</span></div>
+      <div class="run"><div class="fill"></div><div class="stem"></div><div class="pid">running as<b>PID 1</b></div></div>
+    </div>
+    <div class="host">outside, it is <b>PID 4121</b></div>
+  </section>
+  <section>
+    <div class="img"><span>image</span>timetable:1.8</div>
+    <div class="cell">
+      <h2>timetable</h2>
+      <p class="see">sees only these files</p>
+      <ul><li>/bin/tidedb</li><li>/data/sailings.db</li><li>/etc/settings</li></ul>
+      <div class="lim"><b>max 2 CPUs</b><span>uses 1</span></div>
+      <div class="run"><div class="fill"></div><div class="stem"></div><div class="pid">running as<b>PID 1</b></div></div>
+    </div>
+    <div class="host">outside, it is <b>PID 4188</b></div>
+  </section>
+  <section>
+    <div class="img"><span>image</span>harbour-cam:7.1</div>
+    <div class="cell">
+      <h2>harbour-cam</h2>
+      <p class="see">sees only these files</p>
+      <ul><li>/bin/resize</li><li>/tmp/frames</li><li>/etc/settings</li></ul>
+      <div class="lim"><b>max 1 CPU</b><span>wants 3, gets 1</span></div>
+      <div class="run"><div class="fill"></div><i class="up"></i><i class="up"></i><div class="stem"></div><div class="pid">running as<b>PID 1</b></div></div>
+    </div>
+    <div class="host">outside, it is <b>PID 4203</b></div>
+  </section>
+  <div class="os"><b>One shared operating system</b><span>ferry office server, 4 CPUs</span></div>
+</main>
+</body>
+</html>

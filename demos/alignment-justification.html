@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four Hours Down, Four Hours Up</title>
+<style id="core">
+.alignment-justification {
+  --size: 1.25rem;     /* text size */
+  --leading: 1.5;      /* line height */
+  --measure: 20em;     /* narrowest column before the blocks stack */
+  --gap: 4em 3.6em;    /* space between blocks: rows, columns */
+  --paper: #e2f0e9;    /* page colour, also painted behind each line */
+  --ink: #12383a;      /* text */
+  --rag: #b7dacc;      /* tint of the space a line leaves empty */
+  --guide: #f0583f;    /* edge or axis line */
+  --guide-width: 3px;
+  --guide-offset: 8px; /* distance from the text to an edge line */
+  --guide-reach: 14px; /* how far a line runs past the text */
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--measure)), 1fr));
+  gap: var(--gap);
+  align-items: start;
+  padding: 2rem 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--size)/var(--leading) "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+.alignment-justification__text {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  background: var(--rag);
+}
+/* Outer span covers the tint wherever there is text; inner span keeps the letters on top. */
+.alignment-justification__text > span { padding-block: .25em; background: var(--paper); }
+.alignment-justification__text > span > span { position: relative; }
+
+.alignment-justification__text::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--guide-reach) * -1) calc((var(--guide-offset) + var(--guide-width)) * -1);
+  border: 0 solid var(--guide);
+  pointer-events: none;
+}
+
+.alignment-justification--left { text-align: left; }
+.alignment-justification--left::before { border-left-width: var(--guide-width); }
+
+.alignment-justification--right { text-align: right; }
+.alignment-justification--right::before { border-right-width: var(--guide-width); }
+
+.alignment-justification--center { text-align: center; }
+.alignment-justification--center::before {
+  background: linear-gradient(var(--guide) 0 0) center / var(--guide-width) 100% no-repeat;
+}
+
+/* Hyphenation keeps the word spaces even. Needs lang on the page; &shy; is the fallback. */
+.alignment-justification--justify {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+}
+.alignment-justification--justify::before { border-inline-width: var(--guide-width); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 60px;
+  padding: 34px max(28px, 5.6vw) 38px;
+  background: #e2f0e9;
+  color: #12383a;
+}
+header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+h1 {
+  margin: 0;
+  font: 400 clamp(29px, min(3.6vw, 5.8vh), 68px)/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+header svg { flex: none; width: clamp(92px, 10vw, 180px); height: auto; }
+
+.alignment-justification {
+  --size: clamp(17px, min(1.75vw, 2.8vh), 34px);
+  padding: 0;
+  align-content: center;
+}
+@media (min-width: 800px) {
+  .alignment-justification { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 799px) {
+  .alignment-justification { --gap: 5.4em; align-content: start; }
+}
+
+/* Small glyph above each block, its bars drawn on the same side as the text */
+.alignment-justification__text::after {
+  --bar: linear-gradient(#12383a 0 0);
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 24px);
+  left: 0;
+  width: 28px;
+  height: 21px;
+  background:
+    var(--bar) var(--x, 0) 0 / 100% 3px,
+    var(--bar) var(--x, 0) 6px / var(--short, 58%) 3px,
+    var(--bar) var(--x, 0) 12px / 100% 3px,
+    var(--bar) var(--x, 0) 18px / var(--short, 58%) 3px;
+  background-repeat: no-repeat;
+}
+.alignment-justification--right::after { --x: 100%; left: auto; right: 0; }
+.alignment-justification--center::after { --x: 50%; left: calc(50% - 14px); }
+.alignment-justification--justify::after { --short: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Four Hours Down, Four Hours Up</h1>
+  <svg viewBox="0 0 120 56" aria-hidden="true">
+    <path fill="#b7dacc" d="M60 14 0 1v26zM60 14 120 1v26z"/>
+    <path fill="#12383a" d="M52 20h16l5 36H47zM52 9l8-8 8 8z"/>
+    <path fill="#f0583f" d="M55 9h10v9H55zM50.6 30h18.8l1.1 8h-21z"/>
+  </svg>
+</header>
+<main style="display:grid">
+<!-- use:start -->
+<div class="alignment-justification">
+  <p class="alignment-justification__text alignment-justification--left"><span><span>At Skerrin Light the keepers slept in turns, four hours down and four hours up, so that the lamp was never left unattended. Whoever held the watch wound the clockwork, polished the lens and recorded the weather in a ledger: wind, visibility, thunderstorms, and the name of every passing schooner.</span></span></p>
+  <p class="alignment-justification__text alignment-justification--right"><span><span>At Skerrin Light the keepers slept in turns, four hours down and four hours up, so that the lamp was never left unattended. Whoever held the watch wound the clockwork, polished the lens and recorded the weather in a ledger: wind, visibility, thunderstorms, and the name of every passing schooner.</span></span></p>
+  <p class="alignment-justification__text alignment-justification--center"><span><span>At Skerrin Light the keepers slept in turns, four hours down and four hours up, so that the lamp was never left unattended. Whoever held the watch wound the clockwork, polished the lens and recorded the weather in a ledger: wind, visibility, thunderstorms, and the name of every passing schooner.</span></span></p>
+  <p class="alignment-justification__text alignment-justification--justify"><span><span>At Sker&shy;rin Light the keep&shy;ers slept in turns, four hours down and four hours up, so that the lamp was never left un&shy;at&shy;tended. Who&shy;ever held the watch wound the clock&shy;work, pol&shy;ished the lens and re&shy;corded the weather in a led&shy;ger: wind, vis&shy;i&shy;bil&shy;ity, thun&shy;der&shy;storms, and the name of every pass&shy;ing schoo&shy;ner.</span></span></p>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

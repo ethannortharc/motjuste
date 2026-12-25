@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmarsh Almanac, window drawing</title>
+<style id="core">
+@property --viewport-w { syntax: "<integer>"; inherits: true; initial-value: 1440 }
+@property --viewport-h { syntax: "<integer>"; inherits: true; initial-value: 660 }
+
+.viewport {
+  --viewport-size: min(92vw, 1000px);  /* drawn width; 100% fills a sized parent */
+  --viewport-screen-w: 1920;  /* the device, in px, drawn to scale */
+  --viewport-screen-h: 1200;
+  --viewport-max-w: 1440;     /* page area, window pulled open */
+  --viewport-max-h: 660;
+  --viewport-min-w: 980;      /* page area, window pulled in */
+  --viewport-min-h: 540;
+  --viewport-page-h: 950;     /* full length of the page */
+  --viewport-time: 14s;       /* one resize, there and back */
+  --viewport-lit: #ffdd1f;    /* the area that counts */
+  --viewport-paper: #1b45b4;
+  --viewport-ink: #14296b;
+  --viewport-line: #dfe8ff;
+  position: relative; container-type: inline-size; overflow: hidden;
+  box-sizing: border-box; width: var(--viewport-size); max-width: 100%; margin-inline: auto;
+  aspect-ratio: var(--viewport-screen-w) / var(--viewport-screen-h);
+  border: 1.5px solid var(--viewport-line); border-radius: 6px;
+  color: var(--viewport-line);
+  background: var(--viewport-paper) repeating-linear-gradient(#ffffff12 0 1px, #0000 1px 24px);
+  font: 700 16px/1.15 "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.viewport * { box-sizing: border-box; margin: 0 }
+.viewport__window {
+  --u: calc(100cqi / var(--viewport-screen-w));  /* one drawn pixel */
+  --viewport-w: var(--viewport-max-w); --viewport-h: var(--viewport-max-h);
+  position: absolute; left: 4.5cqi; top: 4cqi; width: calc(var(--viewport-w) * var(--u));
+  animation: viewport-resize var(--viewport-time) ease-in-out infinite;
+}
+@keyframes viewport-resize {
+  0%, 15%, 90%, 100% { --viewport-w: var(--viewport-max-w); --viewport-h: var(--viewport-max-h) }
+  45%, 62% { --viewport-w: var(--viewport-min-w); --viewport-h: var(--viewport-min-h) }
+}
+.viewport__chrome {
+  position: relative; height: 72px; padding: 8px 10px; border-radius: 10px 10px 0 0;
+  color: var(--viewport-ink); font-size: 12px; line-height: 24px; white-space: nowrap;
+  background: repeating-linear-gradient(-45deg, #a4acba 0 2px, #7f899c 2px 8px);
+}
+.viewport__tabs { display: flex; gap: 4px }
+.viewport__tabs::before { content: ""; width: 39px; margin-right: 4px; background: radial-gradient(circle, var(--viewport-ink) 4px, #0000 4.5px) 0 0 / 13px 100% }
+.viewport__tabs span { padding: 0 8px; border-radius: 6px 6px 0 0; background: #b3bac7 }
+.viewport__tabs span:first-of-type, .viewport__address { background: #d5d9e1 }
+.viewport__address { padding: 0 10px; border-radius: 0 6px 6px 6px; height: 28px; line-height: 28px }
+.viewport__note { position: absolute; left: calc(100% + 34px); top: 50%; translate: 0 -50%; color: #c9d2e6; font-size: max(12px, 1.6cqi); line-height: 1.2 }
+.viewport__chrome::after { content: ""; position: absolute; inset: 1px -22px 5px auto; width: 14px; border: solid #c9d2e6; border-width: 1.5px 1.5px 1.5px 0 }
+
+.viewport__area { position: relative; height: calc(var(--viewport-h) * var(--u)) }
+.viewport__page { position: absolute; inset: 0; overflow: hidden; color: var(--viewport-ink); background: var(--viewport-lit); box-shadow: 0 0 70px #ffdd1f80 }
+.viewport__title { position: relative; padding: max(14px, 2.4cqi); font-size: max(26px, 4.6cqi); line-height: 1 }
+.viewport__rest { position: absolute; top: 100%; width: 100%; height: calc((var(--viewport-page-h) - var(--viewport-h)) * var(--u)); overflow: hidden; border: 1.5px dashed; border-top: 0; color: #dfe8ff8c }
+.viewport__area svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--viewport-page-h) * var(--u)); fill: #14296b1f; stroke: currentColor; stroke-width: 2 }
+.viewport__rest svg { top: auto; bottom: -1.5px; left: -1.5px; width: calc(100% + 3px); fill: none; stroke-width: 1.5; stroke-dasharray: 5 5 }
+
+.viewport__dim { position: absolute; display: grid; place-items: center; color: var(--viewport-lit); font-size: clamp(20px, 3.1cqi, 46px); line-height: 1; white-space: nowrap }
+.viewport__dim::before, .viewport__dim::after { content: ""; position: absolute; width: 14px; height: 12px; background: currentColor; clip-path: polygon(0 50%, 100% 0, 100% 100%) }
+.viewport__dim b::after { font-size: max(12px, .5em); color: var(--viewport-line) }
+.viewport__dim--w { top: calc(100% + 10px); width: 100%; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat }
+.viewport__dim--w::before { left: 0 }
+.viewport__dim--w::after { right: 0; rotate: 180deg }
+.viewport__dim--w b { padding: 2px 10px; background: var(--viewport-paper) }
+.viewport__dim--w b::after { counter-reset: n var(--viewport-w); content: counter(n) " px"; margin-left: .5em }
+.viewport__dim--h { left: 100%; width: 44px; height: 100%; border-block: 1.5px solid; background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat }
+.viewport__dim--h::before { top: 1px; rotate: 90deg }
+.viewport__dim--h::after { bottom: 1px; rotate: -90deg }
+.viewport__dim--h b { position: absolute; left: 34px }
+.viewport__dim--h b::after { counter-reset: n var(--viewport-h); content: counter(n) " px"; display: block; margin-top: .3em }
+.viewport__screen { position: absolute; right: 14px; bottom: 12px; font-size: max(13px, 1.6cqi) }
+.viewport__screen::after { counter-reset: w var(--viewport-screen-w) h var(--viewport-screen-h); content: " " counter(w) " × " counter(h) }
+
+@media (max-width: 600px) {
+  .viewport { --viewport-screen-w: 1200; --viewport-screen-h: 1920; --viewport-max-w: 760; --viewport-max-h: 900; --viewport-min-w: 640; --viewport-min-h: 760; --viewport-page-h: 1440 }
+}
+@media (prefers-reduced-motion: reduce) { .viewport__window { animation: none } }
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; box-sizing: border-box; padding: 0 40px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-content: center;
+  color: #dfe8ff; background: #14358f radial-gradient(#1d47b5, #102c7a);
+  outline: 1px solid #dfe8ff59; outline-offset: -14px;
+  font: 700 15px/1.4 "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+}
+.monitor {
+  grid-column: 1 / -1; justify-self: center; box-sizing: border-box;
+  width: min(100vw - 120px, (100vh - 130px) * 1.6);
+  padding: 10px; border: 2px solid #dfe8ff; border-radius: 16px; background: #14358f;
+}
+.monitor .viewport { --viewport-size: 100% }
+.stand { grid-column: 2; width: 250px; height: 52px; fill: #14358f; stroke: #dfe8ff; stroke-width: 2 }
+.cap { margin: 0; align-self: end }
+.cap span { display: block; color: #b4c4ee }
+.cap--l { grid-area: 2 / 1 }
+.cap--r { grid-area: 2 / 3; text-align: right }
+@media (max-width: 600px) {
+  body { padding: 0 18px; grid-template-columns: 1fr 1fr; outline-offset: -7px; font-size: 14px }
+  .monitor { width: min(100vw - 36px, (100vh - 180px) / 1.6); padding: 5px; border-radius: 12px }
+  .stand { grid-column: 1 / -1; justify-self: center; width: 190px; height: 40px }
+  .cap { grid-row: 3; margin-top: 18px }
+  .cap--r { grid-column: 2 }
+}
+</style>
+</head>
+<body>
+<div class="monitor">
+<!-- use:start -->
+<div class="viewport">
+  <div class="viewport__window">
+    <div class="viewport__chrome">
+      <p class="viewport__tabs"><span>Tides</span><span>Moon</span></p>
+      <p class="viewport__address">saltmarsh.example</p>
+      <p class="viewport__note">chrome,<br>not counted</p>
+    </div>
+    <div class="viewport__area">
+      <div class="viewport__rest"><svg aria-hidden="true"><use href="#viewport-sheet"/></svg></div>
+      <div class="viewport__page">
+        <svg aria-hidden="true">
+          <symbol id="viewport-sheet" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path vector-effect="non-scaling-stroke" d="M88 5h8M88 7.5h8"/>
+            <path vector-effect="non-scaling-stroke" d="M-2 37C10 27 20 27 32 35S54 43 66 34 88 27 102 36V42H-2Z"/>
+            <path vector-effect="non-scaling-stroke" d="M4 47h28v37H4ZM36 47h28v37H36ZM68 47h28v37H68Z"/>
+            <path vector-effect="non-scaling-stroke" fill="none" d="M4 90H96M4 94.5H64"/>
+          </symbol>
+          <use href="#viewport-sheet"/>
+        </svg>
+        <p class="viewport__title">High water<br>06:42</p>
+      </div>
+      <p class="viewport__dim viewport__dim--w"><b>100vw</b></p>
+      <p class="viewport__dim viewport__dim--h"><b>100vh</b></p>
+    </div>
+  </div>
+  <p class="viewport__screen">screen</p>
+</div>
+<!-- use:end -->
+</div>
+<svg class="stand" viewBox="0 0 250 52" aria-hidden="true"><path d="M92 0 84 42H166L158 0M30 50q0-8 8-8H212q8 0 8 8Z"/></svg>
+<p class="cap cap--l">Saltmarsh Almanac<span>Front page, reading desk</span></p>
+<p class="cap cap--r">Sheet 3<span>Drawn by Ines Marrow</span></p>
+</body>
+</html>

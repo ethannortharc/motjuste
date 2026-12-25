@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finlight – Coral Steps</title>
+<style id="core">
+@property --liquid-glass-light{syntax:"<angle>";inherits:false;initial-value:305deg}
+.liquid-glass{
+  --wide:min(100vw - 32px,960px); /* width of the picture the glass floats over */
+  --stage:460px;      /* height of that picture */
+  --corner:28px;      /* rounding of that picture */
+  --zoom:1.1;         /* magnification through the glass */
+  --rim:3px;          /* thickness of the bright edge */
+  --tint:#ffffff26;   /* body of the glass, keep it faint */
+  --ink:#042b3f;      /* icons and labels */
+  --swing:7s;         /* one sweep of the highlight */
+  --pace:48s;         /* one pass of the moving layer */
+  position:relative;box-sizing:border-box;width:var(--wide);max-width:100%;height:var(--stage);
+  overflow:hidden;border-radius:var(--corner);container-type:size;color:var(--ink)}
+.liquid-glass__art{position:absolute;inset:0;width:100%;height:100%}
+.liquid-glass__art>use:nth-of-type(2){animation:liquid-glass-sway 11s ease-in-out infinite alternate}
+.liquid-glass__art>use:nth-of-type(3){animation:liquid-glass-pass var(--pace) linear infinite}
+.liquid-glass__pane{
+  --w:min(760px,100cqw - 32px);                             /* size */
+  --h:clamp(84px,10.4cqw,132px);
+  --x:calc((100cqw - var(--w))/2);                          /* place on the stage */
+  --y:calc(100cqh - var(--h) - clamp(16px,3.4cqw,44px));
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+  box-sizing:border-box;padding:calc(var(--rim) + 6px);display:flex;isolation:isolate;border-radius:999px;
+  font:650 clamp(13px,1.5cqw,19px)/1.1 ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif;
+  box-shadow:0 22px 44px -8px #00364a80,0 3px 8px #00364a4d}
+.liquid-glass__pane--round{--w:var(--h)}
+/* The lens holds a second copy of the picture, lined up with the first, then bent by the SVG filter */
+.liquid-glass__lens{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;filter:url(#liquid-glass-bend)}
+.liquid-glass__lens>div{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.liquid-glass__lens .liquid-glass__art{
+  inset:auto;left:calc(var(--x)*-1);top:calc(var(--y)*-1);width:100cqw;height:100cqh;
+  transform:scale(var(--zoom));transition:transform .6s cubic-bezier(.2,.9,.3,1.2);
+  transform-origin:calc(var(--x) + var(--w)/2) calc(var(--y) + var(--h)/2)}
+.liquid-glass__pane:hover{--zoom:1.24}
+/* A pane without a lens still reads as glass over live content */
+.liquid-glass__pane:not(:has(.liquid-glass__lens)){-webkit-backdrop-filter:blur(2px) saturate(1.6);backdrop-filter:blur(2px) saturate(1.6)}
+.liquid-glass__pane::before,.liquid-glass__pane::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.liquid-glass__pane::before{background:var(--tint);
+  box-shadow:inset 0 0 0 calc(var(--rim) + 1px) #06405a38,inset 0 0 20px #ffffff66,inset 0 -8px 16px -6px #ffffff80}
+.liquid-glass__pane::after{padding:var(--rim);
+  background:conic-gradient(from var(--liquid-glass-light),#fff 14deg,#fff0 48deg 138deg,#fff 170deg 192deg,#fff0 226deg 312deg,#fff 346deg),linear-gradient(#ffffff61 0 0);
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:liquid-glass-glint var(--swing) ease-in-out infinite alternate}
+.liquid-glass__item{position:relative;flex:1;display:grid;place-content:center;justify-items:center;gap:.4em;border-radius:999px;text-shadow:0 0 8px #ffffffb3;transition:background .3s}
+.liquid-glass__item input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.liquid-glass__item svg{width:1.7em;height:1.7em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.liquid-glass__item:hover{background:#ffffff33}
+.liquid-glass__item:has(:checked){background:#ffffff80}
+.liquid-glass__item:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-5px}
+@keyframes liquid-glass-glint{from{--liquid-glass-light:272deg}to{--liquid-glass-light:350deg}}
+@keyframes liquid-glass-sway{from{transform:translate(-14px)}to{transform:translate(14px)}}
+@keyframes liquid-glass-pass{to{transform:translate(-1280px)}}
+@media (prefers-reduced-motion:reduce){.liquid-glass__art>use:nth-of-type(n),.liquid-glass__pane::after{animation:none}.liquid-glass__lens .liquid-glass__art{transition:none}}
+/* Safari works the bend out anew for every frame and cannot keep up: there the picture holds still and only the light moves */
+@supports (font:-apple-system-body){.liquid-glass__art>use:nth-of-type(n){animation:none}.liquid-glass__lens .liquid-glass__art{transition:none}.liquid-glass__lens,.liquid-glass__pane::after{will-change:transform}}
+</style>
+<style id="scene">
+body{--pad:clamp(16px,4vw,52px);margin:0;position:relative;height:100dvh;min-height:620px;overflow-x:hidden;background:#18a9b6;color:#042b3f;font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Segoe UI",system-ui,sans-serif}
+.liquid-glass{--wide:100%;--stage:100%;--corner:0}
+.tools{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tools .liquid-glass__pane{--h:clamp(72px,10cqw,128px);--y:var(--pad);--x:calc(100cqw - var(--pad) - var(--h));pointer-events:auto;font-size:clamp(17px,2.2cqw,28px)}
+.tools .still{--x:calc(100cqw - var(--pad) - var(--h)*2 - clamp(10px,1.6cqw,20px))}
+.tools .liquid-glass__item:has(:checked){background:none}
+.save :checked+svg{fill:currentColor}
+.still path+path,.still :checked+svg path{display:none}
+.still :checked+svg path+path{display:block;fill:currentColor}
+body:has(.still :checked) *,body:has(.still :checked) ::after{animation-play-state:paused}
+.copy{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:var(--pad);pointer-events:none}
+.copy h1{margin:0;font-size:clamp(21px,2.3vw,29px);font-weight:750;letter-spacing:-.02em}
+.copy section{display:none;position:absolute;left:0;top:clamp(104px,13.4vw,172px);max-width:1080px}
+.copy h2{margin:0 0 .2em -.04em;font-size:clamp(54px,9.4vw,122px);font-weight:750;line-height:.96;letter-spacing:-.045em}
+.copy p{margin:0;max-width:27em;font-size:clamp(17px,1.75vw,22px);line-height:1.4;font-weight:550;text-wrap:pretty}
+body:has([value=reef]:checked) .reef,body:has([value=fish]:checked) .fish,body:has([value=tides]:checked) .tides,body:has([value=log]:checked) .log{display:block}
+@media (prefers-reduced-motion:reduce){.tools .still{display:none}}
+</style>
+</head>
+<body>
+<div class="copy">
+<h1>Finlight</h1>
+<section class="reef"><h2>Coral Steps</h2><p>Four metres down and clear to the sand. Go in from the ladder and keep the reef on your left.</p></section>
+<section class="fish"><h2>Banded drifters</h2><p>Striped, slow and curious. They gather where the current meets the wall.</p></section>
+<section class="tides"><h2>Slack at 10:40</h2><p>Forty calm minutes before the water turns. Be back at the ladder by 11:20.</p></section>
+<section class="log"><h2>Three swims</h2><p>Your last one took 38 minutes in 27° water, with eleven kinds of fish.</p></section>
+</div>
+<!-- use:start -->
+<div class="liquid-glass">
+<svg class="liquid-glass__art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<!-- The bend: blur the pane's outline, read its slope in x and y, push pixels along it. Raise both scales for thicker glass. -->
+<filter id="liquid-glass-bend" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="11" result="a"/>
+<feColorMatrix values="0 0 0 1 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 0 1" result="p"/>
+<feColorMatrix in="a" values="0 0 0 -1 1 0 0 0 0 0 0 0 0 0 .5 0 0 0 0 1" result="n"/>
+<feOffset in="p" dx="-5" result="p1"/><feOffset in="n" dx="5"/>
+<feComposite in2="p1" operator="arithmetic" k2="1.4" k3="1.4" k4="-.9" result="mx"/>
+<feOffset in="p" dy="-5" result="p2"/><feOffset in="n" dy="5"/>
+<feComposite in2="p2" operator="arithmetic" k2="1.4" k3="1.4" k4="-.9" result="my"/>
+<feDisplacementMap in="SourceGraphic" in2="mx" scale="78" xChannelSelector="R" yChannelSelector="B"/>
+<feDisplacementMap in2="my" scale="78" xChannelSelector="B" yChannelSelector="R"/>
+<feGaussianBlur stdDeviation=".4"/>
+<feComposite in2="SourceAlpha" operator="in"/>
+</filter>
+<!-- The picture: three layers, swap in your own -->
+<linearGradient id="lg-water" x2="0" y2="1"><stop stop-color="#8df0df"/><stop offset=".45" stop-color="#35cbcb"/><stop offset="1" stop-color="#0f9fb5"/></linearGradient>
+<pattern id="lg-bars" y="-60" width="40" height="120" patternUnits="userSpaceOnUse"><g fill="none"><path d="M26 0q9 60 0 120" stroke="#042b3f" stroke-width="15"/><path d="M26 0q9 60 0 120" stroke="#fff" stroke-width="10"/></g></pattern>
+<path id="lg-body" d="M0 0C30-52 92-58 130-12L166-42Q150 0 166 42L130 12C92 58 30 52 0 0Z"/>
+<g id="lg-one"><path d="M48-36Q84-84 122-26V26Q90 78 56 38Z" fill="#ff5418"/><use href="#lg-body" fill="currentColor"/><use href="#lg-body" fill="url(#lg-bars)"/><circle cx="15" cy="-4" r="5" fill="#042b3f"/></g>
+<path id="lg-twig" d="M0 0C-4-60 4-110-10-160S0-200-4-235M-3-55C-40-75-60-110-62-172M0-90C30-110 52-140 50-202M-52-120C-76-132-92-155-92-190M44-150C70-160 84-180 84-212"/>
+<g id="lg-coral" fill="none" stroke-width="20" stroke-linecap="round"><use href="#lg-twig"/><use href="#lg-twig" stroke="#fff" stroke-width="5" stroke-dasharray="0 15" opacity=".75"/></g>
+<g id="lg-dome"><path d="M-110 0a110 96 0 0 1 220 0Z" fill="currentColor"/><path d="M-88 0a88 76 0 0 1 176 0M-63 0a63 54 0 0 1 126 0M-38 0a38 32 0 0 1 76 0" fill="none" stroke="#fff" stroke-width="9" opacity=".7"/></g>
+<g id="lg-sea">
+<path d="M0 0H1280V800H0Z" fill="url(#lg-water)"/>
+<path d="M250 0L-60 800H160L400 0ZM640 0L470 800H720L760 0ZM980 0L1060 800H1400L1180 0Z" fill="#fff" opacity=".15"/>
+<g fill="none" stroke="#fff" stroke-width="6" opacity=".5"><path id="lg-wave" d="M-40 40q40-28 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0"/><use href="#lg-wave" x="-30" y="48"/><use href="#lg-wave" y="104" opacity=".6"/></g>
+<path d="M0 640Q160 520 330 620T700 600T1000 630T1280 570V800H0Z" fill="#18a9b6"/>
+</g>
+<g id="lg-reef">
+<path d="M-40 762Q300 705 640 755T1320 735V820H-40Z" fill="#ffe2a6"/>
+<use href="#lg-coral" stroke="#ff9d7a" transform="translate(470 790)scale(1.25)"/>
+<use href="#lg-coral" stroke="#ff8a5c" transform="translate(1180 810)scale(-1.9 1.9)"/>
+<use href="#lg-coral" stroke="#ff6f2c" transform="translate(110 800)scale(1.3)"/>
+<use href="#lg-coral" stroke="#ffc83d" transform="translate(705 800)scale(-1.4 1.4)"/>
+<use href="#lg-coral" stroke="#ff6f2c" transform="translate(890 800)scale(1.15)"/>
+<use href="#lg-dome" color="#ff7a3a" transform="translate(290 802)scale(1.25)"/>
+<use href="#lg-dome" color="#ff8585" transform="translate(585 805)scale(1.1)"/>
+<use href="#lg-dome" color="#ff9a2e" transform="translate(1025 802)scale(1.35)"/>
+</g>
+<g id="lg-shoal" color="#ff7a2b">
+<use href="#lg-one" transform="translate(985 118)scale(1.15)"/>
+<use href="#lg-one" color="#ffd23f" transform="translate(690 78)scale(.8)"/>
+<use href="#lg-one" color="#ff9a86" transform="translate(370 124)scale(.8)"/>
+<use href="#lg-one" transform="translate(30 130)scale(.7)"/>
+<use href="#lg-one" transform="translate(215 640)scale(1.2)"/>
+<use href="#lg-one" color="#ffd23f" transform="translate(500 618)scale(.85)"/>
+<use href="#lg-one" transform="translate(770 690)"/>
+<use href="#lg-one" color="#ffd23f" transform="translate(1000 640)scale(1.1)"/>
+<use href="#lg-one" color="#ffd23f" transform="translate(860 480)scale(.4)"/>
+<use href="#lg-one" transform="translate(935 512)scale(.45)"/>
+<use href="#lg-one" color="#ffd23f" transform="translate(1000 466)scale(.36)"/>
+</g>
+<g id="lg-fish"><use href="#lg-shoal"/><use href="#lg-shoal" x="1280"/></g>
+</defs>
+<use href="#lg-sea"/><use href="#lg-reef"/><use href="#lg-fish"/>
+</svg>
+<div class="liquid-glass__pane" role="radiogroup" aria-label="Guide sections">
+<div class="liquid-glass__lens" aria-hidden="true"><div><svg class="liquid-glass__art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice"><use href="#lg-sea"/><use href="#lg-reef"/><use href="#lg-fish"/></svg></div></div>
+<label class="liquid-glass__item"><input type="radio" name="tab" value="reef" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 16c-5 0-7-4-7-9M12 13c4 0 7-3 7-8"/></svg>Reef</label>
+<label class="liquid-glass__item"><input type="radio" name="tab" value="fish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c4-7 11-7 15 0-4 7-11 7-15 0ZM17 12l5-5v10ZM7 11v0"/></svg>Fish</label>
+<label class="liquid-glass__item"><input type="radio" name="tab" value="tides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9q5-6 10 0t10 0M2 17q5-6 10 0t10 0"/></svg>Tides</label>
+<label class="liquid-glass__item"><input type="radio" name="tab" value="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3ZM9 9h6M9 14h4"/></svg>Log</label>
+</div>
+</div>
+<!-- use:end -->
+<div class="liquid-glass tools">
+<div class="liquid-glass__pane liquid-glass__pane--round still">
+<div class="liquid-glass__lens" aria-hidden="true"><div><svg class="liquid-glass__art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice"><use href="#lg-sea"/><use href="#lg-reef"/><use href="#lg-fish"/></svg></div></div>
+<label class="liquid-glass__item"><input type="checkbox" aria-label="Hold the water still"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4l12 8-12 8Z"/></svg></label>
+</div>
+<div class="liquid-glass__pane liquid-glass__pane--round save">
+<div class="liquid-glass__lens" aria-hidden="true"><div><svg class="liquid-glass__art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice"><use href="#lg-sea"/><use href="#lg-reef"/><use href="#lg-fish"/></svg></div></div>
+<label class="liquid-glass__item"><input type="checkbox" aria-label="Save this spot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></label>
+</div>
+</div>
+</body>
+</html>

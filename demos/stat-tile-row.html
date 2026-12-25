@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hushwing, last night</title>
+<style id="core">
+.stat-tile-row {
+  --tile: #282a68;        /* card colour */
+  --figure: #f8eed4;      /* large number */
+  --label: #c3c3ea;       /* label and small print */
+  --trend: #f3b75c;       /* trend line and rising change */
+  --fall: #aebcff;        /* falling change */
+  --gap: 1.125rem;        /* space between cards */
+  --pad: clamp(1rem, 1.9vw, 1.5rem); /* space inside a card */
+  --radius: 1.125rem;     /* card corners */
+  --loop: 9s;             /* one full drawing cycle */
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: Optima, Candara, "Gill Sans", "Noto Sans", sans-serif;
+  line-height: 1.25;
+}
+.stat-tile-row__tile {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--tile);
+  box-shadow: inset 0 1px rgb(255 255 255 / .13);
+  color: var(--label);
+}
+.stat-tile-row__tile > * { margin: 0; }
+.stat-tile-row__label { font-size: clamp(.875rem, 7.6cqi, 1.25rem); }
+.stat-tile-row__figure {
+  margin-block: .1em .12em;
+  color: var(--figure);
+  font-size: clamp(2.5rem, 44cqi, 8rem);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.stat-tile-row__change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .4em;
+  font-size: clamp(.8125rem, 6.6cqi, 1.0625rem);
+}
+.stat-tile-row__change b { color: var(--trend); font-size: 1.15em; }
+.stat-tile-row__change::before {
+  content: "";
+  width: .8em;
+  height: .95em;
+  background: var(--trend);
+  clip-path: polygon(50% 0, 100% 50%, 64% 50%, 64% 100%, 36% 100%, 36% 50%, 0 50%);
+}
+.stat-tile-row__change--down b { color: var(--fall); }
+.stat-tile-row__change--down::before { background: var(--fall); rotate: 180deg; }
+.stat-tile-row__trend {
+  flex: none;
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  fill: none;
+  stroke: var(--trend);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stat-tile-row__trend path:first-child { opacity: .32; }
+.stat-tile-row__trend path + path {
+  stroke-dasharray: 1 2;
+  animation: stat-tile-row-draw var(--loop) ease-in-out infinite -2.6s;
+}
+.stat-tile-row__tile:nth-child(2) path + path { animation-delay: -2.3s; }
+.stat-tile-row__tile:nth-child(3) path + path { animation-delay: -2s; }
+.stat-tile-row__tile:nth-child(n+4) path + path { animation-delay: -1.7s; }
+.stat-tile-row__trend circle { fill: var(--trend); stroke: none; }
+@keyframes stat-tile-row-draw {
+  0% { stroke-dashoffset: 1.02; opacity: 1; }
+  38%, 92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (max-width: 44rem) {
+  .stat-tile-row { --gap: .75rem; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-tile-row__tile:last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-tile-row__trend path + path { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  grid-template: minmax(13.5rem, 1fr) auto minmax(11rem, 1fr) / minmax(0, 74rem);
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding-inline: clamp(1rem, 4.4vw, 4rem);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cpath fill='%23090a20' d='M0 120V88l16-48 16 48 14-30 14 30 20-64 20 64 12-24 12 24 18-52 18 52 14-34 14 34 18-58 18 58 8-16 8 16v32z'/%3E%3C/svg%3E") 50% 100% / 240px 120px repeat-x,
+    linear-gradient(#0e0f2e, #191a48) #0e0f2e;
+  color: #f8eed4;
+  font-family: Optima, Candara, "Gill Sans", "Noto Sans", sans-serif;
+}
+header { align-self: end; padding-bottom: 2.25rem; }
+h1 { margin: 0 0 .15em; font-size: clamp(2.6rem, 6.4vw, 5.25rem); font-weight: 400; letter-spacing: -.025em; line-height: 1; }
+header p, footer { color: #c3c3ea; font-size: 1.1875rem; line-height: 1.4; }
+header p { margin: 0; }
+footer { max-width: 36em; padding-block: 1.5rem 8rem; font-size: 1rem; }
+.perch { position: relative; }
+.owl { position: absolute; right: 1.4rem; bottom: 100%; width: 14.5rem; }
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 7s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+@media (max-width: 44rem) {
+  body { grid-template-rows: minmax(10rem, 1fr) auto minmax(9rem, 1fr); }
+  header { padding-bottom: 1.25rem; }
+  header p { max-width: 12em; font-size: 1rem; }
+  footer { padding-top: 1rem; font-size: .9375rem; }
+  .owl { right: 1rem; width: 8.75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hushwing</h1>
+  <p>Last night at the owl sanctuary, 21 October</p>
+</header>
+<main class="perch">
+  <svg class="owl" viewBox="0 0 240 200" aria-hidden="true">
+    <circle cx="120" cy="112" r="106" fill="#f3e7c8"/>
+    <g fill="#e2d3ae"><circle cx="52" cy="92" r="15"/><circle cx="74" cy="52" r="7"/><circle cx="186" cy="142" r="19"/><circle cx="172" cy="60" r="10"/></g>
+    <path fill="#17183f" d="M88 76 99 91Q120 84 141 91L152 76Q161 100 154 119 167 152 148 186L134 200H106L92 186Q73 152 86 119 79 100 88 76Z"/>
+    <path fill="none" stroke="#474a96" stroke-width="3" stroke-linecap="round" d="M91 134Q88 166 104 190M149 134Q152 166 136 190M108 148l4 4 4-4M124 148l4 4 4-4M116 162l4 4 4-4M109 176l4 4 4-4M123 176l4 4 4-4"/>
+    <g class="eyes"><g fill="#f3b75c"><circle cx="106" cy="110" r="11"/><circle cx="134" cy="110" r="11"/></g><g fill="#17183f"><circle cx="107" cy="110" r="5.5"/><circle cx="133" cy="110" r="5.5"/></g></g>
+    <path fill="#f3e7c8" d="m120 114 4 7-4 9-4-9z"/>
+  </svg>
+<!-- use:start -->
+<ul class="stat-tile-row" role="list">
+  <li class="stat-tile-row__tile">
+    <p class="stat-tile-row__label">Owls Heard</p>
+    <p class="stat-tile-row__figure">47</p>
+    <p class="stat-tile-row__change"><b>+12%</b> in a week</p>
+    <svg class="stat-tile-row__trend" viewBox="0 0 200 60" aria-hidden="true">
+      <path d="M4 36 31 45 58 31 85 49 112 26 139 40 166 22 193 13"/>
+      <path pathLength="1" d="M4 36 31 45 58 31 85 49 112 26 139 40 166 22 193 13"/>
+      <circle cx="193" cy="13" r="5.5"/>
+    </svg>
+  </li>
+  <li class="stat-tile-row__tile">
+    <p class="stat-tile-row__label">Nests Occupied</p>
+    <p class="stat-tile-row__figure">12</p>
+    <p class="stat-tile-row__change"><b>+9%</b> in a week</p>
+    <svg class="stat-tile-row__trend" viewBox="0 0 200 60" aria-hidden="true">
+      <path d="M4 32 31 32 58 50 85 32 112 32 139 13 166 32 193 13"/>
+      <path pathLength="1" d="M4 32 31 32 58 50 85 32 112 32 139 13 166 32 193 13"/>
+      <circle cx="193" cy="13" r="5.5"/>
+    </svg>
+  </li>
+  <li class="stat-tile-row__tile">
+    <p class="stat-tile-row__label">Voles Counted</p>
+    <p class="stat-tile-row__figure">318</p>
+    <p class="stat-tile-row__change stat-tile-row__change--down"><b>−6%</b> in a week</p>
+    <svg class="stat-tile-row__trend" viewBox="0 0 200 60" aria-hidden="true">
+      <path d="M4 31 31 19 58 26 85 12 112 36 139 41 166 38 193 47"/>
+      <path pathLength="1" d="M4 31 31 19 58 26 85 12 112 36 139 41 166 38 193 47"/>
+      <circle cx="193" cy="47" r="5.5"/>
+    </svg>
+  </li>
+  <li class="stat-tile-row__tile">
+    <p class="stat-tile-row__label">Hours of Dark</p>
+    <p class="stat-tile-row__figure">13.6</p>
+    <p class="stat-tile-row__change"><b>+3%</b> in a week</p>
+    <svg class="stat-tile-row__trend" viewBox="0 0 200 60" aria-hidden="true">
+      <path d="M4 48 31 43 58 38 85 33 112 27 139 22 166 17 193 12"/>
+      <path pathLength="1" d="M4 48 31 43 58 38 85 33 112 27 139 22 166 17 193 12"/>
+      <circle cx="193" cy="12" r="5.5"/>
+    </svg>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+<footer>Counted by ear and lantern from the north hide, dusk to dawn.</footer>
+</body>
+</html>

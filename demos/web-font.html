@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rye &amp; Honey, two ways</title>
+<style id="core">
+/* The drawn letters stand in for a downloaded file. With a real one: declare it
+   in a font-face rule as "Rye Display" and put plain text in both titles. */
+.web-font {
+  --web-font-fallback: Arial, Helvetica, sans-serif; /* what the device already has */
+  --web-font-ink: #42190b;     /* text, lines, code panel */
+  --web-font-paper: #fff7e2;   /* page and file */
+  --web-font-accent: #bf3415;  /* marks everything that was delivered */
+  --web-font-size: 1;          /* title width, 1 = full page width */
+  --web-font-pad: 24px;        /* page padding */
+  --web-font-time: 7s;         /* one delivery */
+  --web-font-rest: translate(160px, 225px) scale(1);  /* file, before the turn */
+  --web-font-land: translate(300px, 300px) scale(.2); /* file, on arrival */
+  display: grid; grid-template: auto 1fr / minmax(0, 1fr) 320px minmax(0, 1fr); gap: 16px;
+  max-width: 1216px; margin: auto; color: var(--web-font-ink); font: 16px/1.4 system-ui, sans-serif;
+}
+.web-font__side { display: grid; grid-template-rows: auto 1fr; gap: 12px; margin: 0; grid-row: 1 / 3; }
+.web-font__side--loaded { grid-column: 3; }
+.web-font__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 15px; }
+.web-font__tag b { padding: 3px 14px 4px; border: 2px solid; border-radius: 99px; font-size: 21px; line-height: 1.3; }
+.web-font__side--loaded b { background: var(--web-font-accent); border-color: var(--web-font-accent); color: #fff; }
+.web-font__page {
+  container-type: inline-size; display: flex; flex-direction: column; overflow: hidden;
+  padding: var(--web-font-pad); border: 2px solid; border-radius: 16px; background: var(--web-font-paper);
+}
+.web-font__page p { margin: 14px 0 0; font: 18px/1.4 var(--web-font-fallback); text-wrap: balance; }
+.web-font__title {
+  width: calc(100% * var(--web-font-size)); aspect-ratio: 2990 / 1880; margin: 0;
+  font: 700 calc(31cqi * var(--web-font-size))/1 var(--web-font-fallback);
+}
+.web-font__side--loaded .web-font__title { font-family: "Rye Display", var(--web-font-fallback); }
+.web-font__title svg { display: block; width: 100%; overflow: visible; }
+.web-font__glyphs { fill: currentColor; stroke: currentColor; stroke-width: 30; stroke-linejoin: round; }
+.web-font__line { animation: web-font-settle var(--web-font-time) -1.5s infinite; }
+.web-font__line + .web-font__line { animation-delay: -1.36s; }
+.web-font__wire { display: block; width: 320px; height: 340px; justify-self: center; }
+.web-font__path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 12; }
+.web-font__path--down { display: none; }
+.web-font__file { transform: var(--web-font-rest); animation: web-font-send var(--web-font-time) -1.5s ease-in-out infinite; }
+.web-font__name { font: 700 15px ui-monospace, Menlo, Consolas, monospace; }
+.web-font__code {
+  grid-column: 2; align-self: end; margin: 0; padding: 14px 18px 16px; border-radius: 16px;
+  background: var(--web-font-ink); color: var(--web-font-paper); font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+.web-font__code b { font-size: 23px; }
+.web-font__code b, .web-font__code i { color: #ffd45c; font-style: normal; }
+@keyframes web-font-send {
+  0% { opacity: 0; transform: translate(160px, 112px) scale(.7); }
+  9% { opacity: 1; transform: translate(160px, 122px) scale(1); }
+  66%, 74% { opacity: 1; transform: var(--web-font-rest); }
+  90%, 100% { opacity: 0; transform: var(--web-font-land); }
+}
+@keyframes web-font-settle {
+  0%, 85%, 100% { transform: none; }
+  90% { transform: translateY(-42px); }
+  95% { transform: translateY(12px); }
+}
+@media (max-width: 1000px) {
+  .web-font {
+    --web-font-size: .78; --web-font-pad: 18px;
+    --web-font-rest: translate(160px, 148px) scale(1); --web-font-land: translate(160px, 188px) scale(.2);
+    grid-template: none / minmax(0, 1fr); gap: 10px; max-width: 460px;
+  }
+  .web-font > * { grid-area: auto; }
+  .web-font__wire { height: 200px; }
+  .web-font__path--side { display: none; }
+  .web-font__path--down { display: inline; }
+  .web-font__page p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .web-font__file, .web-font__line { animation: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; padding: 76px 32px 32px; display: grid; align-items: center; background: #ffd45c; }
+main { min-width: 0; }
+/* shop awning */
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 44px;
+  background: repeating-linear-gradient(90deg, #bf3415 0 40px, #fff7e2 40px 80px);
+  --cut: radial-gradient(circle 20px at 50% calc(100% - 20px), #000 97%, #0000) 0 0 / 40px 100%, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 20px) no-repeat;
+  -webkit-mask: var(--cut); mask: var(--cut);
+}
+/* browser bar and counter display, the same on both pages */
+.web-font__page::before {
+  --dot: radial-gradient(circle, #fff7e2 4.5px, #0000 5px);
+  content: ""; flex: 0 0 28px; margin: calc(var(--web-font-pad) * -1) calc(var(--web-font-pad) * -1) 20px;
+  background: var(--dot) 10px 0 / 18px 100% no-repeat, var(--dot) 28px 0 / 18px 100% no-repeat, var(--dot) 46px 0 / 18px 100% no-repeat, #42190b;
+}
+.web-font__page::after {
+  content: ""; flex: 1 0 206px; margin: 14px -24px -24px;
+  background: linear-gradient(#0000 calc(100% - 34px), #f3cf86 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 400 200'%3E%3Cpath d='M34 178C12 92 66 46 146 46s134 46 112 132q-112 14-224 0z' fill='%23a3501d'/%3E%3Cpath d='M34 178q-6-24-4-44 116 36 232 0 2 20-4 44-112 14-224 0z' fill='%23803812'/%3E%3Cpath d='M84 78q26 26 20 62M134 62q26 32 20 82M186 68q22 28 16 70' fill='none' stroke='%23ffe3ad' stroke-width='13' stroke-linecap='round'/%3E%3Crect x='290' y='76' width='82' height='106' rx='16' fill='%23f0a013'/%3E%3Cpath d='M303 98v62' stroke='%23ffd45c' stroke-width='7' stroke-linecap='round'/%3E%3Crect x='285' y='58' width='92' height='24' rx='7' fill='%23bf3415'/%3E%3Crect x='316' y='108' width='56' height='42' fill='%23fff7e2'/%3E%3Cpath d='M344 116l12 7v13l-12 7-12-7v-13z' fill='%23f0a013'/%3E%3C/svg%3E") 50% 100% / auto 200px no-repeat;
+}
+@media (max-width: 1000px) {
+  body { padding: 42px 20px 24px; }
+  body::before { height: 30px; }
+  .web-font__page::before { flex-basis: 24px; margin-bottom: 14px; }
+  .web-font__page::after { content: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="web-font">
+  <figure class="web-font__side">
+    <figcaption class="web-font__tag"><b>System font</b> already on the device</figcaption>
+    <div class="web-font__page">
+      <h2 class="web-font__title">Rye &amp;<br>Honey</h2>
+      <p>Slow loaves, baked before sunrise on Mill Lane.</p>
+    </div>
+  </figure>
+
+  <svg class="web-font__wire" role="img" aria-label="The file rye-display.woff2 travels from the server to the page">
+    <defs>
+      <path id="wf-R" d="M40-685q135 20 270 0v35q-70 5-70 60v495q0 45 70 45v35q-135-20-270 0v-35q70 0 70-45v-495q0-55-70-60zM200-685H370C540-685 600-610 600-510C600-400 520-335 380-335H200V-380H330C425-380 465-430 465-515C465-600 420-640 330-640H200zM300-350H440C510-335 530-280 560-180C580-110 600-60 650-60C665-60 675-65 690-75L700-45C670-10 630 0 590 0C490 0 460-60 435-160C412-250 395-300 300-310z"/>
+      <path id="wf-H" d="M40-685q135 20 270 0v35q-70 5-70 60v495q0 45 70 45v35q-135-20-270 0v-35q70 0 70-45v-495q0-55-70-60zM440-685q135 20 270 0v35q-70 5-70 60v495q0 45 70 45v35q-135-20-270 0v-35q70 0 70-45v-495q0-55-70-60zM230-385q145 22 290 0v48q-145 22-290 0z"/>
+      <path id="wf-y" d="M10-485q130 15 260 0v35C225-445 215-430 228-395L330-150L415-385C430-430 415-445 365-450V-485q100 12 200 0V-450C515-445 500-430 480-385L310 40C265 150 215 200 130 200C65 200 30 165 30 115C30 70 60 42 100 42C140 42 150 75 185 75C215 75 235 45 250 0L85-385C65-430 50-445 10-450z"/>
+      <path id="wf-e" d="M485-275H170C180-145 240-78 330-78C395-78 440-108 478-150L502-128C460-45 390-3 280-3C130-3 35-100 35-250C35-400 135-497 275-497C410-497 490-410 485-275zM172-318L350-332C355-400 330-447 270-447C205-447 172-392 172-318z"/>
+      <path id="wf-o" d="M40-250a235 247 0 1 1 470 0a235 247 0 1 1-470 0zM178-226a100 188-14 1 0 194-48a100 188-14 1 0-194 48z"/>
+      <path id="wf-n" d="M25-455C90-455 150-470 215-500V-95q0 45 60 45v35q-120-15-240 0v-35q55 0 55-45V-370C90-405 70-415 25-415zM200-390C250-460 310-500 385-500C490-500 540-430 540-330V-95q0 45 60 45v35q-115-15-230 0v-35q45 0 45-45V-320C415-385 395-420 345-420C290-420 250-380 205-310z"/>
+      <path id="wf-and" d="M145-535a150 150 0 1 1 300 0a150 150 0 1 1-300 0zM225-545a75 100 0 1 0 150 0a75 100 0 1 0-150 0zM33-205a232 200 0 1 1 464 0a232 200 0 1 1-464 0zM160-205a125 130 0 1 0 250 0a125 130 0 1 0-250 0zM190-440H330L640-80C660-60 680-50 715-50V-15Q600-5 510-15zM400-40C500-90 560-180 565-290C566-325 545-340 500-342V-380q105 12 210 0V-342C660-340 640-325 632-290C610-160 540-50 420 0z"/>
+      <marker id="wf-tip" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="28" refX="14" refY="14" orient="auto"><path d="M5 4l11 10-11 10" fill="none" stroke="#42190b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+    <path class="web-font__path web-font__path--side" d="M160 88V225C160 280 205 300 312 300" marker-end="url(#wf-tip)"/>
+    <path class="web-font__path web-font__path--down" d="M160 88V194" marker-end="url(#wf-tip)"/>
+    <g fill="currentColor"><rect x="80" y="2" width="160" height="36" rx="9"/><rect x="80" y="42" width="160" height="36" rx="9"/></g>
+    <path d="M150 60h70" stroke="#fff7e2" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 10"/>
+    <g fill="#ffd45c"><circle cx="100" cy="20" r="5"/><circle cx="100" cy="60" r="5"/><circle cx="116" cy="60" r="5"/></g>
+    <text x="116" y="25" font-size="15" font-weight="600" fill="#fff7e2">Site server</text>
+    <g class="web-font__file">
+      <rect x="-121" y="-30" width="242" height="60" rx="11" fill="#fff7e2" stroke="currentColor" stroke-width="2"/>
+      <path d="M-64-30v60h-46a11 11 0 0 1-11-11v-38a11 11 0 0 1 11-11z" fill="#bf3415"/>
+      <g class="web-font__glyphs" color="#fff"><use href="#wf-R" transform="translate(-113 19) scale(.055)"/></g>
+      <g fill="currentColor"><text class="web-font__name" x="-49" y="-3">rye-display.woff2</text><text x="-49" y="17" font-size="13">18 KB, compressed</text></g>
+    </g>
+  </svg>
+
+  <figure class="web-font__side web-font__side--loaded">
+    <figcaption class="web-font__tag"><b>Loaded font</b> not installed, sent by the site</figcaption>
+    <div class="web-font__page">
+      <h2 class="web-font__title">
+        <svg class="web-font__glyphs" viewBox="0 -710 2990 1880" role="img" aria-label="Rye &amp; Honey">
+          <g class="web-font__line"><use href="#wf-R"/><use href="#wf-y" x="655"/><use href="#wf-e" x="1165"/><use href="#wf-and" x="1810"/></g>
+          <g class="web-font__line"><use href="#wf-H" y="950"/><use href="#wf-o" x="735" y="950"/><use href="#wf-n" x="1280" y="950"/><use href="#wf-e" x="1890" y="950"/><use href="#wf-y" x="2395" y="950"/></g>
+        </svg>
+      </h2>
+      <p>Slow loaves, baked before sunrise on Mill Lane.</p>
+    </div>
+  </figure>
+
+  <pre class="web-font__code"><b>@<i>font-face</i></b> {
+  font-family: "Rye Display";
+  src: <i>url</i>("rye-display.woff2")
+       <i>format</i>("woff2");
+}</pre>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

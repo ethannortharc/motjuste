@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plum &amp; Pot: plum dumplings, loading</title>
+<style id="core">
+.foit {
+  --foit-font: "Hoefler Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; /* the intended web font */
+  --foit-fallback: Arial, Helvetica, sans-serif; /* already on the device */
+  --foit-fill: transparent;         /* waiting text; currentcolor acts like font-display: swap */
+  --foit-outline: dashed;           /* marker round blank text; none hides it */
+  --foit-label: "text invisible";   /* marker caption; none hides it */
+  --foit-mark: #c4125a;             /* marker colour */
+  --foit-ink: #2a1030;              /* text colour */
+  --foit-accent: #6d1b55;           /* buttons and download bar */
+  --foit-gap: 28px;                 /* space between frames */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--foit-gap);
+  color: var(--foit-ink); font: 16px/24px "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+/* The effect: text is laid out in the fallback, but painted with no colour */
+.foit__text { position: relative; margin: 0; font-family: var(--foit-font); }
+.foit__frame--waiting .foit__text {
+  font-family: var(--foit-fallback); -webkit-text-fill-color: var(--foit-fill);
+  outline: 2px var(--foit-outline) var(--foit-mark); outline-offset: 2px;
+}
+.foit__frame--waiting .foit__copy > .foit__text::after {
+  content: var(--foit-label); position: absolute; inset: 0; display: grid; place-items: center;
+  font: 600 14px/1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0;
+  -webkit-text-fill-color: var(--foit-mark);
+}
+/* Time and font download; set --foit-loaded on each frame */
+.foit__time {
+  display: flex; justify-content: space-between; align-items: end; margin-bottom: 16px; padding-bottom: 16px;
+  font: 13px/18px ui-monospace, Menlo, Consolas, monospace; text-align: right;
+  background: linear-gradient(var(--foit-accent) 0 0) 0 100% / var(--foit-loaded) 6px no-repeat,
+    linear-gradient(#2a103030 0 0) 0 100% / 100% 6px no-repeat;
+}
+.foit__time b { font: 700 46px/40px "Avenir Next", "Segoe UI", system-ui, sans-serif; letter-spacing: -.04em; }
+/* The page inside its browser window */
+.foit__page { position: relative; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #2a10301f, 0 22px 36px -22px #2a103080; }
+.foit__bar { display: flex; align-items: center; height: 38px; padding: 0 10px 0 14px; background: #ebe7f2; font-size: 13px; }
+.foit__bar::before { content: ""; width: 10px; height: 10px; margin-right: 46px; border-radius: 50%; background: #a99bb9; box-shadow: 16px 0 #a99bb9, 32px 0 #a99bb9; }
+.foit__bar span { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 7px; background: #fff; }
+.foit__bar span::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border-radius: 50%; background: var(--foit-accent); }
+.foit__frame--waiting .foit__bar span::before { background: none; border: 2px solid #d5cbe0; border-top-color: var(--foit-accent); animation: foit-spin 1.4s linear infinite; }
+.foit__art { display: block; width: 100%; aspect-ratio: 380 / 220; }
+.foit__copy { display: grid; gap: 16px; padding: 22px 20px; }
+.foit__title { font-size: clamp(24px, 2.9vw, 37px); line-height: 1.18; letter-spacing: -.015em; }
+.foit__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; text-align: center; }
+.foit__facts li { padding: 10px 4px; border-radius: 6px; background: #ffe0a1; }
+.foit__facts li:nth-child(2) { background: #dcd9f6; }
+.foit__facts li:nth-child(3) { background: #d2e7c3; }
+.foit__buttons { display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px; font-weight: 700; }
+.foit__buttons > span { padding: 7px 14px; border: 2px solid var(--foit-accent); border-radius: 8px; color: var(--foit-accent); }
+.foit__buttons > :first-child { --foit-mark: #ffc9dd; background: var(--foit-accent); color: #fff; }
+@keyframes foit-spin { to { transform: rotate(1turn); } }
+@media (max-width: 1000px) {
+  .foit { grid-template-columns: minmax(0, 1fr); }
+  .foit__art { position: absolute; top: 38px; left: 0; width: 34%; height: calc(100% - 38px); aspect-ratio: auto; }
+  .foit__copy { margin-left: 34%; padding: 16px 14px; gap: 14px; }
+  .foit__facts { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .foit__bar span::before { animation: none !important; } }
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template: 1fr auto / minmax(0, 1fr); background: #c8c5eb; }
+main { align-self: center; box-sizing: border-box; width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 40px; }
+/* choosing "swap" only flips three of the custom properties */
+body:has(#swap:checked) .foit { --foit-fill: currentcolor; --foit-outline: none; --foit-label: none; }
+.code { display: flex; justify-content: center; align-items: center; gap: 14px 44px; padding: 16px 40px; background: #2a1030; color: #f3eaf7; font: 16px/36px ui-monospace, Menlo, Consolas, monospace; }
+.code > span { display: flex; align-items: center; gap: 10px; }
+.code i { font-style: normal; color: #b9b3f0; }
+.code label { position: relative; padding: 0 16px; border-radius: 8px; box-shadow: inset 0 0 0 2px #7d5c88; cursor: pointer; }
+.code label:hover { box-shadow: inset 0 0 0 2px #f7ac2c; }
+.code label:has(:checked) { background: #f7ac2c; color: #2a1030; font-weight: 700; box-shadow: none; }
+.code label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.code input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+@media (max-width: 1000px) {
+  main { padding: 20px 16px 28px; }
+  .code { flex-direction: column; align-items: start; gap: 4px; padding: 16px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="foit">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <g id="foit-dumpling"><circle cx="2" cy="5" r="27" fill="#b9c0e6"/><circle r="27" fill="#e7b565"/><g fill="none" stroke="#a9621f" stroke-width="3.5" stroke-linecap="round"><circle r="21" stroke-dasharray="1 8"/><circle r="13" stroke="#fbe3b0" stroke-dasharray="1 7"/><circle r="5" stroke-dasharray="1 6"/></g></g>
+    <g id="foit-plum"><ellipse cx="4" cy="6" rx="27" ry="30" fill="#d98710"/><ellipse rx="27" ry="30" fill="#4c2168"/><path d="M3-29q17 28 2 58" fill="none" stroke="#32124a" stroke-width="3"/><path d="M-17-8q2-11 10-14" fill="none" stroke="#a990d6" stroke-width="5" stroke-linecap="round"/><path d="M2-28q2-19 25-17q-4 18-25 17" fill="#3f7d4a"/></g>
+    <symbol id="foit-dish" viewBox="0 0 380 220" preserveAspectRatio="xMidYMid slice">
+      <path d="M-400-400h1200v1000h-1200z" fill="#f7ac2c"/>
+      <circle cx="196" cy="121" r="104" fill="#d98710"/><circle cx="190" cy="112" r="104" fill="#eceffc"/>
+      <circle cx="190" cy="112" r="94" fill="none" stroke="#5a5fb8" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11.8"/>
+      <circle cx="190" cy="112" r="83" fill="#fff"/>
+      <use href="#foit-dumpling" x="148" y="84"/><use href="#foit-dumpling" x="205" y="64"/><use href="#foit-dumpling" x="250" y="108"/><use href="#foit-dumpling" x="143" y="142"/><use href="#foit-dumpling" x="222" y="172"/>
+      <circle cx="198" cy="122" r="29" fill="#fdf0d2" stroke="#c98231" stroke-width="5"/><circle cx="198" cy="122" r="19" fill="#5b1c5e"/><circle cx="198" cy="122" r="15" fill="#d83a56"/><circle cx="198" cy="122" r="6" fill="#ffe9c9"/>
+      <use href="#foit-plum" x="46" y="78"/><use href="#foit-plum" x="60" y="156"/>
+      <path d="M338 240V104M324 48v32q0 22 14 24q14-2 14-24V48M338 48v50" fill="none" stroke="#fff6e2" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <section class="foit__frame foit__frame--waiting" style="--foit-loaded:0%">
+    <div class="foit__time"><b>0.0s</b><span>damson-serif.woff2<br>0 of 84 KB</span></div>
+    <div class="foit__page">
+      <div class="foit__bar"><span>plumandpot.example</span></div>
+      <svg class="foit__art" aria-hidden="true"><use href="#foit-dish"/></svg>
+      <div class="foit__copy">
+        <h2 class="foit__text foit__title">Plum dumplings</h2>
+        <p class="foit__text">Potato dough, a whole plum, and a sugar cube where the stone used to be.</p>
+        <ul class="foit__facts"><li><span class="foit__text">Makes 12</span></li><li><span class="foit__text">50 min</span></li><li><span class="foit__text">Easy</span></li></ul>
+        <div class="foit__buttons"><span><span class="foit__text">Start cooking</span></span><span><span class="foit__text">Save</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="foit__frame foit__frame--waiting" style="--foit-loaded:50%">
+    <div class="foit__time"><b>0.8s</b><span>damson-serif.woff2<br>42 of 84 KB</span></div>
+    <div class="foit__page">
+      <div class="foit__bar"><span>plumandpot.example</span></div>
+      <svg class="foit__art" aria-hidden="true"><use href="#foit-dish"/></svg>
+      <div class="foit__copy">
+        <h2 class="foit__text foit__title">Plum dumplings</h2>
+        <p class="foit__text">Potato dough, a whole plum, and a sugar cube where the stone used to be.</p>
+        <ul class="foit__facts"><li><span class="foit__text">Makes 12</span></li><li><span class="foit__text">50 min</span></li><li><span class="foit__text">Easy</span></li></ul>
+        <div class="foit__buttons"><span><span class="foit__text">Start cooking</span></span><span><span class="foit__text">Save</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="foit__frame" style="--foit-loaded:100%">
+    <div class="foit__time"><b>1.6s</b><span>damson-serif.woff2<br>84 of 84 KB</span></div>
+    <div class="foit__page">
+      <div class="foit__bar"><span>plumandpot.example</span></div>
+      <svg class="foit__art" aria-hidden="true"><use href="#foit-dish"/></svg>
+      <div class="foit__copy">
+        <h2 class="foit__text foit__title">Plum dumplings</h2>
+        <p class="foit__text">Potato dough, a whole plum, and a sugar cube where the stone used to be.</p>
+        <ul class="foit__facts"><li><span class="foit__text">Makes 12</span></li><li><span class="foit__text">50 min</span></li><li><span class="foit__text">Easy</span></li></ul>
+        <div class="foit__buttons"><span><span class="foit__text">Start cooking</span></span><span><span class="foit__text">Save</span></span></div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+<div class="code" role="radiogroup" aria-label="font-display">
+  <span><i>font-family:</i> "Damson Serif";</span>
+  <span><i>font-display:</i>
+    <label><input type="radio" name="display" id="block" checked>block</label>
+    <label><input type="radio" name="display" id="swap">swap</label></span>
+</div>
+</body>
+</html>

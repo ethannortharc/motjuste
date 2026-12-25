@@ -1,0 +1,41 @@
+---
+import Base from "./Base.astro";
+import { GUIDE, say, type Lang } from "../lib/i18n";
+import { allSources, allTerms } from "../lib/terms";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang), terms = await allTerms(), shown = terms.filter((x) => x.demo).length;
+const sources = allSources().filter((s) => s.kind === "import");
+---
+<Base lang={lang} path="/about/" title={t("关于和来源", "About and sources")} description={t("这个站是做什么的、内容从哪里来、怎么补充。", "What this site is for, where its content comes from and how to add to it.")} count="about">
+  <div class="head"><h1>{t("关于和来源", "About and sources")}</h1></div>
+  <div class="prose">
+    <p>{t(`跟 AI 或设计师说“高级一点”“那种玻璃的感觉”，对方只能猜。换成一个准确的词，要的是什么就说清楚了。这里收了 ${terms.length} 个这样的词，其中 ${shown} 个能直接看到效果。`, `Ask an AI or a designer for “something more premium” or “that glassy look” and they have to guess. The exact word says what you mean. Here are ${terms.length} such words, ${shown} of them with their effect to look at.`)}</p>
+    <h2>{t("效果是怎么来的", "Where the demos come from")}</h2>
+    <p>{t("每个效果都是一段能运行的 HTML、CSS 和 SVG，由 Claude Opus 5.6 编写（由别人做的，词条页上写着是谁），在真实浏览器里检查过。里面的品牌、人名和文案都是编的。代码按 Apache-2.0 许可，可以拿去改、拿去用。", "Every demo is a piece of running HTML, CSS and SVG, written by Claude Opus 5.6 unless its page names somebody else, and checked in a real browser: at desktop width, and at phone width too where it re-arranges itself. The brands, names and copy in them are invented. The code is under Apache-2.0: take it and change it.")}</p>
+    <p>{t("文字里有一部分是 AI 写的，没有逐条核对。每个词条页的底部汇总了这一页用到的来源；哪个字段、哪一段来自哪里，写在 GitHub 上那个词的文件里。发现不对，请到 GitHub 改。", "Some of the text was written by AI and has not been checked line by line. The foot of each page sums up the sources of what it shows; the file of the word on GitHub says which field or section comes from where. If something is wrong, please correct it there.")}</p>
+    <h2>{t("补充或修改", "Add or correct")}</h2>
+    <p>{t("这个网站只能看。要加一个词、改一句解释、换一个更好的效果，请到 GitHub 提交，合并后网站会更新。", "This site is for reading. To add a word, correct an explanation or offer a better demo, send it on GitHub; the site is updated once it is merged.")}</p>
+    <p><a class="btn btn--main" href={GUIDE(lang)}>{t("怎么提交", "How to contribute")}</a></p>
+    <h2>{t("统计什么", "What is counted")}</h2>
+    <p>{t("访问统计用 PostHog（数据在美国）。会记下：打开了哪一页、看了多久、从哪个网站过来，用哪个按钮复制成功，搜索后选了哪个词、它排在第几，在首页点了哪种样子，有没有点去 GitHub 的链接，还有国家、语言、时区，以及大致是什么设备、系统和浏览器。", "Visits are counted with PostHog, which keeps the data in the United States. It is told which page was opened, for how long and which site led there; which button copied something; which word was chosen after a search and how far down the list it stood; which look was picked on the home page; whether a link to GitHub was used; and your country, language, time zone and roughly what device, system and browser it is.")}</p>
+    <p>{t("搜不到结果时，会记下你搜的那几个字，好知道还缺哪些词。太长的，有四个以上数字的，或者带 @、半角句点、斜杠这类符号的，只记“没搜到”，不记字。", "When a search finds nothing, the words you searched for are sent too, because they show what is missing. If they are long, or hold more than three digits or a sign such as @, a full stop or a slash, only the fact that nothing was found is sent.")}</p>
+    <p>{t("不用 cookie，也不在你的设备上存标识。IP 地址和浏览器标识会交给 PostHog，算出一个匿名标记，用来估算一天有多少人来过。标记每天都换，这两样都不随记录保存。", "There are no cookies and no identifier is kept on your device. PostHog is given your IP address and the name your browser gives itself, and makes an anonymous mark of them, to estimate how many people came on a day. The mark is a new one every day, and neither of the two is stored with the record.")}</p>
+    <p><label class="not"><input type="checkbox" id="not-counted" autocomplete="off" disabled />{t("不统计我在这个浏览器里的访问", "Do not count my visits in this browser")}</label></p>
+    <p id="not-kept" role="status" hidden>{t("这个浏览器不让网站记住你的选择，所以只对这一页有效。", "This browser does not let the site remember your choice, so it holds for this page only.")}</p>
+    <h2>{t("文字来源", "Sources of the text")}</h2>
+    <p>{t("词条文字按 CC BY-SA 4.0 许可，部分改编自下面这些开放资料（删节、重排、翻译和补写过）：", "The text of the entries is under CC BY-SA 4.0 and partly adapted from these open works (shortened, rearranged, translated and added to):")}</p>
+    <ul class="works">{sources.map((s) => <li><a href={s.url}>{s.name}</a>{t("，", ", ")}{t(s.author ?? "", s.author_en ?? s.author ?? "")}{t("，", ", ")}<a href={s.license_url}>{s.license}</a></li>)}</ul>
+  </div>
+</Base>
+<style>
+  .prose { max-width: 44em; padding-bottom: 40px; font-size: 17px; line-height: 1.75; }
+  h2 { font: 500 26px/1.25 var(--word); margin: 44px 0 12px; }
+  p + p { margin-top: 14px; }
+  ul { margin-top: 12px; }
+  li { padding: 9px 0; border-top: 1px solid var(--rule); }
+  li a { border-bottom: 1px solid var(--ink-3); }
+  a:hover { color: var(--coat); }
+  .btn--main:hover { color: var(--paper); }
+  .not { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; } .not input { width: 18px; height: 18px; accent-color: var(--coat); }
+</style>

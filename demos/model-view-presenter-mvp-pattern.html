@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gull Island ferry, 17:40</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10314b;--sun:#ffc933;--fog:#dbe8ea;--hot:#ff7443;--red:#c2310f;
+--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--fog);line-height:1.25}
+main{display:grid;isolation:isolate;min-height:100vh;
+grid-template-columns:40px 270px 1fr 330px 1fr 240px 40px;
+grid-template-rows:128px 130px 112px 130px minmax(72px,1fr) 180px 44px}
+main::before,main::after{content:"";z-index:-1}
+main::before{background:var(--sun);grid-area:1/4/8/5}
+main::after{background:var(--ink);grid-area:1/5/8/8}
+
+header{align-self:end;padding-bottom:20px}
+h2{font-size:50px;line-height:1;font-weight:800;letter-spacing:-.025em}
+header p{font-size:18px;font-weight:500;margin-top:5px}
+.hv{grid-area:1/2/2/4}
+.hp{grid-area:1/4;padding-left:28px}
+.hm{grid-area:1/6;color:#fff}
+
+.kiosk{grid-area:2/2/5/3;display:grid;grid-template-rows:130fr 112fr 130fr;align-items:center;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 10px var(--ink)}
+.sea{align-self:stretch;position:relative;background:#b5dbe2;display:flex;justify-content:space-between;padding:14px 20px;font-size:21px;font-weight:700}
+.sea svg{position:absolute;left:0;bottom:0;width:100%;height:70px}
+.btn,.warn{margin:0 20px;border-radius:8px;text-align:center;font-weight:700}
+.btn{background:var(--ink);color:#fff;font-size:20px;padding:14px 4px}
+.warn{background:var(--red);color:#fff;font-size:27px;padding:16px 4px}
+
+.fake{grid-area:6/2;margin:0 -10px;border:3px dashed var(--ink);border-radius:20px;padding:0 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.fake b{font-size:25px}
+.fake code{font-size:17px}
+.fake span{color:#075c43;font-weight:700;font-size:19px}
+code,.rule b{font-family:var(--mono)}
+
+.wire{position:relative;color:var(--ink);--y0:50%;--y1:50%}
+.wire::before,.wire::after,.wire i,.wire code{position:absolute}
+.wire::before{content:"";left:0;right:0;top:50%;border:0 solid;border-top-width:2px}
+.wire::after{content:"";width:14px;height:14px;top:calc(50% - 6px);background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.r{--x0:0%;--x1:100%}
+.l{--x0:100%;--x1:0%}
+.r::after{right:0}
+.l::after{left:0;transform:rotate(180deg)}
+.wire code{left:0;right:0;bottom:calc(50% + 12px);text-align:center;font-size:15px;font-weight:600;line-height:1.35}
+.wire i{z-index:2;width:16px;height:16px;border-radius:50%;background:var(--hot);border:2px solid var(--ink);left:50%;top:50%;margin:-7px 0 0 -8px;animation:go 10s linear var(--d) infinite backwards}
+.w1{grid-area:3/3;--d:0s}
+.w2{grid-area:3/5;--d:2.2s}
+.w3{grid-area:4/5;--d:4.8s}
+.w4{grid-area:4/3;--d:7.4s}
+.w5{grid-area:6/3;--d:7.4s}
+.w1,.w4,.w5{margin-left:10px}
+.w2,.w3{color:#fff}
+.w5::before{border-style:dashed;border-width:2px 0 0}
+
+.ask{grid-area:3/4;align-self:center;padding:0 28px;font-size:23px;font-weight:700}
+.rule{grid-area:4/4;align-self:center;margin:0 28px;padding:16px 22px;border-radius:8px;background:var(--ink);color:#fff;font-size:18px;font-weight:500}
+.rule b{display:block;font-size:42px;line-height:1.1;color:var(--sun)}
+.note{grid-area:6/4;align-self:center;padding:0 28px;font-size:20px;font-weight:600}
+
+.hull{grid-area:2/6/7/7;height:436px}
+.hull svg{display:block;width:240px;height:436px}
+.facts{grid-area:6/6;display:flex;gap:44px;padding:10px 0 0 8px;color:#c4dae5;font-size:18px;font-weight:600}
+.facts b{display:block;font-size:44px;line-height:1.1}
+.facts p+p{color:var(--sun)}
+
+.rule,.warn,.new{animation:bump 10s ease-in-out var(--b) infinite backwards}
+.rule{--b:6.6s}
+.warn{--b:9.2s}
+.new{--b:4s;transform-box:fill-box;transform-origin:center}
+@keyframes go{
+0%{left:var(--x0);top:var(--y0);opacity:0}
+2%{left:var(--x0);top:var(--y0);opacity:1;animation-timing-function:ease-in-out}
+18%{left:var(--x1);top:var(--y1);opacity:1}
+20%,100%{left:var(--x1);top:var(--y1);opacity:0}}
+@keyframes bump{0%,8%,100%{transform:none}4%{transform:scale(1.07)}}
+
+@media (max-width:1099px){
+main{grid-template-columns:16px 98px 1fr 124px 16px;
+grid-template-rows:60px 196px minmax(84px,1fr) 54px 96px minmax(70px,1fr) 54px 122px 24px}
+main::before{grid-area:4/1/6/6}
+main::after{grid-area:6/1/10/6}
+header{display:flex;align-items:baseline;gap:12px;padding-bottom:12px}
+h2{font-size:30px}
+header p{font-size:14px;margin:0}
+.hv{grid-area:1/2/2/5}
+.hp{grid-area:4/2/5/5;padding-left:0}
+.hm{grid-area:7/2/8/5}
+.kiosk{grid-area:2/2/3/4;margin-right:16px;grid-template-rows:80fr 54fr 62fr;box-shadow:0 0 0 6px var(--ink)}
+.sea{padding:8px 12px;font-size:16px}
+.sea svg{height:46px}
+.btn,.warn{margin:0 12px}
+.btn{font-size:15px;padding:9px 4px}
+.warn{font-size:20px;padding:10px 4px}
+.fake{grid-area:2/4;margin:-6px 0;border-width:2px;border-radius:16px;padding:0 9px}
+.fake b{font-size:18px}
+.fake code{font-size:12px}
+.fake span{font-size:15px}
+.wire{--x0:9px;--x1:9px;margin:0}
+.r{--y0:0%;--y1:100%}
+.l{--y0:100%;--y1:0%}
+.w1,.w4,.w5{margin-top:6px}
+.wire::before,.w5::before{left:8px;right:auto;top:0;bottom:0;border-width:0 0 0 2px}
+.wire::after{left:2px;right:auto}
+.r::after{top:auto;bottom:0;transform:rotate(90deg)}
+.l::after{top:0;transform:rotate(-90deg)}
+.wire i{left:9px;margin:-8px 0 0 -8px}
+.wire code{left:22px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);text-align:left;font-size:12px}
+.w1{grid-area:3/2}.w4{grid-area:3/3}.w5{grid-area:3/4}
+.w2{grid-area:6/2}.w3{grid-area:6/3}
+.ask,.rule,.note{align-self:start}
+.ask{grid-area:5/2;padding:6px 10px 0 0;font-size:16px}
+.rule{grid-area:5/3;margin:0 12px 0 0;padding:9px 10px;font-size:13px}
+.rule b{font-size:25px}
+.note{grid-area:5/4;padding:6px 0 0;font-size:14px}
+.hull{grid-area:8/2/9/4;position:relative;width:218px;height:120px}
+.hull svg{position:absolute;width:120px;height:218px;left:49px;top:-49px;transform:rotate(90deg)}
+.facts{grid-area:8/4;flex-direction:column;gap:6px;justify-content:center;padding:0 0 0 10px;font-size:15px}
+.facts b{display:inline;font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){.wire i,.rule,.warn,.new{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="hv"><h2>View</h2><p>shows it, decides nothing</p></header>
+<header class="hp"><h2>Presenter</h2><p>decides what to say</p></header>
+<header class="hm"><h2>Model</h2><p>knows the facts</p></header>
+
+<section class="kiosk" aria-label="Ferry kiosk screen">
+<div class="sea"><span>Gull Island</span><span>17:40</span>
+<svg viewBox="0 0 270 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="wave" width="30" height="12" patternUnits="userSpaceOnUse"><path d="M0 6q7.500-6 15 0t15 0" fill="none" stroke="#8cc3cf" stroke-width="2"/></pattern></defs>
+<path fill="#c2310f" d="M152 6h12v14h-12z"/>
+<path fill="#fff" d="M104 12h36v10h36v14H88V22h16z"/>
+<path fill="#10314b" d="M66 36h138l-14 20H80zM96 26h8v5h-8zm16 0h8v5h-8zm16 0h8v5h-8zm16 0h8v5h-8zm16 0h8v5h-8z"/>
+<path fill="#2f7488" d="M-200 50h700v20h-700z"/><path fill="url(#wave)" d="M-200 54h700v12h-700z"/>
+</svg></div>
+<div class="btn">Book 2 seats</div>
+<div class="warn">Only 3 left</div>
+</section>
+
+<div class="wire r w1"><code>tapBook(2)</code><i></i></div>
+<div class="ask">Ask for 2&nbsp;seats</div>
+<div class="wire r w2"><code>reserve(2)</code><i></i></div>
+
+<div class="wire l w3"><code>left: 3</code><i></i></div>
+<div class="rule"><b>3 &lt; 5</b>so warn, in words</div>
+<div class="wire l w4"><code>showWarning<br>"Only 3 left"</code><i></i></div>
+
+<section class="fake"><b>Fake view</b><code>"Only 3 left"</code><span>✓ test passes</span></section>
+<div class="wire l w5"><code>showWarning<br>"Only 3 left"</code><i></i></div>
+<p class="note">Same rule, tested without a screen</p>
+
+<div class="hull"><svg viewBox="0 0 240 436" role="img" aria-label="Deck plan: 40 seats, 3 still free">
+<defs><rect id="s" width="28" height="24" rx="5"/>
+<pattern id="seats" x="34" y="84" width="110" height="32" patternUnits="userSpaceOnUse"><g fill="#376884"><use href="#s"/><use href="#s" x="34"/></g></pattern></defs>
+<path d="M120 4C190 4 236 50 236 120V400Q236 432 204 432H36Q4 432 4 400V120C4 50 50 4 120 4Z" fill="#194463" stroke="#8fb6c9" stroke-width="3"/>
+<path d="M78 58Q120 22 162 58Z" fill="none" stroke="#8fb6c9" stroke-width="3" stroke-linejoin="round"/>
+<path fill="url(#seats)" d="M34 84h172v312H34z"/>
+<g fill="#ffc933"><use href="#s" x="178" y="244"/><use href="#s" x="34" y="340"/><use href="#s" x="68" y="340"/></g>
+<g class="new" fill="#ff7443"><use href="#s" x="144" y="148"/><use href="#s" x="178" y="148"/></g>
+</svg></div>
+<div class="facts"><p><b>37</b> sold</p><p><b>3</b> left</p></div>
+</main>
+</body>
+</html>

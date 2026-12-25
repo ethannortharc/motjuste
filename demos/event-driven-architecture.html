@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lemon cake, no. 43</title>
+<style id="scene">
+:root{--ink:#12352f;--bg:#c9dfbd;--pale:#f3f9ea;--mid:#aac8a0;--red:#cf2543;--warm:#ffb43d}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.d,.m{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+.m{display:none}
+.defs{position:absolute;width:0;height:0}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.w text,text.w{fill:#fff}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.belt{stroke:var(--ink);fill:none}
+.slat{stroke:#235148;fill:none;stroke-dasharray:3 67;animation:slat var(--sp) linear infinite}
+.chute{fill:var(--pale)}
+.slip rect,.hero rect{fill:var(--red)}
+.hero circle{fill:var(--ink)}
+
+/* --s: second at which the order passes this listener; --p: where the loop opens */
+.d{--p:4.9s;--sp:.5s;--dx:0px;--dy:240px}
+.m{--p:5.6s;--sp:.919s;--dx:150px;--dy:0px}
+.d .oven{--s:1.2s}.d .pantry{--s:4.1s}.d .van{--s:7s;--dy:90px}
+.m .oven{--s:2.3s}.m .pantry{--s:4.8s}.m .van{--s:7.4s;--dx:46px}
+
+/* resting state = the telling moment */
+.d .hero{transform:translate(616px,274px)}
+.m .hero{transform:translate(24px,484px)}
+.fall{transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.5))}
+.park{transform:translate(var(--dx),var(--dy))}
+
+.hero,.fall,.park,.react{animation:10s linear infinite}
+.d .hero{animation-name:ride;animation-delay:calc(0s - var(--p))}
+.m .hero{animation-name:sink;animation-delay:calc(0s - var(--p))}
+.fall,.park,.react{animation-delay:calc(var(--s) - var(--p) - 10s)}
+.fall{animation-name:fall}
+.park{animation-name:park}
+.react{animation-name:react}
+.z path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;animation:doze 5s ease-in-out infinite}
+.z path+path{animation-delay:-3.8s}
+
+@keyframes ride{
+0%{transform:translate(70px,146px);opacity:1}
+10%{transform:translate(70px,274px)}
+96%{opacity:1}
+100%{transform:translate(1330px,274px);opacity:0}}
+@keyframes sink{
+0%{transform:translate(24px,16px)}
+10%{transform:translate(24px,134px)}
+100%{transform:translate(24px,820px)}}
+@keyframes fall{
+0%{transform:none;opacity:1}
+16%{transform:translate(var(--dx),var(--dy));opacity:1}
+17%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes park{
+0%{transform:none;opacity:1}
+12%,28%{transform:translate(var(--dx),var(--dy));opacity:1}
+32%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes react{0%,13%{opacity:0}18%,66%{opacity:1}76%,100%{opacity:0}}
+@keyframes slat{to{stroke-dashoffset:-70}}
+@keyframes doze{0%,100%{opacity:.35}50%{opacity:1}}
+
+@media (max-width:820px){.d{display:none}.m{display:block}}
+@media (prefers-reduced-motion:reduce){
+.hero,.fall,.park,.react,.slat,.z path,.z path+path{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<g id="till">
+<rect x="45" width="200" height="72" rx="10" fill="#12352f"/>
+<rect x="55" y="10" width="180" height="52" rx="4" fill="#f3f9ea"/>
+<path d="M125 70h40v16h-40zM30 84h230q8 0 10 8l20 108H0L20 92q2-8 10-8z" fill="#12352f"/>
+<path d="M52 112h190M46 138h200" stroke="#aac8a0" stroke-width="14" stroke-dasharray="24 10"/>
+<path d="M22 180h246" stroke="#f3f9ea" stroke-width="7"/>
+</g>
+<g id="oven">
+<rect width="220" height="140" rx="12" fill="#12352f"/>
+<path d="M30 20h70" stroke="#aac8a0" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 28"/>
+<path d="M132 20h60" stroke="#aac8a0" stroke-width="6" stroke-linecap="round"/>
+<rect x="24" y="40" width="172" height="82" rx="8" fill="#2a5a50"/>
+</g>
+<g id="bake">
+<rect x="24" y="40" width="172" height="82" rx="8" fill="#ffb43d"/>
+<path d="M52 110h116" stroke="#12352f" stroke-width="6" stroke-linecap="round"/>
+<path d="M68 107V74q0-8 8-8h68q8 0 8 8v33z" fill="#f3f9ea"/>
+<path d="M68 86V74q0-8 8-8h68q8 0 8 8v12q-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0-7 9-14 0z" fill="#12352f"/>
+</g>
+<g id="shelf">
+<path d="M4 4h212v132H4z" fill="#f3f9ea" stroke="#12352f" stroke-width="8"/>
+<path d="M4 72h212" stroke="#12352f" stroke-width="7"/>
+<path d="M22 30h34v39H22zM68 40h28v29H68zM108 24h40v45h-40zM162 36h32v33h-32z" fill="#7fa88f"/>
+<path d="M20 26h38M66 36h32M106 20h44M160 32h36" stroke="#12352f" stroke-width="7"/>
+<path d="M26 83h170" transform="scale(1 1.27)" stroke="#aac8a0" stroke-width="20" stroke-linecap="round" stroke-dasharray="0 24"/>
+</g>
+<path id="eggs" d="M26 83h73" transform="scale(1 1.27)" stroke="#ffb43d" stroke-width="22" stroke-linecap="round" stroke-dasharray="0 24"/>
+<g id="van">
+<path d="M8 0h170l38 50q4 4 4 12v54H0V8q0-8 8-8z" fill="#12352f"/>
+<path d="M144 14h28l27 38h-55z" fill="#aac8a0"/>
+<path d="M18 84h108" stroke="#aac8a0" stroke-width="6"/>
+<path d="M200 80h12" stroke="#aac8a0" stroke-width="6" stroke-linecap="round"/>
+<g fill="#12352f" stroke="#c9dfbd" stroke-width="7"><circle cx="54" cy="116" r="22"/><circle cx="166" cy="116" r="22"/></g>
+</g>
+</defs></svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A bakery till drops an order ticket on a belt. Oven and pantry each take a copy and act; copies for the sleeping van wait in its queue.">
+<clipPath id="cd"><path d="M-200 262h2000v200H-200z"/></clipPath>
+
+<g class="oven">
+<path class="chute" d="M164 380h132v200H164z"/>
+<g class="slip fall w"><rect x="174" y="340" width="112" height="38" rx="4"/><text class="b mid" x="230" y="366" font-size="21">No. 43</text></g>
+<g transform="translate(120 562)"><use href="#oven"/><use href="#bake" class="react"/></g>
+<text class="mid" x="230" y="750" font-size="30"><tspan class="b">Oven</tspan> bakes it</text>
+</g>
+
+<g class="pantry">
+<path class="chute" d="M554 380h132v200H554z"/>
+<g class="slip fall w"><rect x="564" y="340" width="112" height="38" rx="4"/><text class="b mid" x="620" y="366" font-size="21">No. 43</text></g>
+<g transform="translate(510 562)"><use href="#shelf"/><use href="#eggs" class="react"/></g>
+<text class="mid" x="620" y="750" font-size="30"><tspan class="b">Pantry</tspan> sets 4 eggs aside</text>
+</g>
+
+<g class="van">
+<path class="chute" d="M964 380h132v184H964z"/>
+<g class="slip w">
+<rect x="974" y="518" width="112" height="38" rx="4"/><text class="b mid" x="1030" y="544" font-size="21">No. 41</text>
+<rect x="974" y="474" width="112" height="38" rx="4"/><text class="b mid" x="1030" y="500" font-size="21">No. 42</text>
+</g>
+<g class="slip park w"><rect x="974" y="340" width="112" height="38" rx="4"/><text class="b mid" x="1030" y="366" font-size="21">No. 43</text></g>
+<use href="#van" x="920" y="562"/>
+<g class="z"><path d="M1118 530h18l-18 20h18"/><path d="M1146 494h24l-24 26h24"/></g>
+<text class="mid" x="1030" y="750" font-size="30"><tspan class="b">Van</tspan> sleeps, orders wait</text>
+</g>
+
+<path class="belt" d="M-2000 332h5000" stroke-width="140"/>
+<path class="slat" d="M-2030 332h5000" stroke-width="140"/>
+<g clip-path="url(#cd)"><g class="hero w">
+<rect width="250" height="116" rx="6"/><circle cy="58" r="10"/><circle cx="250" cy="58" r="10"/>
+<text class="b mid" x="125" y="52" font-size="32">Cake ordered</text>
+<text class="mid" x="125" y="88" font-size="19">No. 43, lemon, Friday</text>
+</g></g>
+<use href="#till" x="50" y="62"/>
+<text class="b mid" x="195" y="107" font-size="25">Next, please</text>
+<text class="b" x="390" y="138" font-size="54">Says it once.</text>
+<text x="392" y="193" font-size="30">Never asks who is listening.</text>
+<text class="end" x="1240" y="240" font-size="22">The belt keeps it for anyone</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="A bakery till drops an order ticket on a belt. Oven and pantry each take a copy and act; copies for the sleeping van wait in its queue.">
+<clipPath id="cm"><path d="M0 122h200v1200H0z"/></clipPath>
+
+<g class="oven">
+<path class="chute" d="M140 252h116v60H140z"/>
+<g class="slip fall w"><rect x="110" y="260" width="26" height="44" rx="3"/><text class="b mid" x="123" y="287" font-size="14">43</text></g>
+<g transform="translate(246 240) scale(.6)"><use href="#oven"/><use href="#bake" class="react"/></g>
+<text class="end" x="378" y="349" font-size="17"><tspan class="b">Oven</tspan> bakes it</text>
+</g>
+
+<g class="pantry">
+<path class="chute" d="M140 447h116v60H140z"/>
+<g class="slip fall w"><rect x="110" y="455" width="26" height="44" rx="3"/><text class="b mid" x="123" y="482" font-size="14">43</text></g>
+<g transform="translate(246 435) scale(.6)"><use href="#shelf"/><use href="#eggs" class="react"/></g>
+<text class="end" x="378" y="544" font-size="17"><tspan class="b">Pantry</tspan> sets 4 eggs aside</text>
+</g>
+
+<g class="van">
+<path class="chute" d="M140 636h108v60H140z"/>
+<g class="slip w">
+<rect x="216" y="644" width="26" height="44" rx="3"/><text class="b mid" x="229" y="671" font-size="14">41</text>
+<rect x="186" y="644" width="26" height="44" rx="3"/><text class="b mid" x="199" y="671" font-size="14">42</text>
+</g>
+<g class="slip park w"><rect x="110" y="644" width="26" height="44" rx="3"/><text class="b mid" x="123" y="671" font-size="14">43</text></g>
+<use href="#van" transform="translate(246 630) scale(.6)"/>
+<g class="z" transform="translate(338 588) scale(.7)"><path d="M0 34h16l-16 18h16"/><path d="M26 4h22l-22 24h22"/></g>
+<text class="end" x="378" y="742" font-size="17"><tspan class="b">Van</tspan> sleeps, orders wait</text>
+</g>
+
+<path class="belt" d="M85 121v2000" stroke-width="130"/>
+<path class="slat" d="M85 121v2000" stroke-width="130"/>
+<g clip-path="url(#cm)"><g class="hero w">
+<rect width="122" height="106" rx="5"/><circle cy="70" r="6"/><circle cx="122" cy="70" r="6"/>
+<text class="b mid" x="61" y="28" font-size="23">Cake</text>
+<text class="b mid" x="61" y="62" font-size="23">ordered</text>
+<text class="mid" x="61" y="91" font-size="15">No. 43</text>
+</g></g>
+<use href="#till" transform="translate(12 22) scale(.5)"/>
+<text class="b mid" x="84.500" y="45" font-size="14">Next!</text>
+<text class="b" x="174" y="56" font-size="27">Says it once.</text>
+<text x="175" y="87" font-size="17">Never asks who</text>
+<text x="175" y="113" font-size="17">is listening.</text>
+<text x="166" y="190" font-size="15">The belt keeps it for anyone</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A room change at the Hotel Marabel</title>
+<style id="scene">
+:root{--b:#2746b8;--r:#c8193c;--g:#08785a;--ink:#3b0d26;--plum:#7c2350;--paper:#fffaf7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5cfcb;color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-weight:600}
+main{min-height:100vh;max-width:1360px;margin:auto;padding:40px 48px;display:flex;flex-direction:column}
+h1{font:400 50px/1.1 Didot,"Bodoni 72","Bodoni MT",Georgia,serif;letter-spacing:-.01em}
+.stage{margin:auto 0;display:grid;grid-template-columns:minmax(0,1fr) 240px 330px;align-items:center}
+
+.work{position:relative}
+.cap{position:absolute;top:-38px;left:0;font-size:19px}
+.cap+.cap{left:192px}
+ol{list-style:none}
+li{--k:var(--b);--i:0;--d:-88px;display:grid;grid-template-columns:92px 100px minmax(0,1fr);height:112px;align-items:center}
+li:nth-child(2){--i:1}
+li:nth-child(3){--k:var(--r);--i:2}
+li:nth-child(4){--k:var(--g);--i:3}
+.o{width:80px;height:100px;display:block}
+.o text{font-size:24px;font-weight:700;text-anchor:middle;fill:var(--ink)}
+.o .l{fill:#fff}
+.w{position:relative;align-self:start;height:50%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-bottom:3px solid var(--k);font-style:normal;font-size:17px}
+.w::after{content:"";position:absolute;right:0;bottom:-9px;width:15px;height:15px;border-radius:50%;background:var(--k)}
+.c{height:100%;background:var(--paper);border-bottom:2px dashed #e3b3b0}
+li:first-child .c{border-radius:10px 0 0 0}
+li:last-child .c{border-radius:0 0 0 10px;border-bottom:0}
+.c p{height:100%;display:grid;grid-template-columns:68px 1fr auto;gap:18px;align-items:center;padding:9px 18px 9px 9px;font-size:29px;font-weight:700;line-height:1.15}
+.c b{align-self:stretch;display:grid;place-items:center;background:var(--k);color:#fff;font-size:46px;line-height:1;border-radius:5px}
+.c small{display:block;font-size:19px;font-weight:500}
+.c em{font-style:normal;font-size:17px;color:var(--k)}
+
+.flow{position:relative;height:448px}
+.flow svg{display:block;fill:none;stroke-width:12}
+.flow .tall{display:none}
+.p{--b:#fff;--r:#fff;--g:#fff;stroke-width:5;stroke-dasharray:16 200;stroke-dashoffset:16}
+.v{stroke:#fff;stroke-width:5}
+.flow p{position:absolute;left:116px;white-space:nowrap}
+.one{bottom:calc(50% + 50px);font-size:27px;font-weight:800;line-height:1}
+.all{top:calc(50% + 50px);font-size:20px;line-height:1.2}
+
+.db{position:relative;background:var(--ink);color:#f7d9d6;border-radius:50%/30px;padding:82px 28px 50px}
+.db::before{content:"";position:absolute;inset:0 0 auto;height:60px;border-radius:50%;background:#6b2148}
+.sw{display:inline-grid}
+.sw>*{grid-area:1/1}
+.old{opacity:0}
+.state{font-size:21px;color:#fff;margin-bottom:16px;padding:0 10px}
+dl div{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 10px;border-top:1px solid #7c4560;font-size:22px}
+dd{justify-items:end}
+dd .new{font-weight:800;color:#a9c0ff}
+div:nth-child(3) .new{color:#ff9dab}
+div:nth-child(4) .new{color:#86e3bd}
+
+@media (max-width:1179px){
+main{max-width:460px;padding:20px}
+h1{font-size:29px}
+.stage{display:block;margin:auto 0;width:100%}
+.work{padding-top:30px}
+.cap{display:none}
+.cap+.cap{display:block;top:4px;left:98px;font-size:14px}
+li{--d:-38px;grid-template-columns:48px 50px minmax(0,1fr);height:58px}
+.o{width:46px;height:57px}
+.w{font-size:12px;padding-bottom:4px}
+.w::after{width:11px;height:11px;bottom:-7px}
+.c p{grid-template-columns:38px 1fr auto;gap:10px;padding:5px 10px 5px 5px;font-size:18px}
+.c b{font-size:28px}
+.c small,.c em{font-size:13px}
+li:first-child .c{border-radius:8px 8px 0 0}
+li:last-child .c{border-radius:0}
+.flow{height:102px}
+.flow .wide{display:none}
+.flow .tall{display:block;width:100%;height:104px}
+.flow p{left:0}
+.one{bottom:auto;top:12px;font-size:25px}
+.all{top:70px;font-size:14px}
+.all br{display:none}
+.db{border-radius:50%/20px;padding:50px 18px 24px}
+.db::before{height:40px}
+.state{font-size:17px;margin-bottom:8px}
+dl div{height:36px;font-size:16px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.w::after{animation:dot 14s linear calc(-5s + var(--i)*.9s) infinite}
+.c p{animation:r1 14s linear -5s infinite}
+li:nth-child(2) p{animation-name:r2}
+li:nth-child(3) p{animation-name:r3}
+li:nth-child(4) p{animation-name:r4}
+.p{animation:go 14s linear -5s infinite}
+.old{animation:old 14s linear -5s infinite}
+.new{animation:new 14s linear -5s infinite}
+dl div{animation:lit 14s linear -5s infinite}
+}
+@keyframes dot{0%{opacity:0;transform:translateX(var(--d))}1%{opacity:1}6%{opacity:1;transform:none}8%,100%{opacity:0;transform:none}}
+@keyframes r1{0%,5%{opacity:0}7%,97%{opacity:1}100%{opacity:0}}
+@keyframes r2{0%,11.5%{opacity:0}13.5%,97%{opacity:1}100%{opacity:0}}
+@keyframes r3{0%,18%{opacity:0}20%,97%{opacity:1}100%{opacity:0}}
+@keyframes r4{0%,24.5%{opacity:0}26.5%,97%{opacity:1}100%{opacity:0}}
+@keyframes go{0%,37%{stroke-dashoffset:16}51%,100%{stroke-dashoffset:-100}}
+@keyframes old{0%,50%{opacity:1}51%,98%{opacity:0}100%{opacity:1}}
+@keyframes new{0%,50%{opacity:0}51%,98%{opacity:1}100%{opacity:0}}
+@keyframes lit{0%,50%{background:#7c235000}51.5%{background:#a8336d}62%,100%{background:#7c235000}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="k" viewBox="0 0 80 100"><g stroke="currentColor" stroke-width="4" fill="none"><circle cx="42" cy="19" r="13"/><rect x="4" y="32" width="42" height="62" rx="12" style="fill:var(--f)"/><circle cx="61" cy="36" r="10"/><path d="M61 46v48M61 78h13M61 90h13" stroke-width="6"/></g></symbol>
+</svg>
+<main>
+<h1>Ida Quell moves from room 12 to room 31</h1>
+<div class="stage">
+<div class="work">
+<p class="cap">At the desk</p>
+<p class="cap">Every change, noted first</p>
+<ol>
+<li><svg class="o" viewBox="0 0 80 100" aria-hidden="true"><path d="M28 4h48v90H28z" fill="#3b0d26"/><path d="M34 10h36v84H34z" fill="#ffe9b8"/><path d="M34 10 8 18v80l26-4z" fill="#7c2350"/><circle cx="14" cy="60" r="3" fill="#ffe9b8"/><text x="52" y="60">12</text></svg><i class="w">14:02</i><div class="c"><p><b>~</b><span>Room 12<small>now free</small></span><em>changed</em></p></div></li>
+<li><svg class="o" viewBox="0 0 80 100" aria-hidden="true"><path d="M14 4h52v90H14z" fill="#3b0d26"/><path d="M20 10h40v84H20z" fill="#7c2350"/><circle cx="53" cy="68" r="3" fill="#ffe9b8"/><text class="l" x="40" y="46">31</text></svg><i class="w">14:03</i><div class="c"><p><b>~</b><span>Room 31<small>Ida Quell</small></span><em>changed</em></p></div></li>
+<li><svg class="o" viewBox="0 0 80 100" aria-hidden="true"><use href="#k" style="--f:none;stroke-dasharray:5 4"/><text x="25" y="72">12</text></svg><i class="w">14:05</i><div class="c"><p><b>−</b><span>Key 12<small>handed in</small></span><em>removed</em></p></div></li>
+<li><svg class="o" viewBox="0 0 80 100" aria-hidden="true"><use href="#k" style="--f:var(--plum)"/><text class="l" x="25" y="72">31</text></svg><i class="w">14:06</i><div class="c"><p><b>+</b><span>Key 31<small>cut for Ida</small></span><em>new</em></p></div></li>
+</ol>
+</div>
+<div class="flow">
+<svg class="wide" width="240" height="448" viewBox="0 0 240 448" aria-hidden="true">
+<g id="s"><path pathLength="100" style="stroke:var(--b)" d="M0 56C90 56 70 203 150 203H240"/><path pathLength="100" style="stroke:var(--b)" d="M0 168C70 168 80 217 150 217H240"/><path pathLength="100" style="stroke:var(--r)" d="M0 280C70 280 80 231 150 231H240"/><path pathLength="100" style="stroke:var(--g)" d="M0 392C90 392 70 245 150 245H240"/></g>
+<use href="#s" class="p"/><path class="v" d="M196 203l20 21-20 21"/>
+</svg>
+<svg class="tall" viewBox="0 0 350 104" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+<g id="t"><path pathLength="100" style="stroke:var(--b)" d="M130 0C130 50 202 30 202 70V104"/><path pathLength="100" style="stroke:var(--b)" d="M192 0C192 45 216 35 216 70V104"/><path pathLength="100" style="stroke:var(--r)" d="M254 0C254 45 230 35 230 70V104"/><path pathLength="100" style="stroke:var(--g)" d="M316 0C316 50 244 30 244 70V104"/></g>
+<use href="#t" class="p"/><path class="v" d="M203 74l20 16 20-16"/>
+</svg>
+<p class="one">one<br>commit</p>
+<p class="all">all four <br>or none</p>
+</div>
+<div class="db">
+<p class="state sw"><span class="old" aria-hidden="true">Database: untouched</span><span class="new">Database: all 4 saved</span></p>
+<dl>
+<div><dt>Room 12</dt><dd class="sw"><span class="old" aria-hidden="true">Ida Quell</span><span class="new">free</span></dd></div>
+<div><dt>Room 31</dt><dd class="sw"><span class="old" aria-hidden="true">free</span><span class="new">Ida Quell</span></dd></div>
+<div><dt>Key 12</dt><dd class="sw"><span class="old" aria-hidden="true">in use</span><span class="new">deleted</span></dd></div>
+<div><dt>Key 31</dt><dd class="sw"><span class="old" aria-hidden="true">none</span><span class="new">in use</span></dd></div>
+</dl>
+</div>
+</div>
+</main>
+</body>
+</html>

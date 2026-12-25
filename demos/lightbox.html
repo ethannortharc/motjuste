@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fern &amp; Folio, drawer 7</title>
+<style id="core">
+.lightbox {
+  --lightbox-dim: rgb(5 18 12 / .76);  /* veil over the page */
+  --lightbox-width: 760px;             /* widest the picture may get */
+  --lightbox-ratio: .8333;             /* picture width / height */
+  --lightbox-paper: #f6f1e1;           /* frame and buttons */
+  --lightbox-ink: #1d3427;             /* text and icons */
+  --lightbox-accent: #e2b65c;          /* hover and focus */
+  --lightbox-control: 56px;            /* button size */
+  --lightbox-gutter: 96px;             /* room kept free at each side */
+  position: relative;
+  z-index: 10;
+  color: var(--lightbox-ink);
+  font: 16px/1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.lightbox__off, .lightbox__pick { position: fixed; top: 50%; left: 50%; opacity: 0; pointer-events: none; }
+.lightbox__dim { position: fixed; inset: 0; background: var(--lightbox-dim); }
+.lightbox__dim, .lightbox__close, .lightbox__slide { transition: opacity .3s, visibility .3s, scale .3s; }
+.lightbox__slide {
+  position: fixed;
+  inset: 0;
+  width: min(var(--lightbox-width), 100% - 2 * var(--lightbox-gutter), (100dvh - 176px) * var(--lightbox-ratio));
+  height: fit-content;
+  margin: auto;
+  background: var(--lightbox-paper);
+  box-shadow: 0 24px 80px rgb(0 0 0 / .55);
+}
+.lightbox__pick:not(:checked) + .lightbox__slide { opacity: 0; visibility: hidden; scale: .97; }
+.lightbox__off:checked ~ :is(.lightbox__dim, .lightbox__close) { opacity: 0; visibility: hidden; }
+.lightbox__pick:focus-visible + .lightbox__slide { outline: 3px solid var(--lightbox-accent); outline-offset: 5px; }
+.lightbox__picture { display: block; width: 100%; aspect-ratio: var(--lightbox-ratio); object-fit: cover; }
+.lightbox__caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 0 24px;
+  padding: 13px 0 15px;
+  border-top: 1px solid rgb(29 52 39 / .25);
+}
+.lightbox__caption b { font-size: 23px; font-weight: 600; line-height: 1.2; }
+.lightbox__caption i { grid-row: 2; }
+.lightbox__count { grid-area: 1 / 2 / 3; font-size: 21px; font-variant-numeric: lining-nums tabular-nums; }
+.lightbox__close, .lightbox__prev, .lightbox__next {
+  position: absolute;
+  top: calc(50% - var(--lightbox-control) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--lightbox-control);
+  height: var(--lightbox-control);
+  border-radius: 50%;
+  background: var(--lightbox-paper);
+  box-shadow: 0 3px 14px rgb(0 0 0 / .35);
+  cursor: pointer;
+}
+.lightbox__prev { right: calc(100% + 20px); }
+.lightbox__next { left: calc(100% + 20px); }
+.lightbox__close { position: fixed; z-index: 1; top: 24px; right: 24px; }
+:is(.lightbox__close, .lightbox__prev, .lightbox__next):hover { background: var(--lightbox-accent); color: var(--lightbox-ink); }
+.lightbox__prev::before, .lightbox__next::before {
+  content: ""; box-sizing: border-box; width: 27%; height: 27%;
+  border: solid; border-width: 2.5px 2.5px 0 0; translate: -20%; rotate: 45deg;
+}
+.lightbox__prev::before { translate: 20%; rotate: -135deg; }
+.lightbox__close::before, .lightbox__close::after {
+  content: ""; grid-area: 1 / 1; width: 42%; height: 2.5px; background: currentColor; rotate: 45deg;
+}
+.lightbox__close::after { rotate: -45deg; }
+@media (max-width: 640px) {
+  .lightbox { --lightbox-control: 46px; --lightbox-gutter: 16px; }
+  .lightbox__close { top: 16px; right: 16px; }
+  .lightbox__prev, .lightbox__next { top: 38%; background: var(--lightbox-ink); color: var(--lightbox-paper); }
+  .lightbox__prev { right: auto; left: 8px; }
+  .lightbox__next { left: auto; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox * { transition: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 40px 56px;
+  background: #3b5a47;
+  color: #f6f1e1;
+  font: 15px/1.4 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+header, main { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 24px; }
+header { height: 96px; align-items: center; }
+h1 { margin: 0; font-size: 38px; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+header p { grid-column: 3; max-width: 236px; margin: 0; }
+main { grid-auto-rows: minmax(190px, 1fr); }
+.sheet {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 12px;
+  background: #f3ecd8;
+  color: #1d3427;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.sheet:nth-child(3n) { background: #dfe3c6; }
+.sheet:nth-child(5) { background: #ead9b8; }
+.sheet:hover { background: #fffaf0; }
+.sheet svg { position: absolute; top: 14px; left: 0; width: 100%; height: calc(100% - 60px); }
+.lightbox__picture { filter: drop-shadow(2px 3px 1px rgb(60 50 20 / .28)); }
+body:has(#plate-0:focus-visible) main { outline: 3px solid #e2b65c; outline-offset: 8px; }
+@media (max-width: 640px) {
+  body { padding: 0 16px 16px; }
+  header { grid-template-columns: 1fr; gap: 4px; height: 112px; align-content: center; }
+  h1 { font-size: 32px; }
+  header p { grid-column: 1; }
+  main { grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fern &amp; Folio</h1>
+  <p>Drawer 7, pressed in 1911. Choose a sheet to look closer.</p>
+</header>
+<main>
+  <label class="sheet" for="plate-1"><svg aria-hidden="true"><use href="#hart"/></svg>Hart’s tongue</label>
+  <label class="sheet" for="plate-2"><svg aria-hidden="true"><use href="#spleen"/></svg>Spleenwort</label>
+  <label class="sheet" for="plate-3"><svg aria-hidden="true"><use href="#poly"/></svg>Polypody</label>
+  <label class="sheet" for="plate-4"><svg aria-hidden="true"><use href="#marsh"/></svg>Marsh fern</label>
+  <label class="sheet" for="plate-5"><svg aria-hidden="true"><use href="#oak"/></svg>Oak fern</label>
+  <label class="sheet" for="plate-6"><svg aria-hidden="true"><use href="#adder"/></svg>Adder’s tongue</label>
+</main>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <rect id="tape" x="-25" y="-7" width="50" height="14" fill="#d8c28c" opacity=".85"/>
+    <!-- one pinna: a pair of lobes, doubled four times -->
+    <path id="p1" d="M0 1C7 1 14-2 15-9 9-11 4-10 0-11-4-10-9-11-15-9-14-2-7 1 0 1Z"/>
+    <g id="p2"><use href="#p1"/><use href="#p1" transform="translate(0 -15) rotate(-1) scale(.87)"/></g>
+    <g id="p4"><use href="#p2"/><use href="#p2" transform="translate(-.2 -28) rotate(-2) scale(.757)"/></g>
+    <g id="p8"><use href="#p4"/><use href="#p4" transform="translate(-1.1 -49.3) rotate(-4) scale(.573)"/></g>
+    <g id="pinna"><use href="#p8"/><use href="#p8" transform="translate(-3.8 -77.4) rotate(-8) scale(.328)"/><path d="M0 5Q-1-60-8.5-102" fill="none" stroke="#c9b878" stroke-width=".7"/></g>
+    <!-- one frond: a pair of pinnae, doubled the same way -->
+    <g id="f1"><use href="#pinna" transform="rotate(72) scale(1.15)"/><use href="#pinna" transform="translate(0 -5) scale(-1 1) rotate(72) scale(1.15)"/><path d="M0 1V-35" stroke="#c9b878" stroke-width="3.6"/></g>
+    <g id="f2"><use href="#f1"/><use href="#f1" transform="translate(0 -34) rotate(1) scale(.92)"/></g>
+    <g id="f4"><use href="#f2"/><use href="#f2" transform="translate(.5 -65.3) rotate(2) scale(.846)"/></g>
+    <g id="f8"><use href="#f4"/><use href="#f4" transform="translate(2.9 -120.5) rotate(4) scale(.716)"/></g>
+    <g id="blade"><path d="M0 0C-8-30-34-30-34-70-34-180-26-290 4-385 34-290 36-180 32-70 32-30 8-30 0 0Z" stroke="#f3ecd8" stroke-width="2"/><g fill="none" stroke="#c9b878"><path d="M0-60Q-4-170 0-262" stroke-width="38" stroke-dasharray="2 10" opacity=".6"/><path d="M0 0Q-5-190 4-368" stroke-width="2.6"/></g></g>
+    <g id="sprig" fill="none" stroke-linecap="round"><path d="M-10-24Q-17-170 4-326M10-32Q3-175 24-322" stroke-width="17" stroke-dasharray=".1 19"/><path d="M0 0Q-7-170 14-338" stroke="#4a3226" stroke-width="2.6"/></g>
+  </defs>
+  <symbol id="hart" viewBox="0 0 400 480"><g fill="#4b7049"><use href="#blade" transform="translate(198 446) rotate(-22) scale(.8)"/><use href="#blade" transform="translate(202 446) rotate(20) scale(.88)"/><use href="#blade" transform="translate(200 450)"/></g><use href="#tape" transform="translate(200 440) rotate(5)"/></symbol>
+  <symbol id="spleen" viewBox="0 0 400 480"><g stroke="#55794c"><use href="#sprig" transform="translate(196 446) rotate(-36) scale(.76)"/><use href="#sprig" transform="translate(196 446) rotate(-17) scale(.94)"/><use href="#sprig" transform="translate(196 446) rotate(1) scale(1.08)"/><use href="#sprig" transform="translate(196 446) rotate(19) scale(.92)"/><use href="#sprig" transform="translate(196 446) rotate(38) scale(.72)"/></g><use href="#tape" transform="translate(196 440) rotate(-4)"/></symbol>
+  <symbol id="poly" viewBox="0 0 400 480"><g fill="#5a7a42"><path d="M216 430V472" stroke="#c9b878" stroke-width="4"/><use href="#pinna" transform="translate(216 436) scale(5.6 3.7)"/></g><use href="#tape" transform="translate(216 456) rotate(7)"/></symbol>
+  <symbol id="marsh" viewBox="0 0 400 480"><g fill="#396247" transform="translate(180 428)"><path d="M0-2Q0 20-5 42" fill="none" stroke="#c9b878" stroke-width="3.8"/><use href="#f8"/><use href="#f8" transform="translate(11 -206.4) rotate(8) scale(.513)"/><use href="#f8" transform="translate(31.4 -310.5) rotate(16) scale(.263)"/><use href="#pinna" transform="translate(49 -361) rotate(24) scale(.3)"/></g><use href="#tape" transform="translate(178 453) rotate(-8)"/></symbol>
+  <symbol id="oak" viewBox="0 0 400 480"><g fill="#6c8c48" transform="translate(200 312)"><path d="M0-62V152" stroke="#c9b878" stroke-width="3.6"/><use href="#pinna" transform="rotate(72) scale(3.8 1.65)"/><use href="#pinna" transform="scale(-1 1) rotate(72) scale(3.8 1.65)"/><use href="#pinna" transform="translate(0 -62) scale(5 2.1)"/></g><use href="#tape" transform="translate(200 440) rotate(4)"/></symbol>
+  <symbol id="adder" viewBox="0 0 400 480"><g transform="translate(206 432) scale(1.06)" fill="none" stroke="#7d8f4c" stroke-width="4"><path d="M0-90C-86-112-96-232-28-318 48-252 56-136 0-90Z" fill="#64874c" stroke="none"/><path d="M-2-92Q-26-200-28-306" stroke="#c9b878" stroke-width="2"/><path d="M-3 36Q-5-30 0-90 34-190 40-292"/><path d="M40-284Q43-335 52-384" stroke="#a5803d" stroke-width="13" stroke-dasharray="5 2"/></g><use href="#tape" transform="translate(203 440) rotate(-5)"/></symbol>
+</svg>
+<div class="lightbox">
+  <input class="lightbox__off" type="radio" name="plate" id="plate-0" aria-label="Close picture">
+  <label class="lightbox__dim" for="plate-0"></label>
+  <label class="lightbox__close" for="plate-0" title="Close"></label>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-1" aria-label="Plate 1, hart’s tongue">
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#hart"/></svg>
+    <figcaption class="lightbox__caption"><b>Hart’s tongue</b><i>Asplenium scolopendrium</i><span class="lightbox__count">Plate 1 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-6" title="Previous"></label>
+    <label class="lightbox__next" for="plate-2" title="Next"></label>
+  </figure>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-2" aria-label="Plate 2, spleenwort">
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#spleen"/></svg>
+    <figcaption class="lightbox__caption"><b>Spleenwort</b><i>Asplenium trichomanes</i><span class="lightbox__count">Plate 2 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-1" title="Previous"></label>
+    <label class="lightbox__next" for="plate-3" title="Next"></label>
+  </figure>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-3" aria-label="Plate 3, polypody">
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#poly"/></svg>
+    <figcaption class="lightbox__caption"><b>Polypody</b><i>Polypodium vulgare</i><span class="lightbox__count">Plate 3 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-2" title="Previous"></label>
+    <label class="lightbox__next" for="plate-4" title="Next"></label>
+  </figure>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-4" aria-label="Plate 4, marsh fern" checked>
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#marsh"/></svg>
+    <figcaption class="lightbox__caption"><b>Marsh fern</b><i>Thelypteris palustris</i><span class="lightbox__count">Plate 4 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-3" title="Previous"></label>
+    <label class="lightbox__next" for="plate-5" title="Next"></label>
+  </figure>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-5" aria-label="Plate 5, oak fern">
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#oak"/></svg>
+    <figcaption class="lightbox__caption"><b>Oak fern</b><i>Gymnocarpium dryopteris</i><span class="lightbox__count">Plate 5 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-4" title="Previous"></label>
+    <label class="lightbox__next" for="plate-6" title="Next"></label>
+  </figure>
+
+  <input class="lightbox__pick" type="radio" name="plate" id="plate-6" aria-label="Plate 6, adder’s tongue">
+  <figure class="lightbox__slide">
+    <svg class="lightbox__picture" aria-hidden="true"><use href="#adder"/></svg>
+    <figcaption class="lightbox__caption"><b>Adder’s tongue</b><i>Ophioglossum vulgatum</i><span class="lightbox__count">Plate 6 / 6</span></figcaption>
+    <label class="lightbox__prev" for="plate-5" title="Previous"></label>
+    <label class="lightbox__next" for="plate-1" title="Next"></label>
+  </figure>
+</div>
+<!-- use:end -->
+</body>
+</html>

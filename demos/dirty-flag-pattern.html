@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelmar Heights: the tower and its shadow</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#0f3235;--red:#d8321f;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;background:var(--ink);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif}
+
+/* the scene: origin sits on the ground, centre of the window */
+main{--o:120px;--h:75px;position:relative;flex:1 0 480px;overflow:hidden;background:#d8e9df}
+main::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--o) + var(--h));background:#9fcab7}
+svg{position:absolute;left:50%;bottom:var(--o);width:2px;height:2px;overflow:visible}
+.sum{position:absolute;right:56px;top:46px;text-align:right;font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.02em}
+.sun{transform:translate(-556px,-190px)}
+.pole{transform:translate(-490px,0)}
+.city{transform:translate(-110px,0)}
+.lab{transform:translate(-110px,84px);font-size:23px;font-weight:600}
+.sun circle{fill:#fff4cf}
+.mast{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.cloth{fill:var(--red)}
+.pole text{font-family:var(--mono);fill:var(--ink)}
+.pole .up text{fill:#fff}
+.k{font-size:24px}.v{font-size:48px;font-weight:700}
+.shade{fill:#2b625f}
+.ghost{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:11 9;stroke-linejoin:round}
+.g3{stroke:#f6ecd6}
+.city{color:#fbf2de}
+.new{color:#ffdf9e}
+
+/* resting state = the telling moment: tower changed, shadow still old */
+.off,.g3{opacity:0}
+
+/* the frame log */
+section{position:relative;flex:none;overflow:hidden;background:var(--ink);color:#f6ecd6;padding:20px 40px 20px 56px;--l:120px;font-size:15px}
+.row{position:relative;display:flex;align-items:flex-end;margin-bottom:12px}
+.row:last-child{margin:0}
+.row b{flex:0 0 var(--l);font-weight:600;color:#9fc4ba}
+.t{position:relative;flex:1}
+.n .t,.w .t{display:grid;grid-template-columns:repeat(8,1fr)}
+.n .t{counter-reset:f;padding-bottom:12px;border-bottom:1px solid #3d6763}
+.n i{counter-increment:f;font-style:normal;padding-left:6px}
+.n i::before{content:counter(f)}
+.n b{padding-bottom:12px}
+.ph{position:absolute;left:0;bottom:0;width:100%;height:9px;transform:translateX(36%)}
+.ph::before{content:"";position:absolute;left:-7px;border:7px solid transparent;border-top:9px solid #f6ecd6;border-bottom:0}
+.ov{position:absolute;top:10px;bottom:10px;left:calc(56px + var(--l));right:40px}
+.col{position:absolute;inset:0 87.5% 0 0;background:#ffffff17;border-radius:4px;transform:translateX(200%)}
+.e .t{height:24px}
+.e span{position:absolute;left:var(--x);width:30px;height:24px;background:#ffdf9e;color:var(--ink);font:700 18px/23px var(--mono);text-align:center}
+.c .t{height:42px;border-bottom:3px solid #5d8b84;font-family:var(--mono)}
+.c span{position:absolute;bottom:7px;left:var(--x);padding-left:6px;color:#9fc4ba}
+.c .hi{bottom:-3px;height:42px;width:16.25%;padding-left:10px;background:var(--red);color:#fff;font-weight:700;line-height:42px}
+.w .t{height:104px}
+.w i{display:flex;flex-direction:column;justify-content:flex-end;font-style:normal;white-space:nowrap;line-height:20px;color:#9fc4ba}
+.w i::before{content:"";order:1;width:60%;height:4px;background:#5d8b84}
+.w i::after{content:"skip";order:2;padding-top:3px}
+.w i:nth-child(4n){color:#ffc04d}
+.w i:nth-child(4n)::before{height:58px;background:#ffb42e}
+.w i:nth-child(4n)::after{content:"redraw"}
+
+@media (min-width:1600px) and (min-height:950px){
+ main{--o:170px;--h:100px}
+ svg{transform:scale(1.35);transform-origin:0 0}
+ .sum{font-size:54px}
+}
+@media (max-width:1100px){
+ main{--o:74px;--h:36px;flex-basis:460px}
+ .sum{left:24px;right:20px;top:24px;text-align:left;font-size:27px}
+ .sun{transform:translate(-186px,-116px) scale(.72)}
+ .pole{transform:translate(-165px,0) scale(.8)}
+ .city{transform:translate(-133px,0) scale(.47)}
+ .lab{transform:translate(-133px,51px);font-size:16px}
+ section{padding:14px 18px;font-size:13px}
+ .row{display:block;margin-bottom:8px}
+ .row b,.n b{display:block;padding:0 0 3px 6px;font-size:12px;line-height:14px}
+ .ov{left:18px;right:18px;top:6px;bottom:6px}
+ .n .t{padding-bottom:10px}
+ .e .t,.e span{height:18px}
+ .e span{width:16px;font-size:14px;line-height:17px}
+ .c .t,.c .hi{height:32px}
+ .c .hi{line-height:32px}
+ .c span{bottom:5px}
+ .w .t{height:88px}
+ .w i{font-size:12px;line-height:17px}
+ .w i:nth-child(4n)::before{height:46px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .ph,.col,.cloth,.up,.on,.off,.f4,.f5,.grow,.g5,.g3{animation:16s linear -5.4s infinite both}
+ .ph{animation-name:ph}
+ .col{animation-name:col;animation-timing-function:steps(8)}
+ .up{animation-name:up;animation-timing-function:ease-in-out}
+ .cloth{animation-name:dye}
+ .on{animation-name:on}
+ .off{animation-name:off}
+ .f4{animation-name:f4;animation-timing-function:ease-out}
+ .f5{animation-name:f5;animation-timing-function:ease-out}
+ .grow{animation-name:grow;animation-timing-function:ease-in-out}
+ .g5{animation-name:g5}
+ .g3{animation-name:g3}
+}
+@keyframes ph{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes col{from{transform:translateX(0)}to{transform:translateX(800%)}}
+@keyframes up{0%,28.7%,48%,78.7%,98%,100%{transform:translateY(215px) scaleX(.09)}32%,45%,82%,95%{transform:translateY(0) scaleX(1)}}
+@keyframes dye{0%,28.7%,48%,78.7%,98%,100%{fill:#5d8b84}29.5%,45%,79.5%,95%{fill:#d8321f}}
+@keyframes on{0%,28.7%,46%,78.7%,96%,100%{opacity:0}30%,45%,80%,95%{opacity:1}}
+@keyframes off{0%,27.9%,48%,77.9%,98%,100%{opacity:1}28.7%,47%,78.7%,97%{opacity:0}}
+@keyframes f4{0%,28%,86%,100%{opacity:0;transform:translateY(-50px)}30%,83.7%{opacity:1;transform:translateY(0)}}
+@keyframes f5{0%,33%,81%,100%{opacity:0;transform:translateY(-50px)}35%,78.7%{opacity:1;transform:translateY(0)}}
+@keyframes grow{0%,37.5%,95%,100%{transform:translate(0,0)}45%,87.5%{transform:translate(190px,28px)}}
+@keyframes g5{0%,33.7%,46%,100%{opacity:0}35%,45%{opacity:1}}
+@keyframes g3{0%,84%,96%,100%{opacity:0}86%,95%{opacity:1}}
+</style>
+</head>
+<body>
+<main>
+<svg role="img" aria-label="A tower has gained two floors, so a red signal marked changed: true is hoisted. Its shadow is still the old, short one until the next frame redraws it.">
+ <defs>
+  <g id="f">
+   <path fill="#c9b998" d="M120 0l56-40v-54l-56 40z"/>
+   <path fill="#fffaf0" d="M0-54l56-40h120l-56 40z"/>
+   <path fill="currentColor" d="M0 0v-54h120V0z"/>
+   <path fill="#2b625f" d="M17-39h18v24H17zM51-39h18v24H51zM85-39h18v24H85z"/>
+   <path stroke="#c9b998" stroke-width="2" d="M0-1h120"/>
+  </g>
+  <path id="s" d="M0 0L285 42H405L461 2L176-40H56z"/>
+ </defs>
+ <g class="sun"><circle r="48"/></g>
+ <g class="city">
+  <use href="#s" class="shade"/>
+  <use href="#s" class="shade grow"/>
+  <path class="ghost g5" d="M0 0L475 70H595L651 30L176-40H56z"/>
+  <use href="#s" class="ghost g3"/>
+  <use href="#f"/><use href="#f" y="-54"/><use href="#f" y="-108"/>
+  <g class="new f4"><use href="#f" y="-162"/></g>
+  <g class="new f5"><use href="#f" y="-216"/></g>
+ </g>
+ <g class="pole">
+  <g class="off"><text class="k" x="28" y="-313">changed</text><text class="v" x="26" y="-248">false</text></g>
+  <g class="up">
+   <path class="cloth" d="M0-345C90-375 170-315 270-343V-223C170-195 90-255 0-225z"/>
+   <g class="on"><text class="k" x="28" y="-313">changed</text><text class="v" x="26" y="-248">true</text></g>
+  </g>
+  <path class="mast" d="M0 0V-358M-16 0H16"/>
+ </g>
+ <g class="lab"><text class="on">shadow out of date</text><text class="off">shadow up to date</text></g>
+</svg>
+<p class="sum">8 frames,<br>shadow redrawn twice</p>
+</main>
+<section>
+ <div class="ov"><div class="col"></div></div>
+ <div class="row n"><b>frame</b><div class="t"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="ph"></div></div></div>
+ <div class="row e"><b>floors</b><div class="t"><span style="--x:28.75%">+</span><span style="--x:33.75%">+</span><span style="--x:78.75%">−</span><span style="--x:83.75%">−</span></div></div>
+ <div class="row c"><b>changed</b><div class="t"><span style="--x:0%">false</span><span class="hi" style="--x:28.75%">true</span><span style="--x:46%">false</span><span class="hi" style="--x:78.75%">true</span></div></div>
+ <div class="row w"><b>shadow</b><div class="t"><i></i><i></i><i></i><i>38 ms</i><i></i><i></i><i></i><i>38 ms</i></div></div>
+</section>
+</body>
+</html>

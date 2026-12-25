@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostrel Teas: the winter shelf</title>
+<style id="core">
+.scroll-snap {
+  --item: 200px;      /* width of one item */
+  --gap: 36px;        /* space between items */
+  --guide: #f2641a;   /* guide line; transparent hides it */
+  --bar: #b9a5dc;     /* scrollbar thumb */
+  position: relative;
+}
+.scroll-snap__track {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  /* side padding lets the first and last item reach the centre too */
+  padding: 32px calc(50% - var(--item) / 2);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bar) transparent;
+}
+.scroll-snap__item {
+  flex: 0 0 var(--item);
+  scroll-snap-align: center;
+}
+.scroll-snap__item > svg { display: block; width: 100%; height: auto; }
+.scroll-snap__track:focus-visible { outline: 3px solid var(--guide); outline-offset: -3px; }
+
+/* the line every item comes to rest on */
+.scroll-snap::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 1.5px);
+  width: 3px;
+  background: repeating-linear-gradient(var(--guide) 0 10px, transparent 0 17px);
+  pointer-events: none;
+}
+
+/* open on the --first item: for an instant it is the only place to rest */
+.scroll-snap__item:not(.scroll-snap__item--first) { animation: scroll-snap-open .2s; }
+@keyframes scroll-snap-open { from, to { scroll-snap-align: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --head: 64px;
+  --bezel: 14px;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 40px;
+  background: #dcd0f3;
+  color: #34184a;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  width: 100%;
+  max-width: 1200px;
+}
+figure { margin: 0; min-width: 0; }
+figcaption {
+  margin: 0 0 18px 8px;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.free figcaption { color: #7a65a6; }
+.tablet {
+  position: relative;
+  padding: var(--bezel);
+  border-radius: 36px;
+  background: #2c183d;
+  box-shadow: 0 2px 0 #54396c inset, 0 34px 50px -26px #4a2b7499;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--head);
+  padding: 0 24px;
+  border-radius: 22px 22px 0 0;
+  background: #fff9ef;
+  font-size: 14px;
+  color: #6d567f;
+}
+.bar b {
+  font: italic 600 23px/1 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  color: #34184a;
+}
+.shelf {
+  --item: clamp(130px, 19.5vw, 256px);
+  --gap: calc(var(--item) * .18);
+  border-radius: 0 0 22px 22px;
+  background: linear-gradient(to top, #e6d8f5 0 76px, #cdb8e8 0 80px, #fff9ef 0);
+}
+.shelf .scroll-snap__track { padding-block: 44px 46px; border-radius: inherit; }
+.snap .shelf::after {
+  top: calc((var(--head) + var(--bezel) + 24px) * -1);
+  bottom: calc((var(--bezel) + 18px) * -1);
+}
+.magnet {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  width: 56px;
+  transform: translateX(-50%);
+}
+
+/* the left shelf: no resting places, left wherever the last swipe ended */
+.free .shelf { --guide: #8f7db5; }
+.free .scroll-snap__track { padding-inline: 28px; scroll-snap-type: none; animation: stray .2s; }
+.free .scroll-snap__item--first { scroll-margin-left: calc(var(--item) * .7); }
+@keyframes stray { from, to { scroll-snap-type: x mandatory; } }
+
+@media (max-width: 760px) {
+  body { --head: 46px; --bezel: 10px; padding: 16px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 520px; }
+  figcaption { margin: 0 0 10px 6px; font-size: 42px; }
+  .tablet { border-radius: 26px; }
+  .bar { padding: 0 16px; border-radius: 16px 16px 0 0; font-size: 13px; }
+  .bar b { font-size: 19px; }
+  .shelf { --item: 136px; border-radius: 0 0 16px 16px; background: linear-gradient(to top, #e6d8f5 0 44px, #cdb8e8 0 47px, #fff9ef 0); }
+  .shelf .scroll-snap__track { padding-block: 22px 26px; }
+  .snap .shelf::after { bottom: calc((var(--bezel) + 10px) * -1); }
+  .magnet { width: 44px; bottom: calc(100% + 3px); }
+}
+</style>
+</head>
+<body>
+<main>
+  <figure class="free">
+    <figcaption>free</figcaption>
+    <div class="tablet">
+      <div class="bar"><b>Ostrel Teas</b><span>Swipe the shelf</span></div>
+      <div class="scroll-snap shelf">
+        <ul class="scroll-snap__track" tabindex="0" aria-label="Tea tins, loose shelf">
+          <li class="scroll-snap__item" style="--a:#6a2f6b;--b:#f0b94d"><svg viewBox="0 0 200 254" role="img" aria-label="Plum Smoke"><use href="#tin"/><use href="#tin-moon"/></svg></li>
+          <li class="scroll-snap__item" style="--a:#e3ab35;--b:#7b3328"><svg viewBox="0 0 200 254" role="img" aria-label="Amber Nettle"><use href="#tin"/><use href="#tin-sun"/></svg></li>
+          <li class="scroll-snap__item scroll-snap__item--first" style="--a:#17695f;--b:#f3bfa6"><svg viewBox="0 0 200 254" role="img" aria-label="Fern and Rye"><use href="#tin"/><use href="#tin-sprig"/></svg></li>
+          <li class="scroll-snap__item" style="--a:#e58ca8;--b:#7a2146"><svg viewBox="0 0 200 254" role="img" aria-label="Salt Rose"><use href="#tin"/><use href="#tin-bloom"/></svg></li>
+          <li class="scroll-snap__item" style="--a:#2f4488;--b:#f0b94d"><svg viewBox="0 0 200 254" role="img" aria-label="High Barley"><use href="#tin"/><use href="#tin-peak"/></svg></li>
+          <li class="scroll-snap__item" style="--a:#8ca44c;--b:#2f4a33"><svg viewBox="0 0 200 254" role="img" aria-label="Pale Juniper"><use href="#tin"/><use href="#tin-berry"/></svg></li>
+        </ul>
+      </div>
+    </div>
+  </figure>
+
+  <figure class="snap">
+    <figcaption>snap</figcaption>
+    <div class="tablet">
+      <svg class="magnet" viewBox="0 0 56 50" fill="none" stroke-width="14" aria-hidden="true"><path d="M11 48V25a17 17 0 0 1 34 0v23" stroke="#f2641a"/><path d="M11 49V37M45 49V37" stroke="#34184a"/></svg>
+      <div class="bar"><b>Ostrel Teas</b><span>Swipe the shelf</span></div>
+      <div class="shelf-wrap">
+<!-- use:start -->
+<div class="scroll-snap shelf">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <linearGradient id="tin-shade"><stop stop-opacity=".26"/><stop offset=".16" stop-opacity="0"/><stop offset=".17" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff" stop-opacity=".3"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient>
+    <symbol id="tin" viewBox="0 0 200 254">
+      <ellipse cx="100" cy="246" rx="94" ry="7" fill="#34184a" opacity=".22"/>
+      <rect x="84" y="1" width="32" height="24" rx="10" fill="var(--b)"/>
+      <path d="M24 54V34a18 18 0 0 1 18-18h116a18 18 0 0 1 18 18v20z" fill="var(--a)"/>
+      <rect x="20" y="58" width="160" height="188" rx="12" fill="var(--a)"/>
+      <path d="M20 234h160" stroke="var(--b)" stroke-width="4"/>
+      <path d="M44 224v-94a56 56 0 0 1 112 0v94z" fill="#fff4df"/>
+      <path d="M50 218v-88a50 50 0 0 1 100 0v88z" fill="none" stroke="var(--b)" stroke-width="2"/>
+      <path d="M24 34a18 18 0 0 1 18-18h116a18 18 0 0 1 18 18v200a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12z" fill="url(#tin-shade)"/>
+      <rect x="15" y="49" width="170" height="13" rx="5" fill="var(--b)"/>
+    </symbol>
+    <g id="tin-moon"><path d="M62 144a38 38 0 0 0 76 0 46 46 0 0 1-76 0z" fill="var(--a)"/><path d="M100 98l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="var(--b)"/><path d="M72 200h56" stroke="var(--b)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 14"/></g>
+    <g id="tin-sun"><circle cx="100" cy="142" r="23" fill="var(--a)"/><circle cx="100" cy="142" r="33" fill="none" stroke="var(--b)" stroke-width="7" stroke-dasharray="3 9.96"/><path d="M50 188q50-34 100 0v30H50z" fill="var(--b)"/><path d="M50 206q50-28 100 0v12H50z" fill="var(--a)"/></g>
+    <g id="tin-sprig"><path d="M100 208v-84" stroke="var(--a)" stroke-width="4"/><path id="tin-leaf" d="M100 200c-34 0-40-22-40-32 26 0 40 12 40 32zm0 0c34 0 40-22 40-32-26 0-40 12-40 32z" fill="var(--a)"/><use href="#tin-leaf" y="-31"/><path d="M100 138c-18-16-12-32 0-42 12 10 18 26 0 42z" fill="var(--b)"/></g>
+    <g id="tin-bloom" fill="var(--a)"><ellipse cx="100" cy="150" rx="13" ry="45"/><ellipse cx="100" cy="150" rx="13" ry="45" transform="rotate(60 100 150)"/><ellipse cx="100" cy="150" rx="13" ry="45" transform="rotate(120 100 150)"/><circle cx="100" cy="150" r="12" fill="var(--b)"/></g>
+    <g id="tin-peak"><circle cx="100" cy="112" r="13" fill="var(--b)"/><path d="M58 206l42-76 42 76z" fill="var(--a)"/><path d="M100 130l-17 31 17-8 17 8z" fill="var(--b)"/></g>
+    <g id="tin-berry"><use href="#tin-leaf" y="-54"/><g fill="var(--b)"><circle cx="82" cy="166" r="15"/><circle cx="118" cy="166" r="15"/><circle cx="100" cy="194" r="15"/></g></g>
+  </svg>
+  <ul class="scroll-snap__track" tabindex="0" aria-label="Tea tins">
+    <li class="scroll-snap__item" style="--a:#6a2f6b;--b:#f0b94d"><svg viewBox="0 0 200 254" role="img" aria-label="Plum Smoke"><use href="#tin"/><use href="#tin-moon"/></svg></li>
+    <li class="scroll-snap__item" style="--a:#e3ab35;--b:#7b3328"><svg viewBox="0 0 200 254" role="img" aria-label="Amber Nettle"><use href="#tin"/><use href="#tin-sun"/></svg></li>
+    <li class="scroll-snap__item scroll-snap__item--first" style="--a:#17695f;--b:#f3bfa6"><svg viewBox="0 0 200 254" role="img" aria-label="Fern and Rye"><use href="#tin"/><use href="#tin-sprig"/></svg></li>
+    <li class="scroll-snap__item" style="--a:#e58ca8;--b:#7a2146"><svg viewBox="0 0 200 254" role="img" aria-label="Salt Rose"><use href="#tin"/><use href="#tin-bloom"/></svg></li>
+    <li class="scroll-snap__item" style="--a:#2f4488;--b:#f0b94d"><svg viewBox="0 0 200 254" role="img" aria-label="High Barley"><use href="#tin"/><use href="#tin-peak"/></svg></li>
+    <li class="scroll-snap__item" style="--a:#8ca44c;--b:#2f4a33"><svg viewBox="0 0 200 254" role="img" aria-label="Pale Juniper"><use href="#tin"/><use href="#tin-berry"/></svg></li>
+  </ul>
+</div>
+<!-- use:end -->
+      </div>
+    </div>
+  </figure>
+</main>
+</body>
+</html>

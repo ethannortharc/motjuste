@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mossy: today's watering round</title>
+<style id="core">
+.semi-flat-design {
+  --surface: #8bc97c;        /* solid card colour */
+  --ink: #12301f;            /* text, also tints shade and shadows */
+  --action: #1c69cc;         /* primary button */
+  --action-done: #cfe2f6;    /* button once pressed in */
+  --shade: .2;               /* strength of the one darker tone */
+  --ledge: 74px;             /* height of the darker band the pot stands on */
+  --button-size: 100px;
+  --overhang: 34px;          /* how far the button hangs off the card */
+  --low: 0 2px 4px rgb(18 48 31 / .07), 0 14px 28px rgb(18 48 31 / .13);    /* level 1: card */
+  --high: 0 3px 6px rgb(18 48 31 / .18), 0 10px 20px rgb(18 48 31 / .24);   /* level 2: button */
+  --higher: 0 5px 9px rgb(18 48 31 / .16), 0 18px 30px rgb(18 48 31 / .28); /* button on hover */
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-inline-size: 22.5rem;
+  margin: 0 0 var(--overhang);
+  border-radius: 28px;
+  color: var(--ink);
+  background: linear-gradient(to top, rgb(18 48 31 / .12) var(--ledge), transparent 0) var(--surface);
+  box-shadow: var(--low);
+  font: 500 1rem/1.4 ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.semi-flat-design--clay  { --surface: #e58b64; }
+.semi-flat-design--cream { --surface: #fff3da; }
+
+.semi-flat-design__text  { padding: 24px 26px 8px; }
+.semi-flat-design__title { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.semi-flat-design__meta  { margin: 2px 0 0; }
+.semi-flat-design__art   { display: block; inline-size: 78%; block-size: auto; aspect-ratio: 4 / 5; margin: auto 0 28px 8px; }
+.semi-flat-design__shade { fill: #12301f; opacity: var(--shade); }
+
+.semi-flat-design__button {
+  position: absolute;
+  inset: auto 22px calc(var(--overhang) * -1) auto;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  inline-size: var(--button-size);
+  block-size: var(--button-size);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--action);
+  box-shadow: var(--high);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background-color .2s;
+}
+.semi-flat-design__button svg { inline-size: 34%; min-inline-size: 32px; fill: currentColor; }
+.semi-flat-design__button input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.semi-flat-design__button:hover { transform: translateY(-4px); box-shadow: var(--higher); }
+.semi-flat-design__button:active,
+.semi-flat-design__button:has(:checked) { transform: none; box-shadow: none; }
+.semi-flat-design__button:has(:checked) { color: #154f9c; background: var(--action-done); }
+.semi-flat-design__button:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 4px; }
+.semi-flat-design__button span + span,
+.semi-flat-design__button:has(:checked) span:first-of-type { display: none; }
+.semi-flat-design__button:has(:checked) span + span { display: block; }
+@media (prefers-reduced-motion: reduce) { .semi-flat-design__button { transition: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #12301f;
+  background: #dfece8;
+  font: 500 1.125rem/1.4 ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px max(32px, calc(50% - 568px));
+}
+.hills { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 46%; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.5rem; font-weight: 700; }
+.brand svg { width: 40px; }
+.week { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: .875rem; font-weight: 600; }
+.week li { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #cde0d9; }
+.week .today { color: #fff; background: #12301f; }
+.week .next { background: #b9d5f2; }
+h1 { margin: 30px 0 4px; font-size: 3.25rem; line-height: 1.08; letter-spacing: -.025em; font-weight: 700; }
+.sum { margin: 0 0 28px; }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 960px) {
+  .page { padding: 20px max(20px, calc(50% - 280px)); }
+  .brand { font-size: 1.25rem; gap: 7px; }
+  .brand svg { width: 30px; }
+  .week { gap: 4px; font-size: .75rem; }
+  .week li { width: 28px; height: 28px; }
+  h1 { margin-top: 18px; font-size: 2rem; }
+  .sum { margin-bottom: 16px; font-size: 1rem; }
+  .shelf { grid-template-columns: 1fr; gap: 14px; }
+  .shelf .semi-flat-design { --button-size: 84px; --overhang: 22px; --ledge: 42px; flex-direction: row; max-inline-size: none; border-radius: 24px; font-size: .9375rem; }
+  .shelf .semi-flat-design__text { padding: 16px 16px 0 10px; }
+  .shelf .semi-flat-design__title { font-size: 1.4rem; }
+  .shelf .semi-flat-design__art { order: -1; flex: none; inline-size: 112px; margin: 12px 0 12px 12px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <svg class="hills" viewBox="0 0 1280 360" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#cde0d9" d="M0 130C160 20 380 10 600 120C800 10 1080-30 1280 90V360H0Z"/>
+    <path fill="#bad4ca" d="M0 270C240 150 480 170 700 260C900 160 1120 170 1280 230V360H0Z"/>
+  </svg>
+
+  <header class="top">
+    <p class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#2f9060" d="M2 34a18 18 0 0 1 36 0z"/><path fill="#26744d" d="M20 16a18 18 0 0 1 18 18H20z"/><path fill="#8bc97c" d="M20 18C8 18 7 9 7 4c8 0 13 4 13 14Z"/><path fill="#6fae62" d="M20 18c0-9 5-12 12-12 0 7-4 12-12 12Z"/></svg>
+      Mossy
+    </p>
+    <ol class="week" aria-label="This week">
+      <li>M</li><li>T</li><li class="today" aria-current="date">W</li><li>T</li><li>F</li><li class="next">S</li><li>S</li>
+    </ol>
+  </header>
+
+  <h1>Three pots for today</h1>
+  <p class="sum">900 ml in all, then nothing until Saturday.</p>
+
+  <ul class="shelf">
+    <li>
+<!-- use:start -->
+<article class="semi-flat-design">
+  <div class="semi-flat-design__text">
+    <h2 class="semi-flat-design__title">Snake plant</h2>
+    <p class="semi-flat-design__meta">Hallway · 250 ml</p>
+  </div>
+  <svg class="semi-flat-design__art" viewBox="0 0 240 300" aria-hidden="true">
+    <defs>
+      <g id="sfd-leaf">
+        <path d="M0 0C-26-50-24-120 0-180C24-120 26-50 0 0Z"/>
+        <path class="semi-flat-design__shade" d="M0 0V-180C24-120 26-50 0 0Z"/>
+      </g>
+    </defs>
+    <g fill="#2f9060">
+      <use href="#sfd-leaf" transform="translate(100 212) rotate(-24) scale(1.05 .84)"/>
+      <use href="#sfd-leaf" transform="translate(142 212) rotate(25) scale(1.05 .8)"/>
+      <use href="#sfd-leaf" transform="translate(124 214) rotate(5) scale(1.25 1.12)"/>
+      <use href="#sfd-leaf" transform="translate(106 214) rotate(-9) scale(1.15 .8)"/>
+      <use href="#sfd-leaf" transform="translate(138 214) rotate(13) scale(1.1 .56)"/>
+    </g>
+    <g fill="#e07f56">
+      <g id="sfd-pot">
+        <path d="M74 214H166L156 292a9 9 0 0 1-9 8H93a9 9 0 0 1-9-8Z"/>
+        <rect x="66" y="190" width="108" height="28" rx="7"/>
+        <path class="semi-flat-design__shade" d="M120 190h47a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7h-1.500L156 292a9 9 0 0 1-9 8H120Z"/>
+      </g>
+    </g>
+  </svg>
+  <label class="semi-flat-design__button">
+    <input type="checkbox" aria-label="Water the snake plant">
+    <svg viewBox="0 0 32 36" aria-hidden="true">
+      <g id="sfd-drop">
+        <path d="M16 2C23 11 28 16 28 23a12 11 0 0 1-24 0C4 16 9 11 16 2Z"/>
+        <path class="semi-flat-design__shade" d="M16 2C23 11 28 16 28 23a12 11 0 0 1-12 11Z"/>
+      </g>
+    </svg>
+    <span>Water</span><span>Done</span>
+  </label>
+</article>
+<!-- use:end -->
+    </li>
+    <li>
+      <article class="semi-flat-design semi-flat-design--clay">
+        <div class="semi-flat-design__text">
+          <h2 class="semi-flat-design__title">Rubber plant</h2>
+          <p class="semi-flat-design__meta">Kitchen · 600 ml</p>
+        </div>
+        <svg class="semi-flat-design__art" viewBox="0 0 240 300" aria-hidden="true">
+          <path fill="#23704a" d="M117 60h6v140h-6z"/>
+          <g fill="#2f9060">
+            <use href="#sfd-leaf" transform="translate(120 78) scale(1.4 .4)"/>
+            <use href="#sfd-leaf" transform="translate(120 104) rotate(-40) scale(-1.5 .5)"/>
+            <use href="#sfd-leaf" transform="translate(120 92) rotate(44) scale(1.5 .5)"/>
+            <use href="#sfd-leaf" transform="translate(120 148) rotate(-56) scale(-1.6 .56)"/>
+            <use href="#sfd-leaf" transform="translate(120 136) rotate(58) scale(1.6 .56)"/>
+            <use href="#sfd-leaf" transform="translate(120 190) rotate(-66) scale(-1.5 .54)"/>
+            <use href="#sfd-leaf" transform="translate(120 180) rotate(68) scale(1.5 .52)"/>
+          </g>
+          <use href="#sfd-pot" fill="#fff3da"/>
+        </svg>
+        <label class="semi-flat-design__button">
+          <input type="checkbox" aria-label="Water the rubber plant">
+          <svg viewBox="0 0 32 36" aria-hidden="true"><use href="#sfd-drop"/></svg>
+          <span>Water</span><span>Done</span>
+        </label>
+      </article>
+    </li>
+    <li>
+      <article class="semi-flat-design semi-flat-design--cream">
+        <div class="semi-flat-design__text">
+          <h2 class="semi-flat-design__title">Little cactus</h2>
+          <p class="semi-flat-design__meta">Desk · 50 ml</p>
+        </div>
+        <svg class="semi-flat-design__art" viewBox="0 0 240 300" aria-hidden="true">
+          <path fill="none" stroke="#2f9060" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" d="M96 150H62V108M144 128H178V84"/>
+          <path fill="#2f9060" d="M86 200V90a34 34 0 0 1 68 0V200Z"/>
+          <g class="semi-flat-design__shade">
+            <path d="M120 56a34 34 0 0 1 34 34V200H120Z"/>
+            <path d="M178 71a13 13 0 0 1 13 13v44a13 13 0 0 1-13 13H154V128H178Z"/>
+            <path d="M62 95a13 13 0 0 1 13 13v29H86v13H62Z"/>
+          </g>
+          <path stroke="#fff3da" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 17" d="M103 92V182M137 104V182"/>
+          <g fill="#e07f56"><circle cx="105" cy="56" r="13"/><circle cx="135" cy="56" r="13"/><circle cx="120" cy="46" r="15"/></g>
+          <path class="semi-flat-design__shade" d="M120 31a15 15 0 0 1 14.800 12A13 13 0 0 1 135 69c-7 0-12-4-15-8Z"/>
+          <use href="#sfd-pot" fill="#8bc97c"/>
+        </svg>
+        <label class="semi-flat-design__button">
+          <input type="checkbox" aria-label="Water the little cactus">
+          <svg viewBox="0 0 32 36" aria-hidden="true"><use href="#sfd-drop"/></svg>
+          <span>Water</span><span>Done</span>
+        </label>
+      </article>
+    </li>
+  </ul>
+</main>
+</body>
+</html>

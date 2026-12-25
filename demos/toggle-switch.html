@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fernhollow, Glasshouse 3</title>
+<style id="core">
+.toggle-switch {
+  --toggle-switch-height: 2.75rem;  /* track height, the rest scales from it */
+  --toggle-switch-gap: .25rem;      /* space between thumb and track edge */
+  --toggle-switch-on: #9ee01a;      /* track when on */
+  --toggle-switch-off: #8d9490;     /* track when off */
+  --toggle-switch-thumb: #fff;      /* thumb */
+  --toggle-switch-speed: .25s;      /* slide duration */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 24rem;
+  padding-block: .75rem;
+  font: 600 1.25rem/1.25 system-ui, sans-serif;
+  cursor: pointer;
+}
+.toggle-switch__note {
+  display: block;
+  margin-top: .25em;
+  font-size: .9375rem;
+  font-weight: 400;
+  opacity: .78;
+}
+.toggle-switch__input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--toggle-switch-height) * 1.85);
+  height: var(--toggle-switch-height);
+  margin: 0;
+  padding: var(--toggle-switch-gap);
+  border-radius: 999px;
+  background: var(--toggle-switch-off);
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / .22);
+  cursor: inherit;
+  forced-color-adjust: none;
+  transition: background-color var(--toggle-switch-speed);
+}
+.toggle-switch__input::before {
+  content: "";
+  display: block;
+  width: calc(var(--toggle-switch-height) - 2 * var(--toggle-switch-gap));
+  height: calc(var(--toggle-switch-height) - 2 * var(--toggle-switch-gap));
+  border-radius: 50%;
+  background: var(--toggle-switch-thumb);
+  box-shadow: 0 2px 6px rgb(0 0 0 / .35);
+  transition: transform var(--toggle-switch-speed) cubic-bezier(.3, 1.3, .6, 1);
+}
+.toggle-switch__input:checked { background: var(--toggle-switch-on); }
+.toggle-switch__input:checked::before {
+  transform: translateX(calc(var(--toggle-switch-height) * .85));
+}
+.toggle-switch__input:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.toggle-switch__input:disabled { opacity: .45; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .toggle-switch__input, .toggle-switch__input::before { transition: none; }
+}
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  background: #2f7d45; color: #f7f9e8;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.leaves { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; fill: #296f3d; }
+.leaves svg { overflow: visible; }
+.page {
+  box-sizing: border-box; width: min(1240px, 100%); padding: 48px;
+  display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: center;
+}
+h1 { margin: 0; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.place { margin: 14px 0 36px; font-size: 22px; line-height: 1.35; }
+.house { display: block; width: 100%; }
+.panel { padding: 14px 44px; border-radius: 40px; background: #0d3b24; box-shadow: 0 30px 60px -20px rgb(4 32 17 / .6); }
+.panel .toggle-switch {
+  --toggle-switch-height: 80px; --toggle-switch-gap: 7px;
+  max-width: none; min-height: 100px; padding-block: 27px;
+  font-family: inherit; font-size: 32px; letter-spacing: -.015em;
+}
+.panel .toggle-switch + .toggle-switch { border-top: 1px solid rgb(247 249 232 / .16); }
+.panel .toggle-switch__note { font-size: 18px; letter-spacing: 0; }
+
+/* the glasshouse answers each setting */
+.frame { fill: none; stroke: #f7f9e8; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.rib { stroke: #0d3b24; stroke-opacity: .3; stroke-width: 1.6; stroke-linecap: round; }
+.glass { fill: #164a2d; transition: fill .4s; }
+.vent { stroke: #f7f9e8; stroke-width: 13; stroke-linecap: round; transition: transform .5s; }
+.vent-l { transform-origin: 238px 74px; }
+.vent-r { transform-origin: 282px 74px; }
+.pipe { stroke: #58745f; stroke-width: 8; stroke-linecap: round; transition: stroke .4s; }
+.beams, .mist, .warm { opacity: 0; transition: opacity .4s; }
+.mist { fill: none; stroke: #e6f8ff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 21; animation: fall 1.8s linear infinite; }
+.page:has([name=misting]:checked) .mist,
+.page:has([name=lights]:checked) .beams,
+.page:has([name=heating]:checked) .warm { opacity: 1; }
+.page:has([name=lights]:checked) .glass { fill: #21603a; }
+.page:has([name=vents]:checked) .vent-l { transform: rotate(30deg); }
+.page:has([name=vents]:checked) .vent-r { transform: rotate(-30deg); }
+.page:has([name=heating]:checked) .pipe { stroke: #ffa04d; }
+@keyframes fall { to { stroke-dashoffset: -22; } }
+
+@media (max-width: 960px) {
+  .page { grid-template-columns: minmax(0, 560px); justify-content: center; gap: 18px; padding: 24px 20px; }
+  h1 { font-size: 42px; }
+  .place { margin: 6px 0 14px; font-size: 16px; }
+  .house { width: 74%; max-width: 380px; margin: auto; }
+  .panel { padding: 6px 22px; border-radius: 28px; }
+  .panel .toggle-switch {
+    --toggle-switch-height: 54px; --toggle-switch-gap: 5px;
+    min-height: 60px; gap: 16px; padding-block: 15px; font-size: 22px;
+  }
+  .panel .toggle-switch__note { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mist { animation: none; }
+  .glass, .vent, .pipe, .beams, .mist, .warm { transition: none; }
+}
+</style>
+</head>
+<body>
+<svg class="leaves" aria-hidden="true">
+  <defs>
+    <g id="leaf"><path d="M0 0C-27-30-23-78 0-110C23-78 27-30 0 0Z"/><path class="rib" d="M0 0V-90"/></g>
+    <g id="spray">
+      <use href="#leaf" transform="rotate(6) scale(4.4)"/>
+      <use href="#leaf" transform="rotate(84) scale(4.2)"/>
+      <use href="#leaf" transform="rotate(45) scale(5)"/>
+    </g>
+  </defs>
+  <svg y="100%"><use href="#spray"/></svg>
+  <svg x="100%"><use href="#spray" transform="rotate(180)"/></svg>
+</svg>
+
+<main class="page">
+  <div>
+    <h1>Fernhollow</h1>
+    <p class="place">Glasshouse 3, 21 °C and 74% humidity</p>
+    <svg class="house" viewBox="10 40 500 370" aria-hidden="true">
+      <defs>
+        <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fbffb8" stop-opacity=".85"/><stop offset="1" stop-color="#e9ff8a" stop-opacity=".08"/></linearGradient>
+        <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#ff9440" stop-opacity="0"/><stop offset="1" stop-color="#ff9440" stop-opacity=".6"/></linearGradient>
+        <g id="plant">
+          <g transform="translate(0 -36)">
+            <use href="#leaf" transform="rotate(-64) scale(.7)"/>
+            <use href="#leaf" transform="rotate(64) scale(.7)"/>
+            <use href="#leaf" transform="rotate(-32) scale(.9)"/>
+            <use href="#leaf" transform="rotate(32) scale(.9)"/>
+            <use href="#leaf"/>
+          </g>
+          <path fill="#dc9468" d="M-26-40h52l-7 40h-38z"/>
+        </g>
+      </defs>
+      <path class="glass" d="M60 400V190L260 60L460 190V400Z"/>
+      <path class="warm" fill="url(#heat)" d="M60 270H460V400H60Z"/>
+      <path class="pipe" d="M78 378H442"/>
+      <use href="#plant" fill="#4c9f50" transform="translate(260 400) scale(1.3)"/>
+      <path class="beams" fill="url(#light)" d="M118 226h44l50 174h-144zM358 226h44l50 174h-144z"/>
+      <path fill="#f7f9e8" d="M138 190h4v18h12l12 20h-52l12-20h12zM378 190h4v18h12l12 20h-52l12-20h12z"/>
+      <use href="#plant" fill="#7cc65c" x="138" y="400"/>
+      <use href="#plant" fill="#7cc65c" x="382" y="400"/>
+      <path class="mist" d="M82 208V384M127 218V384M172 208V384M216 218V384M260 208V384M304 218V384M348 208V384M393 218V384M438 208V384"/>
+      <path class="frame" d="M60 400V190L260 60L460 190V400M60 190H460M160 125V190M260 60V190M360 125V190M24 400H496"/>
+      <path class="vent vent-l" d="M238 74L168 120"/>
+      <path class="vent vent-r" d="M282 74L352 120"/>
+    </svg>
+  </div>
+
+  <section class="panel" aria-label="Glasshouse settings">
+    <label class="toggle-switch">
+      <span>Misting <small class="toggle-switch__note">Every 20 min until 18:00</small></span>
+      <input class="toggle-switch__input" type="checkbox" role="switch" name="misting" checked>
+    </label>
+    <!-- use:start -->
+    <label class="toggle-switch">
+      <span>Grow lights <small class="toggle-switch__note">Warm white, both benches</small></span>
+      <input class="toggle-switch__input" type="checkbox" role="switch" name="lights" checked>
+    </label>
+    <label class="toggle-switch">
+      <span>Roof vents <small class="toggle-switch__note">Let the warm air out</small></span>
+      <input class="toggle-switch__input" type="checkbox" role="switch" name="vents">
+    </label>
+    <!-- use:end -->
+    <label class="toggle-switch">
+      <span>Night heating <small class="toggle-switch__note">Holds 14 °C after dark</small></span>
+      <input class="toggle-switch__input" type="checkbox" role="switch" name="heating">
+    </label>
+  </section>
+</main>
+</body>
+</html>

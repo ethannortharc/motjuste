@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vellmoor Hut, January and July</title>
+<style id="core">
+/* Two pictures (img, svg, video…) stacked in one frame. */
+.cross-fade {
+  --cross-fade-width: 45rem;    /* frame width, never wider than its container */
+  --cross-fade-ratio: 16 / 9;   /* shape of the frame */
+  --cross-fade-time: 8s;        /* one pass, from first picture to second */
+  --cross-fade-ease: linear;    /* keep it symmetrical so the two always add up to 1 */
+  --cross-fade-mix: .5;         /* blend when not moving: 0 = first, 1 = second */
+  position: relative;
+  width: var(--cross-fade-width);
+  max-width: 100%;
+  aspect-ratio: var(--cross-fade-ratio);
+  overflow: hidden;
+  isolation: isolate;
+}
+.cross-fade__from,
+.cross-fade__to {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: plus-lighter; /* true mix: no dip in brightness halfway */
+  /* the negative delay starts the loop at the halfway blend */
+  animation: var(--cross-fade-time) var(--cross-fade-ease) calc(var(--cross-fade-time) * -.5) infinite alternate;
+}
+.cross-fade__from { opacity: calc(1 - var(--cross-fade-mix)); animation-name: cross-fade-out; }
+.cross-fade__to   { opacity: var(--cross-fade-mix); animation-name: cross-fade-in; }
+
+/* Hold one fixed blend, set by --cross-fade-mix */
+.cross-fade--still > * { animation: none; }
+
+/* The first and last 10% let each picture rest */
+@keyframes cross-fade-out { 0%, 10% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes cross-fade-in  { 0%, 10% { opacity: 0; } 90%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cross-fade > * { animation: none; }
+}
+</style>
+<style id="scene">
+:root { --ink: #18302f; --jan: #2b5796; --jul: #2c7437; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100svh;
+  display: grid; grid-template: minmax(300px, 1fr) auto / minmax(0, 1fr);
+  background: #e7ece4; color: var(--ink);
+  font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.stage > .cross-fade { --cross-fade-width: 100%; --cross-fade-ratio: auto; }
+.notes {
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 44px;
+  padding: 26px 40px 28px;
+}
+h1 {
+  margin: -6px 0 10px;
+  font: 400 44px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -.02em;
+}
+p { margin: 0; max-width: 34ch; }
+.time { display: grid; grid-template: auto 1fr / minmax(0, 1fr); gap: 12px; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+figure { margin: 0 5px; }
+figure .cross-fade { --cross-fade-width: 100%; border-radius: 3px; }
+figcaption {
+  display: flex; justify-content: center; gap: 10px; margin-top: 6px;
+  font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+b, i { font: inherit; }
+b { color: var(--jan); }
+i { color: var(--jul); }
+.chart { position: relative; min-height: 94px; overflow: hidden; font-size: 14px; font-weight: 600; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chart path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.chart b, .chart i { position: absolute; top: 14px; left: 5px; }
+.chart i { left: auto; right: 5px; }
+.chart::after {
+  content: ""; position: absolute; inset: 0;
+  border-left: 2px solid var(--ink);
+  transform: translateX(50%);
+  animation: sweep 8s linear -4s infinite alternate;
+}
+@keyframes sweep { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@media (max-width: 760px) {
+  body { grid-template-rows: auto 1fr; }
+  .stage > .cross-fade { --cross-fade-ratio: 1; }
+  .notes { grid-template: auto 1fr / minmax(0, 1fr); gap: 20px; padding: 24px 16px 20px; }
+  h1 { font-size: 36px; margin-bottom: 8px; }
+  figure { margin: 0 3px; }
+  figure .cross-fade { --cross-fade-ratio: 1; }
+  figcaption { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) { .chart::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="stage">
+<!-- use:start -->
+<div class="cross-fade" role="img" aria-label="A mountain hut in snow and in summer bloom">
+  <svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg>
+  <svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg>
+</div>
+
+<!-- The two pictures. Swap the svgs above for your own <img> and drop this. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky-w" x2="0" y2="1"><stop stop-color="#1b2c58"/><stop offset=".35" stop-color="#5c78b0"/><stop offset=".6" stop-color="#f0bfae"/></linearGradient>
+    <linearGradient id="sky-s" x2="0" y2="1"><stop stop-color="#3fa4dc"/><stop offset=".6" stop-color="#def3e6"/></linearGradient>
+    <linearGradient id="land-w" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#b4c8e6"/></linearGradient>
+    <linearGradient id="land-s" x2="0" y2="1"><stop stop-color="#94c559"/><stop offset="1" stop-color="#3a8439"/></linearGradient>
+    <path id="far" d="M0 270L110 190 190 235 330 110 420 190 500 150 620 250 760 120 880 215 980 150 1090 230 1200 170V500H0Z"/>
+    <path id="shade" d="M330 110L420 190 446 177 400 230 372 214 380 180 340 150ZM760 120L880 215 905 199 860 250 815 222 812 182 772 160ZM980 150L1090 230 1040 240 1010 190Z"/>
+    <path id="mid" d="M0 300C150 240 260 290 400 285S700 225 860 270 1080 250 1200 280V500H0Z"/>
+    <path id="land" d="M0 365C200 330 380 372 600 362S1000 330 1200 360V500H0Z"/>
+    <path id="stream" d="M1040 350C1000 372 900 392 880 420S900 470 850 500H1060C1050 470 1000 445 1000 425S1060 375 1075 350Z"/>
+    <path id="pine" d="M0-100L16-66H9L24-36H14L32 0H-32L-14-36H-24L-9-66H-16Z"/>
+    <g id="pines">
+      <use href="#pine" transform="translate(50 375) scale(1.7)"/><use href="#pine" transform="translate(135 368) scale(1.25)"/>
+      <use href="#pine" transform="translate(215 372) scale(1.6)"/><use href="#pine" transform="translate(290 368)"/>
+      <use href="#pine" transform="translate(352 372) scale(1.2)"/><use href="#pine" transform="translate(425 370) scale(.8)"/>
+      <use href="#pine" transform="translate(935 360) scale(.9)"/><use href="#pine" transform="translate(1110 366) scale(1.5)"/>
+      <use href="#pine" transform="translate(1175 374) scale(1.9)"/>
+    </g>
+    <path id="trunk" d="M835 392V290L820 225M835 330L795 275M835 310L878 255M835 290L850 215M812 298L782 290M856 283L890 285" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="wall" d="M490 296H710V396H490ZM645 186H671V240H645Z"/>
+    <path id="logs" d="M490 322H710M490 340H710M490 358H710M490 376H710" stroke="#000" stroke-opacity=".2" stroke-width="3"/>
+    <path id="door" d="M582 334H618V396H582Z"/>
+    <path id="panes" d="M518 328H558V360H518ZM642 328H682V360H642Z"/>
+    <path id="flakes" d="M20 60h.01M75 190h.01M120 110h.01M160 300h.01M205 40h.01M240 220h.01M290 140h.01M330 330h.01M365 85h.01M60 400h.01M225 440h.01M390 250h.01" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <g id="bed" fill="none" stroke-linecap="round">
+      <path d="M20 20V-30M52 20V-12M84 20V-44M120 20V-20M150 20V-50M182 20V-16M214 20V-36" stroke="#2b6b30" stroke-width="3"/>
+      <path d="M20-30h.01M120-20h.01M150-50h.01" stroke="#e8432e" stroke-width="20"/>
+      <path d="M84-44h.01M182-16h.01" stroke="#fff" stroke-width="19"/>
+      <path d="M52-12h.01M214-36h.01" stroke="#ffd23c" stroke-width="16"/>
+      <path d="M84-44h.01M182-16h.01" stroke="#f0a81c" stroke-width="7"/>
+    </g>
+
+    <symbol id="winter" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 0H1200V500H0Z" fill="url(#sky-w)"/>
+      <circle cx="425" cy="78" r="24" fill="#fff6dc"/>
+      <use href="#far" fill="#dbe5f4"/><use href="#shade" fill="#8ea5cf"/>
+      <use href="#mid" fill="#c2d1e9"/>
+      <use href="#pines" x="-3" y="-8" fill="#fff"/><use href="#pines" fill="#37517a"/>
+      <use href="#land" fill="url(#land-w)"/><use href="#stream" fill="#93b2dc"/>
+      <use href="#trunk" x="-2" y="-4" stroke="#fff"/><use href="#trunk" stroke="#3d3550"/>
+      <path d="M658 184C640 150 690 140 668 104S700 66 684 30" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="15" stroke-linecap="round"/>
+      <use href="#wall" fill="#513746"/><use href="#logs"/><use href="#door" fill="#2b2136"/>
+      <path d="M516 398H560L584 440H492ZM640 398H684L708 440H616Z" fill="#ffd27a" opacity=".6"/>
+      <use href="#panes" fill="#ffc44f"/>
+      <path d="M450 310C446 296 470 290 476 276L500 214Q506 200 520 200H682Q696 200 702 216L726 278C732 292 754 298 750 312 735 322 722 308 706 314S670 324 650 313 600 320 575 313 520 325 500 313 462 322 450 310Z" fill="#fff"/>
+      <path d="M641 178H675V192H641Z" fill="#fff"/>
+      <g fill="#fff" stroke="#8ba4cd" stroke-width="3"><circle cx="398" cy="424" r="32"/><circle cx="398" cy="378" r="23"/><circle cx="398" cy="343" r="16"/></g>
+      <path d="M382 356Q398 366 414 356M408 360L416 386" fill="none" stroke="#d63a2c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M380 331H416V326H409V306H387V326H380ZM392 339h4v4h-4ZM402 339h4v4h-4Z" fill="#272338"/>
+      <path d="M398 345L420 350 398 351Z" fill="#f08327"/>
+      <use href="#flakes"/><use href="#flakes" x="400" y="16"/><use href="#flakes" x="800" y="-8"/>
+    </symbol>
+
+    <symbol id="summer" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 0H1200V500H0Z" fill="url(#sky-s)"/>
+      <circle cx="800" cy="80" r="54" fill="#fff3b0" opacity=".6"/><circle cx="800" cy="80" r="34" fill="#ffd02e"/>
+      <use href="#far" fill="#7ba6b0"/><use href="#shade" fill="#56808f"/>
+      <path d="M330 110l-36 33 22-4 14 14 16-14 22 6ZM760 120l-32 31 20-4 14 14 14-12 18 1Z" fill="#f4f9f6"/>
+      <use href="#mid" fill="#64a45b"/><use href="#pines" fill="#23604a"/>
+      <use href="#land" fill="url(#land-s)"/><use href="#stream" fill="#3a9fcb"/>
+      <use href="#trunk" stroke="#6b4732"/>
+      <g stroke-linecap="round"><path d="M800 268h.01M872 266h.01M835 225h.01M838 284h.01" stroke="#43903f" stroke-width="86"/><path d="M812 222h.01M862 246h.01M792 264h.01" stroke="#79bd50" stroke-width="42"/></g>
+      <use href="#wall" fill="#b56a3c"/><use href="#logs"/><use href="#door" fill="#1f6c74"/>
+      <use href="#panes" fill="#2f4f5c" stroke="#fff4dc" stroke-width="5"/>
+      <path d="M516 368H560M640 368H684" stroke="#ef4f7a" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 14"/>
+      <path d="M462 308L508 214H692L738 308Z" fill="#8f3527"/>
+      <path d="M494 243H706M479 274H721" stroke="#5f2019" stroke-width="4"/>
+      <use href="#bed" transform="translate(70 420) scale(.6)"/><use href="#bed" transform="translate(290 424) scale(.6)"/><use href="#bed" transform="translate(1080 418) scale(.6)"/>
+      <use href="#bed" x="-10" y="478"/><use href="#bed" x="215" y="486"/><use href="#bed" x="430" y="474"/><use href="#bed" x="645" y="484"/><use href="#bed" x="1072" y="476"/>
+    </symbol>
+  </defs>
+</svg>
+<!-- use:end -->
+</div>
+
+<main class="notes">
+  <div>
+    <h1>Vellmoor Hut</h1>
+    <p>Photographed from the same rock on 14 January and 14 July.</p>
+  </div>
+  <div class="time">
+    <div class="strip">
+      <figure><div class="cross-fade cross-fade--still" style="--cross-fade-mix:0"><svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg><svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg></div><figcaption><b>100</b><i>0</i></figcaption></figure>
+      <figure><div class="cross-fade cross-fade--still" style="--cross-fade-mix:.25"><svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg><svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg></div><figcaption><b>75</b><i>25</i></figcaption></figure>
+      <figure><div class="cross-fade cross-fade--still" style="--cross-fade-mix:.5"><svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg><svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg></div><figcaption><b>50</b><i>50</i></figcaption></figure>
+      <figure><div class="cross-fade cross-fade--still" style="--cross-fade-mix:.75"><svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg><svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg></div><figcaption><b>25</b><i>75</i></figcaption></figure>
+      <figure><div class="cross-fade cross-fade--still" style="--cross-fade-mix:1"><svg class="cross-fade__from" aria-hidden="true"><use href="#winter"/></svg><svg class="cross-fade__to" aria-hidden="true"><use href="#summer"/></svg></div><figcaption><b>0</b><i>100</i></figcaption></figure>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 3H10L90 37H100V40H0Z" fill="#2b5796" fill-opacity=".16"/>
+        <path d="M0 37H10L90 3H100V40H0Z" fill="#2c7437" fill-opacity=".16"/>
+        <g stroke="#2b5796"><path d="M0 3H10L90 37H100" stroke-width="3"/><path d="M10 3h.01M30 11.5h.01M70 28.5h.01M90 37h.01" stroke-width="10"/></g>
+        <g stroke="#2c7437"><path d="M0 37H10L90 3H100" stroke-width="3"/><path d="M10 37h.01M30 28.5h.01M70 11.5h.01M90 3h.01" stroke-width="10"/></g>
+        <path d="M50 20h.01" stroke="#18302f" stroke-width="13"/>
+      </svg>
+      <b>January</b><i>July</i>
+    </div>
+  </div>
+</main>
+</body>
+</html>

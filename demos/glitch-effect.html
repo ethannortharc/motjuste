@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orrin probe, last pass</title>
+<style id="core">
+.glitch-effect {
+  --size: clamp(3rem, 20vw, 17rem); /* type size */
+  --ink: #f5f3ee;                   /* main lettering */
+  --ground: #0b0b0f;                /* background */
+  --left: #00e1f5;                  /* copy peeking out on the left */
+  --right: #ff1f5e;                 /* copy peeking out on the right */
+  --split: .032em;                  /* distance of the colour copies */
+  --shift: 1em;                     /* strength of the sideways jumps */
+  --pace: 6s;                       /* length of one loop */
+  display: inline-grid;
+  margin: 0;
+  padding: .2em .3em;               /* room for slices to stick out */
+  background: var(--ground);
+  color: var(--ink);
+  font: 900 var(--size)/.8 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.04em;
+  white-space: pre;
+}
+.glitch-effect > * { grid-area: 1 / 1; }
+.glitch-effect__text { color: transparent; } /* real text: gives size, stays readable to assistive tech */
+
+/* Each <i> is one horizontal slice of the same word */
+.glitch-effect > i {
+  font-style: normal;
+  pointer-events: none;
+  clip-path: inset(calc(var(--from) * 1%) -1em calc(100% - var(--to) * 1%) -1em);
+  transform: translateX(calc(var(--x) * var(--shift)));
+  text-shadow:
+    calc(var(--s) * var(--split) * -1) 0 var(--left),
+    calc(var(--s) * var(--split)) 0 var(--right);
+  animation: glitch-effect-jump var(--pace) calc(var(--from) * -.23s) step-end infinite;
+}
+.glitch-effect > i::before { content: var(--text); }
+
+/* from/to: slice edges in %, x: sideways offset, s: colour split factor */
+.glitch-effect > i:nth-of-type(1)  { --from: -6; --to: 12;  --x: -.02; --s: 1; }
+.glitch-effect > i:nth-of-type(2)  { --from: 12; --to: 17;  --x: .11;  --s: 2; }
+.glitch-effect > i:nth-of-type(3)  { --from: 17; --to: 31;  --x: -.04; --s: 1; }
+.glitch-effect > i:nth-of-type(4)  { --from: 31; --to: 34;  --x: -.17; --s: 2.5; }
+.glitch-effect > i:nth-of-type(5)  { --from: 34; --to: 43;  --x: .06;  --s: 1.3; }
+.glitch-effect > i:nth-of-type(6)  { --from: 43; --to: 52;  --x: -.03; --s: .8; }
+.glitch-effect > i:nth-of-type(7)  { --from: 52; --to: 63;  --x: .02;  --s: 1; }
+.glitch-effect > i:nth-of-type(8)  { --from: 63; --to: 72;  --x: .14;  --s: 1.9; }
+.glitch-effect > i:nth-of-type(9)  { --from: 72; --to: 75;  --x: -.1;  --s: 2.7; }
+.glitch-effect > i:nth-of-type(10) { --from: 75; --to: 88;  --x: .02;  --s: 1; }
+.glitch-effect > i:nth-of-type(11) { --from: 88; --to: 93;  --x: -.15; --s: 2; }
+.glitch-effect > i:nth-of-type(12) { --from: 93; --to: 108; --x: .04;  --s: 1.2; }
+
+@keyframes glitch-effect-jump {
+  0%, 71%, 100% { transform: translateX(calc(var(--x) * var(--shift))); }
+  58% { transform: translateX(calc(var(--x) * var(--shift) * -.7)); }
+  62% { transform: translateX(calc(var(--x) * var(--shift) * 1.25)); }
+  67% { transform: translateX(calc(var(--x) * var(--shift) * .4)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glitch-effect > i { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --fs: min(21.4vw, 38svh);
+  margin: 0;
+  background: #0b0b0f;
+  color: #b9b8bd;
+  font: 400 17px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: clip;
+}
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100%, calc(var(--fs) * 4.67));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+}
+.page p { margin: 0; }
+.top, .foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 32px calc(var(--fs) * .3);
+}
+.page b { color: #f5f3ee; font-weight: 600; }
+.stage {
+  position: relative;
+  align-self: center;
+  height: 2em;
+  font-size: var(--fs);
+}
+.stage .glitch-effect { --size: 1em; }
+.noise {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 4.67em;
+  height: 2em;
+  pointer-events: none;
+}
+.noise g { animation: drift 7s step-end infinite; }
+.noise g + g { animation-delay: -3.4s; animation-direction: reverse; }
+@keyframes drift {
+  0%, 60%, 100% { transform: none; }
+  44% { transform: translateX(-9px); }
+  50% { transform: translateX(5px); }
+}
+.foot { align-items: flex-end; padding-bottom: 36px; }
+.sent {
+  margin-top: 8px;
+  color: #f5f3ee;
+  font: 900 40px/1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.note { max-width: 25em; text-wrap: pretty; }
+@media (max-width: 760px) {
+  .top { padding-top: 24px; font-size: 16px; gap: 16px; }
+  .foot { flex-direction: column; align-items: flex-start; padding-bottom: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noise g { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <p>Received <b>04:51</b></p>
+    <p>Orrin probe, last pass</p>
+  </header>
+
+  <div class="stage">
+    <!-- use:start -->
+    <h1 class="glitch-effect" style='--text: "SIGNAL\A LOST"'>
+      <span class="glitch-effect__text">SIGNAL<br>LOST</span>
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+    </h1>
+    <!-- use:end -->
+    <svg class="noise" viewBox="0 0 467 200" shape-rendering="crispEdges" aria-hidden="true">
+      <defs>
+        <pattern id="grain" width="22" height="10" patternUnits="userSpaceOnUse">
+          <path fill="#f5f3ee" d="M0 0h4v2H0zM8 0h2v4H8zM14 0h6v2h-6zM2 4h4v2H2zM12 4h2v2h-2zM18 4h4v4h-4zM0 8h2v2H0zM6 8h8v2H6z"/>
+        </pattern>
+      </defs>
+      <g>
+        <path fill="#ff1f5e" d="M346 121h20v14h-20zM6 70h9v5H6zM398 162h10v8h-10z"/>
+        <path fill="url(#grain)" d="M366 121h48v14h-48zM352 140h26v10h-26z"/>
+        <path fill="#0b0b0f" d="M148 91h38v5h-38zM214 150h22v4h-22z"/>
+      </g>
+      <g>
+        <path fill="#00e1f5" d="M338 135h58v5h-58zM442 37h12v4h-12zM330 162h16v8h-16z"/>
+        <path fill="#f5f3ee" d="M352 164h40v3h-40zM440 70h18v5h-18zM420 127h9v8h-9z"/>
+        <path fill="url(#grain)" d="M4 160h14v10H4zM232 60h32v8h-32z"/>
+      </g>
+    </svg>
+  </div>
+
+  <footer class="foot">
+    <div>
+      <p>Sent <b>04:12</b></p>
+      <p class="sent">SIGNAL LOST</p>
+    </div>
+    <p class="note">Orrin’s final two words took 39 minutes to reach the dish at Harrow Point. We are still listening.</p>
+  </footer>
+</main>
+</body>
+</html>

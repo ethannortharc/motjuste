@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking prices out of Booking</title>
+<style id="scene">
+:root{--felt:#0f3d3e;--paper:#f8f5ec;--ink:#0a2324;--mint:#9fe3b4;--now:#ffd24a;--red:#a3161f}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-content:center;background:var(--felt);color:var(--ink);font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+main{position:relative;width:390px;height:800px}
+.defs{position:absolute;width:0;height:0}
+.sticks{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.wide{display:none}
+.sh{stroke:#072728;stroke-width:6}
+.wood{stroke:#f0dcab;stroke-width:6;marker-end:url(#tip)}
+.blue{stroke:#2f6fc4;stroke-width:6;stroke-dasharray:0 38 6 18 6 100}
+.redb{stroke:#d8343c;stroke-width:6;stroke-dasharray:0 47 12 100}
+.down{stroke:#ff9a86;stroke-width:3}
+.dash{stroke-dasharray:7 5}
+.up{stroke:var(--mint);stroke-width:3}
+
+.say{position:absolute;left:44px;width:336px;font-size:15px;line-height:20px;font-weight:600}
+.try{top:20px;color:#ff9a86}
+.fix{top:745px;color:var(--mint)}
+
+.c{position:absolute;padding:18px 8px 10px;background:var(--paper);box-shadow:0 4px 0 #072728;font-size:13px;line-height:18px;font-weight:600}
+.c b{display:block;font-size:14px;line-height:18px;font-weight:700;margin-bottom:5px}
+.c em{display:block;font-style:normal;color:var(--red)}
+.c p{display:grid}
+.c span{grid-area:1/1}
+.c i{position:absolute;left:-6px;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-weight:700;font-size:15px;display:grid;place-items:center}
+.d{color:#0a4527}
+.leaf{top:560px;width:118px;min-height:112px;background:var(--mint)}
+.k1{left:10px}.k2{left:136px}.k3{left:262px}
+.mid{top:300px;width:172px;min-height:124px}
+.mid b{font-size:16px;line-height:20px}
+.k4{left:14px;background:var(--now)}
+.k5{left:204px}
+.goal{left:24px;top:86px;width:342px;min-height:116px;padding:18px 8px 12px 48px;font-size:15px;line-height:21px;box-shadow:0 0 0 4px var(--felt),0 0 0 6px var(--paper)}
+.goal b{font-size:19px;line-height:24px}
+.goal i{width:54px;height:54px;left:-16px;top:-18px;font-size:16px}
+.k4 .d,.k5 .n,.k5 .d,.goal .n,.goal .d{visibility:hidden}
+
+@media(max-width:389px){main{zoom:.923}}
+@media(min-width:500px) and (max-width:1023px) and (min-height:1000px){main{zoom:1.25}}
+@media(min-width:1024px){
+main{width:1280px;height:800px}
+.wide{display:block}.tall{display:none}
+.sh,.wood,.blue,.redb{stroke-width:9}
+.down,.up{stroke-width:5}
+.dash{stroke-dasharray:14 10}
+.say{width:300px;font-size:25px;line-height:34px;top:50px}
+.say span{display:block}
+.try{left:40px}
+.fix{left:940px;text-align:right}
+.c{padding:18px 12px 16px 36px;font-size:18px;line-height:26px;box-shadow:0 6px 0 #072728}
+.c b{font-size:21px;line-height:28px;margin-bottom:4px}
+.c i{width:50px;height:50px;left:-20px;top:-20px;font-size:26px}
+.leaf{top:625px;width:330px;min-height:98px}
+.k1{left:35px}.k2{left:475px}.k3{left:915px}
+.mid{top:350px;width:350px;min-height:126px}
+.k4{left:190px}.k5{left:740px}
+.goal{left:390px;top:48px;width:500px;min-height:146px;padding:22px 12px 20px 54px;font-size:20px;line-height:29px;box-shadow:0 0 0 6px var(--felt),0 0 0 10px var(--paper)}
+.goal b{font-size:30px;line-height:38px}
+.goal i{width:84px;height:84px;left:-40px;top:-28px;font-size:25px}
+}
+@media(min-width:1024px) and (max-width:1279px){main{zoom:.8}}
+@media(min-width:1660px) and (min-height:1040px){main{zoom:1.28}}
+
+@media(prefers-reduced-motion:no-preference){
+.k4{animation:c4 18s infinite}
+.k5{animation:c5 18s infinite}
+.goal{animation:cg 18s infinite}
+.c span{animation:0s step-end infinite}
+.k4 .n,.k5 .w{animation:a20 18s step-end infinite}
+.k4 .d{animation:b20 18s step-end infinite}
+.k5 .n{animation:n20 18s step-end infinite}
+.k5 .d{animation:b42 18s step-end infinite}
+.goal .w{animation:a42 18s step-end infinite}
+.goal .n{animation:n42 18s step-end infinite}
+.goal .d{animation:b64 18s step-end infinite}
+}
+@keyframes c4{0%,19%,96%,100%{background:#ffd24a}21%,94%{background:#9fe3b4}}
+@keyframes c5{0%,19%,96%,100%{background:#f8f5ec}21%,41%{background:#ffd24a}43%,94%{background:#9fe3b4}}
+@keyframes cg{0%,41%,96%,100%{background:#f8f5ec}43%,63%{background:#ffd24a}65%,94%{background:#9fe3b4}}
+@keyframes a20{0%,95%,100%{visibility:visible}20%{visibility:hidden}}
+@keyframes b20{0%,95%,100%{visibility:hidden}20%{visibility:visible}}
+@keyframes n20{0%,42%,100%{visibility:hidden}20%{visibility:visible}}
+@keyframes a42{0%,95%,100%{visibility:visible}42%{visibility:hidden}}
+@keyframes b42{0%,95%,100%{visibility:hidden}42%{visibility:visible}}
+@keyframes n42{0%,64%,100%{visibility:hidden}42%{visibility:visible}}
+@keyframes b64{0%,95%,100%{visibility:hidden}64%{visibility:visible}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<marker id="tip" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0dcab"/></marker>
+<g id="w">
+<path pathLength="100" d="M560 180L400 328"/><path pathLength="100" d="M720 180L880 328"/>
+<path pathLength="100" d="M300 460L222 603"/><path pathLength="100" d="M450 460L585 603"/>
+<path pathLength="100" d="M830 460L695 603"/><path pathLength="100" d="M980 460L1058 603"/>
+</g>
+<g id="t">
+<path pathLength="100" d="M150 190L108 284"/><path pathLength="100" d="M240 190L282 284"/>
+<path pathLength="100" d="M80 410L66 544"/><path pathLength="100" d="M135 410L177 544"/>
+<path pathLength="100" d="M255 410L213 544"/><path pathLength="100" d="M310 410L324 544"/>
+</g>
+</defs></svg>
+<main>
+<svg class="sticks wide" viewBox="0 0 1280 800" aria-hidden="true">
+<use href="#w" class="sh" transform="translate(4 7)"/><use href="#w" class="wood"/><use href="#w" class="blue"/><use href="#w" class="redb"/>
+<path class="down dash" d="M76 180V572"/><path class="down" d="M60 558l16 17 16-17"/>
+<path class="up" d="M1204 575V183M1188 199l16-17 16 17"/>
+</svg>
+<svg class="sticks tall" viewBox="0 0 390 800" aria-hidden="true">
+<use href="#t" class="sh" transform="translate(3 4)"/><use href="#t" class="wood"/><use href="#t" class="blue"/><use href="#t" class="redb"/>
+<path class="down dash" d="M24 14V44"/><path class="down" d="M16 38l8 8 8-8"/>
+<path class="up" d="M24 772V740M16 748l8-8 8 8"/>
+</svg>
+<p class="say try"><span>Try the change.</span> <span>Note what breaks.</span> <span>Revert.</span></p>
+<div class="c goal"><i>Goal</i><b>Take prices out of Booking</b><em>↺ 23 errors, reverted</em><p><span class="w">Waits for 4 and 5</span><span class="n">→ Trying again</span><span class="d">✓ 0 errors, committed</span></p></div>
+<div class="c mid k4"><i>4</i><b>Pass Season into Booking</b><em>↺ 6 errors, reverted</em><p><span class="n">→ Trying again</span><span class="d">✓ 0 errors, committed</span></p></div>
+<div class="c mid k5"><i>5</i><b>Receipt reads FareTable</b><em>↺ 9 errors, reverted</em><p><span class="w">Up next</span><span class="n">→ Trying again</span><span class="d">✓ 0 errors, committed</span></p></div>
+<div class="c leaf k1"><i>1</i><b>Extract Season type</b><p class="d">✓ 0 errors, committed</p></div>
+<div class="c leaf k2"><i>2</i><b>Cover fares with tests</b><p class="d">✓ 0 errors, committed</p></div>
+<div class="c leaf k3"><i>3</i><b>Create empty FareTable</b><p class="d">✓ 0 errors, committed</p></div>
+<p class="say fix"><span>Start at the leaves.</span> <span>Commit each.</span> <span>Work back up.</span></p>
+</main>
+</body>
+</html>

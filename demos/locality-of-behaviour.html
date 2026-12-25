@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewing a library loan, two ways</title>
+<style id="scene">
+:root{
+  --ink:#12352f; --desk:#14433c; --air:#dbe8e1; --card:#d3e3da;
+  --eye:#ffcf33; --glow:#ffe68c; --stamp:#bf1f4b;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:grid;
+  grid-template:auto 1fr / 500px 1fr;
+  background:var(--air);color:var(--ink);font-family:var(--sans);
+}
+header{grid-column:1/-1;padding:34px 38px 28px}
+h1{font-size:62px;line-height:1.15;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.btn{
+  display:inline-block;background:var(--stamp);color:#fff;
+  padding:0 .42em .04em;border-radius:.16em;margin:0 .08em;
+  box-shadow:0 .09em 0 #7d0f2e;letter-spacing:-.01em;
+}
+h2{font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+section{display:grid;align-content:center;justify-content:center}
+
+/* the long way round */
+.far{background:var(--desk);color:#eef6f1;padding:24px 0}
+svg{display:block;width:424px;height:486px;margin-top:20px;overflow:visible}
+.thread{fill:none;stroke:var(--eye);stroke-width:3;stroke-linecap:round}
+.bead{
+  fill:none;stroke:var(--eye);stroke-width:19;stroke-linecap:round;
+  stroke-dasharray:.01 200;stroke-dashoffset:-40;
+  animation:walk 12s linear infinite;
+}
+.small{display:none}
+.f{fill:var(--card)}
+.f text{fill:var(--ink);font:600 15px var(--mono)}
+.f text:nth-of-type(1){font:600 13px var(--sans);fill:#2b5249}
+.f text:nth-of-type(2){font:700 14px var(--sans);text-anchor:end}
+.f use{animation:lit 12s linear infinite}
+.f1{transform:translate(0,4px) rotate(-1.2deg)}
+.f2{transform:translate(180px,108px) rotate(1.3deg)}
+.f3{transform:translate(20px,212px) rotate(-.8deg)}
+.f4{transform:translate(170px,316px) rotate(1deg)}
+.f5{transform:translate(0,420px) rotate(-1.4deg)}
+.f2 use{animation-delay:2.4s}
+.f3 use{animation-delay:5s}
+.f4 use{animation-delay:7.6s}
+.f5 use{animation-delay:10s}
+
+/* everything on the thing itself */
+.here{padding:24px 0}
+.in{width:676px}
+ol{list-style:none;margin-top:16px}
+li,.end{font:600 30px/56px var(--mono);white-space:nowrap}
+li+li{padding-left:2ch}
+mark{
+  background:var(--glow);color:inherit;padding:5px 7px;margin-left:-7px;
+  border-radius:4px;animation:read 12s linear infinite;
+}
+li:nth-child(3) mark{animation-delay:1.5s}
+li:nth-child(4) mark{animation-delay:3s}
+i{font:600 21px var(--sans);color:var(--stamp);margin-left:16px}
+.tail{display:grid;grid-template-columns:auto 1fr;gap:36px;margin-top:28px}
+.end b{color:var(--stamp);padding-left:2ch;display:block}
+.slip{
+  position:relative;background:#fff;border:3px solid var(--stamp);
+  border-radius:4px;padding:16px 22px 24px;
+}
+.slip::before{
+  content:"";position:absolute;left:58%;bottom:100%;
+  width:3px;height:30px;background:var(--stamp);
+}
+.book{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;font-weight:600}
+.book code{font:600 17px var(--mono);background:var(--glow);padding:2px 6px;border-radius:3px}
+.dates{display:flex;align-items:center;gap:24px;margin-top:20px;font-size:40px;line-height:1.2;font-weight:700;white-space:nowrap}
+del{color:#5d756e;font-weight:500;text-decoration-thickness:3px}
+ins{
+  text-decoration:none;color:var(--stamp);border:4px solid;border-radius:6px;
+  padding:2px 14px;transform:rotate(-4deg);animation:press 12s ease-out infinite;
+}
+
+@keyframes walk{0%{stroke-dashoffset:0}88%,100%{stroke-dashoffset:-100}}
+@keyframes lit{0%{fill:var(--card)}3%,14%{fill:var(--eye)}20%,100%{fill:var(--card)}}
+@keyframes read{0%{background:var(--glow)}2%,11%{background:#ffc400}16%,100%{background:var(--glow)}}
+@keyframes press{0%,37%{transform:rotate(-4deg)}40%{transform:rotate(-7deg) scale(1.22)}43%,100%{transform:rotate(-4deg)}}
+
+@media (max-width:1190px){
+  body{grid-template:auto auto 1fr / 100%}
+  header{padding:15px 0 9px;text-align:center}
+  h1{font-size:28px}
+  h2{font-size:23px}
+  .here{order:1;padding:8px 0 18px}
+  .far{order:2;padding:12px 0 16px}
+  .in,svg{width:350px}
+  ol{margin-top:4px}
+  li,.end{font-size:14px;line-height:30px}
+  mark{padding:3px 4px;margin-left:-4px}
+  i{font-size:14px;margin-left:8px}
+  .tail{gap:16px;margin-top:12px}
+  .slip{border-width:2px;padding:8px 12px 13px}
+  .slip::before{width:2px;height:15px}
+  .book{font-size:14px}
+  .book code{font-size:13px;padding:1px 4px}
+  .dates{font-size:23px;margin-top:9px;gap:16px}
+  del{text-decoration-thickness:2px}
+  ins{border-width:3px;padding:0 9px}
+  svg{height:330px;margin-top:10px}
+  .big{display:none}
+  .small{display:inline}
+  .bead{stroke-width:14}
+  .f1{transform:none}
+  .f2{transform:translate(106px,68px)}
+  .f3{transform:translate(0,136px)}
+  .f4{transform:translate(106px,204px)}
+  .f5{transform:translate(0,272px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1>What does <span class="btn">Renew</span> do?</h1></header>
+
+<section class="far">
+  <h2>Look in 5 files.</h2>
+  <svg role="img" aria-label="A thread runs from the button through five separate files before the due date changes">
+    <defs>
+      <rect id="c" width="244" height="58" rx="3"/>
+      <path id="t" pathLength="100" d="M120 33H244C330 33 330 60 330 108V137H180C90 137 90 170 90 212V241H264C340 241 350 270 350 316V345H170C80 345 70 375 70 420V449"/>
+      <path id="s" pathLength="100" d="M120 29H244C310 29 310 45 310 68V97H106C50 97 50 115 50 136V165H244C310 165 310 180 310 204V233H106C50 233 50 250 50 272V301"/>
+    </defs>
+    <g class="big"><use href="#t" class="thread"/><use href="#t" class="bead"/></g>
+    <g class="small"><use href="#s" class="thread"/><use href="#s" class="bead"/></g>
+    <g class="f f1"><use href="#c"/><text x="14" y="21">loan.html</text><text x="231" y="21">1</text><text x="14" y="44">&lt;button id="renew"&gt;</text></g>
+    <g class="f f2"><use href="#c"/><text x="14" y="21">clicks.js</text><text x="231" y="21">2</text><text x="14" y="44">emit("loan:renew")</text></g>
+    <g class="f f3"><use href="#c"/><text x="14" y="21">bus.js</text><text x="231" y="21">3</text><text x="14" y="44">"loan:renew": saveLoan</text></g>
+    <g class="f f4"><use href="#c"/><text x="14" y="21">api.js</text><text x="231" y="21">4</text><text x="14" y="44">post("/loans/12/renew")</text></g>
+    <g class="f f5"><use href="#c"/><text x="14" y="21">dates.js</text><text x="231" y="21">5</text><text x="14" y="44">set("#due-12", date)</text></g>
+  </svg>
+</section>
+
+<section class="here">
+  <div class="in">
+    <h2>Look right here.</h2>
+    <ol>
+      <li>&lt;button</li>
+      <li><mark>hx-confirm="3 more weeks?"</mark><i>asks first</i></li>
+      <li><mark>hx-post="/loans/12/renew"</mark><i>saves it</i></li>
+      <li><mark>hx-target="#due-12"</mark>&gt;<i>changes the date</i></li>
+    </ol>
+    <div class="tail">
+      <div class="end"><b>Renew</b>&lt;/button&gt;</div>
+      <div class="slip">
+        <div class="book"><span>The Salt Almanac</span><code>#due-12</code></div>
+        <div class="dates"><del>14 Mar</del><ins>4 Apr</ins></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

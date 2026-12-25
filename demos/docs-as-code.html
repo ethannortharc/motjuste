@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewater Ferries: one merge, two finished pages</title>
+<style id="scene">
+:root{--ink:#12303a;--fog:#bdd5d4;--sun:#ffd23f;--paper:#fdfefc;--dim:#a3c1c4;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+--sans:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fog);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.stage{max-width:620px;margin:0 auto;padding:12px}
+mark{background:var(--sun);color:var(--ink);border-radius:.15em;padding:0 .2em;white-space:nowrap;font-weight:700}
+
+/* the change */
+.pr{background:var(--ink);color:#e3f0ee;border-radius:6px;overflow:hidden;position:relative}
+.pr header{padding:10px 12px 9px}
+h1{font-size:18px;line-height:1.25;font-weight:700}
+.pr header p{font-size:13px;color:var(--dim)}
+.file{padding-bottom:5px;background:#0d2630}
+.doc{background:#1b4553}
+.name{display:flex;justify-content:space-between;align-items:center;gap:10px;height:27px;padding:0 12px;font-size:12.5px;color:var(--dim)}
+.name b{font-family:var(--mono);font-weight:600;color:#fff}
+.src{font:13px/18px var(--mono)}
+.src>*{display:block;white-space:pre;padding:0 12px;text-decoration:none}
+.src del{background:#532f38;color:#ffc0b0}
+.src ins{background:#1f6a5b;color:#f0fff8}
+.src strong{color:#fff}
+.src .m{color:#8fd3e6}
+.pr footer{padding:7px 12px;font-size:13px;font-weight:600}
+.pr footer span{color:var(--sun)}
+
+/* the line between */
+.wire{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans);fill:var(--ink)}
+.wide{display:none}
+.t{fill:none;stroke:var(--ink);stroke-width:4}
+.k,.y{fill:none;stroke-linecap:round;stroke-dasharray:var(--d) var(--s);stroke-dashoffset:var(--r);animation:run var(--time) linear infinite}
+.k{stroke:var(--ink);stroke-width:15}
+.y{stroke:var(--sun);stroke-width:8}
+.tall{--d:10px;--s:120px;--g:-130px;--r:-110px;--time:5s}
+.tall .k{stroke-width:12}.tall .y{stroke-width:6}
+@keyframes run{from{stroke-dashoffset:0px}to{stroke-dashoffset:var(--g)}}
+.bt{fill:#fff;font-weight:700;text-anchor:middle}
+.lab{font-weight:700}
+
+/* the results */
+.out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.web,.pdf{background:var(--paper);position:relative;padding:0 10px 10px}
+.web{border-radius:6px;overflow:hidden}
+.pdf{font-family:var(--serif);box-shadow:3px 3px 0 #8fb0b1}
+.bar{margin:0 -10px 10px;padding:0 10px;background:#d8622f;background:#1f6f8b;color:#fff;font-size:12.5px;line-height:28px}
+h2{font-size:21px;line-height:1.2}
+.web h2{color:#1f6f8b}
+.pdf h2{font-weight:400}
+.run{font-size:12.5px;line-height:28px;font-style:italic;margin-bottom:10px;border-bottom:1px solid var(--ink)}
+.web p,.pdf p{font-size:14px;line-height:20px;margin:3px 0 8px}
+.pdf .no{text-align:center;font-size:12.5px;margin:4px 0 0;line-height:16px}
+.dia{display:block;width:100%;height:auto;font-size:14px;color:var(--ink)}
+.web .dia{background:#e2eff2;border-radius:4px;color:#17566c}
+@media (max-width:379px){.out{grid-template-columns:1fr}}
+
+@media (min-width:1180px){
+html{font-size:max(14.8px,min(1.25vw,2vh))}
+body{display:grid;place-items:center}
+.stage{position:relative;width:80rem;height:50rem;max-width:none;padding:0}
+.tall{display:none}
+.wide{display:block;position:absolute;inset:0;width:80rem;height:50rem;--d:20px;--s:280px;--g:-300px;--r:-215px;--time:7s}
+.pr{position:absolute;left:2.5rem;top:2.5rem;width:33.75rem;height:45rem;display:flex;flex-direction:column;border-radius:.5rem}
+.pr header{padding:1.25rem 1.75rem 1rem}
+h1{font-size:1.75rem}
+.pr header p{font-size:1rem;margin-top:.15rem}
+.file{padding-bottom:.7rem}
+.doc{flex:1}
+.name{height:2.7rem;padding:0 1.75rem;font-size:.95rem}
+.name b{font-size:1.05rem}
+.src{font-size:1.16rem;line-height:2.03rem}
+.src>*{padding:0 1.75rem}
+.pr footer{padding:.9rem 1.75rem;font-size:1.05rem}
+.out{display:block}
+.web{position:absolute;left:50rem;top:2.5rem;width:27.5rem;height:20rem;padding:0 1.75rem;border-radius:.5rem}
+.bar{margin:0 -1.75rem 1rem;padding:0 1.75rem;font-size:.95rem;line-height:2.25rem}
+.web h2{font-size:2rem}
+.web p{font-size:1.18rem;line-height:1.8rem;margin:.2rem 0 .7rem}
+.web .dia{height:9.7rem;font-size:11.5px}
+.pdf{position:absolute;left:59.375rem;top:24.5rem;width:18.125rem;height:23rem;padding:.6rem 1.75rem 0;box-shadow:.4rem .4rem 0 #8fb0b1}
+.run{font-size:.9rem;line-height:1.8rem;margin-bottom:.7rem}
+.pdf h2{font-size:1.65rem}
+.pdf p{font-size:1.08rem;line-height:1.5rem;margin:.2rem 0 .5rem}
+.pdf .dia{font-size:11.5px}
+.pdf .no{position:absolute;left:0;right:0;bottom:.6rem;margin:0;font-size:.9rem;line-height:1rem}
+}
+@media (prefers-reduced-motion:reduce){.k,.y{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+
+<svg class="wire wide" viewBox="0 0 1280 800" role="img" aria-label="The merged change runs through an automatic build and comes out as a web page and a PDF">
+<defs>
+<path id="w" d="M570 400H693Q705 400 705 388V222Q705 210 717 210H812"/>
+<path id="p" d="M570 400H693Q705 400 705 412V574Q705 586 717 586H962"/>
+</defs>
+<path class="t" d="M618 400V758"/>
+<g fill="#bdd5d4" stroke="#12303a" stroke-width="4"><circle cx="618" cy="490" r="8"/><circle cx="618" cy="570" r="8"/><circle cx="618" cy="650" r="8"/><circle cx="618" cy="730" r="8"/></g>
+<text class="lab" x="638" y="736" font-size="17">main</text>
+<use href="#w" class="t"/><use href="#p" class="t"/>
+<path d="M784 199L800 210L784 221zM934 575L950 586L934 597z"/>
+<use href="#w" class="k"/><use href="#p" class="k"/>
+<use href="#w" class="y"/><use href="#p" class="y"/>
+<circle cx="618" cy="400" r="13" fill="#ffd23f" stroke="#12303a" stroke-width="5"/>
+<rect x="657" y="372" width="96" height="56" rx="4"/>
+<text class="bt" x="705" y="407" font-size="21">build</text>
+<text x="766" y="405" font-size="16">on every merge</text>
+<g font-size="15" font-family="ui-monospace,Menlo,Consolas,monospace"><text x="730" y="464">✓ links checked</text><text x="730" y="490">✓ diagram drawn</text><text x="730" y="516">✓ pages published</text></g>
+<text class="lab" x="726" y="194" font-size="19">HTML</text>
+<text class="lab" x="880" y="570" font-size="19">PDF</text>
+</svg>
+
+<section class="pr" aria-label="Pull request">
+<header><h1>Extend refunds to 30 days</h1><p>Pull request 214, code and docs together</p></header>
+<div class="file">
+<div class="name"><b>src/refund.js</b><span>code</span></div>
+<div class="src"><del>- const REFUND_DAYS = 14;</del><ins>+ const REFUND_DAYS = <mark>30</mark>;</ins></div>
+</div>
+<div class="file doc">
+<div class="name"><b>docs/refunds.adoc</b><span>docs, in plain text</span></div>
+<div class="src"><strong>  = Refunds</strong><span>&nbsp;</span><del>- Return a ferry ticket within 14 days.</del><ins>+ Return a ferry ticket within <mark>30 days</mark>.</ins><span>&nbsp;</span><span class="m">  [plantuml]</span><span class="m">  ----</span><span>  Traveller -&gt; Desk : ticket</span><span>  Desk -&gt; Bank : refund</span><span>  Bank --&gt; Traveller : money</span><span class="m">  ----</span></div>
+</div>
+<footer><span>✓</span> Approved by Ines, merged to main</footer>
+</section>
+
+<svg class="wire tall" viewBox="0 0 366 88" role="img" aria-label="An automatic build turns the merged text into a web page and a PDF">
+<defs>
+<path id="a" d="M183 -6V20Q183 28 175 28H97Q89 28 89 36V94"/>
+<path id="b" d="M183 -6V20Q183 28 191 28H269Q277 28 277 36V94"/>
+</defs>
+<use href="#a" class="t"/><use href="#b" class="t"/>
+<path d="M80 75L89 88L98 75zM268 75L277 88L286 75z"/>
+<use href="#a" class="k"/><use href="#b" class="k"/>
+<use href="#a" class="y"/><use href="#b" class="y"/>
+<rect x="148" y="13" width="70" height="31" rx="3"/>
+<text class="bt" x="183" y="34" font-size="16">build</text>
+<text x="183" y="64" font-size="14" text-anchor="middle">on every merge</text>
+<text class="lab" x="76" y="64" font-size="15" text-anchor="end">HTML</text>
+<text class="lab" x="290" y="64" font-size="15">PDF</text>
+</svg>
+
+<div class="out">
+<article class="web" aria-label="Web page">
+<div class="bar">docs.tidewater.example</div>
+<h2>Refunds</h2>
+<p>Return a ferry ticket within <mark>30 days</mark>.</p>
+<svg class="dia" viewBox="-4 -6 178 124" role="img" aria-label="Traveller gives ticket to desk, desk asks bank for refund, bank pays traveller">
+<defs><g id="seq" fill="currentColor" text-anchor="middle">
+<path d="M32 20V112M92 20V112M146 20V112" stroke="currentColor" stroke-dasharray="3 3" opacity=".55"/>
+<g fill="#fff" stroke="currentColor" stroke-width="1.2"><path d="M0 0H64V20H0zM71 0H113V20H71zM125 0H167V20H125z"/></g>
+<text x="32" y="14.5">Traveller</text><text x="92" y="14.5">Desk</text><text x="146" y="14.5">Bank</text>
+<path d="M32 46H88M92 74H142M146 102H36" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M85 42L92 46L85 50zM139 70L146 74L139 78zM39 98L32 102L39 106z"/>
+<text x="62" y="41">ticket</text><text x="119" y="69">refund</text><text x="62" y="97">money</text>
+</g></defs>
+<use href="#seq"/></svg>
+</article>
+<article class="pdf" aria-label="PDF page">
+<div class="run">Ferry handbook</div>
+<h2>4&ensp;Refunds</h2>
+<p>Return a ferry ticket within <mark>30 days</mark>.</p>
+<svg class="dia" viewBox="-4 -6 178 124" aria-hidden="true"><use href="#seq"/></svg>
+<p class="no">12</p>
+</article>
+</div>
+
+</main>
+</body>
+</html>

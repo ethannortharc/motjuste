@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sparrowhawk, a violin by Fennimor Oake</title>
+<style id="core">
+.tabs {
+  --tabs-count: 4;             /* number of labels in the row */
+  --tabs-accent: #f09a16;      /* underline of the active label */
+  --tabs-line: 5px;            /* underline thickness */
+  --tabs-ink: #24160d;         /* active label */
+  --tabs-ink-quiet: #5f5247;   /* other labels */
+  --tabs-surface: #4b2b1b;     /* panel background */
+  --tabs-on-surface: #f8ead3;  /* panel text */
+  --tabs-size: 1.25rem;        /* label size */
+  --tabs-gap: 1.75rem;         /* space between labels */
+  --tabs-inset: 1.5rem;        /* side padding, shared by row and panel */
+  --tabs-font: Optima, Candara, "Segoe UI", "Noto Sans", sans-serif;
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / repeat(var(--tabs-count), max-content) minmax(0, 1fr);
+  column-gap: var(--tabs-gap);
+  font-family: var(--tabs-font);
+  line-height: 1.4;
+}
+/* The radios stay focusable: arrow keys move between labels. */
+.tabs__input {
+  position: absolute;
+  inset: 0 auto auto 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.tabs__label {
+  position: relative;
+  grid-row: 1;
+  padding: .65em 0 .7em;
+  font-size: var(--tabs-size);
+  color: var(--tabs-ink-quiet);
+  cursor: pointer;
+  transition: color .2s;
+}
+.tabs__label:first-of-type { margin-left: var(--tabs-inset); }
+.tabs__label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: var(--tabs-line) solid var(--tabs-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease-out;
+}
+.tabs__label:hover { color: var(--tabs-ink); }
+.tabs__label:hover::after { transform: scaleX(.35); }
+.tabs__input:checked + .tabs__label { color: var(--tabs-ink); }
+.tabs__input:checked + .tabs__label::after { transform: none; }
+.tabs__input:focus-visible + .tabs__label { outline: 2px solid; outline-offset: 4px; }
+
+/* All panels share one cell, so the height never jumps. */
+.tabs__panel {
+  grid-area: 2 / 1 / 3 / -1;
+  min-width: 0;
+  padding: 1.75rem var(--tabs-inset);
+  background: var(--tabs-surface);
+  color: var(--tabs-on-surface);
+  visibility: hidden;
+  opacity: 0;
+}
+.tabs__input:checked + .tabs__label + .tabs__panel {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .3s;
+}
+.tabs__panel > :first-child { margin-top: 0; }
+/* Optional: panel content in equal columns */
+.tabs__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabs *, .tabs ::after { transition: none !important; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9dfd7; color: #24160d; }
+.page {
+  --side: max(24px, 5vw, calc(50vw - 600px));
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: Optima, Candara, "Segoe UI", "Noto Sans", sans-serif;
+}
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 6px 40px;
+  padding: 40px var(--side) 20px;
+}
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6.4vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.intro p { margin: 0 0 .35em; font-size: 1.125rem; line-height: 1.45; }
+.page .tabs {
+  --tabs-size: 1.875rem;
+  --tabs-gap: 3rem;
+  --tabs-line: 7px;
+  --tabs-inset: var(--side);
+}
+.page .tabs__panel {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-content: start;
+  gap: 56px;
+  padding-block: 48px 36px;
+  background: #5d3622 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='640'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.0025 .075' numOctaves='4' seed='8'/><feColorMatrix values='0 0 0 0 .13 0 0 0 0 .05 0 0 0 0 .02 2.4 0 0 0 -.75'/></filter><rect width='1280' height='640' filter='url(%23n)'/></svg>") center / cover;
+}
+.page .tabs__panel > p { margin: 0; font-size: 1.5rem; line-height: 1.35; text-wrap: pretty; }
+.page .tabs__items { gap: 24px; font-size: 1.0625rem; }
+.page .tabs__items strong { font-size: 1.375rem; font-weight: 400; color: #ffc76a; }
+.page .tabs__items svg {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 12px 12px rgb(20 7 0 / .55));
+}
+@media (max-width: 1000px) {
+  .intro { padding: 26px var(--side) 8px; }
+  .intro p { font-size: 1rem; }
+  .page .tabs { --tabs-size: 1.25rem; --tabs-gap: 1.75rem; --tabs-line: 5px; }
+  .page .tabs__panel { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 22px; }
+  .page .tabs__panel > p { font-size: 1.0625rem; }
+  .page .tabs__items { gap: 18px 20px; font-size: .9375rem; }
+  .page .tabs__items strong { font-size: 1.125rem; }
+  .page .tabs__items svg { max-width: 22vw; margin-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="intro">
+  <h1>Sparrowhawk</h1>
+  <p>Full-size violin by Fennimor Oake, Harrowmere<br>€9,400, eleven months to build</p>
+</header>
+<!-- use:start -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="tabs-body" d="M100 8C138 8 177 26 177 66C177 86 164 96 163 106C163 113 167 117 172 121L168 126C156 130 150 144 150 162C150 182 160 198 177 203L180 209C173 213 172 218 175 225C182 238 196 248 196 272C196 312 150 334 100 334C50 334 4 312 4 272C4 248 18 238 25 225C28 218 27 213 20 209L23 203C40 198 50 182 50 162C50 144 44 130 32 126L28 121C33 117 37 113 37 106C36 96 23 86 23 66C23 26 62 8 100 8Z"/>
+    <pattern id="tabs-grain" width="10" height="340" patternUnits="userSpaceOnUse">
+      <path d="M2 0V340M5.500 0V340M8 0V340" stroke="#3a1500" stroke-opacity=".22" stroke-width=".8"/>
+    </pattern>
+    <pattern id="tabs-flame" width="100" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 6Q25 0 50 7T100 6" fill="none" stroke="#5a2600" stroke-opacity=".26" stroke-width="7"/>
+    </pattern>
+    <radialGradient id="tabs-shade" cy=".44" r=".62">
+      <stop stop-color="#ffe7a8" stop-opacity=".42"/><stop offset=".5" stop-color="#ffe7a8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#2a0c00" stop-opacity="0"/><stop offset="1" stop-color="#2a0c00" stop-opacity=".6"/>
+    </radialGradient>
+    <g id="tabs-finish">
+      <use href="#tabs-body" fill="url(#tabs-shade)" stroke="#ffdf9e" stroke-opacity=".55" stroke-width="2"/>
+      <use href="#tabs-body" transform="translate(7 12) scale(.93)" fill="none" stroke="#2a0f04" stroke-opacity=".75" stroke-width="1.600"/>
+    </g>
+    <g id="tabs-hole" fill="#1c0a03">
+      <path d="M122 154C121 141 132 138 134 150L143 198C146 211 156 208 154 197" fill="none" stroke="#1c0a03" stroke-width="4"/>
+      <circle cx="123" cy="154" r="4"/><circle cx="153" cy="197" r="4.500"/><path d="M133 175l11-2" stroke="#1c0a03" stroke-width="1.500"/>
+    </g>
+    <g id="tabs-front">
+      <use href="#tabs-body" fill="currentColor"/><use href="#tabs-body" fill="url(#tabs-grain)"/><use href="#tabs-finish"/>
+      <use href="#tabs-hole"/><use href="#tabs-hole" transform="matrix(-1 0 0 1 200 0)"/>
+    </g>
+    <g id="tabs-back">
+      <use href="#tabs-body" fill="currentColor"/><use href="#tabs-body" fill="url(#tabs-flame)"/><use href="#tabs-finish"/>
+    </g>
+  </defs>
+</svg>
+<div class="tabs" role="group" aria-label="About this violin">
+  <input class="tabs__input" type="radio" name="tabs" id="tabs-1">
+  <label class="tabs__label" for="tabs-1">Wood</label>
+  <section class="tabs__panel">
+    <p>Two boards from one hillside, split by hand and left to season for twelve years.</p>
+    <ul class="tabs__items">
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#e6c283" aria-hidden="true"><use href="#tabs-front"/></svg><strong>Spruce front</strong><br>Straight, narrow grain</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#d9a866" aria-hidden="true"><use href="#tabs-back"/></svg><strong>Maple back</strong><br>One piece, broad flame</li>
+    </ul>
+  </section>
+
+  <input class="tabs__input" type="radio" name="tabs" id="tabs-2" checked>
+  <label class="tabs__label" for="tabs-2">Varnish</label>
+  <section class="tabs__panel">
+    <p>Oil varnish, brushed on by hand and dried in daylight. Tell us which finish you want when you order.</p>
+    <ul class="tabs__items">
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#e5a63c" aria-hidden="true"><use href="#tabs-front"/></svg><strong>Honey</strong><br>6 coats, pale gold</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#cf6f17" aria-hidden="true"><use href="#tabs-front"/></svg><strong>Amber</strong><br>8 coats, warm orange</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#a82f1a" aria-hidden="true"><use href="#tabs-front"/></svg><strong>Madder</strong><br>11 coats, deep red</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" color="#74401f" aria-hidden="true"><use href="#tabs-front"/></svg><strong>Umber</strong><br>14 coats, old brown</li>
+    </ul>
+  </section>
+
+  <input class="tabs__input" type="radio" name="tabs" id="tabs-3">
+  <label class="tabs__label" for="tabs-3">Strings</label>
+  <section class="tabs__panel">
+    <p>Fitted and played in for a week before the violin leaves the bench.</p>
+    <ul class="tabs__items">
+      <li><svg viewBox="0 0 200 340" width="100" height="170" stroke="#e9e2d4" aria-hidden="true"><path d="M14 0V340" stroke-width="26" stroke-dasharray="5 1.500"/></svg><strong>Low G</strong><br>Silver on gut</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" stroke="#e9e2d4" aria-hidden="true"><path d="M14 0V340" stroke-width="20" stroke-dasharray="4 1.500"/></svg><strong>D</strong><br>Silver on gut</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" stroke="#d3d6d6" aria-hidden="true"><path d="M14 0V340" stroke-width="14" stroke-dasharray="3 1.500"/></svg><strong>A</strong><br>Aluminium on gut</li>
+      <li><svg viewBox="0 0 200 340" width="100" height="170" stroke="#f3cf7c" aria-hidden="true"><path d="M14 0V340" stroke-width="6"/></svg><strong>High E</strong><br>Plain gilded steel</li>
+    </ul>
+  </section>
+
+  <input class="tabs__input" type="radio" name="tabs" id="tabs-4">
+  <label class="tabs__label" for="tabs-4">Care</label>
+  <section class="tabs__panel">
+    <p>Play it often. The rest takes a few minutes.</p>
+    <ul class="tabs__items">
+      <li><strong>After playing</strong><br>Wipe rosin off the strings and front with a dry cloth.</li>
+      <li><strong>Each month</strong><br>Check that the bridge still stands upright.</li>
+      <li><strong>In winter</strong><br>Keep the case above 40% humidity.</li>
+      <li><strong>Each year</strong><br>Bring it in. We check seams and soundpost for free.</li>
+    </ul>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

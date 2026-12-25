@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerrow Ferries: three releases, one rule file</title>
+<style id="scene">
+:root{--ink:#10283f;--mist:#d5e2e5;--sheet:#ffd02e;--rule:#d8a700;--red:#c5261b;--mint:#93e4c6;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+--p:48px;--r:clamp(94px,13.5vh,132px);--h:56px;--c:calc(var(--r)/2);--s:40px;--b:78px;--t:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--mist);color:var(--ink);font:16px/1.4 "Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif}
+main{min-height:100vh;padding:36px var(--p) 0;display:grid;overflow:hidden;
+grid-template-columns:[code] minmax(0,1fr) [a] min(205px,16vw) [b] min(205px,16vw) [c] min(205px,16vw);
+grid-template-rows:auto minmax(26px,1fr) var(--h) var(--r) var(--r) var(--r) minmax(26px,1fr) auto}
+.a{grid-column:a}.b{grid-column:b}.c{grid-column:c}
+code,.num{font-family:var(--mono)}
+
+/* history of the file */
+.log{grid-column:code;grid-row:1/3;list-style:none;position:relative;padding:4px 0 0 58px;font-size:17px}
+.log::before{content:"";position:absolute;left:30px;top:16px;bottom:0;width:4px;background:var(--ink)}
+.log li{position:relative;height:46px;white-space:nowrap}
+.log li::before{content:"";position:absolute;left:-35px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--mist);border:4px solid var(--ink)}
+.log li:last-child{font-weight:700}
+.log li:last-child::before{background:var(--sheet)}
+.log .num{font-size:15px;margin-right:12px}
+.log em{font-style:normal;font-weight:400;color:#46606f;margin-left:8px}
+
+/* releases */
+.card{grid-row:1;z-index:3;background:#fff;margin:0 9px;padding:14px 16px 16px;border-top:6px solid var(--ink)}
+.card b{display:block;font-size:19px;margin-bottom:6px}
+.card code{display:table;font-size:16px;line-height:1.35;padding:2px 6px;margin-left:-6px;white-space:nowrap}
+.card .bad{background:var(--red);color:#fff;font-weight:700}
+
+/* the rule file */
+.sheet{grid-column:1/-1;grid-row:3/7;position:relative;
+background:repeating-linear-gradient(var(--rule) 0 2px,transparent 0 var(--r)) 0 var(--h)/100% calc(var(--r)*3) no-repeat var(--sheet);
+clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.sheet::after{content:"";position:absolute;right:0;top:0;border:15px solid;border-color:transparent transparent #a87f00 #a87f00}
+.name{grid-column:code;grid-row:3;z-index:3;display:flex;align-items:center;gap:18px;padding-left:24px;white-space:nowrap}
+.name b{font:700 21px var(--mono)}
+.name span{font-size:15px;color:#4b3b00}
+.rule{grid-column:code;grid-row:var(--y);z-index:3;align-self:center;padding-left:24px;white-space:nowrap;color:#4b3b00;font-size:16px}
+.rule>*{display:block;counter-increment:n}
+.rule>*::before{content:counter(n);display:inline-block;width:32px;font:13px var(--mono);opacity:.85}
+.rule code{font-size:min(25px,2vw);font-weight:700;line-height:1.35;color:var(--ink)}
+.hit,.hit code{color:#fff}
+
+/* lanes */
+.lane{grid-row:2/8;z-index:2;justify-self:center;position:relative;width:6px;background:var(--ink)}
+.lane.a{grid-row:2/5;margin-bottom:calc((var(--r) - var(--b))/-2)}
+.lane i{position:absolute;inset:0;transform:translateY(100%);animation:go 8s linear infinite}
+.lane.b i{animation-delay:-2.6s}.lane.c i{animation-delay:-5.3s}
+.lane.a i{animation-name:halt}
+.lane i::before{content:"";position:absolute;left:50%;top:calc(var(--t)*-1);width:var(--t);height:var(--t);margin-left:calc(var(--t)/-2);border-radius:50%;background:#fff;border:5px solid var(--ink)}
+.rest{grid-row:5/8;z-index:1;justify-self:center;width:6px;margin-top:calc((var(--r) + var(--b))/2);
+background:repeating-linear-gradient(transparent 0 8px,#10283f66 0 16px)}
+.band{grid-column:code/b;grid-row:5;z-index:2;align-self:center;height:var(--b);margin-right:34px;background:var(--red)}
+.k{grid-row:var(--y);z-index:4;justify-self:center;align-self:end;width:var(--s);height:var(--s);margin-bottom:calc(var(--c) - var(--s)/2)}
+.x{--s:58px;animation:knock 8s ease-out infinite}
+
+/* what is live */
+.sea{grid-column:1/-1;grid-row:8/-1;background:var(--ink);margin:0 calc(var(--p)*-1)}
+.berth{grid-row:8;z-index:2;margin:28px 12px;padding:11px 4px;text-align:center;background:var(--mint);border:3px solid var(--mint);line-height:1.3}
+.berth b{display:block;font-size:18px}
+.berth.a{background:none;border:3px dashed #ff9d8f;color:#ffc4ba}
+.report{grid-column:code;grid-row:8;z-index:2;align-self:center;color:#fff;padding-left:24px;font-size:15px}
+.report b{display:block;font-size:27px;line-height:1.2;color:#ffb0a4}
+.report code{font-size:16px;display:block}
+
+@keyframes go{0%{transform:translateY(0);opacity:1}75%,92%{transform:translateY(100%);opacity:1}100%{transform:translateY(100%);opacity:0}}
+@keyframes halt{0%{transform:translateY(0);opacity:1}36%{transform:translateY(100%)}39%{transform:translateY(95%)}42%,92%{transform:translateY(100%);opacity:1}100%{transform:translateY(100%);opacity:0}}
+@keyframes knock{0%,35%{transform:scale(1)}39%{transform:scale(1.16)}48%,100%{transform:scale(1)}}
+
+@media(max-width:1119px){
+:root{--p:16px;--r:120px;--h:46px;--c:32px;--s:30px;--b:58px;--t:14px}
+main{padding-top:16px;grid-template-columns:[a] minmax(0,1fr) [b] minmax(0,1fr) [c] minmax(0,1fr);
+grid-template-rows:auto minmax(24px,1fr) var(--h) var(--r) var(--r) var(--r) minmax(24px,1fr) auto auto}
+.log{display:none}
+.card{margin:0 2px;padding:8px 6px 9px 8px;border-top-width:4px}
+.card b{font-size:15px;margin-bottom:3px}
+.card code{font-size:12px;letter-spacing:-.02em;padding:2px 4px;margin-left:-4px}
+.name,.rule,.report{grid-column:1/-1}
+.name{padding-left:12px;gap:14px;background:var(--sheet);margin-right:32px}
+.name b{font-size:18px}.name span{font-size:13px}
+.rule{align-self:start;margin-top:2px;height:60px;padding:6px 0 0 12px;background:var(--sheet);font-size:14px}
+.rule>*::before{width:24px;font-size:12px}
+.rule code{font-size:17px}
+.rule.hit{background:var(--red)}
+.lane.a{margin-bottom:0}
+.lane i::before{border-width:4px}
+.rest{margin-top:var(--r)}
+.band{grid-column:a;align-self:end;margin-right:12px}
+.x{--s:40px;--c:31px}
+.berth{margin:16px 4px 10px;padding:6px 2px;font-size:14px}
+.berth b{font-size:15px}
+.report{grid-row:9;padding:0 4px 16px;font-size:14px}
+.report b{font-size:21px}.report code{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.lane i,.x{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#10283f"/><path d="M11 21l6.5 6.5L29.500 14" fill="none" stroke="#93e4c6" stroke-width="5"/></symbol>
+<symbol id="no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M12 12l16 16M28 12L12 28" stroke="#c5261b" stroke-width="6.500"/></symbol>
+</svg>
+<main>
+<ol class="log">
+<li><span class="num">v12</span>no secrets in source code<em>Pell</em></li>
+<li><span class="num">v13</span>data stays in the north<em>Oda</em></li>
+<li><span class="num">v14</span>no superuser containers<em>Oda</em></li>
+</ol>
+
+<div class="card a"><b>tickets</b><code>secret: vault</code><code class="bad">user: root</code><code>region: north</code></div>
+<div class="card b"><b>timetable</b><code>secret: vault</code><code>user: app</code><code>region: north</code></div>
+<div class="card c"><b>crew-rota</b><code>secret: vault</code><code>user: app</code><code>region: north</code></div>
+
+<div class="sheet"></div>
+<div class="name"><b>release.rules</b><span>v14, 9 tests pass</span></div>
+
+<div class="lane a"><i></i></div><div class="rest a"></div>
+<div class="lane b"><i></i></div>
+<div class="lane c"><i></i></div>
+<div class="band"></div>
+
+<div class="rule" style="--y:4"><span># no secrets in source code</span><code>deny if secret != "vault"</code></div>
+<div class="rule hit" style="--y:5"><span># no superuser containers</span><code>deny if user == "root"</code></div>
+<div class="rule" style="--y:6"><span># data stays in the north</span><code>deny if region != "north"</code></div>
+
+<svg class="k a" style="--y:4" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k b" style="--y:4" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k c" style="--y:4" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k x a" style="--y:5" role="img" aria-label="denied"><use href="#no"/></svg>
+<svg class="k b" style="--y:5" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k c" style="--y:5" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k b" style="--y:6" role="img" aria-label="pass"><use href="#ok"/></svg>
+<svg class="k c" style="--y:6" role="img" aria-label="pass"><use href="#ok"/></svg>
+
+<div class="sea"></div>
+<div class="berth a"><b>tickets</b>not live</div>
+<div class="berth b"><b>timetable</b>live</div>
+<div class="berth c"><b>crew-rota</b>live</div>
+<div class="report"><b>tickets denied</b><code>release.rules:4 user == "root"</code>checked automatically on every push</div>
+</main>
+</body>
+</html>

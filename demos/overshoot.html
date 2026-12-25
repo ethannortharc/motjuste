@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelmsby Sans, proof four</title>
+<style id="core">
+.overshoot {
+  --overshoot-ink: #23272e;    /* letter colour between the lines */
+  --overshoot-past: #ff6410;   /* colour of whatever crosses a line */
+  --overshoot-line: #2f6fd6;   /* guide lines */
+  --overshoot-weight: 1.5px;   /* guide line thickness, at any size */
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The letters are filled with a hard-edged vertical gradient whose stops
+   sit exactly on the guide lines, so only the excess changes colour. */
+.overshoot__ink { stop-color: var(--overshoot-ink); }
+.overshoot__past { stop-color: var(--overshoot-past); }
+
+.overshoot__lines {
+  fill: none;
+  stroke: var(--overshoot-line);
+  stroke-width: var(--overshoot-weight);
+  vector-effect: non-scaling-stroke;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: #edf4fc;
+  color: #23272e;
+  font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+main { min-height: 100vh; display: grid; place-items: center; overflow: hidden; }
+
+/* Narrow: capitals, lowercase, then the enlargement and figures */
+.sheet {
+  position: relative;
+  width: 100%;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 57vw;
+  align-items: center;
+}
+.letters { grid-area: 1 / 1 / 2 / -1; width: 155.2vw; margin-left: -2.72vw; }
+.letters svg { overflow: visible; }
+.letters .overshoot__low, .leader { display: none; }
+.second { grid-area: 2 / 1 / 3 / -1; margin-top: 14px; }
+.ring { display: block; width: 100%; fill: none; stroke: #2f6fd6; stroke-width: 2.5px; }
+.ring * { vector-effect: non-scaling-stroke; }
+.lens { width: 53vw; margin-top: 14px; clip-path: circle(50%); }
+.lens circle { fill: none; stroke: #2f6fd6; stroke-width: 5; }
+
+.label {
+  position: absolute;
+  color: #2458b0;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 3px 0;
+  transform: translateY(-100%);
+}
+.cap { left: 4.1vw; top: calc(22px + 3.4vw); }
+.xh, .base { left: 62vw; top: calc(36px + 45.4vw + 2.16vw); }
+.base { top: calc(36px + 45.4vw + 30.5vw); }
+
+.title { margin-left: 4.1vw; padding-right: 10px; }
+h1 { font-size: 27px; line-height: 1; font-weight: 600; letter-spacing: -.025em; }
+.title p { margin-top: 10px; font-size: 14px; color: #4a5361; }
+
+table {
+  grid-column: 1 / -1;
+  margin: 14px 4.1vw 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: 2px 0; text-align: right; font-weight: 500; border-bottom: 1px solid #c3d6ef; }
+tr > :first-child { text-align: left; }
+tbody th { font-weight: 600; }
+thead th { color: #2458b0; }
+tr:last-child > * { border-bottom: 0; }
+thead tr > * { border-bottom: 1px solid #2f6fd6; }
+.out { color: #bf4300; font-weight: 700; }
+
+/* Wide: one sheet, scaled as a whole to the window */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .sheet {
+    --u: min(1vw, max(1.6vh, 9.6px));
+    display: block;
+    width: calc(100 * var(--u));
+    height: calc(62.5 * var(--u));
+    padding: 0;
+  }
+  .sheet > * { position: absolute; margin: 0; }
+  .letters { left: 0; top: calc(2.65 * var(--u)); width: 100%; }
+  .letters .overshoot__low, .leader { display: inline; }
+  .sheet > .second { display: none; }
+  .lens { left: calc(34.75 * var(--u)); top: calc(33.4 * var(--u)); width: calc(27.36 * var(--u)); }
+
+  .label { left: calc(65.07 * var(--u)); font-size: max(12px, calc(1.08 * var(--u))); }
+  .cap { top: calc(4.84 * var(--u)); }
+  .xh { top: calc(12.16 * var(--u)); }
+  .base { top: calc(30.5 * var(--u)); transform: none; }
+
+  .title { left: calc(4.39 * var(--u)); bottom: calc(2 * var(--u)); width: calc(27 * var(--u)); padding: 0; }
+  h1 { font-size: calc(4.8 * var(--u)); }
+  .title p { margin-top: calc(1.2 * var(--u)); max-width: 17em; font-size: max(13px, calc(1.3 * var(--u))); }
+  table { left: calc(67 * var(--u)); bottom: calc(1.6 * var(--u)); width: calc(28.6 * var(--u)); font-size: max(13px, calc(1.4 * var(--u))); }
+  th, td { padding: calc(.58 * var(--u)) 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="sheet">
+  <div class="letters">
+<!-- use:start -->
+<svg class="overshoot" viewBox="16 40 2734 800" role="img" aria-label="The letters H O A x o standing on guide lines">
+  <defs>
+    <!-- cap height y=100, x-height y=300, baseline y=800 -->
+    <linearGradient id="overshoot-caps" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+      <stop class="overshoot__past" offset=".1"/><stop class="overshoot__ink" offset=".1"/>
+      <stop class="overshoot__ink" offset=".8"/><stop class="overshoot__past" offset=".8"/>
+    </linearGradient>
+    <linearGradient id="overshoot-lows" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+      <stop class="overshoot__past" offset=".3"/><stop class="overshoot__ink" offset=".3"/>
+      <stop class="overshoot__ink" offset=".8"/><stop class="overshoot__past" offset=".8"/>
+    </linearGradient>
+  </defs>
+  <g id="overshoot-upper" fill="url(#overshoot-caps)">
+    <path d="M136 100h112v292h206V100h112v700H454V484H248v316H136z"/>
+    <path d="M880 80C1042 80 1150 222 1150 450S1042 820 880 820 610 678 610 450 718 80 880 80zM880 172C789 172 728 275 728 450S789 728 880 728 1032 625 1032 450 971 172 880 172z"/>
+    <path d="M1175 800L1460 66h10l285 734h-122l-60-155H1357l-60 155zM1465 367l-75 193h150z"/>
+  </g>
+  <g class="overshoot__low">
+    <g id="overshoot-lower" fill="url(#overshoot-lows)">
+      <path d="M1795 300h118L2175 800h-118zM2047 300h118L1903 800H1785z"/>
+      <path d="M2415 282C2544 282 2630 390 2630 550S2544 818 2415 818 2200 710 2200 550 2286 282 2415 282zM2415 366C2351 366 2308 438 2308 550S2351 734 2415 734 2522 662 2522 550 2479 366 2415 366z"/>
+    </g>
+  </g>
+  <path id="overshoot-guides" class="overshoot__lines" d="M-3000 100H6000M-3000 300H6000M-3000 800H6000"/>
+</svg>
+<!-- use:end -->
+  </div>
+
+  <svg class="overshoot second" viewBox="1713 262 1762 578" aria-hidden="true">
+    <use href="#overshoot-lower"/><use href="#overshoot-guides"/>
+  </svg>
+
+  <div class="letters" aria-hidden="true">
+    <svg class="ring" viewBox="16 40 2734 800">
+      <circle cx="698" cy="760" r="190"/>
+      <path class="leader" d="M848 876L1044 1027"/>
+    </svg>
+  </div>
+
+  <span class="label cap">Cap height</span>
+  <span class="label xh">x-height</span>
+  <span class="label base">Baseline</span>
+
+  <div class="title">
+    <h1>Kelmsby<br>Sans</h1>
+    <p>Fourth proof, drawn 700 units to the capitals and 500 to the lowercase.</p>
+  </div>
+
+  <svg class="overshoot lens" viewBox="508 570 380 380" role="img" aria-label="Enlargement of the foot of the H beside the bottom of the O">
+    <defs>
+      <pattern id="graph" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M0 0H20M0 0V20" fill="none" stroke="#cfe0f5" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <path fill="#fff" d="M508 570h380v380H508z"/>
+    <path fill="url(#graph)" d="M508 570h380v380H508z"/>
+    <use href="#overshoot-upper"/><use href="#overshoot-guides"/>
+    <circle cx="698" cy="760" r="187"/>
+  </svg>
+
+  <table>
+    <thead><tr><th scope="col">Glyph</th><th scope="col">Top</th><th scope="col">Foot</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">H</th><td>700</td><td>0</td></tr>
+      <tr><th scope="row">O</th><td class="out">720</td><td class="out">−20</td></tr>
+      <tr><th scope="row">A</th><td class="out">734</td><td>0</td></tr>
+      <tr><th scope="row">x</th><td>500</td><td>0</td></tr>
+      <tr><th scope="row">o</th><td class="out">518</td><td class="out">−18</td></tr>
+    </tbody>
+  </table>
+</div>
+</main>
+</body>
+</html>

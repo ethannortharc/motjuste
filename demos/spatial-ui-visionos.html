@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Above the rooftops</title>
+<style id="core">
+@property --sway{syntax:"<number>";inherits:true;initial-value:0}
+@property --gaze{syntax:"<number>";inherits:true;initial-value:0}
+@property --light{syntax:"<color>";inherits:true;initial-value:#8ea4ea}
+.spatial-ui-visionos{
+  --light:#8ea4ea;                 /* colour the room throws on the glass */
+  --lamp:#ffbd75;                  /* the same, while the switch is on */
+  --tint:rgb(32 29 46 / .42);      /* body of the glass; raise alpha for more contrast */
+  --blur:17px;                     /* frosting */
+  --overlap:110px;                 /* how far the front panel covers the window */
+  --turn:14deg;                    /* how far the side pieces turn to the viewer */
+  position:relative;display:grid;grid-template-columns:76px minmax(0,800px) 150px;justify-content:center;align-items:center;column-gap:20px;
+  padding:72px 40px;color:#fff;font:500 15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at 84% 24%,var(--light) 0 70px,transparent 72px),linear-gradient(transparent 70%,#2a2036 0),linear-gradient(120deg,#33406f,#96606c 48%,#3a2b45);
+  transition:--light .8s;animation:spatial-ui-visionos-sway 16s ease-in-out infinite alternate}
+.spatial-ui-visionos:has(.spatial-ui-visionos__switch :checked){--light:var(--lamp)}
+.spatial-ui-visionos *{box-sizing:border-box;margin:0}
+/* one sheet of glass: --depth sets its parallax, size and shadow */
+.spatial-ui-visionos__glass{--depth:0;--face:0deg;position:relative;grid-row:1;border-radius:36px;
+  background:radial-gradient(circle at calc(90% + var(--sway)*10%) 0,color-mix(in srgb,var(--light) 38%,transparent),transparent 58%),linear-gradient(rgb(255 255 255/.15),rgb(255 255 255/.04)),var(--tint);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.6) brightness(.84);backdrop-filter:blur(var(--blur)) saturate(1.6) brightness(.84);
+  box-shadow:0 calc(20px + var(--depth)*12px) calc(44px + var(--depth)*14px) rgb(8 5 20/calc(.34 + var(--depth)*.08)),0 3px 10px rgb(8 5 20/.22);
+  transform:perspective(1200px) translate3d(calc(var(--sway)*var(--depth)*-8px),0,calc(var(--depth)*22px)) rotateY(calc(var(--face) + var(--sway)*2.4deg))}
+/* lit rim, its angle follows the movement */
+.spatial-ui-visionos__glass::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(calc(225deg + var(--sway)*34deg),var(--light),rgb(255 255 255/.14) 34% 64%,rgb(255 255 255/.6));
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.spatial-ui-visionos__window{grid-column:2;padding:30px calc(var(--overlap) + 30px) 30px 30px}
+.spatial-ui-visionos__window::after{content:"";position:absolute;left:50%;bottom:-24px;width:130px;height:6px;margin-left:-65px;border-radius:6px;background:rgb(255 255 255/.6)}
+.spatial-ui-visionos__tabs{--depth:1;--face:var(--turn);grid-column:1;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:32px}
+.spatial-ui-visionos__panel{--depth:2;--face:calc(var(--turn)*-1);grid-column:2/4;justify-self:end;align-self:end;width:280px;margin-bottom:-28px;padding:24px;border-radius:32px;display:grid;gap:14px}
+.spatial-ui-visionos__title{font-size:26px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.spatial-ui-visionos__panel .spatial-ui-visionos__title{font-size:21px}
+.spatial-ui-visionos__note{color:rgb(255 255 255/.86)}
+.spatial-ui-visionos__tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+/* --gaze runs 0 to 1 and drives every part of the look-at response */
+.spatial-ui-visionos__tile,.spatial-ui-visionos__tab{position:relative;isolation:isolate;display:grid;border-radius:24px;cursor:pointer;
+  transform:scale(calc(1 + .07*var(--gaze)));transition:--gaze .35s,opacity .4s}
+.spatial-ui-visionos__tile{padding:14px;background:rgb(255 255 255/calc(.07 + .1*var(--gaze)));
+  box-shadow:0 calc(14px*var(--gaze)) 30px rgb(8 5 20/calc(.4*var(--gaze))),inset 0 0 0 1px rgb(255 255 255/calc(.1 + .45*var(--gaze)));
+  animation:spatial-ui-visionos-gaze 24s calc(var(--i)*4s - 25s) infinite}  /* six tiles, 4s each; --i is the order */
+.spatial-ui-visionos__tile::after,.spatial-ui-visionos__tab::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:var(--gaze);
+  background:radial-gradient(circle at calc(50% + var(--sway)*14%) 34%,rgb(255 255 255/.46),transparent 70%)}
+.spatial-ui-visionos__tiles:is(:hover,:has(:focus-visible))>*{animation:none}
+:is(.spatial-ui-visionos__tile,.spatial-ui-visionos__tab):is(:hover,:has(:focus-visible)){--gaze:1}
+:is(.spatial-ui-visionos__tile,.spatial-ui-visionos__tab):has(:focus-visible),.spatial-ui-visionos__switch :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.spatial-ui-visionos__tile svg{display:block;width:100%;margin-bottom:8px;overflow:visible}
+.spatial-ui-visionos__tile path{fill:none;stroke:rgb(255 255 255/.55);marker:url(#spatial-ui-visionos-star);marker-start:url(#spatial-ui-visionos-bright)}
+.spatial-ui-visionos__tile small{font-size:12.5px;color:rgb(255 255 255/.86)}
+.spatial-ui-visionos__tile input{appearance:none;position:absolute;top:10px;right:10px;width:16px;height:16px;border:1.5px solid rgb(255 255 255/.7);border-radius:50%;cursor:pointer}
+.spatial-ui-visionos__tile :checked{background:radial-gradient(#fff 48%,transparent 56%)}
+.spatial-ui-visionos__tab{justify-items:center;gap:3px;min-width:60px;padding:10px 4px 8px;font-size:12.5px;line-height:1.3}
+.spatial-ui-visionos__tab svg{width:22px;fill:currentColor}
+.spatial-ui-visionos__tab input{appearance:none;position:absolute;inset:0;z-index:-1;border-radius:inherit;outline:0;cursor:pointer}
+.spatial-ui-visionos__tab :checked{background:rgb(255 255 255/.24)}
+/* second tab keeps pinned tiles bright, third keeps late ones */
+.spatial-ui-visionos:has(.spatial-ui-visionos__tab:nth-child(2) :checked) .spatial-ui-visionos__tile:not(:has(:checked)),
+.spatial-ui-visionos:has(.spatial-ui-visionos__tab:nth-child(3) :checked) .spatial-ui-visionos__tile:not(.spatial-ui-visionos__tile--late){opacity:.3}
+.spatial-ui-visionos__switch{display:flex;justify-content:space-between;align-items:center;padding:11px 12px 11px 16px;border-radius:20px;background:rgb(255 255 255/.12);cursor:pointer}
+.spatial-ui-visionos__switch:hover{background:rgb(255 255 255/.22)}
+.spatial-ui-visionos__switch input{appearance:none;width:50px;height:30px;border-radius:15px;cursor:pointer;background:radial-gradient(circle,#fff 11.5px,transparent 12px) 0/30px 30px no-repeat rgb(0 0 0/.3);transition:.35s}
+.spatial-ui-visionos__switch :checked{background-position:100%;background-color:var(--light)}
+@keyframes spatial-ui-visionos-sway{from{--sway:-1}to{--sway:1}}
+@keyframes spatial-ui-visionos-gaze{0%,20%,100%{--gaze:0}3%,16.7%{--gaze:1}}
+@media (max-width:900px){
+  .spatial-ui-visionos{--overlap:40px;--turn:0deg;grid-template-columns:minmax(0,1fr);padding:20px 16px}
+  .spatial-ui-visionos__glass{grid-area:auto/1}
+  .spatial-ui-visionos__tabs{flex-direction:row;justify-self:center;margin-bottom:14px}
+  .spatial-ui-visionos__window{padding:22px 18px calc(var(--overlap) + 18px)}
+  .spatial-ui-visionos__window::after{display:none}
+  .spatial-ui-visionos__panel{justify-self:stretch;width:auto;margin:calc(var(--overlap)*-1) 16px 0;padding:20px;gap:12px}
+  .spatial-ui-visionos__tiles{gap:9px;margin-top:16px}
+  .spatial-ui-visionos__tile{padding:10px;border-radius:20px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .spatial-ui-visionos,.spatial-ui-visionos__tile{animation:none;transition:none}
+  .spatial-ui-visionos__tiles:not(:hover)>:nth-child(2){--gaze:1}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#1d1829}
+.stage{position:relative;display:grid;align-items:center;min-height:100vh;min-height:100svh;overflow:hidden}
+.stage .spatial-ui-visionos{background:none}
+.room{position:absolute;inset:0;width:100%;height:100%;transform:translateX(calc(var(--sway)*10px)) scale(1.03);animation:spatial-ui-visionos-sway 16s ease-in-out infinite alternate}
+.room g,.room .dark{transition:opacity .8s}
+.lit{opacity:0}
+.dark{opacity:.4}
+.stage:has(.spatial-ui-visionos__switch :checked) .lit{opacity:1}
+.stage:has(.spatial-ui-visionos__switch :checked) .dark{opacity:0}
+.stage:has(.spatial-ui-visionos__switch :checked) .faint{opacity:.35}
+@media (max-width:900px){.room{width:330vw;height:122%;left:-205vw;top:-22%}}
+@media (prefers-reduced-motion:reduce){.room{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg class="room" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#3a3557"/><stop offset="1" stop-color="#4a3547"/></linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#26305f"/><stop offset=".45" stop-color="#6a5a92"/><stop offset=".72" stop-color="#cf8380"/><stop offset=".9" stop-color="#f2ae7c"/></linearGradient>
+    <linearGradient id="cloth"><stop stop-color="#33535f"/><stop offset="1" stop-color="#6f8a7e"/></linearGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#ffd294"/><stop offset="1" stop-color="#fff0cf"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffb765" stop-opacity=".75"/><stop offset=".4" stop-color="#ff9d57" stop-opacity=".26"/><stop offset="1" stop-color="#ff9d57" stop-opacity="0"/></radialGradient>
+    <path id="leaf" d="M0 0C-30-50-22-125 0-160 22-125 30-50 0 0"/>
+  </defs>
+  <path fill="url(#wall)" d="M-40-40h1360v880H-40z"/>
+  <path fill="#251d30" d="M-40 672h1360v168H-40z"/>
+  <path fill="#5a4a63" d="M-40 660h1360v12H-40z"/>
+  <path fill="#e59a7d" opacity=".16" d="M60 672h380l150 128H110z"/>
+  <path fill="#1c1829" d="M36 52h404v392H36z"/>
+  <path fill="url(#dusk)" d="M48 64h380v368H48z"/>
+  <g class="faint"><path stroke="#fff" stroke-width="3" stroke-linecap="round" d="M84 96h0M132 142h0M178 88h0M212 170h0M262 104h0M304 150h0M352 92h0M396 134h0M108 206h0M330 212h0"/></g>
+  <path fill="#1f1b33" d="M48 432v-62h44l30-26 30 26h34v-34h52v22h48l36-30 36 30h70v74z"/>
+  <path fill="#ffc77d" d="M66 388h10v14H66zM116 384h12v14h-12zM204 356h10v14h-10zM350 374h12v14h-12z"/>
+  <path stroke="#1c1829" stroke-width="9" d="M238 60v376M44 226h388"/>
+  <path fill="#6b4d68" d="M-10 30h66q-18 300 6 620H-10zM424 30h84q14 320-4 620h-88q22-320 8-620z"/>
+  <path stroke="#54395a" stroke-width="5" fill="none" d="M20 34q-8 300 4 612M452 34q14 300-6 612M482 34q12 300-4 612"/>
+  <path stroke="#c59a72" stroke-width="7" stroke-linecap="round" d="M-20 30h546"/>
+  <path fill="#c59a72" d="M1160 116h92v124h-92z"/><path fill="#2b2a4b" d="M1167 123h78v110h-78z"/><circle cx="1206" cy="166" r="20" fill="#d98a68"/><path fill="#48617a" d="M1167 200q40-30 78 0v33h-78z"/>
+  <ellipse cx="620" cy="764" rx="440" ry="32" fill="#4b3450"/>
+  <path stroke="#1a1522" stroke-width="12" d="M374 715v36M880 715v36"/>
+  <g fill="url(#cloth)"><rect x="352" y="496" width="552" height="190" rx="40"/><rect x="318" y="572" width="82" height="152" rx="34"/><rect x="856" y="572" width="82" height="152" rx="34"/></g>
+  <rect x="396" y="618" width="232" height="62" rx="20" fill="#4f7478"/><rect x="630" y="618" width="232" height="62" rx="20" fill="#6d8c84"/>
+  <path fill="#28404a" d="M392 680h470v40H392z"/>
+  <rect x="756" y="526" width="98" height="98" rx="20" fill="#cf7a50" transform="rotate(12 805 575)"/><rect x="408" y="532" width="90" height="90" rx="20" fill="#b9a0b8" transform="rotate(-10 453 577)"/>
+  <g fill="#3c6152" transform="translate(1216 640)"><use href="#leaf" transform="rotate(-48)"/><use href="#leaf" transform="rotate(48)"/><use href="#leaf" transform="rotate(-22)" fill="#4d7862"/><use href="#leaf" transform="rotate(24)" fill="#4d7862"/><use href="#leaf" fill="#5f8c6e"/></g>
+  <path fill="#8c5a4c" d="M1174 628h84l-12 102h-60z"/>
+  <path stroke="#b58c62" stroke-width="6" d="M1030 296v442"/><ellipse cx="1030" cy="740" rx="52" ry="9" fill="#b58c62"/>
+  <path fill="#7b6672" d="M976 188h108l28 112H948z"/>
+  <path class="dark" fill="#0b0a1c" d="M-40-40h1360v880H-40z"/>
+  <g class="lit"><circle cx="1030" cy="250" r="440" fill="url(#glow)"/><path fill="url(#shade)" d="M976 188h108l28 112H948z"/><ellipse cx="1030" cy="742" rx="190" ry="26" fill="#ffb765" opacity=".2"/></g>
+</svg>
+<!-- use:start -->
+<div class="spatial-ui-visionos">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <marker id="spatial-ui-visionos-star" viewBox="-6 -6 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse"><circle r="1.9" fill="#fff"/></marker>
+    <marker id="spatial-ui-visionos-bright" viewBox="-6 -6 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse"><circle r="5.6" fill="#fff" opacity=".28"/><circle r="2.9" fill="#fff"/></marker>
+  </defs></svg>
+  <div class="spatial-ui-visionos__glass spatial-ui-visionos__tabs" role="radiogroup" aria-label="Show">
+    <label class="spatial-ui-visionos__tab"><input type="radio" name="show" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>Tonight</label>
+    <label class="spatial-ui-visionos__tab"><input type="radio" name="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>Pinned</label>
+    <label class="spatial-ui-visionos__tab"><input type="radio" name="show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>Late</label>
+  </div>
+  <section class="spatial-ui-visionos__glass spatial-ui-visionos__window">
+    <h1 class="spatial-ui-visionos__title">Above the rooftops</h1>
+    <p class="spatial-ui-visionos__note">Monday 19:20, clear until 03:00</p>
+    <div class="spatial-ui-visionos__tiles" role="group" aria-label="Pin a constellation">
+      <label class="spatial-ui-visionos__tile" style="--i:5"><input type="checkbox"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 12L54 31 74 46 94 62M32 52L54 31 80 14"/></svg>Cygnus<small>Overhead</small></label>
+      <label class="spatial-ui-visionos__tile" style="--i:0"><input type="checkbox" checked><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M44 8L55 20 77 27 71 58 50 51 55 20"/></svg>Lyra<small>West, high</small></label>
+      <label class="spatial-ui-visionos__tile" style="--i:1"><input type="checkbox"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M16 26L36 53 56 32 78 56 94 32"/></svg>Cassiopeia<small>North-east</small></label>
+      <label class="spatial-ui-visionos__tile" style="--i:4"><input type="checkbox"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M26 14L62 16 60 50 24 48 26 14M60 50L80 60 102 46"/></svg>Pegasus<small>East</small></label>
+      <label class="spatial-ui-visionos__tile spatial-ui-visionos__tile--late" style="--i:3"><input type="checkbox" checked><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M40 8L53 36 43 64 81 61 67 31 77 11 40 8M53 36L60 33.500 67 31"/></svg>Orion<small>After 23:20</small></label>
+      <label class="spatial-ui-visionos__tile spatial-ui-visionos__tile--late" style="--i:2"><input type="checkbox"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M40 10L46 28 41 46 32 62M66 8L69 26 77 44 82 62M46 28L69 26"/></svg>Gemini<small>After 23:50</small></label>
+    </div>
+  </section>
+  <aside class="spatial-ui-visionos__glass spatial-ui-visionos__panel">
+    <h2 class="spatial-ui-visionos__title">Good night for it</h2>
+    <p class="spatial-ui-visionos__note">Thin haze low in the east. Switch the lamp off and the faint stars come out.</p>
+    <p>Cloud 4%<br>Moonset 20:35</p>
+    <label class="spatial-ui-visionos__switch">Room lamp<input type="checkbox" role="switch" checked></label>
+  </aside>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

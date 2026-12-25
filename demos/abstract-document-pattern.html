@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petrel, taken apart</title>
+<style id="scene">
+:root{--sea:#a8cbc8;--ink:#10313a;--card:#f8fbf7;--red:#cb380f;--mask:rgba(203,56,15,.86);--sun:#ffcb3d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sea);overflow-x:hidden}
+body{min-height:100vh;display:grid;place-items:center;color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.s{position:relative;width:80em;height:50em;font-size:max(14.5px,min(1.25vw,2vh));
+--h:2.75em;--r:2em;--b:2.75em;--w:.75em;--p2:15.25em;--p3:30.5em;--q:translateX(26em)}
+.s>*{position:absolute}
+.wire{inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:3}
+.wire .in{stroke:#8a6a00;stroke-width:2;stroke-dasharray:3 7}
+.narrow{display:none}
+
+.boat{left:2.375em;top:6.25em;width:18.75em;height:21.9em}
+
+.d{background:var(--card);box-shadow:0 .2em 0 rgba(16,49,58,.28)}
+.d header{height:var(--h);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 .75em}
+.d h2{font-size:1.35em;font-weight:700;line-height:1}
+.d small{font:400 .93em/1 var(--mono);color:#b4dcd8;white-space:nowrap}
+.d p{position:relative;height:var(--r);display:flex;align-items:center;justify-content:space-between;padding:0 .75em;white-space:nowrap}
+.d p+p{border-top:1px solid #d3dfdb}
+.d i{font:400 1.06em/1 var(--mono);color:#335961}
+.d b{font-size:1.125em;line-height:1;font-weight:650}
+.root{left:2.375em;top:29.375em;width:18.75em}
+.sail,.engine,.anchor{left:28.5em;width:23.125em}
+.sail{top:5.25em}.engine{top:20.5em}.anchor{top:35.75em}
+.prop{left:58.5em;top:28.875em;width:19.125em}
+
+/* a property nobody planned for */
+.d .slot{padding:0;border:2px dashed #8fa9a6}
+.slot span{position:absolute;inset:-2px;background:var(--sun);display:flex;align-items:center;justify-content:space-between;padding:0 .75em;animation:put 18s ease-in-out -4.5s infinite}
+.slot i{color:var(--ink)}
+.call{left:54.5em;top:11.4em;white-space:nowrap}
+.call code{font:600 1.25em/1.2 var(--mono)}
+
+/* the typed view: a stencil that shows one key */
+.view{left:27.75em;top:5.25em;width:24.625em;height:calc(var(--h) + 4*var(--r) + .5em);
+border:solid var(--red);border-width:0 var(--w) .5em;
+background:linear-gradient(transparent 0 var(--h),var(--mask) var(--h) calc(var(--h) + var(--r)),transparent calc(var(--h) + var(--r)) calc(var(--h) + 2*var(--r)),var(--mask) calc(var(--h) + 2*var(--r))) padding-box;
+transform:translateY(var(--p2));animation:view 9s ease-in-out -4.5s infinite alternate;z-index:3}
+.view div{position:absolute;top:calc(-1*var(--b));left:calc(-1*var(--w));right:calc(-1*var(--w));height:var(--b);background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 1.5em}
+.view strong{font-size:1.35em;line-height:1}
+.view code{font:400 1.06em/1 var(--mono)}
+
+@keyframes view{0%,28%{transform:translateY(0)}36%,64%{transform:translateY(var(--p2))}72%,100%{transform:translateY(var(--p3))}}
+@keyframes put{0%,12%{transform:none;opacity:1}16%{transform:none;opacity:0}16.01%{transform:var(--q);opacity:0}20%,28%{transform:var(--q);opacity:1}39%,100%{transform:none;opacity:1}}
+
+@media (max-width:1159px){
+.s{width:24.375em;height:50em;font-size:min(4.1025vw,20px);--h:2.125em;--r:1.5em;--b:2.125em;--w:.5em;--p2:13.75em;--p3:30.125em;--q:translateY(1.8em)}
+.wide{display:none}.narrow{display:block}
+.boat{left:17.2em;top:.5em;width:6.3em;height:6.9em}
+.d h2,.view strong{font-size:1.2em}
+.d i,.d b,.view code{font-size:1em}
+.root{left:1em;top:.625em;width:15.625em}
+.sail,.engine,.anchor{left:2.75em;width:20.625em}
+.sail{top:9.875em}.engine{top:23.625em}.anchor{top:40em}
+.prop{left:5.25em;top:32.375em;width:18.125em}
+.call{left:3.5em;top:19.95em;line-height:1}
+.call code{font-size:1em}
+.view{left:2.25em;top:9.875em;width:21.625em}
+.view div{padding:0 1.25em}
+}
+@media (prefers-reduced-motion:reduce){.view,.slot span{animation:none}}
+</style>
+</head>
+<body>
+<main class="s" aria-label="A boat and its parts as a tree of identical cards. Each card holds its own set of named properties, and one stencil reads the weight from any of them.">
+
+<svg class="wire wide" viewBox="0 0 1280 800" aria-hidden="true">
+<path d="M338 594H456M397 594V106H456M397 350H456M826 484H936"/>
+<path class="in" d="M840 240H1242"/>
+</svg>
+<svg class="wire narrow" viewBox="0 0 390 800" aria-hidden="true">
+<path d="M26 112V657H44M26 175H44M26 395H44M62 505V535H84"/>
+</svg>
+
+<svg class="boat" viewBox="0 0 300 350" role="img" aria-label="Small sailing boat with a twice-patched sail">
+<path d="M142 26V218H40C90 168 126 100 142 26ZM160 58V218H264C222 176 184 122 160 58Z" fill="#f8fbf7"/>
+<path d="M92 176l24-6 5 22-24 6zM114 128l18-5 4 18-18 5z" fill="#ffcb3d"/>
+<g fill="none" stroke="#10313a" stroke-width="6">
+<path d="M151 12V240M21 250V322"/>
+<path d="M280 246V296" stroke-width="4" stroke-dasharray="5 4"/>
+<path d="M280 296V338M262 320Q280 352 298 320M271 304H289" stroke-width="5"/>
+</g>
+<path d="M36 238H290C276 280 250 302 216 306H64C48 292 40 268 36 238ZM8 222H32V258H8ZM8 306L17 322 8 338ZM34 306L25 322 34 338Z" fill="#10313a"/>
+<path d="M0 286H300V350H0Z" fill="#3f8a92" opacity=".38"/>
+</svg>
+
+<section class="d root"><header><h2>Petrel</h2><small>get put children</small></header>
+<p><i>harbour</i><b>Eskby</b></p><p><i>weight</i><b>640 kg</b></p><p><i>parts</i><b>3 documents</b></p></section>
+
+<section class="d sail"><header><h2>Sail</h2><small>get put children</small></header>
+<p><i>area</i><b>14 m²</b></p><p><i>weight</i><b>9 kg</b></p><p><i>cloth</i><b>canvas</b></p>
+<p class="slot"><span><i>patched</i><b>twice</b></span></p></section>
+
+<div class="call"><code>put("patched", "twice")</code></div>
+
+<section class="d engine"><header><h2>Engine</h2><small>get put children</small></header>
+<p><i>fuel</i><b>petrol</b></p><p><i>weight</i><b>26 kg</b></p><p><i>power</i><b>6 hp</b></p><p><i>parts</i><b>1 document</b></p></section>
+
+<section class="d prop"><header><h2>Propeller</h2><small>get put children</small></header>
+<p><i>blades</i><b>3</b></p><p><i>weight</i><b>1.4 kg</b></p></section>
+
+<section class="d anchor"><header><h2>Anchor</h2><small>get put children</small></header>
+<p><i>shape</i><b>plough</b></p><p><i>weight</i><b>12 kg</b></p><p><i>chain</i><b>30 m</b></p></section>
+
+<div class="view"><div><strong>HasWeight</strong><code>getWeight()</code></div></div>
+</main>
+</body>
+</html>

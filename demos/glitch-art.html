@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room 9, File 0417</title>
+<style id="core">
+.glitch-art {
+  /* your picture, 16:10 */
+  --glitch-art-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke-linecap='round'>\
+<radialGradient id='g' cx='.44' cy='.4' r='.6'><stop stop-color='%2344464d'/><stop offset='1' stop-color='%2317181b'/></radialGradient>\
+<linearGradient id='m'><stop stop-color='%23fdfaf3'/><stop offset='1' stop-color='%2377767c'/></linearGradient>\
+<path fill='url(%23g)' d='M0 0h160v100H0z'/>\
+<path fill='url(%23m)' d='M69 53C72 61 71 67 68 71C62 74 53 75 49 82C47 87 46 95 46 100H117C117 87 117 76 110 72C106 70 99 69 96 65C93 61 92 54 92 49Z'/>\
+<path fill='%2333333b' opacity='.65' d='M62 54C70 55 77 52 81 46L88 47C88 54 85 59 80 62C76 60 74 60 71 60Z'/>\
+<path fill='url(%23m)' d='M64 19C62 24 61 27 61 31C60 35 58 37 56 39C55 40 56 42 58 42C59 42 60 42 60 42C60 43 59 43 59 44C58 44 58 45 59 46C58 46 58 47 59 48C60 48 60 49 60 50C58 51 58 53 60 54C61 56 64 55 66 55C72 54 79 51 82 45L90 40V20Z'/>\
+<path stroke='%2335353d' d='M62 30C65 28 69 29 73 32M63 33C65 31 68 33 69 35C67 36 65 36 64 35M59 46L64 46'/>\
+<path fill='%2355555c' d='M63 21C64 14 72 9 82 9C96 9 105 19 104 31C104 41 99 49 93 52C89 50 86 45 85 41L80 36C78 31 75 25 63 21Z'/>\
+<g stroke='%23d9d6cf' stroke-width='6.6' stroke-dasharray='0 6.6'><path id='c' d='M94 50C102 42 105 32 102 24C98 13 90 10 80 10C74 10 69 12 65 17M91 46C97 36 98 28 93 22C87 16 77 15 68 19M86 41C91 36 91 30 87 26C83 22 79 21 74 22M82 36L80 29'/><use href='%23c' stroke='%2377767b' stroke-width='3'/></g></svg>");
+  --glitch-art-width: min(100vw, 1280px); /* board width; never wider than its parent */
+  --glitch-art-split: 1.4;       /* gap between the colour ghosts, in cells */
+  --glitch-art-shift: 1;         /* strip travel: 0 = intact, 2 = violent */
+  --glitch-art-speed: 9s;        /* one full loop of the strips */
+  --glitch-art-screen: .36;      /* strength of scan lines and static, 0-1 */
+  --glitch-art-line: 8px;        /* scan line pitch */
+  --glitch-art-red: #ff2746;     /* corrupted data */
+  --glitch-art-cyan: #17e2e4;
+  --glitch-art-blue: #2a35f0;
+  --glitch-art-yellow: #ffd83a;
+  --glitch-art-paper: #f1eee6;
+  --glitch-art-ink: #0d0e11;
+  --glitch-art-cell: calc(100cqw / 160); /* the board is 160 x 100 cells */
+  container-type: inline-size;   /* needs the explicit width below */
+  position: relative;
+  width: var(--glitch-art-width);
+  max-width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--glitch-art-ink);
+}
+/* a piece: --l left, --y top, --w width, --h height, all in cells */
+.glitch-art > * {
+  --l: 0; --y: 0; --w: 160; --h: 100;
+  position: absolute;
+  left: calc(var(--l) * var(--glitch-art-cell));
+  top: calc(var(--y) * var(--glitch-art-cell));
+  width: calc(var(--w) * var(--glitch-art-cell));
+  height: calc(var(--h) * var(--glitch-art-cell));
+}
+/* i = a window on the picture: --x pushes it sideways, --k stretches it down,
+   --s and --r pick another source column and row, to repeat a block */
+.glitch-art > i {
+  --x: 0; --k: 1; --s: var(--l); --r: var(--y);
+  --kick: 1; --wide: 1; --ghost: 0; --channel: #0f0;
+  isolation: isolate;
+  scale: 1 var(--k);
+  transform-origin: 0 0;
+  animation: glitch-art-slip var(--glitch-art-speed) step-end infinite;
+}
+.glitch-art > i, .glitch-art > i::before, .glitch-art > i::after {
+  background: linear-gradient(var(--channel), var(--channel)), var(--glitch-art-image);
+  background-blend-mode: multiply, normal;
+  background-size: 100cqw 62.5cqw;
+  background-position:
+    calc((var(--x) * var(--glitch-art-shift) * var(--kick) + var(--ghost) * var(--wide) * var(--glitch-art-split) - var(--s)) * var(--glitch-art-cell))
+    calc(var(--r) * -1 * var(--glitch-art-cell));
+}
+.glitch-art > i::before, .glitch-art > i::after { content: ""; position: absolute; inset: 0; mix-blend-mode: screen; }
+.glitch-art > i::before { --channel: #f00; --ghost: -1; }
+.glitch-art > i::after { --channel: #00f; --ghost: 1; }
+.glitch-art > i:nth-child(4n+3) { --wide: 3; animation-delay: -5.3s; }
+.glitch-art > i:nth-child(3n+2) { animation-delay: -2.6s; }
+@keyframes glitch-art-slip {
+  0%, 50%, 78% { --kick: 1; }
+  38% { --kick: .6; }
+  44% { --kick: 1.35; }
+  72% { --kick: .75; }
+}
+/* b = corrupted data: colour bars, or a mosaic of blocks */
+.glitch-art > b {
+  background: linear-gradient(90deg, var(--glitch-art-cyan) 11%, var(--glitch-art-ink) 0 14%, var(--glitch-art-red) 0 33%, var(--glitch-art-paper) 0 38%, var(--glitch-art-blue) 0 62%, var(--glitch-art-cyan) 0 66%, var(--glitch-art-ink) 0 69%, var(--glitch-art-yellow) 0 78%, var(--glitch-art-ink) 0 91%, var(--glitch-art-red) 0 94%, var(--glitch-art-paper) 0)
+    calc(var(--l) * -1 * var(--glitch-art-cell)) 0 / calc(32 * var(--glitch-art-cell)) 100%;
+}
+.glitch-art > .glitch-art__blocks {
+  background:
+    conic-gradient(var(--glitch-art-red) 25%, #0000 0 50%, var(--glitch-art-cyan) 0 75%, #0000 0) 0 0 / calc(6 * var(--glitch-art-cell)) calc(4 * var(--glitch-art-cell)),
+    conic-gradient(var(--glitch-art-paper) 25%, var(--glitch-art-ink) 0 50%, var(--glitch-art-blue) 0 75%, var(--glitch-art-ink) 0) 0 0 / calc(4 * var(--glitch-art-cell)) calc(4 * var(--glitch-art-cell));
+}
+/* the screen on top: scan lines and static */
+.glitch-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  opacity: var(--glitch-art-screen);
+  background:
+    repeating-linear-gradient(#000 0 calc(var(--glitch-art-line) * .4), #0000 0 var(--glitch-art-line)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.2 .8' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -1.9'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>");
+}
+@media (prefers-reduced-motion: reduce) { .glitch-art > i { animation: none; } }
+/* Safari takes a third of a second over every jump: it gets the broken picture, standing still */
+@supports (font: -apple-system-body) { .glitch-art > i { animation: none; } }
+</style>
+<style id="scene">
+body { margin: 0; background: #0d0e11; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+/* the full marble, in place of the plain one */
+.board .glitch-art {
+  --glitch-art-width: 1280px;
+  --glitch-art-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 800' fill='none' stroke-linecap='round'>\
+<radialGradient id='g' gradientUnits='userSpaceOnUse' cx='560' cy='330' r='720'><stop stop-color='%2344464d'/><stop offset='1' stop-color='%2317181b'/></radialGradient>\
+<linearGradient id='f' gradientUnits='userSpaceOnUse' x1='450' x2='700' y1='260' y2='300'><stop stop-color='%23fdfaf3'/><stop offset='.45' stop-color='%23e2dfd8'/><stop offset='1' stop-color='%239b9a9c'/></linearGradient>\
+<linearGradient id='b' gradientUnits='userSpaceOnUse' x1='400' x2='930' y1='600' y2='640'><stop stop-color='%23f4f1ea'/><stop offset='.45' stop-color='%23bdbbb8'/><stop offset='1' stop-color='%2355555c'/></linearGradient>\
+<linearGradient id='d' gradientUnits='userSpaceOnUse' x1='620' x2='860' y1='160' y2='290'><stop stop-color='%2316161c' stop-opacity='0'/><stop offset='1' stop-color='%2316161c' stop-opacity='.72'/></linearGradient>\
+<radialGradient id='l'><stop stop-color='%23fbf8f1'/><stop offset='.6' stop-color='%23d3d0ca'/><stop offset='1' stop-color='%2377767b'/></radialGradient>\
+<marker id='c' viewBox='-32 -32 64 64' markerWidth='64' markerHeight='64' markerUnits='userSpaceOnUse' orient='auto'><circle r='30' fill='url(%23l)'/><path d='M-26 6A26 26 0 0 1 20-14A19 19 0 0 1 8 18A14 14 0 0 1-12 2A9 9 0 0 1 5-4' stroke='%2356565e' stroke-width='4'/></marker>\
+<path fill='url(%23g)' d='M0 0h1280v800H0z'/>\
+<path fill='url(%23b)' d='M556 430C574 490 572 535 548 566C500 592 428 604 394 660C374 700 366 760 366 800H936C936 700 934 610 884 578C850 560 796 556 768 522C744 490 736 450 740 390Z'/>\
+<path fill='%2333333b' opacity='.75' d='M500 438C560 440 620 420 652 372L704 380C702 430 680 470 640 492C610 480 590 478 571 482C568 464 564 450 556 438Z'/>\
+<path fill='%2333333b' opacity='.35' d='M700 400C680 470 640 530 590 576C650 566 712 520 738 440Z'/>\
+<path stroke='%235d5d65' stroke-width='7' opacity='.6' d='M556 592C600 606 650 604 704 584'/>\
+<path fill='%23d9d6d0' d='M884 578C800 590 700 640 600 720C560 752 520 780 500 800H936C936 700 934 610 884 578Z'/>\
+<path stroke='%234b4b53' stroke-width='12' d='M866 592C780 620 690 680 610 800M900 612C820 650 740 710 690 800M922 656C860 700 800 740 770 800'/>\
+<path fill='url(%23f)' d='M512 150C500 190 493 212 492 234C490 246 493 250 490 258C480 280 464 300 452 313C445 322 450 332 461 333C471 333 478 333 480 337C481 343 475 347 471 351C463 354 462 361 469 364L477 366C467 369 465 379 474 383C481 387 481 391 478 396C469 404 467 421 478 432C490 444 510 444 528 440C580 430 632 408 652 360L700 320V160Z'/>\
+<g fill='%235c5b62'><path opacity='.4' d='M604 262C606 320 560 340 540 422C580 424 628 404 650 362L664 300Z'/><path opacity='.75' d='M497 247C520 238 556 241 574 258C562 284 534 292 509 287C502 276 498 262 497 247Z'/><path opacity='.3' d='M494 264C490 284 482 298 476 308C490 302 500 310 497 328C512 312 508 284 494 264Z'/><path opacity='.45' d='M472 352C486 352 500 360 509 369C496 364 482 363 468 364ZM476 385C488 386 498 384 504 378C502 394 492 400 479 398Z'/></g>\
+<path fill='%23f3f0e9' d='M508 262C520 256 538 262 548 275C536 282 520 284 510 281C505 275 505 268 508 262Z'/>\
+<path stroke='%23fffdf7' stroke-width='5' opacity='.85' d='M496 240C520 229 556 232 580 253'/>\
+<path stroke='%2335353d' stroke-width='5' d='M504 262C520 252 540 259 554 277M471 365C484 362 498 364 511 370M464 331h9'/>\
+<path stroke='%235c5b62' stroke-width='3.5' d='M510 284C524 288 538 284 549 278M479 308C492 302 502 318 493 329C488 334 482 331 477 333'/>\
+<path fill='%2377767b' d='M506 170C512 110 580 72 660 74C770 76 838 150 836 245C834 330 790 390 745 415C715 400 690 360 684 330L640 290C625 250 600 200 506 170Z'/>\
+<path marker-start='url(%23c)' marker-mid='url(%23c)' marker-end='url(%23c)' d='M750 392L782 352L808 308L822 260L820 210L803 162L770 122L726 94L674 82L622 84L572 96L534 120L572 138L616 130L668 128L718 144L758 176L778 222L776 270L756 314L728 356L712 322L734 264L724 214L688 180L640 172L660 218L694 244L636 266L616 226L588 192L552 170L518 156'/>\
+<path fill='url(%23d)' d='M560 70C700 20 850 100 854 240C856 340 800 410 750 424L690 380L640 180Z'/>\
+<path fill='%23dedbd5' stroke='%2356565e' stroke-width='3' d='M650 268C664 250 696 256 694 288C692 312 676 340 662 344C652 340 650 320 652 306C646 292 644 278 650 268Z'/>\
+<path stroke='%2356565e' stroke-width='5' d='M660 278C670 266 685 273 682 292C679 306 667 312 667 324'/></svg>");
+}
+.label {
+  position: absolute; left: 48px; top: 44px; margin: 0;
+  font: 400 15px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #b4b3b0;
+}
+.label b { display: block; margin-bottom: 4px; font: 400 25px/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: #f1eee6; }
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<div class="glitch-art" role="img" aria-label="A marble head breaking up into shifted strips and colour bars">
+  <i></i>
+  <i style="--y:12;--h:3;--x:7"></i>
+  <i style="--y:19;--h:2;--x:-6"></i>
+  <i style="--y:23;--h:4;--x:11"></i>
+  <i style="--y:37;--h:5;--x:-8"></i>
+  <i style="--y:42;--h:1;--x:19"></i>
+  <i style="--y:49;--h:5;--x:9"></i>
+  <i style="--y:54;--h:2;--x:-14"></i>
+  <i style="--y:60;--h:6;--x:12"></i>
+  <i style="--y:69;--h:4;--x:-17"></i>
+  <i style="--y:84;--h:5;--x:-20"></i>
+  <i style="--l:50;--y:80;--w:14;--h:2;--k:10"></i>
+  <i style="--l:76;--y:70;--w:22;--h:2;--k:15"></i>
+  <i style="--l:111;--y:29;--w:12;--h:8;--s:60"></i>
+  <i style="--l:123;--y:29;--w:12;--h:8;--s:60"></i>
+  <i style="--l:123;--y:37;--w:12;--h:8;--s:60;--r:29"></i>
+  <b style="--l:64;--y:83;--w:12;--h:17"></b>
+  <b style="--l:98;--y:78;--w:9;--h:22"></b>
+  <b style="--l:112;--y:87;--w:28;--h:7"></b>
+  <b style="--l:20;--y:91;--w:30;--h:4"></b>
+  <b style="--y:97;--h:3"></b>
+  <b class="glitch-art__blocks" style="--l:46;--y:73;--w:16;--h:6"></b>
+  <b class="glitch-art__blocks" style="--l:106;--y:67;--w:16;--h:8"></b>
+</div>
+<!-- use:end -->
+<p class="label"><b>Head of a Runner</b>Room 9, file 0417<br>61% recovered</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The night ferry that remembers cabin 214</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#12383a;--mist:#cfe0dd;--deep:#17474a;--front:#22595b;--paper:#fbfdfa;--tag:#ff7443;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+body{background:var(--mist);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Trebuchet MS",sans-serif}
+main{display:grid;grid-template:"hb . hs" auto "b l c" minmax(0,1fr)/290px minmax(0,1fr) 520px;row-gap:20px;max-width:1440px;height:100vh;min-height:680px;max-height:940px;margin:auto;padding:34px 44px}
+h2{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h2 span{display:block;font-weight:400}
+.hb{grid-area:hb}.hs{grid-area:hs}
+
+.tag{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:#2b0e04;
+ background:radial-gradient(circle at var(--h) 50%,var(--ink) 0 var(--r),transparent calc(var(--r) + .6px)),var(--tag);
+ clip-path:polygon(var(--c) 0,100% 0,100% 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+
+/* the browser */
+.browser{grid-area:b;align-self:center;height:368px;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:10px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;font-size:14px;flex:none}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.bar b{font-weight:500;margin-left:8px}
+.sea{display:block;width:100%;height:142px;flex:none}
+.jar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:17px}
+.jar .tag{--h:24px;--r:7px;--c:20px;width:220px;height:92px;padding-left:28px;font-size:52px;letter-spacing:-.02em}
+
+/* the requests */
+.lanes{grid-area:l;align-self:center;height:368px;padding-top:56px;margin:0 42px 0 6px;list-style:none;counter-reset:n}
+.lanes li{height:104px;padding-top:8px;counter-increment:n}
+.lanes p{display:flex;align-items:center;gap:9px;height:28px;padding-left:10px;font-size:19px;font-weight:600;white-space:nowrap}
+.lanes p::before,dt::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}
+.track{position:relative;height:44px;margin-top:6px}
+.track::before{content:"";position:absolute;inset:20px 4px;background:var(--ink)}
+.track::after{content:"";position:absolute;top:14px;right:0;width:16px;height:16px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+li:first-child .track::after{right:auto;left:0;transform:rotate(180deg)}
+.track .tag{--h:13px;--r:4px;--c:10px;--ax:0px;--ay:0px;--bx:calc(100% - 108px);--by:0px;position:absolute;z-index:1;top:0;left:calc(50% - 54px);width:108px;height:44px;padding-left:14px;font-size:25px}
+li:first-child .track .tag{--ax:calc(100% - 108px);--bx:0px}
+
+/* the server */
+.cabinet{grid-area:c;display:grid;grid-template-rows:minmax(0,1fr) 368px minmax(0,1fr);gap:10px;padding:14px;background:var(--deep);border-radius:8px}
+.shut{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px;list-style:none}
+.shut li{display:flex;align-items:center;justify-content:center;font:500 15px var(--mono);color:#bddbd6;border-radius:3px;
+ background:linear-gradient(#123d3f,#123d3f) center/72px 26px no-repeat,var(--front);box-shadow:inset 0 2px #347072}
+.open{margin-left:-48px;background:var(--paper);border-left:16px solid var(--tag);border-radius:4px;overflow:hidden;box-shadow:0 14px 0 -4px #0c2c2e}
+.open header{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 24px 0 12px;background:var(--tag);color:#2b0e04;font-size:17px;font-weight:600}
+.open header b{font:700 38px var(--mono);letter-spacing:-.02em}
+dl{counter-reset:n}
+dl div{display:grid;grid-template-columns:164px 1fr;align-items:center;height:104px;padding:0 20px 0 22px;counter-increment:n}
+dl div+div{border-top:2px solid var(--mist)}
+dt{display:flex;align-items:center;gap:9px;font-size:17px}
+dd{font-size:31px;font-weight:700;letter-spacing:-.01em}
+
+@media (max-width:1100px){
+ main{grid-template:"hb" auto "b" auto "l" minmax(176px,1fr) "c" auto "hs" auto/minmax(0,1fr);row-gap:10px;max-width:560px;height:auto;min-height:100vh;max-height:none;padding:16px}
+ h2{font-size:23px}
+ h2 span{display:inline}
+ .browser{height:148px;display:grid;grid-template:28px 1fr/1fr 1fr}
+ .bar{grid-column:1/-1;height:28px;font-size:13px}
+ .sea{height:100%;min-height:0}
+ .jar{font-size:14px;gap:6px}
+ .jar .tag{--h:16px;--r:5px;--c:14px;width:142px;height:60px;padding-left:20px;font-size:34px}
+ .lanes{align-self:stretch;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:auto;padding:0;margin:0 0 6px}
+ .lanes li{display:flex;flex-direction:column;height:auto;padding:0}
+ .lanes p{align-items:flex-start;gap:6px;height:38px;padding:0;font-size:13px;line-height:18px;white-space:normal}
+ .lanes p::before,dt::before{width:20px;height:20px;line-height:20px;font-size:12px}
+ .track{flex:1;height:auto}
+ .track::before{inset:4px calc(50% - 2px)}
+ .track::after,li:first-child .track::after{left:calc(50% - 8px);right:auto;top:auto;bottom:0;transform:rotate(90deg)}
+ li:first-child .track::after{top:0;bottom:auto;transform:rotate(-90deg)}
+ .track .tag,li:first-child .track .tag{--h:10px;--r:3px;--c:8px;--ax:calc(50% - 40px);--bx:calc(50% - 40px);--ay:0px;--by:calc(100% - 34px);left:calc(50% - 40px);top:calc(50% - 17px);width:80px;height:34px;padding-left:11px;font-size:19px}
+ li:first-child .track .tag{--ay:calc(100% - 34px);--by:0px}
+ .cabinet{display:block;padding:10px}
+ .shut:first-child{display:none}
+ .shut{grid-auto-rows:36px;gap:7px;margin-top:16px}
+ .shut li{font-size:13px;background-size:60px 22px}
+ .open{margin:-20px 0 0;border-left-width:8px;box-shadow:0 8px 0 -2px #0c2c2e}
+ .open header{height:44px;padding:0 14px 0 8px;font-size:14px}
+ .open header b{font-size:27px}
+ dl div{grid-template-columns:112px 1fr;height:50px;padding:0 10px}
+ dt{font-size:14px;gap:6px}
+ dd{font-size:20px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .track .tag{animation:t1 14s ease-in-out infinite}
+ li:nth-child(2) .tag{animation-name:t2}
+ li:nth-child(3) .tag{animation-name:t3}
+ dl div{animation:r1 14s ease-in-out infinite}
+ dl div:nth-child(2){animation-name:r2}
+ dl div:nth-child(3){animation-name:r3}
+}
+@keyframes t1{0%,6%{left:var(--ax);top:var(--ay);opacity:1}28%,94%{left:var(--bx);top:var(--by);opacity:1}96%{left:var(--bx);top:var(--by);opacity:0}97%{left:var(--ax);top:var(--ay);opacity:0}100%{left:var(--ax);top:var(--ay);opacity:1}}
+@keyframes t2{0%,34%{left:var(--ax);top:var(--ay);opacity:1}55%,94%{left:var(--bx);top:var(--by);opacity:1}96%{left:var(--bx);top:var(--by);opacity:0}97%{left:var(--ax);top:var(--ay);opacity:0}100%{left:var(--ax);top:var(--ay);opacity:1}}
+@keyframes t3{0%,62%{left:var(--ax);top:var(--ay);opacity:1}83%,94%{left:var(--bx);top:var(--by);opacity:1}96%{left:var(--bx);top:var(--by);opacity:0}97%{left:var(--ax);top:var(--ay);opacity:0}100%{left:var(--ax);top:var(--ay);opacity:1}}
+@keyframes r1{0%,8%{background:#ffd9c9}16%,96%{background:#fbfdfa}100%{background:#ffd9c9}}
+@keyframes r2{0%,52%{background:#fbfdfa}56%,64%{background:#ffd9c9}72%,100%{background:#fbfdfa}}
+@keyframes r3{0%,80%{background:#fbfdfa}84%,91%{background:#ffd9c9}97%,100%{background:#fbfdfa}}
+</style>
+</head>
+<body>
+<main>
+<h2 class="hb">Browser <span>holds a number</span></h2>
+<h2 class="hs">Server <span>holds the booking</span></h2>
+
+<section class="browser" aria-label="Ines's browser, which stores only the number 7F3A">
+ <div class="bar"><i></i><i></i><i></i><b>halvik-line.example</b></div>
+ <svg class="sea" viewBox="0 0 290 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <pattern id="w" width="36" height="12" patternUnits="userSpaceOnUse"><path d="M0 8q9-8 18 0t18 0" fill="none" stroke="#6fa9a6" stroke-width="2"/></pattern>
+   <pattern id="p" width="12" height="16" patternUnits="userSpaceOnUse"><path d="M3 5h6v6H3z" fill="#17474a"/></pattern>
+  </defs>
+  <path fill="#17474a" d="M0 0h290v142H0z"/>
+  <circle cx="222" cy="30" r="13" fill="#e9f3ee"/>
+  <path fill="#8fc0bb" d="M122 26h20v24h-20z"/>
+  <path fill="#e9f3ee" d="M96 48h84v16H96zM84 64h112v16H84z"/>
+  <path fill="url(#p)" d="M96 48h84v16H96zM84 64h108v16H84z"/>
+  <path fill="#fbfdfa" d="M62 80h166l-20 30H78z"/>
+  <path fill="#8fc0bb" d="M69 91h152l-5 7H73z"/>
+  <path fill="#22595b" d="M0 108h290v34H0z"/>
+  <path fill="url(#w)" d="M0 108h290v34H0z"/>
+ </svg>
+ <div class="jar"><span>Cookie</span><div class="tag">7F3A</div></div>
+</section>
+
+<ol class="lanes" aria-label="Three requests carrying the same number">
+ <li><p>Sign in, get a number</p><div class="track"><div class="tag">7F3A</div></div></li>
+ <li><p>Pick a cabin</p><div class="track"><div class="tag">7F3A</div></div></li>
+ <li><p>Add breakfast</p><div class="track"><div class="tag">7F3A</div></div></li>
+</ol>
+
+<section class="cabinet" aria-label="The server's drawers, with drawer 7F3A open">
+ <ul class="shut"><li>9C01</li><li>41BE</li><li>D20A</li><li>5E77</li><li>B8F4</li><li>03AD</li></ul>
+ <div class="open">
+  <header><b>7F3A</b><span>Night ferry to Halvik</span></header>
+  <dl>
+   <div><dt>Passenger</dt><dd>Ines Varga</dd></div>
+   <div><dt>Cabin</dt><dd>214, sea view</dd></div>
+   <div><dt>Breakfast</dt><dd>for 2, at 7:30</dd></div>
+  </dl>
+ </div>
+ <ul class="shut"><li>E610</li><li>2A9D</li><li>C35B</li><li>78F0</li><li>16CE</li><li>F942</li></ul>
+</section>
+</main>
+</body>
+</html>

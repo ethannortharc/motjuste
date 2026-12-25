@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fennel Street staff keys</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{
+  --bg:#dce8d0;--ink:#1b2a23;--sun:#ffd43b;--red:#c23c1c;--green:#0f5f4a;--blue:#323878;
+  --r:clamp(198px,calc((100vh - 200px)/3),290px);
+  --c:82px;--d:72px;--g:38px;--p:290px;--b:150px;--s:40px;
+  --tl:108px;--tt:46px;--w:86px;--top:44px;--tip:9px
+}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Candara,"Noto Sans",sans-serif;font-weight:600;min-height:100vh}
+main{max-width:1400px;margin:auto;padding:0 48px 24px}
+header{height:122px;padding-top:28px}
+header p{font-size:17px;line-height:22px}
+h1{font-size:42px;line-height:52px;letter-spacing:-.02em;font-weight:700}
+.board{position:relative;padding-top:var(--top)}
+.head{position:absolute;top:8px;font-size:17px;line-height:24px}
+.head+.head{left:var(--p);width:var(--b);text-align:center}
+.bands{position:absolute;inset:0 0 0 calc(var(--p) + var(--b));display:grid;grid-template-columns:repeat(4,1fr)}
+.bands b{margin:0 5px;padding-top:7px;background:#f3f8ec;text-align:center;font-size:clamp(14px,1.7vw,22px);line-height:28px;font-weight:700}
+
+.row{position:relative;height:var(--r);--k:var(--red)}
+.nur{--k:var(--green)}
+.vet{--k:var(--blue)}
+/* cord from the team to the key */
+.row::before{content:"";position:absolute;z-index:1;left:calc(var(--tl) + 20px);top:calc(var(--c) - 2px);width:calc(var(--p) - var(--tl));height:0;border:solid var(--k);border-width:4px 0 0}
+.bow{position:absolute;left:var(--p);top:calc(var(--c) - var(--b)/2);width:var(--b);height:var(--b);border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;padding-left:20px;font-size:22px;font-weight:700}
+.bow::before{content:"";position:absolute;left:9px;top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:var(--bg)}
+
+.key{position:absolute;left:calc(var(--p) + var(--b));right:0;top:calc(var(--c) + var(--s)/2);display:grid;grid-template-columns:repeat(4,1fr);align-items:start;justify-items:center}
+.key::before{content:"";position:absolute;left:-12px;right:0;top:calc(var(--s)*-1);height:calc(var(--s) + 1px);background:var(--k);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+.key::after,.key i{content:"";position:absolute;left:0;right:26px;top:calc(var(--s)/-2 - 2px);height:5px;background:#ffffff4d}
+.key i{z-index:1;background:var(--sun);transform-origin:0 50%}
+.key b{position:relative;width:76%;height:var(--h);display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(var(--tip) + 3px);background:var(--k);color:#fff;font-size:20px;line-height:24px;font-weight:700;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px))}
+.key b::after{content:"";position:absolute;inset:auto 0 0;height:var(--tip);background:var(--sun);opacity:0}
+.v{--h:40px}.e{--h:64px}.o{--h:88px}
+.key span{padding-top:9px;font-size:16px;color:#4d5f53}
+
+figure{text-align:center;color:var(--k);--f:#fff;--skin:#e9b48f;--hair:#3a2620}
+figure svg{display:block;width:var(--d);height:var(--d);margin:auto}
+figcaption{display:inline-block;color:var(--ink);font-size:17px;line-height:22px;margin-top:3px;padding:0 3px}
+.team{position:absolute;z-index:2;left:var(--tl);top:var(--tt);display:flex}
+.team figure{width:var(--w)}
+.team figure:nth-child(2){--skin:#8d5a3c;--hair:#17120f}
+.nur .team figure{--hair:#a9542a}
+.nur .team figure:nth-child(2){--skin:#f0c9a4;--hair:#1d1b22}
+.vet .team figure:first-child{--skin:#f3d0b5;--hair:#d9a441}
+.lane{position:absolute;z-index:3;left:0;top:calc(var(--c) - var(--d)/2);width:var(--d)}
+.vet .lane{--skin:#a86f48;--hair:#e8e6e0}
+.ines{--f:var(--sun);--skin:#c98a5f;--hair:#241512;z-index:6;color:var(--green);transform:translateY(var(--r))}
+.ines figcaption{background:var(--bg);font-weight:700}
+
+/* the place Ines holds, or held */
+.slot{position:absolute;left:0;top:calc(var(--c) - var(--d)/2);width:var(--d);height:var(--d);border:2px dashed var(--k);border-radius:50%}
+.slot::before,.slot::after{content:"";position:absolute;left:100%;top:calc(50% - 2px);width:var(--g);border-top:3px dashed var(--k)}
+.slot::before{border-top:4px solid var(--k)}
+.vet .slot{border-color:transparent}
+.track{position:absolute;left:calc(var(--d)/2 - 1px);top:calc(var(--c) + var(--d)/2 + 32px);height:calc(var(--r) - var(--d) - 44px);border-left:2px dashed var(--ink)}
+.track::after{content:"";position:absolute;left:-7px;bottom:0;width:10px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* resting state: Ines already a nurse */
+.rec .slot::before,.rec .key i{opacity:0}
+.nur .key b::after{opacity:1}
+
+@media (prefers-reduced-motion:no-preference){
+  .ines{animation:go 14s ease-in-out -7s infinite}
+  .rec .slot::before,.rec .key i,.rec .key b::after{animation:was 14s linear -7s infinite}
+  .nur .slot::before,.nur .key b::after{animation:now 14s linear -7s infinite}
+  .nur .key b:nth-child(2)::after{animation-delay:-6.7s}
+  .nur .key b:nth-child(4)::after{animation-delay:-6.2s}
+  .nur .key i{animation:run 14s ease-out -7s infinite}
+}
+@keyframes go{
+  0%,28%{transform:none;color:var(--red);opacity:1}
+  39%,95%{transform:translateY(var(--r));color:var(--green);opacity:1}
+  97.4%{transform:translateY(var(--r));color:var(--green);opacity:0}
+  97.5%{transform:none;color:var(--red);opacity:0}
+  100%{transform:none;color:var(--red);opacity:1}
+}
+@keyframes was{0%,28%{opacity:1}31%,97.5%{opacity:0}100%{opacity:1}}
+@keyframes now{0%,39%{opacity:0}41%,95%{opacity:1}97.4%,100%{opacity:0}}
+@keyframes run{
+  0%,39%{transform:scaleX(0);opacity:1}
+  48%,95%{transform:none;opacity:1}
+  97.4%{transform:none;opacity:0}
+  100%{transform:scaleX(0);opacity:0}
+}
+
+@media (max-width:860px){
+  :root{
+    --r:clamp(200px,calc((100vh - 134px)/3),250px);
+    --c:108px;--d:46px;--g:16px;--p:60px;--b:78px;--s:26px;
+    --tl:116px;--tt:0px;--w:62px;--top:32px;--tip:6px
+  }
+  main{padding:0 12px 8px}
+  header{height:92px;padding-top:12px}
+  header p{font-size:13px;line-height:18px}
+  h1{font-size:23px;line-height:27px;max-width:300px}
+  .head{font-size:13px;top:3px;line-height:22px}
+  .bands b{margin:0 2px;padding-top:3px;font-size:12px;line-height:22px;font-weight:600}
+  .row::before{left:calc(var(--p) + var(--b)/2 - 2px);top:21px;width:40px;height:52px;border-width:4px 0 0 4px}
+  .bow{font-size:13px;padding:0}
+  .bow::before{display:none}
+  .key b{width:82%;font-size:13px;line-height:16px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+  .key span{font-size:12px;padding-top:6px}
+  .key::after,.key i{height:4px;right:18px}
+  .v{--h:30px}.e{--h:48px}.o{--h:66px}
+  figcaption{font-size:12.5px;line-height:16px;margin-top:1px}
+  .track{top:calc(var(--c) + var(--d)/2 + 22px);height:calc(var(--r) - var(--d) - 32px)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="c"><circle cx="36" cy="36" r="34"/></clipPath>
+  <symbol id="m" viewBox="0 0 72 72">
+    <circle cx="36" cy="36" r="34" style="fill:var(--f)"/>
+    <g clip-path="url(#c)">
+      <path d="M9 74c0-20 11-29 27-29s27 9 27 29z" fill="currentColor"/>
+      <path d="M31 38h10v8q-5 5-10 0z" style="fill:var(--skin)"/>
+      <circle cx="36" cy="29" r="12.5" style="fill:var(--skin)"/>
+      <path d="M22 31C19 8 53 8 50 31 47 22 40 23 35 20 32 24 25 23 22 31z" style="fill:var(--hair)"/>
+    </g>
+    <circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="4"/>
+  </symbol>
+</svg>
+<main>
+  <header>
+    <p>Fennel Street Animal Clinic</p>
+    <h1>New role, new key: Ines becomes a nurse</h1>
+  </header>
+  <div class="board">
+    <div class="head">Staff</div><div class="head">Role</div>
+    <div class="bands"><b>Diary</b><b>Records</b><b>Invoices</b><b>Medicine</b></div>
+
+    <section class="row rec">
+      <div class="slot"></div><div class="track"></div>
+      <figure class="lane ines"><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Ines</figcaption></figure>
+      <div class="team">
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Odile</figcaption></figure>
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Tomasz</figcaption></figure>
+      </div>
+      <div class="bow">Reception</div>
+      <div class="key"><b class="e">edit</b><b class="v">view</b><b class="e">edit</b><span>none</span><i></i></div>
+    </section>
+
+    <section class="row nur">
+      <div class="slot"></div>
+      <div class="team">
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Bram</figcaption></figure>
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Wen</figcaption></figure>
+      </div>
+      <div class="bow">Nurse</div>
+      <div class="key"><b class="v">view</b><b class="e">edit</b><span>none</span><b class="e">give</b><i></i></div>
+    </section>
+
+    <section class="row vet">
+      <div class="slot"></div>
+      <figure class="lane"><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Idris</figcaption></figure>
+      <div class="team">
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Maren</figcaption></figure>
+        <figure><svg aria-hidden="true"><use href="#m"/></svg><figcaption>Joss</figcaption></figure>
+      </div>
+      <div class="bow">Vet</div>
+      <div class="key"><b class="v">view</b><b class="e">edit</b><b class="v">view</b><b class="o">order</b></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

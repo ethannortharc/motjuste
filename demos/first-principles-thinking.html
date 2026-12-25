@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fish stall at Pellow Quay</title>
+<style id="scene">
+:root{--ink:#10303d;--air:#cde1e6;--red:#dc3a22;--x:64px;--v:linear-gradient(var(--red) 62%,transparent 0) 0 0/4px 16px repeat-y}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--air);color:var(--ink);font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT","Trebuchet MS","Segoe UI",sans-serif;line-height:1.25}
+main{min-height:100vh;display:grid;grid-template-columns:46fr 54fr;grid-template-rows:auto 1fr auto}
+h1{grid-column:1/-1;font-size:40px;font-weight:600;line-height:1.1;padding:30px 40px 18px 48px;letter-spacing:-.01em}
+section{min-width:0;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.old{z-index:1}
+.top{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-left:48px}
+.cap b{display:block;font-size:42px;line-height:1.05;font-weight:700}
+.cap span{font-size:20px}
+.old .cap b{color:#5d7780}
+.new .cap{padding-left:92px}
+svg{display:block}
+.van{width:340px;max-width:80%;height:auto;margin-left:50px}
+.chest{width:100%;height:auto}
+
+/* habits: soft ground */
+ul{list-style:none;position:relative}
+li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;padding:17px 44px 17px calc(var(--x) + 38px);background:#e6d3b9;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+li:nth-child(2){background:#d8bf9e;margin-right:20px;padding-right:24px}
+li:nth-child(3){background:#cbab84;margin-right:6px;padding-right:38px}
+li:nth-child(4){background:#bd9870;margin-right:26px;padding-right:18px}
+s{font-size:22px;font-weight:600;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+li span{font-size:18px;font-style:italic}
+ul::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:calc(var(--x) - 17px);width:34px;background:var(--air)}
+ul::after{content:"";position:absolute;z-index:2;top:0;bottom:-38px;left:calc(var(--x) - 2px);width:4px;background:var(--v);animation:down 1.4s linear infinite}
+
+/* bedrock */
+.rock{grid-column:1/-1;display:grid;grid-template-columns:46fr 54fr;background:var(--ink);color:#fff;position:relative;padding:58px 0 28px;--red:#ff6044}
+.rock::before{content:"";position:absolute;top:34px;left:var(--x);right:9%;height:4px;background:linear-gradient(90deg,var(--red) 62%,transparent 0) 0 0/16px 4px repeat-x;animation:along 1.4s linear infinite}
+.rock h2{font-size:32px;font-weight:600;line-height:1.12;padding:2px 30px 0 48px}
+.truths{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.truths div{position:relative;padding:0 14px}
+.truths div::before{content:"";position:absolute;top:-58px;height:38px;left:calc(50% - 2px);width:4px;background:var(--v);animation:up 1.4s linear infinite}
+.truths b{display:block;font-size:34px;line-height:1.15;white-space:nowrap}
+.truths span{font-size:18px;color:#cfe6ec;display:block}
+
+.rise{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:10 6;animation:rise 1.4s linear infinite}
+.dot{fill:var(--red);stroke:#fff;stroke-width:3;animation:dot 4.5s ease-in-out infinite}
+.dot:nth-of-type(2){animation-delay:.6s}
+.dot:nth-of-type(3){animation-delay:1.2s}
+.chest text{font-size:22px;font-weight:600;fill:var(--ink);text-anchor:middle}
+@keyframes down{to{background-position:0 16px}}
+@keyframes up{to{background-position:0 -16px}}
+@keyframes along{to{background-position:16px 0}}
+@keyframes rise{to{stroke-dashoffset:-16}}
+@keyframes dot{0%,60%,100%{r:8px}25%{r:12px}}
+
+@media (max-width:900px){
+:root{--x:26px}
+main{display:block}
+h1{font-size:25px;padding:16px 16px 10px}
+.top{flex-direction:row;align-items:flex-end;padding:0 14px 0 16px;gap:10px}
+.cap b{font-size:29px}
+.cap span{font-size:15px;display:block}
+.old .cap{padding-bottom:10px}
+.van{width:172px;max-width:50%;margin:0;flex:none}
+li,li:nth-child(n){margin-right:0;padding:9px 14px 9px 54px;clip-path:none}
+s{font-size:16px;text-decoration-thickness:2px}
+li span{font-size:14px}
+ul::before{width:28px;left:12px}
+ul::after{bottom:0}
+.new .cap{padding:12px 14px 0 54px}
+.new::before{content:"";position:absolute;z-index:1;top:0;bottom:-38px;left:24px;width:4px;background:var(--v);animation:down 1.4s linear infinite}
+.chest{max-width:none}
+.rock{display:flex;flex-direction:column-reverse;padding-bottom:16px}
+.rock::before{right:16.667%}
+.rock h2{font-size:19px;text-align:center;padding:12px 16px 0}
+.truths div{padding:0 7px}
+.truths b{font-size:21px}
+.truths span{font-size:14px;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>How do we keep the fish cold until the market closes?</h1>
+
+<section class="old">
+<div class="top">
+<p class="cap"><b>900 a week</b><span>Chiller van, like every other stall</span></p>
+<svg class="van" viewBox="0 0 320 168" role="img" aria-label="A large rented chiller van">
+<defs>
+<symbol id="fish" viewBox="0 0 190 64" overflow="visible">
+<path d="M0 30C40-6 110-4 150 26L186 4C178 24 178 38 186 58L150 36C110 66 40 64 0 30Z" fill="currentColor" stroke="#10303d" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 11q13 19 0 38M72 30h56" fill="none" stroke="#cde1e6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="28" cy="25" r="4.500" fill="#fff"/>
+</symbol>
+</defs>
+<g stroke="#10303d" stroke-width="3.500" stroke-linejoin="round">
+<path d="M222 24h40v32h-40z" fill="#7d959d"/>
+<path d="M230 34h24M230 45h24" fill="none"/>
+<path d="M220 60h54l36 42v42h-90z" fill="#9db1b7"/>
+<path d="M236 73h32l24 29h-56z" fill="#e8f3f5"/>
+<path d="M8 10h212v134H8z" fill="#b4c5ca"/>
+<circle cx="64" cy="144" r="22" fill="#10303d"/>
+<circle cx="264" cy="144" r="22" fill="#10303d"/>
+</g>
+<g fill="#b4c5ca"><circle cx="64" cy="144" r="8"/><circle cx="264" cy="144" r="8"/></g>
+<use href="#fish" x="82" y="58" width="64" height="22" color="#2f7488"/>
+</svg>
+</div>
+<ul>
+<li><s>It has to be a van</s><span>just habit</span></li>
+<li><s>Cold needs a motor</s><span>just hearsay</span></li>
+<li><s>Chill the whole hold</s><span>just the van’s size</span></li>
+<li><s>Pay for all seven days</s><span>just the contract</span></li>
+</ul>
+</section>
+
+<section class="new">
+<p class="cap"><b>40 a week</b><span>Foam box and ice, built up from the rock</span></p>
+<svg class="chest" viewBox="0 0 640 360" role="img" aria-label="A foam box standing on the bedrock, cut open to show ice and fish">
+<defs>
+<pattern id="bead" width="16" height="16" patternUnits="userSpaceOnUse"><g fill="#c3d6db"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="11" r="2"/></g></pattern>
+<path id="cube" d="M0 6L22 0L30 20L8 28Z" fill="#e9fbff" stroke="#5fb4c8" stroke-width="2.500" stroke-linejoin="round"/>
+</defs>
+<path d="M129 122h431v194H129z" fill="#a9c8d1"/>
+<use href="#fish" x="236" y="142" width="190" height="64" color="#1f5669"/>
+<g>
+<use href="#cube" x="132" y="240"/><use href="#cube" x="168" y="236"/><use href="#cube" x="205" y="241"/><use href="#cube" x="242" y="235"/><use href="#cube" x="279" y="240"/><use href="#cube" x="316" y="236"/><use href="#cube" x="353" y="241"/><use href="#cube" x="390" y="236"/><use href="#cube" x="427" y="240"/><use href="#cube" x="464" y="235"/><use href="#cube" x="498" y="241"/><use href="#cube" x="528" y="237"/>
+</g>
+<path d="M129 260h431v56H129z" fill="#8ed6e6"/>
+<use href="#fish" x="138" y="188" width="190" height="64" color="#2f7488"/>
+<use href="#fish" x="363" y="186" width="190" height="64" color="#2f7488"/>
+<path id="foam" d="M85 120H129V316H560V120H604V358H85Z" fill="#fff"/>
+<path d="M87 122h40v190H87zM562 122h40v190h-40z" fill="url(#bead)"/>
+<path d="M85 120H129V316H560V120H604V358H85Z" fill="none" stroke="#10303d" stroke-width="4" stroke-linejoin="round"/>
+<g transform="rotate(-7 80 112)">
+<path d="M75 78H614V112H75Z" fill="#fff" stroke="#10303d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M78 81H611V109H78Z" fill="url(#bead)"/>
+</g>
+<text x="213" y="345">5 cm of foam</text>
+<text x="427" y="296">3 kg of ice</text>
+<path class="rise" d="M106.700 360V205M320 360V285M533.300 360V217"/>
+<g>
+<circle class="dot" cx="106.700" cy="205" r="8"/>
+<circle class="dot" cx="320" cy="285" r="8"/>
+<circle class="dot" cx="533.300" cy="217" r="8"/>
+</g>
+</svg>
+</section>
+
+<div class="rock">
+<h2>True whatever we build</h2>
+<div class="truths">
+<div><b>Hot → cold</b><span>Heat creeps in through the walls</span></div>
+<div><b>334 kJ</b><span>soaked up by each kilo of melting ice</span></div>
+<div><b>4 °C</b><span>Any warmer and fish spoils fast</span></div>
+</div>
+</div>
+</main>
+</body>
+</html>

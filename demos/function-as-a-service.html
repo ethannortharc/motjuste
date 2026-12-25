@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One forest camera, four seconds of the night</title>
+<style id="scene">
+@property --p{syntax:"<number>";inherits:true;initial-value:66}
+*{box-sizing:border-box;margin:0}
+:root{--ink:#16302a;--bg:#d3ded1;--paper:#f2f6ec;--quiet:#55705f;--hot:#ff961a;--warm:#ffcd86}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{min-height:100vh;min-height:100svh;padding:34px 44px 26px;display:grid;grid-template-columns:226px minmax(0,1fr);grid-template-rows:auto 104px minmax(300px,1fr) 142px auto;column-gap:26px;animation:time 15s linear infinite}
+@keyframes time{0%{--p:0}90%,100%{--p:100}}
+h1{grid-column:1/-1;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.lab{font-size:21px;font-weight:700;line-height:1.2}
+.lab small{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:3px;color:#33503f}
+.l1{align-self:end;padding-bottom:12px}
+.l2{align-self:center}
+.l3{padding-top:22px}
+pre{font:500 14px/1.65 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--paper);padding:14px 16px;margin-bottom:12px;border-left:6px solid var(--ink)}
+pre b{background:var(--warm);font-weight:700;padding:1px 2px;margin:0 -2px}
+.counts,.lanes,.bill{position:relative}
+.counts span,.bill span{position:absolute;left:calc(var(--x)*1%);transform:translateX(-50%);white-space:nowrap;line-height:1}
+.counts span{bottom:8px;font-size:78px;font-weight:300;color:var(--quiet)}
+.counts .on{font-weight:800;color:var(--ink)}
+.lanes::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--ink)}
+.dot{position:absolute;z-index:3;left:calc(var(--p)*1%);bottom:-10px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--paper);border:5px solid var(--ink)}
+.run{position:absolute;left:calc(var(--s)*1%);width:calc(var(--d)*1%);bottom:calc(var(--l)*20% + 6px);height:calc(20% - 8px);background:var(--warm);display:flex;align-items:center}
+.run::before{content:"";position:absolute;inset:0;background:var(--hot);transform-origin:0 0;transform:scaleX(clamp(0,(var(--p) - var(--s))/var(--d),1))}
+.run svg{position:relative;flex:none;width:58px;height:100%;background:var(--ink);transform:translateX(calc((clamp(0,(var(--p) - var(--s) + 6)/6,1) - 1)*var(--gap,24px)))}
+.run code{position:relative;margin-left:9px;font:600 13px/1 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.run em{position:absolute;left:100%;padding-left:10px;font-style:normal;font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap;opacity:clamp(0,(var(--p) - var(--s) - var(--d))/2,1)}
+.run em small{display:block;font-size:14px;font-weight:500;color:#33503f}
+.bill svg{position:absolute;left:0;top:2px;width:100%;height:130px;display:block}
+.bill svg+svg{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.bill span{top:42px;font-size:32px;font-weight:300;color:var(--quiet)}
+.bill .on{font-weight:800;color:var(--ink)}
+.axis{grid-column:2;display:flex;justify-content:space-between;font-size:14px;color:#33503f;padding-top:6px}
+@media (max-width:1199px){.run code{display:none}}
+@media (max-width:760px){
+main{padding:16px 18px 14px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 46px minmax(230px,1fr) 100px auto auto;--gap:9px}
+h1{font-size:17px;margin-bottom:10px}
+.l2{order:1;align-self:start}
+.l1{order:2;padding:14px 0 0}
+.counts{order:3}.lanes{order:4}.bill{order:5}.axis{order:6;grid-column:1;font-size:12px;padding-top:2px}.l3{order:7;padding-top:8px}
+.lab{font-size:16px}
+.lab small{font-size:13px;margin-top:1px}
+pre{font-size:13px;line-height:1.5;padding:8px 12px;margin-bottom:6px}
+.counts span{font-size:42px;bottom:2px}
+.run svg{width:36px}
+.run em{font-size:14px;padding-left:5px;line-height:1.1}
+.run em small{font-size:12px}
+.bill svg{height:95px}
+.bill span{font-size:20px;top:32px}
+}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="fox" viewBox="0 0 40 40"><path fill="#7fa392" d="M7 6l8 8h10l8-8 1 17-14 13L6 23z"/><path fill="#d9e8d8" d="M6 23l9 3 5 10zM34 23l-9 3-5 10z"/><circle cx="14.500" cy="20.500" r="2.300" fill="#fff"/><circle cx="25.500" cy="20.500" r="2.300" fill="#fff"/><circle cx="20" cy="34" r="2.200" fill="#16302a"/></symbol>
+<symbol id="deer" viewBox="0 0 40 40"><path fill="none" stroke="#d9e8d8" stroke-width="2" stroke-linecap="round" d="M16 17C12 14 11 10 11 4M12 11L6 7M24 17c4-3 5-7 5-13M28 11l6-4"/><path fill="#7fa392" d="M20 37c-3 0-5-2-5-6l-2-8-8-4c2-3 6-3 9-2h12c3-1 7-1 9 2l-8 4-2 8c0 4-2 6-5 6z"/><circle cx="16" cy="23" r="2.200" fill="#fff"/><circle cx="24" cy="23" r="2.200" fill="#fff"/><ellipse cx="20" cy="34" rx="2.600" ry="1.800" fill="#16302a"/></symbol>
+<symbol id="owl" viewBox="0 0 40 40"><path fill="#7fa392" d="M7 5l8 4h10l8-4v19c0 8-5 12-13 12S7 32 7 24z"/><circle cx="14" cy="17" r="5.500" fill="#fff"/><circle cx="26" cy="17" r="5.500" fill="#fff"/><circle cx="14" cy="17" r="2.400" fill="#16302a"/><circle cx="26" cy="17" r="2.400" fill="#16302a"/><path fill="#d9e8d8" d="M17.500 21h5L20 27z"/></symbol>
+<symbol id="boar" viewBox="0 0 40 40"><path fill="#7fa392" d="M5 7l9 5h12l9-5-4 13c0 10-5 16-11 16S9 30 9 20z"/><circle cx="14.500" cy="19" r="2.200" fill="#fff"/><circle cx="25.500" cy="19" r="2.200" fill="#fff"/><ellipse cx="20" cy="29" rx="6" ry="4.200" fill="#d9e8d8"/><circle cx="18" cy="29" r="1.200" fill="#16302a"/><circle cx="22" cy="29" r="1.200" fill="#16302a"/><path fill="#fff" d="M11 31l1-6 3 5zM29 31l-1-6-3 5z"/></symbol>
+<path id="cost" d="M14 0H34V1H14zM50 0H80V1H78V2H77V3H76V4H75V5H55V4H53V3H52V2H51V1H50z"/>
+</defs>
+</svg>
+<main>
+<h1>One forest camera, four seconds of the night</h1>
+
+<div class="lab l1">Copies running</div>
+<div class="counts">
+<span style="--x:7">0</span><span class="on" style="--x:24">1</span><span style="--x:42">0</span><span class="on" style="--x:65">5</span><span style="--x:91">0</span>
+</div>
+
+<div class="lab l2">
+<pre>when a photo arrives
+  <b>nameAnimal</b>(photo)
+  answer, then exit</pre>
+Stored once, asleep
+<small>Each photo wakes a fresh copy</small>
+</div>
+<div class="lanes">
+<div class="run" style="--s:14;--d:20;--l:0"><svg aria-hidden="true"><use href="#fox"/></svg><code>nameAnimal()</code><em>fox<small>copy gone</small></em></div>
+<div class="run" style="--s:50;--d:26;--l:0"><svg aria-hidden="true"><use href="#deer"/></svg><code>nameAnimal()</code><em>deer</em></div>
+<div class="run" style="--s:51;--d:24;--l:1"><svg aria-hidden="true"><use href="#owl"/></svg><code>nameAnimal()</code><em>owl</em></div>
+<div class="run" style="--s:53;--d:27;--l:2"><svg aria-hidden="true"><use href="#deer"/></svg><code>nameAnimal()</code><em>deer</em></div>
+<div class="run" style="--s:52;--d:25;--l:3"><svg aria-hidden="true"><use href="#boar"/></svg><code>nameAnimal()</code><em>boar</em></div>
+<div class="run" style="--s:55;--d:23;--l:4"><svg aria-hidden="true"><use href="#fox"/></svg><code>nameAnimal()</code><em>fox</em></div>
+<i class="dot"></i>
+</div>
+
+<div class="lab l3">You pay<small>only while a copy runs</small></div>
+<div class="bill">
+<svg viewBox="0 0 100 5" preserveAspectRatio="none" aria-hidden="true"><use href="#cost" fill="#ffcd86"/></svg>
+<svg viewBox="0 0 100 5" preserveAspectRatio="none" aria-hidden="true"><use href="#cost" fill="#ff961a"/></svg>
+<span style="--x:7">$0</span><span class="on" style="--x:24">0.8 s</span><span style="--x:42">$0</span><span class="on" style="--x:65">5.0 s</span><span style="--x:91">$0</span>
+</div>
+
+<div class="axis"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>
+</main>
+</body>
+</html>

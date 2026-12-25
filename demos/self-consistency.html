@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many cars on the ferry?</title>
+<style id="scene">
+:root{--deck:#123f43;--hold:#0b2d31;--paint:#ffc83a;--chalk:#eef4ee;--worn:#93b5b6;--wornline:#4f7c80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--deck)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+svg{display:block;width:100%;height:100vh}
+.wide{min-height:600px}
+.tall{display:none;min-height:700px}
+text{fill:var(--chalk);font-weight:500}
+.sheet{fill:var(--hold)}
+.rule{stroke:var(--wornline);stroke-width:1.5}
+.ex text,.asked{fill:var(--worn)}
+.q text{font-weight:600}
+.lane{fill:none;stroke:var(--paint)}
+.lane.off{stroke:var(--wornline)}
+.pulse{fill:none;stroke:#fff;stroke-dasharray:4 200;stroke-dashoffset:4;animation:run 8s linear infinite}
+.pulse:nth-child(2){animation-delay:.5s}
+.pulse:nth-child(3){animation-delay:1s}
+.pulse:nth-child(4){animation-delay:1.5s}
+.pulse:nth-child(5){animation-delay:2s}
+@keyframes run{0%{stroke-dashoffset:4}75%,100%{stroke-dashoffset:-100}}
+.stop circle{fill:var(--deck);stroke:var(--paint)}
+.stop text{fill:var(--paint);font-weight:700;text-anchor:middle}
+.off circle{stroke:var(--wornline)}
+.off text{fill:var(--worn)}
+.big{fill:var(--paint);font-weight:800;letter-spacing:-.03em}
+.agree{font-weight:700}
+.pips circle{fill:var(--paint);stroke:var(--paint);stroke-width:2}
+.pips circle:nth-child(3n+2){fill:none;stroke:var(--worn)}
+.wide .lane,.wide .pulse{stroke-width:10}
+.wide .steps{font-size:22px}
+.wide .ex{font-size:16px}
+.wide .q{font-size:25px}
+.wide .asked{font-size:20px}
+.wide .stop{font-size:32px}
+.wide .stop circle{stroke-width:6}
+.wide .big{font-size:180px}
+.wide .agree{font-size:30px}
+.tall .lane,.tall .pulse{stroke-width:5}
+.tall .steps{font-size:16px}
+.tall .ex,.tall .asked{font-size:14px}
+.tall .q{font-size:17px}
+.tall .stop{font-size:20px}
+.tall .stop circle{stroke-width:4}
+.tall .big{font-size:150px}
+.tall .agree{font-size:20px}
+@media (max-width:999px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;display:none}}
+</style>
+</head>
+<body>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="One question about a ferry is asked five times. Five different lines of reasoning give 54, 60, 54, 54 and 30. The three that reach 54 join into one thick line, and 54 becomes the answer.">
+<defs>
+<path id="a1" pathLength="100" d="M338 380C410 380 375 130 450 130H880C970 130 900 390 990 390H1016"/>
+<path id="a2" pathLength="100" d="M338 390C400 390 385 265 450 265H824"/>
+<path id="a3" pathLength="100" d="M338 400H1016"/>
+<path id="a4" pathLength="100" d="M338 410C400 410 385 535 450 535H880C960 535 910 410 990 410H1016"/>
+<path id="a5" pathLength="100" d="M338 420C410 420 375 670 450 670H824"/>
+</defs>
+<g><use href="#a2" class="lane off"/><use href="#a5" class="lane off"/><use href="#a1" class="lane"/><use href="#a3" class="lane"/><use href="#a4" class="lane"/></g>
+<g><use href="#a1" class="pulse"/><use href="#a2" class="pulse"/><use href="#a3" class="pulse"/><use href="#a4" class="pulse"/><use href="#a5" class="pulse"/></g>
+
+<rect class="sheet" x="48" y="226" width="290" height="348"/>
+<g class="ex"><text x="72" y="264">Example, worked in steps</text><text x="72" y="292">3 boxes of 8 eggs, 2 break.</text><text x="72" y="316">3 × 8 = 24, 24 − 2 = 22</text></g>
+<path class="rule" d="M72 342H314"/>
+<g class="q"><text x="72" y="388">A ferry takes</text><text x="72" y="424">12 cars a trip.</text><text x="72" y="460">It makes 5 trips,</text><text x="72" y="496">the last half full.</text><text x="72" y="532">How many cars?</text></g>
+<text class="asked" x="48" y="612">Asked 5 times,</text><text class="asked" x="48" y="641">temperature 0.7</text>
+
+<g class="steps">
+<g transform="translate(458 130)"><text y="-49">4 full trips: 4 × 12 = 48</text><text y="-17">Last trip 6: 48 + 6</text></g>
+<g class="off" transform="translate(458 265)"><text y="-49">Each trip takes 12 cars</text><text y="-17">5 trips: 5 × 12</text></g>
+<g transform="translate(458 400)"><text y="-49">All full: 5 × 12 = 60</text><text y="-17">6 spaces empty: 60 − 6</text></g>
+<g transform="translate(458 535)"><text y="-49">That is 4½ full trips</text><text y="-17">4½ × 12</text></g>
+<g class="off" transform="translate(458 670)"><text y="-49">Half full is 6 cars</text><text y="-17">5 trips: 5 × 6</text></g>
+</g>
+
+<g class="stop" transform="translate(824 130)"><circle r="34"/><text y="11">54</text></g>
+<g class="stop off" transform="translate(824 265)"><circle r="34"/><text y="11">60</text></g>
+<g class="stop" transform="translate(824 400)"><circle r="34"/><text y="11">54</text></g>
+<g class="stop" transform="translate(824 535)"><circle r="34"/><text y="11">54</text></g>
+<g class="stop off" transform="translate(824 670)"><circle r="34"/><text y="11">30</text></g>
+
+<text class="big" x="1136" y="465" text-anchor="middle">54</text>
+<text class="agree" x="1136" y="578" text-anchor="middle">3 of 5 agree</text>
+<g class="pips"><circle cx="1072" cy="616" r="10"/><circle cx="1104" cy="616" r="10"/><circle cx="1136" cy="616" r="10"/><circle cx="1168" cy="616" r="10"/><circle cx="1200" cy="616" r="10"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="One question about a ferry is asked five times. The tries give 54, 60, 54, 54 and 30. The three that reach 54 join, and 54 becomes the answer.">
+<defs>
+<path id="b1" pathLength="100" d="M40 174V242Q40 258 56 258H356Q372 258 372 274V706Q372 722 356 722H298"/>
+<path id="b2" pathLength="100" d="M35 174V320Q35 336 51 336H318"/>
+<path id="b3" pathLength="100" d="M30 174V398Q30 414 46 414H351Q367 414 367 430V701Q367 717 351 717H298"/>
+<path id="b4" pathLength="100" d="M25 174V476Q25 492 41 492H346Q362 492 362 508V696Q362 712 346 712H298"/>
+<path id="b5" pathLength="100" d="M20 174V554Q20 570 36 570H318"/>
+</defs>
+<g><use href="#b2" class="lane off"/><use href="#b5" class="lane off"/><use href="#b1" class="lane"/><use href="#b3" class="lane"/><use href="#b4" class="lane"/></g>
+<g><use href="#b1" class="pulse"/><use href="#b2" class="pulse"/><use href="#b3" class="pulse"/><use href="#b4" class="pulse"/><use href="#b5" class="pulse"/></g>
+
+<rect class="sheet" x="16" y="12" width="358" height="162"/>
+<g class="ex"><text x="32" y="36">Example, worked in steps</text><text x="32" y="56">3 boxes of 8 eggs, 2 break.</text><text x="32" y="75">3 × 8 = 24, 24 − 2 = 22</text></g>
+<path class="rule" d="M32 88H358"/>
+<g class="q"><text x="32" y="112">A ferry takes 12 cars a trip.</text><text x="32" y="134">It makes 5 trips, the last half full.</text><text x="32" y="156">How many cars?</text></g>
+<text class="asked" x="62" y="197">Asked 5 times, temperature 0.7</text>
+
+<g class="steps">
+<g transform="translate(62 258)"><text y="-30">4 full trips: 4 × 12 = 48</text><text y="-10">Last trip 6: 48 + 6</text></g>
+<g class="off" transform="translate(62 336)"><text y="-30">Each trip takes 12 cars</text><text y="-10">5 trips: 5 × 12</text></g>
+<g transform="translate(62 414)"><text y="-30">All full: 5 × 12 = 60</text><text y="-10">6 spaces empty: 60 − 6</text></g>
+<g transform="translate(62 492)"><text y="-30">That is 4½ full trips</text><text y="-10">4½ × 12</text></g>
+<g class="off" transform="translate(62 570)"><text y="-30">Half full is 6 cars</text><text y="-10">5 trips: 5 × 6</text></g>
+</g>
+
+<g class="stop" transform="translate(318 258)"><circle r="21"/><text y="7">54</text></g>
+<g class="stop off" transform="translate(318 336)"><circle r="21"/><text y="7">60</text></g>
+<g class="stop" transform="translate(318 414)"><circle r="21"/><text y="7">54</text></g>
+<g class="stop" transform="translate(318 492)"><circle r="21"/><text y="7">54</text></g>
+<g class="stop off" transform="translate(318 570)"><circle r="21"/><text y="7">30</text></g>
+
+<text class="big" x="286" y="771" text-anchor="end">54</text>
+<text class="agree" x="20" y="700">3 of 5</text><text class="agree" x="20" y="728">agree</text>
+<g class="pips"><circle cx="26" cy="750" r="5"/><circle cx="42" cy="750" r="5"/><circle cx="58" cy="750" r="5"/><circle cx="74" cy="750" r="5"/><circle cx="90" cy="750" r="5"/></g>
+</svg>
+</body>
+</html>

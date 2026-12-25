@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phlox, label trial 7</title>
+<style id="core">
+.x-height {
+  --x: 1ex;                      /* band height: 1ex reads it from live text, a drawn word sets its own */
+  --ascender: .76em;             /* top of h and l, above the baseline */
+  --descender: .26em;            /* foot of p, below the baseline */
+  --size: min(10rem, 26vw);      /* font size of the word */
+  --gutter: 5.5rem;              /* room for the labels, left of the word */
+  --label-inset: .5rem;          /* where the labels start */
+  --ink: #26123d;                /* letters, lines, labels */
+  --band: rgb(255 118 16 / .82); /* baseline to top of the x */
+  position: relative;
+  isolation: isolate;
+  padding: 1.5rem 0 var(--descender) var(--gutter);
+  font-size: var(--size);
+  line-height: 0;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.x-height::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 var(--descender);
+  height: var(--x);
+  background: var(--band);
+}
+/* a drawn word: the negative margin rests its baseline on the line */
+.x-height__word {
+  height: calc(var(--ascender) + var(--descender));
+  margin-bottom: calc(var(--descender) * -1);
+  vertical-align: baseline;
+  overflow: visible;
+}
+/* a live word in a span: a strut gives the line its ascender height */
+.x-height__word::before {
+  content: "";
+  display: inline-block;
+  height: var(--ascender);
+}
+.x-height__lines { margin: 0; padding: 0; list-style: none; }
+.x-height__lines li {
+  position: absolute;
+  inset: auto 0 var(--descender);
+  border-bottom: 1px solid;
+}
+.x-height__lines li:nth-child(1) { bottom: calc(var(--descender) + var(--ascender)); border-bottom-style: dashed; }
+.x-height__lines li:nth-child(2) { bottom: calc(var(--descender) + var(--x)); }
+.x-height__lines li:nth-child(4) { bottom: 0; border-bottom-style: dashed; }
+.x-height__lines span {
+  position: absolute;
+  left: var(--label-inset);
+  bottom: 3px;
+  font: 500 12px/1.1 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.x-height--tall { --x: .54em; }
+.x-height--small { --x: .32em; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  background: #d9d3ef;
+  color: #26123d;
+  font: 500 15px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 40px 0;
+}
+header p { margin: 0; }
+header b { font-weight: 700; }
+main {
+  --em: min(calc((100vw - 280px) / 4.24), 42vh);
+  display: grid;
+  grid-template-columns: calc(120px + var(--em) * 2.69) 1fr;
+  align-content: center;
+  row-gap: 52px;
+  padding: 24px 0 32px;
+}
+main .x-height { --size: var(--em); --gutter: 100px; --label-inset: 20px; padding-top: 0; }
+main .x-height--tall { --gutter: 120px; --label-inset: 40px; }
+main .x-height__lines span { font-size: 13px; }
+
+.face { padding: 0 20px 0 100px; }
+.face--tall { padding-left: 120px; }
+.face h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+.face dl { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 6px 0 0; }
+.face dl div { display: flex; gap: 6px; }
+.face dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sizes {
+  margin: 28px 0 0;
+  padding-bottom: calc(var(--em) * .08);
+  font-size: var(--em);
+  line-height: 0;
+  white-space: nowrap;
+}
+.sizes svg { height: 1.02em; margin: 0 .3em -.26em 0; font-size: .3em; }
+.sizes svg:nth-child(2) { font-size: .18em; }
+.sizes svg:nth-child(3) { font-size: .11em; }
+
+@media (max-width: 759px) {
+  header { padding: 22px 20px 0; font-size: 14px; }
+  main {
+    --em: calc((100vw - 108px) / 2.57);
+    grid-template-columns: 100%;
+    row-gap: 20px;
+    padding: 32px 0 24px;
+  }
+  main .x-height { --gutter: 92px; --label-inset: 20px; }
+  main .x-height__lines span { font-size: 12px; }
+  .x-height--small { order: 3; margin-top: 28px; }
+  .face { order: 2; padding: 0 20px; }
+  .face--small { order: 4; }
+  .face h2 { font-size: 21px; }
+  .face dl { margin-top: 2px; }
+  .sizes { margin-top: 16px; }
+  .sizes svg { font-size: .42em; }
+  .sizes svg:nth-child(2) { font-size: .26em; }
+  .sizes svg:nth-child(3) { font-size: .16em; }
+}
+</style>
+</head>
+<body>
+<header>
+  <p><b>Orrin Vale Nursery</b></p>
+  <p>Label trial 7</p>
+</header>
+<main>
+<!-- use:start -->
+<div class="x-height x-height--tall">
+  <svg class="x-height__word" viewBox="0 -760 2568 1020" role="img" aria-label="phlox">
+    <g id="word-tall" fill="none" stroke="currentColor" stroke-width="120">
+      <path d="M60-540V260M705 0V-760M705-302a190 190 0 0 1 380 0V0M1320 0V-760"/>
+      <circle cx="302" cy="-270" r="222"/><circle cx="1722" cy="-270" r="222"/>
+      <path fill="currentColor" stroke="none" d="M2028 0l390-540h150L2178 0zM2028-540h150L2568 0h-150z"/>
+    </g>
+  </svg>
+  <ol class="x-height__lines">
+    <li><span>ascender</span></li><li><span>mean line</span></li><li><span>baseline</span></li><li><span>descender</span></li>
+  </ol>
+</div>
+<div class="x-height x-height--small">
+  <svg class="x-height__word" viewBox="0 -760 1550 1020" role="img" aria-label="phlox">
+    <g id="word-small" fill="none" stroke="currentColor" stroke-width="36">
+      <path d="M18-320V260M426 0V-760M426-192a118 118 0 0 1 236 0V0M795 0V-760"/>
+      <circle cx="172" cy="-160" r="150"/><circle cx="1046" cy="-160" r="150"/>
+      <path fill="currentColor" stroke="none" d="M1250 0l254-320h46L1296 0zM1250-320h46L1550 0h-46z"/>
+    </g>
+  </svg>
+  <ol class="x-height__lines">
+    <li><span>ascender</span></li><li><span>mean line</span></li><li><span>baseline</span></li><li><span>descender</span></li>
+  </ol>
+</div>
+<!-- use:end -->
+  <section class="face face--tall">
+    <h2>Marrow Heavy</h2>
+    <dl>
+      <div><dt>Size</dt><dd>1000</dd></div>
+      <div><dt>Flat x</dt><dd>540</dd></div>
+      <div><dt>Stem</dt><dd>120</dd></div>
+    </dl>
+    <p class="sizes" aria-hidden="true">
+      <svg viewBox="0 -760 2568 1020"><use href="#word-tall"/></svg><svg viewBox="0 -760 2568 1020"><use href="#word-tall"/></svg><svg viewBox="0 -760 2568 1020"><use href="#word-tall"/></svg>
+    </p>
+  </section>
+  <section class="face face--small">
+    <h2>Tendril Light</h2>
+    <dl>
+      <div><dt>Size</dt><dd>1000</dd></div>
+      <div><dt>Flat x</dt><dd>320</dd></div>
+      <div><dt>Stem</dt><dd>36</dd></div>
+    </dl>
+    <p class="sizes" aria-hidden="true">
+      <svg viewBox="0 -760 1550 1020"><use href="#word-small"/></svg><svg viewBox="0 -760 1550 1020"><use href="#word-small"/></svg><svg viewBox="0 -760 1550 1020"><use href="#word-small"/></svg>
+    </p>
+  </section>
+</main>
+</body>
+</html>

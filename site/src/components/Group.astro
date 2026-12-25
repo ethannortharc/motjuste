@@ -1,0 +1,29 @@
+---
+import Base from "./Base.astro";
+import Card from "./Card.astro";
+import type { Group } from "../lib/groups";
+import { say, type Lang } from "../lib/i18n";
+import { allTerms, name } from "../lib/terms";
+interface Props { lang: Lang; group: Group }
+const { lang, group } = Astro.props;
+const t = say(lang);
+const own = (await allTerms()).filter((x) => x.group.id === group.id);
+const by = new Intl.Collator(lang === "zh" ? "zh-CN" : "en");
+const parts = group.sections.map((s) => ({ s, list: own.filter((x) => x.section.id === s.id).sort((a, b) => by.compare(name(a, lang), name(b, lang))) })).filter((p) => p.list.length);
+---
+<Base lang={lang} path={`/${group.id}/`} title={group.name[lang]} description={group.about[lang]} group={group.id} count={`group:${group.id}`}>
+  <div class="head">
+    <div><h1>{group.name[lang]}</h1><p>{group.about[lang]}</p></div>
+    {parts.length > 1 && <nav class="jump" aria-label={t("本页分段", "On this page")}>{parts.map(({ s }) => <a href={`#${s.id}`}>{s.name[lang]}</a>)}</nav>}
+  </div>
+  {parts.map(({ s, list }) => (
+    <section class="part" id={s.id}>
+      {parts.length > 1 ? <header><h2>{s.name[lang]}</h2><span>{t(`${list.length} 个`, String(list.length))}</span></header> : <h2 class="unseen">{s.name[lang]}</h2>}
+      {list.some((x) => x.demo) && <div class="wall">{list.filter((x) => x.demo).map((x) => <Card term={x} lang={lang} />)}</div>}
+      {list.some((x) => !x.demo) && <div class:list={["index", list.some((x) => x.demo) && "index--after"]}>{list.filter((x) => !x.demo).map((x) => <Card term={x} lang={lang} plain />)}</div>}
+    </section>
+  ))}
+</Base>
+<style>
+  .index--after { margin-top: 44px; }
+</style>

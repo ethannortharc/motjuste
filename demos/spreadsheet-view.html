@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bedrow: Plot 14 planting plan</title>
+<style id="core">
+.spreadsheet-view {
+  --accent: #2c7a35;        /* selection border, handle, lit headers */
+  --tint: rgb(76 165 70 / .17); /* fill of the selected range */
+  --head: #e2f0da;          /* resting header background */
+  --head-ink: #2f5a34;      /* resting header text */
+  --line: #cfdccb;          /* cell outlines */
+  --ink: #1b2a1e;           /* cell text */
+  --row: 36px;              /* row height */
+  --gutter: 48px;           /* width of the row numbers */
+  --pad: 10px;              /* space at the sides of a cell */
+  --min: 960px;             /* narrower than this, the grid scrolls */
+  display: flex; flex-direction: column; isolation: isolate;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font: 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.spreadsheet-view__bar { display: flex; align-items: stretch; min-height: 46px; border-bottom: 1px solid var(--line); }
+.spreadsheet-view__bar > * { display: flex; align-items: center; padding: 0 14px; }
+.spreadsheet-view__name { min-width: 76px; box-sizing: border-box; border-right: 1px solid var(--line); font-weight: 600; }
+.spreadsheet-view__fx { padding-right: 0; color: var(--accent); font: italic 1.2em Georgia, serif; }
+.spreadsheet-view__formula { flex: 1; font: 1.2em ui-monospace, Menlo, Consolas, monospace; outline-offset: -2px; }
+.spreadsheet-view__formula mark { padding: 2px 3px; border-radius: 3px; background: var(--tint); color: var(--accent); }
+
+.spreadsheet-view__scroll { flex: 1; min-height: 0; overflow: auto; }
+.spreadsheet-view table { width: 100%; min-width: var(--min); table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.spreadsheet-view :is(th, td) {
+  box-sizing: border-box; height: var(--row); padding: 0 var(--pad);
+  border: solid var(--line); border-width: 0 1px 1px 0;
+  text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.spreadsheet-view td[inputmode] { text-align: right; }
+
+/* Headers letter and number themselves */
+.spreadsheet-view th { position: sticky; left: 0; z-index: 2; padding: 0; background: var(--head); color: var(--head-ink); text-align: center; font-weight: 600; }
+.spreadsheet-view thead th { top: 0; left: auto; z-index: 3; }
+.spreadsheet-view thead th:first-child { left: 0; z-index: 4; width: var(--gutter); }
+.spreadsheet-view thead { counter-reset: col; }
+.spreadsheet-view tbody { counter-reset: row; }
+.spreadsheet-view thead th + th { counter-increment: col; }
+.spreadsheet-view tbody tr { counter-increment: row; }
+.spreadsheet-view thead th + th::before { content: counter(col, upper-alpha); }
+.spreadsheet-view tbody th::before { content: counter(row); }
+.spreadsheet-view th[data-on] { background: var(--accent); color: #fff; }
+
+/* Active cell, and the range drawn from its first cell: style="--rows:5;--cols:1" */
+.spreadsheet-view td:is([data-active], :focus) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.spreadsheet-view [data-range] { --w: calc((100% + 1px) * var(--cols, 1)); --h: calc((100% + 1px) * var(--rows, 1)); position: relative; z-index: 1; }
+.spreadsheet-view [data-range]::before,
+.spreadsheet-view [data-range]::after { content: ""; position: absolute; box-sizing: border-box; pointer-events: none; }
+.spreadsheet-view [data-range]::after { top: -1px; left: -1px; width: calc(var(--w) + 1px); height: calc(var(--h) + 1px); border: 2px solid var(--accent); background: var(--tint); }
+.spreadsheet-view [data-range]::before { z-index: 1; top: calc(var(--h) - 7px); left: calc(var(--w) - 7px); width: 13px; height: 13px; border: 2px solid #fff; background: var(--accent); }
+</style>
+<style id="scene">
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #1b2a1e; font: 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.top { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 20px 0 14px; }
+.top svg { width: 32px; height: 32px; }
+.brand { font: 700 25px/1 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif; color: #1f5a29; letter-spacing: -.01em; }
+.top h1 { margin: 0 auto 0 6px; padding-left: 18px; border-left: 1px solid #cfdccb; font-size: 17px; font-weight: 500; }
+.top p { margin: 0; color: #56685a; }
+
+.spreadsheet-view { flex: 1; min-height: 0; --row: 43px; --gutter: 56px; --pad: 13px; font-size: 17px; border-width: 1px 0; }
+.spreadsheet-view table { height: 100%; }
+.spreadsheet-view thead th { height: 36px; }
+.spreadsheet-view tr:nth-child(2) td, .spreadsheet-view tr:nth-child(9) td { font-weight: 650; }
+.spreadsheet-view tbody tr:first-child td { font-weight: 650; color: #2c7a35; }
+
+.foot { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 20px; color: #56685a; }
+.foot p, .foot dl { margin: 0; }
+.foot dl { display: flex; gap: 26px; }
+.foot dl div { display: flex; gap: 7px; }
+.foot dd { margin: 0; color: #1b2a1e; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Four columns fill the screen; the next four are one swipe away */
+@media (max-width: 1000px) {
+  .spreadsheet-view { --gutter: 36px; --pad: 7px; --u: calc(100vw - 36px); --min: calc(36px + 2 * var(--u)); font-size: 14px; }
+  .spreadsheet-view__bar { font-size: 15px; }
+  .spreadsheet-view__scroll { scroll-snap-type: x mandatory; scroll-padding-left: 36px; scrollbar-width: none; }
+  .spreadsheet-view tbody tr:first-child td:nth-child(4n+2) { scroll-snap-align: start; }
+  .spreadsheet-view thead th { width: calc(var(--u) * .25); }
+  .spreadsheet-view thead th:nth-child(2) { width: calc(var(--u) * .31); }
+  .spreadsheet-view thead th:nth-child(3) { width: calc(var(--u) * .27); }
+  .spreadsheet-view thead th:nth-child(4) { width: calc(var(--u) * .19); }
+  .spreadsheet-view thead th:nth-child(5) { width: calc(var(--u) * .23); }
+  .top p, .foot p { display: none; }
+  .top { gap: 9px; padding-right: 14px; }
+  .top h1 { margin: 0 0 0 auto; padding: 0; border: 0; font-size: 15px; }
+  .foot { height: 46px; padding: 0 16px; }
+  .foot dl { flex: 1; justify-content: space-between; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="7" fill="#2c7a35"/>
+    <path d="M6 22h20M6 26h20" stroke="#a9d79a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M16 21v-8" stroke="#fff" stroke-width="2"/>
+    <path d="M16 15C9 15 7 11 7 6c6 0 9 3 9 9Zm0-1c0-5 3-7 9-7 0 5-3 8-9 8Z" fill="#fff"/>
+  </svg>
+  <span class="brand">Bedrow</span>
+  <h1>Plot 14 planting plan</h1>
+  <p>Saved at 08:40, shared with 31 plot holders</p>
+</header>
+
+<!-- use:start -->
+<div class="spreadsheet-view">
+  <div class="spreadsheet-view__bar">
+    <span class="spreadsheet-view__name">C9</span>
+    <span class="spreadsheet-view__fx" aria-hidden="true">fx</span>
+    <div class="spreadsheet-view__formula" contenteditable role="textbox" aria-label="Formula" spellcheck="false">=SUM(<mark>C3:C7</mark>)</div>
+  </div>
+  <div class="spreadsheet-view__scroll">
+    <table aria-label="Planting plan" spellcheck="false">
+      <thead><tr><th></th><th></th><th></th><th data-on></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+      <tbody>
+        <tr><th></th><td contenteditable>Plot 14</td><td contenteditable>Spring</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable>Crop</td><td contenteditable>Variety</td><td contenteditable>Seeds</td><td contenteditable>Gap cm</td><td contenteditable>Rows</td><td contenteditable>Sow</td><td contenteditable>Bed</td><td contenteditable></td></tr>
+        <tr><th data-on></th><td contenteditable>Broad beans</td><td contenteditable>Alder Long</td><td contenteditable inputmode="numeric" data-range style="--rows:5">96</td><td contenteditable inputmode="numeric">23</td><td contenteditable inputmode="numeric">4</td><td contenteditable>February</td><td contenteditable>North</td><td contenteditable></td></tr>
+        <tr><th data-on></th><td contenteditable>French beans</td><td contenteditable>Little Wren</td><td contenteditable inputmode="numeric">84</td><td contenteditable inputmode="numeric">10</td><td contenteditable inputmode="numeric">3</td><td contenteditable>May</td><td contenteditable>North</td><td contenteditable></td></tr>
+        <tr><th data-on></th><td contenteditable>Pole beans</td><td contenteditable>Tall Penny</td><td contenteditable inputmode="numeric">48</td><td contenteditable inputmode="numeric">15</td><td contenteditable inputmode="numeric">2</td><td contenteditable>May</td><td contenteditable>East</td><td contenteditable></td></tr>
+        <tr><th data-on></th><td contenteditable>Leeks</td><td contenteditable>Frostmere</td><td contenteditable inputmode="numeric">240</td><td contenteditable inputmode="numeric">15</td><td contenteditable inputmode="numeric">6</td><td contenteditable>March</td><td contenteditable>East</td><td contenteditable></td></tr>
+        <tr><th data-on></th><td contenteditable>Squash</td><td contenteditable>Amber Keg</td><td contenteditable inputmode="numeric">12</td><td contenteditable inputmode="numeric">120</td><td contenteditable inputmode="numeric">1</td><td contenteditable>April</td><td contenteditable>South</td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable>Total seeds</td><td contenteditable></td><td contenteditable inputmode="numeric" data-active>480</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable>Seed swap</td><td contenteditable>22 February</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable>Last frost</td><td contenteditable>9 May</td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+        <tr><th></th><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td><td contenteditable></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- use:end -->
+
+<footer class="foot">
+  <p>Fennimore Lane Allotment Club</p>
+  <dl>
+    <div><dt>Average</dt><dd>96</dd></div>
+    <div><dt>Count</dt><dd>5</dd></div>
+    <div><dt>Sum</dt><dd>480</dd></div>
+  </dl>
+</footer>
+</body>
+</html>

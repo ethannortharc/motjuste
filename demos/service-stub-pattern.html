@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 06:00 ferry, tested ashore</title>
+<style id="scene">
+:root{--sky:#dfe9e6;--ink:#14343c;--sun:#ffbe2e;--mint:#93e2b9;--mist:#c5d6d3;--steel:#5d7f83;--deep:#2b4c53}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sky)}
+main{height:100vh;overflow:hidden}
+main svg{display:block;width:100%;height:100%;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.b{font-weight:700}
+.on text{fill:#fff}
+.on .soft{fill:#b4cfd0}
+.on .ans{fill:var(--sun)}
+.st text{fill:var(--deep)}
+.slab{fill:var(--ink)}
+.quay{fill:#a4bab6}
+.lane{fill:none;stroke:#5f8a91;stroke-width:4}
+.head{fill:#8fb3b8}
+.fake{fill:var(--sun);stroke:var(--sky);stroke-width:6;paint-order:stroke}
+.turn{fill:none;stroke:var(--ink);stroke-width:4}
+.body{fill:var(--mist);stroke:var(--steel);stroke-width:4;stroke-linejoin:round}
+.line{fill:none;stroke:var(--steel);stroke-width:4;stroke-linecap:round}
+.win{fill:var(--sky);stroke:var(--steel);stroke-width:2}
+.lamp{fill:#d9583b;animation:lamp 6s infinite}
+.lamp:nth-of-type(2){animation-delay:-4s}
+.lamp:nth-of-type(3){animation-delay:-2s}
+.tok{fill:#fff;stroke:var(--ink);stroke-width:4;animation:trip 6s linear infinite}
+.wide .tok{--d:660px;--h:140px}
+.tall .tok{--d:321px;--h:95px;stroke-width:3}
+.ok{animation:ok 6s infinite}
+.wave{animation:wave 9s linear infinite}
+@keyframes trip{
+0%{transform:translate(0,0);fill:#fff;opacity:0}
+4%{opacity:1}
+38%{transform:translate(var(--d),0);fill:#fff}
+46%{transform:translate(var(--d),var(--h));fill:var(--sun)}
+82%{transform:translate(0,var(--h));opacity:1}
+86%,100%{transform:translate(0,var(--h));fill:var(--sun);opacity:0}}
+@keyframes ok{0%,80%{opacity:.7}88%,94%{opacity:1}100%{opacity:.7}}
+@keyframes lamp{0%,30%{opacity:1}36%,94%{opacity:.2}100%{opacity:1}}
+@keyframes wave{to{transform:translateX(-40px)}}
+@media (max-width:820px){
+main{min-height:min(205vw,800px)}
+.wide{display:none}
+.tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+.tok,.ok,.lamp,.wave{animation:none}
+.tok{fill:var(--sun);transform:translate(calc(var(--d)*.4),var(--h))}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="crest" width="40" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V8Q10 0 20 8T40 8V14Z" fill="#7fabad"/></pattern>
+<pattern id="ripple" width="80" height="26" patternUnits="userSpaceOnUse"><path d="M6 12Q16 4 26 12T46 12" fill="none" stroke="#a5c7c7" stroke-width="3" stroke-linecap="round"/></pattern>
+<g id="sea">
+<rect y="13" width="4000" height="2000" fill="#7fabad"/>
+<rect class="wave" width="4000" height="14" fill="url(#crest)"/>
+<rect class="wave" y="26" width="4000" height="26" fill="url(#ripple)"/>
+</g>
+<g id="tick"><circle r="17" fill="#93e2b9"/><path d="M-8 0L-2 7L9 -6" fill="none" stroke="#14343c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ticks"><use href="#tick"/><use href="#tick" x="48"/><use href="#tick" x="96"/><use href="#tick" x="144"/><use href="#tick" x="192"/></g>
+<!-- the small stand-in: origin is the middle of its plug edge -->
+<g id="fake">
+<path class="fake" d="M0-105H240V105H0V95L-50 70L0 45V22H-50V-22H0V-45H-25a25 25 0 0 1 0-50H0Z"/>
+<path class="turn" d="M-46-70H198Q210-70 210-58V58Q210 70 198 70H-38"/>
+<text class="b" x="103" y="23" font-size="64" text-anchor="middle">2.4 m</text>
+</g>
+<!-- the real thing: same plug edge, much more behind it -->
+<g id="real" class="st">
+<path class="line" d="M40 210V360M270 210V360M40 220L270 340M270 220L40 340M250-190V-268M250-250L215-190M250-250L285-190"/>
+<path class="line" d="M234-262a22 22 0 0 1 0-32M266-262a22 22 0 0 0 0-32M221-250a40 40 0 0 1 0-56M279-250a40 40 0 0 0 0-56"/>
+<circle cx="250" cy="-278" r="7" fill="#5d7f83"/>
+<path class="body" d="M0-190H310V210H0V95L-50 70L0 45V22H-50V-22H0V-45H-25a25 25 0 0 1 0-50H0Z"/>
+<text class="b" x="28" y="-146" font-size="28">HarbourTides</text>
+<text x="28" y="-117" font-size="20">the real service</text>
+<path class="line" d="M184-70H210M184 0H248M184 70H210M248-17V17"/>
+<g><circle class="lamp" cx="38" cy="-70" r="8"/><circle class="lamp" cx="38" r="8"/><circle class="lamp" cx="38" cy="70" r="8"/></g>
+<path class="win" d="M60-92H184V-48H60ZM60-22H184V22H60ZM60 48H184V92H60Z"/>
+<g class="m" font-size="24" text-anchor="middle"><text class="m" x="122" y="-62">1.9 m</text><text class="m" x="122" y="8">2.6 m</text><text class="m" x="122" y="78">timeout</text></g>
+<circle class="win" cx="248" cy="-55" r="38"/><circle class="win" cx="248" cy="55" r="38"/>
+<path class="line" d="M248-55L270-73M248 55L230 35M222-55h-3M248-81v-3M222 55h-3M248 29v-3M274 55h3"/>
+<path class="line" d="M28 130Q50 98 72 130T116 130T160 130T204 130T248 130T282 116"/>
+<text x="28" y="185" font-size="20">840 ms over the network</text>
+<text class="b" x="-10" y="-110" font-size="20" text-anchor="end">same plug</text>
+</g>
+</defs>
+</svg>
+<main>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="FerryPlanner, the code under test, asks for the tide at 06:00. A small yellow stand-in with the same plug as the real tide service always answers 2.4 m. The real service stands offshore, unplugged.">
+<use href="#real" transform="translate(930 390)"/>
+<use href="#sea" x="840" y="712"/>
+<path class="quay" d="M-3000 690H850V3000H-3000Z"/>
+<rect class="slab" x="50" y="120" width="510" height="570"/>
+<g class="on">
+<text class="b" x="90" y="190" font-size="42">FerryPlanner</text>
+<text class="soft" x="90" y="224" font-size="22">the code under test</text>
+<text class="m" x="90" y="294" font-size="26">tideAt("06:00")</text>
+<text class="m b ans" x="90" y="436" font-size="26">2.4 m</text>
+<path class="lane" d="M92 320H510M92 460H510"/>
+<path class="head" d="M470 309L492 320L470 331ZM114 449L92 460L114 471Z"/>
+<text class="b" x="90" y="572" font-size="30">06:00 ferry sails</text>
+<text class="soft" x="342" y="632" font-size="20">same on every run</text>
+</g>
+<path d="M412 556H516L502 578H426ZM430 536H486V551H430ZM444 520H456V532H444Z" fill="#dfe9e6"/>
+<g class="ok"><use href="#ticks" x="108" y="625"/></g>
+<use href="#fake" transform="translate(560 390)"/>
+<text class="b" x="584" y="534" font-size="28">CannedTides</text>
+<text x="584" y="563" font-size="20">no network, 0 ms</text>
+<circle class="tok" cx="110" cy="320" r="12"/>
+</svg>
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="FerryPlanner asks a small yellow stand-in for the tide and always gets 2.4 m. The real tide service, with the same plug, stands unplugged offshore.">
+<use href="#real" transform="translate(130 600) scale(.68)"/>
+<use href="#sea" x="40" y="766"/>
+<path class="quay" d="M-2000 418H236V432H54V3000H-2000Z"/>
+<rect class="slab" x="14" y="36" width="200" height="382"/>
+<g class="on">
+<text class="b" x="30" y="78" font-size="25">FerryPlanner</text>
+<text class="soft" x="30" y="100" font-size="14.5">the code under test</text>
+<text class="m" x="30" y="147" font-size="15">tideAt("06:00")</text>
+<text class="m b ans" x="30" y="244" font-size="16">2.4 m</text>
+<path class="lane" d="M30 167.4H180M30 262.6H180" stroke-width="3"/>
+<path class="head" d="M156 159L172 167.4L156 176ZM46 254L30 262.6L46 271Z"/>
+<text class="b" x="30" y="326" font-size="19">06:00 ferry sails</text>
+<text class="soft" x="30" y="396" font-size="14.5">same on every run</text>
+</g>
+<g class="ok"><use href="#ticks" transform="translate(42 355) scale(.68)"/></g>
+<use href="#fake" transform="translate(214 215) scale(.68)"/>
+<text class="b" x="230" y="314" font-size="20">CannedTides</text>
+<text x="230" y="336" font-size="14.5">no network, 0 ms</text>
+<circle class="tok" cx="36" cy="167.4" r="9"/>
+</svg>
+</main>
+</body>
+</html>

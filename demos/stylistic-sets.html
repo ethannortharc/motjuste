@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halden Switchboard No. 4</title>
+<style id="core">
+.stylistic-sets {
+  --board: #f4701f;   /* panel colour */
+  --pale: #ffe6cf;    /* letters in their default form */
+  --ink: #101b4d;     /* letters swapped by a set */
+  --word: 330px;      /* width of the word */
+  --switch: 44px;     /* height of a switch */
+  --code: 34px;       /* size of the set code */
+  --ss01: 0; --ss02: 0; --ss03: 0;   /* every set starts off */
+  display: grid;
+  background: var(--board);
+  color: var(--ink);
+  font: 500 16px/1.25 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.stylistic-sets__row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 10px 20px;
+  padding: 16px 24px;
+  cursor: pointer;
+}
+.stylistic-sets__row + .stylistic-sets__row {
+  border-top: 2px solid rgb(120 36 0 / .38);
+  box-shadow: inset 0 2px rgb(255 255 255 / .2);
+}
+
+/* one switch, one set */
+.stylistic-sets__switch:is([value="ss01"], [value="all"]):checked ~ * { --ss01: 1; }
+.stylistic-sets__switch:is([value="ss02"], [value="all"]):checked ~ * { --ss02: 1; }
+.stylistic-sets__switch:is([value="ss03"], [value="all"]):checked ~ * { --ss03: 1; }
+
+/* Live text in a font that has these sets obeys the same switches.
+   The drawn word reads the same three values, so it needs no font. */
+.stylistic-sets__word {
+  font-feature-settings: "ss01" var(--ss01), "ss02" var(--ss02), "ss03" var(--ss03);
+  width: min(var(--word), 100%);
+  aspect-ratio: 522 / 186;
+  margin-left: auto;
+}
+.stylistic-sets__std { stroke: var(--pale); opacity: calc(1 - var(--on, 0)); }
+.stylistic-sets__alt { stroke: var(--ink); opacity: var(--on, 0); }
+
+.stylistic-sets__name b { display: block; font-size: var(--code); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.stylistic-sets__switch:checked ~ .stylistic-sets__name--off,
+.stylistic-sets__switch:not(:checked) ~ .stylistic-sets__name--on { display: none; }
+
+.stylistic-sets__switch {
+  appearance: none; flex: none; box-sizing: border-box; margin: 0;
+  width: calc(var(--switch) * 1.9); height: var(--switch);
+  padding: calc(var(--switch) * .1);
+  border-radius: calc(var(--switch) * .26);
+  background: #b8470c;
+  box-shadow: inset 0 3px 6px rgb(60 10 0 / .45), 0 2px rgb(255 255 255 / .28);
+  cursor: pointer;
+  transition: background .2s;
+}
+.stylistic-sets__switch::before {
+  content: ""; display: block;
+  width: calc(var(--switch) * .8); height: calc(var(--switch) * .8);
+  border-radius: calc(var(--switch) * .18);
+  background:
+    repeating-linear-gradient(90deg, rgb(150 70 20 / .5) 0 2px, transparent 2px 7px) center / 16px 42% no-repeat,
+    linear-gradient(#fff6ec, #ffdcbc);
+  box-shadow: 0 3px 5px rgb(40 8 0 / .4), inset 0 -3px rgb(190 100 40 / .3);
+  transition: transform .2s;
+}
+.stylistic-sets__switch:checked { background: var(--ink); }
+.stylistic-sets__switch:checked::before { transform: translateX(calc(var(--switch) * .9)); }
+.stylistic-sets__switch:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .stylistic-sets__switch, .stylistic-sets__switch::before { transition: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f4701f; }
+.panel .stylistic-sets {
+  --word: max(220px, min(38vw, (25vh - 36px) * 2.8));
+  --switch: clamp(56px, 6.4vw, 88px);
+  --code: clamp(44px, 5.8vw, 78px);
+  min-height: 100vh;
+  grid-auto-rows: 1fr;
+  font-size: clamp(17px, 1.9vw, 25px);
+}
+.panel .stylistic-sets__row { flex-wrap: nowrap; gap: clamp(20px, 3.2vw, 44px); padding: 12px clamp(24px, 5.6vw, 88px); }
+.panel .stylistic-sets__word { flex: none; }
+.panel .stylistic-sets__name b { margin-bottom: .1em; }
+
+@media (max-width: 760px) {
+  .panel .stylistic-sets {
+    --word: max(200px, min(300px, 80vw, (25vh - 90px) * 2.8));
+    --switch: 42px;
+    --code: 32px;
+    font-size: 16px;
+  }
+  .panel .stylistic-sets__row { flex-wrap: wrap; align-content: center; gap: 10px 14px; padding: 10px 20px; }
+  .panel .stylistic-sets__name { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; }
+  .panel .stylistic-sets__name--on, .panel .stylistic-sets__name--off { flex: 1; }
+  .panel .stylistic-sets__switch:checked ~ .stylistic-sets__name--off,
+  .panel .stylistic-sets__switch:not(:checked) ~ .stylistic-sets__name--on { display: none; }
+  .panel .stylistic-sets__name b { margin: 0; }
+  .panel .stylistic-sets__word { margin: 0 calc(100% - var(--word)) 0 0; }
+}
+</style>
+</head>
+<body>
+<main class="panel">
+<!-- use:start -->
+<div class="stylistic-sets">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="stylistic-sets-word" viewBox="0 -42 522 186">
+      <g fill="none" stroke-width="18">
+        <g id="stylistic-sets-g" style="--on:var(--ss02)">
+          <path class="stylistic-sets__std" stroke-width="16" d="M63 30a27 22 0 1 1-54 0a27 22 0 1 1 54 0M46 8H84M20 47C7 56 8 80 28 82H52C68 82 76 92 76 106C76 124 62 135 41 135C20 135 8 126 8 110C8 97 16 88 28 82"/>
+          <path class="stylistic-sets__alt" d="M75 50a33 42 0 1 1-66 0a33 42 0 1 1 66 0M75 0V100C75 123 63 134 42 134C29 134 19 130 11 121"/>
+        </g>
+        <g transform="translate(100)" style="--on:var(--ss01)">
+          <path class="stylistic-sets__std" d="M13 28C17 15 27 8 41 8C62 8 73 18 73 36V100M73 47H38C19 47 10 55 10 69C10 84 20 92 35 92C56 92 73 81 73 62"/>
+          <path class="stylistic-sets__alt" d="M75 50a33 42 0 1 1-66 0a33 42 0 1 1 66 0M75 0V100"/>
+        </g>
+        <g transform="translate(198)" style="--on:var(--ss03)">
+          <path class="stylistic-sets__std" d="M3 9H75M67.5 12.5L8.5 87.5M1 91H77"/>
+          <path class="stylistic-sets__alt" d="M3 9H75M67.5 12.5L8.5 87.5M1 91H77M9 50H67"/>
+        </g>
+        <path class="stylistic-sets__std" d="M301 0V100M301-41V-21M343 0V100M343 45A34 37 0 0 1 411 45V100"/>
+        <use href="#stylistic-sets-g" x="438"/>
+      </g>
+    </symbol>
+  </svg>
+  <label class="stylistic-sets__row">
+    <input class="stylistic-sets__switch" type="checkbox" value="all">
+    <span class="stylistic-sets__name stylistic-sets__name--off"><b>default</b> all off</span>
+    <span class="stylistic-sets__name stylistic-sets__name--on"><b>ss01–03</b> all on</span>
+    <svg class="stylistic-sets__word" aria-hidden="true"><use href="#stylistic-sets-word"/></svg>
+  </label>
+  <label class="stylistic-sets__row">
+    <input class="stylistic-sets__switch" type="checkbox" value="ss01" checked>
+    <span class="stylistic-sets__name"><b>ss01</b> single-storey a</span>
+    <svg class="stylistic-sets__word" aria-hidden="true"><use href="#stylistic-sets-word"/></svg>
+  </label>
+  <label class="stylistic-sets__row">
+    <input class="stylistic-sets__switch" type="checkbox" value="ss02" checked>
+    <span class="stylistic-sets__name"><b>ss02</b> open-tail g</span>
+    <svg class="stylistic-sets__word" aria-hidden="true"><use href="#stylistic-sets-word"/></svg>
+  </label>
+  <label class="stylistic-sets__row">
+    <input class="stylistic-sets__switch" type="checkbox" value="ss03" checked>
+    <span class="stylistic-sets__name"><b>ss03</b> crossed z</span>
+    <svg class="stylistic-sets__word" aria-hidden="true"><use href="#stylistic-sets-word"/></svg>
+  </label>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

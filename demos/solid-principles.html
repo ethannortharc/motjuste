@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The harbour that added a flag</title>
+<style id="scene">
+:root{--fog:#c8dad5;--ink:#0c2f35;--teal:#1d6467;--sea:#3f9d97;--sun:#f6b51e;--chalk:#f6f8f2;--red:#c23420}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fog)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100vw;height:100vh;--low:62px;--out:56px,0px;--go:44px,0px;--in:72px,0px}
+.tall{display:none;width:100%;max-width:480px;margin:0 auto;--low:24px;--out:0px,28px;--go:0px,26px;--in:0px,27px}
+text{font:500 17px "Avenir Next","Segoe UI",Ubuntu,system-ui,sans-serif;fill:var(--ink)}
+.tall text{font-size:15px}
+.wide .k{font-size:78px;font-weight:800}
+.tall .k{font-size:32px;font-weight:800}
+.h{font-size:20px;font-weight:700}
+.tall .h{font-size:16px}
+.wide .n{font-size:25px;font-weight:700}
+.tall .n{font-size:16px;font-weight:700}
+.tall .m{font-size:21px;font-weight:800}
+.b{font-weight:700}
+text.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.tall text.f{font-size:14px}
+.mid{text-anchor:middle}
+.lt text,text.lt{fill:var(--chalk)}
+text.y{fill:var(--sun)}
+text.r{fill:var(--red)}
+.ink{fill:var(--ink)}.teal{fill:var(--teal)}.sun{fill:var(--sun)}.chalk{fill:var(--chalk)}.red{fill:var(--red)}
+.slot{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 6}
+.mark{stroke:var(--sun);stroke-width:3;stroke-dasharray:10 7}
+.ticks{stroke:var(--fog);stroke-width:20;stroke-dasharray:2 18;opacity:.7}
+.dot{fill:#fff;stroke:var(--ink);stroke-width:2.5}
+.tide,.p1,.p2,.bell,.ray,.wave,.plug,.turn{animation:9s ease-in-out infinite}
+.tide{animation-name:tide}
+.p1{animation-name:p1}
+.p2{animation-name:p2}
+.bell{animation-name:ring;transform-origin:0 -32px}
+.ray{animation-name:ray;fill:none;stroke:var(--sun);stroke-width:5;stroke-linecap:round}
+.wave{animation-name:wave;transform-origin:-26px 0}
+.plug{animation-name:plug}
+.turn{animation-name:turn}
+@keyframes tide{0%,88%,100%{transform:translateY(var(--low))}24%,60%{transform:none}}
+@keyframes p1{0%,24%{opacity:0;transform:none}26%{opacity:1;transform:none}33%{opacity:1;transform:translate(var(--go))}35%,100%{opacity:0;transform:translate(var(--go))}}
+@keyframes p2{0%,33%{opacity:0;transform:none}35%{opacity:1;transform:none}43%{opacity:1;transform:translate(var(--in))}46%,100%{opacity:0;transform:translate(var(--in))}}
+@keyframes ring{0%,42%,64%,100%{transform:none}46%,54%{transform:rotate(13deg)}50%,59%{transform:rotate(-12deg)}}
+@keyframes ray{0%,42%,66%,100%{opacity:.25}46%,54%,62%{opacity:1}50%,58%{opacity:.25}}
+@keyframes wave{0%,42%,64%,100%{transform:none}46%,54%{transform:skewY(9deg)}50%,59%{transform:skewY(-9deg)}}
+@keyframes plug{0%,66%,97%,100%{transform:none}76%,88%{transform:translate(var(--out))}}
+@keyframes turn{0%,66%,92%,100%{transform:none}74%,84%{transform:rotate(-14deg)}79%{transform:rotate(4deg)}}
+@media (max-width:920px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.tide,.p1,.p2,.bell,.ray,.wave,.plug,.turn{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="sea" d="M0 0q22-12 45 0t45 0 45 0 45 0 45 0 45 0 45 0 45 0V270H0Z" fill="#3f9d97"/>
+<g id="boat"><path class="chalk" d="M-2-16V-76L-34-16ZM4-16V-60L28-16Z"/><path class="sun" d="M-36-8H36L23 16H-23Z"/></g>
+<g id="bell"><circle class="chalk" cy="29" r="8"/><path class="sun" d="M-32 23C-20 12-23-2-21-12A21 21 0 0 1-5-32V-38H5V-32A21 21 0 0 1 21-12C23-2 20 12 32 23Z"/></g>
+<g id="lamp"><path class="chalk" d="M-21-16L0-36L21-16ZM-19 24H19V34H-19Z"/><path class="sun" d="M-14-12H14L17 20H-17Z"/></g>
+<path id="rays" d="M-29 2H-42M-28-14L-39-21M-29 18L-40 24M29 2H42M28-14L39-21M29 18L40 24"/>
+<path id="cloth" class="sun" d="M-26-36C-8-46 8-26 34-36V0C8 10-8-10-26 0Z"/>
+<path id="pole" class="chalk" d="M-31-40H-25V38H-31Z"/>
+<g id="wrench" fill="none" stroke="#f6f8f2"><circle r="27" stroke-width="21" stroke-dasharray="126 44" transform="rotate(-47)"/><path d="M0 36V128" stroke-width="25" stroke-linecap="round"/></g>
+<path id="dv" d="M0-65H280V-26A26 26 0 0 1 280 26V65H0V34L-34 0L0-34Z"/>
+<path id="df" d="M0-65H280V65H0V34L-34 0L0-34Z"/>
+<path id="tv" d="M-54 0H-21L0-21L21 0H54V118H17A17 17 0 0 1-17 118H-54Z"/>
+<path id="tf" d="M-54 0H-21L0-21L21 0H54V118H-54Z"/>
+<clipPath id="cw"><path d="M56 280H414V580H56Z"/></clipPath>
+<clipPath id="ct"><path d="M16 50H374V140H16Z"/></clipPath>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A tide watch and three warning devices plug into one shared contract; a new flag plugs in without changing anything else, and a caretaker uses a second, separate contract.">
+<g transform="translate(56 82)"><text class="k" y="57">S</text><text class="h" x="58" y="16">Single responsibility</text><text x="58" y="42">The watch only decides when</text><text x="58" y="65">to warn. One reason to change.</text></g>
+<g transform="translate(530 82)"><text class="k" x="-5" y="57">L</text><text class="h" x="48" y="16">Liskov substitution</text><text x="48" y="42">Swap one for another;</text><text x="48" y="65">the watch still works.</text></g>
+<g transform="translate(816 82)"><text class="k" x="-5" y="57">I</text><text class="h" x="32" y="16">Interface segregation</text><text x="32" y="42">The caretaker sees only service().</text><text x="32" y="65">The flag never has to fake it.</text></g>
+<g transform="translate(56 616)"><text class="k" x="-5" y="57">D</text><text class="h" x="66" y="16">Dependency inversion</text><text x="66" y="42">Watch and devices both rely</text><text x="66" y="65">on a contract, not each other.</text></g>
+<path d="M376 625H416" stroke="#0c2f35" stroke-width="2"/>
+<g transform="translate(890 562)"><text class="k r" x="-4" y="57">O</text><text class="h" x="70" y="16">Open / closed</text><text x="70" y="42">Plug in a new flag.</text><text x="70" y="65">No finished part is edited.</text></g>
+
+<path class="ink" d="M56 200H414V401L448 435L414 469V580H56Z"/>
+<g clip-path="url(#cw)"><g class="tide"><use href="#boat" x="136" y="386"/><use href="#sea" x="56" y="388"/></g></g>
+<path class="ticks" d="M384 292V572"/>
+<path class="mark" d="M200 380H362"/>
+<g class="lt"><text class="n" x="80" y="244">TideWatch</text><text class="y" x="200" y="368">flood mark</text></g>
+
+<path class="sun" d="M420 190H524V239L490 275L524 311V399L490 435L524 471V559L490 595L524 631V680H420V471L454 435L420 399Z"/>
+<text class="b mid" x="472" y="350">Warner</text><text class="f mid" x="472" y="371">warn()</text>
+<text class="mid" x="472" y="521">contract</text>
+
+<g class="lt" transform="translate(530 275)"><use class="teal" href="#dv"/><g transform="translate(74 0)"><use class="bell" href="#bell"/></g><text class="n" x="140" y="-1">Bell</text><text x="140" y="25">rings</text></g>
+<g class="lt" transform="translate(530 435)"><use class="teal" href="#dv"/><g transform="translate(74 0)"><use href="#lamp"/><use class="ray" href="#rays"/></g><text class="n" x="140" y="-1">Lamp</text><text x="140" y="25">flashes</text></g>
+<g class="lt" transform="translate(530 595)"><use class="slot" href="#df"/><g class="plug"><use class="red" href="#df"/><g transform="translate(74 0)"><use href="#pole"/><use class="wave" href="#cloth"/></g><text class="n" x="140" y="-1">Flag</text><text x="140" y="25">waves, new</text></g></g>
+
+<path class="chalk" d="M816 190H916V406A29 29 0 0 0 916 464V520H816V464A29 29 0 0 0 816 406V304A29 29 0 0 0 816 246Z"/>
+<text class="b mid" x="866" y="350">Serviced</text><text class="f mid" x="866" y="371">service()</text>
+<path class="ink" d="M922 200H1224V510H922V461A26 26 0 0 1 922 409Z"/>
+<text class="n lt" x="950" y="244">Caretaker</text>
+<g transform="translate(1130 338) rotate(40)"><use class="turn" href="#wrench"/></g>
+
+<circle class="dot p1" cx="428" cy="435" r="8"/>
+<circle class="dot p2" cx="480" cy="275" r="8"/><circle class="dot p2" cx="480" cy="435" r="8"/><circle class="dot p2" cx="480" cy="595" r="8"/>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A tide watch plugs into a contract from above, three devices plug in from below, and a caretaker uses a separate contract.">
+<path class="ink" d="M16 16H374V140H216L195 161L174 140H16Z"/>
+<g clip-path="url(#ct)"><g class="tide"><g transform="translate(262 95) scale(.5)"><use href="#boat"/></g><use href="#sea" x="16" y="96"/></g></g>
+<path class="mark" d="M32 91H190"/>
+<g class="lt"><text class="n" x="32" y="45">TideWatch</text><text class="y" x="32" y="82">flood mark</text><text class="k" x="336" y="52">S</text></g>
+
+<path class="sun" d="M16 146H172L195 169L218 146H374V214H343L320 191L297 214H218L195 191L172 214H93L70 191L47 214H16Z"/>
+<text class="b mid" x="100" y="176">Warner</text><text class="f mid" x="270" y="176">warn()</text><text class="k" x="332" y="182">D</text>
+
+<g class="lt" transform="translate(70 220)"><use class="teal" href="#tv"/><g transform="translate(0 46) scale(.8)"><use class="bell" href="#bell"/></g><text class="n" x="-44" y="104">Bell</text><text class="m" x="32" y="105">L</text></g>
+<g class="lt" transform="translate(195 220)"><use class="teal" href="#tv"/><g transform="translate(0 46) scale(.8)"><use href="#lamp"/><use class="ray" href="#rays"/></g><text class="n" x="-44" y="104">Lamp</text><text class="m" x="32" y="105">L</text></g>
+<g class="lt" transform="translate(320 220)"><use class="slot" href="#tf"/><g class="plug"><use class="red" href="#tf"/><g transform="translate(0 46) scale(.8)"><use href="#pole"/><use class="wave" href="#cloth"/></g><text class="n" x="-44" y="104">Flag</text><text class="m" x="28" y="105">O</text></g></g>
+<text class="mid" x="320" y="420">nothing to</text><text class="mid" x="320" y="440">service</text>
+
+<path class="chalk" d="M16 344H51A19 19 0 0 0 89 344H176A19 19 0 0 0 214 344H250V404H214A19 19 0 0 0 176 404H16Z"/>
+<text class="k" x="26" y="394">I</text><text class="b mid" x="133" y="368">Serviced</text><text class="f mid" x="133" y="388">service()</text>
+<path class="ink" d="M16 410H178A17 17 0 0 1 212 410H250V482H16Z"/>
+<text class="n lt" x="32" y="452">Caretaker</text>
+<g transform="translate(222 434) rotate(40) scale(.34)"><use class="turn" href="#wrench"/></g>
+
+<circle class="dot p1" cx="195" cy="150" r="6"/>
+<circle class="dot p2" cx="70" cy="196" r="6"/><circle class="dot p2" cx="195" cy="196" r="6"/><circle class="dot p2" cx="320" cy="196" r="6"/>
+
+<g transform="translate(16 520)"><text class="k" y="16">S</text><text class="h" x="42">Single responsibility</text><text x="42" y="20">The watch only decides when to warn.</text></g>
+<g transform="translate(16 576)"><text class="k" y="16">D</text><text class="h" x="42">Dependency inversion</text><text x="42" y="20">Watch and devices share a contract.</text></g>
+<g transform="translate(16 632)"><text class="k" y="16">L</text><text class="h" x="42">Liskov substitution</text><text x="42" y="20">Swap devices; the watch still works.</text></g>
+<g transform="translate(16 688)"><text class="k r" y="16">O</text><text class="h" x="42">Open / closed</text><text x="42" y="20">Add a flag, edit no finished part.</text></g>
+<g transform="translate(16 744)"><text class="k" y="16">I</text><text class="h" x="42">Interface segregation</text><text x="42" y="20">The caretaker sees only service().</text></g>
+</svg>
+</body>
+</html>

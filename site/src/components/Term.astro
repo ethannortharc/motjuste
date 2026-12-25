@@ -1,0 +1,235 @@
+---
+import { render } from "astro:content";
+import Base from "./Base.astro";
+import Card from "./Card.astro";
+import Demo from "./Demo.astro";
+import { REPO, href, say, type Lang } from "../lib/i18n";
+import { paint, tidy } from "../lib/paint";
+import { allTerms, brief, bySlug, definition, hasBody, english, looseLookalike, name, parted, points, sourcesOf, type Term } from "../lib/terms";
+interface Props { lang: Lang; term: Term }
+const { lang, term } = Astro.props;
+const t = say(lang), d = term.entry.data, map = await bySlug();
+const [main, aside] = parted(term, lang), called = lang === "zh" ? english(term) : [], def = definition(term, lang), demo = term.demo;
+const alike = d.confusables.map((c) => ({ to: map.get(c.term)!, say: (lang === "zh" ? c.boundary.zh || c.boundary.en : c.boundary.en || c.boundary.zh) ?? "" }));
+const loose = looseLookalike(term, lang);
+const aliases = d.aliases.filter((a) => a.lang === lang && a.text !== name(term, lang)).map((a) => a.text);
+const css = demo?.css && await paint(await tidy(demo.css), "css"), markup = demo?.css && await paint(demo.markup, "html");
+const example = term.example && await paint(term.example.code, term.example.lang);
+const look = !!demo?.css; // a look to copy, as against a picture of an idea
+const { Content } = await render(lang === "zh" && term.zhBody || term.entry);
+const body = hasBody(term, lang);
+const sources = sourcesOf(term), taken = sources.filter((s) => s.kind === "import"), models = sources.filter((s) => s.kind === "ai-draft").map((s) => s.id.replace("ai-draft-", ""));
+// Who added to it. A person's name stands as it is written, on the pages of both languages (class "by").
+const people = sources.filter((s) => s.kind === "community").map((s) => t(s.name, s.name_en ?? s.name)), ai = models.length > 0 && t(` AI（${models.join("、")}）`, `AI (${models.join(", ")})`);
+const [before, after] = lang === "zh" ? (taken.length ? ["由", "补写"] : ["文字由", "编写"]) : [taken.length ? "with additions by " : "Text by ", ""];
+
+// Neighbours: written relations first, then the same part of the library.
+const near = [...new Set(Object.values(d.relations).flat())].map((s) => map.get(s)).filter((x): x is Term => !!x);
+const same = (await allTerms()).filter((x) => x.section === term.section || x.section.id === term.section.id && x.group.id === term.group.id);
+const at = same.findIndex((x) => x.slug === term.slug), skip = new Set([term.slug, ...alike.map((a) => a.to.slug), ...near.map((n) => n.slug)]);
+const more = [...near, ...[...same.slice(at + 1), ...same.slice(0, at)].filter((x) => !skip.has(x.slug))].filter((x) => x.slug !== term.slug).slice(0, 8);
+const seen = more.filter((x) => x.demo).length >= more.length / 2;
+const file = `${REPO}/blob/main/terms/${term.slug}.md`;
+---
+<Base lang={lang} path={`/terms/${term.slug}/`} title={name(term, lang)} description={def} group={term.group.id} count={`term:${term.slug}`}>
+  <article class:list={["term", !demo && "term--text"]}>
+    <header class="top">
+      <h1>{main}{aside && <Fragment>{" "}<small>{aside}</small></Fragment>}</h1>
+      <p>{def}</p>
+    </header>
+
+    {demo && (
+      <div class="stage" data-stage>
+        <div class:list={["stage__view", demo.fluid && "is-fluid"]}>
+          <Demo term={term} label={t(`${term.zh}的效果`, `${term.en}, running`)} still={false} eager id="stage" />
+        </div>
+        <div class="stage__bar">
+          {demo.fluid && (
+            <div class="seg" role="group" aria-label={t("看多大的屏幕", "Screen size")}>
+              <button type="button" aria-pressed="true" data-size="wide">{t("电脑", "Desktop")}</button>
+              <button type="button" aria-pressed="false" data-size="phone">{t("手机", "Phone")}</button>
+            </div>
+          )}
+          <span>{look ? t("这是正在运行的代码，不是图片。", "This is running code, not a picture.") : t("例子是编的，用来看清这个词的意思。", "The case is invented, to show what the word means.")}</span>
+          <a href={`/demo/${term.slug}`} target="_blank" rel="noopener">{t("单独打开", "Open on its own")}</a>
+        </div>
+      </div>
+    )}
+
+    <div class="side">
+      <section class="tell">
+        <h2>{t("这样告诉 AI", "Tell the AI")}</h2>
+        <p id="brief">{brief(term, lang)}</p>
+        <button class="btn btn--main" type="button" data-copy="brief" data-done={t("已复制", "Copied")} data-fail={t("没能复制，请手动选中", "Could not copy, select it by hand")}>{t("复制这句话", "Copy this")}</button>
+      </section>
+      <section>
+        <h2>{look ? t("怎么认出它", "How to recognise it") : t("要点", "Key points")}</h2>
+        <ul class="points">{points(term, lang).map((p) => <li>{p}</li>)}</ul>
+      </section>
+      {called.length > 0 && (
+        <section>
+          <h2>{t("英文里叫", "In English")}</h2>
+          <p class="also" lang="en">{called.map((a) => <span>{a}</span>)}</p>
+        </section>
+      )}
+      {aliases.length > 0 && (
+        <section>
+          <h2>{t("也有人这样说", "Also said as")}</h2>
+          <p class="also">{aliases.map((a) => <span>{a}</span>)}</p>
+        </section>
+      )}
+    </div>
+  </article>
+
+  {example && (
+    <section class="part code">
+      <header><h2>{t("写成代码是这样", "The same thing in code")}</h2></header>
+      <div class="code__box">
+        <div class="code__bar"><b>{term.slug}.{term.example!.lang}</b><button class="btn" type="button" data-copy="example" data-done={t("已复制", "Copied")} data-fail={t("没能复制", "Could not copy")}>{t("复制代码", "Copy the code")}</button></div>
+        <pre tabindex="0"><code id="example" set:html={example} /></pre>
+      </div>
+    </section>
+  )}
+
+  {look && (
+    <section class="part code" id="code">
+      <header><h2>{t("拿去用", "Take the code")}</h2><span>{t("只有 HTML、CSS 和 SVG，没有依赖。", "HTML, CSS and SVG only, with nothing to install.")}</span></header>
+      <div class="code__two">
+        <div class="code__box">
+          <div class="code__bar"><b>CSS</b><button class="btn" type="button" data-copy="css" data-done={t("已复制", "Copied")} data-fail={t("没能复制", "Could not copy")}>{t("复制 CSS", "Copy CSS")}</button></div>
+          <pre tabindex="0"><code id="css" set:html={css} /></pre>
+        </div>
+        <div class="code__box">
+          <div class="code__bar"><b>HTML</b><button class="btn" type="button" data-copy="markup" data-done={t("已复制", "Copied")} data-fail={t("没能复制", "Could not copy")}>{t("复制 HTML", "Copy HTML")}</button></div>
+          <pre tabindex="0"><code id="markup" set:html={markup} /></pre>
+        </div>
+      </div>
+      <p class="code__all" id="whole" data-src={`/demo/${term.slug}`}>
+        {t("想要上面那个完整画面？", "Want the whole scene shown above?")}
+        <button class="btn" type="button" data-copy="whole" data-done={t("已复制", "Copied")} data-fail={t("没能复制", "Could not copy")}>{t("复制整页代码", "Copy the whole page")}</button>
+        <a class="btn" href={`/demo/${term.slug}`} download={`${term.slug}.html`}>{t("下载文件", "Download the file")}</a>
+      </p>
+    </section>
+  )}
+
+  {(alike.length > 0 || loose) && (
+    <section class="part alike">
+      <header><h2>{t("容易和它弄混", "Easily confused with")}</h2></header>
+      {alike.map(({ to, say: text }) => (
+        <div class:list={["pair", !(demo && to.demo) && "pair--text"]}>
+          {demo && to.demo && (
+            <Fragment>
+              <figure><Demo term={term} label={name(term, lang)} /><figcaption class="card__name">{name(term, lang)}</figcaption></figure>
+              <a class="card" href={href(lang, `/terms/${to.slug}/`)}><Demo term={to} label={name(to, lang)} /><span class="card__name">{name(to, lang)}</span></a>
+            </Fragment>
+          )}
+          <p>{!(demo && to.demo) && <a class="pair__to" href={href(lang, `/terms/${to.slug}/`)}>{name(to, lang)}</a>}{text}</p>
+        </div>
+      ))}
+      {loose && <div class="pair pair--text"><p>{loose}</p></div>}
+    </section>
+  )}
+
+  {body && (
+    <section class="part">
+      <details class="body" open={!demo}>
+        <summary>{t("更多说明", "More about it")}</summary>
+        <div class="prose"><Content /></div>
+      </details>
+    </section>
+  )}
+
+  {more.length > 0 && (
+    <section class="part">
+      <header><h2>{t("接着看", "Look at these next")}</h2><a href={href(lang, `/${term.group.id}/`)}>{t(`全部${term.group.name.zh}`, `All ${term.group.name.en.toLowerCase()}`)}</a></header>
+      <div class={seen ? "wall wall--near" : "index"}>{more.map((x) => <Card term={x} lang={lang} plain={!seen} />)}</div>
+    </section>
+  )}
+
+  <p class="origin">
+    {taken.length > 0 && <Fragment>{t("文字改编自 ", "Text adapted from ")}{taken.map((s, i) => <Fragment>{i > 0 && t("、", ", ")}<a href={s.url}>{s.name}</a>{t(`（${s.license}）`, ` (${s.license})`)}</Fragment>)}{(people.length > 0 || ai) && t("，", ", ")}</Fragment>}{(people.length > 0 || ai) && <Fragment>{before}{people.map((who, i) => <Fragment>{i > 0 && t("、", ", ")}<span class="by" translate="no">{who}</span></Fragment>)}{people.length > 0 && ai && t("和", " and ")}{ai}{after}</Fragment>}{t("，按 CC BY-SA 4.0 发布。", ", under CC BY-SA 4.0.")}
+    {demo && <Fragment>{t("画面由 ", " The demo was written by ")}<span class="by" translate="no">{demo.by ?? "Claude Opus 5.6"}</span>{t(" 编写，在真实浏览器里检查过。", " and checked in a real browser.")}</Fragment>}
+    {" "}<a href={file}>{t("在 GitHub 上修改这个词", "Correct this word on GitHub")}</a>
+  </p>
+</Base>
+<script>
+  import "../scripts/stage";
+</script>
+<style>
+  .term { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 420px); gap: 30px clamp(28px, 3vw, 60px); padding: 40px 0 76px; }
+  .top { grid-column: 1 / -1; }
+  h1 { font: 600 clamp(38px, 4.6vw, 76px)/1.08 var(--word); letter-spacing: -0.012em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.36em; }
+  h1 small { font-size: 0.42em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .top p { margin-top: 14px; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 44em; }
+  .stage { min-width: 0; }
+  .stage .demo { border-radius: 10px; max-height: calc(100vh - 120px); }
+  .stage__view.is-phone { display: grid; place-items: center; padding: 24px 0; background: var(--sunk); border-radius: 10px; }
+  .stage__view.is-phone :global(.demo) { width: 390px; max-width: 100%; height: 800px; max-height: none; aspect-ratio: auto; border-radius: 22px; }
+  .stage__view.is-phone :global(iframe) { width: 100%; height: 100%; transform: none; }
+  .stage__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; color: var(--ink-3); font-size: 14.5px; }
+  .stage__bar a { margin-left: auto; color: var(--ink-2); }
+  .stage__bar a:hover { color: var(--coat); }
+  .seg { display: flex; padding: 3px; border-radius: 8px; background: var(--sunk); }
+  .seg button { border: 0; background: none; padding: 4px 13px; border-radius: 6px; color: var(--ink-2); }
+  .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
+  .side { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+  .side h2 { font: 600 16px/1.4 var(--ui); margin-bottom: 9px; }
+  .tell { padding: 20px 22px 22px; background: var(--panel); border-radius: 10px; }
+  .tell p { font-size: 15px; line-height: 1.7; color: var(--ink-2); max-height: 17em; overflow-y: auto; }
+  .tell .btn { width: 100%; margin-top: 16px; min-height: 42px; }
+  .points li { position: relative; padding: 0 0 9px 20px; line-height: 1.55; }
+  .points li::before { content: ""; position: absolute; left: 1px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink-3); }
+  .also { display: flex; flex-wrap: wrap; gap: 3px 16px; color: var(--ink-2); }
+  .term--text { grid-template-columns: minmax(0, 1fr); }
+  .term--text .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 36px clamp(28px, 3vw, 60px); align-items: start; }
+
+  .code__two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+  .code__box { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border-radius: 10px; overflow: hidden; }
+  .code__bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px 9px 20px; border-bottom: 1px solid var(--rule); }
+  pre { padding: 16px 20px 20px; max-height: 560px; overflow: auto; font: 13px/1.65 var(--mono); tab-size: 2; overflow-wrap: normal; }
+  pre :global(i) { font-style: normal; }
+  pre :global(.k) { color: var(--code-key); } pre :global(.s) { color: var(--code-str); } pre :global(.u) { color: var(--code-num); }
+  pre :global(.n) { color: var(--code-note); } pre :global(.t) { color: var(--code-tag); }
+  .code__all { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 18px; color: var(--ink-2); }
+
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 0.8fr); gap: 16px 26px; align-items: start; }
+  .pair + .pair { margin-top: 44px; }
+  .pair > p { font-size: 17px; line-height: 1.7; max-width: 40em; }
+  .pair--text { grid-template-columns: minmax(0, 1fr); }
+  .pair--text + .pair--text { margin-top: 18px; }
+  .pair__to { font: 600 18px/1.5 var(--word); margin-right: 14px; border-bottom: 1px solid var(--ink-3); }
+  .pair__to:hover { color: var(--coat); border-color: currentColor; }
+
+  .wall--near { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .body summary { font: 500 27px/1.2 var(--word); cursor: pointer; }
+  .prose { max-width: 46em; padding-top: 20px; line-height: 1.72; }
+  .prose :global(h3) { font: 600 17px/1.4 var(--ui); margin: 28px 0 8px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 14px; }
+  .prose :global(li) { margin: 0 0 6px 20px; list-style: disc; }
+  .prose :global(a) { border-bottom: 1px solid var(--ink-3); }
+  .prose :global(code) { font: 0.9em var(--mono); }
+  .prose :global(pre) { background: var(--panel) !important; border-radius: 8px; margin-bottom: 14px; padding: 14px 18px; overflow-x: auto; font: 13px/1.65 var(--mono); tab-size: 2; }
+  .prose :global(pre code) { font: inherit; }
+  .origin { padding-bottom: 20px; color: var(--ink-3); font-size: 14.5px; }
+  .origin a { border-bottom: 1px solid var(--rule); }
+  .origin a:hover { color: var(--ink); }
+
+  @media (max-width: 1100px) {
+    .term { grid-template-columns: minmax(0, 1fr); }
+    .wall--near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .pair > p { grid-column: 1 / -1; }
+  }
+  @media (max-width: 700px) {
+    .term { padding: 24px 0 52px; gap: 22px; }
+    .code__two { grid-template-columns: minmax(0, 1fr); }
+    .wall--near { gap: 26px 14px; }
+    .wall--near :global(.card__name) { font-size: 17px; }
+    .wall--near :global(.card__def) { display: none; }
+    .pair { gap: 12px 14px; }
+    /* a demo that adapts is shown at the phone's own width */
+    .stage__view.is-fluid :global(.demo) { aspect-ratio: auto; height: min(660px, 82vh); max-height: none; }
+    .stage__view.is-fluid :global(iframe) { width: 100%; height: 100%; transform: none; }
+    .seg, .stage__bar span { display: none; }
+  }
+</style>

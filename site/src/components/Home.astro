@@ -1,0 +1,178 @@
+---
+import "../styles/worlds.css";
+import Base from "./Base.astro";
+import Demo from "./Demo.astro";
+import World from "./World.astro";
+import { GROUPS } from "../lib/groups";
+import { GUIDE, href, say, type Lang } from "../lib/i18n";
+import { paint, tidy } from "../lib/paint";
+import { allTerms, brief, bySlug, definition, name, points, type Term } from "../lib/terms";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = say(lang);
+const terms = await allTerms(), map = await bySlug();
+const must = (slug: string) => { const w = map.get(slug); if (!w) throw new Error(`home page: no word ${slug}`); return w; };
+
+// The opening: one interface, one word changed. Each look is written in styles/worlds.css;
+// tone says whether the bar above stands on something light or dark.
+const LOOKS: [slug: string, zh: string, en: string, tone: "light" | "dark"][] = [
+  ["liquid-glass", "液态玻璃", "Liquid Glass", "dark"],
+  ["neubrutalism", "新粗野主义", "Neubrutalism", "light"],
+  ["neumorphism", "新拟态", "Neumorphism", "light"],
+  ["new-chinese-style-ui", "新中式", "New Chinese", "light"],
+  ["risograph-print", "孔版印刷", "Risograph", "light"],
+  ["art-deco", "装饰艺术", "Art Deco", "dark"],
+  ["retro-desktop-os-ui", "复古桌面", "Retro desktop", "dark"],
+  ["blueprint-style", "蓝图", "Blueprint", "dark"]
+];
+const looks = LOOKS.map(([slug, zh, en, tone]) => ({ slug: must(slug).slug, word: t(zh, en), tone, to: href(lang, `/terms/${slug}/`) }));
+
+// Words to point at. The first of each group is on show when the group comes up.
+const PICK: Record<string, string[]> = {
+  styles: ["glassmorphism", "claymorphism", "aurora-ui", "y2k-aesthetic", "bauhaus", "terminal", "e-ink-paper", "vaporwave", "skeuomorphism", "hud-sci-fi-fui"],
+  layouts: ["admin-console-layout", "node-based-editor", "bento-grid", "infinite-canvas", "kanban-board", "masonry-layout", "swimlane-diagram", "three-pane-layout", "wall-display-dashboard", "gantt-chart"],
+  components: ["command-palette", "bottom-sheet", "stepper", "toast", "segmented-control", "data-table", "accordion", "empty-state", "font-picker", "tooltip"],
+  motion: ["shape-morphing", "card-flip", "line-drawing-animation", "loading-skeleton", "stagger-list", "ripple-effect", "odometer-effect", "glitch-effect", "marquee", "parallax-scroll"],
+  art: ["pop-art", "constructivism", "chinese-paper-cutting", "surrealism", "pixel-art", "art-nouveau", "op-art", "cubism", "ascii-art", "isometric-illustration"],
+  type: ["kerning-kerning-pairs", "blackletter", "ligature", "drop-cap", "variable-fonts", "ink-trap", "x-height", "small-caps", "swash-glyph", "slab-serif"],
+  code: ["circuit-breaker", "saga-pattern", "blue-green-deployment", "observer-pattern", "cqrs", "event-sourcing-pattern", "strangler-fig", "testing-pyramid", "bulkhead", "singleton-pattern"],
+  methods: ["five-whys", "chain-of-thought", "pyramid-principle", "eisenhower-matrix", "second-order-thinking", "user-story-mapping", "socratic-method", "a3-problem-solving", "swot", "feynman-technique"]
+};
+const groups = GROUPS.map((g) => {
+  const own = terms.filter((x) => x.group.id === g.id), picked = PICK[g.id].map((s) => map.get(s)).filter((x): x is Term => !!x?.demo && x.group.id === g.id);
+  return { g, total: own.length, words: [...picked, ...own.filter((x) => x.demo && !picked.includes(x))].slice(0, 10) };
+});
+const first = groups[0].words[0];
+
+const ART = ["ukiyo-e", "gothic-stained-glass", "blue-green-landscape", "impressionism", "art-deco", "dunhuang-mural-style", "ink-wash-painting", "suprematism"];
+const art = ART.map((s) => map.get(s)).filter((x): x is Term => !!x?.demo);
+
+// What the page of a word holds, shown with a real one.
+const one = must("bento-grid"), code = (await paint((await tidy(one.demo!.css)).split("\n").slice(0, 16).join("\n"), "css"));
+const shown = terms.filter((x) => x.demo).length, take = terms.filter((x) => x.demo?.css).length;
+const about = t(`只换一个词，出来的就是另一个东西。这里收了 ${terms.length} 个说得准的词，${shown} 个能直接看到效果。`, `Change one word and something else comes out. Here are ${terms.length} words that say it exactly, ${shown} of them with their effect to look at.`);
+---
+<Base lang={lang} path="/" description={about} count="home" over={looks[0].tone}>
+  <section class="hero is-stopped" data-hero>
+    <World lang={lang} look={looks[0].slug}>
+      <div class="say" slot="say">
+        <h1>{t("做一个播放器，要", "Build me a player in")} <a href={looks[0].to} data-word>{looks[0].word}</a></h1>
+        <p>{about}</p>
+        <div class="say__do">
+          <button class="say__find" type="button" data-find>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <span>{t("说说你想要的样子，不用知道它叫什么", "Describe the look, no name needed")}</span><kbd aria-hidden="true">/</kbd>
+          </button>
+        </div>
+      </div>
+      <div class="rail" slot="rail" role="group" aria-label={t("换一个词", "Change the word")}>
+        {looks.map((l, i) => <button type="button" data-look={l.slug} data-tone={l.tone} data-to={l.to} aria-pressed={i === 0 ? "true" : "false"}>{l.word}</button>)}
+        <button class="rail__stop" type="button" data-stop aria-label={t("自动切换", "Change by itself")} aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="is-play" d="M8 5v14l11-7z"/><path class="is-pause" d="M7 5h3.500v14H7zM13.5 5H17v14h-3.500z"/></svg></button>
+      </div>
+    </World>
+  </section>
+
+  <section class="point" data-point>
+    <header><h2><span class="by-pointer">{t("指着一个词，看它的样子", "Point at a word to see it")}</span><span class="by-touch">{t("点一个词，看它的样子", "Tap a word to see it")}</span></h2></header>
+    <div class="point__stage">
+      <a class="card" href={href(lang, `/terms/${first.slug}/`)} data-stage-link>
+        <span class="demo demo--still" data-demo={first.slug} data-label={name(first, lang)} data-still="true" data-eager="true"></span>
+        <span class="point__word"><b data-stage-name>{name(first, lang)}</b><span data-stage-def>{definition(first, lang)}</span></span>
+      </a>
+    </div>
+    <div class="point__list">
+      {groups.map(({ g, total, words }) => (
+        <section data-group>
+          <h3><a href={href(lang, `/${g.id}/`)}>{g.name[lang]}<small>{t(`全部 ${total} 个`, `All ${total}`)}</small></a></h3>
+          <div class="point__own"><Demo term={words[0]} label={name(words[0], lang)} /></div>
+          <p>{words.map((w) => <a href={href(lang, `/terms/${w.slug}/`)} data-show={w.slug} data-def={definition(w, lang)}>{name(w, lang).replace(/\s*[（(].*$| according to .*$/, "")}</a>)}</p>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="gallery" data-gallery>
+    <header>
+      <h2>{t("画也是代码写的", "Paintings, written in code")}</h2><p>{t("每一张都用 HTML、CSS 和 SVG 画成，代码可以拿走。", "Each is drawn in HTML, CSS and SVG, and the code is yours to take.")}</p>
+      <div class="gallery__go"><button type="button" aria-label={t("上一张画", "Previous picture")} data-go="-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" aria-label={t("下一张画", "Next picture")} data-go="1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div>
+    </header>
+    <div class="gallery__row" tabindex="0" role="group" aria-label={t("艺术风格", "Art styles")}>
+      {art.map((w) => <a class="card" href={href(lang, `/terms/${w.slug}/`)}><Demo term={w} label={name(w, lang)} /><span class="card__name">{name(w, lang)}</span></a>)}
+    </div>
+  </section>
+
+  <section class="gives">
+    <header><h2>{t("找到词，带走三样东西", "Find the word, take three things")}</h2><p>{t(`以「${name(one, lang)}」为例。`, `Here with “${name(one, lang)}”.`)}</p></header>
+    <div class="gives__all">
+      <section><h3>{t("认得出它的特征", "How to recognise it")}</h3><Demo term={one} label={name(one, lang)} /><ul>{points(one, lang).slice(0, 3).map((p) => <li>{p}</li>)}</ul></section>
+      <section><h3>{t("一句说给 AI 的话", "A sentence for the AI")}</h3><blockquote id="home-brief">{brief(one, lang)}</blockquote><button class="btn" type="button" data-copy="home-brief" data-done={t("已复制", "Copied")} data-fail={t("没能复制，请手动选中", "Could not copy, select it by hand")}>{t("复制这句话", "Copy this")}</button></section>
+      <section><h3>{t("能直接用的代码", "Code that runs as it is")}</h3><div class="gives__code"><pre><code set:html={code} /></pre></div><a class="btn" href={href(lang, `/terms/${one.slug}/#code`)}>{t("看全部代码", "See all of the code")}</a></section>
+    </div>
+    <p class="gives__sum">{t(`风格、布局、组件、动效、艺术和字体类共 ${take} 个词带可复制的代码，只有 HTML、CSS 和 SVG。`, `${take} words for styles, layouts, components, motion, art and type come with code to copy: HTML, CSS and SVG only.`)}</p>
+  </section>
+
+  <section class="add">
+    <h2>{t("少了哪个词？", "Is a word missing?")}</h2>
+    <p>{t("网站只能看，内容都在 GitHub 上。补一个词、改一句解释、换一个更好的画面，都从那里提交。", "The site is for reading; everything on it lives on GitHub. Add a word, correct an explanation or offer a better demo there.")}</p>
+    <a class="btn btn--main" href={GUIDE(lang)}>{t("到 GitHub 补上", "Add it on GitHub")}</a>
+  </section>
+</Base>
+<script>
+  import "../scripts/hero";
+  import "../scripts/home";
+</script>
+<style>
+  h2 { font: 500 clamp(32px, 3.5vw, 66px)/1.12 var(--word); letter-spacing: -0.012em; text-wrap: balance; }
+
+  .point { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(32px, 4.5vw, 100px); padding-top: clamp(72px, 9vw, 160px); }
+  .point > header { grid-column: 1; padding-bottom: clamp(20px, 3vw, 48px); }
+  .by-touch { display: none; }
+  .point__stage { grid-column: 2; grid-row: 1 / 3; }
+  .point__stage .card { position: sticky; top: clamp(84px, 12vh, 150px); }
+  .point__stage .demo { border-radius: 12px; }
+  .point__word { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 22px; margin-top: 18px; min-height: 3.3em; }
+  .point__word b { font: 600 clamp(24px, 1.8vw, 34px)/1.25 var(--word); }
+  .point__word span { color: var(--ink-2); font-size: clamp(15px, 1vw, 18px); }
+  .point__list { grid-column: 1; }
+  .point__list section { padding: 26px 0 clamp(34px, 4.5vw, 76px); }
+  .point__list h3 { font: 400 16px/1.4 var(--ui); color: var(--ink-2); margin-bottom: 14px; }
+  .point__list h3 a { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .point__list h3 a:hover { color: var(--coat); }
+  .point__list h3 small { font-size: 15px; color: var(--ink-2); }
+  .point__list p { display: flex; flex-wrap: wrap; gap: 4px clamp(16px, 1.7vw, 38px); }
+  .point__list p a { font: 500 clamp(24px, 2.15vw, 44px)/1.4 var(--word); color: var(--ink-3); transition: color 0.2s; }
+  .point__list p a:hover, .point__list p a:focus-visible { color: var(--ink); }
+  .point__list p a.is-on { color: var(--ink); }
+  .point__own { display: none; margin-bottom: 14px; }
+
+  .gallery { padding: clamp(56px, 7vw, 130px) 0; }
+  .gallery header, .gives header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; margin-bottom: clamp(24px, 2.6vw, 48px); }
+  .gallery header p, .gives header p { color: var(--ink-2); font-size: clamp(16px, 1.05vw, 20px); }
+  .gallery__go { display: flex; gap: 8px; margin-left: auto; align-self: center; }
+  .gallery__go button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--rule); border-radius: 50%; background: none; }
+  .gallery__go button:hover { border-color: var(--ink); }
+  .gallery__row { display: flex; gap: clamp(16px, 1.7vw, 36px); margin: 0 calc(-1 * var(--side)); padding: 4px var(--side); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--side); scrollbar-width: none; }
+  .gallery__row .card { flex: none; width: clamp(280px, 44vw, 1080px); scroll-snap-align: start; }
+
+  .gives__all { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3vw, 64px); }
+  .gives__all > section { display: flex; flex-direction: column; align-items: start; gap: 18px; min-width: 0; }
+  h3 { font: 600 17px/1.4 var(--ui); }
+  .gives li { padding: 0 0 8px 18px; position: relative; color: var(--ink-2); } .gives li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 7px; height: 1.5px; background: var(--ink-3); }
+  blockquote { margin: 0; font: 420 clamp(20px, 1.45vw, 28px)/1.6 var(--word); display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; }
+  .gives__code { width: 100%; max-height: 24em; overflow: hidden; border-radius: 10px; background: var(--panel); mask: linear-gradient(#000 65%, transparent); }
+  .gives__code pre { padding: 18px 20px; font: 13px/1.7 var(--mono); white-space: pre-wrap; }
+  .gives__code :global(i) { font-style: normal; } .gives__code :global(.k) { color: var(--code-key); } .gives__code :global(.s) { color: var(--code-str); } .gives__code :global(.u) { color: var(--code-num); } .gives__code :global(.n) { color: var(--code-note); } .gives__code :global(.t) { color: var(--code-tag); }
+  .gives__sum { margin-top: 30px; color: var(--ink-3); }
+
+  .add { display: grid; justify-items: start; gap: 18px; padding: clamp(80px, 10vw, 180px) 0 clamp(60px, 7vw, 120px); }
+  .add p { max-width: 36em; color: var(--ink-2); font-size: clamp(16px, 1.05vw, 20px); }
+  .add .btn { min-height: 46px; padding: 0 22px; margin-top: 6px; }
+
+  @media (max-width: 900px) {
+    .point { grid-template-columns: minmax(0, 1fr); padding-top: 60px; }
+    .point__stage, .by-pointer { display: none; } .point__own { display: block; } .by-touch { display: inline; }
+    .point__list section { padding: 18px 0 34px; }
+    .gallery__row .card { width: 84vw; } .gallery__go { display: none; }
+    .gives__all { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  }
+</style>

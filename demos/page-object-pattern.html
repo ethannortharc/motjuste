@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ferry tests and one renamed button</title>
+<style id="scene">
+:root{--fog:#d3e0de;--ink:#10292e;--slab:#0e3f48;--deep:#092d34;--mist:#a9c9ca;--foam:#eef6f4;--buoy:#ff7a45;--rust:#a8300d;--thin:#8aa6a5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fog)}
+body{overflow:hidden}
+svg{display:block;width:100vw;height:100vh;height:100dvh}
+.phone{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.phone{display:block}}
+text{font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m,.m text{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.h{font-weight:600;letter-spacing:-.01em}
+.b,.b text{font-weight:700}
+.e{text-anchor:end}
+.c{text-anchor:middle}
+.on,.on text{fill:var(--foam)}
+.dim,.dim text{fill:var(--mist)}
+.new{fill:var(--buoy)}
+.rust{fill:var(--rust)}
+.old{text-decoration:line-through}
+.soft{fill:#4a6468}
+.slab{fill:var(--slab)}
+.deep{fill:var(--deep)}
+.site{fill:#fbfdfc}
+.bar{fill:var(--ink)}
+.box{fill:none;stroke:#9db4b3;stroke-width:1.5}
+.pick{fill:#d9e9e6}
+.wire,.pulse,.thin,.in{fill:none;stroke-linejoin:round}
+.wire{stroke:var(--ink);stroke-width:3}
+.thin{stroke:var(--thin);stroke-width:1.5}
+.in{stroke:#5f8f95;stroke-width:1.5}
+.lit{stroke:var(--foam);stroke-width:3}
+.hot{stroke:var(--buoy);stroke-width:5}
+.pulse{stroke:var(--ink);stroke-width:10;stroke-dasharray:5 200;stroke-dashoffset:5;animation:call 7s linear infinite}
+.pulse.p2{stroke:var(--foam);stroke-dasharray:30 200;stroke-dashoffset:30;animation-name:pass}
+.pulse.p3{stroke:var(--rust);stroke-dasharray:12 200;stroke-dashoffset:12;animation-name:reach}
+.press{animation:press 7s linear infinite}
+@keyframes call{0%{stroke-dashoffset:5}45%,100%{stroke-dashoffset:-100}}
+@keyframes pass{0%,44%{stroke-dashoffset:30}54%,100%{stroke-dashoffset:-100}}
+@keyframes reach{0%,54%{stroke-dashoffset:12}76%,100%{stroke-dashoffset:-100}}
+@keyframes press{0%,75%,94%,100%{fill:#ff7a45}79%,86%{fill:#ffb08d}}
+@media (prefers-reduced-motion:reduce){.pulse,.press{animation:none}}
+</style>
+</head>
+<body>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Three tests call reserve() on FerryPage. The site's button was renamed, so one locator inside FerryPage changed and no test did.">
+<defs>
+<g id="wl">
+<path pathLength="100" d="M178 250H330C400 250 390 440 460 440"/>
+<path pathLength="100" d="M178 440H460"/>
+<path pathLength="100" d="M178 630H330C400 630 390 440 460 440"/>
+</g>
+<path id="wm" pathLength="100" d="M628 440H672"/>
+<path id="wr" pathLength="100" d="M890 440H992"/>
+</defs>
+
+<g class="h" font-size="36">
+<text x="48" y="96">3 tests</text>
+<text x="48" y="740">0 edits</text>
+<text x="968" y="96">Ferry site</text>
+<text x="968" y="740" font-size="30" class="rust">button renamed</text>
+</g>
+
+<g class="thin">
+<path d="M192 216H330C400 216 390 270 460 270M192 406H330C400 406 390 270 460 270"/>
+<path d="M244 284H330C400 284 390 610 460 610M244 474H330C400 474 390 610 460 610M234 664H330C400 664 390 610 460 610"/>
+</g>
+<use href="#wl" class="wire"/>
+<use href="#wl" class="pulse"/>
+
+<g class="b" font-size="19">
+<text x="48" y="186">holds a seat</text>
+<text x="48" y="376">boat is full</text>
+<text x="48" y="600">none picked</text>
+</g>
+<g class="m soft" font-size="17">
+<text class="soft" x="48" y="222">pick("09:40")</text>
+<text class="soft" x="48" y="290">expect "Seat held"</text>
+<text class="soft" x="48" y="412">pick("18:15")</text>
+<text class="soft" x="48" y="480">expect "Boat full"</text>
+<text class="soft" x="48" y="670">expect "Pick one"</text>
+</g>
+<g class="m b" font-size="22">
+<text x="48" y="257">reserve()</text>
+<text x="48" y="447">reserve()</text>
+<text x="48" y="637">reserve()</text>
+</g>
+
+<rect class="slab" x="460" y="32" width="430" height="736" rx="5"/>
+<rect class="deep" x="672" y="136" width="218" height="552"/>
+<rect class="new" x="672" y="382" width="218" height="92"/>
+<text class="m b on" x="486" y="97" font-size="40">FerryPage</text>
+<g class="dim" font-size="18">
+<text x="488" y="174">actions</text>
+<text x="696" y="174">locators</text>
+</g>
+<path class="in" d="M572 270H686M596 610H686"/>
+<use href="#wm" class="in lit"/>
+<use href="#wm" class="pulse p2"/>
+<g class="m on" font-size="20">
+<text x="488" y="277">pick()</text>
+<text x="488" y="617">notice()</text>
+<text class="b" x="488" y="448" font-size="24">reserve()</text>
+</g>
+<g class="m dim" font-size="20">
+<text x="696" y="277">#sailings</text>
+<text x="696" y="617">#notice</text>
+</g>
+<g class="m">
+<text class="old" x="696" y="414" font-size="19">#book</text>
+<text class="b" x="696" y="449" font-size="25">#hold-seat</text>
+</g>
+<text class="h new" x="696" y="740" font-size="36">1 edit</text>
+
+<rect class="site" x="968" y="136" width="264" height="552" rx="4"/>
+<path class="bar" d="M968 176V140q0-4 4-4h256q4 0 4 4v36z"/>
+<text class="on" x="988" y="162" font-size="17">Tern Island Ferry</text>
+<rect class="pick" x="992" y="222" width="216" height="32"/>
+<path class="box" d="M992 222h216v96H992zM992 254h216M992 286h216"/>
+<g font-size="17">
+<text class="b" x="1008" y="244">09:40</text>
+<text x="1008" y="276">12:10</text>
+<text class="soft" x="1008" y="308">18:15</text>
+<text class="soft e" x="1192" y="308">full</text>
+</g>
+<path class="thin" d="M890 270H992M890 610H992"/>
+<text class="old soft" x="992" y="396" font-size="18">Book</text>
+<rect class="new press" x="992" y="410" width="216" height="60" rx="3"/>
+<text class="b c" x="1100" y="448" font-size="24">Hold seat</text>
+<use href="#wr" class="wire hot"/>
+<use href="#wr" class="pulse p3"/>
+<rect class="box" x="992" y="586" width="216" height="48"/>
+<text class="c" x="1100" y="616" font-size="18">Seat held</text>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="Three tests call reserve() on FerryPage. The site's button was renamed, so one locator inside FerryPage changed and no test did.">
+<defs>
+<g id="vl">
+<path pathLength="100" d="M28 113H20V190H17q-8 0-8 8V388q0 8 8 8H22"/>
+<path pathLength="100" d="M150 113H142V190H17q-8 0-8 8V388q0 8 8 8H22"/>
+<path pathLength="100" d="M272 91H264V190H17q-8 0-8 8V388q0 8 8 8H22"/>
+</g>
+<path id="vm" pathLength="100" d="M154 396H190"/>
+<path id="vr" pathLength="100" d="M368 396H373q8 0 8 8V678q0 8-8 8H344"/>
+</defs>
+
+<g class="h" font-size="26">
+<text x="20" y="40">3 tests</text>
+<text class="e" x="368" y="40">0 edits</text>
+<text x="22" y="532">Ferry site</text>
+<text class="e rust" x="368" y="532" font-size="20">button renamed</text>
+</g>
+
+<use href="#vl" class="wire"/>
+<use href="#vl" class="pulse" style="stroke-width:8"/>
+<g class="b" font-size="15">
+<text x="20" y="72">holds a seat</text>
+<text x="142" y="72">boat is full</text>
+<text x="264" y="72">none picked</text>
+</g>
+<g class="m" font-size="13">
+<text class="soft" x="30" y="95">pick("09:40")</text>
+<text class="soft" x="30" y="141">expect</text>
+<text class="soft" x="30" y="159">"Seat held"</text>
+<text class="soft" x="152" y="95">pick("18:15")</text>
+<text class="soft" x="152" y="141">expect</text>
+<text class="soft" x="152" y="159">"Boat full"</text>
+<text class="soft" x="274" y="119">expect</text>
+<text class="soft" x="274" y="137">"Pick one"</text>
+</g>
+<g class="m b" font-size="15">
+<text x="31" y="118">reserve()</text>
+<text x="153" y="118">reserve()</text>
+<text x="275" y="96">reserve()</text>
+</g>
+
+<rect class="slab" x="22" y="210" width="346" height="284" rx="4"/>
+<rect class="deep" x="190" y="268" width="178" height="226"/>
+<rect class="new" x="190" y="350" width="178" height="68"/>
+<text class="m b on" x="38" y="249" font-size="27">FerryPage</text>
+<text class="h new e" x="352" y="249" font-size="26">1 edit</text>
+<g class="dim" font-size="14">
+<text x="38" y="293">actions</text>
+<text x="206" y="293">locators</text>
+</g>
+<path class="in" d="M106 322H198M126 454H198"/>
+<use href="#vm" class="in lit"/>
+<use href="#vm" class="pulse p2" style="stroke-width:8"/>
+<g class="m on" font-size="16">
+<text x="38" y="327">pick()</text>
+<text x="38" y="459">notice()</text>
+<text class="b" x="38" y="402" font-size="19">reserve()</text>
+</g>
+<g class="m dim" font-size="16">
+<text x="206" y="327">#sailings</text>
+<text x="206" y="459">#notice</text>
+</g>
+<g class="m">
+<text class="old" x="206" y="374" font-size="15">#book</text>
+<text class="b" x="206" y="403" font-size="21">#hold-seat</text>
+</g>
+
+<rect class="site" x="22" y="546" width="346" height="240" rx="4"/>
+<path class="bar" d="M22 576V550q0-4 4-4h338q4 0 4 4v26z"/>
+<text class="on" x="38" y="566" font-size="14">Tern Island Ferry</text>
+<rect class="pick" x="46" y="590" width="96" height="34"/>
+<path class="box" d="M46 590h298v34H46zM142 590v34M238 590v34"/>
+<g font-size="15">
+<text class="b c" x="94" y="612">09:40</text>
+<text class="c" x="190" y="612">12:10</text>
+<text class="soft c" x="291" y="612">18:15 full</text>
+</g>
+<text class="old soft" x="46" y="652" font-size="15">Book</text>
+<rect class="new press" x="46" y="662" width="298" height="48" rx="3"/>
+<text class="b c" x="195" y="693" font-size="20">Hold seat</text>
+<use href="#vr" class="wire hot" style="stroke-width:4"/>
+<use href="#vr" class="pulse p3" style="stroke-width:8;stroke-dasharray:5 200"/>
+<rect class="box" x="46" y="728" width="298" height="40"/>
+<text class="c" x="195" y="753" font-size="15">Seat held</text>
+</svg>
+
+</body>
+</html>

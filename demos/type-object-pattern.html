@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Quillmoor seed bed</title>
+<style id="scene">
+:root{--sky:#c6dcd2;--soil:#2c2127;--ink:#22302b;--paper:#efe6d8;--t:max(16px,calc(50vh - 372px));--ground:calc(var(--t) + 420px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--soil);color:var(--ink);font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT",Candara,"Trebuchet MS",sans-serif}
+main{position:relative;overflow:hidden;min-height:max(100vh,776px);padding:var(--t) 32px 0;display:grid;grid-template-columns:206px repeat(4,minmax(0,1fr));column-gap:20px;align-items:start;align-content:start}
+main::before{content:"";position:absolute;inset:0 0 auto;height:var(--ground);background:var(--sky)}
+main>*{position:relative}
+.a,.b{grid-area:1/1}
+.a{height:404px;display:flex;flex-direction:column;justify-content:flex-end}
+.b{margin-top:520px;color:var(--paper)}
+.big{font-size:52px;line-height:1;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+code{display:block;font:600 22px/1.4 ui-monospace,Menlo,Consolas,monospace}
+code+code,.b small{font-size:16px;font-weight:400}
+.b small{display:block;line-height:1.5}
+.n{display:inline-grid}
+.n i{grid-area:1/1;font-style:normal}
+.n i+i{opacity:0}
+
+article{grid-row:1;min-width:0}
+svg{display:block;width:240px;height:520px;margin:0 auto}
+.s1{color:#8d5cb8}.s2{color:#dd9a24}.s3{color:#fcfbf4}.s4{color:#f9603a}
+.st{stroke:#2f6b52;stroke-width:5;fill:none}
+.r,.d{fill:none;stroke:#7d655f;stroke-width:3}
+.d{stroke:currentColor;stroke-width:9;stroke-linecap:round;stroke-dasharray:.1 28;animation:flow 2.6s linear infinite}
+text{font-size:14px;fill:var(--ink);text-anchor:middle}
+
+.slot{border-radius:4px;outline:2px dashed #7d655f;outline-offset:-2px}
+.card{position:relative;background:var(--paper);color:var(--soil);border-radius:4px;padding:12px 16px 8px}
+.card h2{font-size:24px;line-height:30px;font-weight:600}
+.card div{display:flex;justify-content:space-between;align-items:center;height:38px;border-top:1px solid #2c212740}
+dt{font-size:16px}
+dd{font-size:23px;font-weight:600;white-space:nowrap}
+dd i{display:block;width:52px;height:20px;border:2px solid var(--soil);border-radius:2px}
+.s1 dd i{background:#8d5cb8}.s2 dd i{background:#dd9a24}.s3 dd i{background:#fcfbf4}.s4 dd i{background:#f9603a}
+.s4 .card{background:#f9603a}
+.flag{position:absolute;top:100%;left:0;right:0;padding-top:8px;color:#ff7a57;font-size:18px;line-height:1.2;font-weight:600}
+
+.s4 .card{--out:translateY(290px);animation:card 14s ease-in-out infinite}
+.s4 .rise{--down:400px;animation:rise 14s ease-in-out infinite}
+.s4 .y .rise{--down:260px}
+.s4 .r{animation:root 14s linear infinite}
+.s4 .d{animation:flow 2.6s linear infinite,root 14s linear infinite}
+.n i{animation:four 14s linear infinite}
+.n i+i{animation-name:three}
+@keyframes flow{to{stroke-dashoffset:-28.1px}}
+@keyframes rise{0%,56%{transform:none}63%,83%{transform:translateY(var(--down))}94%,100%{transform:none}}
+@keyframes root{0%,60%{opacity:1}64%,80%{opacity:0}84%,100%{opacity:1}}
+@keyframes card{0%,64%{transform:none}69%,74%{transform:var(--out)}80%,100%{transform:none}}
+@keyframes four{0%,67%{opacity:1}67.5%,77%{opacity:0}77.5%,100%{opacity:1}}
+@keyframes three{0%,67%{opacity:0}67.5%,77%{opacity:1}77.5%,100%{opacity:0}}
+
+@media (max-width:1139px){
+:root{--t:max(18px,calc(50vh - 368px));--ground:calc(var(--t) + 333px)}
+main{min-height:max(100vh,740px);padding-inline:max(12px,calc(50vw - 260px));grid-template-columns:repeat(4,minmax(0,1fr));column-gap:6px}
+.a{grid-area:1/1/2/5;height:64px;justify-content:flex-start}
+.b{grid-area:3/1/4/5;margin-top:18px}
+.big{font-size:44px}
+code{font-size:19px}
+code+code,.b small{font-size:14px}
+article{grid-row:2}
+svg{width:153.6px;height:332.8px;margin:0 0 0 -18px}
+.y{transform:translateX(-42px)}
+.tag{display:none}
+.card{padding:8px 5px 4px 7px}
+.card h2{font-size:13px;line-height:20px}
+.card div{display:block;height:48px;padding-top:4px}
+dt{font-size:12px;line-height:15px}
+dd{font-size:19px;line-height:24px}
+dd i{width:40px;height:18px;margin-top:3px}
+.flag{font-size:13px;right:-6px}
+}
+@media (prefers-reduced-motion:reduce){*,.s4 *{animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<clipPath id="up"><path d="M-99-9H340V420H-99Z"/></clipPath>
+<path id="p" d="M0-6C-14-16-14-46 0-48C14-46 14-16 0-6Z" fill="currentColor" stroke="#2c2127" stroke-opacity=".35"/>
+<circle id="c" r="11" fill="#3a2530"/>
+<g id="w5"><use href="#p" transform="scale(1.6 1)"/></g>
+<g id="w6"><use href="#p" transform="scale(1.35 1)"/></g>
+<g id="w12"><use href="#p" transform="scale(.8 1)"/><use href="#p" transform="rotate(30) scale(.8 1)"/><use href="#p" transform="rotate(60) scale(.8 1)"/></g>
+<g id="w8"><use href="#p"/><use href="#p" transform="rotate(45)"/></g>
+<g id="f5"><use href="#w5"/><use href="#w5" transform="rotate(72)"/><use href="#w5" transform="rotate(144)"/><use href="#w5" transform="rotate(216)"/><use href="#w5" transform="rotate(288)"/><use href="#c"/></g>
+<g id="f6"><use href="#w6"/><use href="#w6" transform="rotate(60)"/><use href="#w6" transform="rotate(120)"/><use href="#w6" transform="rotate(180)"/><use href="#w6" transform="rotate(240)"/><use href="#w6" transform="rotate(300)"/><use href="#c"/></g>
+<g id="f12"><use href="#w12"/><use href="#w12" transform="rotate(90)"/><use href="#w12" transform="rotate(180)"/><use href="#w12" transform="rotate(270)"/><use href="#c"/></g>
+<g id="f8"><use href="#w8"/><use href="#w8" transform="rotate(90)"/><use href="#w8" transform="rotate(180)"/><use href="#w8" transform="rotate(270)"/><use href="#c"/></g>
+<path id="l" d="M0 0C-10-16-26-18-34-14C-28-2-14 4 0 0Z" fill="#2f6b52"/>
+<path id="ra" d="M120 520C120 470 80 480 80 420"/>
+<path id="rb" d="M120 520C120 470 170 480 170 420"/>
+<rect id="g" y="398" width="46" height="20" rx="2" fill="#f6f1e4"/>
+</defs>
+</svg>
+<main aria-label="Eight plants of one class, each rooted in a row of species data. A fourth species is added as a new row, and its plants grow.">
+<div class="a"><p class="big">1 class</p><code>Plant</code><code>grow() bloom()</code></div>
+<div class="b"><p class="big"><span class="n"><i>4</i><i aria-hidden="true">3</i></span> rows</p><code>Species</code><small>data, not code</small></div>
+
+<article class="s1">
+<svg viewBox="0 0 240 520" aria-hidden="true">
+<g><use href="#ra" class="r"/><use href="#ra" class="d"/><path class="st" d="M80 420V182"/><use href="#l" x="80" y="325"/><use href="#f5" transform="translate(80 182)"/><g class="tag"><use href="#g" x="88"/><text x="111" y="413">Otto</text></g></g>
+<g class="y"><use href="#rb" class="r"/><use href="#rb" class="d"/><path class="st" d="M170 420V277"/><use href="#l" transform="translate(170 368) scale(.7)"/><use href="#f5" transform="translate(170 277) scale(.66)"/><g class="tag"><use href="#g" x="178"/><text x="201" y="413">Bea</text></g></g>
+</svg>
+<div class="slot"><div class="card"><h2>Duskbell</h2><dl><div><dt>height</dt><dd>70 cm</dd></div><div><dt>petals</dt><dd>5</dd></div><div><dt>colour</dt><dd><i></i></dd></div></dl></div></div>
+</article>
+
+<article class="s2">
+<svg viewBox="0 0 240 520" aria-hidden="true">
+<g><use href="#ra" class="r"/><use href="#ra" class="d"/><path class="st" d="M80 420V250"/><use href="#l" x="80" y="360"/><use href="#f12" transform="translate(80 250)"/><g class="tag"><use href="#g" x="88"/><text x="111" y="413">Ivo</text></g></g>
+<g class="y"><use href="#rb" class="r"/><use href="#rb" class="d"/><path class="st" d="M170 420V318"/><use href="#l" transform="translate(170 385) scale(.6)"/><use href="#f12" transform="translate(170 318) scale(.62)"/><g class="tag"><use href="#g" x="178"/><text x="201" y="413">Mina</text></g></g>
+</svg>
+<div class="slot"><div class="card"><h2>Brassling</h2><dl><div><dt>height</dt><dd>50 cm</dd></div><div><dt>petals</dt><dd>12</dd></div><div><dt>colour</dt><dd><i></i></dd></div></dl></div></div>
+</article>
+
+<article class="s3">
+<svg viewBox="0 0 240 520" aria-hidden="true">
+<g><use href="#ra" class="r"/><use href="#ra" class="d"/><path class="st" d="M80 420V301"/><use href="#l" x="80" y="390"/><use href="#f6" transform="translate(80 301)"/><g class="tag"><use href="#g" x="88"/><text x="111" y="413">Lupe</text></g></g>
+<g class="y"><use href="#rb" class="r"/><use href="#rb" class="d"/><path class="st" d="M170 420V360"/><use href="#l" transform="translate(170 407) scale(.5)"/><use href="#f6" transform="translate(170 360) scale(.5)"/><g class="tag"><use href="#g" x="178"/><text x="201" y="413">Fritz</text></g></g>
+</svg>
+<div class="slot"><div class="card"><h2>Paperstar</h2><dl><div><dt>height</dt><dd>35 cm</dd></div><div><dt>petals</dt><dd>6</dd></div><div><dt>colour</dt><dd><i></i></dd></div></dl></div></div>
+</article>
+
+<article class="s4">
+<svg viewBox="0 0 240 520" aria-hidden="true">
+<g><use href="#ra" class="r"/><use href="#ra" class="d"/><g clip-path="url(#up)"><g class="rise"><path class="st" d="M80 420V80"/><use href="#l" x="80" y="290"/><use href="#l" transform="translate(80 172) scale(-.9 .9)"/><use href="#f8" transform="translate(80 80)"/><g class="tag"><use href="#g" x="88"/><text x="111" y="413">Juno</text></g></g></g></g>
+<g class="y"><use href="#rb" class="r"/><use href="#rb" class="d"/><g clip-path="url(#up)"><g class="rise"><path class="st" d="M170 420V216"/><use href="#l" transform="translate(170 340) scale(.7)"/><use href="#f8" transform="translate(170 216) scale(.66)"/><g class="tag"><use href="#g" x="178"/><text x="201" y="413">Wim</text></g></g></g></g>
+</svg>
+<div class="slot"><div class="card"><h2>Emberlace</h2><dl><div><dt>height</dt><dd>100 cm</dd></div><div><dt>petals</dt><dd>8</dd></div><div><dt>colour</dt><dd><i></i></dd></div></dl><p class="flag">new row, same class</p></div></div>
+</article>
+</main>
+</body>
+</html>

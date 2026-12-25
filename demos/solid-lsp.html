@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three spans, one promise</title>
+<style id="scene">
+:root{--rock:#14302e;--sky:#dcebe4;--gorge:#8fbcb3;--sun:#ffc233;--red:#d8362a;--stone:#efe3c4;--steel:#24557d;--pale:#eef5ef}
+*{box-sizing:border-box;margin:0}
+body{background:var(--rock);color:var(--pale);font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:26px;padding:30px 32px 24px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+header,main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+header{align-items:center}
+main{flex:1}
+.promise{grid-column:span 2;display:flex;align-items:center;gap:22px}
+.promise svg{width:104px;flex:none}
+.promise p{font-size:18px;font-weight:600;color:var(--sun);margin-bottom:4px}
+h1{font-size:38px;line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:15em;text-wrap:balance}
+.client{display:flex;align-items:center;gap:16px}
+.client svg{width:88px;flex:none}
+.client code{display:block;font-size:19px;font-weight:600;color:var(--sun)}
+.client span{display:block;font-size:16px;margin-top:4px}
+figure{display:flex;flex-direction:column;min-width:0}
+.scene{position:relative;flex:1;min-height:250px;overflow:hidden;background:var(--gorge)}
+.scene::before{content:"";position:absolute;left:20%;right:20%;bottom:0;height:22px;background:#3d8089}
+.scene svg{position:absolute;left:0;top:64px;width:100%;height:100%;overflow:visible}
+.bad .scene{background:#f2a38c}
+.bad .scene::before{background:#c9604c}
+figcaption{padding-top:14px;min-height:92px}
+h2{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+h2 code{font-size:15px;font-weight:400;letter-spacing:0;color:#a9c9c1}
+figcaption p{font-size:17px;line-height:1.35;margin-top:5px}
+.bad h2,.bad h2 code{color:#ff9d86}
+.bad h2 code{text-decoration:line-through}
+text{font:700 15px "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;fill:#14302e}
+.ring{fill:#fff;stroke:var(--rock);stroke-width:4}
+.bad .ring{stroke:var(--red)}
+.pole{stroke:var(--rock);stroke-width:4}
+.mark{fill:#1f7a5c}
+.bad .mark{fill:var(--red)}
+.tick{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.truss{fill:none;stroke:var(--steel);stroke-width:5;stroke-linejoin:round}
+.rope{fill:none;stroke:#7c1d16;stroke-width:3;stroke-linecap:round}
+.plank{fill:none;stroke:#7c1d16;stroke-width:7}
+.go{transform:translate(177px,92px);animation:go 15s linear -9s infinite}
+.two .go{animation-delay:-5.6s}
+.rock{transform-origin:52px 0;animation:teeter 3.6s ease-in-out infinite alternate}
+.fall path{fill:none;stroke:#7c1d16;stroke-width:6;animation:fall 6s ease-in infinite}
+.fall path:nth-child(2){animation-delay:-2s}
+.fall path:nth-child(3){animation-delay:-4s}
+@keyframes go{from{transform:translate(-70px,92px)}to{transform:translate(430px,92px)}}
+@keyframes teeter{from{transform:rotate(0)}to{transform:rotate(5deg)}}
+@keyframes fall{0%{transform:translateY(-8px);opacity:0}12%{opacity:1}100%{transform:translateY(330px);opacity:1}}
+@media (max-width:1100px){
+body{gap:12px;padding:14px 12px 8px;max-width:640px;margin:auto}
+header,main{grid-template-columns:minmax(0,1fr)}
+header{row-gap:8px}
+main{row-gap:9px}
+.promise{grid-column:auto;gap:12px}
+.promise svg{width:62px}
+.promise p{font-size:14px;margin-bottom:1px}
+h1{font-size:21px}
+.client{gap:12px}
+.client svg{width:62px}
+.client code{font-size:15px}
+.client span{font-size:14px;margin-top:0}
+.scene{min-height:0;flex:none;aspect-ratio:420/174}
+.scene::before{height:7px}
+.scene svg{top:0}
+figcaption{padding-top:5px;min-height:0}
+h2{font-size:19px}
+h2 code{font-size:13px}
+figcaption p{font-size:14px;line-height:1.3;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.go,.rock,.fall path{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="truck">
+<path d="M0-37H42V-8H0ZM44-29H56L65-18V-8H44Z" fill="#ffc233"/>
+<path d="M49-25H55L60-18H49Z" fill="#14302e"/>
+<path d="M0-8H65" stroke="#5b4310" stroke-width="3"/>
+<g fill="#14302e" stroke="#eef5ef" stroke-width="2"><circle cx="12" cy="-6" r="5.5"/><circle cx="53" cy="-6" r="5.5"/></g>
+<text x="21" y="-17">9 t</text>
+</g>
+<path id="cliff" d="M-4 92H100V172H114L109 236L119 300L111 380L117 460V900H-4Z" fill="#14302e"/>
+<g id="land">
+<path d="M-4-200H424V92H-4Z" fill="#dcebe4"/>
+<use href="#cliff"/>
+<use href="#cliff" transform="translate(420) scale(-1 1)"/>
+<path class="pole" d="M50 92V44M370 92V44"/>
+</g>
+</defs>
+</svg>
+
+<header>
+<div class="promise">
+<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring" cx="22" cy="22" r="19.5"/><text x="22" y="27.3">10 t</text></svg>
+<div><p>What every Bridge promises</p><h1>Any truck up to 10 t reaches the far bank.</h1></div>
+</div>
+<div class="client">
+<svg viewBox="-1 -39 68 41" aria-hidden="true"><use href="#truck"/></svg>
+<div><code>cross(truck, bridge)</code><span>The driver never asks which one.</span></div>
+</div>
+</header>
+
+<main>
+<figure>
+<div class="scene">
+<svg viewBox="0 0 420 700" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A 9 tonne truck crosses a stone arch and reaches the far bank">
+<use href="#land"/>
+<circle class="ring" cx="50" cy="26" r="19.5"/><text x="50" y="31.3">10 t</text>
+<circle class="mark" cx="370" cy="26" r="20"/><path class="tick" d="M361 27L368 34L380 19"/>
+<path d="M98 92H322V172H308A98 60 0 0 0 112 172H98Z" fill="#efe3c4"/>
+<path d="M107 172A103 66 0 0 1 313 172" fill="none" stroke="#c4ae7c" stroke-width="10" stroke-dasharray="14 3"/>
+<g class="go"><use href="#truck"/></g>
+</svg>
+</div>
+<figcaption><h2>StoneArch <code>extends Bridge</code></h2><p>Takes 10 t. Promise kept.</p></figcaption>
+</figure>
+
+<figure class="two">
+<div class="scene">
+<svg viewBox="0 0 420 700" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The same truck crosses a steel truss and reaches the far bank">
+<use href="#land"/>
+<circle class="ring" cx="50" cy="26" r="19.5"/><text x="50" y="31.3">40 t</text>
+<circle class="mark" cx="370" cy="26" r="20"/><path class="tick" d="M361 27L368 34L380 19"/>
+<path class="truss" d="M101 93L137 46H283L319 93M137 46L173 93L210 46L247 93L283 46M137 46V93M210 46V93M283 46V93"/>
+<path d="M98 92H322V102H98Z" fill="#24557d"/>
+<g class="go"><use href="#truck"/></g>
+</svg>
+</div>
+<figcaption><h2>SteelTruss <code>extends Bridge</code></h2><p>Takes 40 t. Doing more is fine.</p></figcaption>
+</figure>
+
+<figure class="bad">
+<div class="scene">
+<svg viewBox="0 0 420 700" preserveAspectRatio="xMidYMin slice" role="img" aria-label="The same truck breaks a rope bridge and never reaches the far bank">
+<use href="#land"/>
+<circle class="ring" cx="50" cy="26" r="19.5"/><text x="50" y="31.3">2 t</text>
+<circle class="mark" cx="370" cy="26" r="20"/><path class="tick" d="M362 18L378 34M378 18L362 34"/>
+<g class="fall"><path d="M224 168l13 6"/><path d="M252 186l10-9"/><path d="M206 204l14-3"/></g>
+<path class="rope" d="M96 92V62M324 92V62M96 65C110 68 120 80 113 95M324 65C300 78 284 112 291 148M98 91L200 160L322 91"/>
+<path class="plank" d="M101 95L200 161" stroke-dasharray="9 3"/>
+<path class="plank" d="M208 157L318 95" stroke-dasharray="9 21"/>
+<g transform="translate(139 116) rotate(33.7)"><g class="rock"><use href="#truck"/></g></g>
+</svg>
+</div>
+<figcaption><h2>RopeBridge <code>extends Bridge</code></h2><p>Takes only 2 t, so it can’t stand in for a Bridge.</p></figcaption>
+</figure>
+</main>
+</body>
+</html>

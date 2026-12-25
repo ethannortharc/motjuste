@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltmarsh Notes: The long stillness</title>
+<style id="core">
+.sticky-header{
+  --sticky-header-height:60px;                  /* slim height once the page is scrolled */
+  --sticky-header-extra:36px;                   /* extra height at the page top (0px for none) */
+  --sticky-header-tint:rgb(251 247 238/.7);     /* glass colour, keep it see-through */
+  --sticky-header-blur:12px;                    /* frost strength */
+  --sticky-header-ink:#22323f;                  /* text and action button */
+  --sticky-header-gutter:clamp(14px,4vw,48px);  /* side padding */
+  position:sticky;
+  top:calc(var(--sticky-header-extra)*-1);      /* lets the extra height scroll away */
+  z-index:10;
+  box-sizing:border-box;
+  height:calc(var(--sticky-header-height) + var(--sticky-header-extra));
+  padding:calc(var(--sticky-header-extra)/2) var(--sticky-header-gutter) 0;
+  color:var(--sticky-header-ink);
+  background:var(--sticky-header-tint);
+  backdrop-filter:blur(var(--sticky-header-blur));
+  box-shadow:0 1px 0 rgb(34 50 63/.24),0 14px 24px -14px rgb(34 50 63/.6);
+  font:600 15px/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.sticky-header__bar{
+  position:sticky;top:0;                        /* keeps the row centred as the bar slims */
+  display:flex;align-items:center;gap:clamp(12px,3vw,34px);
+  height:var(--sticky-header-height);
+}
+.sticky-header a{color:inherit;text-decoration:none;white-space:nowrap}
+.sticky-header a:focus-visible{outline:2px solid;outline-offset:3px;border-radius:4px}
+.sticky-header__brand{
+  display:flex;align-items:center;gap:10px;margin-right:auto;
+  font:600 20px/1 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+}
+.sticky-header__brand svg{width:32px;height:32px;fill:var(--sticky-header-ink)}
+.sticky-header__links{display:flex;gap:clamp(13px,2.4vw,30px)}
+.sticky-header__links a{padding:10px 0}
+.sticky-header__links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sticky-header .sticky-header__action{
+  padding:10px 15px;border-radius:7px;
+  color:#fbf7ee;background:var(--sticky-header-ink);
+}
+.sticky-header .sticky-header__action:hover{background:#40596e}
+.sticky-header .sticky-header__action:focus-visible{outline-color:var(--sticky-header-ink);border-radius:7px}
+/* stand-in for your page: any content taller than the window */
+.sticky-header__page{
+  box-sizing:border-box;min-height:130vh;padding:56px clamp(18px,4vw,48px);
+  color:#22323f;background:#f3ecdc;
+  font:18px/28px "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+}
+@media (max-width:640px){
+  .sticky-header{font-size:14px}
+  .sticky-header__brand span{display:none}
+}
+@supports not (backdrop-filter:blur(1px)){
+  .sticky-header{--sticky-header-tint:rgb(251 247 238/.93)}
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#9db0ba,#5f7889)}
+.backdrop{position:fixed;inset:0;width:100%;height:100%;color:#3f566b;opacity:.55}
+.window{
+  position:relative;display:grid;grid-template-rows:36px minmax(0,1fr);
+  width:min(1120px,100% - 16px);height:min(740px,100% - 16px);
+  border-radius:12px;overflow:hidden;background:#2a3b4a;
+  box-shadow:0 0 0 1px rgb(34 50 63/.5),0 30px 60px -18px rgb(20 32 42/.65);
+}
+.chrome{
+  display:grid;place-items:center;font:12px/1 system-ui,sans-serif;color:#c3ced4;
+  background:radial-gradient(circle,#71889a 5px,#0000 5.6px) 12px 50%/18px 18px repeat-x;
+  background-clip:content-box;padding:0 calc(100% - 66px) 0 12px;white-space:nowrap;
+}
+.chrome span{position:absolute;left:50%;translate:-50%;padding:5px 22px;border-radius:6px;background:#3a4e5f}
+
+/* opens at the end by itself, then the brief hold below moves it to mid-article */
+.view{display:flex;flex-direction:column-reverse;overflow:hidden auto;scroll-padding-top:76px;scroll-snap-type:y mandatory;background:#f3ecdc}
+.view:focus-visible{outline:3px solid #e0985a;outline-offset:-3px}
+.view::-webkit-scrollbar{width:8px}
+.view::-webkit-scrollbar-track{background:#e4dac4}
+.view::-webkit-scrollbar-thumb{background:#71889a;border-radius:4px}
+.here{position:absolute;top:calc(24.3% + 16px);height:1px;width:1px;animation:hold .8s}
+@keyframes hold{from,to{scroll-snap-align:start}}
+@media (prefers-reduced-motion:no-preference){.view:focus-within{scroll-behavior:smooth}}
+
+.page{flex:none;color:#22323f;font:18px/28px "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif}
+.page .sticky-header__page{min-height:0;padding-bottom:88px}
+h1,h2{font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h1{margin:0 0 28px;max-width:9ch;font-size:clamp(56px,10vw,124px);line-height:.95}
+h2{margin:40px 0 16px;font-size:clamp(33px,3.4vw,42px);line-height:1.08}
+p{margin:0 0 14px;max-width:34em}
+.read{display:grid;grid-template-columns:minmax(0,1fr) 50%}
+.prose{padding:16px 56px 60px 48px}
+figure{margin:0}
+.plate{position:relative}
+.plate svg{display:block;width:100%;height:auto}
+figcaption{padding:12px 18px;font-size:15px;line-height:22px;color:#4d606e}
+.tides{padding:40px 48px 60px;color:#f3ecdc;background:#3f566b}
+.tides h2,.log h2{margin-top:0}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 0}
+dt{font-size:15px;color:#d5dde0}
+dd{margin:6px 0 0;font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.03em}
+.log{padding:56px 48px 72px}
+ul{margin:24px 0 48px;padding:0;list-style:none}
+li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid #c9bb9b}
+li b{font-weight:500;color:#9a5420}
+@media (max-width:640px){
+  .read{display:block}
+  .read{display:flex;flex-direction:column}
+  .read figure{order:-1}
+  .prose{padding:12px 18px 48px}
+  .tides,.log{padding-inline:18px}
+}
+</style>
+</head>
+<body>
+<svg class="backdrop" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <use href="#reed" transform="translate(22 810) scale(1.2)"/><use href="#reed" transform="translate(58 810) scale(-.85 .95)"/>
+  <use href="#reed" transform="translate(1262 810) scale(-1.1 1.4)"/><use href="#reed" transform="translate(1226 810) scale(.8)"/>
+</svg>
+
+<div class="window">
+  <div class="chrome"><span>saltmarshnotes.example</span></div>
+  <div class="view" tabindex="0" role="region" aria-label="Article">
+    <div class="page" id="top">
+<!-- use:start -->
+<header class="sticky-header">
+  <div class="sticky-header__bar">
+    <a class="sticky-header__brand" href="#top" aria-label="Saltmarsh Notes, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><path d="M12 27C22 21 8 17 14 10L26 13" fill="none" stroke="#f3ecdc" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <span>Saltmarsh Notes</span>
+    </a>
+    <nav class="sticky-header__links" aria-label="Main">
+      <a href="#herons">Herons</a>
+      <a href="#tides">Tides</a>
+      <a href="#sightings">Sightings</a>
+    </nav>
+    <a class="sticky-header__action" href="#join">Join us</a>
+  </div>
+</header>
+<main class="sticky-header__page">
+  <h1>The long stillness</h1>
+  <p>Eleven mornings in a reed bed, waiting for a grey bird to do nothing at all, and then, very suddenly, something.</p>
+</main>
+<!-- use:end -->
+      <section class="read">
+        <div class="prose">
+          <p>By the fourth morning I had stopped looking for movement. The marsh gives you plenty of that: a harrier tilting over the wall, the reeds leaning and righting themselves, a thousand small wings going up at once. What it hides is the thing that does not move. I had walked past the same grey post at the bend of the creek three days running, and noted it in my book as a post. On the fourth it turned its head, looked me over, and went back to being a post.</p>
+          <h2 id="herons">A heron is mostly patience</h2>
+          <p>She stands where the outgoing water narrows, one shoulder to the sun, so that her shadow falls behind her. Small fish come to the shade of the reeds. She lets the first few go by.</p>
+          <p>Forty minutes pass. My tea is cold and my left foot has gone. Then the neck unfolds, the water closes over it, and she is upright again with something silver, as if nothing had happened.</p>
+        </div>
+        <figure>
+          <div class="plate"><i class="here"></i>
+            <svg viewBox="0 0 560 700" role="img" aria-label="A heron standing in shallow water before a low orange sun">
+              <defs>
+                <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7f98a8"/><stop offset="1" stop-color="#bdc6c0"/></linearGradient>
+                <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#93a8b2"/><stop offset="1" stop-color="#4b6477"/></linearGradient>
+                <g id="reed"><path d="M-3 0Q-12-180-74-290Q-34-150 9 0ZM0 0Q22-140 66-214Q36-110 8 0Z" fill="currentColor"/><path d="M2 0Q10-220 2-440" fill="none" stroke="currentColor" stroke-width="4"/><path d="M5-322V-392" stroke="#63452f" stroke-width="15" stroke-linecap="round"/></g>
+                <g id="heron">
+                  <path d="M238 468L231 545L240 630M266 462L275 540L268 642" fill="none" stroke="#22323f" stroke-width="6" stroke-linejoin="round"/>
+                  <path d="M306 352C270 330 214 350 178 398C156 428 134 462 112 494C150 488 176 480 204 478C256 478 312 452 322 404C326 384 320 362 306 352Z" fill="#5f7a8e"/>
+                  <path d="M318 244C304 258 308 276 326 294C356 324 362 370 322 420C306 430 288 416 290 396C290 384 292 374 296 368C326 346 322 326 304 308C280 284 278 248 298 226Z" fill="#f4eedf"/>
+                  <path d="M290 366C240 350 196 392 172 432C156 458 140 476 118 492C170 478 236 470 272 436C296 414 304 380 290 366Z" fill="#33495c"/>
+                  <path d="M272 388Q222 402 184 450M280 408Q240 432 196 458" fill="none" stroke="#7f98a8" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M322 312Q344 340 330 382" fill="none" stroke="#33495c" stroke-width="3" stroke-dasharray="7 7"/>
+                  <path d="M291 238C290 218 312 210 332 222V246C316 256 293 254 291 238Z" fill="#f4eedf"/>
+                  <path d="M329 223L412 242L328 247ZM328 222C304 208 286 222 254 252C282 238 304 238 330 231Z" fill="#22323f"/>
+                  <circle cx="322" cy="228" r="3" fill="#f0b468"/>
+                </g>
+              </defs>
+              <path d="M0 0H560V450H0Z" fill="url(#sky)"/>
+              <circle cx="330" cy="170" r="122" fill="#e5975a"/>
+              <path d="M0 430Q140 406 300 424T560 412V446H0Z" fill="#6f8894"/>
+              <path d="M0 440H560V700H0Z" fill="url(#sea)"/>
+              <path d="M262 466H416M296 488H388M280 512H404M316 536H372" stroke="#e5975a" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+              <use href="#heron" transform="translate(366 330) scale(.25)" opacity=".75"/>
+              <path d="M190 632H292M216 646H330M150 660H260" stroke="#c3d0d4" stroke-width="3" stroke-linecap="round"/>
+              <use href="#heron"/>
+              <g color="#d3b67c"><use href="#reed" transform="translate(96 712) scale(1.1 1.44)"/><use href="#reed" transform="translate(500 712) scale(-1.1 1.5)"/></g>
+              <g color="#33495c"><use href="#reed" transform="translate(42 712) scale(1.2)"/><use href="#reed" transform="translate(540 712) scale(-1 1.12)"/><use href="#reed" transform="translate(456 716) scale(.8 .62)"/></g>
+            </svg>
+          </div>
+          <figcaption>The bend in Tanner’s Creek, a little after six.</figcaption>
+        </figure>
+      </section>
+      <section class="tides">
+        <h2 id="tides">Go when the water is leaving</h2>
+        <p>The two hours after high water are the ones to keep. The creeks drain, the fish are funnelled, and every long-legged thing on the marsh knows it.</p>
+        <dl><div><dt>High water</dt><dd>04:38</dd></div><div><dt>Best light</dt><dd>06:10</dd></div><div><dt>Low water</dt><dd>10:52</dd></div></dl>
+      </section>
+      <section class="log">
+        <h2 id="sightings">From the hide this week</h2>
+        <ul>
+          <li>Grey heron, Tanner’s Creek <b>2</b></li>
+          <li>Marsh harrier, over the sea wall <b>1</b></li>
+          <li>Bearded tit, north reed bed <b>14</b></li>
+          <li>Curlew, on the mud at dusk <b>60</b></li>
+        </ul>
+        <h2 id="join">Bring a flask, come and count</h2>
+        <p>We meet at the sluice gate on the first Sunday of the month, half an hour before sunrise. Spare binoculars live in the blue box.</p>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

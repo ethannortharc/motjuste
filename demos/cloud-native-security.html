@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry tickets, release 48</title>
+<style id="scene">
+:root{--bg:#0c4244;--deep:#1d6665;--bone:#f1e9d6;--sun:#ffcf33;--flaw:#ff6a4d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.d{width:100vw;height:100vh;--m:translateX(300px);--e:translateX(-100px);--p:translate(34px,158px) scale(.54);--o:-20}
+.m{display:none;width:100%;max-width:520px;height:auto;margin:0 auto;--m:translateY(215.3px);--e:translateY(-60px);--p:translate(211.5px,-3.3px) scale(.507);--o:20}
+@media (max-width:760px),(max-aspect-ratio:1/1){.d{display:none}.m{display:block}}
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--bone);font-weight:500}
+.t,.g,.c{font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:700}
+.t{font-size:50px}
+.s{font-size:25px;fill:var(--sun)}
+.l{font-size:24px}
+.g{font-size:35px;fill:var(--bg);text-anchor:middle}
+.c{font-size:29px;fill:#35100a;text-anchor:middle}
+.k{font-size:17px;fill:#35100a;text-anchor:middle;font-weight:600}
+.mono{font:500 15px ui-monospace,Menlo,Consolas,monospace}
+.mid{text-anchor:middle}
+.m .t{font-size:23px}
+.m .s{font-size:15px}
+.m .l{font-size:17px}
+.m .f{font-size:16px}
+.loop{fill:none;stroke:var(--sun);stroke-width:10}
+.dots{fill:none;stroke:var(--bg);stroke-width:5;stroke-linecap:round;stroke-dasharray:0 20}
+.m .loop{stroke-width:8}
+.m .dots{stroke-width:4}
+.slot{fill:none;stroke:var(--bone);stroke-width:4;stroke-dasharray:11 8;opacity:.75}
+.chute{stroke:var(--flaw);stroke-width:5;stroke-dasharray:9 7;fill:none}
+.tie{stroke:var(--bone);stroke-width:2;opacity:.45}
+.add,.scan,.in{opacity:0}
+.scan{fill:var(--sun)}
+.old{opacity:.35}
+@media (prefers-reduced-motion:no-preference){
+.mv{animation:mv 9s cubic-bezier(.45,0,.4,1) infinite}
+.in{animation:in 9s ease-out infinite}
+.drop{animation:drop 9s cubic-bezier(.45,0,.4,1) infinite}
+.add{animation:add 9s linear infinite}
+.scan{animation:scan 9s linear infinite}
+.old{animation:old 9s linear infinite}
+.dots{animation:dots 3s linear infinite}
+.chute{animation:chute 2s linear infinite}
+}
+@keyframes mv{0%,32%{transform:translate(0,0)}70%,100%{transform:var(--m)}}
+@keyframes in{0%,42%{opacity:0;transform:var(--e)}54%{opacity:1}70%,100%{opacity:1;transform:translate(0,0)}}
+@keyframes drop{0%,26%{transform:translate(0,0) scale(1)}56%,100%{transform:var(--p)}}
+@keyframes add{0%,78%{opacity:0}91%,100%{opacity:1}}
+@keyframes scan{0%,73%{opacity:0;transform:translateX(-78px)}76%{opacity:1;transform:translateX(-78px)}93%{opacity:1;transform:translateX(78px)}96%,100%{opacity:0;transform:translateX(78px)}}
+@keyframes old{0%,5%{opacity:1}22%,100%{opacity:0}}
+@keyframes dots{to{stroke-dashoffset:var(--o)}}
+@keyframes chute{to{stroke-dashoffset:-16}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="e"><rect x="6" y="6" width="31" height="82" fill="#1d6665"/><path d="M16 12v70M27 12v70" stroke="#0c4244" stroke-width="3"/></g>
+<g id="y"><rect x="6" y="6" width="31" height="82" fill="#ffcf33"/><path d="M16 12v70M27 12v70" stroke="#d79f00" stroke-width="3"/></g>
+<g id="b0"><rect width="148" height="94" rx="3" fill="#f1e9d6"/><use href="#e"/><use href="#e" x="35"/><use href="#e" x="70"/><use href="#e" x="105"/></g>
+<g id="b1"><use href="#b0"/><use href="#y"/></g>
+<g id="b2"><use href="#b1"/><use href="#y" x="35"/></g>
+<g id="b3"><use href="#b2"/><use href="#y" x="70"/></g>
+<g id="b4"><use href="#b3"/><use href="#y" x="105"/></g>
+<path id="gate" d="M-110 4a4 4 0 0 1 4-4h212a4 4 0 0 1 4 4v161h-16V52H-94v113h-16z" fill="#f1e9d6"/>
+<g id="code"><rect width="190" height="84" rx="3" fill="#1d6665"/><rect x="7" y="44" width="176" height="28" fill="#ffcf33"/><text class="mono" x="14" y="29">def buy(trip):</text><text class="mono" x="14" y="63" style="fill:#0c4244">key = secret("db")</text></g>
+<g id="sign"><rect width="190" height="84" rx="3" fill="#1d6665"/><path d="M22 42c14-34 26-36 22-10s-14 18 0 2 14-8 14 0 12 2 18-6 6 14 16 4 8-28 16-22-14 34 0 28 18-14 26-8 14 4 32-4" fill="none" stroke="#ffcf33" stroke-width="3.5" stroke-linecap="round"/><path d="M16 52h158" stroke="#f1e9d6" opacity=".5"/><text class="mono" x="16" y="72">signed, build 48</text></g>
+<g id="crate"><rect x="-90" y="-42" width="180" height="84" rx="3" fill="#ff6a4d"/><path d="M-90-32H90M-90 32H90" stroke="#b93a22" stroke-width="3"/><text class="c" y="4">farekit 1.2</text><text class="k" y="24">known flaw</text></g>
+</defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A ferry ticket release passes through four gates, code, build, deploy and run. Each gate adds one yellow panel of protection. A flawed library is stopped at build, and running containers are replaced hourly.">
+<text class="t" x="80" y="94">Ferry ticket app, release 48</text>
+<text class="s" x="80" y="140">Each step builds one more panel of protection in</text>
+<rect class="loop" x="36" y="410" width="1208" height="328" rx="40"/>
+<rect class="dots" x="36" y="410" width="1208" height="328" rx="40" pathLength="1000"/>
+<path d="M172 716v44l-38-22zM1088 716v44l-38-22z" fill="#ffcf33"/>
+<rect x="385" y="715" width="510" height="46" fill="#0c4244"/>
+<text class="l mid" x="640" y="746">Flaw reported 14:10, fix live 14:26</text>
+
+<path class="tie" d="M190 416v66M790 416v66"/>
+<path class="chute" d="M490 418v66"/>
+<use href="#code" x="95" y="482"/>
+<use href="#crate" transform="translate(490 526) rotate(-6)"/>
+<use href="#sign" x="695" y="482"/>
+<g transform="translate(962 468) scale(.54)">
+<use href="#b4"/><use href="#b4" x="326"/><use href="#b4" y="113"/><use href="#b4" x="163" y="113"/><use href="#b4" x="326" y="113"/>
+<rect class="slot" x="165" y="2" width="144" height="90"/>
+<g class="old"><use href="#b4" x="163"/></g>
+</g>
+<g class="l mid">
+<text x="190" y="630">Passwords kept<tspan x="190" dy="29">out of the code</tspan></text>
+<text x="490" y="630">Flawed library<tspan x="490" dy="29">stopped here</tspan></text>
+<text x="790" y="630">Only signed<tspan x="790" dy="29">images go out</tspan></text>
+<text x="1090" y="630">Every container<tspan x="1090" dy="29">replaced hourly</tspan></text>
+</g>
+
+<g transform="translate(1016 310)"><g class="drop"><use href="#b4"/></g></g>
+<g transform="translate(716 310)"><g class="mv"><use href="#b3"/><use class="add" href="#y" x="105"/></g></g>
+<g transform="translate(416 310)"><g class="mv"><use href="#b2"/><use class="add" href="#y" x="70"/></g></g>
+<g transform="translate(116 310)"><g class="mv"><use href="#b1"/><use class="add" href="#y" x="35"/></g><g class="in"><use href="#b0"/><use class="add" href="#y"/></g></g>
+
+<g transform="translate(190 240)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Code</text></g>
+<g transform="translate(490 240)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Build</text></g>
+<g transform="translate(790 240)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Deploy</text></g>
+<g transform="translate(1090 240)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Run</text></g>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="A ferry ticket release passes down through four gates, code, build, deploy and run. Each gate adds one yellow panel of protection. A flawed library is stopped at build, and running containers are replaced hourly.">
+<text class="t" x="16" y="34">Ferry ticket app, release 48</text>
+<text class="s" x="16" y="60">Each step builds one more panel in</text>
+<rect class="loop" x="95" y="84" width="283" height="638" rx="24"/>
+<rect class="dots" x="95" y="84" width="283" height="638" rx="24" pathLength="1000"/>
+<path d="M226 706v32l28-16z" fill="#ffcf33"/>
+<text class="l f mid" x="195" y="764">Flaw reported 14:10, fix live 14:26</text>
+
+<g class="l">
+<text x="194" y="112">Passwords kept<tspan x="194" dy="20">out of the code</tspan></text>
+<text x="194" y="267">Flawed library<tspan x="194" dy="20">stopped here</tspan></text>
+<text x="194" y="422">Only signed<tspan x="194" dy="20">images go out</tspan></text>
+<text x="194" y="577">Every container<tspan x="194" dy="20">replaced hourly</tspan></text>
+</g>
+<use href="#code" transform="translate(194 145) scale(.85)"/>
+<path class="chute" d="M176 338h34"/>
+<use href="#crate" transform="translate(284 338) rotate(-5) scale(.8)"/>
+<use href="#sign" transform="translate(194 455) scale(.85)"/>
+<g transform="translate(194 609) scale(.365)">
+<use href="#b4" x="163"/><use href="#b4" x="326"/><use href="#b4" y="113"/><use href="#b4" x="163" y="113"/><use href="#b4" x="326" y="113"/>
+<rect class="slot" x="2" y="2" width="144" height="90"/>
+<g class="old"><use href="#b4"/></g>
+</g>
+
+<g transform="translate(41.7 611.4) scale(.72)"><g class="drop"><use href="#b4"/></g></g>
+<g transform="translate(41.7 456.4) scale(.72)"><g class="mv"><use href="#b3"/><use class="add" href="#y" x="105"/></g></g>
+<g transform="translate(41.7 301.4) scale(.72)"><g class="mv"><use href="#b2"/><use class="add" href="#y" x="70"/></g></g>
+<g transform="translate(41.7 146.4) scale(.72)"><g class="mv"><use href="#b1"/><use class="add" href="#y" x="35"/></g><g class="in"><use href="#b0"/><use class="add" href="#y"/></g></g>
+
+<g transform="translate(95 96) scale(.72)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Code</text></g>
+<g transform="translate(95 251) scale(.72)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Build</text></g>
+<g transform="translate(95 406) scale(.72)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Deploy</text></g>
+<g transform="translate(95 561) scale(.72)"><rect class="scan" x="-3" y="54" width="6" height="110"/><use href="#gate"/><text class="g" y="38">Run</text></g>
+</svg>
+</body>
+</html>

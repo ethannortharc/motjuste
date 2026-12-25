@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fennmouth Harbour: the boat register</title>
+<style id="scene">
+:root{--air:#d9e9e8;--sheet:#fbfdfc;--navy:#12344d;--red:#c23b12;--key:#ffc72e;--slate:#4a6b79;--sea:#1f6b80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--air)}
+main{overflow:hidden}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;overflow:visible}
+.wide{height:max(100vh,560px)}
+.tall{height:max(100vh,780px);display:none}
+text{font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:20px;fill:var(--navy);font-variant-numeric:tabular-nums}
+.name{font-size:30px;font-weight:700}
+.head{fill:#456472}
+.on{fill:#fff;font-weight:600}
+.id{fill:var(--navy);font-weight:700}
+.sheet{fill:var(--sheet)}
+.ids{fill:#fbeebb}
+.k{fill:var(--key)}
+.navy{fill:var(--navy)}
+.red{fill:var(--red)}
+.slate{fill:var(--slate)}
+.pane{fill:var(--air)}
+.rule{stroke:#c3d7da;stroke-width:1.5;fill:none}
+.ghost{fill:none;stroke:var(--slate);stroke-width:9;stroke-dasharray:26 20}
+.thin{fill:none;stroke:#7d9ca7;stroke-width:2}
+.cable{fill:none;stroke:var(--navy);stroke-width:9;stroke-linejoin:round}
+.core{fill:none;stroke:var(--key);stroke-width:5;stroke-linejoin:round}
+.flow{fill:none;stroke-width:6;stroke-dasharray:14 10;stroke-linejoin:round;animation:flow 2.4s linear infinite}
+.fn{stroke:var(--navy)}
+.fr{stroke:var(--red)}
+.note{font-size:22px}
+.tall .note{font-size:14px}
+.tall .cable{stroke-width:6}
+.tall .core{stroke-width:3}
+.tall .flow{stroke-width:4;stroke-dasharray:9 7;animation-name:flow2}
+.boat{font-size:40px;font-weight:700;fill:#fff}
+.part{font-size:23px;font-weight:600;fill:#fff}
+.sql{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;fill:#fff}
+.tall .sql{font-size:15px}
+.lift{animation:settle 9s ease-in-out infinite}
+.chipw{transform:translate(836px,470px);animation:walk 9s ease-in-out infinite}
+.chipt{transform:translate(12px,280px);animation:walk2 9s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+@keyframes flow2{to{stroke-dashoffset:-32}}
+@keyframes settle{0%,46%{transform:translateY(-22px)}60%,93%{transform:translateY(0)}100%{transform:translateY(-22px)}}
+@keyframes walk{0%{transform:translate(658px,320px);opacity:0}5%{transform:translate(658px,320px);opacity:1}18%{transform:translate(836px,320px)}40%{transform:translate(836px,616px)}46%,92%{transform:translate(884px,616px);opacity:1}97%,100%{transform:translate(884px,616px);opacity:0}}
+@keyframes walk2{0%{transform:translate(12px,181px);opacity:0}5%{transform:translate(12px,181px);opacity:1}44%,92%{transform:translate(12px,457px);opacity:1}97%,100%{transform:translate(12px,457px);opacity:0}}
+@media (max-width:899px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.flow,.lift,.chipw,.chipt{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="hull" d="M0 28C160 44 380 40 600 0C590 50 570 90 530 130H60C25 110 5 75 0 28Z"/>
+<g id="ferryTop"><path d="M100 36V-45H470L500 16L436 23L278 35L130 36ZM160 -45V-85H410V-45ZM190 -85V-122H232V-85Z"/><path class="pane" d="M130 -26H450V-8H130Z"/></g>
+<g id="trawlTop"><path d="M390 27V-62H490V17L436 23ZM290 35V-130H303V34ZM88 34V-92H104V36ZM96 -92L296 -128V-114L96 -78Z"/><path class="pane" d="M408 -44H474V-22H408Z"/></g>
+<g id="tugTop"><path d="M240 36V-36H440V23L356 31L278 35ZM300 -36L306 -100H425L418 -36ZM296 -110H436V-100H296ZM250 -36L254 -90H288L290 -36ZM362 -142H369V-110H362ZM348 -132H383V-126H348ZM132 24H198V36H132Z"/><circle cx="165" cy="8" r="22"/><circle class="pane" cx="165" cy="8" r="9"/><path class="pane" d="M317 -88H343V-60H317ZM351 -88H377V-60H351ZM385 -88H411V-60H385ZM253 -76H289V-66H253Z"/></g>
+<g id="one"><path class="sheet" d="M0 50H260V128H0Z"/><path class="ids" d="M0 50H48V128H0Z"/><path class="rule" d="M0 84H260"/></g>
+<g id="vessel">
+<text class="name" x="0" y="36">vessel</text><text x="112" y="36">what every vessel has</text>
+<use href="#hull" class="navy" transform="translate(360 14) scale(.2)"/>
+<path class="sheet" d="M0 50H480V260H0Z"/><path class="ids" d="M0 50H50V260H0Z"/>
+<path class="rule" d="M0 84H480M0 128H480M0 172H480"/>
+<path class="navy" d="M50 216H480V260H50Z"/><path class="k" d="M0 216H50V260H0Z"/>
+<text class="head" y="74"><tspan x="16">id</tspan><tspan x="70">name</tspan><tspan x="240">length_m</tspan><tspan x="380">built</tspan></text>
+<text y="113"><tspan x="18">1</tspan><tspan x="70">Marigold</tspan><tspan x="240">61</tspan><tspan x="380">1998</tspan></text>
+<text y="157"><tspan x="18">2</tspan><tspan x="70">Halcyon</tspan><tspan x="240">88</tspan><tspan x="380">2016</tspan></text>
+<text y="201"><tspan x="18">3</tspan><tspan x="70">Old Tern</tspan><tspan x="240">19</tspan><tspan x="380">1974</tspan></text>
+<text class="on" y="245"><tspan class="id" x="18">4</tspan><tspan x="70">Bramble</tspan><tspan x="240">24</tspan><tspan x="380">2011</tspan></text>
+</g>
+<g id="ferry">
+<text class="name" x="0" y="36">ferry</text>
+<g transform="translate(168 24) scale(.15)"><use href="#ferryTop" class="slate"/><use href="#hull" class="ghost"/></g>
+<use href="#one"/><path class="sheet" d="M48 128H260V172H48Z"/><path class="ids" d="M0 128H48V172H0Z"/><path class="rule" d="M0 128H260"/>
+<text class="head" y="74"><tspan x="15">id</tspan><tspan x="62">car_lanes</tspan><tspan x="176">decks</tspan></text>
+<text y="113"><tspan x="17">1</tspan><tspan x="62">4</tspan><tspan x="176">2</tspan></text>
+<text y="157"><tspan x="17">2</tspan><tspan x="62">6</tspan><tspan x="176">3</tspan></text>
+</g>
+<g id="trawler">
+<text class="name" x="0" y="36">trawler</text>
+<g transform="translate(168 24) scale(.15)"><use href="#trawlTop" class="slate"/><use href="#hull" class="ghost"/></g>
+<use href="#one"/>
+<text class="head" y="74"><tspan x="15">id</tspan><tspan x="62">hold_m3</tspan><tspan x="176">nets</tspan></text>
+<text y="113"><tspan x="17">3</tspan><tspan x="62">85</tspan><tspan x="176">2</tspan></text>
+</g>
+<g id="tug">
+<text class="name" x="0" y="36">tug</text>
+<g transform="translate(168 24) scale(.15)"><use href="#tugTop" class="red"/><use href="#hull" class="ghost"/></g>
+<use href="#one"/><path class="red" d="M48 84H260V128H48Z"/><path class="k" d="M0 84H48V128H0Z"/>
+<text class="head" y="74"><tspan x="15">id</tspan><tspan x="62">pull_t</tspan><tspan x="176">winches</tspan></text>
+<text class="on" y="113"><tspan class="id" x="17">4</tspan><tspan x="62">62</tspan><tspan x="176">2</tspan></text>
+</g>
+<g id="upper"><use href="#tugTop" class="red"/><text class="part" text-anchor="middle"><tspan x="340" y="-9">62 t pull</tspan><tspan x="340" y="17">2 winches</tspan></text></g>
+<g id="lower"><use href="#hull" class="navy"/><text class="boat" x="112" y="86">Bramble</text><text class="part" x="316" y="84">24 m, built 2011</text></g>
+<g id="chip"><rect x="-16" y="-16" width="32" height="32" fill="#ffc72e" stroke="#12344d" stroke-width="3"/><text class="id" style="font-size:22px" y="8" text-anchor="middle">4</text></g>
+<pattern id="wave" width="60" height="12" patternUnits="userSpaceOnUse"><path d="M0 7q15 -11 30 0t30 0V12H0Z" fill="#1f6b80"/></pattern>
+<g id="sea"><rect x="-3000" width="7200" height="12" fill="url(#wave)"/><rect x="-3000" y="11" width="7200" height="3000" fill="#1f6b80"/></g>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Row 4 of the vessel table holds Bramble's name, length and year. Row 4 of the tug table holds its pull and winches. Joined on the same id, hull and wheelhouse make one tug.">
+<path class="thin" d="M636 161H908M636 214H908M636 267H872V421H908"/>
+<path class="cable" d="M636 320H836V616H908"/><path class="core" d="M636 320H836V616H908"/>
+<path class="flow fn" d="M100 350V582"/><path class="navy" d="M87 578H113L100 598Z"/>
+<path class="flow fr" d="M908 642H800V488H590"/><path class="red" d="M592 475V501L572 488Z"/>
+<use href="#vessel" transform="translate(60 34) scale(1.2)"/>
+<use href="#ferry" transform="translate(908 34) scale(1.2)"/>
+<use href="#trawler" transform="translate(908 294) scale(1.2)"/>
+<use href="#tug" transform="translate(908 502) scale(1.2)"/>
+<text class="note" x="810" y="420" text-anchor="end">same id</text>
+<text class="note" x="908" y="683">what only a tug adds</text>
+<g class="chipw"><use href="#chip"/></g>
+<g transform="translate(60 566) scale(1.15)"><g class="lift"><use href="#upper"/></g><use href="#lower"/></g>
+<use href="#sea" transform="translate(0 697)"/>
+<text class="sql" x="60" y="763">SELECT * FROM vessel JOIN tug USING (id) WHERE id = 4</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Row 4 of the vessel table and row 4 of the tug table share an id. Joined, hull and wheelhouse make one tug, Bramble.">
+<path class="cable" d="M26 181H12V457H26"/><path class="core" d="M26 181H12V457H26"/>
+<path class="flow fn" d="M369 181H380V690H368"/><path class="navy" d="M370 682V698L357 690Z"/>
+<path class="flow fr" d="M246 478V560"/><path class="red" d="M238 558H254L246 571Z"/>
+<use href="#vessel" transform="translate(24 10) scale(.72)"/>
+<use href="#ferry" transform="translate(24 222) scale(.64)"/>
+<use href="#trawler" transform="translate(203 222) scale(.64)"/>
+<use href="#tug" transform="translate(24 362) scale(.9)"/>
+<text class="note" x="24" y="353">same id</text>
+<text class="note"><tspan x="272" y="444">what only</tspan><tspan x="272" y="463">a tug adds</tspan></text>
+<g class="chipt"><use href="#chip" transform="scale(.62)"/></g>
+<g transform="translate(14 655) scale(.58)"><g class="lift"><use href="#upper"/></g><use href="#lower"/></g>
+<use href="#sea" transform="translate(0 719)"/>
+<text class="sql"><tspan x="24" y="758">SELECT * FROM vessel</tspan><tspan x="24" y="780">JOIN tug USING (id) WHERE id = 4</tspan></text>
+</svg>
+</main>
+</body>
+</html>

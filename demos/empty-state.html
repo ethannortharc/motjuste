@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dearwick · Album one</title>
+<style id="core">
+.empty-state {
+  --empty-state-bg: #dcf1ee;        /* area behind everything */
+  --empty-state-ink: #123f45;       /* heading */
+  --empty-state-muted: #3a6065;     /* supporting line */
+  --empty-state-accent: #c7422a;    /* button and mailbox */
+  --empty-state-art: 28rem;         /* widest the drawing gets */
+  --empty-state-height: 30rem;      /* least height of the area */
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: var(--empty-state-height);
+  padding: 2rem 1.25rem;
+  background: var(--empty-state-bg);
+  color: var(--empty-state-ink);
+  font-family: "Gill Sans", "Gill Sans Nova", "Gill Sans MT", "Avenir Next", "Trebuchet MS", sans-serif;
+  text-align: center;
+}
+.empty-state__art {
+  width: min(100%, var(--empty-state-art));
+  height: auto;
+}
+.empty-state__title {
+  margin: 1.5rem 0 0;
+  font-size: clamp(2.25rem, 1.5rem + 3.5cqi, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.empty-state__text {
+  max-width: 25em;
+  margin: .75rem 0 0;
+  color: var(--empty-state-muted);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.empty-state__action {
+  margin-top: 1.75rem;
+  padding: 1rem 2rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--empty-state-accent);
+  color: #fff;
+  font: 600 1.25rem/1.2 inherit;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow .2s;
+}
+.empty-state__action:hover { box-shadow: inset 0 0 0 5rem rgb(0 0 0 / .14); }
+.empty-state__action:focus-visible { outline: 3px solid var(--empty-state-ink); outline-offset: 3px; }
+
+/* optional: the snail looks around while it waits */
+.empty-state__eyes { transform-box: fill-box; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .empty-state__eyes { animation: empty-state-look 3.5s ease-in-out infinite alternate; }
+}
+@keyframes empty-state-look {
+  0%, 25% { transform: rotate(-9deg); }
+  75%, 100% { transform: rotate(10deg); }
+}
+</style>
+<style id="scene">
+:root { --cover: #0f474d; --leaf: #dcf1ee; }
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 28px 28px;
+  background: var(--cover);
+  color: #eaf6f3;
+  font: 18px/1.4 "Gill Sans", "Gill Sans Nova", "Gill Sans MT", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+.bar { display: flex; align-items: center; gap: 28px; height: 72px; }
+.bar b { margin-right: auto; font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+.bar span { color: #a9d3ce; }
+
+/* album leaf: punched holes on the left, four photo corners waiting for a card */
+.leaf {
+  display: grid;
+  padding: 30px 30px 30px 74px;
+  border-radius: 6px 14px 14px 6px;
+  background: radial-gradient(circle at 34px 50%, var(--cover) 8px, transparent 8.6px) 0 0 / 60px 58px no-repeat round var(--leaf);
+}
+.mount {
+  --c: #93cdc6 50%, transparent 50.6%;
+  display: grid;
+  background:
+    linear-gradient(135deg, var(--c)) 0 0,
+    linear-gradient(225deg, var(--c)) 100% 0,
+    linear-gradient(315deg, var(--c)) 100% 100%,
+    linear-gradient(45deg, var(--c)) 0 100%;
+  background-size: 64px 64px;
+  background-repeat: no-repeat;
+}
+.mount .empty-state { --empty-state-bg: transparent; }
+
+/* blank card that opens from the button */
+.card {
+  width: min(600px, 100vw - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #123f45;
+  box-shadow: 0 24px 60px rgb(4 30 34 / .45);
+}
+.card::backdrop { background: rgb(9 48 53 / .6); }
+.card__in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 28px; }
+.card label { display: grid; gap: 6px; align-content: start; font-size: 16px; }
+.card label:first-child { grid-row: span 3; grid-template-rows: auto 1fr; align-content: stretch; }
+.card input, .card textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 2px solid #93b9b6;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  resize: none;
+}
+.card textarea { min-height: 120px; }
+.card :is(input, textarea):focus { outline: 0; border-color: #c7422a; }
+.card button {
+  padding: 12px;
+  border: 2px solid #123f45;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card button:is(:hover, :focus-visible) { background: #123f45; color: #fff; outline: 0; }
+
+@media (max-width: 640px) {
+  body { padding: 0 12px 12px; }
+  .bar { gap: 16px; height: 60px; padding: 0 6px; font-size: 16px; }
+  .bar b { font-size: 23px; }
+  .bar span:last-child { display: none; }
+  .leaf { padding: 14px; border-radius: 10px; background: var(--leaf); }
+  .mount { background-size: 44px 44px; }
+  .card__in { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><b>Dearwick</b><span>0 cards</span><span>0 countries</span><span>0 senders</span></header>
+<main class="leaf">
+<div class="mount">
+<!-- use:start -->
+<section class="empty-state">
+  <svg class="empty-state__art" viewBox="30 42 346 178" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- postmark sky -->
+    <g stroke="#8ccac3" stroke-width="3">
+      <circle cx="286" cy="78" r="30"/><circle cx="286" cy="78" r="21"/>
+      <path d="M324 66q6-6 12 0t12 0 12 0 12 0M326 78q6-6 12 0t12 0 12 0 12 0M324 90q6-6 12 0t12 0 12 0 12 0"/>
+    </g>
+    <!-- mailbox, open and empty -->
+    <path fill="#8a5a3c" d="M92 130h17v80H92z"/>
+    <path style="fill:var(--empty-state-accent)" d="M50 134V90a28 28 0 0 1 28-28h100v72z"/>
+    <path fill="#0d353b" stroke="#ee8468" stroke-width="6" d="M153 134V90a25 25 0 0 1 50 0v44z"/>
+    <path fill="#ee8468" d="M150 134h56v16a28 22 0 0 1-56 0z"/>
+    <circle cx="178" cy="160" r="4" fill="#fff3dc"/>
+    <path stroke="#f4bd48" stroke-width="6" d="M126 100H84"/>
+    <path fill="#f4bd48" d="M70 97h26v19H70z"/>
+    <circle cx="126" cy="100" r="5" fill="#fff3dc"/>
+    <!-- snail -->
+    <g transform="translate(18)">
+      <g class="empty-state__eyes">
+        <path stroke="#f2b48f" stroke-width="6" d="M227 170l-7-30M236 170l3-32"/>
+        <g fill="#fff"><circle cx="219" cy="137" r="7"/><circle cx="240" cy="135" r="7"/></g>
+        <g fill="#123f45"><circle cx="216.500" cy="135.500" r="3.500"/><circle cx="237.500" cy="133.500" r="3.500"/></g>
+      </g>
+      <path fill="#f2b48f" d="M338 210H236c-10 0-16-7-16-16v-22a11 11 0 0 1 22 0v8c0 8 5 12 14 12h40c18 0 32 6 42 18z"/>
+      <path stroke="#123f45" stroke-width="2.500" d="M223 179q4 5 9 2"/>
+      <circle cx="284" cy="164" r="36" fill="#1f7f80"/>
+      <path stroke="#bfe6df" stroke-width="4.500" d="M286 166a6 6 0 0 1 12 0a12 12 0 0 1-24 0a18 18 0 0 1 36 0a24 24 0 0 1-48 0a27 27 0 0 1 27-27"/>
+    </g>
+    <!-- ground -->
+    <path stroke="#123f45" stroke-width="4" d="M40 211h326M74 210l-5-13M80 210v-18M86 210l5-12"/>
+  </svg>
+  <h2 class="empty-state__title">No postcards yet</h2>
+  <p class="empty-state__text">Every card you collect will be kept on this page. Start with the one on your fridge door.</p>
+  <button class="empty-state__action" type="button" popovertarget="new-card">Add your first card</button>
+</section>
+<!-- use:end -->
+</div>
+</main>
+<div class="card" id="new-card" popover role="dialog" aria-label="New card">
+  <div class="card__in">
+    <label>What does it say?<textarea placeholder="Weather fine, wish you were here"></textarea></label>
+    <label>Sent from<input placeholder="Harbour town"></label>
+    <label>Signed by<input placeholder="Aunt Odile"></label>
+    <button type="button" popovertarget="new-card" popovertargetaction="hide">Keep as draft</button>
+  </div>
+</div>
+</body>
+</html>

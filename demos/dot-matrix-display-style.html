@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skerry Line, Holm Harbour</title>
+<style id="core">
+.dot-matrix-display-style {
+  --pitch: 8px;      /* distance between dots, whole pixels stay crispest */
+  --dot: .37;        /* dot radius as a share of the pitch, up to .5 */
+  --cols: 76;        /* dots across */
+  --rows: 25;        /* dots down */
+  --lit: #ffb22e;    /* main light */
+  --lit-2: #ff4b30;  /* second light */
+  --unlit: #35270f;  /* dots that are off */
+  --face: #0b0907;   /* panel between the dots */
+  --step: .08s;      /* time per one-dot move */
+  position: relative;
+  display: grid;
+  grid-template: repeat(var(--rows), var(--pitch)) / repeat(var(--cols), var(--pitch));
+  width: calc(var(--cols) * var(--pitch));
+  overflow: hidden;
+  background: var(--unlit);
+}
+/* The panel lies over everything and has one round hole per grid cell. */
+.dot-matrix-display-style::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    #0000 calc(var(--pitch) * var(--dot)),
+    color-mix(in srgb, var(--face) 86%, #0000) calc(var(--pitch) * var(--dot) + .6px),
+    var(--face)) 0 0 / var(--pitch) var(--pitch);
+}
+/* Each svg is one cell with viewBox="-.5 -.5 1 1" and spills out of it,
+   so path units are dots: "M0 0v6" lights seven dots downwards. */
+.dot-matrix-display-style__item {
+  grid-area: var(--y, 1) / var(--x, 1);
+  display: block;
+  width: var(--pitch);
+  height: var(--pitch);
+  overflow: visible;
+  fill: none;
+  stroke: var(--lit);
+  stroke-width: 1;
+  stroke-linecap: square;
+  shape-rendering: crispEdges;
+}
+.dot-matrix-display-style__alt { stroke: var(--lit-2); }
+/* Moves left by --loop dots, one whole dot at a time. */
+.dot-matrix-display-style__item--run {
+  animation: dot-matrix-run calc(var(--loop) * var(--step)) steps(var(--loop)) infinite;
+}
+.dot-matrix-display-style__item--bob { animation: dot-matrix-bob 3.2s step-end infinite; }
+@keyframes dot-matrix-run { to { transform: translateX(calc(var(--pitch) * var(--loop) * -1)); } }
+@keyframes dot-matrix-bob { 50% { transform: translateY(var(--pitch)); } }
+@media (prefers-reduced-motion: reduce) {
+  .dot-matrix-display-style__item { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  --p: max(6px, round(down, min(100vw / 116, (100svh - 117px) / 62), 1px));
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  background: #17474a;
+  color: #f3ead6;
+  font: 600 16px/18px "Gill Sans", "Gill Sans MT", "Avenir Next", Calibri, "Trebuchet MS", sans-serif;
+}
+.sign .dot-matrix-display-style { --pitch: var(--p); --cols: 112; }
+.sign .departures { --rows: 37; }
+.sign .dot-matrix-display-style__item--bob { grid-column-start: 35; }
+.panel {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px #0b0907, 0 0 0 7px #4d7775, 0 0 90px 6px #ffb22e2e;
+}
+header { padding: 0 calc(var(--p) * 2) 14px; }
+.brand { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+h1 { font-size: 32px; line-height: 32px; font-weight: 700; }
+.brand p { font-size: 18px; }
+.captions { display: grid; grid-template-columns: calc(var(--p) * 32) 1fr auto; color: #b9d0c6; }
+.dep { display: contents; }
+.dep svg { --y: calc(3 + var(--n) * 9); --x: 3; }
+.dep .to { --x: 35; }
+.dep .berth { --x: -8; }
+.now { animation: now 1.6s step-end infinite; }
+@keyframes now { 60% { opacity: 0; } }
+@media (max-width: 700px) {
+  body { --p: max(4px, round(down, 100vw / 78, 1px)); }
+  .sign .dot-matrix-display-style { --cols: 74; }
+  .sign .departures { --rows: 95; }
+  .sign .dot-matrix-display-style__item--bob { grid-column-start: 11; }
+  .dep svg { --y: calc(4 + var(--n) * 24); }
+  .dep .to { --x: 3; --y: calc(14 + var(--n) * 24); }
+  .captions { display: flex; justify-content: space-between; }
+  .captions span:nth-child(2) { display: none; }
+  .brand { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .now { animation: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="dm-C" d="M1 0h2M0 1v4M1 6h2M4 1h0M4 5h0"/>
+<path id="dm-K" d="M0 0v6M4 0h0M3 1h0M2 2h0M1 3h0M2 4h0M3 5h0M4 6h0"/>
+<path id="dm-L" d="M0 0v6h4"/>
+<path id="dm-M" d="M0 0v6M4 0v6M1 1h0M3 1h0M2 2v1"/>
+<path id="dm-S" d="M1 0h3M0 1v1M1 3h2M4 4v1M0 6h3"/>
+<path id="dm-U" d="M0 0v5M4 0v5M1 6h2"/>
+<path id="dm-V" d="M0 0v4M4 0v4M1 5h0M3 5h0M2 6h0"/>
+<path id="dm-1" d="M2 0v6M1 1h0M1 6h2"/>
+<path id="dm-3" d="M0 0h4M3 1h0M2 2h0M3 3h0M4 4v1M0 5h0M1 6h2"/>
+<path id="dm-4" d="M3 0v6M2 1h0M1 2h0M0 3v1h4"/>
+<path id="dm-5" d="M4 0H0v2h3M4 3v2M0 5h0M1 6h2"/>
+<path id="dm-9" d="M1 0h2M0 1v1M4 1v3M1 3h3M3 5h0M1 6h1"/>
+<path id="dm-colon" d="M12 2h0M12 4h0"/>
+</defs></svg>
+
+<main class="sign">
+<header>
+  <div class="brand"><h1>Skerry Line</h1><p>Holm Harbour</p></div>
+  <div class="captions"><span>Departs</span><span>To</span><span>Berth</span></div>
+</header>
+<div class="panel">
+<div class="dot-matrix-display-style departures" role="img" aria-label="09:40 Ternholm, berth 2, boarding. 10:15 Gull Rock, berth 1. 11:05 Otterness, berth 3. 12:30 Skarvoe, berth 2.">
+  <div class="dep" style="--n:0">
+    <svg class="dot-matrix-display-style__item" viewBox="-.5 -.5 1 1"><use href="#dm-O"/><use href="#dm-9" x="6"/><use href="#dm-colon"/><use href="#dm-4" x="14"/><use href="#dm-O" x="20"/></svg>
+    <svg class="dot-matrix-display-style__item to" viewBox="-.5 -.5 1 1"><use href="#dm-T"/><use href="#dm-E" x="6"/><use href="#dm-R" x="12"/><use href="#dm-N" x="18"/><use href="#dm-H" x="24"/><use href="#dm-O" x="30"/><use href="#dm-L" x="36"/><use href="#dm-M" x="42"/></svg>
+    <svg class="dot-matrix-display-style__item berth" viewBox="-.5 -.5 1 1"><path class="now" d="M-9 1v4M-8 2v2M-7 3h0"/><use href="#dm-2"/></svg>
+  </div>
+  <div class="dep" style="--n:1">
+    <svg class="dot-matrix-display-style__item" viewBox="-.5 -.5 1 1"><use href="#dm-1"/><use href="#dm-O" x="6"/><use href="#dm-colon"/><use href="#dm-1" x="14"/><use href="#dm-5" x="20"/></svg>
+    <svg class="dot-matrix-display-style__item to" viewBox="-.5 -.5 1 1"><use href="#dm-G"/><use href="#dm-U" x="6"/><use href="#dm-L" x="12"/><use href="#dm-L" x="18"/><use href="#dm-R" x="30"/><use href="#dm-O" x="36"/><use href="#dm-C" x="42"/><use href="#dm-K" x="48"/></svg>
+    <svg class="dot-matrix-display-style__item berth" viewBox="-.5 -.5 1 1"><use href="#dm-1"/></svg>
+  </div>
+  <div class="dep" style="--n:2">
+    <svg class="dot-matrix-display-style__item" viewBox="-.5 -.5 1 1"><use href="#dm-1"/><use href="#dm-1" x="6"/><use href="#dm-colon"/><use href="#dm-O" x="14"/><use href="#dm-5" x="20"/></svg>
+    <svg class="dot-matrix-display-style__item to" viewBox="-.5 -.5 1 1"><use href="#dm-O"/><use href="#dm-T" x="6"/><use href="#dm-T" x="12"/><use href="#dm-E" x="18"/><use href="#dm-R" x="24"/><use href="#dm-N" x="30"/><use href="#dm-E" x="36"/><use href="#dm-S" x="42"/><use href="#dm-S" x="48"/></svg>
+    <svg class="dot-matrix-display-style__item berth" viewBox="-.5 -.5 1 1"><use href="#dm-3"/></svg>
+  </div>
+  <div class="dep" style="--n:3">
+    <svg class="dot-matrix-display-style__item" viewBox="-.5 -.5 1 1"><use href="#dm-1"/><use href="#dm-2" x="6"/><use href="#dm-colon"/><use href="#dm-3" x="14"/><use href="#dm-O" x="20"/></svg>
+    <svg class="dot-matrix-display-style__item to" viewBox="-.5 -.5 1 1"><use href="#dm-S"/><use href="#dm-K" x="6"/><use href="#dm-A" x="12"/><use href="#dm-R" x="18"/><use href="#dm-V" x="24"/><use href="#dm-O" x="30"/><use href="#dm-E" x="36"/></svg>
+    <svg class="dot-matrix-display-style__item berth" viewBox="-.5 -.5 1 1"><use href="#dm-2"/></svg>
+  </div>
+</div>
+<!-- use:start -->
+<div class="dot-matrix-display-style" role="img" aria-label="A ferry nears a lighthouse. Now boarding, berth 2.">
+  <!-- ferry -->
+  <svg class="dot-matrix-display-style__item dot-matrix-display-style__item--bob" style="--x:11;--y:2" viewBox="-.5 -.5 1 1">
+    <defs>
+      <path id="dm-A" d="M0 1v5M4 1v5M1 0h2M1 3h2"/>
+      <path id="dm-B" d="M0 0v6M1 0h2M1 3h2M1 6h2M4 1v1M4 4v1"/>
+      <path id="dm-D" d="M0 0v6M1 0h2M1 6h2M4 1v4"/>
+      <path id="dm-E" d="M0 0v6M1 0h3M1 3h2M1 6h3"/>
+      <path id="dm-G" d="M1 0h2M0 1v4M1 6h2M4 1h0M2 3h2v2"/>
+      <path id="dm-H" d="M0 0v6M4 0v6M1 3h2"/>
+      <path id="dm-I" d="M1 0h2M2 0v6M1 6h2"/>
+      <path id="dm-N" d="M0 0v6M4 0v6M1 2h0M2 3h0M3 4h0"/>
+      <path id="dm-O" d="M1 0h2M0 1v4M4 1v4M1 6h2"/>
+      <path id="dm-R" d="M0 0v6M1 0h2M4 1v1M1 3h2M2 4h0M3 5h0M4 6h0"/>
+      <path id="dm-T" d="M0 0h4M2 1v5"/>
+      <path id="dm-W" d="M0 0v5M4 0v5M2 3v2M1 6h0M3 6h0"/>
+      <path id="dm-2" d="M0 1h0M1 0h2M4 1v1M3 3h0M2 4h0M1 5h0M0 6h4"/>
+      <path id="dm-next" d="M0 0h0M1 1h0M2 2h0M3 3h0M2 4h0M1 5h0M0 6h0"/>
+    </defs>
+    <path d="M20 0v2M8 1h2M8 2h2M8 3h2M18 2h4M18 3h0M20 3h0M22 3h0M5 4h18M5 5h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h0M4 6h20M0 7h28M0 8h27"/>
+    <path class="dot-matrix-display-style__alt" d="M1 9h25M1 10h24"/>
+  </svg>
+  <!-- lighthouse, placed from the right edge -->
+  <svg class="dot-matrix-display-style__item" style="--x:-12;--y:2" viewBox="-.5 -.5 1 1">
+    <path d="M4 0h0M3 1h2M3 2h0M5 2h0M2 3h4M3 4h2M3 7h2M2 8h4M2 9h4M0 10h10M0 2h-3M-5 1h-5M-5 3h-5M-12 0h-5M-12 4h-5"/>
+    <path class="dot-matrix-display-style__alt" d="M3 5h2M3 6h2"/>
+  </svg>
+  <!-- waves -->
+  <svg class="dot-matrix-display-style__item dot-matrix-display-style__item--run" style="--y:13;--loop:8;--step:.4s" viewBox="-.5 -.5 1 1">
+    <path d="M0 1h160" stroke-dasharray="4 4"/><path d="M5 0h160" stroke-dasharray="2 6"/>
+  </svg>
+  <!-- running notice: letters sit 6 dots apart, the copy starts at --loop -->
+  <svg class="dot-matrix-display-style__item dot-matrix-display-style__item--run" style="--x:3;--y:17;--loop:168" viewBox="-.5 -.5 1 1">
+    <g id="dm-notice">
+      <use href="#dm-N"/><use href="#dm-O" x="6"/><use href="#dm-W" x="12"/>
+      <use href="#dm-B" x="24"/><use href="#dm-O" x="30"/><use href="#dm-A" x="36"/><use href="#dm-R" x="42"/><use href="#dm-D" x="48"/><use href="#dm-I" x="54"/><use href="#dm-N" x="60"/><use href="#dm-G" x="66"/>
+      <g class="dot-matrix-display-style__alt"><use href="#dm-next" x="80"/><use href="#dm-next" x="86"/><use href="#dm-next" x="92"/><use href="#dm-next" x="98"/></g>
+      <use href="#dm-B" x="112"/><use href="#dm-E" x="118"/><use href="#dm-R" x="124"/><use href="#dm-T" x="130"/><use href="#dm-H" x="136"/><use href="#dm-2" x="148"/>
+    </g>
+    <use href="#dm-notice" x="168"/>
+  </svg>
+</div>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

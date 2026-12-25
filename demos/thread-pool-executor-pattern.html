@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moth night: 400 photos, 3 threads</title>
+<style id="scene">
+:root{
+  --u:min(calc(100vw/1280),calc(100vh/800));
+  --bg:#34101a;--cream:#ffeadd;
+  /* station, queue head, queue step, finished slots */
+  --w:calc(150*var(--u));--sx:calc(540*var(--u));--off:calc(14*var(--u));
+  --hw:calc(84*var(--u));--hx:calc(330*var(--u));--hy:calc(392*var(--u));
+  --qx:calc(92*var(--u));--qy:0px;
+  --dw:calc(100*var(--u));--dx:calc(740*var(--u));--gap:calc(128*var(--u));
+  --fx:calc(-210*var(--u));--mx:calc(-105*var(--u));--ex:calc(200*var(--u));
+  --s0:.56;--sm:.78;--s1:.6667;--in:calc(-9*var(--u));
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;width:100%;overflow:hidden}
+body{position:relative;background:var(--bg);color:var(--cream);
+  font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+/* the lines run on past the edge: main cuts them there, so the page never grows */
+main{position:absolute;left:0;top:max(0px,calc((100vh - 800*var(--u))/2));width:100%;height:calc(800*var(--u));overflow:hidden;overflow:clip}
+main>*,.t>*{position:absolute}
+h1{left:calc(56*var(--u));top:calc(46*var(--u));font-size:calc(72*var(--u));line-height:1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+h1 span{display:block}
+p{white-space:nowrap;line-height:1.15}
+.wait{left:calc(56*var(--u));top:calc(508*var(--u));font-size:max(13px,calc(30*var(--u)));font-weight:600}
+.wait span{display:block}
+.case{left:calc(56*var(--u));top:calc(740*var(--u));font-size:max(12px,calc(22*var(--u)));color:#d9a9a4}
+.many{left:calc(900*var(--u));top:calc(61*var(--u));font-size:max(13px,calc(26*var(--u)))}
+
+/* a photo */
+.a{fill:var(--p)}.g{fill:var(--g)}.m{fill:var(--m)}.o{fill:var(--g)}
+.l{fill:none;stroke:var(--m);stroke-width:1.6;stroke-linecap:round}
+.k,.f{--p:#dcc0b8;--g:#b08d88;--m:#93706d;aspect-ratio:84/96;display:block}
+.k svg,.f svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t .k,.d{--p:#fff6ee;--g:var(--c);--m:#34101a}
+
+/* the queue */
+.q{left:0;top:0}
+.q .k{position:absolute;width:var(--hw);left:calc(var(--hx) - var(--k)*var(--qx));top:calc(var(--hy) - var(--k)*var(--qy)*-1);animation:step 3s -1.5s infinite}
+.k{--k:0}
+.k:nth-of-type(2){--k:1}.k:nth-of-type(3){--k:2}.k:nth-of-type(4){--k:3}
+.k:nth-of-type(5){--k:4}.k:nth-of-type(6){--k:5}.k:nth-of-type(7){--k:6}.k:nth-of-type(8){--k:7}
+.fan{left:0;top:0;fill:none;stroke:#b8787c;stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.wide{width:calc(1280*var(--u));height:calc(800*var(--u))}
+.tall{display:none;width:calc(390*var(--u));height:calc(800*var(--u))}
+
+/* the three threads */
+.t{left:0;top:calc(var(--y)*var(--u));width:100%;color:var(--c)}
+.t1{--c:#ffb52e;--y:100;--fy:calc(278*var(--u));--at:-4.5s;--left:50%}
+.t2{--c:#ff8296;--y:340;--fy:calc(38*var(--u));--at:-1.5s;--left:78%}
+.t3{--c:#7edcc8;--y:580;--fy:calc(-202*var(--u));--at:-7.5s;--left:22%}
+.t{--my:calc(var(--fy)/2)}
+.yarn{left:calc(var(--sx) - 26*var(--u));right:0;height:max(4px,calc(6*var(--u)));border-radius:9px 0 0 9px;
+  background:repeating-linear-gradient(115deg,var(--c) 0 7px,var(--bg) 7px 8.5px)}
+.yarn::before{content:"";position:absolute;left:-6px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--c)}
+.name{left:var(--dx);top:calc(-42*var(--u));font-size:max(13px,calc(30*var(--u)));font-weight:700}
+.slot,.f{left:var(--sx);top:var(--off);width:var(--w);aspect-ratio:84/96}
+.slot::before{content:"";position:absolute;inset:var(--in);border:max(2px,calc(3*var(--u))) solid var(--c);border-radius:calc(8*var(--u))}
+.slot::after{content:"";position:absolute;inset:var(--in);background:var(--c);opacity:.2;border-radius:calc(8*var(--u))}
+.t .k{left:calc(var(--dx) + var(--k)*var(--gap));top:var(--off);width:var(--dw);transform-origin:50% 0;animation:hang 9s var(--at) infinite}
+.t .k::before,.f::before{content:"";position:absolute;z-index:1;left:44%;top:-11%;width:12%;height:20%;border-radius:2px;
+  background:linear-gradient(90deg,#c98f6b 46%,#7d4a38 46% 54%,#c98f6b 54%)}
+.f{z-index:2;transform-origin:0 0;animation:run 9s var(--at) infinite}
+.f::before{animation:peg 9s var(--at) infinite}
+.f .d{clip-path:inset(0 0 var(--left) 0);animation:develop 9s var(--at) infinite linear}
+
+@keyframes step{0%{transform:translate(calc(-1*var(--qx)),var(--qy))}32%,100%{transform:none}}
+@keyframes run{
+  0%{transform:translate(var(--fx),var(--fy)) scale(var(--s0));animation-timing-function:ease-in}
+  5%{transform:translate(var(--mx),var(--my)) scale(var(--sm));animation-timing-function:ease-out}
+  10%,92%{transform:translate(0px,0px) scale(1);animation-timing-function:ease-in-out}
+  100%{transform:translate(var(--ex),0px) scale(var(--s1))}}
+@keyframes hang{
+  0%,92%{transform:translateX(0px) rotate(0deg);animation-timing-function:ease-in}
+  96%{transform:translateX(calc(var(--gap)/2)) rotate(4deg);animation-timing-function:ease-out}
+  100%{transform:translateX(var(--gap)) rotate(0deg)}}
+@keyframes peg{0%,9%{opacity:0}11%,100%{opacity:1}}
+@keyframes develop{0%,11%{clip-path:inset(0 0 100% 0)}90%,100%{clip-path:inset(0 0 0% 0)}}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  :root{
+    --u:min(calc(100vw/390),calc(100vh/800));
+    --w:calc(110*var(--u));--sx:calc(110*var(--u));--off:calc(10*var(--u));
+    --hw:calc(56*var(--u));--hx:calc(20*var(--u));--hy:calc(290*var(--u));
+    --qx:0px;--qy:calc(70*var(--u));
+    --dw:calc(68*var(--u));--dx:calc(240*var(--u));--gap:calc(84*var(--u));
+    --fx:calc(-90*var(--u));--mx:calc(-90*var(--u));--ex:calc(130*var(--u));
+    --s0:.509;--sm:.6;--s1:.618;--in:calc(-5*var(--u))}
+  main{top:0}
+  h1{left:calc(96*var(--u));top:calc(24*var(--u));font-size:calc(50*var(--u))}
+  .wait{left:calc(96*var(--u));top:calc(140*var(--u));font-size:max(13px,calc(19*var(--u)))}
+  .wait span{display:inline}
+  .case,.wide{display:none}
+  .tall{display:block}
+  .many{left:calc(110*var(--u));top:calc(764*var(--u));font-size:max(13px,calc(17*var(--u)))}
+  .name{top:calc(-27*var(--u));font-size:max(13px,calc(19*var(--u)))}
+  .yarn{left:calc(var(--sx) - 12*var(--u))}
+  .yarn::before{width:12px;height:12px;margin-top:-6px}
+  .t1{--y:250;--fy:calc(30*var(--u));--mx:calc(-45*var(--u))}
+  .t2{--y:430;--fy:calc(-150*var(--u));--my:calc(-20*var(--u))}
+  .t3{--y:610;--fy:calc(-330*var(--u));--my:calc(-60*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 84 96">
+    <rect class="a" width="84" height="96" rx="2"/>
+    <rect class="g" x="6" y="6" width="72" height="72"/>
+    <g id="h">
+      <path class="m" d="M42 36C50 24 62 19 74 20C75 34 65 46 47 46L42 44Z"/>
+      <path class="m" d="M43 46C55 45 64 49 63 60C55 66 46 60 42 52Z"/>
+      <circle class="o" cx="61" cy="31" r="3.6"/>
+      <circle class="o" cx="54" cy="54" r="2.4"/>
+      <path class="l" d="M43 32C44 25 48 20 53 17"/>
+    </g>
+    <use href="#h" transform="translate(84) scale(-1 1)"/>
+    <ellipse class="m" cx="42" cy="46" rx="4" ry="15"/>
+  </symbol>
+</svg>
+<main role="img" aria-label="Photos wait in a queue. Three threads each develop one photo at a time, hang it up, and take the next one from the queue.">
+  <h1><span>400 photos,</span> <span>3 threads.</span></h1>
+  <p class="wait">Waiting for <span>a free thread</span></p>
+  <p class="case">Moth survey, night of 14 June</p>
+  <p class="many">one thread, many photos</p>
+
+  <svg class="fan wide" viewBox="0 0 1280 800"><path d="M426 387L524 290M428 440H524M426 493L524 590"/></svg>
+  <svg class="fan tall" viewBox="0 0 390 800"><path d="M82 322H100M48 366V652Q48 682 78 682H100M48 472Q48 502 78 502H100"/></svg>
+
+  <div class="q">
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+  </div>
+
+  <div class="t t1">
+    <i class="yarn"></i><p class="name">Thread 1</p><i class="slot"></i>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <div class="f"><svg><use href="#m"/></svg><svg class="d"><use href="#m"/></svg></div>
+  </div>
+  <div class="t t2">
+    <i class="yarn"></i><p class="name">Thread 2</p><i class="slot"></i>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <div class="f"><svg><use href="#m"/></svg><svg class="d"><use href="#m"/></svg></div>
+  </div>
+  <div class="t t3">
+    <i class="yarn"></i><p class="name">Thread 3</p><i class="slot"></i>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b><b class="k"><svg><use href="#m"/></svg></b>
+    <div class="f"><svg><use href="#m"/></svg><svg class="d"><use href="#m"/></svg></div>
+  </div>
+</main>
+</body>
+</html>

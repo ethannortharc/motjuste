@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mossglass: Fern Hollow</title>
+<style id="core">
+.settings-page-layout{
+  --side:280px;      /* width of the section list */
+  --measure:820px;   /* widest the rows may get */
+  --page:#f8fbf9;    /* ground, and the gaps between rows */
+  --card:#dcefeb;    /* grouped rows */
+  --ink:#0d3f42;     /* labels */
+  --soft:#365f61;    /* help text, switched-off controls */
+  --accent:#0b5f5e;  /* selected section, switched-on controls */
+  --danger:#c94531;  /* risky action */
+  --radius:16px;     /* card corners */
+  --font:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh;min-height:100dvh;
+  background:var(--page);color:var(--ink);font:400 16px/1.35 var(--font)}
+.settings-page-layout *{box-sizing:border-box}
+.settings-page-layout__nav{padding:32px 16px;background:var(--card)}
+.settings-page-layout__item{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:4px;border-radius:12px;font-weight:600;cursor:pointer}
+.settings-page-layout__item:hover{background:rgb(255 255 255/.5)}
+.settings-page-layout__item:has(:checked){background:var(--accent);color:#fff}
+.settings-page-layout__item svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.settings-page-layout__item input,.settings-page-layout__button input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.settings-page-layout__main{display:flex;flex-direction:column;justify-self:center;width:100%;max-width:calc(var(--measure) + 64px);padding:40px 32px}
+.settings-page-layout__panel{display:none}
+/* the nth section shows the nth panel; add a line per extra section */
+.settings-page-layout:has(.settings-page-layout__item:nth-child(1) :checked) .settings-page-layout__panel:nth-child(1),
+.settings-page-layout:has(.settings-page-layout__item:nth-child(2) :checked) .settings-page-layout__panel:nth-child(2),
+.settings-page-layout:has(.settings-page-layout__item:nth-child(3) :checked) .settings-page-layout__panel:nth-child(3),
+.settings-page-layout:has(.settings-page-layout__item:nth-child(4) :checked) .settings-page-layout__panel:nth-child(4){display:block}
+.settings-page-layout h2{margin:0;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.settings-page-layout h2+p{margin:6px 0 0;color:var(--soft)}
+.settings-page-layout h3{margin:24px 0 8px;font-size:15px;line-height:20px;font-weight:600}
+.settings-page-layout__group{border-radius:var(--radius);background:var(--card);overflow:hidden}
+.settings-page-layout__row{display:flex;align-items:center;gap:12px;min-height:68px;padding:11px 20px}
+.settings-page-layout__row+.settings-page-layout__row{border-top:2px solid var(--page)}
+.settings-page-layout__row>:first-child{flex:1;min-width:0}
+.settings-page-layout__row b{display:block;font-weight:600}
+.settings-page-layout__row small{display:block;font-size:14px;color:var(--soft)}
+.settings-page-layout [role=switch]{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;margin:0;padding:4px;border:2px solid var(--soft);border-radius:99px;background:var(--page);cursor:pointer;transition:background .2s}
+.settings-page-layout [role=switch]::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--soft);transition:transform .2s}
+.settings-page-layout [role=switch]:checked{background:var(--accent);border-color:var(--accent)}
+.settings-page-layout [role=switch]:checked::before{background:#fff;transform:translateX(22px)}
+.settings-page-layout select{appearance:none;-webkit-appearance:none;flex:none;height:40px;padding:0 36px 0 14px;border:0;border-radius:10px;color:inherit;font:600 15px var(--font);cursor:pointer;
+  background:linear-gradient(45deg,transparent 50%,currentColor 0) calc(100% - 20px) 50%/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 0) calc(100% - 14px) 50%/6px 6px no-repeat,var(--page)}
+.settings-page-layout__button{position:relative;flex:none;display:inline-flex;align-items:center;height:40px;padding:0 18px;border:2px solid var(--danger);border-radius:10px;background:var(--danger);color:#fff;font:600 15px var(--font);cursor:pointer}
+.settings-page-layout__danger{margin-top:auto;padding-top:28px}
+.settings-page-layout__danger>div{border:2px solid var(--danger);border-radius:var(--radius);background:color-mix(in srgb,var(--danger) 9%,#fff)}
+.settings-page-layout__danger b{color:color-mix(in srgb,var(--danger) 80%,#000)}
+/* first press arms the action, second press confirms it */
+.settings-page-layout__danger:not(:has(:checked)) :is([type=reset],i+i),.settings-page-layout__danger:has(:checked) i:first-of-type{display:none}
+.settings-page-layout__button i{font-style:normal}
+.settings-page-layout__button:has(:checked){background:none;color:var(--ink)}
+.settings-page-layout :focus-visible,.settings-page-layout label:has(>[type=radio]:focus-visible),.settings-page-layout__button:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:760px){
+  .settings-page-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .settings-page-layout__nav{position:sticky;top:0;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:8px 12px}
+  .settings-page-layout__item{flex-direction:column;gap:3px;margin:0;padding:8px 2px;font-size:13px}
+  .settings-page-layout__main{padding:20px 16px 28px}
+  .settings-page-layout h2{font-size:28px}
+  .settings-page-layout__row{padding:11px 16px}
+}
+@media (prefers-reduced-motion:reduce){.settings-page-layout *,.settings-page-layout ::before{transition:none!important}}
+</style>
+<style id="scene">
+body{position:relative;margin:0;background:#f8fbf9;color:#0d3f42;font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.tank{position:absolute;inset:16px auto 16px 16px;width:284px;box-sizing:border-box;padding:28px 26px;border-radius:26px;overflow:hidden;
+  background:radial-gradient(110% 34% at 85% 0,#fff6d6,transparent),linear-gradient(#d3ece8,#a9d8d0 45%,#55a59c 78%,#2c7b74)}
+.tank h1{margin:0;font-size:29px;line-height:1.1;font-weight:600;letter-spacing:-.025em}
+.tank p{margin:5px 0 0;font-size:15px;line-height:20px}
+.tank h1,.tank p{position:relative;z-index:1}
+.tank svg{position:absolute;left:0;bottom:0;width:100%;height:460px}
+.settings-page-layout{--side:316px;position:relative;background:none}
+.settings-page-layout__nav{background:none}
+@media (min-width:761px){.settings-page-layout__nav{padding:124px 30px 0}}
+@media (max-width:760px){
+  .tank{position:relative;inset:auto;width:auto;height:128px;margin:12px 12px 4px;padding:20px;border-radius:20px}
+  .tank svg{height:100%}
+  .tank h1{font-size:26px}
+  .settings-page-layout{min-height:0}
+  .settings-page-layout__nav{background:#f8fbf9}
+}
+@media (prefers-reduced-motion:no-preference){
+  .school{animation:drift 11s ease-in-out infinite alternate}
+  .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+  .sway+.sway{animation-duration:9s;animation-direction:alternate-reverse}
+}
+@keyframes drift{from{transform:translate(14px,4px)}to{transform:translate(-22px,-6px)}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+<header class="tank">
+<h1>Mossglass</h1><p>Fern Hollow, 60 litres</p>
+<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<g id="fish"><path d="M0 0C8-9 24-9 35-1L45-8 42 0 45 8 35 1C24 9 8 9 0 0Z" fill="#f4fffb"/><path d="M9-1.500H34" stroke="#0b6b69" stroke-width="2.500" stroke-linecap="round"/><circle cx="6" cy="-1.500" r="1.500" fill="#0d3f42"/></g>
+<path id="blade" d="M0 0C-9-50 11-82 1-140C20-92 7-50 9 0Z"/>
+<pattern id="moss" width="11" height="10" patternUnits="userSpaceOnUse"><path d="M2 9q0-4 2-6M8 6q0-3-2-5" fill="none" stroke="#8cc79a" stroke-width="1.300" stroke-linecap="round" opacity=".55"/></pattern>
+</defs>
+<path d="M0 460V436C60 424 120 428 170 396S260 338 300 346V460Z" fill="#5fae9c"/>
+<g class="sway" fill="#2f7d6c"><use href="#blade" transform="translate(222 410) scale(1.200 1.450)"/><use href="#blade" transform="translate(246 405) scale(1.200 1.150) rotate(5)"/><use href="#blade" transform="translate(276 405) scale(1.200 1.700)"/></g>
+<g class="sway" fill="#1f6657"><use href="#blade" transform="translate(236 415) rotate(-9)"/><use href="#blade" transform="translate(262 410) scale(1.100 1.250)"/><use href="#blade" transform="translate(208 425) scale(.9 .7) rotate(-12)"/></g>
+<g class="school"><use href="#fish" x="70" y="172"/><use href="#fish" transform="translate(128 206) scale(.8)"/><use href="#fish" transform="translate(48 232) scale(.7)"/><use href="#fish" transform="translate(104 262) scale(.9)"/><use href="#fish" transform="translate(176 366) scale(.6)"/></g>
+<path id="mound" d="M0 460V444C50 434 100 446 160 428S250 378 300 388V460Z" fill="#1d5a49"/><use href="#mound" style="fill:url(#moss)"/>
+<path d="M0 460V444C50 434 100 446 160 428S250 378 300 388V460Z" fill="url(#moss)"/>
+<path d="M34 452c2-14 26-17 34-4 3 6-34 11-34 4ZM74 454c1-9 17-10 22-2 2 5-22 7-22 2Z" fill="#cfeae4"/>
+</svg>
+</header>
+<!-- use:start -->
+<form class="settings-page-layout" autocomplete="off">
+<div class="settings-page-layout__nav" role="radiogroup" aria-label="Sections">
+<label class="settings-page-layout__item"><input type="radio" name="section" checked><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></svg>Lighting</label>
+<label class="settings-page-layout__item"><input type="radio" name="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.500 4.200 6 7 6 10.300a6 6 0 0 1-12 0C6 10.500 8.500 7.700 12 3.500Z"/></svg>Water</label>
+<label class="settings-page-layout__item"><input type="radio" name="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 10-6 14 0-4 6-11 5-14 0ZM17 12l4-4v8Z"/></svg>Feeding</label>
+<label class="settings-page-layout__item"><input type="radio" name="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.500 0h-15ZM10 20.500h4"/></svg>Alerts</label>
+</div>
+<div class="settings-page-layout__main">
+<section class="settings-page-layout__panel">
+<h2>Lighting</h2><p>The lamp wakes at 07:00 and follows this plan every day.</p>
+<h3>Daylight</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Sunrise Fade</b><small>Brings the lamp up slowly so fish wake calmly</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Fade length</b><small>Time from first glow to full light</small></span><select><option>20 min<option selected>40 min<option>60 min</select></label>
+</div>
+<h3>Night</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Moonlight</b><small>Leaves a faint blue glow after dark</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Lights out</b><small>When the lamp starts to dim</small></span><select><option>20:30<option selected>21:30<option>22:30</select></label>
+</div>
+<h3>Mealtimes</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Feeding Pause</b><small>Holds the light steady for ten minutes at each meal</small></span><input type="checkbox" role="switch"></label>
+</div>
+</section>
+<section class="settings-page-layout__panel">
+<h2>Water</h2><p>Keep it warm, clear and gently moving.</p>
+<h3>Comfort</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Heater</b><small>Stays within half a degree of the target</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Target warmth</b><small>Suits most small tropical fish</small></span><select><option>23 °C<option selected>24 °C<option>25 °C</select></label>
+<label class="settings-page-layout__row"><span><b>Filter flow</b><small>Slower water is kinder to moss</small></span><select><option>Gentle<option>Steady<option>Strong</select></label>
+</div>
+</section>
+<section class="settings-page-layout__panel">
+<h2>Feeding</h2><p>Small meals, on time, even when you are away.</p>
+<h3>Feeder</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Daily meals</b><small>Drops flakes at 08:00 and 18:00</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Portion</b><small>Enough to be eaten in two minutes</small></span><select><option>Pinch<option>Half scoop<option>Scoop</select></label>
+</div>
+</section>
+<section class="settings-page-layout__panel">
+<h2>Alerts</h2><p>Hear from the tank only when it needs you.</p>
+<h3>Send a note when</h3>
+<div class="settings-page-layout__group">
+<label class="settings-page-layout__row"><span><b>Water runs low</b><small>More than two centimetres below the rim</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Warmth drifts</b><small>Over one degree away from the target</small></span><input type="checkbox" role="switch" checked></label>
+<label class="settings-page-layout__row"><span><b>Food is almost gone</b><small>About three days of flakes left</small></span><input type="checkbox" role="switch"></label>
+</div>
+</section>
+<div class="settings-page-layout__danger">
+<div class="settings-page-layout__row"><span><b>Reset Tank</b><small>Puts every choice back to how it was on day one</small></span><button class="settings-page-layout__button" type="reset">Yes, reset</button><label class="settings-page-layout__button"><input type="checkbox" aria-label="Reset Tank, ask to confirm"><i>Reset</i><i>Cancel</i></label></div>
+</div>
+</div>
+</form>
+<!-- use:end -->
+</body>
+</html>

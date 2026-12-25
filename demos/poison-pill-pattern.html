@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last orders on the packing line</title>
+<style id="scene">
+:root{--ink:#16213e;--wall:#bcdccf;--floor:#93c3b1;--box:#f4b942;--red:#e0213a;--paper:#f8fcf5;--green:#1c5c4e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--wall)}
+svg{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+svg.defs{position:absolute;width:0;height:0}
+text{font-family:"Trebuchet MS","Gill Sans","Fira Sans",sans-serif;font-weight:700;fill:var(--ink)}
+.c{text-anchor:middle}
+.n{font-size:44px;text-anchor:middle}
+.lt{fill:var(--wall)}
+.wide{--px:190px;--py:0px;--x0:-760px;--y0:0px;--kx:-200px;--dx:0px;--dy:-140px}
+.tall{--px:0px;--py:125px;--x0:0px;--y0:-560px;--kx:-110px;--dx:-150px;--dy:0px;display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+
+/* resting state: 41 packed, 42 in the packer, 43 waiting, the capsule last */
+.t{transform:translate(var(--px),var(--py))}
+.off{opacity:0}
+.k2,.k3{transform:translateX(var(--kx))}
+.m{fill:var(--green)}
+
+@media (prefers-reduced-motion:no-preference){
+.t,.on,.off,.k1,.k2,.k3,.m,.tag,.door{animation:16s ease-in-out -5.4s infinite}
+.t{animation-name:train}
+.on{animation-name:on}
+.off{animation-name:off}
+.k1{animation-name:k1}
+.k2{animation-name:k2}
+.k3{animation-name:k3}
+.m{animation-name:body}
+.tag{animation-name:tag}
+.door{animation-name:door}
+}
+@keyframes train{
+0%{transform:translate(var(--x0),var(--y0));opacity:1}
+12%,24%{transform:translate(0px,0px)}
+30%,42%{transform:translate(var(--px),var(--py))}
+48%,60%{transform:translate(calc(var(--px)*2),calc(var(--py)*2))}
+66%,94%{transform:translate(calc(var(--px)*3),calc(var(--py)*3));opacity:1}
+97%{transform:translate(calc(var(--px)*3),calc(var(--py)*3));opacity:0}
+97.1%{transform:translate(var(--x0),var(--y0));opacity:0}
+99%,100%{transform:translate(var(--x0),var(--y0));opacity:1}
+}
+@keyframes on{0%,67%{opacity:1}69%,96%{opacity:0}98%,100%{opacity:1}}
+@keyframes off{0%,67%{opacity:0}69%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes body{0%,67%{fill:#1c5c4e}69%,96%{fill:#4f625c}98%,100%{fill:#1c5c4e}}
+@keyframes tag{0%,11%{opacity:0}14%,60%{opacity:1}62%,100%{opacity:0}}
+@keyframes door{0%,11%{transform:translate(var(--dx),var(--dy))}15%,97%{transform:translate(0px,0px)}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes k1{0%,24%,97.1%,100%{transform:translateX(var(--kx));opacity:1}30%,94%{transform:translateX(0px);opacity:1}97%{transform:translateX(0px);opacity:0}}
+@keyframes k2{0%,42%,97.1%,100%{transform:translateX(var(--kx));opacity:1}48%,94%{transform:translateX(0px);opacity:1}97%{transform:translateX(0px);opacity:0}}
+@keyframes k3{0%,60%,97.1%,100%{transform:translateX(var(--kx));opacity:1}66%,94%{transform:translateX(0px);opacity:1}97%{transform:translateX(0px);opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="open">
+<path d="M-60-104l-13-18h48l9 18zM60-104l13-18h-48l-9 18z" fill="#d3922a"/>
+<path d="M-60-104H60V0H-60z" fill="#f4b942"/>
+</g>
+<g id="shut">
+<path d="M-60-117H60V-1H-60z" fill="#f4b942"/>
+<path d="M-60-117H60v14H-60z" fill="#d3922a"/>
+<path d="M-15-117h30v38h-30z" fill="#f8fcf5"/>
+</g>
+<g id="cap">
+<rect x="-78" y="-86" width="156" height="84" rx="42" fill="#f8fcf5"/>
+<path d="M0-86h36a42 42 0 0 1 0 84H0z" fill="#e0213a"/>
+<rect x="-78" y="-86" width="156" height="84" rx="42" fill="none" stroke="#16213e" stroke-width="5"/>
+<path d="M17-48a20 20 0 1 1 40 0c0 8-4 12-8 14v9H25v-9c-4-2-8-6-8-14z" fill="#f8fcf5"/>
+<circle cx="30" cy="-46" r="5" fill="#16213e"/><circle cx="44" cy="-46" r="5" fill="#16213e"/>
+<path d="M-48-68h32" stroke="#bcdccf" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="ghost" fill="none" stroke="#5a9080" stroke-width="3" stroke-dasharray="9 8">
+<path d="M-57-3H57v-110H-57zM-57-123H57v-110H-57zM-57-243H57v-110H-57z"/>
+</g>
+<g id="stack">
+<g class="k1"><use href="#shut"/><text class="n" y="-24">41</text></g>
+<g transform="translate(0 -120)"><g class="k2"><use href="#shut"/><text class="n" y="-24">42</text></g></g>
+<g transform="translate(0 -240)"><g class="k3"><use href="#shut"/><text class="n" y="-24">43</text></g></g>
+</g>
+<g id="b41"><use href="#open"/><text class="n" y="-36">41</text></g>
+<g id="b42"><use href="#open"/><text class="n" y="-36">42</text></g>
+<g id="b43"><use href="#open"/><text class="n" y="-36">43</text></g>
+<clipPath id="cw"><path d="M-2000-2000H1050V3000H-2000z"/></clipPath>
+<clipPath id="ct"><path d="M-2000-2000H3000V700H-2000z"/></clipPath>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="An order desk sends orders 41, 42 and 43 down a belt, then a red and white capsule. The packer packs every order, reaches the capsule and stops.">
+<path d="M-3000 700H5000V4000H-3000z" fill="#93c3b1"/>
+<use href="#ghost" x="1170" y="700"/>
+<g transform="translate(1170 700)">
+<g class="k1"><use href="#shut"/><text class="n" y="-24">41</text></g>
+<g transform="translate(0 -120)"><g class="k2"><use href="#shut"/><text class="n" y="-24">42</text></g></g>
+<g transform="translate(0 -240)"><g class="k3"><use href="#shut"/><text class="n" y="-24">43</text></g></g>
+</g>
+<path d="M840 420h200v150H840z" fill="#fff0b8"/>
+<path class="off" d="M840 420h200v150H840z" fill="#16213e"/>
+<path d="M310 590V700M740 590V700" stroke="#16213e" stroke-width="14"/>
+<path d="M150 560H860v38H150z" fill="#16213e"/>
+<g clip-path="url(#cw)"><g class="t">
+<path d="M-1140 579H1900" stroke="#5a9080" stroke-width="6" stroke-dasharray="20 18"/>
+<use href="#b41" x="940" y="560"/>
+<use href="#b42" x="750" y="560"/>
+<use href="#b43" x="560" y="560"/>
+<use href="#cap" x="370" y="560"/>
+<g class="tag c" font-size="32"><text x="364" y="408">no more</text><text x="364" y="444">orders</text></g>
+</g></g>
+<path class="m" fill-rule="evenodd" d="M818 700V270a40 40 0 0 1 40-40h164a40 40 0 0 1 40 40V700zM852 430v130h176V430z"/>
+<g class="on"><circle cx="890" cy="330" r="31" fill="#f8fcf5"/><circle cx="990" cy="330" r="31" fill="#f8fcf5"/><circle cx="878" cy="338" r="14" fill="#16213e"/><circle cx="978" cy="338" r="14" fill="#16213e"/></g>
+<path class="off" d="M860 330q30 24 60 0M960 330q30 24 60 0" fill="none" stroke="#f8fcf5" stroke-width="9" stroke-linecap="round"/>
+<text class="c lt" x="940" y="645" font-size="40">Packer</text>
+<text class="c on" x="940" y="200" font-size="38">working</text>
+<text class="c off" x="940" y="200" font-size="38">stopped</text>
+<text class="c" x="1170" y="748" font-size="32">packed</text>
+<path d="M-3000-2000H230V700H-3000z" fill="#16213e"/>
+<path class="door" d="M222 420h16v140h-16z" fill="#f8fcf5"/>
+<g class="c" font-size="44"><text class="lt" x="115" y="300">Order</text><text class="lt" x="115" y="350">desk</text></g>
+<path d="M340 80V-2000M730 80V-2000" stroke="#16213e" stroke-width="4"/>
+<path d="M290 78H780V272H290z" fill="#f8fcf5"/>
+<text class="c" x="535" y="124" font-size="29">Packer checks each one</text>
+<use href="#open" transform="translate(350 230) scale(.6)"/>
+<text x="404" y="212" font-size="38">pack it</text>
+<use href="#cap" transform="translate(594 228) scale(.6)"/>
+<text x="656" y="212" font-size="38">stop</text>
+<path class="on" d="M314 250H526" stroke="#1c5c4e" stroke-width="8"/>
+<path class="off" d="M546 250H738" stroke="#e0213a" stroke-width="8"/>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="An order desk sends orders 41, 42 and 43 down a belt, then a red and white capsule. The packer packs every order, reaches the capsule and stops.">
+<path d="M-3000 760H5000V4000H-3000z" fill="#93c3b1"/>
+<use href="#ghost" transform="translate(328 760) scale(.5)"/>
+<g transform="translate(328 760)">
+<g class="k1"><g transform="scale(.5)"><use href="#shut"/><text class="n" y="-24">41</text></g></g>
+<g transform="translate(0 -60)"><g class="k2"><g transform="scale(.5)"><use href="#shut"/><text class="n" y="-24">42</text></g></g></g>
+<g transform="translate(0 -120)"><g class="k3"><g transform="scale(.5)"><use href="#shut"/><text class="n" y="-24">43</text></g></g></g>
+</g>
+<path d="M40 100H180V580H40z" fill="#16213e"/>
+<path d="M36 580H184V695H36z" fill="#fff0b8"/>
+<path class="off" d="M36 580H184V695H36z" fill="#16213e"/>
+<g clip-path="url(#ct)"><g class="t">
+<path d="M47-900V575M173-900V575" stroke="#5a9080" stroke-width="4" stroke-dasharray="13 12"/>
+<use href="#b41" transform="translate(110 680) scale(.7)"/>
+<use href="#b42" transform="translate(110 555) scale(.7)"/>
+<use href="#b43" transform="translate(110 430) scale(.7)"/>
+<use href="#cap" transform="translate(110 305) scale(.7)"/>
+<g class="tag" font-size="21"><text x="192" y="270">no more</text><text x="192" y="294">orders</text></g>
+</g></g>
+<path class="m" fill-rule="evenodd" d="M24 760V592a20 20 0 0 1 20-20H250a20 20 0 0 1 20 20V760zM42 592v94H178v-94z"/>
+<g class="on"><circle cx="206" cy="622" r="15" fill="#f8fcf5"/><circle cx="244" cy="622" r="15" fill="#f8fcf5"/><circle cx="200" cy="620" r="7" fill="#16213e"/><circle cx="238" cy="620" r="7" fill="#16213e"/></g>
+<path class="off" d="M192 622q14 11 28 0M230 622q14 11 28 0" fill="none" stroke="#f8fcf5" stroke-width="5" stroke-linecap="round"/>
+<text class="c lt on" x="225" y="668" font-size="18">working</text>
+<text class="c lt off" x="225" y="668" font-size="18">stopped</text>
+<text class="c lt" x="147" y="734" font-size="27">Packer</text>
+<text class="c" x="328" y="784" font-size="18">packed</text>
+<path d="M-3000-2000H5000V150H-3000z" fill="#16213e"/>
+<path class="door" d="M36 145H184v10H36z" fill="#f8fcf5"/>
+<text class="lt" x="38" y="92" font-size="34">Order desk</text>
+<path d="M306 150v30M360 150v30" stroke="#16213e" stroke-width="3"/>
+<path d="M286 178H380V396H286z" fill="#f8fcf5"/>
+<use href="#open" transform="translate(333 252) scale(.45)"/>
+<text class="c" x="333" y="278" font-size="21">pack it</text>
+<use href="#cap" transform="translate(333 350) scale(.48)"/>
+<text class="c" x="333" y="374" font-size="21">stop</text>
+<path class="on" d="M298 288H368" stroke="#1c5c4e" stroke-width="5"/>
+<path class="off" d="M298 384H368" stroke="#e0213a" stroke-width="5"/>
+</svg>
+</body>
+</html>

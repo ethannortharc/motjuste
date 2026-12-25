@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Line: the ticket app and its helper</title>
+<style id="scene">
+:root{--ink:#14304a;--sea:#bcd7dc;--foam:#f4f9f8;--sun:#ffc933;--teal:#1b706b;--brick:#a23a40}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--sea);overflow:hidden}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.pic{width:100%;height:100%;color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-weight:500}
+.tall{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{fill:var(--ink)}
+.on{fill:#fff}
+.big{font-weight:700;letter-spacing:-.02em}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:400}
+.crew{color:var(--teal)}
+.bar{color:var(--brick)}
+.mono .crew{fill:var(--teal)}
+.mono .bar{fill:var(--brick)}
+.pod{fill:var(--foam);stroke:var(--ink);stroke-width:3}
+.app{fill:currentColor}
+.mate{fill:var(--sun)}
+.strut{stroke:var(--ink);fill:none}
+.raw,.tidy,.tube{fill:none;stroke-linejoin:round}
+.raw{stroke:currentColor}
+.raw path:nth-child(1){stroke-dasharray:34 26 14 46}
+.raw path:nth-child(2){stroke-dasharray:12 18 50 40}
+.raw path:nth-child(3){stroke-dasharray:26 60 20 14}
+.tube{stroke:var(--ink)}
+.tidy{stroke:var(--sun);stroke-dasharray:24 16}
+.raw path,.tidy{animation:flow 4.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-120}}
+@media (prefers-reduced-motion:reduce){.raw path,.tidy{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="mate" class="mate" d="M0 14A14 14 0 0 1 14 0H150C215 0 250 45 250 90S215 180 150 180H14A14 14 0 0 1 0 166Z"/>
+<g id="podw">
+<rect class="pod" x="40" y="580" width="430" height="170" rx="20"/>
+<rect class="app" x="60" y="605" width="200" height="120" rx="8"/>
+<path class="strut" stroke-width="8" d="M260 636H322M260 694H322"/>
+<g class="raw" stroke-width="5"><path d="M260 655H320"/><path d="M260 665H320"/><path d="M260 675H320"/></g>
+<use href="#mate" transform="translate(320 618.2) scale(.52)"/>
+</g>
+<g id="podt">
+<rect class="pod" x="12" y="452" width="168" height="192" rx="14"/>
+<rect class="app" x="24" y="462" width="144" height="42" rx="6"/>
+<path class="strut" stroke-width="6" d="M70 504V526M122 504V526"/>
+<g class="raw" stroke-width="4"><path d="M87 504V524"/><path d="M96 504V524"/><path d="M105 504V524"/></g>
+<use href="#mate" transform="translate(135.6 524) rotate(90) scale(.44)"/>
+</g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry ticket app shares one pod with a small helper container. The app drops raw log lines in a shared folder, the helper tidies them and sends them to the log store. Two apps in other languages have the same helper attached.">
+<rect class="pod" x="40" y="60" width="880" height="440" rx="28"/>
+<text x="80" y="102" font-size="22">one pod, one host: start together, stop together</text>
+
+<rect class="app" x="80" y="125" width="440" height="340" rx="12"/>
+<text class="on" x="110" y="153" font-size="20">app container, Java</text>
+<text class="on big" x="106" y="246" font-size="76">tickets</text>
+<text class="on" x="110" y="306" font-size="28">only sells ferry seats</text>
+<g transform="translate(110 332)">
+<path fill="#f4f9f8" d="M0 0H230A10 10 0 0 0 250 0H330V112H250A10 10 0 0 0 230 112H0Z"/>
+<path stroke="#14304a" stroke-width="2" stroke-dasharray="5 6" d="M240 18V98"/>
+<text class="big" x="20" y="49" font-size="30">Skerry 18:40</text>
+<text x="20" y="88" font-size="22">2 seats</text>
+<path fill="#14304a" d="M256 64H322L310 84H268ZM270 47H306V60H270ZM290 32H299V45H290Z"/>
+</g>
+
+<path class="strut" stroke-width="12" d="M520 236H645M520 354H645"/>
+<g class="raw" stroke-width="9"><path d="M520 273H640"/><path d="M520 295H640"/><path d="M520 317H640"/></g>
+<text class="mid" x="580" y="218" font-size="17">raw lines</text>
+<text class="mid" x="580" y="385" font-size="17">shared folder</text>
+
+<path class="tube" stroke-width="22" d="M880 295H1002"/>
+<path class="tidy" stroke-width="9" d="M880 295H1002"/>
+<use href="#mate" x="640" y="205"/>
+<text x="663" y="237" font-size="18">helper container</text>
+<text class="big" x="661" y="296" font-size="45">logmate</text>
+<text x="663" y="337" font-size="19">collects, tidies, sends</text>
+<text x="642" y="418" font-size="21" font-weight="700">updated to v2.5,</text>
+<text x="642" y="452" font-size="21">app untouched</text>
+
+<text x="42" y="547" font-size="22">same helper, any language</text>
+<use href="#podw" class="crew"/>
+<use href="#podw" class="bar" x="450"/>
+<path class="tube" stroke-width="18" d="M446 665H480V540H1002M896 665H1002"/>
+<path class="tidy" stroke-width="7" d="M446 665H480V540H1002"/>
+<path class="tidy" stroke-width="7" d="M896 665H1002"/>
+<g class="big" font-size="38"><text class="on" x="80" y="655">crew</text><text class="on" x="530" y="655">bar</text></g>
+<g font-size="21"><text class="on" x="81" y="699">Python</text><text class="on" x="531" y="699">Go</text></g>
+<g class="big" font-size="23"><text x="332" y="673">logmate</text><text x="782" y="673">logmate</text></g>
+
+<rect class="pod" x="1000" y="60" width="240" height="690" rx="12"/>
+<text class="big" x="1021" y="103" font-size="36">log store</text>
+<text x="1022" y="141" font-size="19">one tidy format</text>
+<path stroke="#bcd7dc" stroke-width="198" stroke-dasharray="2 54" d="M1120 156V718"/>
+<g class="mono" font-size="16" xml:space="preserve">
+<text x="1022" y="190">18:40 tickets sold 2</text>
+<text class="bar" x="1022" y="246">18:40 bar     sold 1</text>
+<text x="1022" y="302">18:41 tickets sold 4</text>
+<text class="crew" x="1022" y="358">18:41 crew    swap 1</text>
+<text x="1022" y="414">18:42 tickets sold 1</text>
+<text x="1022" y="470">18:42 tickets void 1</text>
+<text class="crew" x="1022" y="526">18:43 crew    join 3</text>
+<text class="bar" x="1022" y="582">18:43 bar     sold 5</text>
+<text x="1022" y="638">18:44 tickets sold 2</text>
+<text class="bar" x="1022" y="694">18:44 bar     sold 2</text>
+</g>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="A ferry ticket app shares one pod with a small helper container that tidies its log lines and sends them to the log store. Two apps in other languages have the same helper attached.">
+<rect class="pod" x="12" y="12" width="366" height="414" rx="18"/>
+<text x="27" y="37" font-size="15">one pod: start together, stop together</text>
+<rect class="app" x="26" y="50" width="338" height="130" rx="8"/>
+<text class="on" x="42" y="69" font-size="15">app container, Java</text>
+<text class="on big" x="40" y="127" font-size="46">tickets</text>
+<text class="on" x="42" y="166" font-size="19">only sells ferry seats</text>
+
+<path class="strut" stroke-width="9" d="M62 180V240M152 180V240"/>
+<g class="raw" stroke-width="7"><path d="M91 180V236"/><path d="M107 180V236"/><path d="M123 180V236"/></g>
+<text x="192" y="213" font-size="15">raw lines, shared folder</text>
+
+<path class="tube" stroke-width="14" d="M107 410V439H195V665"/>
+<path class="tidy" stroke-width="6" d="M107 410V439H195V665"/>
+<use href="#mate" transform="translate(171.8 236) rotate(90) scale(.72)"/>
+<g class="mid">
+<text x="107" y="261" font-size="15">helper container</text>
+<text class="big" x="107" y="301" font-size="29">logmate</text>
+<text x="107" y="331" font-size="15">tidies, sends</text>
+</g>
+<text x="192" y="300" font-size="19" font-weight="700">updated to v2.5,</text>
+<text x="192" y="331" font-size="19">app untouched</text>
+
+<text x="212" y="445" font-size="15">same for any language</text>
+<use href="#podt" class="crew"/>
+<use href="#podt" class="bar" x="198"/>
+<path class="tube" stroke-width="12" d="M96 632V665M294 632V665"/>
+<path class="tidy" stroke-width="5" d="M96 632V665M294 632V665"/>
+<g class="big" font-size="21"><text class="on" x="36" y="490">crew</text><text class="on" x="234" y="490">bar</text></g>
+<g class="end" font-size="15"><text class="on" x="156" y="489">Python</text><text class="on" x="354" y="489">Go</text></g>
+<g class="big mid" font-size="15"><text x="96" y="566">logmate</text><text x="294" y="566">logmate</text></g>
+
+<rect class="pod" x="12" y="664" width="366" height="124" rx="10"/>
+<text class="big" x="28" y="693" font-size="22">log store</text>
+<text class="end" x="362" y="692" font-size="15">one tidy format</text>
+<g class="mono" font-size="15" xml:space="preserve">
+<text x="28" y="723">18:40 tickets sold 2</text>
+<text class="crew" x="28" y="747">18:41 crew    swap 1</text>
+<text class="bar" x="28" y="771">18:43 bar     sold 5</text>
+</g>
+</svg>
+</body>
+</html>

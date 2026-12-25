@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two booths, one seat, a cut cable</title>
+<style id="scene">
+:root{--sky:#dbe8e6;--sea:#1b6b78;--ink:#11293b;--sun:#f4c43d;--cut:#e8432a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);overflow-x:hidden}
+svg{display:block;font-family:"Gill Sans","Gill Sans MT","Trebuchet MS","Segoe UI",sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100vw;height:100vh}
+.tall{display:none;width:100%;height:auto}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.w,.w text{fill:#fff}
+.sea{fill:var(--sea)}
+.quay{fill:#a9bcbd}
+.dark{fill:var(--ink)}
+.sun{fill:var(--sun)}
+.sky{fill:var(--sky)}
+.ink{color:var(--ink)}
+.pale{color:#6f949d}
+.cable{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round}
+.fray{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.crack{fill:none;stroke:var(--cut);stroke-width:9;stroke-linejoin:miter;stroke-linecap:square}
+.night .lost{fill:#ff8a70;color:#ff8a70}
+.night .kept{color:#fff}
+.day .lost{fill:#a31a0c;color:#a31a0c}
+.day .kept{color:var(--ink)}
+text.lost{text-decoration:line-through}
+.wide .h{font-size:25px}
+.wide .q{font-size:50px;font-weight:700}
+.wide .p{font-size:31px;font-weight:700}
+.wide .s{font-size:21px}
+.tall .h{font-size:16px}
+.tall .q{font-size:26px;font-weight:700}
+.tall .p{font-size:20px;font-weight:700}
+.tall .s{font-size:14.5px}
+.tall .cable{stroke-width:6}
+.tall .crack{stroke-width:6}
+@media (min-width:768px){body{overflow:hidden}}
+@media (max-width:767px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:no-preference){
+.news{animation:ride 8s linear infinite}
+.tall .news{animation-name:slide}
+.boat{animation:bob 6s ease-in-out infinite alternate}
+}
+@keyframes ride{
+0%{transform:translate(-173px,-102px);opacity:0}
+6%{transform:translate(-166px,-82px);opacity:1}
+12%{transform:translate(-154px,-50px)}
+22%{transform:translate(-112px,0)}
+38%,90%{transform:translate(0,0);opacity:1}
+97%,100%{transform:translate(0,16px);opacity:0}
+}
+@keyframes slide{
+0%{transform:translate(-44px,0);opacity:0}
+8%{opacity:1}
+36%,90%{transform:translate(0,0);opacity:1}
+97%,100%{transform:translate(0,9px);opacity:0}
+}
+@keyframes bob{from{transform:translate(0,0)}to{transform:translate(10px,3px)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="stripe" width="44" height="40" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h44v40H0z"/><path fill="#2b8c97" d="M0 0h22v40H0z"/></pattern>
+<pattern id="slat" width="20" height="13" patternUnits="userSpaceOnUse"><path fill="#c6d6d7" d="M0 0h20v13H0z"/><path fill="#5d7f88" d="M0 10h20v3H0z"/></pattern>
+<g id="booth"><path fill="currentColor" d="M10 20h200v150H10z"/><path fill="url(#stripe)" d="M0 0h220v32a11 11 0 0 1-22 8 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-22 0A11 11 0 0 1 0 32z"/></g>
+<g id="west"><use href="#booth"/><path fill="#fff" d="M28 62h164v92H28z"/><text class="m" x="110" y="91" font-size="24">Seat 14</text><text class="m b" x="110" y="139" font-size="46">SOLD</text></g>
+<g id="east"><use href="#booth"/><path fill="#fff" d="M28 62h164v92H28z"/><text class="m" x="110" y="91" font-size="24">Seat 14</text><text class="m b" x="110" y="139" font-size="46">FREE</text></g>
+<g id="shut"><use href="#booth"/><path fill="url(#slat)" d="M28 62h164v95H28z"/><path fill="#11293b" d="M96 144h28v7H96z"/></g>
+<g id="buyer"><circle cx="20" cy="14" r="14"/><path d="M0 100V52a20 20 0 0 1 40 0v48z"/></g>
+<g id="ticket"><path fill="#fff" stroke="#11293b" stroke-width="3" d="M0 0h160v36a14 14 0 0 0 0 28v36H0V64a14 14 0 0 0 0-28z"/><path stroke="#11293b" stroke-width="3" stroke-dasharray="5 6" d="M122 6v90"/><text class="m" x="66" y="28" font-size="22">seat</text><text class="m b" x="66" y="82" font-size="60">14</text></g>
+<path id="ok" fill="none" stroke="currentColor" stroke-width="5" d="M2 12l7 8L22 3"/>
+<path id="no" fill="none" stroke="currentColor" stroke-width="5" d="M3 3l18 18M21 3L3 21"/>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Two ferry ticket booths share one seat list over a sea cable. The cable is cut after West sells seat 14. Asked about seat 14, East can refuse, keeping consistency and losing availability, or answer from its old list, keeping availability and losing consistency.">
+<path class="sea" d="M-3000 232h7000v220h-7000z"/>
+<g class="boat"><path class="dark" d="M424 206h128l-16 30h-98z"/><path fill="#fff" d="M442 186h84v20h-84z"/><path fill="#2b8c97" d="M490 166h18v20h-18z"/><path stroke="#11293b" stroke-width="6" stroke-dasharray="8 7" d="M450 196h70"/></g>
+<path class="quay" d="M-3000 212H345V440H-3000zM865 212H4000V440H865z"/>
+<use href="#west" class="ink" x="90" y="42"/>
+<use href="#east" class="ink" x="970" y="42"/>
+<text class="m b" x="200" y="252" font-size="28">West booth</text>
+<text class="m" x="200" y="282" font-size="22">just sold it</text>
+<text class="m b" x="1080" y="252" font-size="28">East booth</text>
+<text class="m" x="1080" y="282" font-size="22">hasn’t heard</text>
+<use href="#buyer" class="dark" x="896" y="112"/>
+<path fill="#fff" d="M572 36h288v44l32 30-58-18H572z"/>
+<text class="m b" x="716" y="75" font-size="31">Is seat 14 free?</text>
+<path class="cable" d="M345 250C410 250 380 370 440 370H600M865 250C800 250 830 370 770 370H682"/>
+<path class="fray" d="M600 370l16-13M600 370l19-2M600 370l14 12M682 370l-15-12M682 370l-18 3M682 370l-12 14"/>
+<text class="m b w" x="640" y="290" font-size="46">Cable cut</text>
+<text class="m w" x="640" y="318" font-size="22">network partition</text>
+<g class="news"><path fill="#fff" stroke="#11293b" stroke-width="3" d="M502 351h96v38h-96z"/><text class="m b" x="550" y="377" font-size="22">14 sold</text></g>
+
+<path class="sun" d="M600 440H4000V745H600z"/>
+<path class="dark" d="M-3000 440H634l16 60-22 60 22 60-20 60 16 65H-3000z"/>
+<path class="crack" d="M640 338l12 24-22 16 20 32-16 30 16 60-22 60 22 60-20 60 16 62"/>
+
+<g class="night">
+<use href="#shut" class="pale" transform="translate(50 508) scale(1.05)"/>
+<g class="w"><text class="h" x="318" y="494">East refuses</text><text class="q" x="318" y="548">“Can’t say.”</text>
+<text class="p" x="354" y="612">Consistency</text><text class="s" x="354" y="638">no wrong answers</text><text class="s" x="354" y="718">buyer is turned away</text></g>
+<use href="#ok" class="kept" x="318" y="590"/>
+<use href="#no" class="lost" x="318" y="670"/>
+</g>
+<g class="night"><text class="p lost" x="354" y="692">Availability</text></g>
+
+<g class="day">
+<use href="#ticket" transform="translate(700 500) rotate(-7)"/>
+<use href="#ticket" transform="translate(742 598) rotate(6)"/>
+<text class="h" x="955" y="494">East answers anyway</text><text class="q" x="955" y="548">“Yes, free.”</text>
+<use href="#no" class="lost" x="955" y="590"/><text class="p lost" x="991" y="612">Consistency</text><text class="s" x="991" y="638">seat 14 sold twice</text>
+<use href="#ok" class="kept" x="955" y="670"/><text class="p" x="991" y="692">Availability</text><text class="s" x="991" y="718">buyer gets a reply</text>
+</g>
+<path class="sky" d="M-3000 745H4000V3000H-3000z"/>
+<text class="m" x="640" y="781" font-size="24">Only while the cable is cut. Once mended, East keeps both.</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Two ferry ticket booths, one cut cable. East can refuse and stay consistent, or answer and stay available, not both.">
+<path class="sea" d="M0 184h390v156H0z"/>
+<path class="quay" d="M0 172h150v54H0zM212 172h178v54H212z"/>
+<use href="#west" class="ink" transform="translate(9 70) scale(.6)"/>
+<use href="#east" class="ink" transform="translate(250 70) scale(.6)"/>
+<text class="m b" x="75" y="194" font-size="17">West booth</text>
+<text class="m" x="75" y="213" font-size="14.5">just sold it</text>
+<text class="m b" x="312" y="194" font-size="17">East booth</text>
+<text class="m" x="312" y="213" font-size="14.5">hasn’t heard</text>
+<use href="#buyer" class="dark" transform="translate(217 106) scale(.66)"/>
+<path fill="#fff" d="M208 20h174v34H250l-18 36-4-36h-20z"/>
+<text class="m b" x="295" y="43" font-size="18">Is seat 14 free?</text>
+<path class="cable" d="M40 226C40 280 50 302 85 302H172M350 226C350 280 340 302 305 302H219"/>
+<path class="fray" d="M172 302l10-8M172 302l9 7M219 302l-10-7M219 302l-9 8"/>
+<text class="m b w" x="195" y="256" font-size="27">Cable cut</text>
+<text class="m w" x="195" y="275" font-size="14.5">network partition</text>
+<g class="news"><path fill="#fff" stroke="#11293b" stroke-width="2" d="M102 289h64v26h-64z"/><text class="m b" x="134" y="307" font-size="15">14 sold</text></g>
+
+<path class="sun" d="M180 335h210v402H180z"/>
+<path class="dark" d="M0 335h200l-12 65 14 70-13 70 13 70-12 70 7 57H0z"/>
+<path class="crack" d="M195 287l8 13-16 12 13 23-12 65 14 70-13 70 13 70-12 70 7 55"/>
+
+<g class="night">
+<use href="#shut" class="pale" transform="translate(24 358) scale(.64)"/>
+<g class="w"><text class="h" x="16" y="516">East refuses</text><text class="q" x="16" y="548">“Can’t say.”</text>
+<text class="p" x="42" y="602">Consistency</text><text class="s" x="42" y="622">no wrong answers</text><text class="s" x="42" y="688">buyer turned away</text></g>
+<use href="#ok" class="kept" transform="translate(16 587) scale(.72)"/>
+<use href="#no" class="lost" transform="translate(16 653) scale(.72)"/>
+</g>
+<g class="night"><text class="p lost" x="42" y="668">Availability</text></g>
+
+<g class="day">
+<use href="#ticket" transform="translate(226 360) rotate(-6) scale(.64)"/>
+<use href="#ticket" transform="translate(262 420) rotate(5) scale(.64)"/>
+<text class="h" x="216" y="516">East answers anyway</text><text class="q" x="216" y="548">“Yes, free.”</text>
+<use href="#no" class="lost" transform="translate(216 587) scale(.72)"/><text class="p lost" x="242" y="602">Consistency</text><text class="s" x="242" y="622">seat 14 sold twice</text>
+<use href="#ok" class="kept" transform="translate(216 653) scale(.72)"/><text class="p" x="242" y="668">Availability</text><text class="s" x="242" y="688">buyer gets a reply</text>
+</g>
+<path class="sky" d="M0 735h390v65H0z"/>
+<text class="m" x="195" y="762" font-size="16">Only while the cable is cut.</text>
+<text class="m" x="195" y="784" font-size="16">Once mended, East keeps both.</text>
+</svg>
+</body>
+</html>

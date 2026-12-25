@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morvane Roman, lowercase b</title>
+<style id="core">
+.letterform {
+  --letterform-ink: #282422;      /* the letter itself */
+  --letterform-accent: #bd4e2b;   /* leader lines, shared parts */
+  --letterform-trait: var(--letterform-ink); /* bowls and shoulders */
+  --letterform-counter: #f3e8de;  /* light inside the bowl */
+  --letterform-label: 20px;       /* label size, in drawing units */
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100vh;
+  fill: var(--letterform-ink);
+  font-family: Optima, Candara, "Gill Sans Nova", "Noto Sans", sans-serif;
+}
+/* relatives: same drawing, shared parts picked out in colour */
+.letterform--kin {
+  --letterform-trait: var(--letterform-accent);
+  --letterform-label: 42px;
+}
+.letterform__bowl,
+.letterform__shoulder { fill: var(--letterform-trait); }
+.letterform__counter { fill: var(--letterform-counter); }
+
+.letterform__rule,
+.letterform__lead,
+.letterform__dot { fill: none; }
+.letterform__rule {
+  stroke: var(--letterform-ink);
+  stroke-width: 1px;
+  opacity: .5;
+  vector-effect: non-scaling-stroke;
+}
+.letterform__lead {
+  stroke: var(--letterform-accent);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+.letterform__dot {
+  stroke: var(--letterform-accent);
+  stroke-width: 17px;
+  stroke-linecap: round;
+}
+.letterform__label {
+  font-size: var(--letterform-label);
+  letter-spacing: .01em;
+}
+.letterform__label--end { text-anchor: end; }
+
+@media (max-width: 760px) {
+  .letterform { --letterform-label: 35px; }
+  .letterform--kin { --letterform-label: 46px; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body { background: #e2d2c5; color: #282422; }
+.room {
+  --u: max(9.6px, min(1vw, 1.6vh));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  display: grid;
+  grid-template: "b head" auto "b kin" auto / calc(66 * var(--u)) calc(28 * var(--u));
+  justify-content: center;
+  align-content: center;
+  padding-right: calc(6 * var(--u));
+}
+/* the floor the letters stand on */
+.room::before {
+  content: "";
+  grid-area: 1 / 1 / -1 / -1;
+  align-self: end;
+  z-index: -1;
+  height: calc(3.96 * var(--u) + 50vh);
+  margin: 0 -100vw -50vh;
+  background: #d3bcab;
+}
+.room .letterform { overflow: visible; max-height: none; }
+.exhibit { grid-area: b; align-self: end; }
+.plate { grid-area: head; align-self: start; padding-left: .4rem; }
+.plate h1 {
+  font: 400 max(28px, calc(2.7 * var(--u)))/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  letter-spacing: -.015em;
+}
+.plate p {
+  margin-top: .4rem;
+  max-width: 21rem;
+  font: 15px/1.4 Optima, Candara, "Gill Sans Nova", "Noto Sans", sans-serif;
+}
+.kin {
+  grid-area: kin;
+  align-self: end;
+  display: grid;
+  gap: var(--u);
+  padding-bottom: calc(3.25 * var(--u));
+}
+.kin .note { fill: #933718; }
+
+@media (max-width: 1240px), (max-height: 780px) {
+  .kin .letterform { --letterform-label: 54px; }
+}
+@media (max-width: 960px) {
+  .room {
+    grid-template: "head" auto "b" auto "kin" auto / 100%;
+    align-content: start;
+    gap: 20px;
+    padding: 28px 0 32px;
+  }
+  .room::before { display: none; }
+  .plate { padding: 0 4vw; }
+  .kin { width: 92vw; max-width: 620px; margin: 0 4vw; padding: 0; gap: 16px; }
+  .kin .letterform { --letterform-label: 46px; }
+}
+</style>
+</head>
+<body>
+<main class="room">
+  <header class="plate">
+    <h1>Morvane Roman</h1>
+    <p>Lowercase, regular weight. Drawn for long reading at 9 to 14 point.</p>
+  </header>
+
+  <div class="exhibit">
+<!-- use:start -->
+<svg class="letterform" viewBox="-200 30 1000 830" role="img" aria-label="Lowercase b with its stem, bowl, counter and ascender named">
+  <defs>
+    <path id="letterform-bowl" fill-rule="evenodd" d="M150 432C204 352 272 308 350 308C462 308 546 404 546 548C546 706 446 812 312 812C230 812 160 796 100 768L150 700ZM190 432C218 386 264 350 316 350C390 350 446 446 446 566C446 690 398 780 318 780C260 780 212 752 190 704Z"/>
+    <path id="letterform-flag" d="M100 200C100 150 84 138 36 134V116C90 110 140 96 176 76H190V200Z"/>
+  </defs>
+  <path class="letterform__rule" d="M-1200 130H760M-1200 320H760M-1200 800H800"/>
+
+  <ellipse class="letterform__counter" cx="320" cy="565" rx="180" ry="235"/>
+  <use class="letterform__bowl" href="#letterform-bowl"/>
+  <g class="letterform__stem">
+    <use href="#letterform-flag"/>
+    <path d="M100 190H190V799C158 792 128 781 100 768Z"/>
+  </g>
+
+  <path class="letterform__lead" d="M145 215H616M486 470H616M320 630H616M145 560H-46"/>
+  <path class="letterform__dot" d="M145 215h.01M486 470h.01M320 630h.01M145 560h.01"/>
+  <g class="letterform__label">
+    <text x="-160" y="118">Cap height</text>
+    <text x="-160" y="308">x-height</text>
+    <text x="-160" y="788">Baseline</text>
+    <text x="632" y="222">Ascender</text>
+    <text x="632" y="477">Bowl</text>
+    <text x="632" y="637">Counter</text>
+    <text x="-60" y="567" class="letterform__label--end">Stem</text>
+  </g>
+</svg>
+<!-- use:end -->
+  </div>
+
+  <div class="kin">
+    <svg class="letterform letterform--kin" viewBox="0 20 1180 1030" role="img" aria-label="Lowercase d and p, sharing one bowl">
+      <defs>
+        <path id="letterform-foot" d="M0 520v220c0 30-12 40-46 42v18h182v-18c-34-2-46-12-46-42v-220z"/>
+        <path id="letterform-shoulder" d="M150 432C204 352 268 308 340 308C432 308 482 366 482 470V530H392V474C392 398 360 358 308 358C262 358 216 388 190 440V480H150Z"/>
+      </defs>
+      <path class="letterform__rule" d="M0 76H2400M0 320H2400M0 800H2400M0 1030H2400"/>
+      <use class="letterform__bowl" href="#letterform-bowl" transform="rotate(180 290 560)"/>
+      <use href="#letterform-flag" x="290"/>
+      <path d="M390 190H480V738C480 770 494 780 532 782V798C484 800 440 806 390 814Z"/>
+      <g transform="translate(600)">
+        <use class="letterform__bowl" href="#letterform-bowl"/>
+        <use href="#letterform-flag" y="236"/>
+        <path d="M100 430h90v340h-90z"/>
+        <use href="#letterform-foot" x="100" y="230"/>
+      </g>
+      <g class="letterform__label">
+        <text x="640" y="62">Ascender</text>
+        <text x="34" y="1014">Descender</text>
+        <text class="note" x="640" y="212">Same bowl, turned</text>
+      </g>
+    </svg>
+
+    <svg class="letterform letterform--kin" viewBox="0 20 1180 810" role="img" aria-label="Lowercase h and n, sharing one shoulder">
+      <path class="letterform__rule" d="M0 76H2400M0 320H2400M0 800H2400"/>
+      <g id="arch">
+        <use class="letterform__shoulder" href="#letterform-shoulder"/>
+        <use href="#letterform-foot" x="100"/>
+        <use href="#letterform-foot" x="392"/>
+      </g>
+      <use href="#letterform-flag"/>
+      <path d="M100 190h90v350h-90z"/>
+      <use href="#arch" x="600"/>
+      <use href="#letterform-flag" x="600" y="236"/>
+      <path d="M700 430h90v110h-90z"/>
+      <text class="letterform__label note" x="640" y="212">Same shoulder</text>
+    </svg>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nell and the Fog Bell</title>
+<style id="scene">
+:root{--sky:#cfe0dc;--mist:#f3f8f4;--sea:#123b45;--deep:#0a2730;--mid:#4f8a99;--lamp:#ffc93c;--bell:#ef5f3a;--rust:#b33716}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--sky);color:var(--sea);overflow:hidden;display:grid;place-items:center;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.stage{position:relative;width:80em;height:50em;font-size:min(1.25vw,2vh)}
+svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+h1,b,svg text{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+h1{position:absolute;left:1.75em;top:1.5em;font-size:1.45em;line-height:1.2;font-weight:400;font-style:italic;z-index:2}
+ol{list-style:none}
+li{position:absolute;width:17em}
+li b{display:block;font-size:2.3em;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+li span{display:block;font-size:max(13px,1.08em);line-height:1.36}
+li:nth-child(1),li:nth-child(5){left:50%;width:32em;transform:translateX(-50%);text-align:center}
+li:nth-child(1){bottom:44em}
+li:nth-child(5){top:44em}
+li:nth-child(2),li:nth-child(4){left:55em}
+li:nth-child(6),li:nth-child(8){right:55em}
+li:nth-child(2),li:nth-child(8){top:13.9em;transform:translateY(-50%)}
+li:nth-child(4),li:nth-child(6){top:36.1em;transform:translateY(-50%)}
+li:nth-child(3){left:59.6em;top:26.1em}
+li:nth-child(7){right:59.6em;bottom:26.1em}
+li:nth-child(n+6){text-align:right}
+li:nth-child(n+3):nth-child(-n+6){color:var(--mist)}
+li:nth-child(6) b{color:var(--lamp)}
+li:nth-child(n+7) b{color:var(--rust)}
+
+.a{color:var(--sea)}.p{color:var(--sky)}.z{color:var(--bell)}.m{color:var(--mid)}
+.arc{fill:none;stroke:currentColor;stroke-width:9}
+.arw{fill:currentColor}
+.rim{fill:none;stroke:currentColor;stroke-width:5}
+.sk{fill:var(--mist)}.dp{fill:var(--deep)}.se{fill:var(--sea)}.be{fill:var(--bell)}
+.ln{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.num{font-size:18px;font-weight:700;text-anchor:middle;fill:var(--sea)}
+.world{font-size:20px;font-style:italic}
+.halo{fill:var(--lamp);transform-origin:640px 400px;transform:rotate(225deg)}
+@media (prefers-reduced-motion:no-preference){
+.halo{animation:go 28s ease-in-out infinite,tint 28s linear infinite}
+.ring{animation:sw 3.5s ease-in-out infinite alternate}
+.boat{animation:in 7s ease-in-out infinite alternate}
+}
+@keyframes go{
+0%,7%{transform:rotate(0)}
+12.5%,19.5%{transform:rotate(45deg)}
+25%,32%{transform:rotate(90deg)}
+37.5%,44.5%{transform:rotate(135deg)}
+50%,57%{transform:rotate(180deg)}
+62.5%,69.5%{transform:rotate(225deg)}
+75%,82%{transform:rotate(270deg)}
+87.5%,94.5%{transform:rotate(315deg)}
+100%{transform:rotate(360deg)}}
+@keyframes tint{0%,67%{fill:#ffc93c}73%,95%{fill:#ef5f3a}100%{fill:#ffc93c}}
+@keyframes sw{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes in{from{transform:translateX(-5px)}to{transform:translateX(6px)}}
+
+@media (max-width:760px){
+body{display:block;overflow:visible}
+.stage{--w:min(210vw,1000px);width:100%;height:auto;min-height:100vh;font-size:16px;display:flex;flex-direction:column;overflow:hidden}
+.pic{position:relative;height:calc(var(--w)*.475);overflow:hidden;flex:none}
+svg{width:var(--w);height:calc(var(--w)*.625);left:50%;top:50%;transform:translate(-50%,-50%)}
+h1{left:16px;top:12px;font-size:16px}
+.num{font-size:21px}.world{font-size:21px}
+ol{flex:1;display:grid;grid-auto-rows:1fr;counter-reset:n}
+ol li:nth-child(n){position:static;width:auto;transform:none;text-align:left;display:grid;grid-template-columns:16px 76px 1fr;gap:0 8px;align-items:center;padding:5px 16px;counter-increment:n}
+li::before{content:counter(n);font-size:14px;font-weight:600}
+li b{font-size:20px}
+li span{font-size:14px;line-height:1.28}
+li:nth-child(n+3):nth-child(-n+6){background:var(--sea)}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<h1>Nell and<br>the fog bell</h1>
+<div class="pic">
+<svg viewBox="0 0 1280 800" role="img" aria-label="A ring of eight scenes crossing a waterline. Nell leaves her lighthouse with a lamp, dives for a sunken bell, gives up the lamp to lift it, and comes home changed.">
+<defs>
+<circle id="c" r="44"/>
+<clipPath id="k"><circle r="44"/></clipPath>
+<pattern id="w" width="40" height="9" y="392" patternUnits="userSpaceOnUse"><path class="se" d="M0 9V5Q10-1 20 5T40 5V9Z"/></pattern>
+<path id="t" d="M-9-14 13 0-9 14Z"/>
+<g id="n"><path fill="currentColor" d="M-6-32H6L14 0H-14Z"/><circle cy="-37" r="7.5" fill="#f2b98f"/><path fill="currentColor" d="M-13-39Q0-59 13-39Z"/></g>
+<g id="l"><circle r="15" fill="#ffc93c" opacity=".38"/><path fill="#ffc93c" d="M-5-6H5V7H-5Z"/><path d="M-6 8H6M-6-7H6M-3-8Q0-14 3-8" fill="none" stroke="#4f8a99" stroke-width="2.5"/></g>
+<path id="b" d="M-4 1Q-4-5 0-5T4 1C14 4 10 18 17 25H5A5 5 0 0 1-5 25H-17C-10 18-14 4-4 1Z"/>
+<g id="s"><path class="se" d="M-18 0H18L12 10H-12Z"/><path class="be" d="M-2-3V-30L-15-3ZM2-3V-24L13-3Z"/></g>
+<path id="d" d="M640 194h.01M786 254h.01M846 400h.01M786 546h.01M640 606h.01M494 546h.01M434 400h.01M494 254h.01" stroke-linecap="round"/>
+</defs>
+
+<path class="se" d="M-1500 400H2800V2400H-1500Z"/>
+<path fill="url(#w)" d="M-1500 392H2800V401H-1500Z"/>
+
+<path fill="#ffc93c" opacity=".6" d="M640 244 532 222V266ZM640 244 748 222V266Z"/>
+<path fill="#1f5561" d="M576 401 600 384H682L706 401 722 450 706 492 724 536 690 574H596L556 540 572 488 552 446Z"/>
+<path class="se" d="M576 401 600 384H682L706 401Z"/>
+<path class="sk" d="M616 386 626 260H654L664 386Z"/>
+<path class="se" d="M623.600 290H656.400L658.700 320H621.300ZM619 350H661L663 376H617ZM619 254H661V261H619ZM624 235 640 217 656 235Z"/>
+<path fill="#ffc93c" d="M629 235H651V254H629Z"/>
+<g class="boat"><use href="#s" x="534" y="389"/><use href="#s" transform="translate(486 391) scale(.75)"/></g>
+<text class="world" x="742" y="379" fill="#123b45">familiar</text>
+<text class="world" x="742" y="437" fill="#cfe0dc">unfamiliar</text>
+
+<path class="arc a" d="M640 150A250 250 0 0 1 890 400"/>
+<path class="arc p" d="M890 400A250 250 0 0 1 463 577"/>
+<path class="arc z" d="M463 577A250 250 0 0 1 640 150"/>
+<circle class="halo" cx="640" cy="150" r="56"/>
+<g class="arw">
+<use class="a" href="#t" transform="rotate(22.500 640 400) translate(640 150)"/>
+<use class="a" href="#t" transform="rotate(67.500 640 400) translate(640 150)"/>
+<use class="p" href="#t" transform="rotate(112.500 640 400) translate(640 150)"/>
+<use class="p" href="#t" transform="rotate(157.500 640 400) translate(640 150)"/>
+<use class="p" href="#t" transform="rotate(202.500 640 400) translate(640 150)"/>
+<use class="z" href="#t" transform="rotate(247.500 640 400) translate(640 150)"/>
+<use class="z" href="#t" transform="rotate(292.500 640 400) translate(640 150)"/>
+<use class="z" href="#t" transform="rotate(337.500 640 400) translate(640 150)"/>
+</g>
+
+<g transform="translate(640 150)"><g clip-path="url(#k)"><use class="sk" href="#c"/><path class="se" d="M-44 24H44V44H-44Z"/><g class="m"><path class="ln" d="M-4 0 14-4"/><use href="#n" x="-8" y="25"/></g><use href="#l" x="18" y="4"/></g><use class="rim a" href="#c"/></g>
+
+<g transform="translate(817 223)"><g clip-path="url(#k)"><use class="sk" href="#c"/><path class="se" d="M-44 24H44V44H-44Z"/><path class="ln a" d="M-2 24V-22H34V24"/><use href="#b" transform="translate(16 -13) scale(.85)" fill="none" stroke="#ef5f3a" stroke-width="2.500" stroke-dasharray="4 3"/><use class="m" href="#n" x="-21" y="25"/></g><use class="rim a" href="#c"/></g>
+
+<g transform="translate(890 400)"><g clip-path="url(#k)"><use class="sk" href="#c"/><path class="dp" d="M-44 0H44V44H-44Z"/><g class="m"><use href="#n" transform="translate(-13 -24) rotate(158)"/><path class="ln" d="M-2 4 18 16"/></g><use href="#l" x="21" y="20"/></g><use class="rim m" href="#c"/></g>
+
+<g transform="translate(817 577)"><g clip-path="url(#k)"><use class="dp" href="#c"/><path class="ln" stroke="#2f6673" d="M-34 40Q-40 18-26 12M-16 42Q-22 22-8 16M4 42Q-2 24 12 20M-44 34H44"/><g class="m"><use href="#n" transform="translate(-30 0) rotate(78)"/><path class="ln" d="M-2-4 22 6"/></g><use href="#l" x="27" y="9"/></g><use class="rim p" href="#c"/></g>
+
+<g transform="translate(640 650)"><g clip-path="url(#k)"><use class="dp" href="#c"/><circle cx="-22" cy="12" r="38" fill="#ffc93c" opacity=".2"/><use class="be" href="#b" transform="translate(12 -22) rotate(14) scale(1.600)"/><path fill="#7fa9a6" d="M-44 22Q-20 14 4 19T44 14V44H-44Z"/><use href="#l" x="-23" y="11"/></g><use class="rim p" href="#c"/></g>
+
+<g transform="translate(463 577)"><g clip-path="url(#k)"><use class="dp" href="#c"/><g class="m"><use href="#n" x="-9" y="15"/><path class="ln" d="M-7-10 12-20"/></g><use class="be" href="#b" transform="translate(19 -20) scale(.9)"/><path d="M-22 4V16" stroke="#ffc93c" stroke-width="2.500" stroke-dasharray="2 4"/><use href="#l" transform="translate(-19 28) rotate(-28)"/></g><use class="rim p" href="#c"/></g>
+
+<g transform="translate(390 400)"><g clip-path="url(#k)"><use class="sk" href="#c"/><g class="z"><use href="#n" x="-12" y="22"/><path class="ln" d="M-10-4 14-22"/></g><use class="be" href="#b" transform="translate(18 -25) scale(.85)"/><path class="dp" d="M-44 4Q-33-2-22 4T0 4 22 4 44 4V44H-44Z"/></g><use class="rim z" href="#c"/></g>
+
+<g transform="translate(463 223)"><g clip-path="url(#k)"><use class="sk" href="#c"/><path class="se" d="M-44 24H44V44H-44Z"/><path class="ln a" d="M-2 24V-22H34V24"/><g transform="translate(16 -14)"><use class="be ring" href="#b"/></g><use class="z" href="#n" x="-21" y="25"/></g><use class="rim z" href="#c"/></g>
+
+<use href="#d" stroke="#123b45" stroke-width="33"/><use href="#d" stroke="#f3f8f4" stroke-width="28"/>
+<text class="num" x="640 786 846 786 640 494 434 494" y="200 260 406 552 612 552 406 260">12345678</text>
+</svg>
+</div>
+<ol>
+<li><b>You</b><span>Nell keeps her lighthouse, alone.</span></li>
+<li><b>Need</b><span>Fog hides her light. She wants the sunken bell.</span></li>
+<li><b>Go</b><span>She dives, lamp in hand.</span></li>
+<li><b>Search</b><span>Among the wrecks, she learns to move in the dark.</span></li>
+<li><b>Find</b><span>The bell, half buried in sand.</span></li>
+<li><b>Take</b><span>It needs both hands. She lets her lamp sink.</span></li>
+<li><b>Return</b><span>She surfaces with the bell, without the lamp.</span></li>
+<li><b>Change</b><span>She rings it. Boats come in, and she lets them stay.</span></li>
+</ol>
+</main>
+</body>
+</html>

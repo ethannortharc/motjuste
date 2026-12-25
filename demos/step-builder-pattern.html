@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raising the light at Gull Point</title>
+<style id="scene">
+:root{--ink:#10243b;--lamp:#ffc83a;--red:#cf3b2c;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a1929;color:var(--ink);font:16px/1.4 var(--mono)}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);height:100vh;min-height:640px;overflow:hidden}
+section{display:grid;grid-template-rows:76px minmax(0,1fr) auto;background:var(--sky);min-width:0}
+section:nth-child(1){--sky:#d3e3e1;--sea:#1f6670;--d:0s}
+section:nth-child(2){--sky:#bdd4d6;--sea:#1b5a66;--d:2.5s}
+section:nth-child(3){--sky:#a5c2c8;--sea:#184e5b;--d:5s}
+section:nth-child(4){--sky:#8aacb8;--sea:#154351;--d:7.5s}
+section:nth-child(5){--sky:#10243b;--sea:#0a1929;--d:10s;overflow:hidden}
+h2{font-size:clamp(17px,1.7vw,26px);line-height:1.2;padding:28px 0 0 28px;font-weight:700}
+svg{display:block;width:100%;height:100%;min-height:0}
+.defs{position:absolute;width:0;height:0}
+ul{list-style:none;background:var(--sea);padding:14px 0}
+li{height:64px;padding-left:28px;display:flex;align-items:center;color:#c3dadc;text-decoration:line-through;text-decoration-thickness:1px}
+
+/* the one call each stage offers */
+.on{position:relative;z-index:2;padding-left:16px;text-decoration:none}
+.on b{display:block;flex:none;width:100%;margin-right:-16px;padding-left:12px;line-height:42px;white-space:nowrap;background:var(--lamp);color:var(--ink);
+clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);animation:go 10s var(--d) infinite}
+
+/* the call that is refused */
+.no{flex-direction:column;align-items:flex-start;justify-content:center;color:#ffc2b4;text-decoration:none}
+.no u{text-decoration:underline wavy #ff806b 1.5px;text-underline-offset:4px}
+.no small{font-size:14px;margin-top:5px}
+
+/* finished */
+section:nth-child(5) h2{color:var(--lamp);font-size:clamp(20px,2.2vw,34px);padding-top:24px}
+section:nth-child(5) svg{overflow:visible}
+section:nth-child(5) li{text-decoration:none;color:#f3f1e4;font:500 18px/1.3 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;padding-left:40px}
+section:nth-child(5) li:last-child{color:var(--lamp)}
+
+.ghost{fill:var(--lamp);fill-opacity:0;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5;animation:fill 10s var(--d) infinite}
+.new{animation:land 10s calc(var(--d) - 2.5s) infinite}
+.beam{fill:var(--lamp);transform-origin:100px 102px;animation:sweep 8s ease-in-out infinite}
+@keyframes go{0%,3%,25%,100%{transform:none}9%,18%{transform:translate(var(--nx,6px),var(--ny,0))}}
+@keyframes fill{0%,3%,27%,100%{fill-opacity:0}9%,19%{fill-opacity:.95}}
+@keyframes land{0%,13%,28%,100%{transform:none}19%{transform:translateY(-14px)}}
+@keyframes sweep{0%,100%{transform:none}50%{transform:scaleX(.5)}}
+
+@media (max-width:1039px){
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(156px,1fr));height:auto;min-height:100vh}
+section{grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+h2,section:nth-child(5) h2{grid-area:1/2;font-size:18px;padding:11px 16px 8px}
+svg{grid-area:1/1/3/2;height:156px;align-self:end;padding-top:8px}
+section:nth-child(5) svg{overflow:hidden}
+ul{grid-area:2/2;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 14px;padding:10px 16px}
+li,section:nth-child(5) li{height:auto;padding:0;font-size:13px}
+section:nth-child(5) li{font-size:16px;width:calc(50% - 7px)}
+.on{order:-1;width:100%;--nx:0;--ny:3px}
+.on b{width:auto;margin:0;padding:0 14px 8px 12px;font-size:15px;line-height:32px;
+clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),32px calc(100% - 8px),23px 100%,14px calc(100% - 8px),0 calc(100% - 8px))}
+.no{flex-direction:row;gap:8px}
+.no small{font-size:12px;margin:1px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="oB" d="M24 420 44 370 60 352H140L160 368 182 420Z"/>
+<path id="oT" d="M66 352 80 130H120L134 352Z"/>
+<path id="oL" d="M70 130V120H84V84H80Q100 48 120 84H116V120H130V130Z"/>
+<path id="oR" d="M118 98 330 58V146L118 106ZM82 98-130 58V146L82 106Z"/>
+<g id="B"><use href="#oB" fill="#5a6876"/><path d="M60 352H140L118 372 72 376ZM44 370 72 376 60 420H24Z" fill="#8494a0"/></g>
+<g id="T"><use href="#oT" fill="#fbfaf3"/><path d="M77.2 174H122.8L125.6 218H74.4ZM71.7 262H128.3L131.1 306H68.9Z" fill="#cf3b2c"/><path d="M91 352V334a9 9 0 0 1 18 0V352ZM96 232h8v15h-8Z" fill="#10243b"/></g>
+<g id="L"><path d="M84 84H116V120H84Z" fill="#e4efee"/><path d="M100 84V120M85 84V120M115 84V120M100 62V46" stroke="#10243b" stroke-width="2.5"/><path d="M78 85Q100 48 122 85Z" fill="#cf3b2c"/><path d="M70 119H130V130H70Z" fill="#10243b"/></g>
+</defs>
+</svg>
+<main>
+<section>
+<h2>NeedsBase</h2>
+<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#oB" class="ghost"/></svg>
+<ul><li class="on"><b>.base("granite")</b></li><li>tower()</li><li>lantern()</li><li>build()</li></ul>
+</section>
+<section>
+<h2>NeedsTower</h2>
+<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#B" class="new"/><use href="#oT" class="ghost"/></svg>
+<ul><li>base()</li><li class="on"><b>.tower(32)</b></li><li class="no"><u>lantern()</u><small>won’t compile</small></li><li>build()</li></ul>
+</section>
+<section>
+<h2>NeedsLantern</h2>
+<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#B"/><use href="#T" class="new"/><use href="#oL" class="ghost"/></svg>
+<ul><li>base()</li><li>tower()</li><li class="on"><b>.lantern("red")</b></li><li>build()</li></ul>
+</section>
+<section>
+<h2>Ready</h2>
+<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#oR" class="ghost"/><use href="#B"/><use href="#T"/><use href="#L" class="new"/></svg>
+<ul><li>base()</li><li>tower()</li><li>lantern()</li><li class="on"><b>.build()</b></li></ul>
+</section>
+<section>
+<h2>Lighthouse</h2>
+<svg viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M22 24h3v3h-3ZM168 8h3v3h-3ZM188 196h3v3h-3ZM8 232h3v3H8ZM-22 178h3v3h-3ZM222 262h3v3h-3ZM36 300h3v3h-3Z" fill="#dfe9e6"/>
+<use href="#oR" class="beam"/><use href="#B"/><use href="#T"/>
+<g stroke="#3d5672" stroke-width="1"><use href="#L"/></g>
+<path d="M86 86H99V118H86ZM101 86H114V118H101Z" fill="#fff0b3"/>
+<path d="M70 119H130V130H70Z" fill="#3d5672"/></svg>
+<ul><li>granite base</li><li>32 m tower</li><li>red lantern</li><li>nothing missing</li></ul>
+</section>
+</main>
+</body>
+</html>

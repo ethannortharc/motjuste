@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Cupbearer of Ilvane</title>
+<style id="core">
+.byzantine-mosaic{
+  --grout:#23150e;            /* mortar between the cubes */
+  --set:9px 2px 11px 2px 8px 2px 10px 2px 12px 2px; /* uneven cube lengths, gap 2px */
+  --shimmer:.55;              /* strength of the bright cubes */
+  --gold:#cf9a30; --ivory:#f6e9c9; --crimson:#a52a26; --umber:#3b2015; --emerald:#1c7a55;
+  --hair-a:#472818; --hair-b:#80502b; /* two alternating strands */
+  --beard:0;                  /* 1 = bearded figure */
+  display:block;max-width:100%;height:auto;background:var(--grout)}
+.byzantine-mosaic__uneven{filter:url(#bm-uneven)}
+
+/* one row of cubes: the same path five times = mortar, cubes, warm, dull and bright cubes */
+.byzantine-mosaic__lay>*{fill:none;stroke-width:calc(var(--w) - 4px)}
+.byzantine-mosaic__lay>:nth-child(1){stroke:var(--grout);stroke-width:var(--w)}
+.byzantine-mosaic__lay>:nth-child(2){stroke:var(--c);stroke-dasharray:var(--set)}
+.byzantine-mosaic__lay>:nth-child(3){stroke:#e58f35;stroke-opacity:.3;stroke-dasharray:0 24px 8px 134px 12px 156px 10px 16px}
+.byzantine-mosaic__lay>:nth-child(4){stroke:#1a0b06;stroke-opacity:.36;stroke-dasharray:0 34px 10px 16px 9px 122px 11px 38px}
+.byzantine-mosaic__lay>:nth-child(5){stroke:#fff4cc;stroke-opacity:var(--shimmer);stroke-dasharray:0 11px 11px 84px 12px 26px 8px 28px}
+
+/* rows that follow a contour: last child lies on the line, earlier ones step outward */
+.byzantine-mosaic__rings>:nth-last-child(1){--w:13px;--c:var(--k1)}
+.byzantine-mosaic__rings>:nth-last-child(2){--w:35px;--c:var(--k2);stroke-dashoffset:23px}
+.byzantine-mosaic__rings>:nth-last-child(3){--w:57px;--c:var(--k3);stroke-dashoffset:97px}
+.byzantine-mosaic__rings>:nth-last-child(4){--w:79px;--c:var(--k4);stroke-dashoffset:41px}
+.byzantine-mosaic__rings>:nth-last-child(5){--w:101px;--c:var(--k5);stroke-dashoffset:133px}
+.byzantine-mosaic__rings>:nth-last-child(6){--w:123px;--c:var(--k6);stroke-dashoffset:71px}
+
+/* colour ramps, from the line outward */
+.byzantine-mosaic__gold{--k1:#7a4a12;--k2:#ecc45e;--k3:#d9a538;--k4:#c48c28;--k5:#d39d33;--k6:#bd8626}
+.byzantine-mosaic__purple{--k1:#c598c4;--k2:#94559a;--k3:#6f337b;--k4:#4f205b;--k5:#34133d}
+.byzantine-mosaic__lapis{--k1:#a3c8e8;--k2:#4c86c9;--k3:#2a5fae;--k4:#1b4286;--k5:#112b5c}
+.byzantine-mosaic__green{--k1:#abd094;--k2:#4f9a6a;--k3:#2a7550;--k4:#18563c;--k5:#0d3a29}
+.byzantine-mosaic__ivory{--k1:#fbf1d8;--k2:#efe0bb;--k3:#d9c594;--k4:#d9a538;--k5:#86561a}
+.byzantine-mosaic__flesh{--k1:#f9e4c4;--k2:#f3d3a9;--k3:#ebc194;--k4:#dca878;--k5:#bd8054}
+.byzantine-mosaic__face{--k1:#6d3a22;--k2:#ac6a42;--k3:#d19666;--k4:#e0ae80;--k5:#ebc194;--k6:#f3d3a9}
+.byzantine-mosaic__hair{--k1:var(--hair-b);--k2:var(--hair-a);--k3:var(--hair-b);--k4:var(--hair-a);--k5:var(--hair-a)}
+.byzantine-mosaic__beard{opacity:var(--beard)}
+
+/* single rows and pearls for drawing details */
+.byzantine-mosaic__line{fill:none;stroke:var(--c);stroke-width:var(--w,9px);stroke-dasharray:var(--set)}
+.byzantine-mosaic__pearls{fill:none;stroke:var(--ivory);stroke-width:10px;stroke-linecap:round;stroke-dasharray:0 15px}
+</style>
+<style id="scene">
+body{margin:0;background:#23150e}
+.scene{position:relative;width:1280px;height:800px;overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:1280px;height:800px;max-width:none}
+.scene>.scene-over{background:none}
+.scene-elder{--beard:1;--hair-a:#85827f;--hair-b:#dcd6c9}
+.scene-scribe{--beard:1}
+.scene-arch{--k1:#8f2320;--k2:#6d1719;--k3:#e3b246;--k4:#17356f}
+.scene-gem{fill:none;stroke:var(--gold);stroke-width:30px;stroke-dasharray:34px 56px;stroke-dashoffset:4px}
+.scene-gem--stone{stroke:#1f8a60;stroke-width:20px;stroke-dasharray:26px 64px;stroke-dashoffset:0}
+.scene-gem--pearl{stroke:#f6e9c9;stroke-width:18px;stroke-linecap:round;stroke-dasharray:0 90px;stroke-dashoffset:-58px}
+</style>
+</head>
+<body>
+<div class="scene">
+<!-- use:start -->
+<svg class="byzantine-mosaic" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Crowned figure with a halo, facing forward and holding a cup, laid in gold and coloured cubes">
+<defs>
+<filter id="bm-uneven" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1320" height="840" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G" result="t"/>
+<feColorMatrix type="luminanceToAlpha"/>
+<feSpecularLighting surfaceScale="3" specularConstant=".5" specularExponent="28" lighting-color="#fff0c4"><feDistantLight azimuth="235" elevation="50"/></feSpecularLighting>
+<feComposite in2="t" operator="in" result="s"/>
+<feComposite in="t" in2="s" operator="arithmetic" k2="1" k3="1"/>
+</filter>
+
+<path id="bm-r" d="M-20 5H740v11H-20v11H740v11H-20v11H740v11H-20v11H740v11H-20"/>
+<path id="bm-f" d="M0 90V580"/>
+<path id="bm-b" d="M-44 112C-100 128-170 140-186 230L-208 570H208L186 230C170 140 100 128 44 112Z"/>
+<circle id="bm-h" r="158"/>
+<path id="bm-a" d="M-236 486C-160 458-92 420-44 372"/>
+<path id="bm-n" d="M-46 374C-32 354-24 338-20 308"/>
+<path id="bm-l" d="M-112 110C-150-60-120-178 0-180C120-178 150-60 112 110"/>
+<path id="bm-v" d="M0-150C72-150 108-96 106-20C104 62 62 156 0 158C-62 156-104 62-106-20C-108-96-72-150 0-150Z"/>
+<path id="bm-d" d="M-112 46C-104 130-60 178 0 182C60 178 104 130 112 46"/>
+<clipPath id="bm-bc"><use href="#bm-b"/></clipPath>
+<clipPath id="bm-vc"><use href="#bm-v"/></clipPath>
+
+<g id="bm-rows" class="byzantine-mosaic__lay"><use href="#bm-r"/><use href="#bm-r"/><use href="#bm-r"/><use href="#bm-r"/><use href="#bm-r"/></g>
+<g id="bm-f1" class="byzantine-mosaic__lay"><use href="#bm-f"/><use href="#bm-f"/><use href="#bm-f"/><use href="#bm-f"/><use href="#bm-f"/></g>
+<g id="bm-b1" class="byzantine-mosaic__lay"><use href="#bm-b"/><use href="#bm-b"/><use href="#bm-b"/><use href="#bm-b"/><use href="#bm-b"/></g>
+<g id="bm-h1" class="byzantine-mosaic__lay"><use href="#bm-h"/><use href="#bm-h"/><use href="#bm-h"/><use href="#bm-h"/><use href="#bm-h"/></g>
+<g id="bm-a1" class="byzantine-mosaic__lay"><use href="#bm-a"/><use href="#bm-a"/><use href="#bm-a"/><use href="#bm-a"/><use href="#bm-a"/></g>
+<g id="bm-n1" class="byzantine-mosaic__lay"><use href="#bm-n"/><use href="#bm-n"/><use href="#bm-n"/><use href="#bm-n"/><use href="#bm-n"/></g>
+<g id="bm-l1" class="byzantine-mosaic__lay"><use href="#bm-l"/><use href="#bm-l"/><use href="#bm-l"/><use href="#bm-l"/><use href="#bm-l"/></g>
+<g id="bm-v1" class="byzantine-mosaic__lay"><use href="#bm-v"/><use href="#bm-v"/><use href="#bm-v"/><use href="#bm-v"/><use href="#bm-v"/></g>
+<g id="bm-d1" class="byzantine-mosaic__lay"><use href="#bm-d"/><use href="#bm-d"/><use href="#bm-d"/><use href="#bm-d"/><use href="#bm-d"/></g>
+
+<pattern id="bm-ground" width="720" height="88" patternUnits="userSpaceOnUse" style="--w:13px;--c:var(--gold)"><use href="#bm-rows"/></pattern>
+
+<g id="bm-fold" class="byzantine-mosaic__rings"><use href="#bm-f1"/><use href="#bm-f1"/><use href="#bm-f1"/><use href="#bm-f1"/><use href="#bm-f1"/></g>
+<g id="bm-pleats"><use href="#bm-fold" transform="translate(-180)rotate(3)"/><use href="#bm-fold" transform="translate(-124)rotate(2)"/><use href="#bm-fold" transform="translate(-68)rotate(1)"/></g>
+<g id="bm-arm">
+<g class="byzantine-mosaic__rings"><use href="#bm-a1"/><use href="#bm-a1"/><use href="#bm-a1"/><use href="#bm-a1"/></g>
+<g class="byzantine-mosaic__rings byzantine-mosaic__flesh"><use href="#bm-n1"/><use href="#bm-n1"/></g>
+<path class="byzantine-mosaic__line" style="--c:#ecc45e;--w:14px" d="M-75 345L-19 401"/>
+</g>
+<g id="bm-eye">
+<path d="M-37 2Q0-38 37 2Q0 28-37 2Z" fill="#fbf1dc"/>
+<circle cy="-4" r="15" fill="#1a0f0b" stroke="#7a431f" stroke-width="5"/>
+<path d="M-8-13h7v7h-7z" fill="#fff"/>
+<path class="byzantine-mosaic__line" style="--c:var(--umber)" d="M-40 3Q0-40 40 3Q0 30-40 3"/>
+<path class="byzantine-mosaic__line" style="--c:#b06d45;--w:6px" d="M-34 24Q0 42 34 24"/>
+</g>
+
+<g id="bm-figure">
+<g class="byzantine-mosaic__rings byzantine-mosaic__gold"><use href="#bm-b1"/><use href="#bm-b1"/><use href="#bm-b1"/><use href="#bm-b1"/><use href="#bm-b1"/><use href="#bm-b1"/></g>
+<g class="byzantine-mosaic__rings byzantine-mosaic__gold" style="--k1:var(--crimson);--k2:#fff0b8"><use href="#bm-h1"/><use href="#bm-h1"/><use href="#bm-h1"/><use href="#bm-h1"/><use href="#bm-h1"/><use href="#bm-h1"/></g>
+<circle r="150" fill="#ffe98a" opacity=".26"/>
+<use href="#bm-fold" class="byzantine-mosaic__flesh" transform="scale(.62)"/>
+<g clip-path="url(#bm-bc)">
+<use href="#bm-pleats"/><use href="#bm-pleats" transform="scale(-1 1)"/>
+<use href="#bm-fold" class="byzantine-mosaic__ivory"/>
+<use href="#bm-arm"/><use href="#bm-arm" transform="scale(-1 1)"/>
+</g>
+<use href="#bm-b" class="byzantine-mosaic__line" style="--c:var(--umber)"/>
+<path d="M-66 118C-52 180 52 180 66 118" fill="none" stroke="var(--grout)" stroke-width="42"/>
+<path class="byzantine-mosaic__line" style="--c:#ecc45e;--w:12px" d="M-79 122C-62 198 62 198 79 122"/>
+<path class="byzantine-mosaic__line" style="--c:var(--crimson);--w:12px" d="M-53 114C-42 162 42 162 53 114"/>
+<path class="byzantine-mosaic__pearls" d="M-66 118C-52 180 52 180 66 118"/>
+<g transform="scale(.62)">
+<g class="byzantine-mosaic__rings byzantine-mosaic__hair"><use href="#bm-l1"/><use href="#bm-l1"/><use href="#bm-l1"/><use href="#bm-l1"/></g>
+<g clip-path="url(#bm-vc)">
+<use href="#bm-fold" y="-190" class="byzantine-mosaic__flesh"/>
+<g class="byzantine-mosaic__rings byzantine-mosaic__face"><use href="#bm-v1"/><use href="#bm-v1"/><use href="#bm-v1"/><use href="#bm-v1"/><use href="#bm-v1"/><use href="#bm-v1"/></g>
+</g>
+<path class="byzantine-mosaic__line" style="--c:#d9785a" d="M-84 38Q-76 62-56 74M84 38Q76 62 56 74"/>
+<g class="byzantine-mosaic__beard"><g class="byzantine-mosaic__rings byzantine-mosaic__hair"><use href="#bm-d1"/><use href="#bm-d1"/><use href="#bm-d1"/><use href="#bm-d1"/><use href="#bm-d1"/></g>
+<path class="byzantine-mosaic__line" style="--c:var(--hair-a);--w:12px" d="M-46 104Q-26 74 0 78Q26 74 46 104"/></g>
+<path class="byzantine-mosaic__line" style="--c:#8a4a2c" d="M-15-52C-10-10-12 24-24 46Q0 66 24 46"/>
+<path class="byzantine-mosaic__line" style="--c:var(--umber);--w:14px" d="M-96-46Q-52-88-13-54M96-46Q52-88 13-54"/>
+<path class="byzantine-mosaic__line" style="--c:var(--crimson);--w:12px" d="M-26 98Q0 90 26 98"/>
+<path class="byzantine-mosaic__line" style="--c:#a9663f;--w:6px" d="M-15 114H15"/>
+<use href="#bm-eye" x="-51" y="-14"/><use href="#bm-eye" x="51" y="-14"/>
+</g>
+</g>
+</defs>
+
+<g class="byzantine-mosaic__uneven">
+<path fill="url(#bm-ground)" d="M-20-20H1300V820H-20Z"/>
+<g transform="translate(640 262)">
+<use href="#bm-figure" class="byzantine-mosaic__purple"/>
+<path fill="url(#bm-ground)" d="M-74-78Q0-104 74-78L80-122L40-112L0-142L-40-112L-80-122Z"/>
+<path class="byzantine-mosaic__line" style="--c:var(--crimson)" d="M-74-78L-80-122L-40-112L0-142L40-112L80-122L74-78"/>
+<path class="byzantine-mosaic__pearls" d="M-72-82Q0-108 72-82M-84-68V40M84-68V40"/>
+<circle cy="-114" r="9" fill="#1c7a55" stroke="#3b2015" stroke-width="3"/>
+<path fill="url(#bm-ground)" stroke="#3b2015" stroke-width="6" d="M-42 206H42C42 262 22 280 8 286V318L32 346H-32L-8 318V286C-22 280-42 262-42 206Z"/>
+<path class="byzantine-mosaic__line" style="--c:var(--crimson);--w:11px" d="M-42 208H42"/>
+<path class="byzantine-mosaic__pearls" d="M-30 236H34"/>
+</g>
+</g>
+</svg>
+<!-- use:end -->
+<svg class="byzantine-mosaic scene-over" viewBox="0 0 1280 800" aria-hidden="true">
+<defs>
+<pattern id="s-lapis" width="720" height="88" patternUnits="userSpaceOnUse" style="--w:13px;--c:#1f4a92;--shimmer:.28"><use href="#bm-rows"/></pattern>
+<path id="s-a" d="M40 820V600A600 560 0 0 1 1240 600V820"/>
+<g id="s-a1" class="byzantine-mosaic__lay"><use href="#s-a"/><use href="#s-a"/><use href="#s-a"/><use href="#s-a"/><use href="#s-a"/></g>
+<g id="s-book"><path fill="url(#bm-ground)" d="M-40 226H40V340H-40Z"/><path class="byzantine-mosaic__line" style="--c:var(--crimson);--w:11px" d="M-40 226H40V340H-40Z"/><path class="byzantine-mosaic__pearls" d="M-23 244H24M-23 322H24"/><path d="M0 260L18 283L0 306L-18 283Z" fill="#1c7a55" stroke="#3b2015" stroke-width="4"/></g>
+<radialGradient id="s-v" cx=".5" cy=".42" r=".68"><stop offset="0" stop-color="#fff0b0" stop-opacity=".14"/><stop offset=".5" stop-color="#7a3c08" stop-opacity="0"/><stop offset="1" stop-color="#140802" stop-opacity=".6"/></radialGradient>
+</defs>
+<g class="byzantine-mosaic__uneven">
+<g transform="translate(250 412)scale(.72)"><use href="#bm-figure" class="byzantine-mosaic__green scene-elder"/><use href="#s-book"/></g>
+<g transform="translate(1030 412)scale(.72)"><use href="#bm-figure" class="byzantine-mosaic__lapis scene-scribe"/><use href="#s-book"/></g>
+<path fill="url(#s-lapis)" fill-rule="evenodd" d="M-20-20H1300V820H-20ZM40 820V600A600 560 0 0 1 1240 600V820Z"/>
+<g class="byzantine-mosaic__rings scene-arch"><use href="#s-a1"/><use href="#s-a1"/><use href="#s-a1"/><use href="#s-a1"/></g>
+<use href="#s-a" class="scene-gem"/><use href="#s-a" class="scene-gem scene-gem--stone"/><use href="#s-a" class="scene-gem scene-gem--pearl"/>
+</g>
+<path fill="url(#s-v)" d="M0 0H1280V800H0Z"/>
+</svg>
+</div>
+</body>
+</html>

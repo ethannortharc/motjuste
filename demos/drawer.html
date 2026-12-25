@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spindle &amp; Lug: restored bicycles</title>
+<style id="core">
+.drawer {
+  --drawer-width: min(420px, 100vw - 64px); /* panel width, always leaves a strip of page */
+  --drawer-bg: #f8eed8;                     /* panel and handle */
+  --drawer-ink: #2b1710;                    /* text and icon */
+  --drawer-accent: #1d4a3d;                 /* main button, ticks, focus ring */
+  --drawer-dim: rgb(26 8 2 / .56);          /* shade over the page */
+  --drawer-pad: clamp(20px, 2.5vw, 32px);   /* inner margin */
+  --drawer-speed: .45s;                     /* slide time */
+  --drawer-dir: 1;                          /* 1 = right edge, -1 = left edge */
+  position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none;
+  color: var(--drawer-ink);
+  font: 16px/1.35 Futura, "Century Gothic", "URW Gothic", "Avenir Next", system-ui, sans-serif;
+}
+.drawer *, .drawer ::before, .drawer ::after { box-sizing: border-box; }
+.drawer__dim {
+  position: absolute; inset: 0; background: var(--drawer-dim);
+  opacity: 0; transition: opacity var(--drawer-speed);
+}
+.drawer__panel {
+  position: absolute; inset: 0 0 0 auto; width: var(--drawer-width);
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--drawer-bg); box-shadow: 0 0 48px rgb(20 6 0 / .45);
+  visibility: hidden; translate: calc(100% * var(--drawer-dir));
+  transition: translate var(--drawer-speed) cubic-bezier(.22, .8, .2, 1), visibility var(--drawer-speed);
+}
+/* The handle is the checkbox: it rides on the panel and stays at the screen edge when closed */
+.drawer__handle {
+  appearance: none; position: absolute; z-index: 1; top: 20px; right: 0;
+  width: 48px; height: 56px; margin: 0; border-radius: 12px 0 0 12px;
+  background: var(--drawer-bg); cursor: pointer; pointer-events: auto;
+  transition: translate var(--drawer-speed) cubic-bezier(.22, .8, .2, 1);
+}
+.drawer__handle::before, .drawer__handle::after {
+  content: ""; position: absolute; inset: 27px 13px auto; height: 2.5px;
+  background: var(--drawer-ink); transition: transform var(--drawer-speed);
+}
+.drawer__handle::before { transform: translateY(-4px); }
+.drawer__handle::after { transform: translateY(4px) scaleX(.55); }
+.drawer__handle:checked { translate: calc(var(--drawer-width) * -1 * var(--drawer-dir)); }
+.drawer__handle:checked::before { transform: rotate(45deg); }
+.drawer__handle:checked::after { transform: rotate(-45deg); }
+.drawer__handle:checked ~ .drawer__dim { opacity: 1; pointer-events: auto; }
+.drawer__handle:checked ~ .drawer__panel { translate: 0; visibility: visible; pointer-events: auto; }
+.drawer__handle:focus-visible { outline: 2px solid var(--drawer-accent); outline-offset: -6px; }
+
+.drawer__head { padding: 28px var(--drawer-pad) 22px; }
+.drawer__head h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 500; }
+.drawer__body { overflow: auto; overscroll-behavior: contain; padding: 6px var(--drawer-pad) 24px; }
+.drawer__group {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0 8px;
+  min-width: 0; margin: 0 0 30px; padding: 0; border: 0;
+}
+.drawer__group legend { padding: 0 0 10px; font-weight: 700; }
+.drawer__group label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.drawer__group input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--drawer-accent); }
+.drawer__foot {
+  display: flex; gap: 12px; padding: 18px var(--drawer-pad);
+  border-top: 1px solid rgb(43 23 16 / .2);
+}
+.drawer__foot > * {
+  padding: 13px 18px; border: 0; border-radius: 6px; background: none;
+  color: inherit; font: inherit; text-align: center; cursor: pointer;
+}
+.drawer__foot > label { flex: 1; background: var(--drawer-accent); color: var(--drawer-bg); }
+
+.drawer--left { --drawer-dir: -1; }
+.drawer--left .drawer__panel { inset: 0 auto 0 0; }
+.drawer--left .drawer__handle { right: auto; left: 0; border-radius: 0 12px 12px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer *, .drawer ::before, .drawer ::after { transition: none !important; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: #943820; color: #fbeed3; counter-reset: bike;
+  font: 16px/1.4 Futura, "Century Gothic", "URW Gothic", "Avenir Next", system-ui, sans-serif;
+}
+h1, h3, p, ul { margin: 0; padding: 0; font-weight: 500; }
+.top { display: flex; align-items: center; gap: 56px; height: 96px; padding: 0 40px; }
+.top strong { font-size: 24px; font-weight: 700; }
+.top nav { display: flex; gap: 28px; }
+.top a { color: inherit; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.top a:not([aria-current], :hover) { text-decoration: none; }
+.intro { display: flex; justify-content: space-between; align-items: start; gap: 24px; min-height: 112px; padding: 0 40px 24px; }
+.intro h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.02em; }
+.intro p { margin-top: 6px; }
+.intro label { padding: 11px 24px; border: 2px solid; border-radius: 6px; cursor: pointer; }
+.grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 40px 36px;
+  grid-auto-rows: max(230px, (100vh - 268px) / 2); list-style: none;
+}
+.grid li { display: flex; flex-direction: column; padding: 18px 20px 16px; border-radius: 6px; background: #ae4a2e; counter-increment: bike; }
+.grid svg { flex: 1; min-height: 0; width: 100%; margin-bottom: 10px; color: var(--c); }
+.grid h3 { font-size: 19px; line-height: 1.25; }
+.grid p { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+
+.cream, [value=cream] { --c: #f7e6bf; }
+.mustard, [value=mustard] { --c: #e6a930; }
+.egg, [value=egg] { --c: #9fcfc6; }
+.rose, [value=rose] { --c: #eeb3a2; }
+.bottle, [value=bottle] { --c: #1d4a3d; }
+.black, [value=black] { --c: #241a18; }
+
+/* Dressing for the three filter groups */
+.drawer__head { margin-bottom: 22px; border-bottom: 5px double var(--drawer-accent); }
+.drawer__group:first-child { grid-template-columns: repeat(6, 1fr); gap: 0; }
+.drawer__group:first-child label { position: relative; isolation: isolate; justify-content: center; height: 54px; margin-right: -1.5px; font-size: 19px; }
+.drawer [name=size] { appearance: none; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; border: 1.5px solid var(--drawer-ink); }
+.drawer [name=size]:checked { background: #e6a930; }
+.drawer [name=colour] { appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 1px solid rgb(43 23 16 / .45); }
+.drawer [name=colour]:checked { box-shadow: 0 0 0 3px var(--drawer-bg), 0 0 0 5px var(--drawer-ink); }
+.drawer__group input:focus-visible { outline: 3px solid var(--drawer-accent); outline-offset: 4px; }
+.drawer__group:last-child { grid-template-columns: 1fr; margin: 0; }
+.drawer__group:last-child label { border-top: 1px solid rgb(43 23 16 / .2); }
+.drawer small { margin-left: auto; font-size: 14px; opacity: .8; }
+.drawer__foot > label::after { content: " (" counter(bike) ")"; }
+
+/* The filters really filter: hide a value when its group is in use and it is not ticked */
+body:has([name=size]:checked):not(:has([value=s50]:checked)) .s50,
+body:has([name=size]:checked):not(:has([value=s52]:checked)) .s52,
+body:has([name=size]:checked):not(:has([value=s54]:checked)) .s54,
+body:has([name=size]:checked):not(:has([value=s56]:checked)) .s56,
+body:has([name=size]:checked):not(:has([value=s58]:checked)) .s58,
+body:has([name=size]:checked):not(:has([value=s60]:checked)) .s60,
+body:has([name=colour]:checked):not(:has([value=cream]:checked)) .cream,
+body:has([name=colour]:checked):not(:has([value=mustard]:checked)) .mustard,
+body:has([name=colour]:checked):not(:has([value=egg]:checked)) .egg,
+body:has([name=colour]:checked):not(:has([value=rose]:checked)) .rose,
+body:has([name=colour]:checked):not(:has([value=bottle]:checked)) .bottle,
+body:has([name=colour]:checked):not(:has([value=black]:checked)) .black,
+body:has([name=era]:checked):not(:has([value=e30]:checked)) .e30,
+body:has([name=era]:checked):not(:has([value=e50]:checked)) .e50,
+body:has([name=era]:checked):not(:has([value=e60]:checked)) .e60,
+body:has([name=era]:checked):not(:has([value=e70]:checked)) .e70 { display: none; }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .top { justify-content: center; }
+  .top nav { display: none; }
+  .intro { flex-direction: column; align-items: center; text-align: center; }
+  .intro h1 { font-size: 34px; }
+  .intro div { max-width: 240px; }
+  .grid { grid-template-columns: 1fr; grid-auto-rows: 270px; gap: 16px; padding: 0 16px 24px; text-align: center; }
+  .grid p { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="wheel" fill="none" stroke="#f3dfb6">
+    <circle r="33" stroke="#24100a" stroke-width="4"/><circle r="30" stroke-width="1.5"/>
+    <circle r="14.5" stroke-width="29" stroke-dasharray=".35 3.446" opacity=".75"/><circle r="3" fill="#24100a"/>
+  </g>
+  <g id="base" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#wheel" x="40" y="84"/><use href="#wheel" x="160" y="84"/>
+    <path d="M90 79 40 81M90 97 40 88" stroke="#24100a"/>
+    <path d="M40 84 90 88 76 38ZM134 31 139 51Q145 72 160 84" stroke="currentColor" stroke-width="4.5"/>
+    <path d="M76 36 73 26M90 88 97 104M92 104h11" stroke="#24100a" stroke-width="3"/>
+    <circle cx="90" cy="88" r="9" stroke="#24100a" stroke-width="2.5"/>
+    <path d="M60 23q14-5 28 1-8 4-16 4-8 0-12-5z" fill="#24100a" stroke="#24100a"/>
+  </g>
+  <g id="road" fill="none" stroke-linecap="round">
+    <use href="#base"/><path d="M76 40 135 37M90 88 138 48" stroke="currentColor" stroke-width="4.5"/>
+    <path d="M134 31 132 23 145 21q12 1 9 12-3 7-12 5" stroke="#24100a" stroke-width="3"/>
+  </g>
+  <g id="town" fill="none" stroke-linecap="round">
+    <use href="#base"/><path d="M80 52Q102 78 137 43M90 88Q118 84 139 52" stroke="currentColor" stroke-width="4.5"/>
+    <path d="M3 76A38 38 0 0 1 70 61M127 65A38 38 0 0 1 185 56" stroke="currentColor" stroke-width="3"/>
+    <path d="M134 31 130 14q-8-5-20 1" stroke="#24100a" stroke-width="3"/>
+    <path d="M144 24h30l-4 20h-22zM146 31h26M147 38h24" fill="#d8ae72" stroke="#24100a" stroke-width="1.5"/>
+  </g>
+</defs></svg>
+
+<header class="top"><strong>Spindle &amp; Lug</strong>
+  <nav><a href="#bikes" aria-current="page">Bicycles</a><a href="#bikes">Parts</a><a href="#bikes">Workshop</a><a href="#bikes">Visit</a></nav>
+</header>
+<main>
+  <div class="intro"><div><h1>Old steel, newly trued</h1><p>Stripped, greased and ridden before it is hung.</p></div><label for="filters">Filter</label></div>
+  <ul class="grid" id="bikes">
+    <li class="s54 egg e50"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Thistledown</h3><p>1954, 54 cm <b>£620</b></p></li>
+    <li class="s54 cream e60"><svg viewBox="0 0 200 122"><use href="#town"/></svg><h3>Marlowe Loop</h3><p>1961, 54 cm <b>£480</b></p></li>
+    <li class="s56 mustard e70"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Saltmarsh Ten</h3><p>1973, 56 cm <b>£540</b></p></li>
+    <li class="s56 cream e60"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Long Meadow</h3><p>1967, 56 cm <b>£690</b></p></li>
+    <li class="s54 mustard e50"><svg viewBox="0 0 200 122"><use href="#town"/></svg><h3>Dovecote</h3><p>1958, 54 cm <b>£450</b></p></li>
+    <li class="s56 cream e70"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Fennimore</h3><p>1971, 56 cm <b>£710</b></p></li>
+    <li class="s54 egg e70"><svg viewBox="0 0 200 122"><use href="#town"/></svg><h3>Quayside</h3><p>1976, 54 cm <b>£390</b></p></li>
+    <li class="s56 egg e60"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Lanternlight</h3><p>1964, 56 cm <b>£520</b></p></li>
+    <li class="s58 bottle e30"><svg viewBox="0 0 200 122"><use href="#town"/></svg><h3>Nightjar</h3><p>1936, 58 cm <b>£840</b></p></li>
+    <li class="s50 rose e60"><svg viewBox="0 0 200 122"><use href="#town"/></svg><h3>Foxglove</h3><p>1965, 50 cm <b>£430</b></p></li>
+    <li class="s60 black e30"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Cinder Lane</h3><p>1938, 60 cm <b>£910</b></p></li>
+    <li class="s52 bottle e50"><svg viewBox="0 0 200 122"><use href="#road"/></svg><h3>Brackenbury</h3><p>1952, 52 cm <b>£660</b></p></li>
+  </ul>
+</main>
+
+<!-- use:start -->
+<div class="drawer">
+  <input class="drawer__handle" type="checkbox" id="filters" aria-label="Show filters" checked>
+  <label class="drawer__dim" for="filters"></label>
+  <form class="drawer__panel" method="dialog" aria-label="Filters">
+    <header class="drawer__head"><h2>Find your frame</h2></header>
+    <div class="drawer__body">
+      <fieldset class="drawer__group"><legend>Frame size, cm</legend>
+        <label><input type="checkbox" name="size" value="s50">50</label>
+        <label><input type="checkbox" name="size" value="s52">52</label>
+        <label><input type="checkbox" name="size" value="s54" checked>54</label>
+        <label><input type="checkbox" name="size" value="s56" checked>56</label>
+        <label><input type="checkbox" name="size" value="s58">58</label>
+        <label><input type="checkbox" name="size" value="s60">60</label>
+      </fieldset>
+      <fieldset class="drawer__group"><legend>Colour</legend>
+        <label><input type="checkbox" name="colour" value="cream" checked>Cream</label>
+        <label><input type="checkbox" name="colour" value="mustard" checked>Mustard</label>
+        <label><input type="checkbox" name="colour" value="egg" checked>Duck egg</label>
+        <label><input type="checkbox" name="colour" value="rose">Rose</label>
+        <label><input type="checkbox" name="colour" value="bottle">Bottle</label>
+        <label><input type="checkbox" name="colour" value="black">Black</label>
+      </fieldset>
+      <fieldset class="drawer__group"><legend>Era</legend>
+        <label><input type="checkbox" name="era" value="e30">1930s <small>Roadsters</small></label>
+        <label><input type="checkbox" name="era" value="e50" checked>1950s <small>Club racers</small></label>
+        <label><input type="checkbox" name="era" value="e60" checked>1960s <small>Tourers</small></label>
+        <label><input type="checkbox" name="era" value="e70" checked>1970s <small>Ten-speeds</small></label>
+      </fieldset>
+    </div>
+    <footer class="drawer__foot"><button type="reset">Reset</button><label for="filters">Show bicycles</label></footer>
+  </form>
+</div>
+<!-- use:end -->
+</body>
+</html>

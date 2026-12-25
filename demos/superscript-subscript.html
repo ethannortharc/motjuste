@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room 6, Tuesday morning</title>
+<style id="core">
+/* Type the real characters (⁰¹²³⁴⁵⁶⁷⁸⁹ ⁺ ⁻ ⁿ and ₀₁₂₃₄₅₆₇₈₉ ₊ ₋) inside the parts.
+   The font then supplies its own small glyphs, drawn to match the weight of the text. */
+.superscript-subscript {
+  --size: 4.5rem;       /* size of the regular text; use 1em to inherit */
+  --rise: .1em;         /* extra lift, so the top clears the capitals */
+  --drop: .05em;        /* extra fall, so the foot hangs under the baseline */
+  --gap: .025em;        /* air between a letter and its small character */
+  --script: #b5431c;    /* colour of the small characters; or currentColor */
+  margin: 0;
+  /* families that carry a full set of raised and lowered figures */
+  font-family: "STIX Two Text", Cambria, "Times New Roman", "Liberation Serif", serif;
+  font-size: var(--size);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.superscript-subscript__sup,
+.superscript-subscript__sub {
+  position: relative;   /* moves the glyph without disturbing line spacing */
+  margin-inline: var(--gap);
+  color: var(--script);
+  font-style: normal;
+  text-decoration: none;
+}
+.superscript-subscript__sup { top: calc(var(--rise) * -1); }
+.superscript-subscript__sub { top: var(--drop); }
+
+/* For letters with no small glyph of their own (4th, 1st):
+   reduced, but never below 12px, then made bolder so the strokes keep up. */
+.superscript-subscript__sup--built {
+  top: -.56em;
+  font-size: max(12px, .62em);
+  font-weight: 700;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --chalk: #f3f0e4; --yellow: #ffd84f; --coral: #f7a48f; --guide: rgb(243 240 228 / .5);
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template: 1fr auto / minmax(0, 1fr);
+  background: #2d4a43; color: var(--chalk);
+}
+.defs { position: absolute; width: 0; height: 0; }
+.board {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2vh;
+  padding: 36px 4.4vw 46px;
+  background:
+    radial-gradient(60% 50% at 24% 34%, rgb(190 215 200 / .13), transparent),
+    radial-gradient(50% 45% at 82% 70%, rgb(190 215 200 / .1), transparent),
+    linear-gradient(#314f47, #29443d);
+  box-shadow: inset 0 0 90px rgb(8 22 18 / .45);
+}
+.dust { position: absolute; z-index: -1; inset: -30%; width: 160%; height: 160%; transform: rotate(-14deg); }
+.board .superscript-subscript { --script: var(--yellow); }
+
+.head { display: flex; justify-content: space-between; gap: 1rem; }
+.board .small { --size: clamp(1.125rem, 1.6vw, 1.35rem); font-style: italic; font-weight: 400; }
+
+.lines { display: grid; grid-template-columns: auto 1fr; gap: 3.5vh 5vw; filter: url(#chalk); }
+.lines > p { --size: min(17vw, 27.5vh); white-space: nowrap; }
+.lines > p:nth-child(3) { --size: min(12vw, 19.5vh); grid-column: 1 / -1; margin-right: 29vw; }
+
+/* dashed cap height and baseline: a box one capital tall, standing on the baseline */
+.lines > p::before, .fig::before {
+  content: ""; display: inline-block; width: 100%; margin: 0 -100% -2px 0;
+  height: calc(.66em + 4px); height: calc(1cap + 4px);
+  --dash: linear-gradient(90deg, var(--guide) 62%, transparent 0);
+  background: var(--dash) 0 0 / 20px 2px repeat-x, var(--dash) 0 100% / 20px 2px repeat-x;
+}
+a { border-radius: 4px; }
+a:hover { color: #fff; }
+a:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; }
+.note { max-width: 58vw; }
+.note:target { color: var(--yellow); }
+
+.inset {
+  position: absolute; right: 4.4vw; bottom: 46px; width: 26vw;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6vw;
+  padding: 1.3vw 1.6vw 1.2vw; text-align: center;
+}
+.inset::before {
+  content: ""; position: absolute; inset: 0; filter: url(#chalk);
+  border: 3px solid var(--chalk); border-radius: 10px 14px 8px 16px; opacity: .8; pointer-events: none;
+}
+.inset .fig { --size: min(8vw, 14vh); white-space: nowrap; filter: url(#chalk); }
+.shrunk { position: relative; top: -.6em; margin-left: .04em; font-size: .58em; font-weight: 400; color: var(--coral); }
+.label { margin: .3rem 0 0; font: italic clamp(.875rem, 1.35vw, 1.15rem)/1.25 "STIX Two Text", Cambria, "Times New Roman", serif; }
+.label--yes { color: var(--yellow); }
+.label--no { color: var(--coral); }
+
+.ledge {
+  position: relative; height: 26px;
+  background: linear-gradient(#d9b07a 0 3px, #b98a55 3px 15px, #7d5731 15px);
+  box-shadow: 0 -5px 12px rgb(8 22 18 / .4);
+}
+.ledge::before {
+  content: ""; position: absolute; left: 44%; bottom: 100%; width: 64px; height: 11px;
+  border-radius: 3px 5px 5px 3px; background: var(--chalk); box-shadow: 78px 0 var(--yellow);
+}
+
+@media (max-width: 820px) {
+  .board { padding: 22px 22px 34px; }
+  .lines { grid-template-columns: minmax(0, 1fr); gap: 1.4vh; }
+  .lines > p { --size: min(34vw, 17vh); }
+  .lines > p:nth-child(2) { --size: min(26vw, 13.5vh); }
+  .lines > p:nth-child(3) { --size: min(16.5vw, 10vh); margin-right: 0; }
+  .note { max-width: none; }
+  .inset { position: relative; right: auto; bottom: auto; width: 100%; gap: 0 28px; padding: 10px 22px 12px; }
+  .inset .fig { --size: min(20vw, 10.5vh); }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <filter id="chalk" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="4" result="rough"/>
+    <feDisplacementMap in="SourceGraphic" in2="rough" scale="3" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.5 3.3" result="grain"/>
+    <feComposite in="edge" in2="grain" operator="in"/>
+  </filter>
+  <filter id="wiped" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".002 .03" numOctaves="4" seed="7"/>
+    <feColorMatrix values="0 0 0 0 .86  0 0 0 0 .93  0 0 0 0 .88  0 0 0 .8 -.33"/>
+  </filter>
+</svg>
+
+<main class="board">
+  <svg class="dust" aria-hidden="true"><rect width="100%" height="100%" filter="url(#wiped)"/></svg>
+
+  <div class="head">
+    <p class="superscript-subscript small">Tuesday the 9<span class="superscript-subscript__sup superscript-subscript__sup--built">th</span></p>
+    <p class="superscript-subscript small">Room 6, water &amp; waves</p>
+  </div>
+
+  <div class="lines">
+<!-- use:start -->
+<p class="superscript-subscript">H<span class="superscript-subscript__sub">₂</span>O</p>
+<p class="superscript-subscript"><i>x</i><span class="superscript-subscript__sup">²</span> + <i>y</i><span class="superscript-subscript__sup">²</span></p>
+<p class="superscript-subscript">tide tables<a class="superscript-subscript__sup" href="#note-1" aria-label="Note 1">¹</a></p>
+<!-- use:end -->
+  </div>
+
+  <p class="superscript-subscript small note" id="note-1"><span class="superscript-subscript__sup">¹</span> Copied from the harbour wall at Sallow Quay, spring to neap.</p>
+
+  <aside class="inset" aria-label="Two small figures compared">
+    <div>
+      <p class="superscript-subscript fig">m<span class="superscript-subscript__sup">²</span></p>
+      <p class="label label--yes">drawn small</p>
+    </div>
+    <div>
+      <p class="superscript-subscript fig">m<span class="shrunk">2</span></p>
+      <p class="label label--no">just shrunk</p>
+    </div>
+  </aside>
+</main>
+<div class="ledge" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>醒山汽水 · 山楂味首发</title>
+<style id="core">
+.guochao-style{
+  --red:#d4211b;       /* sun, faces, lettering depth */
+  --teal:#0b9490;      /* sky, waves, inner curls */
+  --teal-deep:#08797b; /* alternate sky ray */
+  --gold:#fab61e;      /* lettering, curls, crests */
+  --cream:#fff1d0;     /* light areas */
+  --ink:#1f0f12;       /* every outline */
+  --line:clamp(2.5px,.56vmin,6px); /* one outline weight for all drawing */
+  --width:100%;        /* poster width */
+  --height:100svh;     /* poster height */
+  --glide:9s;          /* one pass of the cranes */
+  --u:min(1cqh,1.4cqw); /* drawing unit, follows the poster size */
+  container:guochao-style/size;
+  position:relative;
+  overflow:hidden;
+  box-sizing:border-box;
+  width:var(--width);
+  height:var(--height);
+  /* a size container has no content width: these keep it open inside centred or shrink-to-fit parents */
+  min-width:min(100vw,320px);
+  contain-intrinsic-width:100vw;
+  background:repeating-conic-gradient(at 50% 54%,var(--teal) 0 7.5deg,var(--teal-deep) 0 15deg);
+}
+.guochao-style__art{
+  position:absolute;left:50%;bottom:0;
+  width:calc(var(--u)*197.5);
+  transform:translateX(-50%);
+  overflow:visible;
+  stroke:var(--ink);stroke-width:var(--line);stroke-linejoin:round;stroke-linecap:round;
+}
+.guochao-style__art :is(path,circle,ellipse),[id^=gs-],[id^=gs-] *{vector-effect:non-scaling-stroke}
+.guochao-style__crane{
+  transform:translate(40px,8px);
+  animation:guochao-style-glide var(--glide) ease-in-out infinite alternate;
+}
+@keyframes guochao-style-glide{to{transform:translate(120px,-12px)}}
+
+/* rows of ringed scales, front row first */
+.guochao-style__sea{
+  --s:radial-gradient(calc(var(--u)*6) at 50% 100%,var(--gold) 0 24%,var(--ink) 25% 31%,var(--teal) 32% 58%,var(--ink) 59% 65%,var(--cream) 66% 91%,var(--ink) 92% 99%,#0000);
+  position:absolute;inset:auto 0 0;height:calc(var(--u)*12);
+  background:var(--s),var(--s),var(--s),var(--s);
+  background-size:calc(var(--u)*12) calc(var(--u)*6);
+  background-position:
+    50% calc(100% + var(--u)*3),calc(50% + var(--u)*6) 100%,
+    50% calc(100% - var(--u)*3),calc(50% + var(--u)*6) calc(100% - var(--u)*6);
+  background-repeat:repeat-x;
+}
+
+/* lettering: one skeleton per word, stacked at growing stroke widths (--w is set per glyph) */
+.guochao-style__title{
+  position:relative;margin:0;padding-top:calc(var(--u)*2);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0 calc(var(--u)*2);
+}
+.guochao-style__title svg{width:calc(var(--u)*68);overflow:visible;fill:none}
+.guochao-style__word path{stroke-width:calc(var(--w)*var(--k,1) + var(--o,0px))}
+.guochao-style__base{stroke:var(--ink);--o:24px;transform:translateY(5px)}
+.guochao-style__side{stroke:var(--red);--o:8px;transform:translateY(9px)}
+.guochao-style__edge{stroke:var(--ink);--o:8px}
+.guochao-style__face{stroke:var(--gold)}
+.guochao-style__inline{stroke:var(--red);--k:.13}
+
+@container guochao-style (max-aspect-ratio:7/5){
+  .guochao-style__art,.guochao-style__sea,.guochao-style__title{--u:min(.84cqh,1.4cqw)}
+  .guochao-style__title{flex-direction:column;align-items:center}
+  .guochao-style__title svg{width:calc(var(--u)*56)}
+}
+@media (prefers-reduced-motion:reduce){
+  .guochao-style__crane{animation:none;transform:translate(80px,0)}
+}
+</style>
+<style id="scene">
+body{margin:0}
+.page{
+  --red:#d4211b;--gold:#fab61e;--cream:#fff1d0;--ink:#1f0f12;
+  display:grid;grid-template-rows:auto 1fr auto;
+  height:100svh;min-height:600px;overflow:hidden;
+  color:var(--ink);
+  font:700 15px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+}
+.top,.foot{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 32px;border:0 solid var(--ink);
+}
+.top{height:46px;background:var(--gold);border-bottom-width:4px}
+.top b{font-size:25px;font-weight:900;letter-spacing:.16em;margin-right:-.16em}
+.top span:last-child,.foot p:last-child{text-align:right}
+.foot{min-height:72px;background:var(--red);color:var(--cream);border-top-width:4px}
+.foot p{margin:0}
+.stage{position:relative;min-height:0}
+.stage>.guochao-style{position:absolute;inset:0;height:auto}
+.couplet{
+  position:absolute;top:26px;left:30px;margin:0;padding:18px 10px 14px;
+  writing-mode:vertical-rl;font-size:30px;line-height:1.3;font-weight:900;letter-spacing:.14em;
+  color:var(--gold);background:var(--red);
+  border:4px solid var(--ink);box-shadow:inset 0 0 0 4px var(--gold),6px 6px 0 var(--ink);
+}
+.couplet--r{left:auto;right:30px}
+.bottle{
+  position:absolute;bottom:-18px;left:13.2%;width:106px;overflow:visible;
+  stroke:var(--ink);stroke-width:4.5px;stroke-linejoin:round;stroke-linecap:round;
+}
+.bottle--r{left:auto;right:13.2%}
+button{
+  font:inherit;font-size:21px;font-weight:900;letter-spacing:.06em;color:var(--ink);cursor:pointer;
+  padding:7px 26px;background:var(--gold);border:4px solid var(--ink);border-radius:99px;
+  box-shadow:0 5px 0 var(--ink);transform:translateY(-3px);transition:.15s;
+}
+button:hover{background:var(--cream)}
+button:active{transform:none;box-shadow:0 2px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+[popover]{
+  box-sizing:border-box;width:min(400px,88vw);padding:28px;text-align:center;color:var(--ink);
+  background:var(--cream);border:5px solid var(--ink);border-radius:20px;
+  box-shadow:inset 0 0 0 6px var(--gold),0 10px 0 var(--ink);
+}
+[popover]::backdrop{background:#1f0f12b0}
+[popover] h2{margin:0;font-size:27px;font-weight:900}
+[popover] p{margin:10px 0 22px}
+@media (max-width:1100px){.couplet{display:none}}
+@media (max-width:700px){
+  .top,.foot{grid-template-columns:1fr auto;padding:0 16px}
+  .top span:first-child{display:none}
+  .top b{font-size:22px}
+  .foot{min-height:84px;font-size:14px;align-content:center}
+  .foot button{grid-area:1/2/3/3;font-size:19px;padding:7px 20px}
+  .foot p:last-child{text-align:left}
+  .bottle{width:58px;left:6px;bottom:-12px;stroke-width:3px}
+  .bottle--r{left:auto;right:6px}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="top"><span>冬季首发 · 山楂味</span><b>醒山汽水</b><span>一瓶六颗山楂</span></header>
+<div class="stage">
+<!-- use:start -->
+<section class="guochao-style">
+  <svg class="guochao-style__art" viewBox="-800 0 1600 810" aria-hidden="true">
+    <defs>
+      <g id="gs-curl"><circle r="46"/><path fill="none" d="M-30 0A27 27 0 0 1 24 0A20 20 0 0 1-16 0A13 13 0 0 1 10 0A7 7 0 0 1-4 0"/></g>
+      <g id="gs-cloud">
+        <use href="#gs-curl" x="80" y="98" fill="var(--cream)"/>
+        <use href="#gs-curl" transform="translate(236 96)scale(-1 1)" fill="var(--red)"/>
+        <use href="#gs-curl" transform="translate(160 70)scale(1.5)" fill="var(--gold)"/>
+        <rect y="118" width="250" height="30" rx="15" fill="var(--cream)"/>
+        <rect x="60" y="140" width="270" height="30" rx="15" fill="var(--gold)"/>
+      </g>
+      <g id="gs-crest">
+        <path d="M470 275C440 165 400 55 290 45C210 39 160 85 172 137C180 171 226 173 232 141C234 125 218 117 208 127C204 99 240 83 268 105C310 139 280 225 250 275Z"/>
+        <path fill="none" stroke="var(--cream)" d="M436 275C410 165 376 76 290 68C236 64 194 90 194 128M400 275C382 190 350 110 306 92"/>
+      </g>
+      <g id="gs-crane">
+        <path fill="none" d="M72 94L8 106M74 100L14 120"/>
+        <path fill="var(--teal)" d="M128 86C132 50 156 20 190 8C188 24 184 32 176 40C178 46 172 54 164 58C164 66 156 76 150 88Z"/>
+        <path fill="var(--ink)" d="M88 86C66 82 52 88 40 98C56 106 72 108 92 104Z"/>
+        <path fill="var(--cream)" d="M78 92C96 76 130 76 152 84C172 90 180 74 194 66C204 60 216 62 218 70C218 78 208 78 202 82C190 92 180 108 156 112C126 118 96 110 78 92Z"/>
+        <path fill="var(--gold)" d="M217 64L242 73L216 77Z"/>
+        <path fill="var(--red)" d="M200 63C204 51 217 53 218 65Z"/>
+        <path fill="var(--cream)" d="M142 94C128 60 100 26 52 10C52 22 56 30 64 36C58 42 64 52 74 54C70 62 78 70 90 70C90 82 104 92 118 97Z"/>
+        <path fill="none" d="M64 36L94 50M74 54L104 64M90 70L114 78"/>
+      </g>
+    </defs>
+    <circle cy="440" r="400" fill="var(--gold)"/><circle cy="440" r="372" fill="var(--red)"/>
+    <g id="gs-sky">
+      <use href="#gs-cloud" x="600" y="30"/><use href="#gs-cloud" x="190" y="-70"/>
+      <use href="#gs-cloud" x="215" y="115"/><use href="#gs-cloud" x="470" y="195"/>
+      <use href="#gs-cloud" x="620" y="335"/><use href="#gs-cloud" x="400" y="440"/>
+    </g>
+    <use href="#gs-sky" transform="scale(-1 1)"/>
+    <g transform="translate(0 535)">
+      <ellipse rx="205" ry="180" fill="var(--gold)"/>
+      <g id="gs-mane">
+        <g fill="var(--gold)">
+          <use href="#gs-curl" x="56" y="184"/><use href="#gs-curl" x="129" y="152"/>
+          <use href="#gs-curl" x="184" y="98"/><use href="#gs-curl" x="212" y="30"/>
+          <use href="#gs-curl" x="209" y="-43"/><use href="#gs-curl" x="176" y="-109"/>
+          <use href="#gs-curl" x="117" y="-159"/><use href="#gs-curl" x="41" y="-187"/>
+        </g>
+        <g fill="var(--teal)" transform="scale(.9)">
+          <use href="#gs-curl" x="78" y="140"/><use href="#gs-curl" x="143" y="91"/>
+          <use href="#gs-curl" x="176" y="21"/><use href="#gs-curl" x="167" y="-53"/>
+          <use href="#gs-curl" x="119" y="-116"/><use href="#gs-curl" x="43" y="-151"/>
+        </g>
+        <path fill="var(--red)" d="M108-92C104-168 176-204 212-160C214-112 176-76 134-66Z"/>
+        <path fill="var(--cream)" d="M132-96C132-140 166-164 190-146C188-118 166-96 140-86Z"/>
+      </g>
+      <use href="#gs-mane" transform="scale(-1 1)"/>
+      <path fill="var(--red)" d="M0-118C74-118 124-76 128-16C130 14 146 34 140 72C130 124 70 148 0 148C-70 148-130 124-140 72C-146 34-130 14-128-16C-124-76-74-118 0-118Z"/>
+      <path fill="var(--gold)" d="M0-42C-30-48-52-64-44-84C-38-98-20-96-18-84C-20-108 20-108 18-84C20-96 38-98 44-84C52-64 30-48 0-42Z"/>
+      <circle cy="-70" r="11" fill="var(--red)"/>
+      <path fill="var(--ink)" d="M-104 72C-60 88 60 88 104 72C112 118 60 142 0 142C-60 142-112 118-104 72Z"/>
+      <path fill="var(--red)" d="M-46 134C-40 106 40 106 46 134C20 142-20 142-46 134Z"/>
+      <path fill="var(--cream)" d="M-36 82H36V101H-36ZM-18 82V101M0 82V101M18 82V101"/>
+      <path fill="var(--gold)" d="M-22 14C-26 30-58 34-56 54C-54 74-26 74-16 65C-8 73 8 73 16 65C26 74 54 74 56 54C58 34 26 30 22 14C10 4-10 4-22 14Z"/>
+      <g id="gs-front">
+        <circle cx="33" cy="56" r="6" fill="var(--ink)"/>
+        <circle cx="67" cy="2" r="31" fill="var(--cream)"/>
+        <circle cx="63" cy="4" r="19" fill="var(--gold)"/>
+        <circle cx="62" cy="5" r="9" fill="var(--ink)"/>
+        <path fill="var(--cream)" d="M18-14C36-56 84-70 116-48C130-38 126-18 110-20C102-22 102-32 108-34C84-42 56-30 44-8Z"/>
+        <path fill="var(--cream)" d="M44 81L56 116L74 79Z"/>
+        <use href="#gs-curl" transform="translate(117 58)scale(.5)" fill="var(--gold)"/>
+        <use href="#gs-curl" transform="translate(84 160)scale(.66)" fill="var(--cream)"/>
+        <use href="#gs-curl" transform="translate(30 174)scale(.72)" fill="var(--cream)"/>
+        <use href="#gs-crest" x="430" y="10" fill="var(--red)"/>
+        <use href="#gs-crest" x="215" y="45" fill="var(--gold)"/>
+        <use href="#gs-crest" fill="var(--teal)"/>
+        <g fill="var(--cream)"><circle cx="160" cy="62" r="13"/><circle cx="350" cy="34" r="12"/><circle cx="384" cy="62" r="7"/></g>
+      </g>
+      <use href="#gs-front" transform="scale(-1 1)"/>
+    </g>
+    <g class="guochao-style__crane"><use href="#gs-crane" transform="translate(-440 312)scale(.8)"/></g>
+    <g transform="scale(-1 1)"><g class="guochao-style__crane"><use href="#gs-crane" transform="translate(-440 312)scale(.8)"/></g></g>
+  </svg>
+  <div class="guochao-style__sea"></div>
+  <h1 class="guochao-style__title" aria-label="一口醒山">
+    <svg viewBox="0 0 440 220" aria-hidden="true">
+      <defs><g id="gs-word1" class="guochao-style__word" style="--w:42px"><path d="M14 130L40 114H150L186 88"/><path d="M411 202V45H237V202M237 166H411"/></g></defs>
+      <use href="#gs-word1" class="guochao-style__base"/><use href="#gs-word1" class="guochao-style__side"/>
+      <use href="#gs-word1" class="guochao-style__edge"/><use href="#gs-word1" class="guochao-style__face"/>
+      <use href="#gs-word1" class="guochao-style__inline"/>
+    </svg>
+    <svg viewBox="0 0 440 220" aria-hidden="true">
+      <defs><g id="gs-word2" class="guochao-style__word">
+        <path style="--w:16px" d="M8 24H112M16 62H104V192H16ZM46 24V124M74 24V118H104M16 154H104M136 20H220V84H136ZM136 52H220M146 102L126 144M138 126H224M140 159H220M124 192H232M180 102V192"/>
+        <path style="--w:37px" d="M343 14V181M271 74V181H415V74"/>
+      </g></defs>
+      <use href="#gs-word2" class="guochao-style__base"/><use href="#gs-word2" class="guochao-style__side"/>
+      <use href="#gs-word2" class="guochao-style__edge"/><use href="#gs-word2" class="guochao-style__face"/>
+      <use href="#gs-word2" class="guochao-style__inline"/>
+    </svg>
+  </h1>
+</section>
+<!-- use:end -->
+<p class="couplet couplet--r">山楂一颗酸开胃</p>
+<p class="couplet">气泡千重爽上头</p>
+<svg class="bottle" viewBox="0 0 110 330" role="img" aria-label="醒山汽水玻璃瓶">
+  <g id="bottle">
+    <path fill="var(--red)" d="M40 22H70V80C70 110 102 120 102 160V328H8V160C8 120 40 110 40 80Z"/>
+    <path fill="var(--gold)" d="M34 4H76V24H34ZM40 62H70V80H40Z"/>
+    <path fill="none" stroke="var(--cream)" d="M24 164C26 144 38 134 46 122"/>
+    <path fill="var(--cream)" d="M8 180H102V282H8Z"/>
+    <path fill="var(--gold)" d="M8 282H102V296H8Z"/>
+    <g fill="var(--ink)" stroke="none" font-size="40" font-weight="900" text-anchor="middle"><text x="55" y="224">醒</text><text x="55" y="268">山</text></g>
+  </g>
+</svg>
+<svg class="bottle bottle--r" viewBox="0 0 110 330" aria-hidden="true"><use href="#bottle"/></svg>
+</div>
+<footer class="foot">
+  <p>330 毫升玻璃瓶 · 每瓶 6 元</p>
+  <button popovertarget="order">抢第一口</button>
+  <p>腊月初八 上午十点开售</p>
+</footer>
+<div popover id="order">
+  <h2>第一口，给你留着</h2>
+  <p>腊月初八到店报「醒山」，<br>冰镇一瓶，当面开盖。</p>
+  <button popovertarget="order" popovertargetaction="hide">记住了</button>
+</div>
+</main>
+</body>
+</html>

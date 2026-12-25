@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camper, nearly full ferry</title>
+<style id="scene">
+:root{--paper:#edf2ef;--ink:#122f39;--sea:#0d5060;--sun:#ffcb3d;--ok:#168a57;--l:55%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{height:100vh;min-height:680px;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:grid;grid-template-columns:var(--l) minmax(0,1fr)}
+.talk{padding:28px 56px 14px 48px}
+.team{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.team li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:10px;align-items:center;font-size:16px;line-height:1.3}
+.team svg{width:38px;height:38px;display:block}
+.team b{font-size:15px}
+.team q{grid-column:1/-1;margin-top:8px}
+.team li:nth-child(1){color:#a33a22}
+.team li:nth-child(2){color:#5a4397}
+.team li:nth-child(3){color:#0b6276}
+.team q{color:var(--ink)}
+h1{font-size:19px;line-height:1.3;font-weight:600;margin-top:18px}
+.sys{background:var(--sea);color:#fff;padding:32px 40px 16px 52px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sys h2{font-size:28px;line-height:1.2;font-weight:600;max-width:14em}
+.sys p{font-size:18px;line-height:1.35;color:#a5efc6}
+.steps{list-style:none;position:relative;display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+.step{display:grid;grid-template-columns:var(--l) minmax(0,1fr);min-height:0}
+.say{position:relative;z-index:2;display:grid;grid-template-columns:3.7em minmax(0,1fr);align-items:center;align-content:center;padding:0 40px 0 48px;border-top:2px solid #c3d0cc;font-size:clamp(25px,2.8vw,50px);line-height:1.32}
+.say b{font-weight:700;align-self:start}
+mark{background:var(--sun);color:inherit;font-weight:700;padding:0 .22em;border-radius:.14em;animation:glow 8s infinite both}
+.tick{position:absolute;right:-27px;top:50%;margin-top:-27px;width:54px;height:54px;border-radius:50%;background:var(--ok);border:4px solid var(--paper)}
+.tick svg{display:block;width:100%;height:100%}
+.tick::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid #37c987;opacity:0;animation:ring 8s infinite both}
+.view{position:relative;overflow:hidden;background:var(--sea);min-height:0}
+.step:nth-child(2) .view{background:#cdd5cd}
+.view svg{position:absolute;top:0;left:46px;width:calc(100% - 66px);height:100%;overflow:visible}
+.view text{font:700 19px "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink);text-anchor:middle}
+.bind{transform-box:fill-box;transform-origin:center;animation:pop 8s infinite both}
+.step:nth-child(1) *,.step:nth-child(1) .tick::after{animation-delay:1s}
+.step:nth-child(2) *,.step:nth-child(2) .tick::after{animation-delay:3s}
+.step:nth-child(3) *,.step:nth-child(3) .tick::after{animation-delay:5s}
+.wire{position:absolute;z-index:1;left:var(--l);top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ok)}
+.wire i{position:absolute;left:-5px;top:0;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);animation:run 8s linear infinite}
+.view .lane{animation:drive 2.4s linear infinite;animation-delay:0s}
+.view .swell{animation:swell 7s ease-in-out infinite alternate;animation-delay:0s}
+@keyframes run{0%{top:0;opacity:0}4%{opacity:1}72%{opacity:1}75%,100%{top:100%;opacity:0}}
+@keyframes ring{0%{transform:scale(1);opacity:1}16%,100%{transform:scale(1.7);opacity:0}}
+@keyframes glow{0%,22%,100%{box-shadow:0 0 0 0 var(--sun)}6%,14%{box-shadow:0 0 0 5px var(--sun)}}
+@keyframes pop{0%,22%,100%{transform:none}6%,14%{transform:scale(1.08)}}
+@keyframes drive{to{stroke-dashoffset:60}}
+@keyframes swell{to{transform:translateX(26px)}}
+@media (max-width:860px){
+main{height:auto;min-height:0;display:block}
+.top,.step{grid-template-columns:minmax(0,1fr)}
+.steps{display:block}
+.talk{padding:22px 24px 18px}
+.team{grid-template-columns:minmax(0,1fr);gap:12px}
+.team li{grid-template-columns:38px minmax(0,1fr)}
+.team svg{grid-row:1/3}
+.team q{grid-column:2;margin-top:0}
+.sys{padding:18px 24px;gap:6px}
+.sys h2{font-size:21px}
+.sys p{font-size:16px}
+.say{padding:20px 24px 24px;border:0;font-size:25px;grid-template-columns:3.2em minmax(0,1fr)}
+.tick{top:auto;margin:0;right:22px;bottom:-20px;width:46px;height:46px}
+.view{aspect-ratio:3/1}
+.view svg{left:10px;width:calc(100% - 20px)}
+.wire{display:none}
+}
+@media (max-width:360px){.say{font-size:21px}}
+@media (prefers-reduced-motion:reduce){
+*,.tick::after,.view .lane,.view .swell{animation:none!important}
+.wire i{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="waves" width="80" height="44" patternUnits="userSpaceOnUse"><path d="M6 14q8-7 16 0t16 0M46 36q8-7 16 0t16 0" fill="none" stroke="#2b7485" stroke-width="2.5" stroke-linecap="round"/></pattern>
+<g id="head"><circle cx="20" cy="12" r="9"/><path d="M2 40a18 16 0 0 1 36 0z"/></g>
+<g id="ferry">
+<path d="M22 26H350Q424 34 460 80Q424 126 350 134H22Q8 134 8 120V40Q8 26 22 26Z" fill="#fbfaf3"/>
+<path d="M28 46H352V114H28Z" fill="#34484f"/>
+<path d="M82 46v68M136 46v68M190 46v68M244 46v68M298 46v68" stroke="#7f9197" stroke-width="2"/>
+</g>
+<g id="car"><rect width="44" height="30" rx="8" fill="currentColor"/><rect x="27" y="4" width="8" height="22" rx="3" fill="#15272e"/><rect x="6" y="5" width="5" height="20" rx="2" fill="#15272e"/></g>
+<g id="camper"><rect width="100" height="42" rx="8" fill="#fffdf4"/><path d="M0 9H78M0 33H78" stroke="#e2583c" stroke-width="5"/><rect x="82" y="5" width="10" height="32" rx="4" fill="#15272e"/><rect x="22" y="15" width="16" height="12" rx="2" fill="#a9bcc0"/><rect x="50" y="15" width="16" height="12" rx="2" fill="#a9bcc0"/></g>
+<path id="check" d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>
+<main>
+<header class="top">
+<div class="talk">
+<ul class="team">
+<li><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><use href="#head"/></svg><b>Business</b><q>Never leave a guest on the quay.</q></li>
+<li><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><use href="#head"/></svg><b>Tester</b><q>One space left, and a camper comes?</q></li>
+<li><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><use href="#head"/></svg><b>Developer</b><q>So we offer the next ferry?</q></li>
+</ul>
+<h1>Scenario: camper, nearly full ferry</h1>
+</div>
+<div class="sys">
+<h2>Each sentence runs on the booking system</h2>
+<p>3 of 3 pass, checked at every change</p>
+</div>
+</header>
+<ol class="steps">
+<li class="step">
+<div class="say"><b>Given</b><span>the 12:00 ferry has<br><mark>1</mark> car space left</span><i class="tick"><svg viewBox="0 0 46 46" role="img" aria-label="passed"><use href="#check"/></svg></i></div>
+<div class="view"><svg viewBox="0 0 480 160" role="img" aria-label="Deck of the 12:00 ferry with five cars and one free space">
+<rect class="swell" x="-300" y="-220" width="1300" height="600" fill="url(#waves)"/>
+<use href="#ferry"/>
+<g class="bind"><rect x="29" y="47" width="52" height="66" fill="#ffcb3d"/><text x="55" y="87">1</text></g>
+<use href="#car" x="87" y="65" color="#e9836c"/>
+<use href="#car" x="141" y="65" color="#a8d3da"/>
+<use href="#car" x="195" y="65" color="#f3efe0"/>
+<use href="#car" x="249" y="65" color="#7fb79a"/>
+<use href="#car" x="303" y="65" color="#a8d3da"/>
+<text x="400" y="87">12:00</text>
+</svg></div>
+</li>
+<li class="step">
+<div class="say"><b>When</b><span>a camper needing<br><mark>2</mark> spaces books it</span><i class="tick"><svg viewBox="0 0 46 46" role="img" aria-label="passed"><use href="#check"/></svg></i></div>
+<div class="view"><svg viewBox="0 0 480 160" role="img" aria-label="A camper on the quay, two spaces long">
+<rect x="-300" y="22" width="1300" height="116" fill="#34484f"/>
+<path class="lane" d="M1000 80H-300" stroke="#8b9ca1" stroke-width="4" stroke-dasharray="32 28"/>
+<g class="bind"><rect x="136" y="42" width="108" height="76" fill="#ffcb3d"/><path d="M190 42v76" stroke="#34484f" stroke-width="2"/></g>
+<use href="#camper" x="140" y="59"/>
+<rect x="258" y="62" width="104" height="36" fill="#34484f"/>
+<text x="310" y="87" style="fill:#ffcb3d">2 spaces</text>
+</svg></div>
+</li>
+<li class="step">
+<div class="say"><b>Then</b><span>it is offered<br>the <mark>14:30</mark> ferry instead</span><i class="tick"><svg viewBox="0 0 46 46" role="img" aria-label="passed"><use href="#check"/></svg></i></div>
+<div class="view"><svg viewBox="0 0 480 160" role="img" aria-label="The camper has a place on the 14:30 ferry">
+<rect class="swell" x="-300" y="-220" width="1300" height="600" fill="url(#waves)"/>
+<use href="#ferry"/>
+<use href="#camper" x="140" y="59"/>
+<use href="#car" x="249" y="65" color="#7fb79a"/>
+<use href="#car" x="303" y="65" color="#e9836c"/>
+<g class="bind"><rect x="363" y="63" width="70" height="34" rx="4" fill="#ffcb3d"/><text x="398" y="87">14:30</text></g>
+</svg></div>
+</li>
+<li class="wire" aria-hidden="true"><i></i></li>
+</ol>
+</main>
+</body>
+</html>

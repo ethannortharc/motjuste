@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SLUDGE//04, Hall 9</title>
+<style id="core">
+.acid-graphics {
+  --acid: #b9ff00;      /* toxic main colour: globe, lettering, marks */
+  --hot: #ff36c8;       /* second neon, use sparingly */
+  --ink: #050505;       /* background black */
+  --line: 2.4px;        /* wire thickness */
+  --spin: 14s;          /* half a turn of the globe */
+  --sway: 9s;           /* drift of the chrome */
+  position: relative;
+  width: 940px;         /* full size, shrinks to fit its container */
+  max-width: 100%;
+  aspect-ratio: 940 / 800;
+  background: var(--ink);
+  color: var(--acid);
+}
+.acid-graphics > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* wire globe: each meridian is a circle squeezed by a cosine */
+.acid-graphics__globe { fill: none; stroke: var(--acid); stroke-width: var(--line); }
+.acid-graphics__globe * { vector-effect: non-scaling-stroke; }
+.acid-graphics__globe stop { stop-color: var(--acid); }
+.acid-graphics__globe ellipse {
+  animation: acid-graphics-spin var(--spin) cubic-bezier(.37, 0, .63, 1) infinite;
+  animation-delay: calc(var(--spin) * (var(--i) + .25) / -6);
+}
+/* liquid metal: any white or grey shape becomes chrome */
+.acid-graphics__chrome {
+  transform-origin: 50% 34%;
+  will-change: transform;
+  animation: acid-graphics-sway var(--sway) ease-in-out infinite alternate;
+}
+.acid-graphics__chrome g { filter: url(#acid-chrome); }
+/* spiked lettering: joints melt together, black edge keeps it readable */
+.acid-graphics__word { fill: var(--acid); fill-rule: evenodd; filter: url(#acid-melt); }
+/* small technical marks and barcodes */
+.acid-graphics__mark { fill: none; stroke: currentColor; stroke-width: 3; }
+.acid-graphics__mark--hot { color: var(--hot); }
+.acid-graphics__code {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 5 2 1 3 2 2 7 3 1 2 3 4 1 2;
+}
+@keyframes acid-graphics-spin { from { transform: scaleX(1) } to { transform: scaleX(-1) } }
+@keyframes acid-graphics-sway { from { transform: rotate(-2.5deg) } to { transform: rotate(2.5deg) scale(1.03) } }
+@media (prefers-reduced-motion: reduce) {
+  .acid-graphics__globe ellipse, .acid-graphics__chrome { animation-play-state: paused; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+  background: #050505; color: #b9ff00; overflow-x: hidden;
+  font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+}
+p, ul { margin: 0; padding: 0; list-style: none; }
+.stage { position: relative; overflow: hidden; }
+.stage .acid-graphics { position: absolute; inset: 0; width: auto; aspect-ratio: auto; background: none; }
+.warp { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #b9ff00; opacity: .2; }
+.head { position: absolute; z-index: 1; inset: 18px 24px auto; display: flex; justify-content: space-between; }
+.head p + p { text-align: right; }
+.stub {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  padding: 26px 24px 26px 30px; background: #b9ff00; color: #050505;
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 7px, #000 7.6px) 0 0 / 100% 25px;
+  mask: radial-gradient(circle at 0 50%, #0000 7px, #000 7.6px) 0 0 / 100% 25px;
+}
+.stub b, .stub li { font-family: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; }
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+.top b { font-size: 14px; text-transform: uppercase; }
+.date { display: block; width: 100%; height: auto; flex: none; align-self: start; fill: currentColor; fill-rule: evenodd; }
+.when b { display: block; font-size: 19px; line-height: 1.15; margin-bottom: 4px; }
+.stub li {
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 3px solid; padding: 7px 0; font-size: 23px; line-height: 1.1;
+  letter-spacing: -.04em; text-transform: uppercase;
+}
+.stub li:last-child { border-bottom: 3px solid; }
+.stub li span { font: 13px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; }
+.care { background: #050505; color: #b9ff00; padding: 12px 14px; }
+.care svg { display: block; width: 100%; max-width: 190px; height: 34px; margin-bottom: 8px; }
+.code svg { display: block; width: 100%; height: 62px; margin-bottom: 6px; }
+.code p { display: flex; justify-content: space-between; }
+@media (max-width: 760px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; font-size: 12px; }
+  .head { position: relative; inset: auto; padding: 10px 14px 4px; }
+  .stage .acid-graphics { position: relative; inset: auto; aspect-ratio: 940 / 800; margin: 0 5px 6px; }
+  .stub {
+    display: grid; grid-template-columns: 1fr 1fr; align-content: space-between; gap: 10px 16px; padding: 20px 18px 14px;
+    -webkit-mask: radial-gradient(circle at 50% 0, #0000 6px, #000 6.6px) 0 0 / 23px 100%;
+    mask: radial-gradient(circle at 50% 0, #0000 6px, #000 6.6px) 0 0 / 23px 100%;
+  }
+  .top, .stub ul { grid-column: 1 / -1; }
+  .when b { font-size: 15px; }
+  .stub li { font-size: 18px; padding: 4px 0; border-width: 2px; }
+  .stub li:last-child { border-width: 2px; }
+  .care { padding: 9px 10px; }
+  .care svg { height: 24px; margin-bottom: 5px; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg class="warp" viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true">
+  <g id="half"><path id="pinch" vector-effect="non-scaling-stroke" d="M100-100Q30 0 100 100M80-100Q20 0 80 100M60-100Q13 0 60 100M42-100Q8 0 42 100M26-100Q4 0 26 100M12-100Q1 0 12 100"/><use href="#pinch" transform="scale(-1 1)"/></g>
+  <use href="#half" transform="rotate(90)"/>
+</svg>
+<div class="head"><p>Basin Frequency Office<br>Transmission 04 of 09</p><p>Sector 9 / Sublevel 2<br>Signal unstable</p></div>
+<!-- use:start -->
+<div class="acid-graphics" role="img" aria-label="SLUDGE//04">
+  <svg class="acid-graphics__globe" viewBox="0 0 940 800">
+    <radialGradient id="acid-glow"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".42"/></radialGradient>
+    <g transform="translate(470 330) rotate(-18)">
+      <circle r="300" fill="url(#acid-glow)" stroke-width="4"/>
+      <path d="M-300 0h600M-277 115h554M-277-115h554M-212 212h424M-212-212h424M-115 277h230M-115-277h230"/>
+      <ellipse rx="300" ry="300" style="--i:0"/><ellipse rx="300" ry="300" style="--i:1"/><ellipse rx="300" ry="300" style="--i:2"/>
+      <ellipse rx="300" ry="300" style="--i:3"/><ellipse rx="300" ry="300" style="--i:4"/><ellipse rx="300" ry="300" style="--i:5"/>
+    </g>
+  </svg>
+
+  <svg class="acid-graphics__chrome" viewBox="0 0 940 800">
+    <defs>
+      <linearGradient id="acid-bump" gradientUnits="userSpaceOnUse" x2="60" y2="110" spreadMethod="reflect"><stop stop-color="#fff"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient>
+      <filter id="acid-chrome" color-interpolation-filters="sRGB">
+        <!-- melt the shapes together -->
+        <feGaussianBlur stdDeviation="8" result="b"/>
+        <feComponentTransfer result="g"><feFuncA type="linear" slope="20" intercept="-9"/></feComponentTransfer>
+        <feMerge result="s"><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+        <!-- soft height map, stirred by noise -->
+        <feGaussianBlur in="s" stdDeviation="12" result="h"/>
+        <feFlood result="k"/>
+        <feMerge result="h"><feMergeNode in="k"/><feMergeNode in="h"/></feMerge>
+        <feTurbulence type="fractalNoise" baseFrequency=".006 .01" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="h" in2="n" scale="100" xChannelSelector="R" yChannelSelector="G" result="w"/>
+        <!-- light from the top left -->
+        <feOffset dx="9" dy="13"/>
+        <feComponentTransfer result="i"><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer>
+        <feComposite in="w" in2="i" operator="arithmetic" k2="1.3" k3=".7" k4="-.45"/>
+        <!-- height to reflections: edit these rows to tint the metal -->
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".6 .6 .7 .9 .2 .55 .05 .85 1 .4 .04 .8 1 .6 .95"/>
+          <feFuncG type="table" tableValues=".7 .7 .8 1 .3 .7 .1 .95 1 .55 .04 .78 1 .85 1"/>
+          <feFuncB type="table" tableValues=".7 .7 .8 .9 .35 .8 .2 .92 1 .75 .12 .95 1 .5 1"/>
+        </feComponentTransfer>
+        <feComposite in2="s" operator="in" result="m"/>
+        <feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -1"/>
+        <feMerge><feMergeNode/><feMergeNode in="m"/></feMerge>
+      </filter>
+    </defs>
+    <g transform="translate(470 270)" fill="url(#acid-bump)">
+      <path d="M0-262Q22-60 190-175Q70-20 440-10Q80 15 200 170Q50 70 10 440Q-30 70-180 190Q-70 40-410 20Q-80-15-200-160Q-30-60 0-262z"/>
+      <path d="M290-5v55M-270 10v45" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="290" cy="62" r="14"/><circle cx="-270" cy="66" r="12"/><circle cx="112" cy="-222" r="17"/><circle cx="-122" cy="-212" r="11"/><circle cx="272" cy="-122" r="12"/>
+    </g>
+  </svg>
+
+  <svg viewBox="0 0 940 800">
+    <defs>
+      <filter id="acid-melt" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feComponentTransfer result="g"><feFuncA type="linear" slope="18" intercept="-8.5"/></feComponentTransfer>
+        <feColorMatrix in="b" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 20 -1"/>
+        <feMerge><feMergeNode/><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <symbol id="acid-warn" viewBox="0 0 40 40"><path d="M20 5 37 35H3zM20 15v10M20 28v3"/></symbol>
+      <symbol id="acid-aim" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 1v38M1 20h38"/></symbol>
+      <symbol id="acid-rad" viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" stroke-width="12" stroke-dasharray="11.52"/><circle cx="20" cy="20" r="1.5"/></symbol>
+      <symbol id="acid-orb" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20h34"/></symbol>
+      <symbol id="acid-go" viewBox="0 0 40 40"><path d="M6 6l14 14L6 34M20 6l14 14-14 14"/></symbol>
+      <symbol id="acid-star" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0Q22 18 40 20 22 22 20 40 18 22 0 20 18 18 20 0z"/></symbol>
+    </defs>
+    <g class="acid-graphics__mark">
+      <path d="M-340 0A340 76 0 0 0 340 0" transform="translate(470 290) rotate(-18)"/>
+      <use href="#acid-warn" x="26" y="86" width="72" height="72"/>
+      <use href="#acid-go" x="112" y="104" width="44" height="44"/>
+      <use href="#acid-orb" x="30" y="176" width="40" height="40"/>
+      <use href="#acid-rad" x="84" y="176" width="40" height="40"/>
+      <use href="#acid-aim" x="826" y="156" width="36" height="36"/>
+      <use href="#acid-rad" x="874" y="154" width="40" height="40"/>
+      <g class="acid-graphics__mark--hot">
+        <use href="#acid-star" x="136" y="206" width="66" height="66"/>
+        <use href="#acid-star" x="690" y="42" width="48" height="48"/>
+        <use href="#acid-aim" x="24" y="236" width="30" height="30"/>
+      </g>
+    </g>
+    <path class="acid-graphics__code" stroke-width="46" d="M770 118h144"/>
+    <path class="acid-graphics__code" stroke-width="16" d="M20 782h900"/>
+    <g class="acid-graphics__word">
+      <path transform="translate(20 366) scale(1 1.35)" d="M92-30C60 10 0 10 4 85 8 130 56 130 56 170 56 205 24 205-10 262 30 232 88 240 84 165 80 115 32 120 32 80 32 45 60 30 92-30z"/>
+      <path transform="translate(116 397) scale(1 1.22)" d="M20-50C44 60 36 180 40 206 60 206 76 196 92 170 90 215 70 240 40 238 28 238 20 246 8 270 14 200 2 60 20-50z"/>
+      <path transform="translate(212 431) scale(1 1.08)" d="M8-30C34 40 30 120 32 170 33 212 52 212 54 170 56 120 52 40 78-50 90 60 78 170 96 256 84 240 76 232 70 226 56 246 4 250 4 180 4 120 10 40 8-30z"/>
+      <path transform="translate(316 450)" d="M-6-20C10 0 20 4 34 4 74 6 90 60 88 120 88 190 66 236 30 236 16 236 6 244-4 276 10 190 10 60-6-20zM36 32C34 90 34 150 36 212 52 206 60 170 60 120 60 70 52 38 36 32z"/>
+      <path transform="translate(412 460) scale(1 .96)" d="M88 -6C40-14 2 40 4 120 4 200 30 250 60 232 72 226 80 240 88 272 82 220 82 160 90 112 72 122 54 122 38 108 44 140 54 146 60 146 60 170 62 196 56 204 40 214 32 170 32 120 32 60 50 30 88-6z"/>
+      <path transform="translate(512 460) scale(1 .96)" d="M-4-16C20 6 60 10 92-14 80 30 56 38 36 38 34 60 34 80 35 102 54 102 66 98 80 86 74 122 56 130 35 130 34 160 35 180 37 204 60 204 78 196 94 172 92 216 70 238 36 238 22 238 10 246-2 274 12 190 12 70-4-16z"/>
+      <path transform="translate(616 440) scale(1 1.04)" d="M72-60Q58 130-6 300 6 110 72-60z"/>
+      <path transform="translate(664 421) scale(1 1.12)" d="M72-60Q58 130-6 300 6 110 72-60z"/>
+      <path transform="translate(735 402) scale(1 1.2)" d="M46-44C52 0 90 20 90 118 90 214 56 236 44 284 40 236 2 214 2 118 2 20 40 0 46-44zM46 36C34 50 30 80 30 118 30 160 34 188 46 204 58 188 62 160 62 118 62 80 58 50 46 36z"/>
+      <path transform="translate(832 366) scale(1 1.35)" d="M70-56C56 40 26 110-8 168 14 182 34 184 48 182 48 220 52 250 62 290 74 250 76 220 76 180 84 178 92 172 100 160 90 154 84 152 76 152 74 90 78 10 70-56zM50 84C46 112 40 132 28 152 36 154 42 154 49 153z"/>
+    </g>
+  </svg>
+</div>
+<!-- use:end -->
+</main>
+<aside class="stub">
+  <p class="top"><b>Admit one body</b><span>No. 000404</span></p>
+  <svg class="date" viewBox="0 0 300 132" role="img" aria-label="6 March">
+    <path id="nil" d="M32 0C56 0 64 20 64 66S56 132 32 132 0 112 0 66 8 0 32 0zM32 22C26 22 25 40 25 66S26 110 32 110 39 92 39 66 38 22 32 22z"/>
+    <path transform="translate(70)" d="M62 40H39V34C39 26 37 22 32 22S25 28 25 40V57C29 52 34 50 41 50 57 50 64 62 64 90 64 120 54 132 32 132 8 132 0 112 0 66S8 0 32 0C54 0 62 12 62 40zM32 69C27 69 25 75 25 89S27 110 32 110 39 104 39 89 37 69 32 69z"/>
+    <path d="M140 108h20v24h-20z"/>
+    <use href="#nil" x="166"/>
+    <path transform="translate(236)" d="M2 40C2 12 12 0 32 0 54 0 62 12 62 36 62 52 57 60 48 64 58 68 64 78 64 96 64 122 52 132 32 132 10 132 0 120 0 90H25C25 104 27 110 32 110S39 105 39 93 36 75 28 75H22V54H28C35 54 38 49 38 38S36 22 32 22 26 27 26 40z"/>
+  </svg>
+  <p class="when"><b>Hall 9, Tannery Basin</b>Saturday, 23:00 to 09:00<br>East dock gate, ramp down</p>
+  <ul>
+    <li>Oxide Choir <span>23:30</span></li>
+    <li>Molt Unit <span>01:00</span></li>
+    <li>Kilo Wasp <span>03:15</span></li>
+    <li>Null Orchard <span>06:00</span></li>
+  </ul>
+  <div class="care">
+    <svg class="acid-graphics__mark" viewBox="0 0 220 40" preserveAspectRatio="xMinYMid" aria-hidden="true"><use href="#acid-warn" width="40" height="40"/><use href="#acid-rad" x="60" width="40" height="40"/><use href="#acid-orb" x="120" width="40" height="40"/><use href="#acid-aim" x="180" width="40" height="40"/></svg>
+    <p>Strobe, fog, heavy sub. Earplugs at the door.</p>
+  </div>
+  <div class="code">
+    <svg viewBox="0 0 286 60" preserveAspectRatio="none" aria-hidden="true"><path class="acid-graphics__code" stroke-width="60" d="M0 30h286"/></svg>
+    <p><span>SLG-04-0603</span><span>€18</span></p>
+  </div>
+</aside>
+</body>
+</html>

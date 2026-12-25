@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran's plum crumble, from memo to card</title>
+<style id="scene">
+:root{--plum:#3b1437;--bg:#dfe5ee;--memo:#bccde8;--one:#ffc43a;--two:#93d6a0;--gap:72px;--pad:16px;--drop:28px;--p:30px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--plum);font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:1480px;height:100vh;min-height:720px;max-height:920px;padding:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.step{display:flex;flex-direction:column;gap:var(--drop);min-height:0}
+.sheet{position:relative;flex:1;display:flex;flex-direction:column;background:var(--plum);color:#fff;padding:var(--pad);border-radius:6px}
+.sheet::after{content:"";position:absolute;left:50%;margin-left:-30px;width:60px;height:calc(var(--drop) - 3px);top:calc(100% - 1px);background:var(--plum);clip-path:polygon(0 0,100% 0,50% 100%)}
+.up,.up .sheet{flex-direction:column-reverse}
+.up .sheet::after{top:auto;bottom:calc(100% - 1px);clip-path:polygon(0 100%,100% 100%,50% 0)}
+
+.slot,.out{position:relative;color:var(--plum);border-radius:3px;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.slot{height:200px}
+.out{height:232px;padding:22px 24px}
+.memo{background:var(--memo)}
+.r1{background:var(--one)}
+.r2{background:var(--two)}
+.l{display:flex;justify-content:space-between;font-size:15px;line-height:1.3}
+.l b{font-weight:700}
+.wave{display:block;width:100%;height:40px;stroke:var(--plum);stroke-width:4;stroke-linecap:round}
+q{quotes:none;font:italic 19px/1.3 Georgia,"Iowan Old Style",serif}
+ul{list-style:none}
+li{display:flex;justify-content:space-between;font-size:24px;line-height:1.5}
+li b{font-weight:700}
+
+.ask{flex:1;display:flex;align-items:center;gap:18px;padding:0 6px}
+.n{flex:none;font-size:15px;line-height:1.2;color:#e3cfe2}
+.n b{display:block;font-size:84px;line-height:.95;font-weight:700;color:#fff}
+.ask h2{font-size:26px;line-height:1.24;font-weight:600}
+
+.band{position:absolute;right:calc(100% - 1px);top:50%;width:calc(var(--gap) + var(--pad) + 2px);height:64px;margin-top:-32px;background:inherit;overflow:hidden;display:flex}
+.band i{flex:none;width:var(--p);height:100%;display:grid;place-items:center;animation:go 1.8s linear infinite}
+.band i::before{content:"";width:16px;height:16px;border:solid var(--plum);border-width:4px 4px 0 0;transform:rotate(45deg)}
+@keyframes go{from{transform:translateX(calc(var(--p)*-1))}to{transform:none}}
+
+.card{height:290px;background:#fff;box-shadow:0 14px 34px #3b143733}
+.card h1{font:700 40px/1 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em}
+.card p:last-child{font:19px/1.5 Georgia,"Iowan Old Style",serif}
+mark{background:var(--two);color:inherit;padding:1px 5px;border-radius:2px;white-space:nowrap}
+.fruit{position:absolute;right:20px;top:18px;width:124px;height:116px}
+
+@media (max-width:1099px){
+:root{--gap:18px;--pad:10px;--drop:14px;--p:15px}
+main{height:auto;max-height:none;min-height:100vh;max-width:520px;padding:14px;display:flex;flex-direction:column}
+.step,.up,.up .sheet{flex-direction:column}
+.step:last-child{flex:1}
+.sheet{flex:none}
+.sheet::after,.up .sheet::after{left:50%;margin-left:-18px;width:36px;bottom:auto;top:calc(100% - 1px);height:14px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.slot,.out{height:auto;padding:7px 12px;display:grid;grid-template-columns:84px 1fr;column-gap:12px;align-items:center}
+.out{padding:7px 22px}
+.l{flex-direction:column;font-size:12px}
+.memo .l{align-self:end}
+.wave{height:20px;stroke-width:3}
+q{grid-column:2;grid-row:1/3;font-size:14px}
+li{font-size:14px;line-height:18px}
+.ask{padding:8px 4px 0;gap:12px;min-height:48px}
+.n{font-size:12px;display:flex;align-items:center;gap:7px}
+.n b{font-size:34px;line-height:1}
+.ask h2{font-size:16px;line-height:1.2}
+.band{right:auto;left:50%;top:auto;bottom:calc(100% - 1px);margin:0 0 0 -28px;width:56px;height:calc(var(--gap) + var(--pad) + 2px);flex-direction:column}
+.band i{width:100%;height:var(--p);animation-name:down}
+.band i::before{width:9px;height:9px;border-width:3px 3px 0 0;transform:rotate(135deg)}
+.card{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:flex-start;padding:10px 20px;gap:4px}
+.card h1{font-size:25px}
+.card br{display:none}
+.card p:last-child{font-size:14px}
+.fruit{width:62px;height:58px;top:8px;right:18px}
+}
+@keyframes down{from{transform:translateY(calc(var(--p)*-1))}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.band i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="step">
+<div class="sheet">
+<div class="slot memo">
+<p class="l"><b>Gran’s memo</b><span>14 min</span></p>
+<svg class="wave" viewBox="0 0 290 40" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M4 17v6M13 12v16M22 6v28M31 14v12M40 9v22M49 3v34M58 11v18M67 17v6M76 18v4M85 13v14M94 5v30M103 10v20M112 15v10M121 8v24M130 3v34M139 9v22M148 16v8M157 18v4M166 12v16M175 7v26M184 13v14M193 4v32M202 10v20M211 16v8M220 11v18M229 6v28M238 14v12M247 9v22M256 15v10M265 12v16M274 17v6M283 18v4"/></svg>
+<q>“…a teacup of flour, then a hatful of plums, and butter, oh, a fistful…”</q>
+</div>
+<div class="ask"><p class="n">Prompt<b>1</b></p><h2>List each ingredient and how much she says.</h2></div>
+</div>
+<div class="out r1">
+<p class="l"><b>Response 1</b></p>
+<ul><li>flour<b>a teacup</b></li><li>plums<b>a hatful</b></li><li>butter<b>a fistful</b></li></ul>
+</div>
+</section>
+
+<section class="step up">
+<div class="sheet">
+<div class="slot r1">
+<span class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<p class="l"><b>Response 1</b><span>pasted in</span></p>
+<ul><li>flour<b>a teacup</b></li><li>plums<b>a hatful</b></li><li>butter<b>a fistful</b></li></ul>
+</div>
+<div class="ask"><p class="n">Prompt<b>2</b></p><h2>Convert these amounts to grams.</h2></div>
+</div>
+<div class="out r2">
+<p class="l"><b>Response 2</b></p>
+<ul><li>flour<b>130 g</b></li><li>plums<b>800 g</b></li><li>butter<b>90 g</b></li></ul>
+</div>
+</section>
+
+<section class="step">
+<div class="sheet">
+<div class="slot r2">
+<span class="band" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<p class="l"><b>Response 2</b><span>pasted in</span></p>
+<ul><li>flour<b>130 g</b></li><li>plums<b>800 g</b></li><li>butter<b>90 g</b></li></ul>
+</div>
+<div class="ask"><p class="n">Prompt<b>3</b></p><h2>Write a recipe card from this list.</h2></div>
+</div>
+<div class="out card">
+<p class="l"><b>Final response</b></p>
+<svg class="fruit" viewBox="0 0 124 116" aria-hidden="true">
+<defs><g id="pl"><ellipse cx="0" cy="0" rx="27" ry="33"/><path d="M4-32C-9-14-9 12 2 32" fill="none" stroke="#3b1437" stroke-width="2.5" stroke-linecap="round"/></g></defs>
+<path d="M44 48C48 28 60 14 78 8M86 52C86 34 84 20 78 8" fill="none" stroke="#3b1437" stroke-width="4" stroke-linecap="round"/>
+<path d="M78 8C92-3 110 1 120 14C105 24 88 22 78 8Z" fill="#5fae72"/>
+<use href="#pl" transform="translate(88 78) rotate(-8)" fill="#8d3f94"/>
+<use href="#pl" transform="translate(40 80) rotate(10)" fill="#6a2673"/>
+</svg>
+<h1>Plum <br>crumble</h1>
+<p>Rub <mark>90 g</mark> butter into <mark>130 g</mark> flour. Scatter over <mark>800 g</mark> plums. Bake until golden.</p>
+</div>
+</section>
+</main>
+</body>
+</html>

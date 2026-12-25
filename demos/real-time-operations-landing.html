@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quaymark: harbour ferry tracking</title>
+<style id="core">
+@property --rtol-age{syntax:"<integer>";inherits:false;initial-value:12}
+.real-time-operations-landing{
+  --accent:#d8371a;   /* demo buttons and boats */
+  --ink:#0a2c3c;      /* text and closing band */
+  --paper:#fff;       /* page, also the land on the map */
+  --water:#1db7be;    /* open water */
+  --shoal:#b4f5ea;    /* shallows along the coast */
+  --tint:#e3f7f4;     /* metrics band */
+  --live:#0f9d58;     /* dot while the feed is current */
+  --refresh:12s;      /* time between updates */
+  --crossing:48s;     /* one ferry round trip */
+  --gutter:clamp(20px,3.75vw,72px);
+  --_on:inline;--_off:none;--_run:running;
+  display:grid;grid-template:auto 1fr / minmax(0,1fr);min-height:100vh;min-height:100svh;
+  color:var(--ink);background:var(--paper);
+  font:16px/1.45 "Avenir Next",Avenir,"Segoe UI Variable Display","Segoe UI","Helvetica Neue",Arial,sans-serif}
+:where(.real-time-operations-landing *){box-sizing:border-box;margin:0}
+.real-time-operations-landing :is(h1,h2){line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
+.real-time-operations-landing :is(a,button,label):is(:focus-visible,:has(:focus-visible)){outline:3px solid var(--ink);outline-offset:3px}
+.real-time-operations-landing__nav{display:flex;align-items:center;gap:32px;padding:10px var(--gutter)}
+.real-time-operations-landing__nav a{color:inherit;text-underline-offset:5px}
+.real-time-operations-landing__nav a:not(:hover){text-decoration:none}
+.real-time-operations-landing__nav button{margin-left:auto}
+.real-time-operations-landing__brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.real-time-operations-landing__brand svg{width:42px;fill:var(--ink);color:var(--accent)}
+.real-time-operations-landing__cta{border:0;border-radius:8px;padding:0 22px;min-height:46px;font:600 17px/1 inherit;font-family:inherit;color:#fff;background:var(--accent);cursor:pointer;white-space:nowrap}
+.real-time-operations-landing__cta:hover{background:color-mix(in srgb,var(--accent),#000 16%)}
+.real-time-operations-landing__hero{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+.real-time-operations-landing__copy{align-self:center;padding:20px 0 20px var(--gutter)}
+.real-time-operations-landing__copy h1{font-size:clamp(46px,5.4vw,92px)}
+.real-time-operations-landing__copy p{margin:20px 0 26px;font-size:18px;max-width:23em}
+/* live panel: add --stale when the feed drops, and change the word in __off */
+.real-time-operations-landing__live{position:relative;min-height:360px}
+.real-time-operations-landing__live:has(:checked),.real-time-operations-landing__live--stale{--_on:none;--_off:inline;--_run:paused;--live:#8497a0}
+.real-time-operations-landing__on{display:var(--_on)}
+.real-time-operations-landing__off{display:var(--_off)}
+.real-time-operations-landing__map{position:absolute;inset:0;width:100%;height:100%;background:var(--water);fill:var(--ink)}
+.real-time-operations-landing__land{fill:var(--paper);stroke:var(--shoal)}
+.real-time-operations-landing__status{position:absolute;top:20px;right:var(--gutter);display:flex;align-items:center;gap:18px;padding:10px 12px 10px 18px;border-radius:12px;background:var(--paper);box-shadow:0 6px 24px #0a2c3c2e;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.real-time-operations-landing__status>b{display:flex;align-items:center;gap:10px;font-size:24px;letter-spacing:-.02em}
+.real-time-operations-landing__status>b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--live);animation:rtol-ping 3s ease-out infinite var(--_run)}
+.real-time-operations-landing__age{font-style:normal;counter-reset:age var(--rtol-age);animation:rtol-age var(--refresh) steps(12) calc(var(--refresh)*-.95) infinite var(--_run)}
+.real-time-operations-landing__age::before{content:counter(age)}
+.real-time-operations-landing__pause{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:8px;background:var(--tint);font-weight:600;cursor:pointer}
+.real-time-operations-landing__pause input{appearance:none;width:12px;height:14px;outline:0;background:linear-gradient(90deg,var(--ink) 35%,#0000 0 65%,var(--ink) 0)}
+.real-time-operations-landing__pause input:checked{background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.real-time-operations-landing__boat{fill:var(--paper);color:var(--accent);transform:translateX(calc(var(--go)*var(--at)));animation:rtol-sail var(--crossing) linear calc(var(--crossing)*(-.05 - .4*var(--at))) infinite var(--_run)}
+.real-time-operations-landing__boat--stale{fill:#d3e3e5;color:#7b929b;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;transform:none;animation:none}
+.real-time-operations-landing :is(section,ol){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px}
+.real-time-operations-landing section{padding:20px var(--gutter)}
+.real-time-operations-landing section h2{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.real-time-operations-landing section small{display:block;margin-top:6px;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.45}
+.real-time-operations-landing__metrics{background:var(--tint)}
+.real-time-operations-landing__metrics b{display:block;font-size:54px;line-height:1;letter-spacing:-.04em}
+.real-time-operations-landing ol{grid-column:span 3;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;font-size:15px}
+.real-time-operations-landing li b{display:block;font-size:17px;counter-increment:step}
+.real-time-operations-landing li b::before{content:counter(step);margin-right:10px;color:var(--accent)}
+.real-time-operations-landing__close{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding:14px var(--gutter);color:#fff;background:var(--ink)}
+.real-time-operations-landing__close h2{font-size:26px;line-height:1.15}
+.real-time-operations-landing__sheet{margin:auto;max-width:min(360px,90vw);padding:28px;border:0;border-radius:14px;color:var(--ink);background:var(--paper)}
+.real-time-operations-landing__sheet p{margin:12px 0 20px}
+.real-time-operations-landing__sheet::backdrop{background:#0a2c3c99}
+@keyframes rtol-age{from{--rtol-age:1}to{--rtol-age:13}}
+@keyframes rtol-ping{from{box-shadow:0 0 0 0 var(--live)}70%,to{box-shadow:0 0 0 11px #0000}}
+@keyframes rtol-sail{
+  0%,5%{transform:translateX(0) rotate(0deg)}45%{transform:translateX(var(--go)) rotate(0deg)}
+  50%,55%{transform:translateX(var(--go)) rotate(180deg)}95%{transform:translateX(0) rotate(180deg)}to{transform:translateX(0) rotate(360deg)}}
+@media (max-width:900px){
+  .real-time-operations-landing__nav a{display:none}
+  .real-time-operations-landing :is(.real-time-operations-landing__hero,section,ol){grid-template-columns:minmax(0,1fr)}
+  .real-time-operations-landing ol{grid-column:auto}
+  .real-time-operations-landing__copy{padding:20px var(--gutter) 28px}
+  .real-time-operations-landing__live{height:max(340px,46vw);min-height:0}
+  .real-time-operations-landing__status{top:12px;right:12px;max-width:calc(100% - 24px);gap:12px;padding-left:14px}
+  .real-time-operations-landing section{padding-block:28px}
+  .real-time-operations-landing__metrics p{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px}
+  .real-time-operations-landing__close{padding-block:28px}
+}
+@media (prefers-reduced-motion:reduce){ /* static snapshot with its time */
+  .real-time-operations-landing__live{--_on:none;--_off:inline;--live:#8497a0}
+  .real-time-operations-landing__pause{display:none}
+  .real-time-operations-landing :is(g,i,b)::before,.real-time-operations-landing__boat,.real-time-operations-landing__age{animation:none}
+}
+</style>
+<style id="scene">
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased}
+::selection{background:#b4f5ea}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="real-time-operations-landing">
+  <nav class="real-time-operations-landing__nav">
+    <span class="real-time-operations-landing__brand"><svg viewBox="-31 -12 62 24" aria-hidden="true"><use href="#rtol-boat"/></svg>Quaymark</span>
+    <a href="#rtol-results">Results</a><a href="#rtol-how">How it works</a>
+    <button class="real-time-operations-landing__cta" popovertarget="rtol-demo">Book a demo</button>
+  </nav>
+
+  <header class="real-time-operations-landing__hero">
+    <div class="real-time-operations-landing__copy">
+      <h1>Know where every ferry is.</h1>
+      <p>Quaymark puts the whole harbour on one map, and tells passengers when a boat goes quiet instead of guessing.</p>
+      <button class="real-time-operations-landing__cta" popovertarget="rtol-demo">Book a demo</button>
+    </div>
+    <div class="real-time-operations-landing__live">
+      <svg class="real-time-operations-landing__map" viewBox="0 0 760 420" preserveAspectRatio="xMinYMid slice" role="img" aria-label="Harbour map: three ferries under way, one ferry with a stale position">
+        <defs>
+          <g id="rtol-boat"><path d="M-22-11H14Q26-9 30 0 26 9 14 11H-22Q-30 0-22-11Z"/><rect x="-16" y="-6" width="28" height="12" rx="3" fill="currentColor"/></g>
+          <path id="rtol-wake" d="M-26-7-80-14V14L-26 7Z" opacity=".35"/>
+          <path id="rtol-land" d="M-60-60H190C150 10 96 50 104 110S160 180 128 232 40 300 70 352 130 420 110 480H-60ZM316 312C318 284 356 290 386 280S452 284 458 308 420 342 384 340 314 340 316 312ZM830 90C740 90 640 110 620 165S690 270 660 330 700 450 830 470Z"/>
+          <pattern id="rtol-grid" width="95" height="95" patternUnits="userSpaceOnUse"><path d="M0 .5H95M.5 0V95" stroke="#fff" opacity=".22"/></pattern>
+        </defs>
+        <g class="real-time-operations-landing__land" stroke-linejoin="round">
+          <use href="#rtol-land" stroke-width="130" opacity=".22"/><use href="#rtol-land" stroke-width="76" opacity=".3"/><use href="#rtol-land" stroke-width="30" opacity=".5"/>
+          <rect width="760" height="420" fill="url(#rtol-grid)" stroke="none"/>
+          <use href="#rtol-land" stroke="none"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"><path d="M158 198 605 165M158 208 322 300M462 312 652 330"/></g>
+        <path d="M128 203H158M605 165H630M652 330H672" stroke="#0a2c3c" stroke-width="9" stroke-linecap="round"/>
+        <g transform="translate(192 195) rotate(-4.2)"><g class="real-time-operations-landing__boat" style="--go:380px;--at:.55"><use href="#rtol-wake"/><use href="#rtol-boat"/></g></g>
+        <g transform="translate(188 225) rotate(29.3)"><g class="real-time-operations-landing__boat" style="--go:120px;--at:.35;--crossing:28s"><use href="#rtol-wake"/><use href="#rtol-boat"/></g></g>
+        <g transform="translate(496 315) rotate(5.4)"><g class="real-time-operations-landing__boat" style="--go:123px;--at:.4;--crossing:32s"><use href="#rtol-wake"/><use href="#rtol-boat"/></g></g>
+        <g transform="translate(302 233) rotate(-16)"><use href="#rtol-boat" class="real-time-operations-landing__boat real-time-operations-landing__boat--stale"/></g>
+        <rect x="336" y="211" width="134" height="46" rx="7" fill="#fff"/>
+        <g font-size="16"><text x="345" y="230" font-weight="700">Petrel</text><text x="345" y="249">Stale, 6 min ago</text></g>
+        <g font-size="17" font-weight="700"><text x="116" y="208" text-anchor="end">Old Quay</text><text x="387" y="317" text-anchor="middle">Saltmarsh</text></g>
+      </svg>
+      <div class="real-time-operations-landing__status">
+        <b><span class="real-time-operations-landing__on">Live</span><span class="real-time-operations-landing__off">Snapshot</span></b>
+        <p><strong><span class="real-time-operations-landing__on">Updated <i class="real-time-operations-landing__age"></i> s ago</span><span class="real-time-operations-landing__off">Taken at 14:32:08</span></strong><br>Source: onboard GPS, 3 of 4 boats</p>
+        <label class="real-time-operations-landing__pause"><input type="checkbox" aria-label="Pause the map"><span class="real-time-operations-landing__on">Pause</span><span class="real-time-operations-landing__off">Resume</span></label>
+      </div>
+    </div>
+  </header>
+
+  <section class="real-time-operations-landing__metrics" id="rtol-results">
+    <h2>A month on the water <small>Averages for all four boats, 1 to 30 June</small></h2>
+    <p><b>98.6%</b> of arrivals called to the minute</p>
+    <p><b>12 s</b> between position fixes</p>
+    <p><b>96</b> crossings tracked each day</p>
+  </section>
+
+  <section id="rtol-how">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Fit the beacon</b>One sealed GPS unit per boat, bolted on between sailings.</li>
+      <li><b>Draw the routes</b>Trace your crossings on the chart and name each quay.</li>
+      <li><b>Share the map</b>Put it on your site, the quay screens and the crew’s phones.</li>
+    </ol>
+  </section>
+
+  <div class="real-time-operations-landing__close">
+    <h2>See your own harbour on the map in 20 minutes.</h2>
+    <button class="real-time-operations-landing__cta" popovertarget="rtol-demo">Book a demo</button>
+  </div>
+
+  <div class="real-time-operations-landing__sheet" id="rtol-demo" popover>
+    <h2>Demos run on weekdays</h2>
+    <p>Ring the harbour desk on 555 0142 between 09:00 and 16:00, and have your route list to hand.</p>
+    <button class="real-time-operations-landing__cta" popovertarget="rtol-demo" popovertargetaction="hide">Close</button>
+  </div>
+</div>
+<!-- use:end -->
+</body>
+</html>

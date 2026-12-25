@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One hundred thousand receipts</title>
+<style id="scene">
+:root{--wall:#cbdfe4;--ink:#142c49;--wood:#dba761;--red:#d63a22;--gold:#f6bd32;--mat:#86adbb}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--wall)}
+svg{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
+svg.lib{width:0;height:0}
+.phone{display:none}
+text{fill:var(--ink);font:500 16px "Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:15px}
+.c{text-anchor:middle}
+.b{font-weight:700}
+.h{font-size:32px;font-weight:700;letter-spacing:-.5px}
+.k{font-size:23px;font-weight:700;letter-spacing:-.2px}
+.w{fill:#fff}
+.g{fill:var(--gold)}
+.ink{fill:var(--ink)}
+.floor{fill:var(--wood)}
+.edge{fill:#b9823c}
+.mats rect{fill:var(--mat)}
+.mats rect:nth-child(even){fill:#9cc0cc}
+.burst{fill:#f3f9fa}
+.crack{fill:none;stroke:var(--wall);stroke-width:2.5;stroke-linejoin:round}
+.line{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.spring{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.arc{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 9}
+.end{stroke:#a87400}
+.ghost{fill:var(--red);opacity:.28}
+.ghost.v{fill:var(--gold);opacity:.75}
+.lead{stroke:var(--ink);stroke-width:1.2;opacity:.55}
+.patch{fill:var(--wall)}
+
+/* resting state: first step in the air */
+.wide{--s:180px;--h:-210px;--e:765px;--d:76px;--k:16px}
+.phone{--s:48px;--h:-128px;--e:71px;--d:82px;--k:10px}
+.phone{--e:215px}
+.x{transform:translateX(calc(var(--s)*.5))}
+.y{transform:translateY(var(--h))}
+.ball{fill:var(--red)}
+.dip{transform:scaleY(0)}
+.frame{opacity:.5}
+
+@media (prefers-reduced-motion:no-preference){
+.x{animation:x 12s linear infinite,show 12s linear infinite}
+.y{animation:y 12s linear infinite}
+.ball{animation:turn 12s linear infinite}
+.tag{animation:tag 12s linear infinite}
+.at{animation:at 12s linear infinite}
+.dip{animation:dip 12s linear infinite}
+.frame{animation:frame 12s linear infinite}
+}
+@keyframes x{
+0%,1.5%,84%,100%{transform:translateX(0)}
+18.5%,21.5%{transform:translateX(var(--s))}
+38.5%,41.5%{transform:translateX(calc(var(--s)*2))}
+58.5%,61.5%{transform:translateX(calc(var(--s)*3))}
+80%,83%{transform:translateX(var(--e))}
+}
+@keyframes y{
+0%,20%,40%,60%,100%{transform:translateY(var(--k))}
+1.5%,21.5%,41.5%,61.5%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}
+10%,30%,50%,70%{transform:translateY(var(--h));animation-timing-function:cubic-bezier(.33,0,.67,.33)}
+18.5%,38.5%,58.5%,84%,96%{transform:translateY(0)}
+80%,83%{transform:translateY(var(--d))}
+}
+@keyframes show{0%,81%,100%{opacity:1}82%,96%{opacity:0}}
+@keyframes turn{0%,60%,84%,100%{fill:var(--red)}61.5%,83%{fill:var(--gold)}}
+@keyframes tag{0%,60%,84%,100%{opacity:1}61%,83%{opacity:0}}
+@keyframes at{
+0%,10%,84%,100%{transform:translateX(0)}
+10.1%,30%{transform:translateX(var(--s))}
+30.1%,50%{transform:translateX(calc(var(--s)*2))}
+50.1%,83%{transform:translateX(calc(var(--s)*3))}
+}
+@keyframes dip{
+0%,20%,40%,60%,100%{transform:scaleY(1)}
+1.5%,18.5%,21.5%,38.5%,41.5%,58.5%,61.5%,96%{transform:scaleY(0)}
+}
+@keyframes frame{
+0%,20%,40%,60%,100%{opacity:1}
+4%,17%,24%,37%,44%,57%,64%,96%{opacity:.4}
+}
+@media (max-width:820px){
+.wide{display:none}
+.phone{display:block}
+.phone text{font-size:13px}
+.phone .m{font-size:12px}
+.phone .h{font-size:20px}
+.phone .k{font-size:15px}
+.phone .line{stroke-width:5}
+.phone .dip .line{stroke-width:8}
+.phone .arc{stroke-width:2.5;stroke-dasharray:.1 7}
+}
+</style>
+</head>
+<body>
+<svg class="lib" aria-hidden="true"><defs>
+<g id="six" class="mats">
+<rect y="-25" width="170" height="24" rx="5"/><rect x="5" y="-51" width="170" height="24" rx="5"/><rect x="-3" y="-77" width="170" height="24" rx="5"/><rect x="4" y="-103" width="170" height="24" rx="5"/><rect x="-6" y="-129" width="170" height="24" rx="5"/><rect x="2" y="-155" width="170" height="24" rx="5"/>
+</g>
+<g id="tower"><use href="#six"/><use href="#six" y="-156"/><use href="#six" y="-312"/><use href="#six" y="-468"/></g>
+<g id="room">
+<rect class="floor" x="-3000" y="690" width="7000" height="2500"/>
+<rect class="edge" x="-3000" y="690" width="7000" height="5"/>
+<rect class="ink" x="-3000" y="-2500" width="7000" height="2564"/>
+</g>
+<g id="sag"><path class="patch" d="M-48-6H48V0Q0 32-48 0Z"/><path class="line" d="M-48 0Q0 32 48 0"/></g>
+<path id="coil" class="spring" d="M0 0l5-7 6 14 6-14 6 14 6-7"/>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Adding 100,000 receipts. On the left, a function that calls itself piles up frames until it breaks the stack limit. On the right, each step is returned as a ball, a loop runs it on landing, and the stack never grows.">
+<use href="#room"/>
+<path class="crack" d="M54 64l-14-17 7-13-20-24M240 64l15-18-8-13 15-22"/>
+<use href="#tower" x="60" y="690"/>
+<g transform="translate(60 37) rotate(-5)"><rect class="burst" width="170" height="24" rx="5"/><text class="m c b" x="85" y="17">#10,472</text></g>
+<g class="c"><text class="m" x="145" y="682">total(0)</text><text class="m" x="150" y="656">total(1)</text><text class="m" x="142" y="630">total(2)</text></g>
+<text class="w b" x="290" y="39">Stack limit</text>
+<text class="m g" x="396" y="39">RangeError: Maximum call stack size exceeded</text>
+
+<text class="h" x="313" y="126">Adding up 100,000 receipts</text>
+<text class="m" x="1225" y="124" text-anchor="end" style="font-size:20px">4 + 7 + 2 + …</text>
+
+<path class="arc" d="M400 440Q490 20 580 440Q670 20 760 440Q850 20 940 440"/>
+<path class="arc end" d="M940 440Q1052.500-15 1165 516"/>
+<circle class="ghost" cx="490" cy="230" r="26"/><circle class="ghost" cx="670" cy="230" r="26"/><circle class="ghost" cx="850" cy="230" r="26"/><circle class="ghost v" cx="1044" cy="230" r="26"/>
+<g class="c"><text class="m b" x="490" y="188">() =&gt; total(1, 4)</text><text class="m b" x="670" y="188">() =&gt; total(2, 11)</text><text x="850" y="188">99,998 more</text><text x="1044" y="188">then a value</text></g>
+
+<path class="line" d="M318 470V690M1022 470V690"/>
+<use href="#coil" x="321" y="470"/><use href="#coil" x="990" y="470"/>
+<path class="line" d="M350 470H990"/>
+<g transform="translate(400 470)"><g class="at"><use class="dip" href="#sag"/></g></g>
+<rect class="ink" x="318" y="514" width="704" height="42"/>
+<text class="m c w" x="670" y="541" style="font-size:17px">while (typeof step === "function") <tspan class="g b">step = step()</tspan></text>
+
+<rect x="585" y="665" width="170" height="24" rx="5" fill="#86adbb"/><text class="m c" x="670" y="682">run()</text>
+<g class="frame"><rect x="585" y="639" width="170" height="24" rx="5" fill="#f3f9fa"/><text class="m c" x="670" y="656">step()</text></g>
+<text class="b" x="775" y="670">Never deeper than this</text>
+
+<rect class="ink" x="1105" y="560" width="120" height="130"/><text class="c w b" x="1165" y="600">Result</text>
+<g transform="translate(400 440)"><g class="x"><g class="y"><circle class="ball" r="26"/><text class="m c w b tag" y="5" style="font-size:14px">() =&gt;</text></g></g></g>
+<circle class="g" cx="1165" cy="516" r="44"/><text class="c b" x="1165" y="522" style="font-size:18px">499,998</text>
+
+<text class="k" x="60" y="736">Calls itself</text><text x="60" y="763">one more frame each time</text>
+<text class="k" x="313" y="736">Returns the next step, and a loop runs it</text><text x="313" y="763">each frame is gone before the next one starts</text>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="Adding 100,000 receipts. A function that calls itself piles up frames to the stack limit. Beside it, each returned step is run by a loop and the stack never grows.">
+<use href="#room"/>
+<path class="crack" d="M99 64l8-17-6-12 8-24"/>
+<use href="#tower" transform="translate(12 690) scale(.5 1)"/>
+<g transform="translate(11 36) rotate(-5)"><rect class="burst" width="86" height="24" rx="5"/><text class="m c b" x="43" y="16">#10,472</text></g>
+<g class="c"><text class="m" x="54" y="681">total(0)</text><text class="m" x="57" y="655">total(1)</text><text class="m" x="53" y="629">total(2)</text></g>
+<text class="w b" x="124" y="28">Stack limit</text><text class="m g" x="124" y="47">RangeError</text>
+
+<text class="h" x="112" y="98">Adding up 100,000</text><text class="h" x="112" y="122">receipts</text>
+<text class="m" x="112" y="148">4 + 7 + 2 + …</text>
+
+<path class="lead" d="M161 211V300M209 236V300M257 261V300M312 286V300"/>
+<text class="m b" x="157" y="205">() =&gt; total(1, 4)</text><text class="m b" x="205" y="230">() =&gt; total(2, 11)</text><text x="253" y="255">99,998 more</text><text x="306" y="280">then a value</text>
+<path class="arc" d="M137 448Q161 192 185 448Q209 192 233 448Q257 192 281 448"/>
+<path class="arc end" d="M281 448Q316.500 156 352 530"/>
+<circle class="ghost" cx="161" cy="320" r="18"/><circle class="ghost" cx="209" cy="320" r="18"/><circle class="ghost" cx="257" cy="320" r="18"/><circle class="ghost v" cx="312" cy="320" r="18"/>
+
+<path class="line" d="M112 469V690M306 469V690M112 469H306"/>
+<g transform="translate(137 469)"><g class="at"><g transform="scale(.5 .6)"><use class="dip" href="#sag"/></g></g></g>
+<rect class="ink" x="112" y="494" width="194" height="70"/>
+<text class="m w" x="130" y="514">while (typeof step</text><text class="m w" x="130" y="532">=== "function")</text><text class="m g b" x="144" y="551">step = step()</text>
+
+<text class="c b" x="209" y="622">Never deeper than this</text>
+<rect x="166" y="665" width="86" height="24" rx="5" fill="#86adbb"/><text class="m c" x="209" y="681">run()</text>
+<g class="frame"><rect x="166" y="639" width="86" height="24" rx="5" fill="#f3f9fa"/><text class="m c" x="209" y="655">step()</text></g>
+
+<rect class="ink" x="324" y="560" width="56" height="130"/><text class="c w b" x="352" y="586">Result</text>
+<g transform="translate(137 448)"><g class="x"><g class="y"><circle class="ball" r="18"/><text class="m c w b tag" y="4">()=&gt;</text></g></g></g>
+<circle class="g" cx="352" cy="530" r="30"/><text class="c b" x="352" y="535">499,998</text>
+
+<text class="k" x="12" y="720">Calls itself</text><text x="12" y="741">+1 frame each</text>
+<text class="k" x="118" y="720">Returns the next step,</text><text class="k" x="118" y="741">and a loop runs it</text>
+</svg>
+</body>
+</html>

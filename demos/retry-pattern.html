@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harbour board, tide reading</title>
+<style id="scene">
+:root{--land:#d6e0e3;--ink:#10262e;--sea:#0f4350;--wave:#1b5665;--wall:#f6c445;--fail:#ff8a6e;--ok:#9bf0c9}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--land)}
+body{font-family:"DIN Alternate",Bahnschrift,"Avenir Next","Segoe UI",Roboto,Arial,sans-serif}
+.d{position:absolute;width:0;height:0}
+.w,.p{display:block;width:100%;height:100vh}
+.w{min-height:440px}
+.p{display:none;min-height:660px}
+text{fill:var(--ink);font-size:22px;text-anchor:middle}
+.p text{font-size:16px}
+.sea{fill:var(--sea)}.wall{fill:var(--wall)}.ink{fill:var(--ink)}.ok{fill:var(--ok)}
+.call,.good,.bad,.idle,.tick,.hush{fill:none;stroke:var(--ink);stroke-width:6}
+.good{stroke:var(--ok);stroke-width:8}
+.bad{stroke:var(--fail)}
+.idle{stroke:#7fa5ae;stroke-width:3;stroke-dasharray:9 9}
+.spare{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 7}
+.tick{stroke-width:28;stroke-dasharray:3 9}
+.hush{stroke:#5d7b85;stroke-linecap:round;stroke-dasharray:0 26}
+.p .call,.p .bad{stroke-width:4}
+.p .good{stroke-width:5}
+.p .tick{stroke-width:20;stroke-dasharray:2 6}
+.p .hush{stroke-width:4;stroke-dasharray:0 13}
+.p .idle,.p .spare{stroke-width:2;stroke-dasharray:5 5}
+text.onsea{fill:#fff;stroke:var(--sea);stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
+text.f{fill:var(--fail)}
+text.g{fill:var(--ok)}
+text.quiet{fill:#b4ced4}
+text.l{text-anchor:start}
+.b{font-weight:700}
+.w .h{font-size:28px}.p .h{font-size:20px}
+.w .m{font-size:26px}
+.w .n{font-size:44px}.p .n{font-size:27px}
+.w .big{font-size:78px}.p .big{font-size:54px}
+.w .ask{font-size:34px}.p .ask{font-size:21px}
+.w .get{font-size:38px}.p .get{font-size:20px}
+.p .s{font-size:15px}
+.n.y{fill:var(--wall)}
+.big{fill:var(--ok)}
+.ask{fill:#fff}
+.dot{fill:#fff;stroke:var(--ink);stroke-width:4;animation:12s linear infinite}
+.w .dot{animation-name:trip}
+.p .dot{animation-name:tripp;stroke-width:3}
+.hit{transform-box:fill-box;transform-origin:center;animation:hit 12s ease-out 1.8s infinite}
+.h2{animation-delay:4.2s}.h3{animation-delay:9.5s}
+@keyframes hit{0%,7%,100%{transform:scale(1)}2%{transform:scale(1.18)}}
+@keyframes trip{
+0%{transform:translate(270px,170px)}
+8%{transform:translate(600px,170px)}
+15%{transform:translate(900px,170px);opacity:1}
+16.9%{transform:translate(900px,170px);opacity:0}
+17%{transform:translate(600px,170px);opacity:0}
+17.1%{transform:translate(600px,170px);opacity:1}
+28%{transform:translate(600px,320px)}
+35%{transform:translate(860px,320px);opacity:1}
+36.9%{transform:translate(860px,320px);opacity:0}
+37%{transform:translate(600px,320px);opacity:0}
+37.1%{transform:translate(600px,320px);opacity:1}
+56%{transform:translate(600px,570px)}
+64%{transform:translate(1130px,570px)}
+66%{transform:translate(1130px,620px)}
+74%{transform:translate(600px,620px)}
+80%,100%{transform:translate(270px,620px)}}
+@keyframes tripp{
+0%{transform:translate(60px,170px)}
+8%{transform:translate(60px,372px)}
+15%{transform:translate(60px,540px);opacity:1}
+16.9%{transform:translate(60px,540px);opacity:0}
+17%{transform:translate(60px,372px);opacity:0}
+17.1%{transform:translate(60px,372px);opacity:1}
+28%{transform:translate(152px,372px)}
+35%{transform:translate(152px,500px);opacity:1}
+36.9%{transform:translate(152px,500px);opacity:0}
+37%{transform:translate(152px,372px);opacity:0}
+37.1%{transform:translate(152px,372px);opacity:1}
+56%{transform:translate(282px,372px)}
+64%{transform:translate(282px,703px)}
+66%{transform:translate(315px,703px)}
+74%{transform:translate(315px,372px)}
+80%,100%{transform:translate(315px,170px)}}
+@media (max-aspect-ratio:1/1){.w{display:none}.p{display:block}}
+@media (prefers-reduced-motion:reduce){.dot{display:none}.hit{animation:none}}
+</style>
+</head>
+<body>
+<svg class="d" aria-hidden="true"><defs>
+<pattern id="wv" width="96" height="56" patternUnits="userSpaceOnUse"><path d="M6 16q10-9 20 0t20 0M54 44q10-9 20 0t20 0" fill="none" stroke="#1b5665" stroke-width="2.5"/></pattern>
+<pattern id="st" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h40v40H0z"/><path fill="#10262e" d="M0 0h20v20H0zM20 20h20v20H20z"/></pattern>
+<path id="x" d="M-19-19 19 19M19-19-19 19" fill="none" stroke="#ff8a6e" stroke-width="11"/>
+<path id="a" d="M0 0-24-14V14z"/>
+<path id="i" d="M-22-7q11-11 22 0t22 0M-22 11q11-11 22 0t22 0" fill="none" stroke="#10262e" stroke-width="5"/>
+</defs></svg>
+
+<svg class="w" viewBox="0 0 1280 800" role="img" aria-label="A harbour board asks once for the tide. Behind the wall, two tries at the offshore gauge fail, with waits of one and two seconds between them. The third brings back 3.2 metres, and the board gets one answer.">
+<path class="sea" d="M640-2000h4000v5000H640z"/>
+<path fill="url(#wv)" d="M640-2000h4000v5000H640z"/>
+<path class="wall" d="M470-2000h170v5000H470z"/>
+
+<path class="call" d="M300 170H540M540 620H320"/>
+<use href="#a" class="ink" x="468" y="170"/>
+<use href="#a" class="ink" transform="translate(302 620)rotate(180)"/>
+<text x="385" y="148">asks once</text>
+<text x="385" y="598">one answer</text>
+
+<path class="bad" d="M640 170H900M640 320H860"/>
+<path class="good" d="M640 570H1080M1095 620H660"/>
+<use href="#a" class="ok" x="1096" y="570"/>
+<use href="#a" class="ok" transform="translate(642 620)rotate(180)"/>
+<path class="idle" d="M642 720H790"/>
+<path class="tick" d="M600 206V288M600 356V538"/>
+
+<circle class="dot" r="13"/>
+
+<use href="#x" class="hit" x="900" y="170"/>
+<use href="#x" class="hit h2" x="860" y="320"/>
+<text class="onsea f l m" x="936" y="179">timed out</text>
+<text class="onsea f l m" x="896" y="329">connection lost</text>
+<text class="onsea g b get" x="870" y="670">3.2 m</text>
+<text class="onsea quiet l" x="808" y="728">not needed</text>
+
+<text x="555" y="58">up to</text>
+<text class="b h" x="555" y="92">4 tries</text>
+<path class="ink" d="M540 140h100v60H540zM540 290h100v60H540zM540 540h100v110H540z"/>
+<path class="spare" d="M542 690h96v60h-96z"/>
+<g class="b"><text class="n y" x="590" y="186">1</text><text class="n y" x="590" y="336">2</text><text class="n y" x="590" y="611">3</text><text class="n" x="590" y="736" opacity=".6">4</text></g>
+<text x="528" y="253">wait 1 s</text>
+<text x="528" y="455">wait 2 s</text>
+
+<text class="b h" x="175" y="98">Harbour board</text>
+<rect class="ink" x="50" y="125" width="250" height="545" rx="6"/>
+<text class="ask" x="175" y="182">Tide now?</text>
+<path class="hush" d="M175 236V520"/>
+<text class="big b hit h3" x="175" y="638">3.2 m</text>
+
+<text class="onsea b h" x="1130" y="72">Tide gauge</text>
+<ellipse cx="1130" cy="742" rx="74" ry="15" fill="none" stroke="#7fa5ae" stroke-width="3"/>
+<path fill="url(#st)" d="M1110 100h40v640h-40z"/>
+<rect class="ok" x="1095" y="545" width="70" height="100" rx="6"/>
+<use href="#i" x="1130" y="593"/>
+</svg>
+
+<svg class="p" viewBox="0 0 390 800" role="img" aria-label="A harbour board asks once for the tide. Below the wall, two tries at the offshore gauge fail, with waits between them. The third brings back 3.2 metres, and the board gets one answer.">
+<path class="sea" d="M-2000 404h5000v4000h-5000z"/>
+<path fill="url(#wv)" d="M-2000 404h5000v4000h-5000z"/>
+<path class="wall" d="M-2000 290h5000v114h-5000z"/>
+
+<path class="call" d="M60 190V345M315 345V204"/>
+<use href="#a" class="ink" transform="translate(60 289)rotate(90)scale(.7)"/>
+<use href="#a" class="ink" transform="translate(315 191)rotate(-90)scale(.7)"/>
+<text class="l" x="76" y="246">asks once</text>
+<text x="256" y="246">one answer</text>
+
+<path class="bad" d="M60 404V540M152 404V500"/>
+<path class="good" d="M282 404V674M315 686V418"/>
+<use href="#a" class="ok" transform="translate(282 686)rotate(90)scale(.7)"/>
+<use href="#a" class="ok" transform="translate(315 405)rotate(-90)scale(.7)"/>
+<path class="idle" d="M362 406V450"/>
+<path class="tick" d="M86 374H128M178 374H260"/>
+
+<circle class="dot" r="9"/>
+
+<g transform="translate(60 540)scale(.7)"><use href="#x" class="hit"/></g>
+<g transform="translate(152 500)scale(.7)"><use href="#x" class="hit h2"/></g>
+<text class="onsea f" x="60" y="577">timed out</text>
+<text class="onsea f" x="152" y="537">connection</text>
+<text class="onsea f" x="152" y="556">lost</text>
+<text class="onsea g b get l" x="326" y="600">3.2 m</text>
+<text class="onsea quiet s" x="361" y="472">not</text>
+<text class="onsea quiet s" x="361" y="490">needed</text>
+
+<text class="b" x="190" y="315">up to 4 tries</text>
+<text class="s" x="107" y="340">wait 1 s</text>
+<text class="s" x="219" y="340">wait 2 s</text>
+<path class="ink" d="M38 345h44v59H38zM130 345h44v59h-44zM264 345h68v59h-68z"/>
+<path class="spare" d="M344 346h36v56h-36z"/>
+<g class="b"><text class="n y" x="60" y="384">1</text><text class="n y" x="152" y="384">2</text><text class="n y" x="298" y="384">3</text><text class="n" x="362" y="384" opacity=".6">4</text></g>
+
+<text class="b h" x="195" y="36">Harbour board</text>
+<rect class="ink" x="20" y="52" width="350" height="138" rx="5"/>
+<text class="ask l" x="38" y="136">Tide now?</text>
+<path class="hush" d="M152 129H200"/>
+<text class="big b hit h3" x="284" y="146">3.2 m</text>
+
+<path fill="url(#st)" d="M20 690h350v26H20z"/>
+<rect class="ok" x="264" y="686" width="68" height="36" rx="4"/>
+<use href="#i" x="298" y="702"/>
+<text class="onsea b h" x="195" y="756">Tide gauge</text>
+</svg>
+</body>
+</html>

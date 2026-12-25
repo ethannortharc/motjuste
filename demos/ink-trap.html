@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kessel Agate Bold, second proof</title>
+<style id="core">
+.ink-trap {
+  --ink-trap-ink: #161412;       /* letter colour */
+  --ink-trap-depth: 1;           /* size of the cuts: 0 = none, 1 = full, up to about 1.2 */
+  --ink-trap-ring: #e5007d;      /* colour of the marks around each joint */
+  --ink-trap-ring-width: 6;      /* mark thickness, in glyph units (cap height = 700) */
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ink-trap__glyph {
+  fill: var(--ink-trap-ink);
+}
+
+/* The mask keeps white and removes black, so every cut is truly see-through. */
+.ink-trap__keep {
+  fill: #fff;
+}
+
+/* One wedge, drawn around the point where two strokes meet.
+   Its corners slide along the stroke edges as it scales, so any depth stays clean. */
+.ink-trap__cut {
+  fill: #000;
+  transform: scale(var(--ink-trap-depth));
+}
+
+.ink-trap__ring {
+  fill: none;
+  stroke: var(--ink-trap-ring);
+  stroke-width: var(--ink-trap-ring-width);
+}
+
+/* Letters only, without the marks */
+.ink-trap--bare .ink-trap__ring {
+  display: none;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --lens: min(20vw, 32svh);
+  margin: 0;
+  min-height: 100svh;
+  padding: 36px 40px 40px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 28px;
+  color: #161412;
+  font: 15px/1.35 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  background: #cdcac2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 32px;
+  padding-top: 10px;
+  border-top: 3px solid;
+}
+h1, p { margin: 0; font-size: inherit; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 60px;
+  align-content: end;
+}
+.letters { width: min(100%, 110svh); align-self: end; }
+.proofs {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+figure { margin: 0; width: var(--lens); }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { margin-top: 8px; }
+figcaption b { display: block; }
+.solid { fill: #161412; }
+.spread { fill: #5a524b; }
+.paper { fill: #e2dfd6; stroke: #161412; stroke-opacity: .35; stroke-width: 5; filter: url(#bleed); }
+.drawn, .rim { fill: none; stroke: #e5007d; stroke-width: 3; }
+.rim { stroke-width: 5; }
+
+@media (max-width: 760px) {
+  body { padding: 20px; gap: 20px; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 36px; align-content: space-evenly; }
+  .letters { width: 100%; }
+  .proofs { flex-direction: row; gap: 18px; }
+  figure { width: auto; flex: 1; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kessel Agate Bold</h1>
+  <p>Second proof, newsprint 45 g</p>
+</header>
+<main>
+  <div class="letters">
+<!-- use:start -->
+<svg class="ink-trap" viewBox="-8 -4 994 712" role="img" aria-label="N r">
+  <defs>
+    <path id="ink-trap-cut" class="ink-trap__cut" d="M-30 111L-16 -112H16L30 111Z"/>
+    <mask id="ink-trap-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="978" height="700">
+      <rect class="ink-trap__keep" width="978" height="700"/>
+      <!-- one cut per joint: move to the joint, turn towards its opening -->
+      <use href="#ink-trap-cut" transform="translate(130 220) rotate(-15.1)"/>
+      <use href="#ink-trap-cut" transform="translate(430 480) rotate(164.9)"/>
+      <use href="#ink-trap-cut" transform="translate(760 300) rotate(195.1) scale(.72)"/>
+    </mask>
+  </defs>
+  <g mask="url(#ink-trap-mask)">
+    <path class="ink-trap__glyph" d="M0 0H150L430 480V0H560V700H410L130 220V700H0Z"/>
+    <path class="ink-trap__glyph" transform="translate(630)" d="M0 190H130V300C158 225 220 180 310 180Q330 180 348 184V318Q330 313 312 313C220 313 130 395 130 530V700H0Z"/>
+  </g>
+  <circle class="ink-trap__ring" cx="130" cy="220" r="128"/>
+  <circle class="ink-trap__ring" cx="430" cy="480" r="128"/>
+  <circle class="ink-trap__ring" cx="760" cy="300" r="96"/>
+</svg>
+<!-- use:end -->
+  </div>
+
+  <div class="proofs">
+    <figure>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Magnified print of a solid joint, the corner clogged with ink">
+        <defs>
+          <clipPath id="lens"><circle cx="150" cy="150" r="147"/></clipPath>
+          <filter id="bleed">
+            <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <g clip-path="url(#lens)">
+          <path class="solid" d="M0 0H300V300H0Z"/>
+          <g transform="translate(142 132) scale(.92)">
+            <path class="spread" d="M0 400V0L233 400Z"/>
+            <path class="paper" d="M7 400V170C7 130 9 104 14 90C20 74 38 73 47 88C58 107 70 126 88 160L227 400Z"/>
+            <path class="drawn" d="M0 400V0L233 400Z"/>
+          </g>
+        </g>
+        <circle class="rim" cx="150" cy="150" r="147"/>
+      </svg>
+      <figcaption><b>Solid joint</b>6 pt, clogged</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 300 300" role="img" aria-label="Magnified print of a cut joint, the notch filled and the corner sharp">
+        <g clip-path="url(#lens)">
+          <path class="solid" d="M0 0H300V300H0Z"/>
+          <g transform="translate(142 132) scale(.92)">
+            <path class="spread" d="M0 400V115L-45 -104L-14 -112L58 99L233 400Z"/>
+            <path class="paper" d="M4 400V120Q4 50 3 2Q29 52 68 124L229 400Z"/>
+            <path class="drawn" d="M0 400V115L-45 -104L-14 -112L58 99L233 400Z"/>
+          </g>
+        </g>
+        <circle class="rim" cx="150" cy="150" r="147"/>
+      </svg>
+      <figcaption><b>Cut joint</b>6 pt, sharp</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

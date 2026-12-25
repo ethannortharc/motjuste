@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "motjuste",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Errors only: the log of each request would hold the visitor's address.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Pages and demos never reach the Worker.
+    "run_worker_first": ["/api/*"]
+  },
+  // Where the Worker passes the visits on to (ADR-0020). Only those of COUNTED_SITE, so a copy of this site adds nothing
+  // to our numbers; to count your own, put your own address and token here. The token can only add events: PostHog means
+  // it to be public.
+  "vars": { "COUNTED_SITE": "motjuste.ethanhbzhou.com", "POSTHOG_HOST": "https://us.i.posthog.com", "POSTHOG_TOKEN": "phc_mtPkwTKgTzqbhBv5rCQexBm75G7hdzkBAPwumBac8o5Z" }
+}

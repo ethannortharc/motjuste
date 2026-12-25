@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry gate test, 9:00 to 13:00</title>
+<style id="scene">
+:root{
+  --fog:#cfdde1;--in:#eaf1f2;--ink:#0e3338;--pad:#ffd83d;--stop:#f0472d;--white:#f6fbfb;
+  --wide:350px;--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fog);color:var(--ink);font-family:"Gill Sans","Gill Sans MT","Trebuchet MS",Verdana,sans-serif}
+main{
+  display:grid;min-height:100vh;
+  grid-template-columns:64fr 36fr;
+  grid-template-rows:auto minmax(344px,1fr) 190px;
+}
+@supports(height:100svh){main{min-height:100svh}}
+
+/* the one question */
+header{grid-area:1/1;padding:38px 24px 26px 56px}
+header p{font-size:21px;font-weight:600;color:#b32a14;margin-bottom:6px}
+h1{font-size:54px;line-height:1.03;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+
+/* everything after the deadline */
+.after{grid-area:1/2/4/3;background:var(--ink);border-left:10px solid var(--stop)}
+.up,.ans,.dec{position:relative;color:var(--white);padding:0 34px 0 102px}
+.up{grid-area:1/2;align-self:end;padding-bottom:26px;color:#ff8a72}
+.up b{display:block;font:700 46px/1 var(--mono);letter-spacing:-.04em}
+.up span{font-size:21px}
+.ans{grid-area:2/2;align-self:center}
+.ans b{display:block;font-size:168px;line-height:.86;letter-spacing:-.03em;margin-left:-8px}
+.ans p{font-size:25px;margin-top:14px}
+.dec{grid-area:3/2}
+.dec h2{font-size:33px;line-height:1.08;font-weight:700}
+.dec p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:14px;padding-top:12px;border-top:2px solid #4d7377;font-size:20px}
+.dec p span{margin-right:auto}
+.dec s{color:#ff8a72;font-weight:700;font-size:25px;text-decoration-thickness:3px}
+.dec strong{font-size:25px}
+
+/* the box of time */
+.box{
+  grid-area:2/1;position:relative;z-index:1;margin-left:56px;
+  display:grid;grid-template:34px minmax(0,1fr)/var(--wide) minmax(0,1fr);
+  padding-left:28px;background:var(--in);
+  border-left:4px solid var(--ink);border-bottom:14px solid var(--ink);
+}
+ol{grid-area:1/1/2/3;margin-left:-28px;display:flex;list-style:none;background:var(--ink);color:var(--white)}
+li{flex:1;font:600 16px/34px var(--mono);padding-left:12px}
+li+li{border-left:3px solid var(--in)}
+.feed{grid-area:2/1;position:relative;overflow:hidden}
+.sheet{
+  position:absolute;inset:16px 0 -70px;background:var(--pad);padding:18px 0 0 22px;
+  display:flex;flex-direction:column;
+  transform:translateY(26px);animation:feed 12s linear infinite;
+}
+pre{font:500 20px/28px var(--mono)}
+.sheet::after{
+  content:"";flex:1;margin:8px 22px 0 0;opacity:.75;
+  background:
+    linear-gradient(transparent 8px,var(--ink) 8px 14px,transparent 14px) 0 0/62% 72px repeat-y,
+    linear-gradient(transparent 32px,var(--ink) 32px 38px,transparent 38px) 0 0/88% 72px repeat-y,
+    linear-gradient(transparent 56px,var(--ink) 56px 62px,transparent 62px) 0 0/45% 72px repeat-y;
+}
+.tally{grid-area:2/2;align-self:center;padding:0 88px 0 32px}
+.tally svg{display:block;width:100%;height:auto}
+.tally p{font-size:19px;margin-top:10px}
+
+/* what gets through the wall */
+.track{position:absolute;top:50%;right:-66px;width:122px;border-top:3px dashed var(--stop)}
+.track b{
+  position:absolute;left:50%;top:-1px;width:46px;margin:-19px 0 0 -23px;
+  background:var(--white);border:3px solid var(--ink);
+  font-size:23px;line-height:32px;text-align:center;
+  animation:over 6s cubic-bezier(.45,0,.4,1) infinite;
+}
+
+/* what does not */
+.bin{grid-area:3/1;display:flex;gap:28px;padding:0 24px 0 88px}
+.shred{flex:none;width:var(--wide);height:150px;display:flex;gap:4px}
+.shred i{
+  flex:1;height:100%;transform-origin:50% 0;
+  background:linear-gradient(transparent 8px,#4b5a35 8px 14px,transparent 14px) 0 0/100% 24px var(--pad);
+  animation:fall 6s linear infinite,sway 5s ease-in-out infinite alternate;
+}
+.shred i:nth-child(3n){height:78%;animation-delay:0s,-2s}
+.shred i:nth-child(4n+2){height:90%;animation-delay:0s,-3.4s}
+.shred i:nth-child(5n+1){height:62%;animation-delay:0s,-1.2s}
+.shred i:nth-child(7n+4){height:84%;animation-delay:0s,-4.3s}
+.shred i:nth-child(n+12){background-image:none}
+.bin div+div{padding-top:22px}
+.bin h2{font-size:33px;line-height:1.08}
+.bin p{font-size:20px;line-height:1.3;margin-top:8px}
+
+@keyframes feed{0%{transform:translateY(0);opacity:0}4%,96%{opacity:1}100%{transform:translateY(48px);opacity:0}}
+@keyframes fall{to{background-position:0 24px}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes over{0%{left:0;opacity:0}8%,90%{opacity:1}80%{left:100%}100%{left:100%;opacity:0}}
+@keyframes down{0%{top:0;opacity:0}8%,90%{opacity:1}80%{top:100%}100%{top:100%;opacity:0}}
+
+@media(max-width:1040px){
+  :root{--wide:212px}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(290px,1fr) 108px auto auto}
+  header{padding:16px 16px 14px}
+  header p{font-size:16px;margin-bottom:3px}
+  h1{font-size:30px}
+  .box{margin:0 16px;padding-left:10px;border-bottom-width:10px;grid-template-rows:28px minmax(0,1fr)}
+  ol{margin-left:-10px}
+  li{font-size:13px;line-height:28px;padding-left:8px}
+  .sheet{inset:10px 0 -70px;padding:10px 0 0 12px}
+  .sheet::after{margin-right:12px}
+  pre{font-size:13px;line-height:22px}
+  .tally{align-self:start;justify-self:end;width:132px;padding:18px 14px 0}
+  .tally p{font-size:14px;margin-top:6px}
+  .track{top:200px;bottom:-140px;right:65px;width:0;border-top:0;border-left:3px dashed var(--stop)}
+  .track b{left:1px;top:62%;width:40px;margin:-16px 0 0 -20px;font-size:19px;line-height:26px;animation-name:down}
+  .bin{display:block;padding:0 0 0 30px}
+  .shred{height:62px;gap:3px}
+  .bin div+div{padding-top:8px;width:212px}
+  .bin h2{font-size:20px}
+  .bin p{display:none}
+  .after{grid-area:4/1/6/2;border-left:0;border-top:8px solid var(--stop)}
+  .up{grid-area:4/1;align-self:start;justify-self:start;padding:30px 0 0 16px}
+  .up b{font-size:32px}
+  .up span{font-size:17px}
+  .ans{grid-area:4/1;justify-self:end;text-align:right;padding:48px 16px 0 0}
+  .ans b{font-size:84px;margin:0}
+  .ans p{font-size:18px;margin-top:6px}
+  .dec{grid-area:5/1;padding:14px 16px 18px}
+  .dec h2{font-size:25px}
+  .dec p{font-size:17px;margin-top:8px;padding-top:7px}
+  .dec s,.dec strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sheet,.track b,.shred i{animation:none}
+  .shred i:nth-child(odd){transform:rotate(1.4deg)}
+  .shred i:nth-child(3n){transform:rotate(-1.4deg)}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="after"></div>
+
+  <header>
+    <p>One question, four hours</p>
+    <h1>Can one gate reader scan 40 phones a minute?</h1>
+  </header>
+
+  <section class="box" aria-label="The test, 9:00 to 13:00">
+    <ol><li>9:00</li><li>10:00</li><li>11:00</li><li>12:00</li></ol>
+    <div class="feed"><div class="sheet"><pre># try.py  DO NOT KEEP
+port = 3  # lucky guess
+n, t = 0, now()
+while now() - t &lt; 60:
+  scan(port, PHONE)
+  n += 1  # no retries
+print(n)  # 26</pre></div></div>
+    <div class="tally">
+      <svg viewBox="0 0 200 160" role="img" aria-label="26 of 40 phones scanned">
+        <defs>
+          <pattern id="y" width="25" height="32" patternUnits="userSpaceOnUse"><rect x="4" y="3" width="17" height="26" rx="3" fill="#0e3338"/><path d="M8.500 11h8v8h-8z" fill="#eaf1f2"/></pattern>
+          <pattern id="n" width="25" height="32" patternUnits="userSpaceOnUse"><rect x="5" y="4" width="15" height="24" rx="2.500" fill="none" stroke="#f0472d" stroke-width="2"/></pattern>
+        </defs>
+        <path d="M0 0h200v96H50v32H0z" fill="url(#y)"/>
+        <path d="M50 96h150v64H0v-32h50z" fill="url(#n)"/>
+      </svg>
+      <p>One timed minute</p>
+    </div>
+    <div class="track" aria-hidden="true"><b>26</b></div>
+  </section>
+
+  <section class="bin">
+    <div class="shred" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <h2>Code: shredded</h2>
+      <p>No review, no tests, no merge</p>
+    </div>
+  </section>
+
+  <div class="up"><b>13:00</b><span>Time is up</span></div>
+
+  <section class="ans">
+    <b>No.</b>
+    <p>26 a minute, not 40</p>
+  </section>
+
+  <section class="dec">
+    <h2>Decided: two readers per gate</h2>
+    <p><span>Board by phone</span><s>?</s><strong>5 points</strong></p>
+  </section>
+</main>
+</body>
+</html>

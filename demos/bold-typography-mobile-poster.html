@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cold Water Club, Tarn Quay</title>
+<style id="core">
+.bold-typography-mobile-poster {
+  --ground: #0f0e0c;     /* screen colour */
+  --ink: #f4efe6;        /* headline and text */
+  --surface: #26231f;    /* flat block, one step off the ground */
+  --accent: #f5431a;     /* only for things you can tap */
+  --headline: 28cqi;     /* share of the column width; five capitals fill it */
+  --heft: .022em;        /* extra stroke that turns bold into black */
+  --void: 4rem;          /* least empty space under the headline */
+  --edge: 1.25rem;       /* screen margin */
+  --width: 26rem;        /* widest the column may get */
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--width);
+  min-height: 40rem;
+  padding: var(--edge);
+  background: var(--ground);
+  color: var(--ink);
+  font: 500 1rem/1.4 "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif;
+}
+.bold-typography-mobile-poster--paper {
+  --ground: #f4efe6;
+  --ink: #0f0e0c;
+  --surface: #e4ddd0;
+  --accent: #c8330b;
+}
+.bold-typography-mobile-poster__meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 1.5rem;
+  font-size: .875rem;
+}
+.bold-typography-mobile-poster__title {
+  margin: 0 0 var(--void) -.025em;
+  font-size: var(--headline);
+  font-weight: 700;
+  line-height: .81;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: var(--heft) currentColor;
+}
+.bold-typography-mobile-poster__block {
+  margin-top: auto;
+  background: var(--surface);
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.bold-typography-mobile-poster__block:hover { transform: translateX(.5rem); }
+.bold-typography-mobile-poster__block[open] { background: var(--ink); color: var(--ground); }
+.bold-typography-mobile-poster__block summary {
+  display: grid;
+  grid-template-columns: 1fr 1.125rem;
+  align-items: center;
+  gap: 0 1rem;
+  padding: 1.25rem;
+  font-size: .875rem;
+  list-style: none;
+  cursor: pointer;
+}
+.bold-typography-mobile-poster__block summary::-webkit-details-marker { display: none; }
+.bold-typography-mobile-poster__block summary::after {
+  content: "";
+  height: 1.125rem;
+  background: linear-gradient(var(--accent) 0 0) center / 100% 3px no-repeat,
+              linear-gradient(var(--accent) 0 0) center / 3px 100% no-repeat;
+}
+.bold-typography-mobile-poster__block[open] summary::after { background-size: 100% 3px, 0 0; }
+.bold-typography-mobile-poster__block strong {
+  display: block;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.bold-typography-mobile-poster__block p { margin: 0; padding: 0 1.25rem 1.25rem; }
+.bold-typography-mobile-poster__link {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: .5rem 0;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-decoration: underline 3px;
+  text-underline-offset: .25em;
+  transition: transform .2s, text-underline-offset .2s;
+}
+.bold-typography-mobile-poster__link:hover { transform: translateX(.5rem); text-underline-offset: .36em; }
+.bold-typography-mobile-poster :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .bold-typography-mobile-poster * { transition: none !important; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f4efe6; }
+.field {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 24px 64px;
+  min-height: 100vh;
+  padding: 24px;
+}
+.phone {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 416px;
+  max-width: 100%;
+  min-height: 752px;
+  border: 2px solid #0f0e0c;
+  background: #0f0e0c;
+  color: #f4efe6;
+  transition: transform .3s;
+}
+.phone--paper { background: #f4efe6; color: #0f0e0c; }
+.phone:target { transform: translateY(-12px); }
+.phone > section { --width: none; flex: 1; }
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px 8px;
+  font: 700 14px/20px "Helvetica Neue", Helvetica, Arial, Roboto, sans-serif;
+}
+.status::after {
+  content: "";
+  width: 18px;
+  height: 7px;
+  border: 2px solid;
+  background: linear-gradient(currentColor 0 0) 0 0 / 70% 100% no-repeat;
+}
+@media (max-width: 560px) {
+  .field { display: block; padding: 0; }
+  .phone { width: 100%; min-height: 100vh; min-height: 100svh; border: 0; }
+  .phone:target { transform: none; }
+  .status { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .phone { transition: none; } }
+</style>
+</head>
+<body>
+<main class="field">
+  <div class="phone" id="club">
+    <div class="status" aria-hidden="true">6:41</div>
+    <!-- use:start -->
+    <section class="bold-typography-mobile-poster">
+      <p class="bold-typography-mobile-poster__meta"><span>Tarn Quay</span><span>Water 6°C</span></p>
+      <h1 class="bold-typography-mobile-poster__title">Cold<br>Water<br>Club</h1>
+      <details class="bold-typography-mobile-poster__block">
+        <summary><span>Sunday 14 January <strong>7:00, North Slip</strong></span></summary>
+        <p>Twenty minutes in the water, then tea on the wall. All speeds.</p>
+      </details>
+      <a class="bold-typography-mobile-poster__link" href="#sunday">Join Sunday’s swim</a>
+    </section>
+    <!-- use:end -->
+  </div>
+  <div class="phone phone--paper" id="sunday">
+    <div class="status" aria-hidden="true">6:42</div>
+    <section class="bold-typography-mobile-poster bold-typography-mobile-poster--paper">
+      <p class="bold-typography-mobile-poster__meta"><span>Sunday 14 January</span><span>North Slip</span></p>
+      <h2 class="bold-typography-mobile-poster__title">In<br>By<br>Seven</h2>
+      <details class="bold-typography-mobile-poster__block" open>
+        <summary><span>What to bring <strong>Three things</strong></span></summary>
+        <p>Bright cap, tow float, hot flask.</p>
+      </details>
+      <a class="bold-typography-mobile-poster__link" href="#club">Back to the club</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firefly, Set Twice</title>
+<style id="core">
+.ligature {
+  /* The joined glyphs live in the font: pick faces that contain them. */
+  --ligature-font: "Hoefler Text", Constantia, "Palatino Linotype", "Libertinus Serif",
+    "Linux Libertine O", "EB Garamond", "Liberation Serif", Times, serif;
+  --ligature-size: clamp(5rem, 24vw, 18rem); /* type size */
+  --ligature-ink: #0d3b2e;                   /* letters */
+  --ligature-accent: #e8472f;                /* joined pairs and rings */
+  --ligature-ring: .36em;                    /* ring diameter */
+  --ligature-dot: .62em;                     /* ring centre above the baseline */
+
+  margin: 0;
+  color: var(--ligature-ink);
+  font: 400 var(--ligature-size)/1.05 var(--ligature-font);
+  letter-spacing: normal;                    /* any tracking splits the pairs */
+  white-space: nowrap;
+  font-variant-ligatures: common-ligatures;  /* fi, fl: the browser default */
+}
+
+/* Every letter keeps its own glyph */
+.ligature--off { font-variant-ligatures: none; }
+
+/* Adds the ornamental joins (ct, st), which stay off until asked for */
+.ligature--discretionary {
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+
+/* Wrap the whole pair: a tag between the two letters would split it */
+.ligature__pair { color: var(--ligature-accent); }
+
+/* Wrap the f alone: draws a ring where its hood meets the next letter */
+.ligature__clash::after {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--ligature-ring);
+  height: var(--ligature-ring);
+  /* negative margins cancel the ring's size, so the spacing is untouched */
+  margin: calc(var(--ligature-ring) * -1) calc(var(--ligature-ring) / -2 - .04em)
+    0 calc(var(--ligature-ring) / -2 + .04em);
+  vertical-align: calc(var(--ligature-dot) - var(--ligature-ring) / 2);
+  border: .017em solid var(--ligature-accent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ligature-accent) 15%, transparent);
+}
+</style>
+<style id="scene">
+:root { --mint: #e0f4e8; --deep: #cdeada; --ink: #0d3b2e; --coral: #e8472f; --line: #0d3b2e40; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100svh; display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 22.5vw, 420px);
+  background: var(--mint); color: var(--ink);
+  font: 17px/1.4 "Hoefler Text", Constantia, "Palatino Linotype", "Libertinus Serif", Times, serif;
+}
+
+.stage {
+  display: grid; grid-template-rows: auto 1fr auto 1fr;
+  padding: 24px clamp(20px, 3.6vw, 72px);
+}
+.stage .ligature { --ligature-size: min(24vw, 38svh); align-self: center; }
+.stage .ligature--off { grid-row: 2; }
+.stage .ligature:not(.ligature--off) { grid-row: 4; }
+.tag { display: flex; justify-content: space-between; gap: 16px; }
+.tag--off { grid-row: 1; }
+.tag--on { grid-row: 3; border-top: 1px solid var(--line); padding-top: 12px; }
+.tag span:last-child { font-style: italic; }
+
+.strip { display: grid; grid-template-rows: 1fr 1fr 1fr; background: var(--deep); }
+.strip > * { padding: 24px clamp(20px, 2.2vw, 44px); }
+.strip > * + * { border-top: 1px solid var(--line); }
+
+.sorts {
+  display: flex; align-items: center; justify-content: space-between;
+  --size: min(7.4vw, 14svh);
+}
+.sorts .ligature { --ligature-size: var(--size); box-shadow: 0 0 0 1.5px var(--ink); background: var(--mint); }
+.sorts .ligature:last-child { --ligature-ink: #fff; background: var(--coral); box-shadow: 0 0 0 1.5px var(--coral); }
+.sorts svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.6; }
+
+.extra { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.extra .ligature { --ligature-size: clamp(38px, 3.4vw, 64px); }
+.extra:not(:has(:checked)) .ligature { font-variant-ligatures: common-ligatures; }
+.extra:not(:has(:checked)) .ligature__pair { color: inherit; }
+.switch { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-style: italic; }
+.switch input {
+  appearance: none; flex: none; width: 46px; height: 26px; margin: 0; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 13px;
+  background: radial-gradient(circle at 11.5px 50%, var(--ink) 7.5px, #0000 8px);
+}
+.switch input:checked {
+  border-color: var(--coral);
+  background: radial-gradient(circle at 31.5px 50%, #fff 7.5px, #0000 8px) var(--coral);
+}
+.switch input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 820px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .stage { padding-block: 20px 12px; }
+  .stage .ligature { --ligature-size: min(32.5vw, 30svh); }
+  .strip { grid-template: auto auto / 1fr 1fr; }
+  .sorts { --size: clamp(46px, 15vw, 96px); justify-content: center; gap: 10px; }
+  .strip .sorts { padding: 26px 8px; }
+  .sorts svg { width: 16px; height: 16px; }
+  .strip > .sorts + .sorts { border-top: 0; border-left: 1px solid var(--line); }
+  .extra { grid-column: 1 / -1; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="plus" viewBox="0 0 22 22"><path d="M11 4v14M4 11h14"/></symbol>
+  <symbol id="to" viewBox="0 0 22 22"><path d="M1 11h19M14 5l6 6-6 6"/></symbol>
+</svg>
+
+<main class="stage">
+  <div class="tag tag--off"><span>Seven glyphs</span><span>liga off</span></div>
+  <!-- use:start -->
+  <p class="ligature ligature--off"><span class="ligature__clash">f</span>ire<span class="ligature__clash">f</span>ly</p>
+  <p class="ligature"><span class="ligature__pair">fi</span>re<span class="ligature__pair">fl</span>y</p>
+  <!-- use:end -->
+  <div class="tag tag--on"><span>Five glyphs</span><span>liga on</span></div>
+</main>
+
+<aside class="strip">
+  <div class="sorts" role="img" aria-label="f plus i becomes one glyph">
+    <span class="ligature">f</span><svg><use href="#plus"/></svg><span class="ligature">i</span><svg><use href="#to"/></svg><span class="ligature">fi</span>
+  </div>
+  <div class="sorts" role="img" aria-label="f plus l becomes one glyph">
+    <span class="ligature">f</span><svg><use href="#plus"/></svg><span class="ligature">l</span><svg><use href="#to"/></svg><span class="ligature">fl</span>
+  </div>
+  <div class="extra">
+    <p class="ligature ligature--discretionary">inse<span class="ligature__pair">ct</span>s at<br>la<span class="ligature__pair">st</span> light</p>
+    <label class="switch">dlig, on request <input type="checkbox" role="switch" checked></label>
+  </div>
+</aside>
+</body>
+</html>

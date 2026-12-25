@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log of the Skerry, sheet 41</title>
+<style id="core">
+.small-caps {
+  /* Families that ship real, drawn small capitals come first, per platform */
+  --small-caps-font: "Hoefler Text", "Iowan Old Style", Constantia, "Palatino Linotype", Cambria, "Libertinus Serif", "Linux Libertine O", "EB Garamond", Georgia, serif;
+  --small-caps-size: 1.75rem;      /* size of the surrounding text */
+  --small-caps-leading: 1.32;      /* line height of the surrounding text */
+  --small-caps-tracking: .065em;   /* extra air between the capitals */
+
+  margin: 0;
+  font-family: var(--small-caps-font);
+  font-size: var(--small-caps-size);
+  line-height: var(--small-caps-leading);
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* Wrap each run of three or more capitals. Write it as HMRV in the HTML:
+   lowercasing it here lets the font swap in its own small capitals,
+   which more fonts offer for lowercase than for uppercase input. */
+.small-caps__run {
+  font-variant-caps: small-caps;
+  text-transform: lowercase;
+  letter-spacing: var(--small-caps-tracking);
+  margin-right: calc(var(--small-caps-tracking) * -1); /* no gap after the last letter */
+  white-space: nowrap;
+}
+
+/* Keeps the initials tall, for names and running heads */
+.small-caps__run--mixed {
+  text-transform: none;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --ink: #0f2438;
+  --signal: #dc3d22;
+  --pad: clamp(22px, 5.6vw, 110px);
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  background: #dcebf2;
+  color: var(--ink);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px var(--pad) 0;
+}
+header .small-caps { --small-caps-size: clamp(16px, 1.55vw, 24px); }
+
+.lines {
+  align-self: center;
+  display: grid;
+  gap: clamp(22px, 5.4vh, 64px);
+  padding: 24px var(--pad);
+}
+.line {
+  display: grid;
+  grid-template-columns: 11.5vw minmax(0, 1fr);
+  align-items: baseline;
+}
+.line .small-caps {
+  --small-caps-size: max(25px, min(3.5vw, 5.8vh));
+  text-wrap: balance;
+}
+.typed .small-caps { font-variant-numeric: lining-nums; }
+.note {
+  margin: 0;
+  font: italic clamp(16px, 1.45vw, 23px)/1.35 "Hoefler Text", "Iowan Old Style", Constantia, "Palatino Linotype", Georgia, serif;
+}
+
+/* Open water below a broken floe edge */
+.lens {
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  padding: 58px var(--pad) 38px;
+  background: #9cc3d6;
+  clip-path: polygon(0 16px, 7% 5px, 13% 11px, 21% 2px, 34% 19px, 39% 12px, 52% 22px, 61% 7px, 66% 13px, 78% 0, 86% 15px, 93% 9px, 100% 20px, 100% 100%, 0 100%);
+}
+figure { margin: 0; }
+.lens .small-caps {
+  --small-caps-size: max(64px, min(8.8vw, 17vh));
+  --small-caps-leading: 1.12;
+  white-space: nowrap;
+}
+/* A strip exactly one x-height tall, standing on the baseline, edge to edge */
+.lens .small-caps::before {
+  content: "";
+  display: inline-block;
+  position: relative;
+  z-index: -1;
+  width: 200vw;
+  height: 1ex;
+  margin: 0 -100vw;
+  background: #f1f8fb;
+  box-shadow: 0 -2px 0 var(--signal), 0 1px 0 var(--ink);
+}
+.shrunk { font-size: .655em; }
+/* Stands on the red line, in the clear space after the word */
+.mark {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: calc(1ex + 5px);
+}
+.mark .note {
+  position: absolute;
+  left: 14px;
+  bottom: 100%;
+  font-size: clamp(14px, 1.3vw, 20px);
+  line-height: 1.1;
+  color: #8c1a0a;
+}
+figcaption.note { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  header { padding-top: 22px; }
+  .line { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .lens { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 38px var(--pad) 22px; }
+  figcaption.note { margin-top: 4px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="small-caps"><span class="small-caps__run small-caps__run--mixed">Log of the Skerry</span></p>
+  <p class="small-caps">9 January, 71° south</p>
+</header>
+
+<main class="lines">
+  <div class="line typed">
+    <p class="note">As typed</p>
+    <p class="small-caps">The HMRV <i>Skerry</i> took her bearing from the HVQM mast and lay off the ice until 0400 UTC.</p>
+  </div>
+  <div class="line">
+    <p class="note">As set</p>
+    <!-- use:start -->
+    <p class="small-caps">The <abbr class="small-caps__run">HMRV</abbr> <i>Skerry</i> took her bearing from the <abbr class="small-caps__run">HVQM</abbr> mast and lay off the ice until 0400 <abbr class="small-caps__run">UTC</abbr>.</p>
+    <!-- use:end -->
+  </div>
+</main>
+
+<section class="lens" aria-label="The same word enlarged, two ways">
+  <figure>
+    <p class="small-caps">the <span class="shrunk">HMRV</span></p>
+    <figcaption class="note">Shrunk to fit, stems too thin</figcaption>
+  </figure>
+  <figure>
+    <p class="small-caps">the <abbr class="small-caps__run">HMRV</abbr><span class="mark"><span class="note">x-height</span></span></p>
+    <figcaption class="note">Cut for this height, stems matched</figcaption>
+  </figure>
+</section>
+</body>
+</html>

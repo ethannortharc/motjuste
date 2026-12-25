@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The van to Tarrow</title>
+<style id="scene">
+:root{--land:#d7e0b5;--ink:#12303a;--deep:#0f4250;--mid:#1a5766;--shoal:#2f7884;--foam:#a9d5da;--alarm:#a8280b;--flare:#ff9a73}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--land)}
+main{overflow:hidden;min-height:100vh}
+svg{display:block;width:100%;height:100vh;overflow:visible;font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,Carlito,"Trebuchet MS","Liberation Sans",sans-serif;fill:var(--ink)}
+.phone{display:none}
+.wide{--a:-33.1;--b:-66.9}
+.phone{--a:-29.7;--b:-60.8}
+
+.water{fill:var(--deep)}
+.s1{fill:none;stroke:var(--shoal);stroke-width:56}
+.s2{fill:none;stroke:var(--mid);stroke-width:56}
+.s1{stroke-width:28}
+.phone .s2{stroke-width:22}
+.phone .s1{stroke-width:11}
+
+.thread{fill:none;stroke:var(--ink);stroke-width:5}
+.sea .thread{stroke:#fff}
+.thread.bad{stroke:var(--alarm);stroke-width:8}
+.sea .thread.bad{stroke:var(--flare)}
+.phone .thread{stroke-width:3}
+.phone .thread.bad{stroke-width:5}
+.tip{fill:#fff}
+.tip.bad{fill:var(--flare)}
+.node.bad{fill:var(--alarm)}
+
+.dot{fill:none;stroke:var(--ink);stroke-width:30;stroke-linecap:round;stroke-dasharray:.01 200;stroke-dashoffset:var(--a);animation:go 24s ease-in-out infinite}
+.dot+.dot{stroke:#fff;stroke-width:19}
+.phone .dot{stroke-width:20}
+.phone .dot+.dot{stroke-width:12}
+@keyframes go{
+0%{stroke-dashoffset:0;opacity:0}
+2%{opacity:1}
+6%{stroke-dashoffset:0}
+28%,37%{stroke-dashoffset:var(--a)}
+59%,66%{stroke-dashoffset:var(--b)}
+90%{stroke-dashoffset:-99.9}
+98%{opacity:1}
+100%{stroke-dashoffset:-99.9;opacity:0}
+}
+
+.say{text-anchor:end;font-size:28px}
+.k{font-size:18px;font-weight:700}
+.q{font-size:32px;font-weight:700}
+.ans{font-size:30px;font-weight:700}
+.old{fill:#4a5a45;text-decoration:line-through}
+.new{font-size:32px;font-weight:700;fill:var(--alarm)}
+.red{fill:var(--alarm)}
+.out{fill:#fff}
+.out .k{fill:var(--foam)}
+.code{font:21px ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+.obs{font-size:28px;font-weight:700}
+.out .bad{fill:var(--flare)}
+.place{font-size:22px}
+.board{fill:#fff}
+.rows{fill:none;stroke:#7fa3aa;stroke-width:4}
+.hit{fill:none;stroke:var(--ink);stroke-width:7}
+.hit.bad{stroke:#d8431c}
+
+.phone .say{font-size:16px}
+.phone .k{font-size:14px}
+.phone .q,.phone .ans{font-size:22px;text-anchor:start}
+.phone .new{font-size:18px}
+.phone .code{font-size:13px}
+.phone .obs{font-size:17px}
+
+@media (max-aspect-ratio:1/1){
+.wide{display:none}
+.phone{display:block;height:max(100vh,780px)}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="wide" viewBox="0 -16 1280 800" role="img" aria-label="A trace that weaves between a model's thoughts on land and its tool calls at sea. A cancelled ferry comes back as an observation and the next thought changes the plan.">
+<defs>
+<path id="sea" d="M598-900V0C626 70 578 130 596 200S618 330 592 410 620 540 600 620 584 740 604 800V1700H4000V-900Z"/>
+<clipPath id="cs"><use href="#sea"/></clipPath>
+<path id="t" pathLength="100" d="M505 205H1185Q1215 205 1215 235V260Q1215 290 1185 290H555A50 50 0 0 0 555 390H1185Q1215 390 1215 420V445Q1215 475 1185 475H555A50 50 0 0 0 555 575H1185Q1215 575 1215 605V630Q1215 660 1185 660H505"/>
+<path id="x" d="M1215 260Q1215 290 1185 290H555A50 50 0 0 0 505 340"/>
+<path id="r" d="M-9-9L9 0-9 9Z"/>
+<g id="b"><rect class="board" x="-32" y="-27" width="64" height="54" rx="3"/></g>
+<path id="l" d="M-23-15H23M-23-5H23M-23 5H23M-23 15H23"/>
+</defs>
+<use href="#sea" class="water"/>
+<g clip-path="url(#cs)"><use href="#sea" class="s2"/><use href="#sea" class="s1"/></g>
+<use href="#t" class="thread"/><use href="#x" class="thread bad"/>
+<g class="sea" clip-path="url(#cs)"><use href="#t" class="thread"/><use href="#x" class="thread bad"/></g>
+<g class="tip">
+<use href="#r" x="1172" y="205"/><use href="#r" x="1172" y="390"/><use href="#r" x="1172" y="575"/>
+<use href="#r" class="tip bad" transform="translate(640 290) scale(-1.2 1.2)"/>
+<use href="#r" transform="translate(640 475) scale(-1 1)"/><use href="#r" transform="translate(640 660) scale(-1 1)"/>
+</g>
+<g class="node"><circle cx="505" cy="205" r="10"/><circle class="node bad" cx="505" cy="340" r="17"/><circle cx="505" cy="525" r="10"/><circle cx="505" cy="660" r="10"/></g>
+<g transform="translate(1215 247.500)"><use href="#b"/><use href="#l" class="rows"/><path class="hit bad" d="M-23-5H23"/></g>
+<g transform="translate(1215 432.500)"><use href="#b"/><use href="#l" class="rows"/><path class="hit" d="M-23 5H23"/></g>
+<g transform="translate(1215 617.500)"><use href="#b"/><path d="M-25 6H25L18 18H-18ZM-15 3V-9H5V-17H12V3Z"/></g>
+<use href="#t" class="dot"/><use href="#t" class="dot"/>
+
+<g class="say">
+<text class="q" x="470" y="72">Can my 2.4 m van cross</text><text class="q" x="470" y="110">to Tarrow tonight?</text>
+<text class="k" x="470" y="172">Thought</text>
+<text x="470" y="204">Find tonight’s boat, then</text><text x="470" y="236">check its deck height.</text>
+<text class="k red" x="470" y="288">Thought: replan</text>
+<text x="470" y="319">No boat tonight.</text><text class="old" x="470" y="351">Check Petrel’s deck.</text><text class="new" x="470" y="386">New plan: next sailing.</text>
+<text class="k" x="470" y="489">Thought</text>
+<text x="470" y="521">Another ship. Will 2.4 m</text><text x="470" y="553">clear its car deck?</text>
+<text class="k" x="470" y="632">Answer</text>
+<text class="ans" x="470" y="665">Not tonight. The 06:15</text><text class="ans" x="470" y="700">fits, with 20 cm to spare.</text>
+<text class="place" x="470" y="752">The model</text>
+</g>
+<g class="out">
+<text class="k" x="652" y="191">Action</text><text class="code" x="785" y="191">timetable("Tarrow", "tonight")</text>
+<text class="k bad" x="652" y="276">Observation</text><text class="obs bad" x="785" y="276">21:40 Petrel cancelled</text>
+<text class="k" x="652" y="376">Action</text><text class="code" x="785" y="376">timetable("Tarrow", "next")</text>
+<text class="k" x="652" y="461">Observation</text><text class="obs" x="785" y="461">06:15 Marram running</text>
+<text class="k" x="652" y="561">Action</text><text class="code" x="785" y="561">specs("Marram", "deck")</text>
+<text class="k" x="652" y="646">Observation</text><text class="obs" x="785" y="646">Car deck 2.6 m high</text>
+<text class="place" x="652" y="752">The tools it can call</text>
+</g>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="A trace that weaves between a model's thoughts on land and its tool calls at sea. A cancelled ferry comes back as an observation and the next thought changes the plan.">
+<defs>
+<path id="bay" d="M1400 92H262C214 92 188 110 190 160S197 250 190 320 186 420 193 480 188 560 190 596C192 640 214 656 262 656H1400Z"/>
+<clipPath id="cb"><use href="#bay"/></clipPath>
+<path id="u" pathLength="100" d="M168 188H362Q376 188 376 202V262Q376 276 362 276H212A44 44 0 0 0 212 364H362Q376 364 376 378V438Q376 452 362 452H212A44 44 0 0 0 212 540H362Q376 540 376 554V614Q376 628 362 628H60Q36 628 36 652V672"/>
+<path id="y" d="M376 232V262Q376 276 362 276H212A44 44 0 0 0 168 320"/>
+<path id="s" d="M-6-6L6 0-6 6Z"/>
+</defs>
+<use href="#bay" class="water"/>
+<g clip-path="url(#cb)"><use href="#bay" class="s2"/><use href="#bay" class="s1"/></g>
+<use href="#u" class="thread"/><use href="#y" class="thread bad"/>
+<g class="sea" clip-path="url(#cb)"><use href="#u" class="thread"/><use href="#y" class="thread bad"/></g>
+<g class="tip">
+<use href="#s" x="352" y="188"/><use href="#s" x="352" y="364"/><use href="#s" x="352" y="540"/>
+<use href="#s" class="tip bad" transform="translate(216 276) scale(-1.2 1.2)"/>
+<use href="#s" transform="translate(216 452) scale(-1 1)"/><use href="#s" transform="translate(216 628) scale(-1 1)"/>
+<path class="tip bad" d="M369 225h14v14h-14z"/><path d="M369 401h14v14h-14zM369 577h14v14h-14z"/>
+</g>
+<circle cx="168" cy="188" r="6"/><circle class="node bad" cx="168" cy="320" r="10"/><circle cx="168" cy="496" r="6"/><use href="#s" transform="translate(36 675) rotate(90)"/>
+<use href="#u" class="dot"/><use href="#u" class="dot"/>
+
+<g class="say">
+<text class="q" x="20" y="40">Can my 2.4 m van cross</text><text class="q" x="20" y="67">to Tarrow tonight?</text>
+<text class="k" x="150" y="156">Thought</text>
+<text x="150" y="177">Find tonight’s</text><text x="150" y="197">boat, then check</text><text x="150" y="217">deck height.</text>
+<text class="k red" x="150" y="272">Thought: replan</text>
+<text x="150" y="293">No boat tonight.</text><text class="old" x="150" y="313">Check Petrel’s</text><text class="old" x="150" y="333">deck.</text>
+<text class="new" x="150" y="356">New plan:</text><text class="new" x="150" y="377">next sailing.</text>
+<text class="k" x="150" y="464">Thought</text>
+<text x="150" y="485">Another ship.</text><text x="150" y="505">Will 2.4 m clear</text><text x="150" y="525">its car deck?</text>
+<text class="k" x="64" y="702">Answer</text>
+<text class="ans" x="20" y="732">Not tonight. The 06:15</text><text class="ans" x="20" y="760">fits, with 20 cm to spare.</text>
+</g>
+<g class="out">
+<text class="k" x="212" y="141">Action</text><text class="code" x="212" y="159">timetable("Tarrow",</text><text class="code" x="212" y="176">"tonight")</text>
+<text class="k bad" x="212" y="225">Observation</text><text class="obs bad" x="212" y="245">21:40 Petrel</text><text class="obs bad" x="212" y="264">cancelled</text>
+<text class="k" x="212" y="317">Action</text><text class="code" x="212" y="335">timetable("Tarrow",</text><text class="code" x="212" y="352">"next")</text>
+<text class="k" x="212" y="401">Observation</text><text class="obs" x="212" y="421">06:15 Marram</text><text class="obs" x="212" y="440">running</text>
+<text class="k" x="212" y="493">Action</text><text class="code" x="212" y="511">specs("Marram",</text><text class="code" x="212" y="528">"deck")</text>
+<text class="k" x="212" y="577">Observation</text><text class="obs" x="212" y="597">Car deck</text><text class="obs" x="212" y="616">2.6 m high</text>
+</g>
+</svg>
+</main>
+</body>
+</html>

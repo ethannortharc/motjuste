@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern Street Noodles: the order rail</title>
+<style id="scene">
+:root{
+  --u:min(1vw,1.6vh);
+  --ink:#2e1529;--wall:#bdd8c8;--slot:#a8c8b6;--hot:#f2663c;--paper:#fffdf5;
+  --s:calc(var(--u)*9.4);--w:calc(var(--u)*8.8);--h:calc(var(--u)*17);
+  --ex:0px;--ey:calc(var(--u)*10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--wall);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif}
+main{height:100vh;overflow:hidden;display:grid;place-content:center}
+.stage{position:relative;width:calc(var(--u)*100);height:calc(var(--u)*62.5)}
+.stage>*{position:absolute}
+
+/* three places that never touch: counter, wall, kitchen */
+.dining{right:calc(100% - var(--u)*24.3);width:150vw;top:-100vh;height:300vh;background:var(--hot)}
+.shelf{right:calc(100% - var(--u)*24.3);width:150vw;top:calc(var(--u)*57);height:200vh;background:#c94723}
+.kitchen{left:calc(var(--u)*74);width:150vw;top:-100vh;height:300vh;background:var(--ink)}
+
+.cap{top:calc(var(--u)*4.6)}
+.cap h2{font-size:calc(var(--u)*3.1);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.cap p{font-size:max(13px,calc(var(--u)*1.55));line-height:1.32;font-weight:500;margin-top:calc(var(--u)*.5)}
+.c1{left:calc(var(--u)*2.4);width:calc(var(--u)*19)}
+.c2{left:calc(var(--u)*27);width:calc(var(--u)*42)}
+.c3{left:calc(var(--u)*76.6);width:calc(var(--u)*21.5);color:#f6e9ef}
+
+.till{left:calc(var(--u)*1.8);top:calc(var(--u)*38);width:calc(var(--u)*13)}
+.till text{font:800 36px "Avenir Next","Segoe UI",system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}
+.printer{z-index:3;left:calc(var(--u)*15.5);top:calc(var(--u)*47.5);width:calc(var(--u)*8.8);height:calc(var(--u)*9.5);
+  background:var(--ink);border-top:calc(var(--u)*.7) solid #6d4463;border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0}
+.printer::after{content:"";position:absolute;right:16%;bottom:18%;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:#8fe0a8}
+
+.slots{left:calc(var(--u)*25);top:calc(var(--u)*28);width:calc(var(--s)*5);height:var(--h);
+  background:repeating-linear-gradient(90deg,var(--slot) 0 var(--w),transparent var(--w) var(--s))}
+.rail{z-index:3;left:calc(var(--u)*14.8);top:calc(var(--u)*26.5);width:calc(var(--u)*57.6);height:calc(var(--u)*2.1);
+  background:linear-gradient(var(--ink) 0 22%,#8a6a83 22% 34%,var(--ink) 34%);border-radius:calc(var(--u)*.5)}
+
+ul{z-index:2;list-style:none;left:calc(var(--u)*62.6);top:calc(var(--u)*28)}
+li{position:absolute;width:var(--w);height:var(--h);
+  --x1:calc(var(--u)*4);--y1:calc(var(--u)*3);--x2:calc(var(--u)*6);--y2:calc(var(--u)*7);--x3:calc(var(--u)*14);--y3:calc(var(--u)*11);
+  animation:along 24s calc(var(--i)*3s - 35.7s) infinite ease-in-out}
+li:nth-child(even){--y1:calc(var(--u)*-3);--y2:calc(var(--u)*-7);--y3:calc(var(--u)*-12)}
+li div{height:100%;padding:calc(var(--u)*2.3) 0 0;text-align:center;background:var(--paper);
+  clip-path:polygon(0 0,100% 0,100% 100%,90% 96%,80% 100%,70% 96%,60% 100%,50% 96%,40% 100%,30% 96%,20% 100%,10% 96%,0 100%);
+  animation:in0 24s calc(var(--i)*3s - 35.7s) infinite ease-out}
+li:nth-child(4n+2) div{animation-name:in1}
+li:nth-child(4n+3) div{animation-name:in2}
+li:nth-child(4n) div{animation-name:in3}
+b{display:block;font:800 calc(var(--u)*5)/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.05em}
+li span{display:block;margin:calc(var(--u)*.8) 12% 0;padding-top:calc(var(--u)*.9);border-top:calc(var(--u)*.3) solid var(--hot);
+  font-size:max(12px,calc(var(--u)*1.5));font-weight:600}
+
+.pot{width:calc(var(--u)*11.8);left:calc(var(--u)*86.7)}
+.p1{top:calc(var(--u)*16)}
+.p2{top:calc(var(--u)*39)}
+.pot text{font:600 17px "Avenir Next","Segoe UI",system-ui,sans-serif;text-anchor:middle;fill:#f6e9ef}
+.pot g{animation:burn 1.6s infinite alternate ease-in-out;transform-origin:60px 130px}
+.p2 g{animation-delay:-.9s}
+
+/* wait in line, one place at a time, then go to a free cook */
+@keyframes along{
+  0%,15%{transform:translate(calc(var(--s)*-4),0);opacity:1}
+  18.1%,27.5%{transform:translate(calc(var(--s)*-3),0)}
+  30.6%,40%{transform:translate(calc(var(--s)*-2),0)}
+  43.1%,52.5%{transform:translate(calc(var(--s)*-1),0)}
+  55.6%,62.5%{transform:translate(0,0);animation-timing-function:ease-in}
+  65%{transform:translate(var(--x1),var(--y1));animation-timing-function:linear}
+  67%{transform:translate(var(--x2),var(--y2));animation-timing-function:ease-out}
+  69%,87.5%{transform:translate(var(--x3),var(--y3));opacity:1}
+  90%,100%{transform:translate(var(--x3),var(--y3));opacity:0}
+}
+/* the counter sends in bursts of four, whatever the cooks are doing */
+@keyframes in0{
+  0%,22.75%{opacity:0;transform:translate(calc(var(--s)*-2 + var(--ex)),var(--ey))}
+  24.6%{opacity:1;transform:translate(calc(var(--s)*-2 + var(--ex)),0)}
+  27.25%,100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes in1{
+  0%,18.1%{opacity:0;transform:translate(calc(var(--s)*-2 + var(--ex)),var(--ey))}
+  20%{opacity:1;transform:translate(calc(var(--s)*-2 + var(--ex)),0)}
+  22.6%,100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes in2{
+  0%,10.25%{opacity:0;transform:translate(calc(var(--s)*-1 + var(--ex)),var(--ey))}
+  12.1%{opacity:1;transform:translate(calc(var(--s)*-1 + var(--ex)),0)}
+  14.75%,100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes in3{
+  0%,5.6%{opacity:0;transform:translate(calc(var(--s)*-1 + var(--ex)),var(--ey))}
+  7.5%{opacity:1;transform:translate(calc(var(--s)*-1 + var(--ex)),0)}
+  10.1%,100%{opacity:1;transform:translate(0,0)}
+}
+@keyframes burn{from{transform:scaleY(.84)}to{transform:scaleY(1.04)}}
+
+@media (max-aspect-ratio:1/1){
+  :root{--u:min(calc(100vw/39),calc(100vh/80));
+    --s:calc(var(--u)*7.4);--w:calc(var(--u)*6.8);--h:calc(var(--u)*9.4);
+    --ex:var(--s);--ey:calc(var(--u)*-13)}
+  .stage{width:calc(var(--u)*39);height:calc(var(--u)*80)}
+  .dining{right:auto;left:-100vw;width:300vw;height:calc(100vh + var(--u)*23)}
+  .shelf{right:auto;left:-100vw;width:300vw;top:calc(var(--u)*20.3);height:calc(var(--u)*2.7)}
+  .kitchen{left:-100vw;width:300vw;top:calc(var(--u)*52);height:200vh}
+  .cap h2{font-size:calc(var(--u)*2.5)}
+  .cap p{font-size:max(13px,calc(var(--u)*1.35));margin-top:calc(var(--u)*.2)}
+  .c1{left:calc(var(--u)*24.3);top:calc(var(--u)*5);width:calc(var(--u)*13.8)}
+  .c2{left:calc(var(--u)*11);top:calc(var(--u)*24.4);width:calc(var(--u)*27)}
+  .c3{left:calc(var(--u)*2.4);top:calc(var(--u)*71);width:calc(var(--u)*35)}
+  .till{left:calc(var(--u)*10.6);top:calc(var(--u)*3.5);width:calc(var(--u)*11.5)}
+  .printer{left:calc(var(--u)*1.5);top:calc(var(--u)*13.3);width:calc(var(--u)*7.6);height:calc(var(--u)*7)}
+  .slots{left:calc(var(--u)*1.9);top:calc(var(--u)*32)}
+  .rail{left:calc(var(--u)*1);top:calc(var(--u)*31);width:calc(var(--u)*37.8);height:calc(var(--u)*1.5)}
+  ul{left:calc(var(--u)*31.5);top:calc(var(--u)*32)}
+  li{--x1:0px;--y1:calc(var(--u)*10.2);--x2:0px;--y2:calc(var(--u)*17);--x3:0px;--y3:calc(var(--u)*24)}
+  li:nth-child(even){--y1:calc(var(--u)*10.2);--x2:calc(var(--u)*-19.4);--y2:calc(var(--u)*10.2);--x3:calc(var(--u)*-19.4);--y3:calc(var(--u)*24)}
+  li div{padding-top:calc(var(--u)*1.1)}
+  b{font-size:calc(var(--u)*3.4)}
+  li span{margin:calc(var(--u)*.3) 4% 0;padding-top:calc(var(--u)*.5)}
+  .pot{width:calc(var(--u)*10);top:calc(var(--u)*54.4)}
+  .p1{left:calc(var(--u)*1.4)}
+  .p2{left:calc(var(--u)*20.8)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-play-state:paused!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="keys" width="24" height="22" patternUnits="userSpaceOnUse" x="20" y="112">
+      <rect width="17" height="14" rx="3" fill="#8a6a83"/>
+    </pattern>
+    <g id="pan">
+      <path d="M44 34q-8-8 0-16t0-16M62 34q-8-8 0-16t0-16M80 34q-8-8 0-16t0-16" fill="none" stroke="#9d7f96" stroke-width="4" stroke-linecap="round"/>
+      <path d="M4 56h112v10H4z" fill="#8fb3a1"/>
+      <path d="M18 46h84v44q0 12-12 12H30q-12 0-12-12z" fill="#bdd8c8"/>
+      <path d="M12 134h96v6H12z" fill="#8a6a83"/>
+    </g>
+    <path id="fire" d="M60 106q14 12 8 26H52q-6-14 8-26z"/>
+  </defs>
+</svg>
+<main>
+  <div class="stage">
+    <div class="dining"></div>
+    <div class="shelf"></div>
+    <div class="kitchen"></div>
+
+    <div class="cap c1"><h2>Counter</h2><p>Clips it up, turns to the next guest</p></div>
+    <div class="cap c2"><h2>The rail</h2><p>Orders wait here, oldest first</p></div>
+    <div class="cap c3"><h2>Cooks</h2><p>Each takes the next order when free</p></div>
+
+    <svg class="till" viewBox="0 0 130 190" role="img" aria-label="Till already asking for the next guest">
+      <path d="M55 80h20v24H55z" fill="#6d4463"/>
+      <rect width="130" height="88" rx="8" fill="#2e1529"/>
+      <rect x="7" y="7" width="116" height="74" rx="3" fill="#fffdf5"/>
+      <text x="65" y="57">Next?</text>
+      <path d="M14 100h102l8 90H6z" fill="#2e1529"/>
+      <rect x="20" y="112" width="90" height="62" fill="url(#keys)"/>
+    </svg>
+    <div class="printer"></div>
+
+    <div class="slots"></div>
+    <div class="rail"></div>
+    <ul aria-label="Orders on their way from the counter to the cooks">
+      <li style="--i:0"><div><b>45</b><span>Ramen</span></div></li>
+      <li style="--i:1"><div><b>46</b><span>Gyoza</span></div></li>
+      <li style="--i:2"><div><b>47</b><span>Udon</span></div></li>
+      <li style="--i:3"><div><b>48</b><span>Curry</span></div></li>
+      <li style="--i:4"><div><b>41</b><span>Miso</span></div></li>
+      <li style="--i:5"><div><b>42</b><span>Katsu</span></div></li>
+      <li style="--i:6"><div><b>43</b><span>Soba</span></div></li>
+      <li style="--i:7"><div><b>44</b><span>Tofu</span></div></li>
+    </ul>
+
+    <svg class="pot p1" viewBox="0 0 120 170" role="img" aria-label="Cook 1 at work">
+      <use href="#pan"/>
+      <g fill="#f2663c"><use href="#fire" x="-26"/><use href="#fire" fill="#ffc54d"/><use href="#fire" x="26"/></g>
+      <text x="60" y="161">Cook 1</text>
+    </svg>
+    <svg class="pot p2" viewBox="0 0 120 170" role="img" aria-label="Cook 2 at work">
+      <use href="#pan"/>
+      <g fill="#f2663c"><use href="#fire" x="-26"/><use href="#fire" fill="#ffc54d"/><use href="#fire" x="26"/></g>
+      <text x="60" y="161">Cook 2</text>
+    </svg>
+  </div>
+</main>
+</body>
+</html>

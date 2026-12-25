@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tinkerell: Snow on the Boathouse</title>
+<style id="core">
+.toast{
+  --toast-bg:#0f322a;       /* pill colour */
+  --toast-ink:#f4fffa;      /* message colour */
+  --toast-accent:#8df2c5;   /* icon and action colour */
+  --toast-inset:32px;       /* distance from the screen edges */
+  --toast-life:9s;          /* time from entrance to exit */
+  --toast-runs:infinite;    /* 1 = appear once, then stay gone */
+  --toast-delay:-.6s;       /* 0s = play the first entrance too */
+  position:fixed;z-index:10;
+  right:var(--toast-inset);bottom:var(--toast-inset);
+  box-sizing:border-box;display:flex;align-items:center;gap:14px;
+  padding:11px 12px;border-radius:999px;
+  background:var(--toast-bg);color:var(--toast-ink);
+  font:500 18px/1.2 ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;
+  white-space:nowrap;
+  box-shadow:0 2px 5px rgb(5 40 31/.28),0 20px 40px -8px rgb(5 40 31/.5);
+  animation:toast-life var(--toast-life) var(--toast-delay) var(--toast-runs) both;
+}
+.toast__icon{flex:none;width:40px;height:40px;fill:none;stroke-width:2.5}
+.toast__ring{
+  stroke:var(--toast-accent);stroke-dasharray:1;
+  animation:toast-ring var(--toast-life) var(--toast-delay) linear var(--toast-runs) both;
+  animation-play-state:inherit;
+}
+.toast__dot{fill:var(--toast-accent)}
+.toast__check{stroke:var(--toast-bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast__text{margin-right:auto}
+.toast__action{
+  margin-left:10px;padding:10px 18px;border:0;border-radius:999px;
+  background:rgb(255 255 255/.1);color:var(--toast-accent);
+  font:inherit;font-weight:650;cursor:pointer;
+}
+.toast__action:hover{background:rgb(255 255 255/.2)}
+.toast__action:focus-visible{outline:2px solid var(--toast-accent);outline-offset:2px}
+/* hold it while someone is reaching for the action */
+.toast:hover,.toast:has(:focus-visible){animation-play-state:paused}
+@keyframes toast-life{
+  0%{opacity:0;visibility:hidden;transform:translateY(36px) scale(.94);animation-timing-function:cubic-bezier(.2,1.3,.4,1)}
+  5%,95%{opacity:1;visibility:visible;transform:none;animation-timing-function:ease-in}
+  100%{opacity:0;visibility:hidden;transform:translateY(20px) scale(.96)}
+}
+@keyframes toast-ring{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+@media (max-width:480px){.toast{--toast-inset:16px;left:var(--toast-inset)}}
+@media (prefers-reduced-motion:reduce){.toast,.toast__ring{animation:none}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;
+  background:linear-gradient(#d9f5e8,#b9e6d2);color:#12402f;
+  font:500 16px/1.4 ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding:30px 40px 26px}
+h1{margin:0;font:500 42px/1.1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.015em}
+p{margin:6px 0 0;color:#2a644f}
+.tools{display:flex;gap:10px}
+.btn{
+  min-width:92px;padding:11px 20px;border:0;border-radius:99px;background:#fff;color:inherit;
+  font:inherit;font-weight:600;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgb(10 80 58/.2);
+}
+.btn:hover{background:#effbf5}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.btn:has(:focus-visible){outline:3px solid #17795a;outline-offset:2px}
+.btn input{position:absolute;opacity:0;pointer-events:none}
+.btn :checked~.off,.btn :not(:checked)~.on{display:none}
+
+/* comb on the left, punched strip running off to the right */
+form{
+  --hole:28px;--turn:90deg;--x:1500%;--y:0%;
+  position:relative;isolation:isolate;flex:1;margin-bottom:64px;padding:28px 40px 36px 0;
+  display:grid;grid-auto-flow:column;
+  grid-template:repeat(10,minmax(26px,1fr))/170px repeat(16,minmax(0,1fr));
+  background:linear-gradient(90deg,#e3bd62,#f4d88f 70%,#cfa345) 0 0/40px 100% no-repeat;
+}
+form::before,form::after,.head{content:"";position:absolute;z-index:-1;pointer-events:none}
+form::before{inset:0 0 0 112px;background:#fffefa;box-shadow:0 1px 2px rgb(10 80 58/.18),0 16px 36px -14px rgb(10 80 58/.35)}
+form::after{inset:0;grid-area:1/2/-1/-1;background:repeating-linear-gradient(var(--turn),#edf9f3 0 25%,#0000 25% 50%)}
+.head{
+  inset:0 auto auto 0;width:6.25%;height:100%;grid-area:1/2/-1/-1;
+  background:linear-gradient(var(--turn),#8fe0bd00,#8fe0bd99);
+  animation:play 14s -5s linear infinite;
+}
+body:has(#play:not(:checked)) .head{animation-play-state:paused}
+@keyframes play{to{transform:translate(var(--x),var(--y))}}
+b{
+  align-self:center;display:flex;align-items:center;
+  width:calc(56px + var(--i)*7px);height:56%;margin-left:40px;padding-left:12px;border-radius:0 6px 6px 0;
+  background:linear-gradient(#f9e3a6,#dfb655);color:#4d3806;font-size:15px;
+  box-shadow:0 2px 3px rgb(70 50 0/.25);
+}
+form input{
+  appearance:none;-webkit-appearance:none;width:100%;height:100%;min-height:26px;margin:0;
+  display:grid;place-items:center;cursor:pointer;border-radius:8px;
+  background:linear-gradient(#cde5da 0 0) 50%/100% 1px no-repeat,linear-gradient(#dcede5 0 0) 50%/1px 100% no-repeat;
+}
+form input::before{content:"";width:6px;height:6px;border-radius:50%;background:#b3d5c6}
+form input:hover::before{width:var(--hole);height:var(--hole);background:#c4efdc}
+form input:checked::before{
+  width:var(--hole);height:var(--hole);background:#45bb94;
+  box-shadow:inset 0 4px 5px rgb(4 74 53/.5),0 1px 0 1px #fff;
+}
+form input:focus-visible{outline:2px solid #17795a;outline-offset:-3px}
+
+/* pressing Save sends the message up again */
+body:has(.save:focus) .toast{--toast-delay:0s}
+body:has(.save:active) :is(.toast,.toast__ring){animation:none}
+body:has(.save:active) .toast{opacity:0}
+
+@media (max-width:640px){
+  header{padding:20px 20px 16px}
+  h1{font-size:31px}
+  p{font-size:15px;margin-top:4px}
+  .btn{padding:9px 18px}
+  form{
+    --hole:20px;--turn:180deg;--x:0%;--y:1500%;
+    direction:rtl;grid-auto-flow:row;margin:0;padding:0 18px 92px;
+    grid-template:84px repeat(16,minmax(26px,1fr))/repeat(10,minmax(0,1fr));
+    background:linear-gradient(#e3bd62,#f4d88f 70%,#cfa345) 0 0/100% 18px no-repeat;
+  }
+  form::before{inset:46px 8px 0}
+  form::after,.head{grid-area:2/1/-1/-1}
+  .head{width:100%;height:6.25%}
+  b{
+    place-self:start center;align-items:flex-start;justify-content:center;
+    width:66%;height:calc(27px + var(--i)*3px);margin:18px 0 0;padding:3px 0 0;border-radius:0 0 5px 5px;
+    background:linear-gradient(90deg,#f9e3a6,#dfb655);
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .head{animation:none;transform:translate(calc(var(--x)*.267),calc(var(--y)*.267))}
+  .play{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Snow on the Boathouse</h1><p>Strip 2, C major, 72 beats a minute</p></div>
+  <div class="tools">
+    <label class="btn play"><input type="checkbox" id="play" checked aria-label="Playing"><span class="on">Pause</span><span class="off">Play</span></label>
+    <button class="btn save" type="button">Save</button>
+  </div>
+</header>
+
+<form id="melody" aria-label="Note grid, 16 steps of 10 notes">
+<b style="--i:1">E</b><b style="--i:2">D</b><b style="--i:3">C</b><b style="--i:4">B</b><b style="--i:5">A</b><b style="--i:6">G</b><b style="--i:7">F</b><b style="--i:8">E</b><b style="--i:9">D</b><b style="--i:10">C</b>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox checked>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox checked><input type=checkbox><input type=checkbox>
+<input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox><input type=checkbox>
+<i class="head"></i>
+</form>
+
+<!-- use:start -->
+<div class="toast" role="status">
+  <svg class="toast__icon" viewBox="0 0 40 40" aria-hidden="true">
+    <circle class="toast__ring" cx="20" cy="20" r="18" pathLength="1" transform="rotate(-90 20 20)"/>
+    <circle class="toast__dot" cx="20" cy="20" r="13"/>
+    <path class="toast__check" d="m14 20.5 4.2 4.2 8-8.7"/>
+  </svg>
+  <span class="toast__text">Melody saved</span>
+  <button class="toast__action" type="reset" form="melody">Undo</button>
+</div>
+<!-- use:end -->
+</body>
+</html>

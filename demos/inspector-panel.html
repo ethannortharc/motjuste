@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leeward Loft: Gannet</title>
+<style id="core">
+.inspector-panel{
+  --inspector-width:384px;     /* column width */
+  --inspector-accent:#1d4ed8;  /* sliders, toggles, focus */
+  --inspector-object:#e2312b;  /* colour of the object icon */
+  --inspector-ink:#141d3a;     /* text */
+  --inspector-muted:#56617f;   /* labels and units */
+  --inspector-well:#eff3fa;    /* field background */
+  --inspector-line:#d5ddeb;    /* rules and empty track */
+  box-sizing:border-box;width:var(--inspector-width);max-width:100%;height:100vh;height:100dvh;
+  margin:0 0 0 auto;overflow-y:auto;background:#fff;color:var(--inspector-ink);
+  border-left:1px solid var(--inspector-line);
+  font:500 15px/20px "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums
+}
+:where(.inspector-panel) :is(h2,p){margin:0}
+:where(.inspector-panel) input{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit}
+.inspector-panel :is(input,summary):focus-visible,.inspector-panel__segments label:has(:focus-visible){outline:2px solid var(--inspector-accent);outline-offset:2px}
+
+.inspector-panel__head{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.inspector-panel__head svg{width:36px;height:44px;fill:var(--inspector-object)}
+.inspector-panel__head h2{font-size:20px;line-height:24px;font-weight:700}
+.inspector-panel__head p{color:var(--inspector-muted)}
+.inspector-panel__head label{margin-left:auto}
+
+.inspector-panel__group{padding:0 20px 4px;border-top:1px solid var(--inspector-line)}
+.inspector-panel__group[open]{padding-bottom:18px}
+.inspector-panel__group summary{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;font-weight:700;list-style:none;cursor:pointer}
+.inspector-panel__group summary::-webkit-details-marker{display:none}
+.inspector-panel__group summary::after{content:"";width:6px;height:6px;margin-right:4px;border:solid var(--inspector-muted);border-width:0 2px 2px 0;rotate:-45deg}
+.inspector-panel__group[open] summary::after{rotate:45deg}
+
+.inspector-panel__fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inspector-panel__fields--split{grid-template-columns:1fr 132px}
+.inspector-panel__field{display:flex;align-items:center;gap:5px;height:38px;padding:0 11px;box-sizing:border-box;border-radius:8px;background:var(--inspector-well);color:var(--inspector-muted)}
+.inspector-panel__field:focus-within{box-shadow:inset 0 0 0 2px var(--inspector-accent)}
+.inspector-panel__field input{flex:1;width:0;height:100%;outline:0!important;text-align:right;font-weight:600;color:var(--inspector-ink)}
+
+.inspector-panel__segments{display:flex;padding:3px;border-radius:8px;background:var(--inspector-well)}
+.inspector-panel__segments label{flex:auto;display:grid;place-items:center;position:relative;border-radius:6px;font-size:14px;color:var(--inspector-muted);cursor:pointer}
+.inspector-panel__segments input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.inspector-panel__segments label:has(:checked){background:#fff;color:var(--inspector-accent);font-weight:600;box-shadow:0 1px 3px #141d3a38}
+
+/* swatches and sliders are radio groups; the checked one prints its data-value top right */
+.inspector-panel__swatches,.inspector-panel__slider{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.inspector-panel__slider{gap:4px 0}
+:is(.inspector-panel__swatches,.inspector-panel__slider) span{grid-column:1/-1;color:var(--inspector-muted)}
+:is(.inspector-panel__swatches,.inspector-panel__slider) input{grid-row:2;cursor:pointer}
+:is(.inspector-panel__swatches,.inspector-panel__slider) :checked::after{content:attr(data-value);position:absolute;top:0;right:0;font-weight:600}
+.inspector-panel__swatches input{height:34px;border-radius:8px;background:var(--c)}
+.inspector-panel__swatches :checked{box-shadow:inset 0 0 0 2px var(--inspector-accent),inset 0 0 0 5px #fff}
+.inspector-panel__slider input{--fill:0%;display:grid;place-items:center;height:26px;background:linear-gradient(90deg,var(--inspector-accent) var(--fill),var(--inspector-line) 0) center/100% 4px no-repeat}
+.inspector-panel__slider input:has(~ :checked){--fill:100%}
+.inspector-panel__slider input:checked{--fill:50%}
+.inspector-panel__slider input::before{content:"";width:4px;height:10px;border-radius:2px;background:inherit;background:linear-gradient(90deg,var(--inspector-accent) var(--fill),var(--inspector-line) 0)}
+.inspector-panel__slider input:checked::before{box-sizing:border-box;width:22px;height:22px;border:6px solid var(--inspector-accent);border-radius:50%;background:#fff}
+
+.inspector-panel__toggle{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--inspector-muted);cursor:pointer}
+.inspector-panel__toggle input{width:42px;height:24px;border-radius:12px;background:radial-gradient(circle,#fff 8.5px,#fff0 9.5px) -9px 0/100% 100% no-repeat #a9b4cb;cursor:pointer}
+.inspector-panel__toggle input:checked{background-color:var(--inspector-accent);background-position:9px 0}
+.inspector-panel__group > .inspector-panel__toggle{margin-top:12px}
+</style>
+<style id="scene">
+body{margin:0;background:#dfe9f8}
+.loft{--sail:#e2312b;--tail:150;--bridle:30deg;display:grid;grid-template-columns:minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden}
+.loft .inspector-panel{--inspector-object:var(--sail);position:relative;box-shadow:-18px 0 50px #1b3a8026}
+.stage{position:relative;overflow:hidden;color:#141d3a;font:500 15px/20px "Avenir Next","Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;
+  background:linear-gradient(#fff 2px,#fff0 0) 0 0/140px 140px,linear-gradient(90deg,#fff 2px,#fff0 0) 0 0/140px 140px,linear-gradient(#ffffff80 1px,#fff0 0) 0 0/28px 28px,linear-gradient(90deg,#ffffff80 1px,#fff0 0) 0 0/28px 28px,#dfe9f8}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage h1,.stage p{position:absolute;z-index:1;margin:0;left:28px}
+.stage h1{top:24px;font-size:18px;font-weight:700}
+.stage .sheet{top:46px;color:#4b5878}
+.stage .count{bottom:24px;color:#4b5878}
+
+.others{fill:#f3f7fd;stroke:#a9bbdb;stroke-width:2;stroke-linejoin:round}
+.sail{fill:var(--sail)}
+.edge{fill:none;stroke:#141d3a;stroke-width:4.2;stroke-linejoin:round}
+.tail{fill:none;stroke:#141d3a;stroke-width:3;stroke-dasharray:var(--tail) 999}
+.bows use{fill:var(--sail);opacity:calc(var(--tail)/30 - var(--i) + 1)}
+.string{fill:none;stroke:#141d3a;stroke-width:2;vector-effect:non-scaling-stroke}
+.legs{transform:scaleX(calc(1.6*tan(var(--bridle))))}
+.tow{transform:translateX(calc(-160px*tan(var(--bridle))))}
+.select{fill:none;stroke:#1d4ed8;stroke-width:3}
+.select use{fill:#fff}
+.badge rect{fill:#1d4ed8}
+.badge text{fill:#fff;font-size:15px;font-weight:600;text-anchor:middle}
+
+.loft:has([value=marigold]:checked){--sail:#f5ae14}
+.loft:has([value=green]:checked){--sail:#0f8f6c}
+.loft:has([value=sky]:checked){--sail:#4aaeea}
+.loft:has([value=cobalt]:checked){--sail:#1d4ed8}
+.loft:has([value=plum]:checked){--sail:#7b2f7e}
+.loft:has([value="60"]:checked){--tail:60}
+.loft:has([value="90"]:checked){--tail:90}
+.loft:has([value="120cm"]:checked){--tail:120}
+.loft:has([value="180"]:checked){--tail:180}
+.loft:has([value="20deg"]:checked){--bridle:20deg}
+.loft:has([value="25deg"]:checked){--bridle:25deg}
+.loft:has([value="35deg"]:checked){--bridle:35deg}
+.loft:has([value="40deg"]:checked){--bridle:40deg}
+.loft:has([value=stitched]:checked) .edge{stroke-dasharray:11 7}
+.loft:has([value=none]:checked) .edge,
+.loft:has([name=band]:not(:checked)) .band,
+.loft:has([name=bows]:not(:checked)) .bows,
+.loft:has([name=show]:not(:checked)) .kite{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .sail,.bows use,.legs,.tow,.tail{transition:.25s}
+}
+@media (max-width:1180px),(max-height:700px){.badge{display:none}}
+@media (max-width:760px){
+  .loft{grid-template:310px minmax(0,1fr)/100%}
+  .loft .inspector-panel{width:100%;height:auto;border:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px #1b3a802e}
+  .stage svg{inset:-8px 0 auto;height:calc(100% + 37px)}
+  .stage h1{top:12px;left:16px;font-size:15px}
+  .stage p{display:none}
+}
+</style>
+</head>
+<body>
+<div class="loft">
+<main class="stage">
+  <h1>Leeward Loft</h1>
+  <p class="sheet">Harbour Regatta, sheet 3</p>
+  <p class="count">3 kites on this sheet, 1 selected</p>
+  <svg viewBox="0 0 900 800" role="img" aria-label="A diamond kite on the drawing sheet, selected, with a blue outline and handles">
+    <defs>
+      <path id="bow" d="M0 0-10-24Q0-18 10-24ZM0 0-10 24Q0 18 10 24Z"/>
+      <rect id="grip" x="-7.500" y="-7.500" width="15" height="15" rx="2"/>
+    </defs>
+    <g class="others">
+      <path d="M118 200 168 240 118 340 68 240ZM118 200V340M68 240H168M118 340q-16 30 4 56t-4 54"/>
+      <path d="M752 170 852 290 752 262 652 290ZM752 170V262M752 262q22 34 0 62t6 58"/>
+    </g>
+    <g class="kite">
+      <path class="tail" pathLength="180" d="M356.300 545.400A66.800 66.800 0 0 0 407.800 624.700A120.300 120.300 0 0 0 506.900 601.800A75.200 75.200 0 0 1 603.500 605.200A601.600 601.600 0 0 1 675 681.900A66.800 66.800 0 0 0 768.800 693.400A200.500 200.500 0 0 0 831.300 610.500"/>
+      <g class="bows">
+        <use href="#bow" style="--i:1" transform="translate(407.800 624.700) rotate(12)"/>
+        <use href="#bow" style="--i:2" transform="translate(506.900 601.800) rotate(-38)"/>
+        <use href="#bow" style="--i:3" transform="translate(603.500 605.200) rotate(42)"/>
+        <use href="#bow" style="--i:4" transform="translate(675 681.900) rotate(52)"/>
+        <use href="#bow" style="--i:5" transform="translate(768.800 693.400) rotate(-38)"/>
+        <use href="#bow" style="--i:6" transform="translate(831.300 610.500) rotate(-68)"/>
+      </g>
+    </g>
+    <g transform="rotate(12 400 340)">
+      <g class="kite">
+        <path class="sail" d="M400 130 568 256 400 550 232 256Z"/>
+        <path class="band" fill="#fff" d="M265.600 314.800 400 430 534.400 314.800 497.400 379.500 400 463 302.600 379.500Z"/>
+        <path fill="#141d3a" opacity=".13" d="M400 130 568 256 400 550Z"/>
+        <path class="string" opacity=".55" d="M400 130V550M232 256H568"/>
+        <path class="edge" d="M400 130 568 256 400 550 232 256Z"/>
+        <g transform="translate(400 200)">
+          <path class="string legs" d="M0 0-100 160 0 270"/>
+          <g class="tow"><path class="string" d="M0 160q-260 190-700 230"/><circle cy="160" r="7" fill="#fff" stroke="#141d3a" stroke-width="3"/></g>
+        </g>
+      </g>
+      <g class="select">
+        <path d="M232 130H568V550H232ZM400 130V96"/>
+        <circle cx="400" cy="92" r="8" fill="#fff"/>
+        <use href="#grip" x="232" y="130"/><use href="#grip" x="400" y="130"/><use href="#grip" x="568" y="130"/>
+        <use href="#grip" x="232" y="340"/><use href="#grip" x="568" y="340"/>
+        <use href="#grip" x="232" y="550"/><use href="#grip" x="400" y="550"/><use href="#grip" x="568" y="550"/>
+      </g>
+      <g class="badge"><rect x="240" y="566" width="118" height="28" rx="6"/><text x="299" y="585">96 × 120 cm</text></g>
+    </g>
+  </svg>
+</main>
+<!-- use:start -->
+<aside class="inspector-panel" aria-label="Properties of Gannet">
+  <header class="inspector-panel__head">
+    <svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 0 35 13 18 44 1 13Z"/></svg>
+    <div><h2>Gannet</h2><p>Diamond kite</p></div>
+    <label class="inspector-panel__toggle">Show <input type="checkbox" name="show" checked></label>
+  </header>
+  <details class="inspector-panel__group" open>
+    <summary>Size</summary>
+    <div class="inspector-panel__fields">
+      <label class="inspector-panel__field">Span <input inputmode="decimal" value="96"> cm</label>
+      <label class="inspector-panel__field">Spine <input inputmode="decimal" value="120"> cm</label>
+      <label class="inspector-panel__field">Tilt <input inputmode="decimal" value="12"> °</label>
+      <label class="inspector-panel__field">Cross spar <input inputmode="decimal" value="30"> %</label>
+    </div>
+  </details>
+  <details class="inspector-panel__group" open>
+    <summary>Fill</summary>
+    <div class="inspector-panel__swatches" role="radiogroup" aria-label="Sail colour">
+      <span>Sail colour</span>
+      <input type="radio" name="sail" value="red" data-value="Kite red" aria-label="Kite red" style="--c:#e2312b" checked>
+      <input type="radio" name="sail" value="marigold" data-value="Marigold" aria-label="Marigold" style="--c:#f5ae14">
+      <input type="radio" name="sail" value="green" data-value="Sea green" aria-label="Sea green" style="--c:#0f8f6c">
+      <input type="radio" name="sail" value="sky" data-value="Sky" aria-label="Sky" style="--c:#4aaeea">
+      <input type="radio" name="sail" value="cobalt" data-value="Cobalt" aria-label="Cobalt" style="--c:#1d4ed8">
+      <input type="radio" name="sail" value="plum" data-value="Plum" aria-label="Plum" style="--c:#7b2f7e">
+    </div>
+    <label class="inspector-panel__toggle">White chevron <input type="checkbox" name="band" checked></label>
+  </details>
+  <details class="inspector-panel__group" open>
+    <summary>Border</summary>
+    <div class="inspector-panel__fields inspector-panel__fields--split">
+      <div class="inspector-panel__segments" role="radiogroup" aria-label="Border style">
+        <label><input type="radio" name="edge" value="solid" checked>Solid</label>
+        <label><input type="radio" name="edge" value="stitched">Stitched</label>
+        <label><input type="radio" name="edge" value="none">None</label>
+      </div>
+      <label class="inspector-panel__field">Width <input inputmode="decimal" value="12"> mm</label>
+    </div>
+  </details>
+  <details class="inspector-panel__group" open>
+    <summary>Tail</summary>
+    <div class="inspector-panel__slider" role="radiogroup" aria-label="Tail length">
+      <span>Tail length</span>
+      <input type="radio" name="tail" value="60" data-value="60 cm" aria-label="60 cm">
+      <input type="radio" name="tail" value="90" data-value="90 cm" aria-label="90 cm">
+      <input type="radio" name="tail" value="120cm" data-value="120 cm" aria-label="120 cm">
+      <input type="radio" name="tail" value="150" data-value="150 cm" aria-label="150 cm" checked>
+      <input type="radio" name="tail" value="180" data-value="180 cm" aria-label="180 cm">
+    </div>
+    <label class="inspector-panel__toggle">Bows <input type="checkbox" name="bows" checked></label>
+  </details>
+  <details class="inspector-panel__group" open>
+    <summary>Bridle</summary>
+    <div class="inspector-panel__slider" role="radiogroup" aria-label="Bridle angle">
+      <span>Bridle angle</span>
+      <input type="radio" name="bridle" value="20deg" data-value="20°" aria-label="20°">
+      <input type="radio" name="bridle" value="25deg" data-value="25°" aria-label="25°">
+      <input type="radio" name="bridle" value="30deg" data-value="30°" aria-label="30°" checked>
+      <input type="radio" name="bridle" value="35deg" data-value="35°" aria-label="35°">
+      <input type="radio" name="bridle" value="40deg" data-value="40°" aria-label="40°">
+    </div>
+  </details>
+</aside>
+<!-- use:end -->
+</div>
+</body>
+</html>

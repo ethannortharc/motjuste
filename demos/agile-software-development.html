@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holm Ferry app, two weeks at a time</title>
+<style id="scene">
+:root{--sea:#cbe4e1;--ink:#12303f;--red:#dd3f22;--sun:#ffcf33;--pale:#d9ebe9;--teal:#1f7a80}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{min-height:100vh;overflow-x:hidden;font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;color:var(--ink)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;min-height:570px;overflow:visible}
+.tall{display:none;width:100%;max-width:560px;height:auto;margin:0 auto}
+text{fill:var(--ink);font-size:19px}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.h{font-size:27px;font-weight:700}
+.q{font-size:21px;font-weight:700}
+.old{text-decoration:line-through}
+.thread{fill:none;stroke:var(--red);stroke-width:14}
+.token{fill:none;stroke:var(--ink);stroke-width:25;stroke-linecap:round;stroke-dasharray:.01 100;stroke-dashoffset:-46;animation:go 30s linear infinite}
+.back{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:9 7;animation:up 1.6s linear infinite}
+.ship{fill:none;stroke:var(--ink);stroke-width:4}
+.ink{fill:var(--ink)}
+.sun{fill:var(--sun)}
+.new{color:var(--sun)}
+.set{color:var(--pale)}
+.tall .thread{stroke-width:10}
+.tall .token{stroke-width:18}
+.tall .t{font-size:15px}
+.tall .q{font-size:16px}
+@keyframes go{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes up{to{stroke-dashoffset:-16}}
+@media (max-width:900px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.token,.back{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="man"><circle cy="-14" r="11" fill="currentColor"/><path d="M-16 22v-2a16 17 0 0 1 32 0v2z" fill="currentColor"/></g>
+<g id="loop">
+<use href="#man" x="-32" y="-8" color="#12303f"/>
+<use href="#man" y="-8" x="32" color="#4583a3"/>
+<use href="#man" y="-2" color="#1f7a80"/>
+<text class="m b" y="-78">team picks</text>
+<text class="e" x="96" y="-36">build</text>
+<text class="e" x="92" y="54">test</text>
+<text class="m b" y="100">ship</text>
+<text x="-90" y="54">improve</text>
+<path d="M120-3l5 5 5-5M-130 3l5-5 5 5" fill="none" stroke="#fff" stroke-width="3"/>
+</g>
+<g id="phone">
+<rect class="ink" width="200" height="335" rx="24"/>
+<rect x="8" y="8" width="184" height="319" rx="17" fill="#fff"/>
+<text class="b" x="22" y="41">Holm Ferry</text>
+<rect x="18" y="54" width="164" height="104" rx="5" fill="#d9ebe9"/>
+<text class="b" x="30" y="81">08:10</text><text class="e" x="170" y="81">Brae</text>
+<text class="b" x="30" y="112">09:40</text><text class="e" x="170" y="112">Holm</text>
+<text class="b" x="30" y="143">11:20</text><text class="e" x="170" y="143">Brae</text>
+</g>
+<g id="late">
+<rect x="18" y="166" width="164" height="52" rx="5" fill="currentColor"/>
+<text class="b m" x="100" y="199">12 min late</text>
+</g>
+<g id="tick">
+<path d="M18 226h164v34a9 9 0 0 0 0 18v36H18v-36a9 9 0 0 0 0-18z" fill="currentColor"/>
+<text class="b m" x="100" y="252">Ticket</text>
+<text class="m" x="100" y="275">works offline</text>
+<path d="M44 296h112" stroke="#12303f" stroke-width="20" stroke-dasharray="3 3 6 4 2 5"/>
+</g>
+<g id="col">
+<use href="#loop" y="235"/>
+<path class="ship" d="M0 367v18"/>
+<path class="ink" d="M-10 380h20L0 395z"/>
+<use href="#phone" x="-100" y="398"/>
+</g>
+<g id="ask">
+<path class="back" d="M0 480V130"/>
+<path class="ink" d="M-11 136h22L0 119z"/>
+<use href="#man" transform="translate(0 640) scale(1.8)" color="#12303f"/>
+</g>
+<g id="row">
+<use href="#loop" transform="translate(104 92.5) scale(.74)"/>
+<path class="ship" d="M104 190v10h96" style="stroke-width:3"/>
+<path class="ink" d="M199 193l13 7-13 7z"/>
+<use href="#phone" transform="translate(214 20) scale(.74)"/>
+<use href="#man" transform="translate(29 239) scale(.95)" color="#12303f"/>
+<path class="sun" d="M62 212h134v52H62v-20l-13-8 13-8z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A thread makes three two-week loops. Each loop ships a working ferry app, riders answer, and their answer changes what the next loop builds.">
+<path class="thread" d="M-2000 110H200M1040 110H3300"/>
+<path class="thread" d="M0 110H200a125 125 0 0 1 0 250a125 125 0 0 1 0-250H620a125 125 0 0 1 0 250a125 125 0 0 1 0-250H1040a125 125 0 0 1 0 250a125 125 0 0 1 0-250H1280"/>
+<path class="token" pathLength="100" d="M-20 110H200a125 125 0 0 1 0 250a125 125 0 0 1 0-250H620a125 125 0 0 1 0 250a125 125 0 0 1 0-250H1040a125 125 0 0 1 0 250a125 125 0 0 1 0-250H1300"/>
+<use href="#col" x="200"/><use href="#col" x="620"/><use href="#col" x="1040"/>
+<use href="#late" class="new" x="520" y="398"/>
+<use href="#late" class="set" x="940" y="398"/>
+<use href="#tick" class="new" x="940" y="398"/>
+<use href="#ask" x="410"/><use href="#ask" x="830"/><use href="#ask" x="1218"/>
+
+<g class="m">
+<text class="h" x="200" y="48">Weeks 1–2</text>
+<text x="200" y="80">a small, real start</text>
+<text class="h" x="620" y="48">Weeks 3–4</text>
+<text x="620" y="80">now testing on the pier</text>
+<text class="h" x="1040" y="48">Weeks 5–6</text>
+<text x="1040" y="80">now working in pairs</text>
+
+<path class="sun" d="M342 196h136v76H342zM762 196h136v76H762z"/>
+<text class="old" x="410" y="226">seat map</text>
+<text class="b" x="410" y="256">delays</text>
+<text class="old" x="830" y="226">snack menu</text>
+<text class="b" x="830" y="256">offline ticket</text>
+
+<path class="sun" d="M328 478h164v86h-70l-12 16-12-16h-70zM748 478h164v86h-70l-12 16-12-16h-70zM1166 478h104v86h-40l-12 16-12-16h-40z"/>
+<text class="q" x="410" y="515">Is my boat</text>
+<text class="q" x="410" y="543">late again?</text>
+<text class="q" x="830" y="515">No signal</text>
+<text class="q" x="830" y="543">on the pier!</text>
+<text class="q" x="1218" y="515">And my</text>
+<text class="q" x="1218" y="543">dog?</text>
+
+<text class="q" x="200" y="769">40 riders use it</text>
+<text class="q" x="620" y="769">300 riders use it</text>
+<text class="q" x="1040" y="769">1,100 riders use it</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 1000" role="img" aria-label="A thread makes three two-week loops down the page. Each loop ships a working ferry app, riders answer, and their answer changes what the next loop builds.">
+<path class="thread" d="M-10 40H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20v248a20 20 0 0 1-20 20H34a25 25 0 0 0 0 50H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20v248a20 20 0 0 1-20 20H34a25 25 0 0 0 0 50H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20V1010"/>
+<path class="token" pathLength="100" d="M-10 40H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20v248a20 20 0 0 1-20 20H34a25 25 0 0 0 0 50H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20v248a20 20 0 0 1-20 20H34a25 25 0 0 0 0 50H104a92.5 92.5 0 0 1 0 185a92.5 92.5 0 0 1 0-185H358a20 20 0 0 1 20 20V1010"/>
+<use href="#row" y="40"/><use href="#row" y="378"/><use href="#row" y="716"/>
+<use href="#late" class="new" transform="translate(214 398) scale(.74)"/>
+<use href="#late" class="set" transform="translate(214 736) scale(.74)"/>
+<use href="#tick" class="new" transform="translate(214 736) scale(.74)"/>
+
+<text class="t" x="44" y="23"><tspan class="b">Weeks 1–2</tspan><tspan dx="12">40 riders use it</tspan></text>
+<text class="t" x="44" y="361"><tspan class="b">Weeks 3–4</tspan><tspan dx="12">300 riders use it</tspan></text>
+<text class="t" x="44" y="699"><tspan class="b">Weeks 5–6</tspan><tspan dx="12">1,100 riders use it</tspan></text>
+
+<g class="m">
+<text class="q" x="129" y="274">Is my boat</text>
+<text class="q" x="129" y="294">late again?</text>
+<text class="q" x="129" y="612">No signal</text>
+<text class="q" x="129" y="632">on the pier!</text>
+<text class="q" x="129" y="950">And my</text>
+<text class="q" x="129" y="970">dog?</text>
+<path class="sun" d="M150 315h200v26H150zM150 653h200v26H150z"/>
+<text class="t" x="250" y="333"><tspan class="old">seat map</tspan><tspan class="b" dx="12">delays</tspan></text>
+<text class="t" x="250" y="671"><tspan class="old">snack menu</tspan><tspan class="b" dx="12">offline ticket</tspan></text>
+</g>
+<path class="ship" d="M129 304v18M129 642v18" style="stroke-width:3"/>
+</svg>
+</body>
+</html>

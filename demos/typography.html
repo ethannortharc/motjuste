@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arrel Ford river notice</title>
+<style id="core">
+.typography {
+  --family: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-size: 22px;                              /* reading size */
+  --text-weight: 400;                             /* the explanation */
+  --action-weight: 600;                           /* what to do next */
+  --leading: 1.55;                                /* line height of the reading text */
+  --measure: 42ch;                                /* longest line of the reading text */
+  --title-size: clamp(3.4rem, 8.4vw, 6.75rem);    /* the message, seen first */
+  --title-weight: 800;
+  --title-leading: .98;                           /* large type needs less */
+  --title-tracking: -.025em;
+  --gap: 1.4em;                                   /* space between message and text */
+  font: var(--text-weight) var(--text-size)/var(--leading) var(--family);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.typography__title {
+  margin: 0;
+  font-size: var(--title-size);
+  font-weight: var(--title-weight);
+  line-height: var(--title-leading);
+  letter-spacing: var(--title-tracking);
+  text-wrap: balance;
+}
+.typography__body {
+  max-width: var(--measure);
+  margin-top: var(--gap);
+}
+.typography__body p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.typography__body p + p { margin-top: .75em; }
+.typography__body .typography__action { font-weight: var(--action-weight); }
+
+/* The same markup with every decision taken out */
+.typography--flat {
+  --title-size: var(--text-size);
+  --title-weight: var(--text-weight);
+  --action-weight: var(--text-weight);
+  --title-tracking: 0;
+  --title-leading: 1.1;
+  --leading: 1.1;
+}
+.typography--flat * { display: inline; }
+</style>
+<style id="scene">
+:root { --slate: #b4bfc3; --moss: #b7c382; --ink: #1a2529; --mark: #3a480f; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--moss);
+  color: var(--ink);
+}
+main {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.before { padding: 34px 56px 40px; background: var(--slate); }
+.after { position: relative; padding: 52px 56px 64px 206px; }
+.tag {
+  margin: 0 0 8px;
+  font: 400 15px/20px "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.after .tag { position: absolute; left: 56px; top: 64px; }
+
+/* Dimension marks, drawn on the reusable parts without touching their markup */
+.after :is(.typography__title, .typography__body, .typography__body p) { position: relative; }
+.after .typography__title::before,
+.after .typography__body p::before,
+.after .typography__body p:first-child::after,
+.after .typography__body::after {
+  --l: linear-gradient(var(--mark), var(--mark));
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: var(--mark);
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.after .typography__title::before,
+.after .typography__body p::before {
+  content: "Weight 400";
+  content: "Weight 400" / "";
+  top: 6%;
+  bottom: 8%;
+  right: 100%;
+  width: 130px;
+  margin-right: 16px;
+  padding-right: 22px;
+  justify-content: flex-end;
+  background:
+    var(--l) right 5px top 0 / 1px 100% no-repeat,
+    var(--l) right 0 top 0 / 11px 1px no-repeat,
+    var(--l) right 0 bottom 0 / 11px 1px no-repeat;
+}
+.after .typography__title::before { content: "Weight 800"; content: "Weight 800" / ""; }
+.after .typography__body .typography__action::before { content: "Weight 600"; content: "Weight 600" / ""; }
+
+/* From the first baseline to the second */
+.after .typography__body p:first-child::after {
+  content: "Line height 1.55";
+  content: "Line height 1.55" / "";
+  left: calc(100% + 10px);
+  top: calc(var(--text-size) * (var(--leading) * .5 + .33));
+  height: calc(var(--text-size) * var(--leading));
+  padding-left: 42px;
+  background:
+    var(--l) 24px 0 / 1px 100% no-repeat,
+    var(--l) 0 0 / 30px 1px no-repeat,
+    var(--l) 0 100% / 30px 1px no-repeat;
+}
+.after .typography__body::after {
+  content: "Measure 42ch";
+  content: "Measure 42ch" / "";
+  left: 0;
+  right: 0;
+  top: calc(100% + 14px);
+  padding-top: 15px;
+  justify-content: center;
+  background:
+    var(--l) 0 5px / 100% 1px no-repeat,
+    var(--l) 0 0 / 1px 11px no-repeat,
+    var(--l) 100% 0 / 1px 11px no-repeat;
+}
+
+@media (max-width: 900px) {
+  .before { padding: 14px 20px 20px; }
+  .after { padding: 14px 20px 62px; }
+  .tag { margin-bottom: 4px; font-size: 14px; }
+  .after .tag { position: static; margin-bottom: 28px; }
+  main .typography { --text-size: 17px; --measure: 27ch; }
+  .after .typography__body p { margin-top: 32px; }
+
+  .after .typography__title::before,
+  .after .typography__body p::before {
+    inset: auto 0 100% 0;
+    width: auto;
+    height: 18px;
+    margin: 0 0 4px;
+    padding: 0;
+    justify-content: flex-start;
+    font-size: 12px;
+    background: var(--l) 84px 50% / 100% 1px no-repeat;
+  }
+  .after .typography__body p:first-child::after {
+    left: calc(100% + 6px);
+    width: 62px;
+    padding-left: 16px;
+    font-size: 12px;
+    white-space: normal;
+    background:
+      var(--l) 7px 0 / 1px 100% no-repeat,
+      var(--l) 2px 0 / 11px 1px no-repeat,
+      var(--l) 2px 100% / 11px 1px no-repeat;
+  }
+  .after .typography__body::after {
+    content: "Measure 27ch";
+    content: "Measure 27ch" / "";
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="before">
+    <p class="tag">Before</p>
+    <article class="typography typography--flat">
+      <h2 class="typography__title">Do not cross above knee depth.</h2>
+      <div class="typography__body">
+        <p>The Arrel rises within an hour of rain, and the ford can look calm while the current underneath is strong. Moving water at your knees is enough to take you off your feet.</p>
+        <p class="typography__action">Turn back, or use the footbridge 4&nbsp;km upstream. It is open all year.</p>
+      </div>
+    </article>
+  </section>
+  <section class="after">
+    <p class="tag">After</p>
+    <!-- use:start -->
+    <article class="typography">
+      <h2 class="typography__title">Do not cross above knee depth.</h2>
+      <div class="typography__body">
+        <p>The Arrel rises within an hour of rain, and the ford can look calm while the current underneath is strong. Moving water at your knees is enough to take you off your feet.</p>
+        <p class="typography__action">Turn back, or use the footbridge 4&nbsp;km upstream. It is open all year.</p>
+      </div>
+    </article>
+    <!-- use:end -->
+  </section>
+</main>
+</body>
+</html>

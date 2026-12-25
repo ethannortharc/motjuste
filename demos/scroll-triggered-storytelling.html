@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Low Lantern: a descent in four parts</title>
+<style id="core">
+@property --sts-n { syntax: "<integer>"; inherits: true; initial-value: 1; }
+
+.scroll-triggered-storytelling {
+  --height: 100dvh;      /* the window the story plays in */
+  --chapters: 4;         /* number of sections */
+  --length: 1.5;         /* screens of travel per chapter */
+  --peek: 20cqh;         /* previous chapter left in view after a jump */
+  --c1: #cdeee6; --c2: #3fa9b5; --c3: #123f78; --c4: #060a1a; /* one colour per chapter */
+  --accent: #ff6a3d;     /* position marker */
+  --glow: #ffdf8a;       /* final call to action */
+  --seam: 44px;          /* height of the wave between chapters */
+  position: relative; box-sizing: border-box; overflow: hidden auto;
+  width: 100%; height: var(--height); min-height: 440px;
+  container-type: size; contain-intrinsic-size: min(90vw, 1200px) 640px; /* keeps its width inside flex, grid or inline parents */
+  scroll-timeline: --sts-story y;
+  background: var(--c4); scrollbar-width: thin; scrollbar-color: var(--accent) var(--c4);
+  font: 500 clamp(16px, 1.35cqw, 19px)/1.5 Futura, "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+.scroll-triggered-storytelling__chapter:nth-of-type(1), .scroll-triggered-storytelling__stop:nth-of-type(1) { --bg: var(--c1); --next: var(--c2); --ink: #08283a; --size: 1; }
+.scroll-triggered-storytelling__chapter:nth-of-type(2), .scroll-triggered-storytelling__stop:nth-of-type(2) { --bg: var(--c2); --next: var(--c3); --ink: #06202e; --size: 1.08; }
+.scroll-triggered-storytelling__chapter:nth-of-type(3), .scroll-triggered-storytelling__stop:nth-of-type(3) { --bg: var(--c3); --next: var(--c4); --ink: #eafcf6; --size: 1.18; }
+.scroll-triggered-storytelling__chapter:nth-of-type(4), .scroll-triggered-storytelling__stop:nth-of-type(4) { --bg: var(--c4); --next: var(--c4); --ink: #eafcf6; --size: 1.34; }
+
+/* chapters: tall, coloured, joined by a wave */
+.scroll-triggered-storytelling__chapter {
+  position: relative; overflow: clip; box-sizing: border-box;
+  min-height: calc(var(--length) * 100cqh); padding-block: 12cqh 24cqh;
+  scroll-margin-top: var(--peek); view-timeline: --sts-chapter y;
+  color: var(--ink); background: linear-gradient(var(--bg) 40%, color-mix(in oklab, var(--bg), var(--next) 25%));
+}
+.scroll-triggered-storytelling__chapter:not(:last-of-type)::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: var(--seam); background: var(--next);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40' viewBox='0 0 200 40'%3E%3Cpath d='M0 20Q50 0 100 20T200 20V40H0z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--wave) 0 0/auto 100% repeat-x; mask: var(--wave) 0 0/auto 100% repeat-x;
+}
+.scroll-triggered-storytelling__layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
+.scroll-triggered-storytelling__copy { position: sticky; top: 22cqh; z-index: 3; width: 31cqw; margin-left: clamp(24px, 5.6cqw, 110px); }
+.scroll-triggered-storytelling__copy small { font-size: 14px; letter-spacing: .03em; }
+.scroll-triggered-storytelling__copy h2 { margin: .28em 0 .4em; font-size: calc(clamp(30px, 3.4cqw, 62px) * var(--size)); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.scroll-triggered-storytelling__copy p { margin: 0; max-width: 21em; }
+.scroll-triggered-storytelling__cta {
+  margin-top: 28px; padding: 15px 28px; border: 0; border-radius: 99px; cursor: pointer;
+  font: inherit; font-weight: 700; color: #221503; background: var(--glow);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--glow) 22%, transparent), 0 0 70px 8px color-mix(in srgb, var(--glow) 55%, transparent);
+}
+.scroll-triggered-storytelling__cta:hover { background: #fff3cf; }
+.scroll-triggered-storytelling :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* pinned: the actor and the progress chart stay put while chapters pass */
+.scroll-triggered-storytelling__pinned { position: sticky; top: 0; z-index: 2; height: 100cqh; margin-bottom: -100cqh; overflow: clip; pointer-events: none; }
+.scroll-triggered-storytelling__actor { position: absolute; left: 50%; top: 50%; width: 22cqw; translate: -50% -50%; transform: rotate(5deg); overflow: visible; }
+.scroll-triggered-storytelling__progress { position: absolute; inset: 24px 24px 24px auto; width: 148px; display: grid; grid-auto-rows: 1fr; border-radius: 18px; box-shadow: 0 0 0 4px #fffaf0, 0 14px 40px #02061455; pointer-events: auto; }
+.scroll-triggered-storytelling__stop { display: flex; flex-direction: column; padding: 12px; color: var(--ink); background: var(--bg); font-size: 14px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.scroll-triggered-storytelling__stop:first-of-type { border-radius: 18px 18px 0 0; }
+.scroll-triggered-storytelling__stop:last-of-type { border-radius: 0 0 18px 18px; }
+.scroll-triggered-storytelling__stop small { display: block; font-size: 12px; font-weight: 500; }
+.scroll-triggered-storytelling__stop svg { width: 38px; height: 38px; margin-top: auto; }
+.scroll-triggered-storytelling__marker { display: none; position: absolute; top: 0; inset-inline: -8px; box-sizing: border-box; height: calc(100% / (var(--chapters) * var(--length))); place-items: center end; padding: 6px 10px; border: 4px solid var(--accent); border-radius: 16px; pointer-events: none; }
+.scroll-triggered-storytelling__marker svg { width: 50px; }
+.scroll-triggered-storytelling__marker::before { counter-reset: n var(--sts-n) all var(--chapters); content: counter(n) " / " counter(all); position: absolute; right: calc(100% + 10px); padding: 3px 11px; border-radius: 99px; font-size: 15px; font-weight: 700; white-space: nowrap; color: #230b03; background: var(--accent); }
+
+@container (max-width: 700px) {
+  .scroll-triggered-storytelling__copy { width: calc(100cqw - 108px); }
+  .scroll-triggered-storytelling__layer { top: var(--drop, 30cqh); height: calc(100% - var(--drop, 30cqh)); opacity: .55; }
+  .scroll-triggered-storytelling__actor { left: 40%; top: 82%; width: 170px; }
+  .scroll-triggered-storytelling__progress { right: 16px; width: 42px; }
+  .scroll-triggered-storytelling__stop > * { display: none; }
+  .scroll-triggered-storytelling__marker { place-items: center; padding: 6px 0; }
+  .scroll-triggered-storytelling__marker svg { width: 34px; }
+  .scroll-triggered-storytelling__marker::before { position: static; padding: 2px 6px; font-size: 13px; }
+}
+
+/* scroll position is the clock; without support, chapters, pinning and the scrollbar still tell it */
+@supports (animation-timeline: scroll()) {
+  .scroll-triggered-storytelling { scrollbar-width: none; }
+  .scroll-triggered-storytelling__marker { display: grid; animation: sts-travel linear both; animation-timeline: --sts-story; }
+  .scroll-triggered-storytelling__build { animation: sts-build linear both; animation-timeline: --sts-story; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-triggered-storytelling__layer { animation: sts-drift linear both; animation-timeline: --sts-chapter; }
+    .scroll-triggered-storytelling__copy { animation: sts-reveal linear both; animation-timeline: --sts-chapter; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-triggered-storytelling { scroll-behavior: smooth; }
+  .scroll-triggered-storytelling__actor { animation: sts-bob 4s ease-in-out infinite alternate; }
+}
+@keyframes sts-travel { to { top: 100%; translate: 0 -100%; --sts-n: var(--chapters); } }
+@keyframes sts-build { 0% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes sts-drift { from { transform: translateY(var(--shift, 8cqh)); } to { transform: translateY(calc(var(--shift, 8cqh) * -1)); } }
+@keyframes sts-reveal { 0%, 20% { opacity: 0; } 30%, 80% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes sts-bob { from { transform: translateY(-6px) rotate(3deg); } to { transform: translateY(8px) rotate(7deg); } }
+</style>
+<style id="scene">
+body { margin: 0; height: 100dvh; overflow: hidden; background: #060a1a; }
+
+/* open the story on chapter three, then let go */
+#dive-3 { scroll-snap-align: start; scroll-initial-target: nearest; }
+.scroll-triggered-storytelling { animation: scene-open .5s; }
+@keyframes scene-open { from, to { scroll-snap-type: y mandatory; } }
+
+/* bubbles trailing from the propeller */
+.scene-bubbles {
+  position: fixed; left: 38%; top: 6%; width: 60px; height: 40%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='180' fill='none' stroke='%23fff' stroke-width='2'%3E%3Ccircle cx='22' cy='24' r='7'/%3E%3Ccircle cx='40' cy='66' r='4'/%3E%3Ccircle cx='18' cy='104' r='3'/%3E%3Ccircle cx='34' cy='146' r='9'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(transparent, #000 80%); mask: linear-gradient(transparent, #000 80%);
+}
+@media (prefers-reduced-motion: no-preference) { .scene-bubbles { animation: scene-rise 7s linear infinite; } }
+@keyframes scene-rise { to { background-position: 0 -180px; } }
+@media (max-width: 700px) { .scene-bubbles { display: none; } }
+
+.scene-card { box-sizing: border-box; width: min(360px, calc(100vw - 48px)); padding: 28px; border: 0; border-radius: 20px; color: #08283a; background: #fffaf0; font: 500 17px/1.5 Futura, "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif; }
+.scene-card::backdrop { background: #02040ccc; }
+.scene-card strong { font-size: 26px; line-height: 1.15; }
+.scene-card p { margin: 10px 0 20px; }
+.scene-card button { padding: 10px 20px; border: 0; border-radius: 99px; font: inherit; font-weight: 700; color: #230b03; background: #ff6a3d; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="scroll-triggered-storytelling" tabindex="0" aria-label="The Low Lantern, a story in four chapters">
+  <div class="scroll-triggered-storytelling__pinned">
+    <svg class="scroll-triggered-storytelling__actor" viewBox="0 0 240 140" aria-hidden="true">
+      <defs>
+        <linearGradient id="beam"><stop stop-color="#ffdf8a" stop-opacity=".85"/><stop offset="1" stop-color="#ffdf8a" stop-opacity="0"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+        <pattern id="plankton" width="210" height="190" patternUnits="userSpaceOnUse"><g fill="#9ff5e2"><circle cx="24" cy="40" r="2.5"/><circle cx="120" cy="18" r="1.5"/><circle cx="176" cy="96" r="3"/><circle cx="70" cy="150" r="2"/></g></pattern>
+        <symbol id="sub" viewBox="0 0 240 140">
+          <path d="M130 18V4h18" fill="none" stroke="#fff3dc" stroke-width="6" stroke-linecap="round"/>
+          <path d="M12 52q12 14 4 30 8 16-4 30-10-14-4-30-6-16 4-30z" fill="#fff3dc"/>
+          <path d="M14 76h30v12H14zM36 50l38 14v36l-38 14z" fill="#b93a1c"/>
+          <rect x="98" y="16" width="58" height="42" rx="10" fill="#e8522b"/>
+          <path d="M30 82c0-30 44-42 90-42h42c40 0 62 20 62 42s-22 42-62 42h-42c-46 0-90-12-90-42z" fill="#ff6a3d"/>
+          <path d="M31 88h192c-4 20-26 36-61 36h-42c-43 0-84-10-89-36z" fill="#d9441f"/>
+          <circle cx="178" cy="78" r="27" fill="#fff3dc"/><circle cx="178" cy="78" r="19" fill="#0b2f4f"/><path d="M166 76a13 13 0 0 1 12-11" fill="none" stroke="#bff3ee" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#ffdf8a" stroke="#fff3dc" stroke-width="5"><circle cx="126" cy="78" r="10"/><circle cx="92" cy="78" r="10"/></g>
+        </symbol>
+        <symbol id="fish" viewBox="0 0 60 30"><path d="M2 15C12 2 32 2 44 13L58 4v22L44 17C32 28 12 28 2 15z" fill="currentColor"/><circle cx="13" cy="13" r="2.2" fill="#06202e"/></symbol>
+        <symbol id="shoal" viewBox="0 0 300 190"><g id="trio"><use href="#fish" x="10" y="60" width="70" height="35"/><use href="#fish" x="92" y="14" width="60" height="30"/><use href="#fish" x="104" y="84" width="76" height="38"/></g><use href="#trio" x="108" y="24"/><use href="#fish" x="40" y="130" width="54" height="27"/></symbol>
+        <symbol id="jelly" viewBox="0 0 120 200"><circle cx="60" cy="50" r="60" fill="url(#halo)"/><path d="M30 70c-8 30 10 50-2 90M50 72c8 36-10 60 2 116M70 72c-8 36 10 60-2 108M90 70c8 30-10 50 2 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M12 64c0-40 24-56 48-56s48 16 48 56c-9 10-17-3-24 4s-17 4-24 0-17 4-24 0-15 6-24-4z" fill="currentColor"/><path d="M30 46c3-14 12-22 22-24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></symbol>
+      </defs>
+      <path class="scroll-triggered-storytelling__build" d="M200 72L520 0v200L200 92z" fill="url(#beam)"/>
+      <use href="#sub"/>
+    </svg>
+    <nav class="scroll-triggered-storytelling__progress" aria-label="Chapters">
+      <a class="scroll-triggered-storytelling__stop" href="#dive-1" aria-label="Chapter 1, Sunlight"><span>Sunlight<small>0 m</small></span><svg viewBox="0 0 40 40"><circle cx="18" cy="20" r="15" fill="#ffb978"/></svg></a>
+      <a class="scroll-triggered-storytelling__stop" href="#dive-2" aria-label="Chapter 2, Twilight"><span>Twilight<small>200 m</small></span><svg color="#f4fbf0"><use href="#fish"/></svg></a>
+      <a class="scroll-triggered-storytelling__stop" href="#dive-3" aria-label="Chapter 3, Midnight"><span>Midnight<small>1,000 m</small></span><svg color="#d3b1ff"><use href="#jelly"/></svg></a>
+      <a class="scroll-triggered-storytelling__stop" href="#dive-4" aria-label="Chapter 4, Sea floor"><span>Sea floor<small>4,000 m</small></span><svg viewBox="0 0 40 40" fill="#ffdf8a"><circle cx="9" cy="22" r="6"/><circle cx="29" cy="22" r="6"/></svg></a>
+      <div class="scroll-triggered-storytelling__marker"><svg viewBox="0 0 240 140" aria-hidden="true"><use href="#sub"/></svg></div>
+    </nav>
+  </div>
+
+  <section class="scroll-triggered-storytelling__chapter" id="dive-1">
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:12cqh;--drop:0cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><circle cx="930" cy="90" r="62" fill="#ffb978"/><path d="M640 70q14-16 26 0 12-16 26 0M730 40q10-12 19 0 9-12 19 0" fill="none" stroke="#08283a" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:3cqh;--drop:0cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 140q80-30 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0v1300H0z" fill="#74cbcd" fill-opacity=".6"/><path d="M820 150h90l-150 800H560zM980 150h50l40 700H930z" fill="#fff" opacity=".22"/></svg>
+    <div class="scroll-triggered-storytelling__copy"><small>Chapter 1 of 4</small><h2>We leave the light behind.</h2><p>Six in the morning, flat water. The hatch closes and the gulls go quiet.</p></div>
+  </section>
+
+  <section class="scroll-triggered-storytelling__chapter" id="dive-2">
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:4cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path id="ray" d="M700 640q90-60 165-30 75-30 165 30-90 6-144 39l-18 81-12-81q-66-33-156-39z" fill="#1c7f91"/><use href="#ray" x="-60" y="-540"/></svg>
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:12cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" color="#f4fbf0"><use href="#shoal" x="800" y="250" width="300" height="190"/><use href="#shoal" x="480" y="640" width="240" height="152"/><use href="#shoal" x="800" y="1060" width="230" height="146"/><use href="#shoal" x="250" y="1090" width="170" height="108" color="#125f74"/></svg>
+    <div class="scroll-triggered-storytelling__copy"><small>Chapter 2 of 4</small><h2>The shoal parts to let us through.</h2><p>The blue thickens. Ten thousand small bodies turn at once, then close behind us like a door.</p></div>
+  </section>
+
+  <section class="scroll-triggered-storytelling__chapter" id="dive-3">
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:3cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0-100h1280v1500H0z" fill="url(#plankton)" opacity=".55"/><g color="#6fdcd8" opacity=".8"><use href="#jelly" x="690" y="12" width="60" height="100"/><use href="#jelly" x="990" y="410" width="78" height="130"/><use href="#jelly" x="330" y="800" width="80" height="134"/></g></svg>
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:14cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" color="#d3b1ff"><use href="#jelly" x="868" y="30" width="156" height="260"/><use href="#jelly" x="640" y="400" width="112" height="187" color="#ff9fc4"/><use href="#jelly" x="860" y="820" width="180" height="300" color="#ff9fc4"/></svg>
+    <div class="scroll-triggered-storytelling__copy"><small>Chapter 3 of 4</small><h2>Then the dark begins to glow.</h2><p>No sun has ever reached this water. Whatever shines down here makes its own light.</p></div>
+  </section>
+
+  <section class="scroll-triggered-storytelling__chapter" id="dive-4">
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:10cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0-100h1280v1500H0z" fill="url(#plankton)" opacity=".35"/><g fill="none" stroke="#1d2b62" stroke-width="40" stroke-linecap="round"><path d="M850 1120c-90 30-90-90-170-60s-60 90-130 80M1060 1100c60 20 50-110 120-90"/></g><path d="M800 1400c40-260-30-330-10-500 14-120 90-200 165-200s151 80 165 200c20 170-50 240-10 500z" fill="#1d2b62"/><g color="#ffdf8a"><circle cx="895" cy="850" r="80" fill="url(#halo)"/><circle cx="1015" cy="850" r="80" fill="url(#halo)"/><g fill="currentColor"><circle cx="895" cy="850" r="27"/><circle cx="1015" cy="850" r="27"/></g><path d="M880 850h30M1000 850h30" stroke="#060a1a" stroke-width="10" stroke-linecap="round"/></g></svg>
+    <svg class="scroll-triggered-storytelling__layer" style="--shift:2cqh" viewBox="0 0 1280 1200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 1130q160-70 330-20t330 10 300 0 320-30v400H0z" fill="#0f1838"/><path d="M560 1130l14-60h24l16 60zM620 1130l8-34h18l10 34z" fill="#26336e"/><path d="M574 1070h24M628 1096h18" stroke="#ff6a3d" stroke-width="7" stroke-linecap="round"/></svg>
+    <div class="scroll-triggered-storytelling__copy"><small>Chapter 4 of 4</small><h2>Something down here is answering.</h2><p>We blink the lamp twice. Past the vents, two lights open and look back.</p><button class="scroll-triggered-storytelling__cta" type="button" popovertarget="berth">Join the expedition</button></div>
+  </section>
+</main>
+<!-- use:end -->
+<div class="scene-bubbles" aria-hidden="true"></div>
+<div class="scene-card" id="berth" popover>
+  <strong>Two berths left</strong>
+  <p>The next descent leaves on the spring tide at six in the morning. Bring wool socks.</p>
+  <button type="button" popovertarget="berth" popovertargetaction="hide">Back to the deep</button>
+</div>
+</body>
+</html>

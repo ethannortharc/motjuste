@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost property at the ferry desk</title>
+<style id="scene">
+:root{
+  --sea:#0e3b45;--fog:#d6e4e1;--ink:#0b2a32;--tag:#ffd55e;--hot:#ff7847;
+  --pad:44px;--hole:60px;--p:16px;--r:28px;--th:92px
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;display:grid;place-items:center;padding:40px;
+  background:var(--fog);color:var(--ink);
+  font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif
+}
+main{
+  width:100%;max-width:1280px;height:calc(100vh - 80px);min-height:600px;max-height:840px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 100px 540px 40px;
+  grid-template-rows:72px repeat(3,1fr) 1.15fr 68px
+}
+/* the prompt is one L-shaped sheet; the answer sits in its notch */
+.p1{grid-area:1/1/5/5;background:var(--sea);border-radius:var(--r) var(--r) var(--r) 0}
+.p2{grid-area:5/1/7/2;background:var(--sea);margin-top:-1px;border-radius:0 0 var(--r) var(--r);position:relative}
+.p2::after{
+  content:"";position:absolute;left:calc(100% - .5px);top:0;width:var(--r);height:var(--r);
+  background:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .5px),var(--sea) var(--r))
+}
+h1,h2,.note{z-index:2;font-size:19px;line-height:1.3;font-weight:500}
+h1{grid-area:1/1;padding-left:var(--pad);align-self:end;color:#fff;font-size:24px;font-weight:700}
+h2{grid-area:1/3;align-self:end;color:#b9d6d5}
+.msg{
+  grid-column:1;z-index:2;align-self:center;padding-left:var(--pad);
+  color:#eef6f4;font-size:27px;line-height:1.32;font-weight:500;text-wrap:balance
+}
+.arr{grid-column:2;z-index:2;place-self:center;width:52px;height:22px;fill:none;stroke:#8fb9ba;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.arr.go{stroke:var(--ink)}
+.tag,.threads{
+  grid-column:3;display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);
+  padding:0 14px 0 var(--hole)
+}
+.tag{
+  z-index:2;align-self:center;height:var(--th);position:relative;
+  background:var(--tag);color:var(--ink);border-radius:8px;
+  clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 72%,0 28%);
+  font:700 30px/1 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace
+}
+.tag::before{
+  content:"";position:absolute;left:20px;top:50%;width:20px;height:20px;margin-top:-10px;
+  border-radius:50%;background:var(--sea)
+}
+.tag span{display:flex;align-items:center;padding-left:var(--p);white-space:nowrap}
+.tag span+span{box-shadow:inset 2px 0 #0b2a3238}
+.ans{background:var(--hot)}
+.ans::before{background:var(--fog)}
+.ans span{animation:land 5s linear infinite}
+/* the pattern: three threads running down through every tag */
+.threads{grid-row:2/6;z-index:1;margin:50px 0 70px;overflow:hidden}
+.threads i{position:relative}
+.threads i::before,.threads i::after{content:"";position:absolute;left:calc(var(--p) + 12px);width:14px}
+.threads i::before{top:0;bottom:0;background:linear-gradient(var(--hot),var(--hot)) center/3px 100% no-repeat}
+.threads i::after{
+  top:-33.333%;bottom:0;
+  background:radial-gradient(circle,var(--hot) 6px,transparent 6.8px) 0 0/14px 25%;
+  animation:fall 5s linear infinite
+}
+.note{align-self:start}
+.n1{grid-area:6/1;padding-left:var(--pad);color:#b9d6d5}
+.n2{grid-area:6/3/7/5;font-weight:700}
+@keyframes fall{to{transform:translateY(25%)}}
+@keyframes land{0%,45%,100%{background-color:#fff0}65%,80%{background-color:#ffffff6b}}
+
+@media (max-width:900px){
+  :root{--pad:14px;--hole:6.6vw;--p:5px;--r:16px;--th:60px}
+  body{padding:12px}
+  main{
+    height:calc(100vh - 24px);max-height:900px;
+    grid-template-columns:minmax(0,1fr) 24px 52.4vw 12px;
+    grid-template-rows:50px repeat(3,1fr) 1.15fr 58px
+  }
+  h1{font-size:17px}
+  h2,.note{font-size:13.5px}
+  .msg{font-size:clamp(15px,2.6vw,22px);line-height:1.3;text-wrap:wrap}
+  .arr{width:16px;height:12px;stroke-width:5}
+  .tag{font-size:clamp(13px,3.2vw,28px);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 74%,0 26%)}
+  .tag,.threads{padding-right:3px}
+  .tag::before{left:2.4vw;width:10px;height:10px;margin-top:-5px}
+  .tag span+span{box-shadow:inset 1px 0 #0b2a3238}
+  .threads{margin:80px 0 90px}
+  .threads i::before,.threads i::after{left:calc(var(--p) + 6px)}
+  .n2{grid-column:2/5;padding-left:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ans span,.threads i::after{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="a" viewBox="0 0 52 22"><path d="M3 11H48M39 3l9 8-9 8"/></symbol>
+</svg>
+<main>
+  <div class="p1"></div>
+  <div class="p2"></div>
+  <div class="threads" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <h1>The prompt</h1>
+  <h2>Three solved examples</h2>
+
+  <p class="msg" style="grid-row:2">“Left my green umbrella on the 8:40 am boat!”</p>
+  <svg class="arr" style="grid-row:2" aria-hidden="true"><use href="#a"/></svg>
+  <div class="tag" style="grid-row:2"><span>umbrella</span><span>green</span><span>08:40</span></div>
+
+  <p class="msg" style="grid-row:3">“Anyone seen a red scarf? I took the 2:05 pm.”</p>
+  <svg class="arr" style="grid-row:3" aria-hidden="true"><use href="#a"/></svg>
+  <div class="tag" style="grid-row:3"><span>scarf</span><span>red</span><span>14:05</span></div>
+
+  <p class="msg" style="grid-row:4">“We crossed at noon. My son’s hat, it’s blue.”</p>
+  <svg class="arr" style="grid-row:4" aria-hidden="true"><use href="#a"/></svg>
+  <div class="tag" style="grid-row:4"><span>hat</span><span>blue</span><span>12:00</span></div>
+
+  <p class="msg" style="grid-row:5">“Half past six tonight, I dropped a glove. Grey.”</p>
+  <svg class="arr go" style="grid-row:5" aria-hidden="true"><use href="#a"/></svg>
+  <div class="tag ans" style="grid-row:5"><span>glove</span><span>grey</span><span>18:30</span></div>
+
+  <p class="note n1">A new one, left open</p>
+  <p class="note n2">The model follows the pattern, no retraining</p>
+</main>
+</body>
+</html>

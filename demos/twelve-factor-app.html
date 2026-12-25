@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry: one ferry ticket service, many places to run</title>
+<style id="scene">
+:root{--bg:#d3e6e3;--ink:#0f2b38;--code:#1c7476;--prod:#ff7043;--lap:#f6cb45;--stg:#cdbcf7}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+svg{display:block;font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.d{width:100vw;height:100vh}
+.p{display:none}
+.t{font-size:32px;font-weight:700;letter-spacing:-.5px}
+.s{font-size:17px}
+.n{font-size:38px;font-weight:800}
+.l{font-size:17px;font-weight:650;letter-spacing:0}
+.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:700}
+.w{fill:#fff}
+.c{text-anchor:middle}
+.e{text-anchor:end}
+.prod{color:var(--prod)}.lap{color:var(--lap)}.stg{color:var(--stg)}
+.k{fill:currentColor}
+.old{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.slot{fill:none;stroke:#7fa3ab;stroke-width:2;stroke-dasharray:5 5}
+.f{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 12;marker-end:url(#a);animation:go 1.5s linear infinite}
+.f.q{stroke:#fff;marker-end:url(#aw)}
+.x{transform-box:fill-box;transform-origin:50% 50%;animation:restart 9s ease-in-out infinite}
+@keyframes go{to{stroke-dashoffset:-24.2}}
+@keyframes restart{0%,58%,86%,100%{opacity:1;transform:none}66%,76%{opacity:0;transform:scale(.8)}}
+@media (max-width:999px){
+.d{display:none}
+.p{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.t{font-size:21px}.s{font-size:14px}.n{font-size:28px}.l{font-size:14px}.m{font-size:13px}.v{font-size:27px}
+.f{stroke-width:4}
+.u .l{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.f,.x{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<symbol id="c" viewBox="0 0 100 80"><path fill="#1c7476" d="M0 0h100v80H0z"/><path stroke="#8fd0c8" stroke-width="4" d="M10 40h34M50 40h22M18 53h46M18 66h20M44 66h38"/></symbol>
+<symbol id="r" viewBox="0 0 100 103"><use href="#c" width="100" height="80"/><path fill="currentColor" d="M0 80h100v23H0z"/><path stroke="#0f2b38" stroke-width="4" d="M10 91.500h24M42 91.500h44"/></symbol>
+<symbol id="y" viewBox="0 0 80 90"><path fill="#fff" stroke="#0f2b38" stroke-width="3" d="M2 14v62c0 16 76 16 76 0V14C78-2 2-2 2 14c0 16 76 16 76 0"/></symbol>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="16" refX="4" refY="8" orient="auto"><path fill="#0f2b38" d="M0 0l13 8-13 8z"/></marker>
+<marker id="aw" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="12" refX="6" refY="6" orient="auto"><path fill="#fff" d="M0 0l9 6-9 6z"/></marker>
+</defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A ferry ticket service drawn as one code block that gains a config strip, becomes release v42 and runs as identical copies, with twelve numbered rules marked on it">
+<text class="t" x="40" y="58">Skerry, a ferry ticket service</text>
+<text class="s" x="40" y="88">The code block is the same everywhere. Only the coloured config strip changes.</text>
+
+<text class="n" x="40" y="160">1<tspan class="l" dx="9">One codebase</tspan></text>
+<use href="#c" x="40" y="200" width="160" height="128"/>
+<text class="m w" x="56" y="238" style="font-size:18px">skerry.git</text>
+
+<text class="n" x="350" y="160">5<tspan class="l" dx="9">Build, release, run</tspan></text>
+<path class="old" d="M374 177h160v164H374zM362 189h160v164H362z"/>
+<use class="prod" href="#r" x="350" y="200" width="160" height="165"/>
+<text class="v w" x="365" y="246">v42</text>
+<path class="f" d="M212 280H336"/>
+<path class="f" d="M235 426V294"/>
+<text class="l c" x="280" y="264">build</text>
+<path class="f" d="M546 280H638"/>
+<text class="l c" x="592" y="264">run</text>
+
+<path class="w" d="M40 432h230v90H40z"/>
+<text class="m" x="56" y="460">web-kit    4.2.0<tspan x="56" dy="23">pdf-pass   1.9.3</tspan><tspan x="56" dy="23">tide-table 3.0.1</tspan></text>
+<text class="n" x="40" y="562">2<tspan class="l" dx="9">Dependencies listed</tspan></text>
+
+<path class="prod k" d="M350 432h230v90H350z"/>
+<text class="m" x="366" y="460">DB_URL=tickets-db<tspan x="366" dy="23">PORT=5000</tspan><tspan x="366" dy="23">MAIL_KEY=******</tspan></text>
+<path class="f" d="M430 426V380"/>
+<text class="n" x="350" y="562">3<tspan class="l" dx="9">Config outside code</tspan></text>
+
+<path d="M40 602h265v108H40zM325 602h265v108H325z"/>
+<use class="lap" href="#r" x="54" y="615" width="80" height="82"/>
+<use class="stg" href="#r" x="339" y="615" width="80" height="82"/>
+<text class="l w" x="150" y="648">Laptop</text><text class="m lap k" x="150" y="676">DB_URL=localhost</text>
+<text class="l w" x="435" y="648">Staging</text><text class="m stg k" x="435" y="676">DB_URL=staging-db</text>
+<text class="n" x="40" y="756">10<tspan class="l" dx="9">Dev matches production</tspan></text>
+
+<path d="M650 120h590v350H650z"/>
+<text class="n w" x="674" y="166">7<tspan class="l" dx="9">Own port</tspan><tspan class="m" dx="9">:5000</tspan></text>
+<text class="l e prod k" x="1216" y="162">Production</text>
+<path class="f q" d="M1236 198H731V226"/><path class="f q" d="M1236 198H861V226"/><path class="f q" d="M1236 198H991V226"/>
+<path class="slot" d="M934 233h115v117H934z"/>
+<g class="prod">
+<use href="#r" x="674" y="232" width="115" height="118.500"/>
+<use href="#r" x="804" y="232" width="115" height="118.500"/>
+<g class="x"><use href="#r" x="934" y="232" width="115" height="118.500"/><text class="m w" x="945" y="260">web 3</text></g>
+<use href="#r" x="1100" y="232" width="115" height="118.500"/>
+</g>
+<path class="slot" d="M1092 224h131v135h-131z"/>
+<text class="m w" x="685" y="260">web 1</text><text class="m w" x="815" y="260">web 2</text><text class="m w" x="1111" y="260">migrate</text>
+<g class="w u">
+<text class="n" x="674" y="400">6<tspan class="l" x="674" dy="25">Keeps no</tspan><tspan class="l" x="674" dy="20">state</tspan></text>
+<text class="n" x="804" y="400">8<tspan class="l" x="804" dy="25">Add copies</tspan><tspan class="l" x="804" dy="20">to scale</tspan></text>
+<text class="n" x="934" y="400">9<tspan class="l" x="934" dy="25">Starts, stops</tspan><tspan class="l" x="934" dy="20">in seconds</tspan></text>
+<text class="n" x="1100" y="400">12<tspan class="l" x="1100" dy="25">One-off</tspan><tspan class="l" x="1100" dy="20">admin job</tspan></text>
+</g>
+
+<path class="prod k" d="M705 463h28v15h-28zM815 463h28v15h-28zM925 463h28v15h-28z"/>
+<path class="f" d="M719 488V546"/><path class="f" d="M829 488V546"/><path class="f" d="M939 488V546"/>
+<use href="#y" x="674" y="564" width="90" height="101"/><use href="#y" x="784" y="564" width="90" height="101"/><use href="#y" x="894" y="564" width="90" height="101"/>
+<g class="c s"><text x="719" y="692">database</text><text x="829" y="692">queue</text><text x="939" y="692">mail</text></g>
+<text class="n" x="674" y="756">4<tspan class="l" dx="9">Services attached by URL</tspan></text>
+
+<path class="f" d="M1030 480V682"/>
+<text class="m" x="1050" y="530">09:14:02 sold 2 seats<tspan x="1050" dy="38">09:14:03 ticket sent</tspan><tspan x="1050" dy="38">09:14:05 web 3 stop</tspan><tspan x="1050" dy="38">09:14:06 web 3 start</tspan></text>
+<text class="n" x="1020" y="756">11<tspan class="l" dx="9">Logs as a stream</tspan></text>
+</svg>
+
+<svg class="p" viewBox="0 0 390 1050" role="img" aria-label="A ferry ticket service drawn as one code block that gains a config strip, becomes release v42 and runs as identical copies, with twelve numbered rules marked on it">
+<text class="t" x="18" y="36">Skerry, a ferry ticket service</text>
+<text class="s" x="18" y="60">The code block is the same everywhere.<tspan x="18" dy="19">Only the coloured config strip changes.</tspan></text>
+
+<text class="n" x="18" y="122">1<tspan class="l" dx="6">One codebase</tspan></text>
+<use href="#c" x="18" y="152" width="130" height="104"/>
+<text class="m w" x="30" y="184" style="font-size:15px">skerry.git</text>
+<text class="n" x="200" y="122">5<tspan class="l" dx="6">Build, release, run</tspan></text>
+<path class="old" d="M216 136h130v134H216zM208 144h130v134H208z"/>
+<use class="prod" href="#r" x="200" y="152" width="130" height="134"/>
+<text class="v w" x="212" y="189">v42</text>
+<path class="f" d="M156 216H187"/><path class="f" d="M164 326V230"/>
+<text class="l c" x="174" y="202">build</text>
+
+<path class="w" d="M18 332h162v76H18z"/>
+<text class="m" x="28" y="355">web-kit    4.2.0<tspan x="28" dy="20">pdf-pass   1.9.3</tspan><tspan x="28" dy="20">tide-table 3.0.1</tspan></text>
+<path class="prod k" d="M200 332h154v76H200z"/>
+<text class="m" x="209" y="355">DB_URL=tickets-db<tspan x="209" dy="20">PORT=5000</tspan><tspan x="209" dy="20">MAIL_KEY=******</tspan></text>
+<path class="f" d="M265 326V300"/>
+<text class="n" x="18" y="440">2<tspan class="l" dx="6">Dependencies listed</tspan></text>
+<text class="n" x="200" y="440">3<tspan class="l" dx="6">Config outside code</tspan></text>
+<path class="f" d="M352 216H370V464"/>
+<text class="l e" x="356" y="465">run</text>
+
+<path d="M12 478h366v250H12z"/>
+<text class="n w" x="26" y="514">7<tspan class="l" dx="6">Own port</tspan><tspan class="m" dx="7">:5000</tspan></text>
+<text class="l e prod k" x="364" y="510">Production</text>
+<path class="f q" d="M374 535H64V555"/><path class="f q" d="M374 535H150V555"/><path class="f q" d="M374 535H236V555"/>
+<path class="slot" d="M198 562h76v77h-76z"/>
+<g class="prod">
+<use href="#r" x="26" y="561" width="76" height="78.300"/>
+<use href="#r" x="112" y="561" width="76" height="78.300"/>
+<g class="x"><use href="#r" x="198" y="561" width="76" height="78.300"/><text class="m w" x="205" y="581">web 3</text></g>
+<use href="#r" x="293" y="561" width="76" height="78.300"/>
+</g>
+<path class="slot" d="M288 556h86v88h-86z"/>
+<text class="m w" x="33" y="581">web 1</text><text class="m w" x="119" y="581">web 2</text><text class="m w" x="300" y="581">migrate</text>
+<g class="w u">
+<text class="n" x="26" y="676">6<tspan class="l" x="26" dy="19">Keeps no</tspan><tspan class="l" x="26" dy="17">state</tspan></text>
+<text class="n" x="112" y="676">8<tspan class="l" x="112" dy="19">Add copies</tspan><tspan class="l" x="112" dy="17">to scale</tspan></text>
+<text class="n" x="198" y="676">9<tspan class="l" x="198" dy="19">Starts, stops</tspan><tspan class="l" x="198" dy="17">in seconds</tspan></text>
+<text class="n" x="293" y="676">12<tspan class="l" x="293" dy="19">One-off</tspan><tspan class="l" x="293" dy="17">admin job</tspan></text>
+</g>
+
+<path class="prod k" d="M34 723h18v10H34zM96 723h18v10H96zM158 723h18v10h-18z"/>
+<path class="f" d="M43 741V760"/><path class="f" d="M105 741V760"/><path class="f" d="M167 741V760"/>
+<use href="#y" x="18" y="775" width="50" height="56"/><use href="#y" x="80" y="775" width="50" height="56"/><use href="#y" x="142" y="775" width="50" height="56"/>
+<g class="c s"><text x="45" y="850">database</text><text x="105" y="850">queue</text><text x="167" y="850">mail</text></g>
+<text class="n" x="18" y="890">4<tspan class="l" dx="6">Services by URL</tspan></text>
+<path class="f" d="M206 737V842"/>
+<text class="m" x="217" y="762">09:14:02 sold 2 seats<tspan x="217" dy="25">09:14:03 ticket sent</tspan><tspan x="217" dy="25">09:14:05 web 3 stop</tspan><tspan x="217" dy="25">09:14:06 web 3 start</tspan></text>
+<text class="n" x="200" y="890">11<tspan class="l" dx="6">Logs as a stream</tspan></text>
+
+<path d="M12 914h178v80H12zM200 914h178v80H200z"/>
+<use class="lap" href="#r" x="22" y="923" width="60" height="62"/>
+<use class="stg" href="#r" x="210" y="923" width="60" height="62"/>
+<text class="l w" x="93" y="949">Laptop</text><text class="m lap k" x="93" y="971">localhost</text>
+<text class="l w" x="281" y="949">Staging</text><text class="m stg k" x="281" y="971">staging-db</text>
+<text class="n" x="18" y="1030">10<tspan class="l" dx="6">Dev matches production</tspan></text>
+</svg>
+</body>
+</html>

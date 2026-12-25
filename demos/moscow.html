@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooftop cinema: what gets built by opening night</title>
+<style id="scene">
+:root{--night:#231b36;--must:#bf3322;--should:#eda92f;--could:#f3e3bd;--pale:#fff6e2;--dim:#cbc0e0;--storm:#46668c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--night);color:var(--pale);
+font:500 16px/1.3 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:24px 44px 0;display:grid;
+grid-template:"head ." auto "box wont" 1fr "note ." 104px/minmax(0,1fr) 226px;column-gap:36px}
+header{grid-area:head;display:flex;justify-content:space-between;align-items:stretch}
+header>div{padding-bottom:16px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.01em}
+header p{font-size:17px}
+.flag{text-align:right;padding-right:16px;border-right:8px solid var(--pale)}
+.flag b{display:block;font-size:24px;line-height:1.63}
+
+.box{grid-area:box;display:flex;flex-direction:column;border-right:8px solid var(--pale)}
+.days{position:relative;height:30px;margin-bottom:6px;
+background:repeating-linear-gradient(90deg,var(--night) 0 2px,transparent 2px 5%),
+linear-gradient(90deg,var(--must) 50%,var(--should) 50% 80%,var(--could) 80%)}
+.storm{position:absolute;right:0;top:0;width:10%;height:100%;background:var(--storm);color:#fff;
+font-weight:700;font-size:15px;line-height:30px;text-align:center;animation:storm 14s ease-in-out infinite}
+.cols{flex:1;display:grid;grid-template-columns:minmax(0,10fr) minmax(0,6fr) minmax(0,4fr)}
+
+section{display:flex;flex-direction:column;padding:14px 18px 20px}
+h2{height:160px;display:flex;flex-direction:column;justify-content:flex-end;
+font:800 50px/.85 "Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:-.02em}
+h2 small{font-size:max(13px,.4em);line-height:1.1;letter-spacing:0;font-weight:700}
+section>p{margin-top:10px;font-weight:600;font-size:17px;line-height:1.25}
+ul{list-style:none;margin-top:auto}
+li{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-content:center;min-height:60px;border-top:2px solid}
+li b{font-size:18px;line-height:1.25}
+li i{font-style:normal;font-size:15px;line-height:1.5}
+li span{grid-column:1/-1;font-size:15px}
+.m{background:var(--must);padding-left:24px;padding-right:24px}
+.m h2{font-size:min(10vw,128px)}
+.m>p{font-size:21px}
+.m li b{font-size:21px}
+.m li span,.m li i{font-size:16px}
+.s{background:var(--should);color:var(--night)}
+.s h2{font-size:min(5.1vw,66px)}
+.c{background:var(--could);color:var(--night);padding-left:14px;padding-right:14px}
+.c h2{font-size:min(3.9vw,50px)}
+.c li{grid-template-columns:1fr;border-top-width:1px}
+.c li b{font-size:17px}
+
+.c .slot{position:relative;display:block;height:62px;border:2px dashed #a08a5c}
+.ticket{--d:translateY(102px) rotate(-5deg);position:absolute;inset:-2px;z-index:2;display:grid;align-content:center;
+padding:0 16px;background:#fffdf6;color:var(--night);transform:var(--d);
+-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 94%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 94%,#000) 100% 0/51% 100% no-repeat;
+mask:radial-gradient(circle 7px at 0 50%,#0000 94%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 94%,#000) 100% 0/51% 100% no-repeat;
+animation:drop 14s ease-in-out infinite}
+.note{grid-area:note;text-align:right;padding:26px calc(20% + 26px) 0 0;font-size:18px;line-height:1.35;animation:note 14s ease-in-out infinite}
+.note b{display:block}
+
+.w{grid-area:wont;color:var(--dim);padding:50px 0 20px}
+.w li{border-top:2px dashed #7d6f9c;min-height:52px}
+.w li b{font-weight:500}
+
+.crowd{display:block;width:100%;height:78px;flex:none}
+
+@keyframes drop{0%,62%,95%,100%{transform:var(--d)}69%,87%{transform:none}}
+@keyframes storm{0%,62%,86%,100%{clip-path:inset(0)}68%,79%{clip-path:inset(0 0 0 100%)}}
+@keyframes note{0%,61%,96%,100%{opacity:1}65%,91%{opacity:0}}
+
+@media (max-width:1099px){
+main{max-width:560px;padding:14px 16px 0;grid-template:"head" auto "box" auto "note" 78px "wont" auto/minmax(0,1fr)}
+header>div{padding-bottom:10px}
+h1{font-size:22px}
+header p{font-size:13px}
+.flag{padding-right:10px;border-right-width:6px}
+.flag b{font-size:15px;line-height:1.69}
+.box{border-right-width:6px}
+.days{height:20px;margin-bottom:4px}
+.storm{font-size:0}
+.cols{display:block}
+section,.m,.c{display:grid;grid-template:auto 1fr/118px minmax(0,1fr);column-gap:12px;padding:10px 12px}
+h2{height:auto;font-size:30px}
+.m h2{font-size:48px}
+.s h2{font-size:34px}
+.c h2{font-size:30px}
+section>p,.m>p{font-size:13px;margin-top:5px}
+ul{grid-area:1/2/3/3;margin:0}
+li{min-height:45px;border-top-width:1px}
+li:first-child{border-top:0}
+li b,.m li b,.c li b{font-size:15px}
+li i,li span,.m li i,.m li span{font-size:13px}
+.c li{grid-template-columns:1fr auto;min-height:29px}
+.c .slot{height:36px}
+.ticket{--d:translateY(58px) rotate(-3deg);grid-template-columns:1fr auto;padding:0 14px}
+.note{text-align:left;width:136px;padding:12px 0 0 12px;font-size:13px;line-height:1.3}
+.w{padding:8px 18px 12px 12px;border-top:1px dashed #7d6f9c}
+.w li{min-height:28px;border-top-width:1px}
+.w li:first-child{border-top:0}
+.crowd{height:40px}
+}
+@media (prefers-reduced-motion:reduce){.ticket,.storm,.note{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Rooftop cinema</h1><p>20 build days, from Mon 26 May</p></div>
+<div class="flag"><b>Opening night</b><p>Sat 21 June, fixed</p></div>
+</header>
+
+<div class="box">
+<div class="days"><div class="storm">Storm</div></div>
+<div class="cols">
+<section class="m">
+<h2>Must <small>have</small></h2>
+<p>Without it we cannot open</p>
+<ul>
+<li><b>Railings</b><i>4 days</i><span>or someone falls</span></li>
+<li><b>Exit stairs</b><i>3 days</i><span>or it is illegal</span></li>
+<li><b>Screen, projector</b><i>3 days</i><span>or there is no film</span></li>
+</ul>
+</section>
+<section class="s">
+<h2>Should <small>have</small></h2>
+<p>Painful to skip, but we still open</p>
+<ul>
+<li><b>Rain canopy</b><i>3 days</i><span>or wet nights are lost</span></li>
+<li><b>Cushions</b><i>2 days</i><span>or benches stay hard</span></li>
+<li><b>Card payments</b><i>1 day</i><span>or the queue is slow</span></li>
+</ul>
+</section>
+<section class="c">
+<h2>Could <small>have</small></h2>
+<p>Nice, if days are left</p>
+<ul>
+<li><b>Photo wall</b><i>1 day</i></li>
+<li><b>String lights</b><i>1 day</i></li>
+<li class="slot"><div class="ticket"><b>Popcorn cart</b><i>2 days</i></div></li>
+</ul>
+</section>
+</div>
+</div>
+
+<p class="note"><b>Storm took 2 days.</b> First out. Date stays.</p>
+
+<section class="w">
+<h2>Won’t <small>have</small></h2>
+<p>Not this time. Ask again in autumn.</p>
+<ul>
+<li><b>Second screen</b></li>
+<li><b>Heated seats</b></li>
+<li><b>Cocktail bar</b></li>
+</ul>
+</section>
+</main>
+
+<svg class="crowd" aria-hidden="true">
+<defs>
+<pattern id="p" width="148" height="78" patternUnits="userSpaceOnUse">
+<g id="h" fill="#130d20"><circle cx="37" cy="22" r="13"/><path d="M8 78V56q0-18 18-18h22q18 0 18 18v22z"/></g>
+<use href="#h" x="74" y="7"/>
+</pattern>
+</defs>
+<rect width="100%" height="78" fill="url(#p)"/>
+</svg>
+</body>
+</html>

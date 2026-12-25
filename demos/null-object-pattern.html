@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wake-up round at Pension Orlo</title>
+<style id="scene">
+:root{
+  --nil:#b9d4c4;--ink:#17343a;--lit:#f5d978;--copper:#a33a18;--call:#b81f56;--pale:#e8f1e8;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+  padding:32px 3.75vw 24px;background:var(--nil);color:var(--ink);
+  font:500 18px/1.4 "Avenir Next",Avenir,"Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;
+}
+code{font-family:var(--mono)}
+.defs{position:absolute;width:0;height:0}
+.caller code{display:block;font-size:2.4vw;font-weight:600;line-height:1.5;white-space:nowrap}
+.caller s{text-decoration:line-through 3px var(--copper);opacity:.72}
+.caller em{font-style:normal;font-weight:700;color:var(--call)}
+
+.house{position:relative;flex:1;display:flex;margin-top:72px}
+.house::before{
+  content:"";position:absolute;left:12px;top:-60px;width:calc(87.5% - 10px);height:28px;
+  border:solid var(--call);border-width:0 0 4px 4px;border-bottom-left-radius:16px;
+}
+.house::after{
+  content:"";position:absolute;left:4px;top:-68px;width:20px;height:20px;
+  border-radius:50%;background:var(--call);
+}
+.token{
+  position:absolute;z-index:2;left:62.5%;top:-34px;transform:translate(-50%,-50%);
+  padding:4px 14px;border-radius:99px;background:var(--call);color:#fff;
+  font:700 18px/1.4 var(--mono);animation:go 8s linear infinite;
+}
+ol{flex:1;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border:4px solid var(--ink)}
+li{
+  --i:0;--cord:var(--call);
+  position:relative;min-width:0;display:grid;align-content:space-between;justify-items:center;
+  padding:44px 0 16px;background:var(--lit);
+}
+li+li{border-left:4px solid var(--ink)}
+li:nth-child(2){--i:1;--quilt:#2c7a72}
+li:nth-child(4){--i:3;--quilt:#7d3b63}
+li::before{
+  content:"";position:absolute;left:calc(50% - 2px);top:-34px;width:4px;height:79px;background:var(--cord);
+}
+.empty{--cord:#f2588d;background:var(--ink);color:var(--pale)}
+.bell{display:block;width:100%;height:28vh;color:var(--copper);overflow:visible}
+.empty .bell{color:var(--pale)}
+.line{stroke:var(--cord);stroke-width:4;vector-effect:non-scaling-stroke}
+.swing{transform-origin:140px 0;animation:swing 8s ease-in-out calc(var(--i)*2s) infinite}
+.waves{fill:none;stroke:var(--copper);stroke-width:7;stroke-linecap:round;opacity:.4;
+  animation:sound 8s ease-out calc(var(--i)*2s) infinite}
+li b{font-size:32px;line-height:1.2;letter-spacing:.06em;color:var(--copper);
+  animation:ding 8s ease-out calc(var(--i)*2s) infinite}
+.empty b{font-size:27px;letter-spacing:0;color:var(--pale);animation:none}
+.bed{display:block;width:78%;height:88px;color:var(--ink);--quilt:#b4532c}
+li:nth-child(2) .bed{--quilt:#2c7a72}
+li:nth-child(4) .bed{--quilt:#7d3b63}
+.empty .bed{color:#7fa39c;--quilt:#53777a}
+.info{width:78%;line-height:1.45}
+.info code{display:block;font-size:17px;white-space:nowrap}
+.info .cls{font-size:19px;font-weight:700}
+.info s{font-weight:500;color:#ff9dbd;text-decoration-thickness:2px;margin-right:.3em}
+
+.same{margin-top:10px;padding-top:6px;text-align:center;position:relative}
+.same::before{content:"";position:absolute;inset:0 0 auto;height:10px;border:solid var(--ink);border-width:0 3px 3px}
+.same span{display:block;padding-top:9px}
+.same code{font-weight:700}
+
+@keyframes go{
+  0%{left:12.5%;opacity:0}3%,17%{left:12.5%;opacity:1}25%,42%{left:37.5%}
+  50%,67%{left:62.5%}75%,93%{left:87.5%;opacity:1}98%,100%{left:87.5%;opacity:0}
+}
+@keyframes godown{
+  0%{top:26px;opacity:0}3%,17%{top:26px;opacity:1}25%,42%{top:calc(25% + 25px)}
+  50%,67%{top:calc(50% + 24px)}75%,93%{top:calc(75% + 23px);opacity:1}98%,100%{top:calc(75% + 23px);opacity:0}
+}
+@keyframes swing{
+  0%,2%{transform:rotate(0)}4%{transform:rotate(11deg)}7%{transform:rotate(-9deg)}
+  10%{transform:rotate(6deg)}13%{transform:rotate(-3deg)}17%,100%{transform:rotate(0)}
+}
+@keyframes sound{0%,2%{opacity:.4}5%,13%{opacity:1}20%,100%{opacity:.4}}
+@keyframes ding{0%,2%{transform:scale(1)}5%{transform:scale(1.22)}16%,100%{transform:scale(1)}}
+
+@media (max-width:760px){
+  body{padding:14px 12px 12px;font-size:14px}
+  .caller code{font-size:19px;line-height:1.35}
+  .caller span,.caller s,.caller em{display:table}
+  .house{margin-top:30px;padding-left:60px}
+  .house::before{left:28px;top:-14px;width:4px;height:calc(75% + 39px);border:0;border-radius:0;background:var(--call)}
+  .house::after{left:21px;top:-22px;width:18px;height:18px}
+  .token{left:30px;top:calc(50% + 24px);padding:4px 6px;font-size:13px;animation-name:godown}
+  ol{grid-template-columns:1fr;grid-auto-rows:1fr}
+  li{grid-template-columns:120px 1fr;grid-template-rows:auto 1fr;align-content:stretch;
+    justify-items:start;padding:22px 8px 8px 4px;min-height:140px}
+  li+li{border-left:0;border-top:4px solid var(--ink)}
+  li::before{left:-36px;top:20px;width:102px;height:4px}
+  .bell{grid-area:1/1;width:120px;height:85px}
+  li b,.empty b{grid-area:2/1;justify-self:center;font-size:18px}
+  .info{grid-area:1/2/3/3;width:auto;margin:-12px 0 0 6px;line-height:1.4}
+  .info code{font-size:13px}
+  .info .cls{font-size:15px}
+  .bed{grid-area:1/2/3/3;align-self:end;width:150px;height:54px;margin-left:4px}
+  .same{margin-top:8px;padding:0}
+  .same::before{display:none}
+  .same span{padding:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .token,.swing,.waves,li b{animation:none}
+  .waves{opacity:1}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="shell">
+      <path class="line" d="M140 0v18"/>
+      <circle cx="140" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path fill="currentColor" d="M140 32c-34 0-46 26-48 62-1 26-10 38-22 48h140c-12-10-21-22-22-48-2-36-14-62-48-62z"/>
+      <rect x="63" y="140" width="154" height="13" rx="6.500" fill="currentColor"/>
+    </g>
+    <circle id="clapper" cx="140" cy="162" r="15" fill="#17343a"/>
+    <path id="arcs" d="M52 58q-16 30 0 60M30 44q-24 44 0 88"/>
+    <g id="frame" fill="currentColor">
+      <path d="M8 8h9v82H8zM8 58h224v14H8zM223 42h9v48h-9z"/>
+      <rect x="22" y="42" width="50" height="16" rx="8" fill="#fff" opacity=".85"/>
+    </g>
+    <g id="guest">
+      <circle cx="50" cy="30" r="15" fill="#e9a27c"/>
+      <path fill="#17343a" d="M34 31a16 16 0 0 1 31-6q-14 6-31 6z"/>
+      <path fill="var(--quilt)" d="M66 58c0-34 40-38 72-26s60 4 85 14v12z"/>
+    </g>
+    <path id="made" fill="var(--quilt)" d="M76 48h147v10H76z"/>
+  </defs>
+</svg>
+
+<header class="caller">
+  <p>7:00, the porter’s wake-up round</p>
+  <code><span style="display:inline-table">for (const room of rooms)</span> <s>if (room.bell)</s> <em>room.bell.ring();</em></code>
+</header>
+
+<main class="house" aria-label="One cord rings the bell in four rooms. Three copper bells sound. The empty room has a silent bell of the same shape, and nothing happens.">
+  <ol>
+    <li>
+      <svg class="bell" viewBox="10 0 260 184" preserveAspectRatio="xMidYMin" aria-hidden="true"><g class="swing"><use href="#clapper"/><use href="#shell"/></g><g class="waves"><use href="#arcs"/><use href="#arcs" transform="matrix(-1 0 0 1 280 0)"/></g></svg>
+      <b>DING</b>
+      <svg class="bed" viewBox="0 0 240 90" aria-hidden="true"><use href="#frame"/><use href="#guest"/></svg>
+      <div class="info">Room 1<code class="cls">CopperBell</code><code>ring() { ding() }</code></div>
+    </li>
+    <li>
+      <svg class="bell" viewBox="10 0 260 184" preserveAspectRatio="xMidYMin" aria-hidden="true"><g class="swing"><use href="#clapper"/><use href="#shell"/></g><g class="waves"><use href="#arcs"/><use href="#arcs" transform="matrix(-1 0 0 1 280 0)"/></g></svg>
+      <b>DING</b>
+      <svg class="bed" viewBox="0 0 240 90" aria-hidden="true"><use href="#frame"/><use href="#guest"/></svg>
+      <div class="info">Room 2<code class="cls">CopperBell</code><code>ring() { ding() }</code></div>
+    </li>
+    <li class="empty">
+      <svg class="bell" viewBox="10 0 260 184" preserveAspectRatio="xMidYMin" aria-hidden="true"><use href="#shell"/></svg>
+      <b>nothing</b>
+      <svg class="bed" viewBox="0 0 240 90" aria-hidden="true"><use href="#frame"/><use href="#made"/></svg>
+      <div class="info">Room 3, no guest<code class="cls"><s>null</s>SilentBell</code><code>ring() { }</code></div>
+    </li>
+    <li>
+      <svg class="bell" viewBox="10 0 260 184" preserveAspectRatio="xMidYMin" aria-hidden="true"><g class="swing"><use href="#clapper"/><use href="#shell"/></g><g class="waves"><use href="#arcs"/><use href="#arcs" transform="matrix(-1 0 0 1 280 0)"/></g></svg>
+      <b>DING</b>
+      <svg class="bed" viewBox="0 0 240 90" aria-hidden="true"><use href="#frame"/><use href="#guest"/></svg>
+      <div class="info">Room 4<code class="cls">CopperBell</code><code>ring() { ding() }</code></div>
+    </li>
+  </ol>
+  <span class="token" aria-hidden="true">ring()</span>
+</main>
+
+<footer class="same"><span>All four are a <code>Bell</code>. All four answer <code>ring()</code>.</span></footer>
+</body>
+</html>

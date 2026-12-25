@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lantern Island</title>
+<style id="core">
+.pixel-art{
+  --px:4px;                        /* size of one art pixel, keep it whole */
+  --beat:.16s;                     /* time each animation frame is held */
+  --step:calc(5*var(--px));        /* height of one dither step in the sky */
+  --ink:#0d0b1e; --cream:#fff1cf;  /* the palette: use nothing outside it */
+  --night:#1b1842; --indigo:#322d7c; --blue:#2f5a9c; --teal:#2f929a;
+  --brown:#7a4038; --orange:#ea7436; --yellow:#ffd35c;
+  position:relative; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  width:min(100%,calc(152*var(--px))); min-height:calc(64*var(--px)); padding:calc(5*var(--px));
+  background:linear-gradient(var(--night) calc(3*var(--step)),var(--indigo) 0 calc(6*var(--step)),
+    var(--blue) 0 calc(9*var(--step)),var(--teal) 0) 0 0 no-repeat var(--teal);
+}
+/* Dither: the same bands, moved up and seen through a one-pixel grid */
+.pixel-art::before,.pixel-art::after{
+  content:""; position:absolute; inset:0; background:inherit;
+  background-position:0 calc(-2*var(--step));
+  mask:conic-gradient(#000 25%,#0000 0) 0 0/calc(2*var(--px)) calc(2*var(--px));
+}
+.pixel-art::after{background-position:0 calc(-1*var(--step)); mask-position:var(--px) var(--px)}
+/* Sprites: one SVG unit is one art pixel; set --w and --h to the viewBox size */
+.pixel-art svg{
+  display:block; flex:none; position:relative; z-index:1; overflow:hidden;
+  width:calc(var(--w)*var(--px)); height:calc(var(--h)*var(--px));
+  shape-rendering:crispEdges;
+}
+.pixel-art__box{
+  position:relative; z-index:1; display:flex; flex-wrap:wrap; box-sizing:border-box;
+  gap:calc(4*var(--px)) calc(8*var(--px)); margin:var(--px) 0 0; padding:calc(5*var(--px));
+  background:var(--ink); fill:var(--cream);
+  box-shadow:0 calc(-1*var(--px)) var(--cream),0 var(--px) var(--cream),
+    calc(-1*var(--px)) 0 var(--cream),var(--px) 0 var(--cream);
+}
+/* Motion: held frames only, never eased */
+.pixel-art__legs{animation:pixel-art-legs calc(4*var(--beat)) steps(4) infinite}
+.pixel-art__body{animation:pixel-art-bob calc(2*var(--beat)) step-end infinite}
+.pixel-art__blink{animation:pixel-art-blink 1.2s step-end infinite}
+@keyframes pixel-art-legs{to{transform:translateX(-128px)}}
+@keyframes pixel-art-bob{50%{transform:translateY(-1px)}}
+@keyframes pixel-art-blink{60%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pixel-art *{animation:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#1b1842}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden}
+.pixel-art{
+  --px:round(up,max(100vw/256,100vh/160) - .001px,1px);
+  --step:calc(10*var(--px));
+  --moss:#1c4a48; --green:#5fa352; --mint:#9be3c0;
+  position:absolute;inset:0;width:auto;min-height:0;padding:0 0 calc(7*var(--px));
+}
+.world{background:none}
+.world::before,.world::after{content:none}
+.pixel-art .map{position:absolute;bottom:0;left:calc(50% - 128*var(--px))}
+.pixel-art .pixel-art__fox{
+  position:absolute;z-index:2;bottom:calc(46*var(--px));left:calc(50% - 38*var(--px));
+  animation:walk 12.8s steps(40) infinite,turn 12.8s step-end infinite;
+}
+.pixel-art__box{z-index:2}
+.swatches{
+  position:absolute;top:calc(5*var(--px));right:calc(5*var(--px));margin:0;padding:var(--px);gap:0;
+  display:grid;grid-template-columns:repeat(12,calc(6*var(--px)));
+}
+.swatches i{height:calc(6*var(--px))}
+.waves{animation:drift 9.6s steps(16) infinite}
+.smoke{animation:puff 1.92s steps(3) infinite}
+.boat{animation:pixel-art-bob 2.4s step-end infinite}
+.twinkle{animation:pixel-art-blink 3.2s step-end infinite}
+@keyframes walk{50%{translate:calc(40*var(--px))}}
+@keyframes turn{50%,to{scale:-1 1}}
+@keyframes drift{to{transform:translateX(32px)}}
+@keyframes puff{to{transform:translateY(-6px)}}
+@media (orientation:portrait){
+  .pixel-art{--px:round(down,min(100vw/78,100vh/160) + .01px,1px)}
+  .pixel-art__box{width:calc(72*var(--px))}
+  .swatches{width:auto;grid-template-columns:repeat(6,calc(6*var(--px)))}
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="pixel-art">
+  <svg class="pixel-art__fox" viewBox="0 0 36 20" style="--w:36;--h:20" aria-hidden="true">
+    <!-- four walk frames side by side, 32 units apart -->
+    <g class="pixel-art__legs" fill="none" stroke-width="2">
+      <path stroke="var(--brown)" d="M11 14v4M15 14v2M14 16v2M43 14v3M47 14v2M72 14v2M71 16v2M82 14v4M107 14v4M111 14v4"/>
+      <path stroke="var(--orange)" d="M8 14v2M7 16v2M17 14v2M18 16v2M41 14v4M49 14v4M74 14v2M75 16v2M80 14v2M79 16v2M105 14v3M113 14v2"/>
+      <path stroke="var(--ink)" d="M7 18v2M11 18v2M14 18v2M18 18v2M41 18v2M49 18v2M43 17v1M47 16v2M75 18v2M79 18v2M71 18v2M82 18v2M107 18v2M111 18v2M105 17v1M113 16v2"/>
+    </g>
+    <g class="pixel-art__body">
+      <g stroke="var(--yellow)">
+        <path stroke-dasharray="1" d="M27 9.5h3M22 10.5h9M21 11.5h11M20 12.5h13M21 13.5h11M20 14.5h13M21 15.5h11M22 16.5h9M23 17.5h7"/>
+        <path stroke-dasharray="1 3" d="M30 6.5h1M30 8.5h5M33 10.5h1M35 12.5h1M34 14.5h1M33 16.5h1M26 18.5h5"/>
+      </g>
+      <path fill="var(--orange)" d="M1 6h2v1h2v1h2v1h1v3h-5v-1h-1v-1h-1v-1h-1V7h1zM10 8h11v4h-1v1h-1v1h-1v1h-10v-1h-1V12h-1V10h1v-1h3zM17 2h2v1h1v1h1v-1h1v-1h2v1h1v2h1v1h1v1h1v1h-1v1h-2v1h-9V4h1z"/>
+      <path fill="var(--brown)" d="M17 1h1v1h-1zM22 1h1v1h-1zM8 14h10v1h-10zM26 9h1v1h-1zM25 10h3v1h1v5h-5v-5h1z"/>
+      <path stroke="var(--brown)" stroke-dasharray="1" d="M3 11.5h5M7 12.5h11M8 13.5h11"/>
+      <path fill="var(--cream)" d="M1 6h2v1h1v1h-1v1h-1v1h-1v-1h-1V7h1zM22 7h5v2h-2v1h-4v2h-1v1h-2v-2h-1v-2h2v-1h3z"/>
+      <path fill="var(--ink)" d="M22 5h1v2h-1zM27 7h1v1h-1z"/>
+      <path fill="var(--yellow)" d="M25 12h3v3h-3z"/>
+      <path fill="var(--cream)" d="M26 13h1v2h-1z"/>
+    </g>
+  </svg>
+  <p class="pixel-art__box">
+    <svg viewBox="0 0 55 7" style="--w:55;--h:7" role="img" aria-label="The tide">
+      <defs>
+        <path id="pa-T" d="M0 0h6v1h-2v6h-2v-6h-2z"/>
+        <path id="pa-H" d="M0 0h2v3h2v-3h2v7h-2v-3h-2v3h-2z"/>
+        <path id="pa-E" d="M0 0h6v1h-4v2h3v1h-3v2h4v1h-6z"/>
+        <path id="pa-I" d="M0 0h6v1h-2v5h2v1h-6v-1h2v-5h-2z"/>
+        <path id="pa-D" d="M0 0h5v1h1v5h-1v1h-5zM2 1v5h2v-5z"/>
+        <path id="pa-S" d="M1 0h5v1h-4v2h3v1h1v2h-1v1h-5v-1h4v-2h-3v-1h-1v-2h1z"/>
+        <path id="pa-L" d="M0 0h2v6h4v1h-6z"/>
+        <path id="pa-A" d="M1 0h4v1h1v6h-2v-2h-2v2h-2v-6h1zM2 1v3h2v-3z"/>
+      </defs>
+      <use href="#pa-T"/><use href="#pa-H" x="7"/><use href="#pa-E" x="14"/><use href="#pa-T" x="28"/><use href="#pa-I" x="35"/><use href="#pa-D" x="42"/><use href="#pa-E" x="49"/>
+    </svg>
+    <svg viewBox="0 0 61 7" style="--w:61;--h:7" role="img" aria-label="is late.">
+      <use href="#pa-I"/><use href="#pa-S" x="7"/><use href="#pa-L" x="21"/><use href="#pa-A" x="28"/><use href="#pa-T" x="35"/><use href="#pa-E" x="42"/><path d="M49 5h2v2h-2z"/>
+      <path class="pixel-art__blink" fill="var(--yellow)" d="M56 3h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+    </svg>
+  </p>
+</div>
+<!-- use:end -->
+<div class="pixel-art world">
+  <svg class="map" viewBox="0 0 256 160" style="--w:256;--h:160" role="img" aria-label="A small island at night with a crooked hut, a palm tree and a moored boat under the moon">
+    <defs>
+      <pattern id="d-ink" width="2" height="2" patternUnits="userSpaceOnUse"><path id="chk" fill="var(--ink)" d="M0 0h1v1h-1zM1 1h1v1h-1z"/></pattern>
+      <pattern id="d-ind" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="var(--indigo)" d="M0 0h1v1h-1zM1 1h1v1h-1z"/></pattern>
+      <pattern id="d-ngt" width="2" height="2" patternUnits="userSpaceOnUse"><path fill="var(--night)" d="M0 0h1v1h-1zM1 1h1v1h-1z"/></pattern>
+    </defs>
+    <!-- stars and moon -->
+    <path stroke="var(--cream)" d="M9 12.5h1M27 31.5h1M41 7.5h1M58 22.5h1M73 41.5h1M86 11.5h1M93 47.5h1M128 9.5h1M137 33.5h1M149 21.5h1M172 38.5h1M186 27.5h1M203 45.5h1M219 30.5h1M238 40.5h1M249 24.5h1"/>
+    <path stroke="var(--mint)" class="twinkle" d="M18 45.5h1M49 36.5h3M50 35.5h1M50 37.5h1M77 24.5h1M124 44.5h1M158 29.5h1M194 35.5h3M195 34.5h1M195 36.5h1M229 53.5h1"/>
+    <path fill="var(--cream)" d="M105 18h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1h-6v-1h-2v-1h-1v-1h-1v-2h-1v-6h1v-2h1v-1h1v-1h2z"/>
+    <path fill="var(--yellow)" d="M104 22h3v3h-3zM110 26h3v3h-3zM105 30h2v1h-2zM111 21h1v1h-1z"/>
+    <!-- far hills and sea -->
+    <path fill="var(--indigo)" d="M10 100v-3h6v-3h8v-2h10v2h7v3h9v3zM206 100v-2h8v-4h6v-3h12v4h9v3h8v2z"/>
+    <path fill="url(#d-ngt)" d="M24 96h17v1h9v3h-26zM226 95h15v3h8v2h-23z"/>
+    <path fill="var(--blue)" d="M0 100h256v24h-256z"/>
+    <path fill="url(#d-ind)" d="M0 112h256v12h-256z"/>
+    <path fill="var(--indigo)" d="M0 124h256v36h-256z"/>
+    <path fill="url(#d-ngt)" d="M0 138h256v12h-256z"/>
+    <path fill="var(--night)" d="M0 150h256v10h-256z"/>
+    <g class="waves" stroke-dasharray="7 25">
+      <path stroke="var(--teal)" d="M-40 103.5h330M-56 107.5h340M-46 113.5h330M-62 119.5h340"/>
+      <path stroke="var(--blue)" d="M-36 127.5h330M-52 133.5h340M-44 141.5h330M-60 147.5h340M-38 154.5h330"/>
+    </g>
+    <path stroke="var(--cream)" d="M103 101.5h10M106 103.5h5M102 105.5h8M107 107.5h6"/>
+    <!-- boat -->
+    <g class="boat">
+      <path fill="var(--cream)" d="M59 95h2v3h2v3h2v3h2v5h-8z"/>
+      <path fill="var(--brown)" d="M57 93h1v20h10v2h-2v2h-16v-2h-2v-2h9z"/>
+      <path fill="url(#d-ink)" d="M50 115h16v2h-16z"/>
+    </g>
+    <!-- island -->
+    <path fill="var(--brown)" d="M73 119h116v1h-4v1h-6v1h-98v-1h-5v-1h-3z"/>
+    <path fill="url(#d-ink)" d="M76 120h109v1h-6v1h-98v-1h-5z"/>
+    <path fill="var(--green)" d="M70 114h5v-1h8v-1h10v-1h78v1h9v1h7v1h5v3h-122z"/>
+    <path fill="var(--moss)" d="M70 116h122v2h-3v1h-116v-1h-3z"/>
+    <path stroke="var(--moss)" stroke-dasharray="1" d="M70 115.5h122M79 114.5h105"/>
+    <path stroke="var(--green)" d="M88 111.5h1M90 110.5h1M97 110.5h2M98 109.5h1M121 110.5h3M122 109.5h1M165 110.5h3M166 109.5h1M185 112.5h2"/>
+    <path stroke="var(--mint)" stroke-dasharray="6 3" d="M66 118.5h6M190 118.5h7M70 121.5h8M80 123.5h100M183 121.5h8"/>
+    <!-- palm -->
+    <path fill="var(--brown)" d="M178 112v-10h1v-9h1v-8h3v8h-1v9h-1v10z"/>
+    <path fill="var(--moss)" d="M172 82h7v-2h5v2h8v2h3v4h-2v-2h-5v-1h-5v3h-2v-3h-4v1h-5v3h-2v-4h2z"/>
+    <path fill="var(--green)" d="M172 82h7v-2h5v2h8v1h-20z"/>
+    <!-- hut -->
+    <path class="smoke" fill="var(--mint)" d="M159 52h3v3h-3zM161 46h4v3h-4zM164 40h3v2h-3z"/>
+    <path fill="var(--brown)" d="M156 58h7v2h-1v14h-5v-14h-1zM132 82h29v6h-1v8h-1v8h-1v9h-29v-9h1v-8h1v-8h1z"/>
+    <path fill="url(#d-ink)" d="M160 60h2v14h-2zM153 82h8v6h-1v8h-1v8h-1v9h-5z"/>
+    <path stroke="var(--ink)" d="M132 85.5h29M131 90.5h29M130 98.5h29M129 106.5h29"/>
+    <path fill="var(--night)" d="M141 62h13v3h2v3h2v3h2v3h2v3h3v3h3v4h-4v1h-36v1h-5v-4h2v-3h3v-3h2v-3h2v-3h2v-3h2v-3h5z"/>
+    <path stroke="var(--blue)" stroke-dasharray="4 2" d="M141 62.5h13M136 66.5h20M132 71.5h28M128 76.5h34M125 81.5h43"/>
+    <path fill="var(--ink)" d="M145 97h7v1h1v15h-9v-15h1zM133 91h9v9h-9zM144 68h6v6h-6z"/>
+    <path fill="var(--yellow)" d="M134 92h3v3h-3zM138 92h3v3h-3zM134 96h3v3h-3zM138 96h3v3h-3zM145 69h4v4h-4zM150 105h1v2h-1z"/>
+    <path stroke="var(--orange)" stroke-dasharray="1" d="M134 98.5h3M138 98.5h3M145 72.5h4"/>
+  </svg>
+  <div class="pixel-art__box swatches" aria-hidden="true">
+    <i style="background:var(--ink)"></i><i style="background:var(--night)"></i><i style="background:var(--indigo)"></i><i style="background:var(--blue)"></i><i style="background:var(--teal)"></i><i style="background:var(--mint)"></i><i style="background:var(--moss)"></i><i style="background:var(--green)"></i><i style="background:var(--brown)"></i><i style="background:var(--orange)"></i><i style="background:var(--yellow)"></i><i style="background:var(--cream)"></i>
+  </div>
+</div>
+</main>
+</body>
+</html>

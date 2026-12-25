@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coldwater Club: places to swim</title>
+<style id="core">
+@property --mlsv-active { syntax: "<integer>"; inherits: true; initial-value: 1; }
+
+.map-list-split-view {
+  --height: 40rem;                         /* overall height; the list scrolls inside it */
+  --list-width: clamp(20rem, 36%, 27rem);  /* results column */
+  --thumb: 7rem;                           /* picture width on a card */
+  --tour: 5;                               /* cards the idle highlight steps through */
+  --ink: #0e2c26;                          /* text, chosen filter */
+  --paper: #e4f0f3;                        /* behind the cards */
+  --card: #fff;                            /* cards, pins, buttons */
+  --hot: #ff7a1f;                          /* active card and pin */
+  --land: #17453a;                         /* map ground */
+  --water: #9fd8e6;                        /* rivers and lakes */
+  --zoom: 1;
+  --mlsv-active: 1;                        /* number of the active card and pin */
+  display: grid; height: var(--height); color: var(--ink); background: var(--paper);
+  grid-template: "filters filters" auto "list map" minmax(0, 1fr) / var(--list-width) minmax(0, 1fr);
+  font: 0.875rem/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  animation: mlsv-tour calc(var(--tour) * 2.6s) steps(var(--tour), jump-none) infinite;
+}
+@keyframes mlsv-tour { from { --mlsv-active: 1; } to { --mlsv-active: var(--tour); } }
+.map-list-split-view *, .map-list-split-view ::before { box-sizing: border-box; }
+.map-list-split-view input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.map-list-split-view svg { display: block; width: 100%; height: 100%; fill: none; stroke: var(--water); stroke-linecap: round; }
+.map-list-split-view :has(> :focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.map-list-split-view__filters { grid-area: filters; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; }
+.map-list-split-view__filters label { position: relative; padding: 0.4rem 0.85rem; border-radius: 9rem; background: var(--card); font-weight: 600; }
+.map-list-split-view__filters label:has(:checked) { background: var(--ink); color: var(--card); }
+
+.map-list-split-view__list { grid-area: list; display: grid; gap: 0.625rem; align-content: start; margin: 0; padding: 0.25rem 1rem 3rem; list-style: none;
+  overflow-y: auto; overscroll-behavior: contain; scroll-padding: 0.5rem 0 3rem; mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+.map-list-split-view__list::-webkit-scrollbar { width: 0.5rem; }
+.map-list-split-view__list::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8fb5bd; }
+.map-list-split-view__card { position: relative; isolation: isolate; display: grid; grid-template-columns: var(--thumb) 1fr auto; gap: 0.9rem; align-items: center;
+  padding: 0.5rem 0.9rem 0.5rem 0.5rem; border-radius: 0.9rem; background: var(--card); }
+.map-list-split-view__card:hover { box-shadow: 0 0 0 2px var(--ink); }
+.map-list-split-view__card h2 { margin: 0 0 0.15rem; font-size: 1.125rem; line-height: 1.2; letter-spacing: -0.01em; }
+.map-list-split-view__card p { margin: 0; }
+.map-list-split-view__card b { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.03em; }
+.map-list-split-view__thumb { position: relative; aspect-ratio: 7 / 6; border-radius: 0.55rem; overflow: hidden; background: var(--land); }
+
+.map-list-split-view__map { grid-area: map; position: relative; overflow: hidden; container-type: size; background: var(--land); }
+.map-list-split-view__canvas { position: absolute; top: 50%; left: 50%; translate: -50% -50%; isolation: isolate; aspect-ratio: 5 / 4;
+  width: calc(max(100cqw, 125cqh) * var(--zoom)); transition: width 0.4s; }
+.map-list-split-view__pin { position: absolute; left: var(--x, 42%); top: var(--y, 68%); translate: 0 -100%; transform-origin: 0 100%; isolation: isolate;
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50% 50% 50% 3px; cursor: pointer;
+  background: var(--card); box-shadow: 0 2px 7px rgb(0 0 0 / 0.35); font-size: 1rem; font-weight: 700; }
+.map-list-split-view__map .map-list-split-view__pin { z-index: var(--is); scale: calc(1 + 0.4 * var(--is)); transition: scale 0.35s; }
+.map-list-split-view__zoom { position: absolute; right: 1rem; bottom: 1rem; display: grid; border-radius: 0.7rem; background: var(--card); box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); }
+.map-list-split-view__zoom label { position: relative; width: 2.75rem; font-size: 1.5rem; line-height: 2.75rem; text-align: center; }
+.map-list-split-view__zoom label:has(:checked) { color: #8ba59f; }
+
+/* --is is 1 on the card and the pin whose --n equals the active number, else 0 */
+.map-list-split-view__card, .map-list-split-view__pin { --is: max(0, 1 - max(var(--n) - var(--mlsv-active), var(--mlsv-active) - var(--n))); }
+.map-list-split-view__card::before, .map-list-split-view__pin::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--hot); opacity: var(--is); transition: opacity 0.35s; }
+.map-list-split-view__map .map-list-split-view__pin::before { box-shadow: 0 0 0 0.4rem rgb(255 122 31 / 0.4), 0 0 0 0.95rem rgb(255 122 31 / 0.2); }
+
+.map-list-split-view:has([value="in"]:checked) { --zoom: 1.4; }
+.map-list-split-view:has(.map-list-split-view__list:hover, .map-list-split-view__pin:hover, :focus-visible) { animation-play-state: paused; }
+/* filters: hide other kinds, start on the first match */
+.map-list-split-view:has([value="river"]:checked) { --mlsv-active: 1; animation: none; }
+.map-list-split-view:has([value="lake"]:checked) { --mlsv-active: 4; animation: none; }
+.map-list-split-view:has([value="pool"]:checked) { --mlsv-active: 2; animation: none; }
+.map-list-split-view:has([value="river"]:checked) [data-kind]:not([data-kind="river"]),
+.map-list-split-view:has([value="lake"]:checked) [data-kind]:not([data-kind="lake"]),
+.map-list-split-view:has([value="pool"]:checked) [data-kind]:not([data-kind="pool"]) { display: none; }
+/* a chosen card or pin ends the tour; one line per result */
+.map-list-split-view__list:has(:checked) ~ * , .map-list-split-view__list:has(:checked) { --picked: 1; }
+.map-list-split-view:has(.map-list-split-view__list :checked) { animation: none; }
+.map-list-split-view:has([value="1"]:checked) { --mlsv-active: 1; }
+.map-list-split-view:has([value="2"]:checked) { --mlsv-active: 2; }
+.map-list-split-view:has([value="3"]:checked) { --mlsv-active: 3; }
+.map-list-split-view:has([value="4"]:checked) { --mlsv-active: 4; }
+.map-list-split-view:has([value="5"]:checked) { --mlsv-active: 5; }
+.map-list-split-view:has([value="6"]:checked) { --mlsv-active: 6; }
+.map-list-split-view:has([value="7"]:checked) { --mlsv-active: 7; }
+.map-list-split-view:has([value="8"]:checked) { --mlsv-active: 8; }
+
+@media (max-width: 680px) {
+  .map-list-split-view { --thumb: 5.25rem; --tour: 3;
+    grid-template: "filters" auto "map" clamp(40%, 60vw, 52%) "list" minmax(0, 1fr) / minmax(0, 1fr); }
+  .map-list-split-view__list { padding: 0.75rem 0.75rem 3rem; gap: 0.5rem; }
+  .map-list-split-view__zoom { display: flex; right: 0.75rem; bottom: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-list-split-view, .map-list-split-view *, .map-list-split-view ::before { animation: none; transition: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #e4f0f3; color: #0e2c26; font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+.map-list-split-view { --height: calc(100dvh - 3.25rem); }
+.club { display: flex; align-items: center; justify-content: space-between; height: 3.25rem; padding: 0 1rem; }
+.club h1 { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; }
+.club h1::before { content: ""; width: 1.1rem; height: 1.1rem; border-radius: 50% 50% 50% 2px; background: #17453a; }
+.club p { display: none; margin: 0; font-size: 0.875rem; }
+.place { display: none; position: absolute; translate: -50% -50%; color: #c4e6e4; font-size: 0.875rem; font-style: italic; letter-spacing: 0.06em; white-space: nowrap; }
+@media (min-width: 681px) {
+  .map-list-split-view { --height: 100dvh; }
+  .map-list-split-view__filters { min-height: 4.5rem; padding-left: calc(var(--list-width) + 1rem); }
+  .club { position: absolute; inset: 0 0 auto; height: 4.5rem; pointer-events: none; }
+}
+@media (min-width: 1080px) { .club p, .place { display: block; } }
+</style>
+</head>
+<body>
+<header class="club"><h1>Coldwater Club</h1><p>Water temperatures taken at dawn, 21 June</p></header>
+<main>
+<!-- use:start -->
+<div class="map-list-split-view">
+  <div class="map-list-split-view__filters" role="radiogroup" aria-label="Kind of water">
+    <label><input type="radio" name="kind" value="all" checked>All 8</label>
+    <label><input type="radio" name="kind" value="river">Rivers 3</label>
+    <label><input type="radio" name="kind" value="lake">Lakes 2</label>
+    <label><input type="radio" name="kind" value="pool">Pools 3</label>
+  </div>
+  <ol class="map-list-split-view__list">
+    <li class="map-list-split-view__card" style="--n:1" data-kind="river"><input type="radio" name="spot" id="spot-1" value="1" aria-label="Heron Bend">
+      <div class="map-list-split-view__thumb"><svg viewBox="346 63 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">1</span></div>
+      <div><h2>Heron Bend</h2><p>River Aun, gravel beach<br>2.1 m deep</p></div><b>13°</b></li>
+    <li class="map-list-split-view__card" style="--n:2" data-kind="pool"><input type="radio" name="spot" id="spot-2" value="2" aria-label="Slate Pool">
+      <div class="map-list-split-view__thumb"><svg viewBox="686 420 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">2</span></div>
+      <div><h2>Slate Pool</h2><p>Carrow Beck, rock steps<br>3.4 m deep</p></div><b>9°</b></li>
+    <li class="map-list-split-view__card" style="--n:3" data-kind="river"><input type="radio" name="spot" id="spot-3" value="3" aria-label="Otter Reach">
+      <div class="map-list-split-view__thumb"><svg viewBox="326 268 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">3</span></div>
+      <div><h2>Otter Reach</h2><p>River Aun, grassy bank<br>1.8 m deep</p></div><b>14°</b></li>
+    <li class="map-list-split-view__card" style="--n:4" data-kind="lake"><input type="radio" name="spot" id="spot-4" value="4" aria-label="Long Mere">
+      <div class="map-list-split-view__thumb"><svg viewBox="626 148 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">4</span></div>
+      <div><h2>Long Mere</h2><p>Open lake, wooden jetty<br>11 m deep</p></div><b>12°</b></li>
+    <li class="map-list-split-view__card" style="--n:5" data-kind="pool"><input type="radio" name="spot" id="spot-5" value="5" aria-label="Cold Kettle">
+      <div class="map-list-split-view__thumb"><svg viewBox="516 398 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">5</span></div>
+      <div><h2>Cold Kettle</h2><p>Mere Gill, below the falls<br>2.6 m deep</p></div><b>8°</b></li>
+    <li class="map-list-split-view__card" style="--n:6" data-kind="lake"><input type="radio" name="spot" id="spot-6" value="6" aria-label="Lantern Tarn">
+      <div class="map-list-split-view__thumb"><svg viewBox="121 453 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">6</span></div>
+      <div><h2>Lantern Tarn</h2><p>Hill tarn, peat shore<br>4.0 m deep</p></div><b>11°</b></li>
+    <li class="map-list-split-view__card" style="--n:7" data-kind="river"><input type="radio" name="spot" id="spot-7" value="7" aria-label="Ferry Steps">
+      <div class="map-list-split-view__thumb"><svg viewBox="146 113 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">7</span></div>
+      <div><h2>Ferry Steps</h2><p>River Aun, stone landing<br>2.4 m deep</p></div><b>13°</b></li>
+    <li class="map-list-split-view__card" style="--n:8" data-kind="pool"><input type="radio" name="spot" id="spot-8" value="8" aria-label="Pine Ledge">
+      <div class="map-list-split-view__thumb"><svg viewBox="334 565 175 150" aria-hidden="true"><use href="#mlsv-terrain"/></svg><span class="map-list-split-view__pin">8</span></div>
+      <div><h2>Pine Ledge</h2><p>Tansy Brook, flat rock<br>1.9 m deep</p></div><b>10°</b></li>
+  </ol>
+  <section class="map-list-split-view__map" aria-label="Map">
+    <div class="map-list-split-view__canvas">
+      <svg viewBox="0 0 1000 800" aria-hidden="true">
+        <defs>
+          <path id="mlsv-blob" d="M-150-20C-140-110-30-130 50-100S170-40 150 40 40 120-40 110-160 60-150-20Z"/>
+          <g id="mlsv-fell" fill="#cdeef2" fill-opacity=".045" stroke="#cdeef2" stroke-opacity=".22" stroke-width="2.4"><use href="#mlsv-blob" transform="scale(1.4)"/><use href="#mlsv-blob" transform="scale(1.1)"/><use href="#mlsv-blob" transform="scale(.8)"/><use href="#mlsv-blob" transform="scale(.52)"/><use href="#mlsv-blob" transform="scale(.26)"/></g>
+          <pattern id="mlsv-trees" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M4 16l6-13 6 13zM19 31l5-12 5 12z" fill="#2f705b" stroke="none"/></pattern>
+        </defs>
+        <g id="mlsv-terrain">
+          <use href="#mlsv-fell" x="150" y="385"/><use href="#mlsv-fell" transform="translate(585 50) rotate(15)"/><use href="#mlsv-fell" transform="translate(900 400) rotate(70) scale(.9)"/><use href="#mlsv-fell" transform="translate(870 720) scale(1.1)"/><use href="#mlsv-fell" transform="translate(190 850)"/>
+          <g fill="url(#mlsv-trees)" stroke="none"><use href="#mlsv-blob" transform="translate(110 400) scale(.9 1.1)"/><use href="#mlsv-blob" transform="translate(500 440) scale(.6 .5)"/><use href="#mlsv-blob" transform="translate(300 60) scale(1 .5)"/><use href="#mlsv-blob" transform="translate(840 640) scale(.8 .6)"/><use href="#mlsv-blob" transform="translate(330 740) scale(.9 .5)"/></g>
+          <path d="M-20 300C120 330 200 290 300 310S520 300 540 400 700 440 780 420 900 330 1020 300" stroke="#e9f6f4" stroke-opacity=".55" stroke-width="3" stroke-dasharray="1 9"/>
+          <path d="M600 190C640 130 730 150 770 180S860 230 830 290 730 300 700 345 600 360 590 300 570 230 600 190ZM140 540C160 500 230 505 250 545S220 620 180 610 120 580 140 540Z" fill="var(--water)"/>
+          <path d="M650 345C640 420 560 440 590 500S600 560 610 590M1020 60C940 60 930 150 870 150S830 190 800 215M245 550C285 545 280 460 320 454M1020 470C930 440 880 520 810 500S730 640 654 668M-20 720C80 690 120 760 220 730S440 700 519 540" stroke-width="9"/>
+          <path d="M-20 130C60 90 130 215 220 215S330 120 420 165 500 330 400 370 290 500 390 530 560 500 610 590 690 760 860 830" stroke-width="19"/>
+        </g>
+      </svg>
+      <span class="place" style="left:20%;top:47%">Hollin Wood</span><span class="place" style="left:58%;top:7%">Sallow Fell</span><span class="place" style="left:54%;top:83%">River Aun</span>
+      <label class="map-list-split-view__pin" for="spot-1" style="--n:1;--x:42%;--y:20.6%" data-kind="river">1</label>
+      <label class="map-list-split-view__pin" for="spot-2" style="--n:2;--x:76%;--y:65.2%" data-kind="pool">2</label>
+      <label class="map-list-split-view__pin" for="spot-3" style="--n:3;--x:40%;--y:46.2%" data-kind="river">3</label>
+      <label class="map-list-split-view__pin" for="spot-4" style="--n:4;--x:70%;--y:31.2%" data-kind="lake">4</label>
+      <label class="map-list-split-view__pin" for="spot-5" style="--n:5;--x:59%;--y:62.5%" data-kind="pool">5</label>
+      <label class="map-list-split-view__pin" for="spot-6" style="--n:6;--x:19.5%;--y:69.4%" data-kind="lake">6</label>
+      <label class="map-list-split-view__pin" for="spot-7" style="--n:7;--x:22%;--y:26.9%" data-kind="river">7</label>
+      <label class="map-list-split-view__pin" for="spot-8" style="--n:8;--x:40.8%;--y:83.4%" data-kind="pool">8</label>
+    </div>
+    <div class="map-list-split-view__zoom" role="radiogroup" aria-label="Zoom">
+      <label><input type="radio" name="zoom" value="in" aria-label="Zoom in">+</label>
+      <label><input type="radio" name="zoom" value="out" aria-label="Zoom out" checked>−</label>
+    </div>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saltwick Ferries, 9:04 in the morning</title>
+<style id="scene">
+:root{--fog:#d3e2e4;--ink:#10343c;--pale:#eef5f4;--buoy:#f6c431;--red:#b92b18;--flare:#ff7a5e;--go:#24735a;--mint:#6fd0aa}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fog)}
+body{min-height:100vh;overflow-x:hidden}
+svg{display:block;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100vw;height:100vh}
+.tall{display:none;width:100%;max-width:480px;height:auto;min-height:100vh;margin:auto}
+text{font-family:"Gill Sans","Gill Sans MT","Trebuchet MS",Verdana,sans-serif;fill:var(--ink)}
+.b{font-weight:700}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.c{text-anchor:middle}
+.on text{fill:var(--pale)}
+.on .good{fill:var(--mint)}
+.on .bad{fill:var(--flare)}
+.red{fill:var(--red)}
+.w{fill:none;stroke:var(--ink);stroke-width:4}
+.in{stroke:#5d8790}
+.r{stroke:var(--red)}
+.gap{stroke:var(--flare);stroke-dasharray:3 9}
+.port{fill:var(--buoy);stroke:var(--ink);stroke-width:6}
+.p{fill:none;stroke:var(--buoy);stroke-width:12;stroke-dasharray:14 400;stroke-dashoffset:-44}
+.p.out{stroke:var(--ink)}
+.p.ans{stroke:var(--red)}
+.p.lost{stroke:var(--flare);stroke-dashoffset:-80}
+.hand{fill:var(--buoy);stroke:var(--ink);stroke-width:5}
+.ping{fill:none;stroke:var(--red);stroke-width:5;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.hand{animation:turn 9s linear infinite}
+.out{animation:out 9s linear infinite}
+.chk{animation:chk 9s linear infinite}
+.lost{animation:lost 9s linear infinite}
+.ans{animation:ans 9s linear infinite}
+.ping{animation:ping 9s ease-out infinite}
+}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes out{0%{stroke-dashoffset:14}16%,100%{stroke-dashoffset:-101}}
+@keyframes chk{0%,17%{stroke-dashoffset:14}31%,36%{stroke-dashoffset:-101}50%,100%{stroke-dashoffset:14}}
+@keyframes lost{0%,17%{stroke-dashoffset:14}30%,46%{stroke-dashoffset:-86}50%,100%{stroke-dashoffset:-101}}
+@keyframes ans{0%,53%{stroke-dashoffset:14}69%,100%{stroke-dashoffset:-101}}
+@keyframes ping{0%,69%{transform:scale(1);opacity:0}70%{transform:scale(1);opacity:.9}84%,100%{transform:scale(1.3);opacity:0}}
+@media (max-width:820px){.wide{display:none}.tall{display:block}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="dial">
+<circle r="130" fill="#eef5f4" stroke="#10343c" stroke-width="8"/>
+<circle r="112" fill="none" stroke="#10343c" stroke-width="12" stroke-dasharray="3 20.457" stroke-dashoffset="1.5"/>
+<text class="c" y="-38" font-size="26">every</text>
+<text class="c b" y="36" font-size="64">30 s</text>
+</g>
+<g id="ok">
+<circle r="30" fill="#6fd0aa"/>
+<path d="M-13 1L-4 11L14 -10" fill="none" stroke="#10343c" stroke-width="7"/>
+</g>
+<g id="no">
+<circle r="30" fill="#ff7a5e"/>
+<path d="M-11 -11L11 11M11 -11L-11 11" fill="none" stroke="#10343c" stroke-width="7"/>
+</g>
+<g id="a">
+<circle r="30" fill="#24735a"/>
+<text class="m c" y="8" font-size="23" style="fill:#fff">200</text>
+</g>
+<g id="z">
+<circle r="46" fill="#b92b18"/>
+<text class="m c b" y="13" font-size="37" style="fill:#fff">503</text>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="An outside monitor calls the ticket shop's /health address every 30 seconds. The shop runs three checks, card payments give no answer, and it replies 503.">
+<path d="M640 -2000H5000V500H640z" fill="#10343c"/>
+
+<text class="b" x="60" y="82" font-size="32">Harbourwatch</text>
+<text x="60" y="114" font-size="22">outside the app</text>
+<g transform="translate(190 280)"><use href="#dial"/><circle class="hand" cy="-130" r="13"/></g>
+
+<path class="w" d="M317 246H552"/>
+<path d="M548 235L566 246L548 257z" fill="#10343c"/>
+<path class="p out" pathLength="100" d="M317 246H550"/>
+<text class="m c" x="438" y="226" font-size="25">GET</text>
+<path class="w r" d="M562 314H332"/>
+<path d="M335 303L317 314L335 325z" fill="#b92b18"/>
+<path class="p ans" pathLength="100" d="M562 314H334"/>
+<text class="m c b red" x="439" y="410" font-size="96">503</text>
+<text class="c b red" x="439" y="468" font-size="24">card payments down</text>
+
+<path class="w in" d="M700 220C740 170 780 170 850 170M724 280H784M700 340C740 390 780 390 850 390"/>
+<path class="w gap" d="M796 280H850"/>
+<path class="p chk" pathLength="100" d="M700 220C740 170 780 170 850 170"/>
+<path class="p lost" pathLength="100" d="M724 280H784"/>
+<path class="p chk" pathLength="100" d="M700 340C740 390 780 390 850 390"/>
+<circle class="port" cx="640" cy="280" r="84"/>
+<text class="m c b" x="640" y="291" font-size="33">/health</text>
+
+<g class="on">
+<text class="b" x="850" y="70" font-size="32">Saltwick Ferries</text>
+<text x="850" y="102" font-size="22">ticket shop</text>
+<use href="#ok" x="880" y="170"/>
+<text x="928" y="166" font-size="28">Read a booking</text>
+<text class="m good" x="928" y="197" font-size="21">ok, 12 ms</text>
+<use href="#no" x="880" y="280"/>
+<text class="b" x="928" y="276" font-size="28">Reach card payments</text>
+<text class="m bad" x="928" y="307" font-size="21">no answer in 2 s</text>
+<use href="#ok" x="880" y="390"/>
+<text x="928" y="386" font-size="28">Count free seats</text>
+<text class="m good" x="928" y="417" font-size="21">ok, 30 ms</text>
+</g>
+
+<text class="b" x="60" y="572" font-size="24">Harbourwatch’s log</text>
+<path class="w" d="M60 655H1194"/>
+<use href="#a" x="90" y="655"/><use href="#a" x="228" y="655"/><use href="#a" x="366" y="655"/><use href="#a" x="504" y="655"/><use href="#a" x="642" y="655"/><use href="#a" x="780" y="655"/><use href="#a" x="918" y="655"/><use href="#a" x="1056" y="655"/>
+<g transform="translate(1194 655)"><circle class="ping" r="46"/><use href="#z"/></g>
+<g font-size="19">
+<text class="m c" x="90" y="740">9:00:00</text><text class="m c" x="228" y="740">9:00:30</text><text class="m c" x="366" y="740">9:01:00</text><text class="m c" x="504" y="740">9:01:30</text><text class="m c" x="642" y="740">9:02:00</text><text class="m c" x="780" y="740">9:02:30</text><text class="m c" x="918" y="740">9:03:00</text><text class="m c" x="1056" y="740">9:03:30</text><text class="m c b red" x="1194" y="740">9:04:00</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="An outside monitor calls the ticket shop's /health address every 30 seconds. The shop runs three checks, card payments give no answer, and it replies 503.">
+<path d="M-600 300H1000V596H-600z" fill="#10343c"/>
+
+<g transform="translate(95 94) scale(.55)"><use href="#dial"/><circle class="hand" cy="-130" r="15"/></g>
+<text class="b" x="186" y="86" font-size="23">Harbourwatch</text>
+<text x="186" y="110" font-size="16">outside the app</text>
+
+<path class="w" d="M70 162V238"/>
+<path d="M61 235L70 249L79 235z" fill="#10343c"/>
+<path class="p out" pathLength="100" d="M70 162V237"/>
+<text class="m" x="24" y="208" font-size="16">GET</text>
+<path class="w r" d="M120 248V174"/>
+<path d="M111 177L120 163L129 177z" fill="#b92b18"/>
+<path class="p ans" pathLength="100" d="M120 248V176"/>
+<text class="m b red" x="146" y="214" font-size="62">503</text>
+<text class="b red" x="149" y="256" font-size="17">card payments down</text>
+
+<path class="w in" d="M120 348V380Q120 410 150 410H160M95 356V450Q95 480 122 480M70 348V520Q70 550 100 550H160"/>
+<path class="w gap" d="M130 480H160"/>
+<path class="p chk" pathLength="100" d="M120 348V380Q120 410 150 410H160"/>
+<path class="p lost" pathLength="100" d="M95 356V450Q95 480 122 480"/>
+<path class="p chk" pathLength="100" d="M70 348V520Q70 550 100 550H160"/>
+<circle class="port" cx="95" cy="300" r="58"/>
+<text class="m c b" x="95" y="308" font-size="23">/health</text>
+
+<g class="on">
+<text class="b" x="172" y="336" font-size="21">Saltwick Ferries</text>
+<text x="172" y="360" font-size="16">ticket shop</text>
+<use href="#ok" transform="translate(180 410) scale(.67)"/>
+<text x="212" y="406" font-size="17">Read a booking</text>
+<text class="m good" x="212" y="428" font-size="14">ok, 12 ms</text>
+<use href="#no" transform="translate(180 480) scale(.67)"/>
+<text class="b" x="212" y="476" font-size="16">Reach card payments</text>
+<text class="m bad" x="212" y="498" font-size="14">no answer in 2 s</text>
+<use href="#ok" transform="translate(180 550) scale(.67)"/>
+<text x="212" y="546" font-size="17">Count free seats</text>
+<text class="m good" x="212" y="568" font-size="14">ok, 30 ms</text>
+</g>
+
+<text class="b" x="20" y="634" font-size="17">Harbourwatch’s log</text>
+<path class="w" d="M20 692H340"/>
+<use href="#a" transform="translate(42 692) scale(.73)"/><use href="#a" transform="translate(116 692) scale(.73)"/><use href="#a" transform="translate(190 692) scale(.73)"/><use href="#a" transform="translate(264 692) scale(.73)"/>
+<g transform="translate(340 692) scale(.7)"><circle class="ping" r="46"/><use href="#z"/></g>
+<g font-size="13.5">
+<text class="m c" x="42" y="752">9:02:00</text><text class="m c" x="116" y="752">9:02:30</text><text class="m c" x="190" y="752">9:03:00</text><text class="m c" x="264" y="752">9:03:30</text><text class="m c b red" x="340" y="752">9:04:00</text>
+</g>
+</svg>
+</body>
+</html>

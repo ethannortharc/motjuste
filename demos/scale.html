@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridge Journal, sheet 14</title>
+<style id="core">
+/* Registering the size as an integer rounds every step to a whole pixel */
+@property --scale-px { syntax: "<integer>"; inherits: true; initial-value: 16; }
+
+.scale {
+  --scale-base: 12;            /* smallest size, in px, no unit */
+  --scale-ratio: 1.333;        /* each step = the one below × this */
+  --scale-note: "× 1.333";     /* printed between steps, match the ratio */
+  --scale-gap: 66px;           /* space between steps in the list */
+  --scale-label: 84px;         /* width of the label column */
+  --scale-ink: #0d2b45;        /* words */
+  --scale-mark: #b52815;       /* labels and rules */
+  --scale-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --scale-1: var(--scale-base);
+  --scale-2: calc(var(--scale-1) * var(--scale-ratio));
+  --scale-3: calc(var(--scale-2) * var(--scale-ratio));
+  --scale-4: calc(var(--scale-3) * var(--scale-ratio));
+  --scale-5: calc(var(--scale-4) * var(--scale-ratio));
+  --scale-6: calc(var(--scale-5) * var(--scale-ratio));
+  --scale-7: calc(var(--scale-6) * var(--scale-ratio));
+
+  color: var(--scale-ink);
+  font-family: var(--scale-font);
+}
+
+/* The only seven sizes: use these on any text inside .scale */
+.scale__text--1 { --scale-px: var(--scale-1); }
+.scale__text--2 { --scale-px: var(--scale-2); }
+.scale__text--3 { --scale-px: var(--scale-3); }
+.scale__text--4 { --scale-px: var(--scale-4); }
+.scale__text--5 { --scale-px: var(--scale-5); }
+.scale__text--6 { --scale-px: var(--scale-6); }
+.scale__text--7 { --scale-px: var(--scale-7); }
+[class*="scale__text--"] {
+  font-size: calc(var(--scale-px) * 1px);
+  counter-reset: scale-px var(--scale-px);
+}
+
+/* The specimen list; its labels are read from the real sizes */
+.scale__steps { list-style: none; margin: 0; padding: 0; }
+.scale__step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.scale__step + .scale__step { margin-top: var(--scale-gap); }
+.scale__step::before {
+  content: counter(scale-px) " px";
+  flex: 0 0 var(--scale-label);
+  font-size: calc(var(--scale-2) * 1px);
+  line-height: 0;
+  letter-spacing: 0;
+}
+.scale__step:not(:last-child)::after {
+  content: var(--scale-note) " ↑";
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 1px;
+  height: calc(var(--scale-gap) - 16px);
+  display: grid;
+  align-content: center;
+  padding-left: 9px;
+  border-left: 1.5px solid;
+  color: var(--scale-mark);
+  font-size: calc(var(--scale-1) * 1px);
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #d3e8f6; }
+.stage { position: relative; width: 100%; max-width: 560px; padding: 28px 16px 16px; }
+.links { display: none; }
+
+.story { margin-top: 32px; padding: 28px 20px 24px 62px; background: #fff; }
+.story :is(h1, h2, h3, p) { margin: 0; }
+.story :is(h1, h2, h3, .alt) { font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+.story h1 { line-height: .95; }
+.peak { display: grid; grid-template-columns: max-content 1fr; gap: 24px; margin: 24px 0 28px; }
+.peak svg { display: block; width: 100%; height: 84px; }
+.peak p + p { margin-top: 10px; }
+.lead { margin: 12px 0 28px !important; line-height: 1.35; }
+.parts { display: grid; gap: 24px; }
+.parts p { margin-top: 10px; line-height: 1.5; }
+.foot { margin-top: 24px !important; padding-top: 13px; border-top: 1px solid #a9c6da; line-height: 1.2; }
+
+@media (max-width: 1199px) {
+  .scale { --scale-ratio: 1.25; --scale-note: "× 1.25"; --scale-gap: 40px; }
+  /* on a phone each line carries its size in the margin */
+  .story [class*="scale__text--"]::before {
+    content: counter(scale-px) " —";
+    position: relative;
+    left: -46px;
+    display: inline-block;
+    width: 0;
+    white-space: nowrap;
+    color: var(--scale-mark);
+    font: 700 12px/1 var(--scale-font);
+    letter-spacing: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stage { width: 1180px; max-width: none; height: 704px; padding: 38px 0 0; }
+  .story {
+    position: absolute; top: 0; right: 0; width: 560px; height: 704px;
+    margin: 0; padding: 39px 40px 0 44px;
+    display: grid; grid-template-rows: 151px 132px 50px 84px 180px auto;
+  }
+  .story > * { margin: 0 !important; }
+  .peak { align-items: start; }
+  .peak svg { height: 104px; }
+  .parts { grid-template-columns: 1fr 1fr; align-content: start; }
+  .links {
+    display: block; position: absolute; inset: 0; width: 1180px; height: 704px;
+    fill: none; stroke: #d8412c; stroke-width: 1.5; pointer-events: none;
+  }
+  .links path { marker-end: url(#dot); }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- use:start -->
+<div class="scale">
+  <ol class="scale__steps">
+    <li class="scale__step scale__text--7">Mountain</li>
+    <li class="scale__step scale__text--6">Mountain</li>
+    <li class="scale__step scale__text--5">Mountain</li>
+    <li class="scale__step scale__text--4">Mountain</li>
+    <li class="scale__step scale__text--3">Mountain</li>
+    <li class="scale__step scale__text--2">Mountain</li>
+    <li class="scale__step scale__text--1">Mountain</li>
+  </ol>
+</div>
+<!-- use:end -->
+
+<article class="scale story">
+  <h1 class="scale__text--7">Above the<br>tree line</h1>
+  <div class="peak">
+    <div>
+      <p class="alt scale__text--6">2,914 m</p>
+      <p class="scale__text--1">Summit, first light</p>
+    </div>
+    <svg viewBox="0 0 270 104" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A snow-capped peak at sunrise">
+      <path fill="#c3e0f2" d="M0 0h270v104H0z"/>
+      <circle cx="196" cy="34" r="13" fill="#d8412c"/>
+      <path fill="#8dbbdb" d="M0 74 44 46l34 22 52-34 50 38 38-22 52 30v50H0z"/>
+      <path fill="#3b77a4" d="m30 104 88-90 82 90z"/>
+      <path fill="#fff" d="m118 14-31 32 14-3 9 9 10-10 11 11 5-9 12 4z"/>
+      <path fill="#0d2b45" d="m0 92 52-16 60 20 74-22 84 20v10H0z"/>
+    </svg>
+  </div>
+  <h2 class="scale__text--5">Day two, the ridge</h2>
+  <p class="lead scale__text--3">Leave the lamps at the hut and climb by the colour of the snow.</p>
+  <div class="parts">
+    <section>
+      <h3 class="scale__text--4">The last hut</h3>
+      <p class="scale__text--2">Six bunks, one stove and a door that only shuts from the inside. Fill every bottle here.</p>
+    </section>
+    <section>
+      <h3 class="scale__text--4">The way down</h3>
+      <p class="scale__text--2">Keep the stream on your left until the larches start, then follow the sound of bells.</p>
+    </section>
+  </div>
+  <p class="foot scale__text--1">Words and drawing from the Harrow Hut log, page 14</p>
+</article>
+
+<svg class="links" viewBox="0 0 1180 704" aria-hidden="true">
+  <defs>
+    <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.5" fill="#d8412c" stroke="none"/></marker>
+  </defs>
+  <path d="M381 78H650"/>
+  <path d="M313 202H400C510 202 510 221 620 221H650"/>
+  <path d="M258 311H400C510 311 510 345 620 345H650"/>
+  <path d="M216 409H400C510 409 510 473 620 473H650"/>
+  <path d="M186 499H400C510 499 510 388 620 388H650"/>
+  <path d="M165 583H400C510 583 510 508 620 508H650"/>
+  <path d="M148 662H400C510 662 510 657 620 657H650"/>
+</svg>
+</main>
+</body>
+</html>

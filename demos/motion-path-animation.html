@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Long way home</title>
+<style id="core">
+.motion-path-animation {
+  /* the curve, in viewBox units; keep it equal to the d of __route */
+  --route: path("M-80 250C60 250 120 500 340 540C560 580 840 500 840 320C840 200 750 120 640 120C530 120 440 200 440 320C440 480 600 560 760 540C960 515 1060 300 1360 180");
+  --time: 16s;      /* one full trip */
+  --start: .7;      /* where on the route the first trip begins, 0 to 1 */
+  --size: 1.25;     /* scale of the travelling object */
+  --line: #6b1c40;  /* dashed route */
+  --sky: linear-gradient(#d85e63, #f2955f); /* backdrop */
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--sky);
+}
+.motion-path-animation__route {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 13 13;
+}
+/* Draw the object around 0,0 with its nose pointing right */
+.motion-path-animation__flyer,
+.motion-path-animation__ghost {
+  offset-path: var(--route);
+  offset-rotate: auto; /* turn with the curve */
+  offset-distance: calc(var(--at, .93) * 100%);
+  transform-origin: 0 0;
+  transform: scale(var(--size));
+}
+.motion-path-animation__flyer {
+  animation: motion-path-animation-fly var(--time) linear calc(var(--start) * var(--time) * -1) infinite;
+}
+/* Afterimages: each lights up as the flyer passes its --at, then fades */
+.motion-path-animation__ghost {
+  opacity: calc(.2 + var(--at) * .65);
+  animation: motion-path-animation-fade var(--time) linear calc((var(--at) - 1 - var(--start)) * var(--time)) infinite;
+}
+@keyframes motion-path-animation-fly {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes motion-path-animation-fade {
+  from { opacity: 1; }
+  to { opacity: .36; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-path-animation__flyer,
+  .motion-path-animation__ghost { animation: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body { background: #4c1740; }
+main {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: #fff1dc;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+main > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+main > .motion-path-animation { height: 100%; background: none; }
+
+.paper { will-change: transform; background: #b23a5c; }
+.paper > g { filter: url(#lift); }
+
+.shade { fill: #4c1740; opacity: .24; }
+.aim {
+  offset-path: var(--route);
+  offset-rotate: auto;
+  offset-distance: calc(var(--at) * 100%);
+  transform-origin: 0 0;
+  transform: scale(var(--size));
+  fill: none;
+  stroke: #fff1dc;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tall { display: none; }
+
+.copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 56px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 48px;
+}
+h1 {
+  font-size: clamp(40px, 5.6vw, 92px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+}
+.copy p { max-width: 19em; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+
+@media (max-aspect-ratio: 1/1) {
+  .motion-path-animation {
+    --route: path("M400 415C460 515 540 555 620 535C720 510 785 415 785 300C785 185 720 115 640 115C560 115 495 185 495 300C495 425 560 525 680 550C776 570 840 515 890 425");
+    --size: .85;
+  }
+  .motion-path-animation__route:not(.tall) { display: none; }
+  .tall { display: block; stroke-width: 3; stroke-dasharray: 9 10; }
+  [style="--at:.12"] { --at: .07 !important; }
+  [style="--at:.83"] { --at: .89 !important; }
+  .aim:last-child { --at: .66 !important; }
+  .copy { flex-direction: column; align-items: flex-start; padding: 0 24px 28px; }
+  .copy p { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <svg class="paper" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="lift" x="-15%" y="-15%" width="130%" height="140%">
+        <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#5a1038" flood-opacity=".38"/>
+      </filter>
+      <path id="cut" d="M100 0C104 38 70 58 52 84C34 108-8 92-38 96C-76 100-88 60-98 28C-108-6-92-42-66-70C-42-96-4-92 30-98C68-104 96-40 100 0Z"/>
+      <path id="cloud" d="M0 0C-30 0-34-36-4-38C2-74 56-78 68-48C92-62 126-44 116-18C146-18 142 0 122 0Z"/>
+    </defs>
+    <g fill="#c94b63"><use href="#cut" transform="translate(640 330) scale(8.2 5.6)"/></g>
+    <g fill="#dc6263"><use href="#cut" transform="translate(640 330) scale(-6.2 4.4)"/></g>
+    <g fill="#e97b62"><use href="#cut" transform="translate(640 330) scale(4.5 -3.4)"/></g>
+    <g fill="#f2955f"><use href="#cut" transform="translate(640 325) scale(-3.1 -2.55)"/></g>
+    <g fill="#ffd994"><circle cx="640" cy="322" r="104"/></g>
+    <g fill="#e8806c"><use href="#cloud" transform="translate(150 178) scale(1.35)"/></g>
+    <g fill="#f09a78"><use href="#cloud" transform="translate(985 150)"/></g>
+    <g fill="#a83a5c"><path d="M-20 640C150 570 300 600 460 630S760 690 900 630S1180 560 1300 610V840H-20Z"/></g>
+    <g fill="#5e1f47"><path d="M772 710V662L796 640 820 662V710Z"/><path fill="#ffd994" d="M789 664h14v15h-14z"/></g>
+    <g fill="#7d2852"><path d="M-20 690C200 630 360 640 560 680S960 640 1300 690V840H-20Z"/></g>
+    <g fill="#4c1740"><path d="M-20 704C180 664 420 704 640 716S1100 744 1300 704V840H-20Z"/></g>
+  </svg>
+
+  <svg class="motion-path-animation" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><path id="aim" d="M62 0H116M103-10 116 0 103 10"/></defs>
+    <path class="motion-path-animation__route tall" d="M400 415C460 515 540 555 620 535C720 510 785 415 785 300C785 185 720 115 640 115C560 115 495 185 495 300C495 425 560 525 680 550C776 570 840 515 890 425"/>
+    <g class="shade" transform="translate(8 20)"><path class="motion-path-animation__flyer" d="M48 0-42-32-26-5-32 4-22 9-34 34Z"/></g>
+    <use class="aim" href="#aim" style="--at:.12"/>
+    <use class="aim" href="#aim" style="--at:.44"/>
+    <use class="aim" href="#aim" style="--at:.83"/>
+  </svg>
+
+  <!-- use:start -->
+  <svg class="motion-path-animation" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A paper plane flying a loop">
+    <defs>
+      <g id="plane">
+        <path fill="#fffaf0" d="M48 0-42-32-26-5Z"/>
+        <path fill="#c4606a" d="M48 0-26-5-32 4Z"/>
+        <path fill="#86304f" d="M48 0-32 4-22 9Z"/>
+        <path fill="#ffe8d0" d="M48 0-22 9-34 34Z"/>
+      </g>
+    </defs>
+    <path class="motion-path-animation__route" d="M-80 250C60 250 120 500 340 540C560 580 840 500 840 320C840 200 750 120 640 120C530 120 440 200 440 320C440 480 600 560 760 540C960 515 1060 300 1360 180"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.12"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.31"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.44"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.55"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.66"/>
+    <use class="motion-path-animation__ghost" href="#plane" style="--at:.83"/>
+    <use class="motion-path-animation__flyer" href="#plane"/>
+  </svg>
+  <!-- use:end -->
+
+  <div class="copy">
+    <h1>Long way home</h1>
+    <p>A cut-paper picture book about a small plane that never once took the short cut.</p>
+  </div>
+</main>
+</body>
+</html>

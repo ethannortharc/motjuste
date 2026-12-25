@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bike shop's model under review</title>
+<style id="scene">
+:root{--sea:#a9d8cd;--ink:#12333b;--ok:#0a6655;--bad:#c4230f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sea);-webkit-text-size-adjust:100%}
+body{min-height:100vh;display:grid;place-content:center;overflow-x:hidden;color:var(--ink);font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.stage{position:relative;width:1216px;height:744px}
+h1{font-size:46px;line-height:1.02;letter-spacing:-.025em;font-weight:700}
+header p{font-size:20px;line-height:1.3;margin-top:14px}
+header b{color:var(--bad)}
+.sheet{position:absolute;left:358px;top:0;width:500px;height:744px;overflow:visible}
+ol{list-style:none}
+li{--c:var(--ok);position:absolute;left:0;top:calc(var(--y)*1px - 45.5px);width:330px;display:grid;grid-template-columns:34px 1fr;column-gap:12px}
+li.r{left:auto;right:0}
+.bad{--c:var(--bad)}
+h2{grid-column:1/-1;font-size:28px;line-height:36px;height:47px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;border-bottom:3px solid var(--c)}
+li svg{width:34px;height:34px;margin-top:9px;color:var(--c)}
+li p{font-size:18px;line-height:22px;margin-top:9px}
+
+text{font-size:18px;fill:var(--ink);font-weight:500}
+.m{text-anchor:middle}
+.box{fill:#e3f3ef;stroke:var(--ink);stroke-width:2.5}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.5}
+.old{stroke:#8aa3a5}
+.cut{fill:#fdeae6;stroke:var(--bad);stroke-width:3;stroke-dasharray:9 6}
+.skip{fill:none;stroke:var(--bad);stroke-width:4;stroke-dasharray:12 7;animation:flow 3.8s linear infinite}
+.lead path{stroke:var(--ok);stroke-width:3;fill:none}
+.lead .b{stroke:var(--bad)}
+.pin{color:var(--ok)}
+.pin.b{color:var(--bad)}
+.pin circle{fill:currentColor}
+.pin .ring{fill:none;stroke:currentColor;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 12s ease-out infinite}
+.pin:nth-of-type(2) .ring{animation-delay:2s}
+.pin:nth-of-type(3) .ring{animation-delay:4s}
+.pin:nth-of-type(4) .ring{animation-delay:6s}
+.pin:nth-of-type(5) .ring{animation-delay:8s}
+.pin:nth-of-type(6) .ring{animation-delay:10s}
+.pin text{display:none;fill:#fff;font-weight:700}
+@keyframes ring{0%{opacity:0;transform:scale(1)}3%{opacity:1}16%,100%{opacity:0;transform:scale(2.3)}}
+@keyframes flow{to{stroke-dashoffset:-76}}
+
+@media (min-width:1600px) and (min-height:960px){.stage{zoom:1.25}}
+@media (max-width:1239px){
+body{display:block}
+.stage{width:auto;max-width:560px;height:auto;margin:0 auto;padding:20px 16px 28px}
+h1{font-size:34px}
+h1 br{display:none}
+header p{font-size:17px;margin-top:6px}
+.sheet{position:static;display:block;width:100%;height:auto;margin:18px 0 26px}
+.lead,.pin use{display:none}
+.pin text{display:block}
+ol{counter-reset:n}
+li,li.r{position:static;width:auto;grid-template-columns:28px 1fr 28px;column-gap:11px;padding:12px 0;border-top:2px solid var(--c);counter-increment:n}
+li::before{content:counter(n);grid-area:1/1;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 15px/28px "Avenir Next","Segoe UI",Arial,sans-serif;text-align:center}
+h2{grid-area:1/2;font-size:21px;line-height:28px;height:auto;border:0}
+li svg{grid-area:1/3;width:28px;height:28px;margin:0}
+li p{grid-area:2/2/3/4;font-size:16px;margin-top:3px}
+}
+@media (prefers-reduced-motion:reduce){
+.skip,.pin .ring{animation:none}
+.pin.b .ring{opacity:.55;transform:scale(1.5)}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+<header>
+<h1>Is this a <br>good model?</h1>
+<p>Five tests passed, <b>one to fix.</b></p>
+</header>
+
+<svg class="sheet" viewBox="0 0 500 744" role="img" aria-label="A flow model called Repair a bike, marked up in six places. The step Make coffee is marked in red and bypassed.">
+<defs>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M4 13l6 6L20 5" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12333b"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aa3a5"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4230f"/></marker>
+</defs>
+
+<rect width="500" height="744" fill="#7dbbae" transform="rotate(1.2 250 372)"/>
+<rect width="500" height="744" fill="#fff"/>
+
+<text x="36" y="50" style="font-size:29px;font-weight:700">Repair a bike</text>
+<text x="36" y="84">Made to quote repair times</text>
+
+<g class="box" style="stroke-width:2">
+<rect x="340" y="25" width="116" height="18"/>
+<path d="M358 43v11M398 43v11M438 43v11"/>
+<rect x="340" y="54" width="36" height="27"/>
+<rect x="380" y="54" width="36" height="27"/>
+<rect x="420" y="54" width="36" height="27" fill="#12333b"/>
+</g>
+<text class="m" x="438" y="74" style="fill:#fff;font-size:17px">2.3</text>
+
+<path class="ln" d="M170 140v17" marker-end="url(#a)"/>
+<path class="ln old" d="M170 208v25" marker-end="url(#g)"/>
+<path class="ln old" d="M170 286v39" marker-end="url(#g)"/>
+<path class="ln" d="M170 426v39" marker-end="url(#a)"/>
+<path class="ln" d="M170 516v27" marker-end="url(#a)"/>
+<path class="ln" d="M254 376h63" marker-end="url(#a)"/>
+<path class="ln" d="M396 401v21" marker-end="url(#a)"/>
+
+<circle class="box" cx="170" cy="128" r="12"/>
+<rect class="box" x="75" y="158" width="190" height="50"/>
+<rect class="cut" x="75" y="234" width="190" height="50"/>
+<path class="box" d="M170 326l84 50-84 50-84-50z"/>
+<rect class="box" x="75" y="466" width="190" height="50"/>
+<circle class="box" cx="170" cy="556" r="11" style="stroke-width:6"/>
+<rect class="box" x="318" y="351" width="156" height="50"/>
+<circle class="box" cx="396" cy="435" r="11" style="stroke-width:6"/>
+<path class="skip" d="M267 183C325 190 325 320 222 346" marker-end="url(#r)"/>
+
+<g class="m">
+<text x="170" y="189">Check the bike in</text>
+<text x="170" y="265" style="fill:#c4230f;font-weight:700">Make coffee</text>
+<text x="172" y="382">Safe to fix?</text>
+<text x="170" y="497">Repair and test</text>
+<text x="394" y="382">Give it back</text>
+<text x="194" y="450">yes</text>
+<text x="284" y="366">no</text>
+</g>
+
+<rect x="318" y="500" width="156" height="112" fill="#d3ebe5"/>
+<text class="m" x="396" y="530">Sell a bike</text>
+<path class="ln" style="stroke-width:2" d="M340 572h114"/>
+<g class="box" style="stroke-width:2">
+<circle cx="338" cy="572" r="6"/>
+<rect x="352" y="562" width="28" height="20"/>
+<path d="M403 558l15 14-15 14-15-14z"/>
+<rect x="426" y="562" width="22" height="20"/>
+</g>
+
+<path d="M36 638h428" stroke="#a9c4c2" stroke-width="2"/>
+<text x="66" y="676">Cost</text>
+<text x="66" y="708">Saves</text>
+<rect x="124" y="662" width="15" height="16" fill="#12333b"/>
+<rect x="124" y="694" width="200" height="16" fill="#0a6655"/>
+<text x="149" y="676">3 h</text>
+<text x="334" y="708">40 h a year</text>
+
+<g class="lead">
+<path class="b" d="M-29 259H75"/>
+<path d="M-29 376H86M-29 686H40M529 53H474M529 376H474M529 556H474"/>
+</g>
+<g>
+<g class="pin b" transform="translate(75 259)"><circle class="ring" r="14"/><circle r="14"/><use href="#no" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">1</text></g>
+<g class="pin" transform="translate(86 376)"><circle class="ring" r="14"/><circle r="14"/><use href="#ok" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">2</text></g>
+<g class="pin" transform="translate(40 686)"><circle class="ring" r="14"/><circle r="14"/><use href="#ok" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">3</text></g>
+<g class="pin" transform="translate(475 53)"><circle class="ring" r="14"/><circle r="14"/><use href="#ok" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">4</text></g>
+<g class="pin" transform="translate(475 376)"><circle class="ring" r="14"/><circle r="14"/><use href="#ok" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">5</text></g>
+<g class="pin" transform="translate(475 556)"><circle class="ring" r="14"/><circle r="14"/><use href="#ok" x="-8" y="-8" width="16" height="16" color="#fff"/><text class="m" y="6">6</text></g>
+</g>
+</svg>
+
+<ol>
+<li class="bad" style="--y:259"><h2>Relevance</h2><svg role="img" aria-label="Fix"><use href="#no"/></svg><p>Coffee says nothing about repair time. Cut it.</p></li>
+<li style="--y:376"><h2>Correctness</h2><svg role="img" aria-label="Pass"><use href="#ok"/></svg><p>Unsafe bikes really do go back, and the symbols are used properly.</p></li>
+<li style="--y:686"><h2>Economic efficiency</h2><svg role="img" aria-label="Pass"><use href="#ok"/></svg><p>3 hours to draw, 40 saved every year.</p></li>
+<li class="r" style="--y:53"><h2>Systematic design</h2><svg role="img" aria-label="Pass"><use href="#ok"/></svg><p>Built to fit slot 2.3 in the shop’s map of models.</p></li>
+<li class="r" style="--y:376"><h2>Clarity</h2><svg role="img" aria-label="Pass"><use href="#ok"/></svg><p>Plain words, no crossing lines. New staff can read it.</p></li>
+<li class="r" style="--y:556"><h2>Comparability</h2><svg role="img" aria-label="Pass"><use href="#ok"/></svg><p>Same shapes as its neighbour, “Sell a bike”.</p></li>
+</ol>
+</main>
+</body>
+</html>

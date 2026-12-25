@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odile Gives Directions</title>
+<style id="scene">
+:root{--ink:#1a2148;--sun:#f7c52f;--sun2:#dda312;--fog:#d3dbe2;--fog2:#b3bfca;--red:#dc3a24;--blue:#1c4fd6}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;background:#fff;color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+blockquote{position:relative;z-index:2;background:#fff;padding:clamp(16px,3.8vh,44px) clamp(20px,3.6vw,72px);font:600 clamp(27px,min(4.3vw,7.4vh),88px)/1.16 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+/* the tail: Odile is the one speaking */
+blockquote::after{content:"";position:absolute;left:clamp(20px,3.6vw,72px);top:calc(100% - 1px);border:solid transparent;border-width:26px 34px 0 0;border-top-color:#fff}
+.b{color:var(--red);text-decoration:underline dashed 3px;text-underline-offset:.14em}
+.r{color:var(--blue)}
+main{display:grid;grid-template-columns:1fr 1fr}
+section{display:grid;grid-template-rows:auto 1fr;min-width:0}
+h2{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px clamp(20px,2.4vw,44px);font-size:clamp(18px,2.1vw,36px);line-height:1.25;font-weight:700;color:#fff}
+h2 span{font-size:max(14px,.72em);font-weight:500;white-space:nowrap}
+.knows h2{background:var(--ink);color:var(--sun);padding-left:calc(clamp(20px,3.6vw,72px) + 48px)}
+.new h2{background:#566473}
+.map{position:relative;overflow:hidden;min-height:268px}
+.knows .map{background:var(--sun);color:var(--sun2)}
+.new .map{background:var(--fog);color:var(--fog2)}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+text{font-size:22px;font-weight:600;fill:var(--ink)}
+.road{fill:none;stroke:#fff;stroke-width:40;stroke-linejoin:round}
+.route{fill:none;stroke:var(--ink);stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+.me{fill:var(--ink);stroke:#fff;stroke-width:5}
+.ghost{fill:#fff;fill-opacity:.45;stroke:var(--red);stroke-width:4;stroke-dasharray:8 6}
+.q text{font-size:44px;font-weight:700;fill:#fff;text-anchor:middle}
+.sure{transform:translate(90px,219px);animation:sure 9s ease-in-out infinite}
+.lost{transform:translate(436px,395px);animation:lost 14s ease-in-out infinite}
+.q use{animation:ask 14s ease-in-out infinite}
+.q:nth-of-type(2) use{animation-delay:3.36s}
+.q:nth-of-type(3) use{animation-delay:6.72s}
+@keyframes sure{
+0%{transform:translate(438px,430px);opacity:0}
+5%{transform:translate(438px,430px);opacity:1}
+32%{transform:translate(430px,219px)}
+72%,94%{transform:translate(90px,219px);opacity:1}
+100%{transform:translate(90px,219px);opacity:0}}
+@keyframes lost{
+0%,100%{transform:translate(437.6px,425px)}
+8%,24%{transform:translate(434.7px,350px)}
+32%,48%{transform:translate(430px,219px)}
+56%,72%{transform:translate(425px,84px)}}
+@keyframes ask{0%,6%,26%,100%{transform:scale(1)}10%,22%{transform:scale(1.15)}}
+@media (max-width:760px){
+main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+h2{padding-top:10px;padding-bottom:10px}
+blockquote::after{border-width:22px 28px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.sure,.lost,.q use{animation:none}}
+</style>
+</head>
+<body>
+<blockquote>“Left where <span class="b">the bakery</span> used to be, just past <span class="r">Bruno’s</span>. You can’t miss it.”</blockquote>
+<main>
+<section class="knows">
+<h2>What Odile sees <span>40 years here</span></h2>
+<div class="map">
+<svg viewBox="0 0 640 440" role="img" aria-label="Odile's village map, full of remembered places, with one obvious route: left at the vanished bakery, past Bruno's, to her house">
+<defs>
+<path id="h" d="M0 22 30 0 60 22V57H0Z"/>
+<g id="town">
+<g fill="currentColor">
+<use href="#h" x="340" y="2"/><use href="#h" x="235" y="-1"/><use href="#h" x="120" y="-6"/><use href="#h" x="20" y="-8"/>
+<use href="#h" x="250" y="139"/><use href="#h" x="60" y="139"/>
+<use href="#h" x="30" y="270"/><use href="#h" x="100" y="270"/>
+<use href="#h" x="352" y="388"/><use href="#h" x="30" y="396"/>
+<use href="#h" x="475" y="-5"/><use href="#h" x="560" y="-5"/>
+<use href="#h" x="468" y="300"/><use href="#h" x="490" y="388"/><use href="#h" x="568" y="388"/>
+</g>
+<path class="road" d="M466 1200 438 440 430 219 418-110 380-1100M425 84-40 72-1100-60M430 219H-1100M435 350 100 354-1100 440M432 262 700 240 1700 170"/>
+</g>
+<g id="ask"><circle r="30" fill="#1a2148"/><text y="16">?</text></g>
+</defs>
+<use href="#town"/>
+<ellipse cx="230" cy="412" rx="98" ry="27" fill="#1c4fd6"/>
+<text x="230" y="419" text-anchor="middle" style="fill:#fff">skating pond</text>
+<circle cx="497" cy="150" r="25" fill="#23794a"/><path d="M497 150v42" stroke="#23794a" stroke-width="7"/>
+<text x="530" y="158">best figs</text>
+<text x="537" y="338">loud dog</text>
+<path class="route" d="M446 660 438 440 430 219H90V194"/>
+<use href="#h" x="345" y="262" class="ghost"/>
+<text x="333" y="273" text-anchor="end">the bakery</text>
+<text x="333" y="309" text-anchor="end">gone since ’98</text>
+<use href="#h" x="250" y="139" fill="#1c4fd6"/><path d="M273 196v-22h14v22z" fill="#fff"/>
+<text x="319" y="180">Bruno’s</text>
+<use href="#h" x="60" y="139" fill="#1a2148"/><path d="M83 196v-22h14v22z" fill="#f7c52f"/>
+<text x="129" y="180">my house</text>
+<g class="sure"><circle class="me" r="15"/></g>
+</svg>
+</div>
+</section>
+<section class="new">
+<h2>What Tomas sees <span>4 minutes here</span></h2>
+<div class="map">
+<svg viewBox="0 0 640 440" role="img" aria-label="The same village as Tomas sees it: identical grey houses, no bakery, and three possible left turns, each with a question mark">
+<use href="#town"/>
+<text x="402" y="292" text-anchor="end">no bakery</text>
+<g>
+<g class="q" transform="translate(370 350)"><use href="#ask"/></g>
+<g class="q" transform="translate(370 219)"><use href="#ask"/></g>
+<g class="q" transform="translate(370 84)"><use href="#ask"/></g>
+</g>
+<g class="lost"><circle class="me" r="15"/></g>
+</svg>
+</div>
+</section>
+</main>
+</body>
+</html>

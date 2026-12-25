@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry fares, third lap of the morning</title>
+<style id="scene">
+:root{
+  --red:#c93526; --green:#17694a; --mint:#a8d8a0; --paper:#fff6e4; --ink:#1f1b17;
+  --strip:84px; --ring:330px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--ink);
+}
+main{
+  position:relative;display:grid;min-height:100vh;
+  grid-template-columns:46% 1fr;
+  grid-template-rows:1fr 1fr var(--strip);
+}
+section{display:flex;flex-direction:column}
+.fail{
+  grid-row:1/3;background:var(--red);color:#fff;
+  padding:44px 0 52px 48px;justify-content:space-between;
+}
+.pass,.tidy{justify-content:center;padding:20px 32px 20px calc(var(--ring)/2 + 42px)}
+.pass{background:var(--green);color:#fff}
+.tidy{background:var(--mint);color:#0f3626}
+h2{font-size:84px;line-height:.95;font-weight:800;letter-spacing:-.035em}
+.fail h2{font-size:150px;line-height:.86;margin-left:-6px}
+header p{font-size:21px;line-height:1.3;font-weight:600;margin-top:8px}
+.fail header p{font-size:23px;margin-top:18px;max-width:330px}
+pre,.got{font:500 17px/1.6 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.pass pre,.tidy pre{margin-top:18px}
+pre b{
+  display:block;width:max-content;font-weight:700;
+  background:var(--paper);color:var(--green);
+  margin:2px 0 2px -10px;padding:1px 12px 1px 10px;
+}
+.slip{background:var(--paper);color:var(--ink);width:338px;padding:18px 20px 16px}
+.slip h3{font-size:23px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.got{font-weight:700;margin-top:16px;display:flex;align-items:center;gap:10px}
+.got svg{width:18px;height:18px;flex:none}
+
+.ring{
+  position:absolute;width:var(--ring);height:var(--ring);
+  left:46%;top:calc((100% - var(--strip))/2);
+  transform:translate(-50%,-50%);
+}
+.arc{fill:none;stroke-width:26}
+.ring text{font-size:18px;font-weight:650;fill:var(--ink)}
+.ring .new{fill:#fff}
+.mark{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lamp{fill:var(--red)}
+.puck{transform-origin:150px 150px;transform:rotate(270deg)}
+.ok{opacity:0}
+
+ol{
+  grid-column:1/-1;list-style:none;color:var(--paper);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  align-items:center;padding:0 48px;
+}
+li{font-size:16px;font-weight:600;white-space:nowrap}
+li::before{
+  content:"";display:block;height:14px;margin-bottom:9px;
+  background:linear-gradient(90deg,#e2503f 0 34%,#2b9a6c 34% 56%,var(--mint) 56%);
+}
+li:nth-child(2)::before{background:linear-gradient(90deg,#e2503f 0 40%,#2b9a6c 40% 64%,var(--mint) 64%)}
+li:nth-child(3)::before{background:linear-gradient(90deg,#e2503f 0 28%,#2b9a6c 28% 45%,var(--mint) 45%)}
+li:nth-child(4)::before{background:none;border:2px dashed #e2503f}
+
+@media (prefers-reduced-motion:no-preference){
+  .puck{animation:lap 13s ease-in-out infinite}
+  .lamp{animation:lamp 13s linear infinite}
+  .ok{animation:ok 13s linear infinite}
+  .no{animation:no 13s linear infinite}
+}
+@keyframes lap{
+  0%,26%{transform:rotate(270deg)}
+  34%,58%{transform:rotate(405deg)}
+  64%,88%{transform:rotate(495deg)}
+  100%{transform:rotate(630deg)}
+}
+@keyframes lamp{0%,29.5%{fill:#c93526}31%,92.5%{fill:#17694a}94%,100%{fill:#c93526}}
+@keyframes ok{0%,30%{opacity:0}31%,92.5%{opacity:1}93.5%,100%{opacity:0}}
+@keyframes no{0%,29.5%{opacity:1}30%,93.5%{opacity:0}94%,100%{opacity:1}}
+
+@media (max-width:1080px){
+  :root{--strip:66px;--ring:212px}
+  main{grid-template-columns:100%;grid-template-rows:auto 1fr 1fr var(--strip)}
+  .fail{grid-row:auto;padding:18px 16px 16px;justify-content:flex-start}
+  .fail header{min-height:222px;width:136px}
+  .fail h2{font-size:66px;margin-left:-3px}
+  .fail header p{font-size:17px;margin-top:12px}
+  .ring{left:auto;right:12px;top:16px;transform:none}
+  .slip{width:100%;max-width:420px;padding:12px 14px 10px}
+  .slip h3{font-size:19px;margin-bottom:3px}
+  pre,.got{font-size:14px;line-height:1.55}
+  .got{margin-top:10px}
+  .got svg{width:15px;height:15px}
+  .pass,.tidy{padding:14px 16px}
+  .pass header,.tidy header{display:flex;align-items:baseline;gap:12px}
+  h2{font-size:44px}
+  header p{font-size:15px;margin:0}
+  .pass pre,.tidy pre{margin-top:8px}
+  ol{padding:0 16px;gap:8px}
+  li{font-size:12px}
+  li::before{height:10px;margin-bottom:7px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="fail">
+    <header>
+      <h2>Fail</h2>
+      <p>One new test, before its code</p>
+    </header>
+    <div>
+      <div class="slip">
+        <h3>“a dog rides for 1 coin”</h3>
+        <pre>expect(fare("dog")).toBe(1)</pre>
+      </div>
+      <p class="got"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>expected 1, got undefined</p>
+    </div>
+  </section>
+
+  <section class="pass">
+    <header>
+      <h2>Pass</h2>
+      <p>Just enough: one pasted line</p>
+    </header>
+    <pre>function fare(rider) {
+  if (rider === "adult") return 6
+  if (rider === "child") return 3
+<b>  if (rider === "dog") return 1</b>}</pre>
+  </section>
+
+  <section class="tidy">
+    <header>
+      <h2>Tidy</h2>
+      <p>Cleaner code, tests still pass</p>
+    </header>
+    <pre>const FARES = {
+  adult: 6, child: 3, dog: 1
+}
+const fare = rider =&gt; FARES[rider]</pre>
+  </section>
+
+  <svg class="ring" viewBox="0 0 300 300" role="img" aria-label="A loop through fail, pass and tidy, around three tests: adult pays 6, child pays 3, and the new one, dog pays 1">
+    <defs>
+      <path id="tick" d="M-8 0l6 6L8 -6"/>
+      <path id="chev" d="M146 14l8 8-8 8" fill="none" stroke="#1f1b17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </defs>
+    <circle cx="150" cy="150" r="150" fill="#fff6e4"/>
+    <circle class="arc" cx="150" cy="150" r="128" pathLength="360" stroke="#c93526" stroke-dasharray="168 192" stroke-dashoffset="-96"/>
+    <circle class="arc" cx="150" cy="150" r="128" pathLength="360" stroke="#17694a" stroke-dasharray="78 282" stroke-dashoffset="-276"/>
+    <circle class="arc" cx="150" cy="150" r="128" pathLength="360" stroke="#a8d8a0" stroke-dasharray="78 282" stroke-dashoffset="-6"/>
+    <use href="#chev"/>
+    <use href="#chev" transform="rotate(90 150 150)"/>
+    <use href="#chev" transform="rotate(180 150 150)"/>
+
+    <text x="80" y="110">adult pays 6</text>
+    <text x="80" y="152">child pays 3</text>
+    <g class="mark" stroke="#17694a">
+      <use href="#tick" x="213" y="104"/>
+      <use href="#tick" x="213" y="146"/>
+    </g>
+    <rect class="lamp" x="66" y="169" width="168" height="38"/>
+    <text class="new" x="80" y="194">dog pays 1</text>
+    <g class="mark" stroke="#fff">
+      <path class="no" d="M206 181l14 14M220 181l-14 14"/>
+      <use class="ok" href="#tick" x="213" y="188"/>
+    </g>
+    <g class="puck"><circle cx="150" cy="22" r="16" fill="#1f1b17" stroke="#fff6e4" stroke-width="5"/></g>
+  </svg>
+
+  <ol aria-label="Laps so far">
+    <li>adult · 3 min</li>
+    <li>child · 2 min</li>
+    <li>dog · 4 min</li>
+    <li>bike · next</li>
+  </ol>
+</main>
+</body>
+</html>

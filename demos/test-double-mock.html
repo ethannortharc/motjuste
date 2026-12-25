@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat 14C, cancelled against a fake box office</title>
+<style id="scene">
+:root{
+  --u:min(100vh / 711, 100vw / 1138);
+  --bg:#cbded7;--ink:#3a1230;--paper:#f5faf7;--gold:#ffc53d;--red:#d43017;--hot:#ff7350;
+  --sans:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);display:grid;place-content:center}
+main{display:flex;gap:calc(90*var(--u))}
+.code{position:relative;z-index:1;width:calc(330*var(--u));height:calc(640*var(--u));background:var(--paper);list-style:none;padding:0;font:600 calc(27*var(--u))/1.2 var(--mono)}
+.code li{position:absolute;left:calc(58*var(--u));transform:translateY(-50%);white-space:pre}
+.code li:nth-child(1){left:calc(28*var(--u));top:calc(34*var(--u));font:700 calc(30*var(--u))/1.2 var(--sans)}
+.code li:nth-child(2){left:calc(28*var(--u));top:calc(80*var(--u))}
+.code li:nth-child(3){top:calc(150*var(--u))}
+.code li:nth-child(4){top:calc(270*var(--u))}
+.code li:nth-child(5){top:calc(390*var(--u));color:#7a5f73}
+.code li:nth-child(6){left:calc(28*var(--u));top:calc(490*var(--u))}
+.code b{color:var(--red);font-weight:800}
+
+svg{display:block;width:calc(640*var(--u));height:calc(640*var(--u));overflow:visible}
+text{font-family:var(--sans);fill:var(--ink)}
+.h{font-size:30px;font-weight:700}
+.s{font-size:23px;font-weight:500}
+.c{font-family:var(--mono);font-size:32px;font-weight:700}
+.on{fill:#fbeaf2}
+.w{fill:#fff}
+.slot{fill:var(--bg)}
+.rail{fill:none;stroke:var(--ink);stroke-width:3}
+.flow{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-dasharray:0 36;animation:flow 2.4s linear infinite}
+.ghost{fill:none;stroke:#6d4b63;stroke-width:3;stroke-dasharray:9 8}
+.phone{display:none}
+.push{animation:push 4.8s ease-in-out infinite}
+.sig{animation:sig 4.8s ease-in-out infinite}
+.spark{animation:spark 4.8s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes push{0%,72%,100%{transform:translateX(0)}86%{transform:translateX(-14px)}}
+@keyframes sig{0%,6%{transform:translateY(0)}44%,100%{transform:translateY(178px)}}
+@keyframes spark{0%,60%,100%{opacity:1}84%{opacity:.25}}
+
+@media (max-width:760px){
+  :root{--u:calc(100vw / 668)}
+  body{padding:16px 0}
+  main{flex-direction:column;gap:calc(96*var(--u))}
+  .code{width:calc(640*var(--u));height:auto;padding:18px 20px;font-size:19px;line-height:34px}
+  .code li,.code li:nth-child(n){position:static;transform:none}
+  .code li:nth-child(1){font-size:20px;line-height:30px}
+  .code li:nth-child(n+3):nth-child(-n+5){padding-left:24px}
+  .phone{display:inline}
+  .desk{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .flow,.push,.sig,.spark{animation:none}
+  .sig{transform:translateY(90px)}
+}
+</style>
+</head>
+<body>
+<main>
+  <ul class="code">
+    <li>Real code, on trial</li>
+    <li>cancel(Ida) {</li>
+    <li>free(14C)</li>
+    <li>refund(<b>83</b>)</li>
+    <li>email(Ida)</li>
+    <li>}</li>
+  </ul>
+
+  <svg viewBox="0 0 640 640" role="img" aria-label="A fake box office holds a list of expected calls. The first call fits its slot. The second, refund 83, jams in the slot cut for refund 38, so the fake fails the test. The third call never arrives.">
+    <!-- rails from the code -->
+    <g class="desk">
+      <path class="rail" d="M-90 150H66M-90 270H26"/>
+      <path class="flow" d="M-90 150H54"/>
+      <path class="flow" d="M-90 270H18"/>
+      <path class="ghost" d="M-90 390H54"/>
+    </g>
+    <g class="phone">
+      <path class="rail" d="M4-96V270H26M4 150H66"/>
+      <path class="flow" d="M4-96V270H18"/>
+    </g>
+
+    <text class="h" x="20" y="42">Calls that arrive</text>
+    <text class="s" x="20" y="81">during the test</text>
+
+    <!-- the fake, with its slots cut in advance -->
+    <path fill="#3a1230" d="M290 0H640V462H290Z"/>
+    <text class="h on" x="312" y="42">Fake box office</text>
+    <text class="s on" x="312" y="81">List set before the test</text>
+
+    <!-- 1: fits -->
+    <g transform="translate(0 150)">
+      <path class="slot" d="M288-24H364V24H288Z"/>
+      <path fill="#ffc53d" d="M54-40H290V-20H360V20H290V40H54V10a10 10 0 0 0 0-20Z"/>
+      <text class="c" x="76" y="11">free(14C)</text>
+      <text class="c on" x="378" y="11">free(14C)</text>
+      <path d="M597 1l10 11 18-23" fill="none" stroke="#ffc53d" stroke-width="7"/>
+    </g>
+
+    <!-- 2: jams -->
+    <g transform="translate(0 270)">
+      <path class="slot" d="M288-44H322V0H364V44H288Z"/>
+      <path d="M610 0V194" stroke="#ff7350" stroke-width="5"/>
+      <circle class="sig" cx="610" r="10" fill="#ff7350"/>
+      <g class="push">
+        <path fill="#d43017" d="M14-40H320V0H280V40H14V10a10 10 0 0 0 0-20Z"/>
+        <text class="c w" x="40" y="11">refund(83)</text>
+      </g>
+      <path class="spark" d="M324-44V0M334-20h22M333-33l17-10" fill="none" stroke="#ff7350" stroke-width="5"/>
+      <text class="c on" x="378" y="11">refund(38)</text>
+      <circle cx="610" r="19" fill="#d43017" stroke="#ff7350" stroke-width="3"/>
+      <path d="M603-7l14 14M617-7l-14 14" stroke="#fff" stroke-width="5"/>
+    </g>
+
+    <!-- 3: never came -->
+    <g transform="translate(0 390)">
+      <path class="slot" d="M288-32H330A32 32 0 0 1 330 32H288Z"/>
+      <path class="ghost" d="M288-40H54V-10a10 10 0 0 1 0 20V40H288"/>
+      <text class="s" x="84" y="8">never arrived</text>
+      <text class="c on" x="378" y="11">email(Ida)</text>
+    </g>
+
+    <!-- the fake's own verdict -->
+    <path fill="#d43017" d="M0 460H640V640H0Z"/>
+    <text class="w" x="27" y="543" font-size="80" font-weight="800" letter-spacing="-2">Test failed</text>
+    <text class="w" x="30" y="613" font-size="28" font-weight="600">by the fake itself: wanted 38, got 83</text>
+  </svg>
+</main>
+</body>
+</html>

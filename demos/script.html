@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Water, written five ways</title>
+<style id="core">
+.script {
+  --ground: #1f1c52;   /* colour behind the sheets */
+  --paper: #f3eee1;    /* sheet */
+  --ink: #1f1c52;      /* words and text */
+  --guide: #9db3c9;    /* ruled lines */
+  --tint: #d9e4ea;     /* x-height band and speech bubble */
+  --accent: #cf4527;   /* reading-direction arrow */
+  --gap: 12px;         /* space between sheets */
+  --w: 100cqi;         /* width a word may fill */
+  display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: var(--gap);
+  margin: 0; padding: 24px; list-style: none; background: var(--ground);
+  color: var(--ink); font: 15px/1.4 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.script :is(p, h2, ul) { margin: 0; padding: 0; list-style: none; }
+.script__sheet {
+  --fit: .42;          /* type size as a share of --w */
+  container-type: inline-size; min-height: 620px; box-sizing: border-box; padding: 20px 18px;
+  display: grid; grid-template-rows: auto 1fr 280px; background: var(--paper); border-radius: 3px;
+}
+/* what is said */
+.script__sound {
+  justify-self: start; padding: 7px 15px 8px; font-size: 18px;
+  background: var(--tint); border-radius: 20px; border-end-start-radius: 2px;
+}
+/* what is written: line-height 0 puts the box's bottom edge on the baseline */
+.script__word {
+  position: relative; align-self: end; margin: .85em 0 86px !important; white-space: nowrap;
+  font: calc(var(--fit) * var(--w))/0 Georgia, "Noto Serif", "Times New Roman", serif;
+}
+.script__word::before { /* band from baseline to x-height, in any font */
+  content: ""; display: inline-block; width: var(--w); height: 1ex;
+  margin-inline-end: calc(var(--w) * -1); margin-bottom: -1px;
+  background: var(--tint); border-block: 1px solid var(--guide);
+}
+.script__word::after { /* reading direction */
+  content: ""; position: absolute; inset: calc(100% + 42px) 0 auto; height: 9px; background: var(--accent);
+  clip-path: polygon(0 3.7px, calc(100% - 10px) 3.7px, calc(100% - 10px) 0, 100% 4.5px, calc(100% - 10px) 9px, calc(100% - 10px) 5.3px, 0 5.3px);
+}
+.script__sheet[dir=rtl] .script__word::after { transform: scaleX(-1); }
+.script__sheet--latin { --fit: .365; }
+.script__sheet--arabic { --fit: .72; }
+.script__sheet--arabic .script__word { font-family: "Noto Naskh Arabic", "Geeza Pro", "Sakkal Majalla", "Times New Roman", serif; }
+.script__sheet--arabic .script__word::before { height: 0; border-top: 0; }
+.script__sheet--han { --fit: .84; }
+.script__sheet--han .script__word { /* one character, one square */
+  --a: transparent calc(50% - .5px), var(--guide) 0 calc(50% + .5px), transparent 0;
+  display: grid; place-items: center; box-sizing: border-box; width: var(--w); height: var(--w);
+  margin: 16px 0 60px !important; line-height: 1; border: 1px solid var(--guide);
+  font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif;
+  background: linear-gradient(var(--a)), linear-gradient(90deg, var(--a)),
+    linear-gradient(to top right, var(--a)), linear-gradient(to top left, var(--a));
+}
+.script__sheet--han .script__word::before { display: none; }
+.script__sheet--han .script__word::after { top: calc(100% + 16px); }
+.script__name { font: 400 30px/1.2 Georgia, "Noto Serif", serif; }
+.script__note { min-height: 2.8em; }
+.script__langs { margin-top: 5px !important; }
+.script__langs li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--guide); }
+.script__langs b { font-weight: 600; }
+@media (max-width: 900px) {
+  .script { --w: 47cqi; grid-template-columns: 1fr; }
+  .script__sheet { min-height: 0; grid-template: auto 1fr / 47% 1fr; column-gap: 18px; }
+  .script__about { grid-area: 1 / 2 / 3 / 3; }
+  .script__word { margin-bottom: 58px !important; }
+  .script__sheet--han .script__word { margin-bottom: 30px !important; }
+  .script__name { font-size: 26px; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #1f1c52; color: #f3eee1; }
+h1 { margin: 0; padding: 28px 40px 0; font: 400 28px/1.2 Georgia, "Noto Serif", serif; }
+main { flex: 1; display: grid; }
+main .script { padding: 20px 40px 36px; }
+@media (max-width: 900px) {
+  h1 { padding: 24px 16px 0; font-size: 26px; }
+  main .script { padding: 16px 16px 24px; }
+}
+</style>
+</head>
+<body>
+<h1>Water, written five ways</h1>
+<main>
+<!-- use:start -->
+<ul class="script">
+  <li class="script__sheet script__sheet--latin">
+    <p class="script__sound">/ˈwɔːtə/</p>
+    <p class="script__word" lang="en">water</p>
+    <div class="script__about">
+      <h2 class="script__name">Latin</h2>
+      <p class="script__note">Left to right, with capitals and accents</p>
+      <p>Shared by</p>
+      <ul class="script__langs">
+        <li lang="en">English <b>water</b></li>
+        <li lang="es">Español <b>agua</b></li>
+        <li lang="tr">Türkçe <b>su</b></li>
+        <li lang="vi">Tiếng Việt <b>nước</b></li>
+        <li lang="sw">Kiswahili <b>maji</b></li>
+      </ul>
+    </div>
+  </li>
+  <li class="script__sheet script__sheet--greek">
+    <p class="script__sound">/neˈro/</p>
+    <p class="script__word" lang="el">νερό</p>
+    <div class="script__about">
+      <h2 class="script__name">Greek</h2>
+      <p class="script__note">Left to right, stress marked on the vowel</p>
+      <p>Used by</p>
+      <ul class="script__langs">
+        <li lang="el">Ελληνικά <b>νερό</b></li>
+      </ul>
+    </div>
+  </li>
+  <li class="script__sheet script__sheet--cyrillic">
+    <p class="script__sound">/vɐˈda/</p>
+    <p class="script__word" lang="ru">вода</p>
+    <div class="script__about">
+      <h2 class="script__name">Cyrillic</h2>
+      <p class="script__note">Left to right, stress left unmarked</p>
+      <p>Shared by</p>
+      <ul class="script__langs">
+        <li lang="ru">Русский <b>вода</b></li>
+        <li lang="uk">Українська <b>вода</b></li>
+        <li lang="kk">Қазақша <b>су</b></li>
+        <li lang="mn">Монгол <b>ус</b></li>
+      </ul>
+    </div>
+  </li>
+  <li class="script__sheet script__sheet--arabic" dir="rtl">
+    <p class="script__sound">/maːʔ/</p>
+    <p class="script__word" lang="ar">ماء</p>
+    <div class="script__about">
+      <h2 class="script__name">Arabic</h2>
+      <p class="script__note">Right to left, letters joined</p>
+      <p>Shared by</p>
+      <ul class="script__langs">
+        <li lang="ar">العربية <b>ماء</b></li>
+        <li lang="fa">فارسی <b>آب</b></li>
+        <li lang="ur">اردو <b>پانی</b></li>
+      </ul>
+    </div>
+  </li>
+  <li class="script__sheet script__sheet--han">
+    <p class="script__sound">/ʂweɪ˨˩˦/</p>
+    <p class="script__word" lang="zh-Hans">水</p>
+    <div class="script__about">
+      <h2 class="script__name">Han</h2>
+      <p class="script__note">One character to a square, no spaces</p>
+      <p>Shared by</p>
+      <ul class="script__langs">
+        <li lang="zh-Hans">普通话 <b>水</b></li>
+        <li lang="zh-Hant">粵語 <b>水</b></li>
+        <li lang="ja">日本語 <b>水</b></li>
+      </ul>
+    </div>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+</body>
+</html>

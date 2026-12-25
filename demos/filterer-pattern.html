@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thirty buttons, then nine, then four</title>
+<style id="scene">
+*{box-sizing:border-box}
+:root{--c:max(40px,min(11vw,5vh));--f:10px;--k:30px;--h:#f4c6c1;--mat:#17514a;--ink:#17332f;--card:#f8f3e8;--thread:#f3b73a}
+body{margin:0;min-height:100vh;padding:24px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative;background:var(--mat);color:#f8f3e8;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:700;font-size:12px;white-space:nowrap}
+h1{margin:0;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.rule{position:absolute;top:0;left:0;width:100%;height:14px}
+main{display:flex;flex-direction:column;align-items:flex-start}
+
+.tray{position:relative;z-index:1;flex:none;background:var(--card);color:var(--ink);border-radius:9px;padding:0 var(--f) var(--f);box-shadow:0 5px 0 #c7bda6}
+.tray header{display:flex;justify-content:space-between;align-items:center;height:32px;font-size:12px;font-weight:700}
+.tray header b{font-size:16px}
+.tray svg{display:block;width:calc(var(--n)*var(--c));height:auto;background:var(--h);border-radius:5px}
+.tray::after{content:"";position:absolute;width:18px;height:18px;border:4px solid var(--card);border-radius:50%;background:var(--mat);left:calc(var(--c) + var(--f) - 9px);bottom:-13px}
+.tray p{position:absolute;margin:0;left:calc(100% + 12px);top:50%;transform:translateY(-50%);width:max-content;max-width:calc(100vw - 44px - 2*var(--f) - var(--n)*var(--c));font-size:13px;line-height:1.3;color:#f8f3e8}
+
+.b{fill:#2449b8}.r{fill:#cf3f2c}.y{fill:#e39f12}.w{fill:#fffdf8}
+.p{stroke:var(--ink);stroke-width:3.5;animation:pick 3s ease-in-out infinite}
+
+.gate{position:relative;flex:none;width:100%;height:52px}
+.gate::before{content:"";position:absolute;left:calc(var(--c) + var(--f) - 1.5px);top:8px;bottom:0;border-left:3px dashed var(--thread)}
+.gate::after{content:"";position:absolute;left:calc(var(--c) + var(--f) - 7px);bottom:0;border:7px solid transparent;border-top:11px solid var(--thread);border-bottom:0}
+.m{position:absolute;z-index:0;width:var(--k);left:calc(var(--c) + var(--f) - var(--k)/2);top:calc(-1*var(--k));bottom:0;animation:down 6s linear infinite}
+.m+.m{animation-delay:-3s}
+.m svg{display:block;width:var(--k);height:var(--k)}
+
+.card{display:flex;align-items:center;background:#fff;color:var(--ink);border-radius:5px;box-shadow:0 3px 0 #0b322d}
+.card i{flex:none;width:26px;height:32px;border-radius:5px 0 0 5px;display:grid;place-items:center;background:#d5e2dc}
+.card code{padding:0 8px}
+.sq::before,.ro::before{content:"";width:14px;height:14px;border:3px solid var(--ink);border-radius:3px}
+.ro::before{border-radius:50%}
+.card .cb{background:#2449b8}.card .cr{background:#cf3f2c}.card .cy{background:#e39f12}
+.gate .card{position:absolute;left:calc(var(--c) + var(--f) + 28px);top:11px}
+.gate .card::after{content:"";position:absolute;right:100%;top:50%;width:27px;height:2px;background:#fff}
+.spare{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;margin-top:4px}
+.spare span{width:100%}
+
+@keyframes down{to{transform:translateY(100%)}}
+@keyframes across{to{transform:translateX(100%)}}
+@keyframes pick{50%{stroke-opacity:.35}}
+
+@media(min-width:981px){
+:root{--c:min(calc((100vw - 448px)/11),9.4vh);--f:18px;--k:44px}
+body{padding:50px 48px 42px}
+h1{font-size:46px;line-height:1.15;letter-spacing:-.02em}
+main{flex-direction:row;align-items:center}
+.tray{box-shadow:0 9px 0 #c7bda6}
+.tray header{height:48px;font-size:clamp(13px,1.35vw,19px)}
+.tray header b{font-size:clamp(20px,2.1vw,30px)}
+.tray::after{width:28px;height:28px;border-width:6px;left:auto;right:-14px;bottom:auto;top:calc(50% - 14px)}
+.tray p{left:0;top:calc(100% + 24px);transform:none;width:100%;max-width:none;font-size:17px}
+.gate{flex:1;width:auto;height:var(--k)}
+.gate::before{left:12px;right:8px;top:calc(50% - 1.5px);bottom:auto;border-left:0;border-top:3px dashed var(--thread)}
+.gate::after{left:auto;right:2px;bottom:auto;top:calc(50% - 9px);border:9px solid transparent;border-left:14px solid var(--thread);border-right:0}
+.m{width:auto;top:0;bottom:auto;left:calc(-1*var(--k));right:0;animation-name:across}
+code{font-size:15px}
+.gate .card{display:block;width:106px;left:calc(50% - 53px);top:auto;bottom:calc(100% + 14px);text-align:center}
+.gate .card i{width:100%;height:66px;border-radius:5px 5px 0 0}
+.gate .card code{display:block;padding:10px 0 12px}
+.gate .card::after{right:auto;left:calc(50% - 1px);top:100%;width:2px;height:35px}
+.gate .sq::before{width:34px;height:34px;border-width:5px;border-radius:6px}
+.spare{align-self:flex-end;gap:14px;font-size:17px;margin:0}
+.spare span{width:auto;margin-right:4px}
+.spare .card i{width:40px;height:44px}
+.spare .card code{padding:0 14px}
+.spare .ro::before{width:20px;height:20px;border-width:4px}
+}
+@media(prefers-reduced-motion:reduce){
+.p,.m{animation:none}
+.m{transform:translateY(50%)}
+.m+.m{display:none}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:981px){.m{transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<svg class="rule" aria-hidden="true">
+<defs>
+<pattern id="t" width="50" height="14" patternUnits="userSpaceOnUse"><path d="M.5 0v13M10.5 0v6M20.5 0v6M30.5 0v6M40.5 0v6" stroke="#6fa097"/></pattern>
+<g id="r"><circle r="31" fill="none"/><g stroke="none"><circle cy="3" r="25" fill="#0003"/><circle r="25"/><g style="fill:var(--h)"><circle cx="-7" r="4"/><circle cx="7" r="4"/></g></g><circle r="17" fill="none" stroke="#0003" stroke-width="2.5"/></g>
+<g id="s"><rect x="-30" y="-30" width="60" height="60" rx="11" fill="none"/><g stroke="none"><rect x="-24" y="-21" width="48" height="48" rx="7" fill="#0003"/><rect x="-24" y="-24" width="48" height="48" rx="7"/><g style="fill:var(--h)"><circle cx="-7" cy="-7" r="4"/><circle cx="7" cy="-7" r="4"/><circle cx="-7" cy="7" r="4"/><circle cx="7" cy="7" r="4"/></g></g><rect x="-17" y="-17" width="34" height="34" rx="4" fill="none" stroke="#0003" stroke-width="2.5"/></g>
+</defs>
+<rect width="100%" height="14" fill="url(#t)"/>
+</svg>
+
+<h1>Ask a tray, get a smaller tray.</h1>
+
+<main>
+<section class="tray" style="--n:6">
+<header>ButtonTray <b>30</b></header>
+<svg viewBox="0 0 420 350" role="img" aria-label="Thirty mixed buttons, the nine blue ones ringed">
+<use href="#r" x="35" y="35" class="r"/><use href="#r" x="105" y="35" class="b p"/><use href="#s" x="175" y="35" class="y"/><use href="#r" x="245" y="35" class="w"/><use href="#s" x="315" y="35" class="b p"/><use href="#r" x="385" y="35" class="y"/>
+<use href="#s" x="35" y="105" class="w"/><use href="#r" x="105" y="105" class="y"/><use href="#r" x="175" y="105" class="b p"/><use href="#r" x="245" y="105" class="r"/><use href="#s" x="315" y="105" class="w"/><use href="#r" x="385" y="105" class="b p"/>
+<use href="#s" x="35" y="175" class="b p"/><use href="#s" x="105" y="175" class="r"/><use href="#r" x="175" y="175" class="w"/><use href="#s" x="245" y="175" class="b p"/><use href="#r" x="315" y="175" class="y"/><use href="#r" x="385" y="175" class="r"/>
+<use href="#r" x="35" y="245" class="y"/><use href="#r" x="105" y="245" class="w"/><use href="#s" x="175" y="245" class="r"/><use href="#r" x="245" y="245" class="b p"/><use href="#s" x="315" y="245" class="w"/><use href="#s" x="385" y="245" class="y"/>
+<use href="#r" x="35" y="315" class="b p"/><use href="#s" x="105" y="315" class="y"/><use href="#r" x="175" y="315" class="r"/><use href="#r" x="245" y="315" class="w"/><use href="#r" x="315" y="315" class="y"/><use href="#s" x="385" y="315" class="b p"/>
+</svg>
+<p>All 30 stay in the original</p>
+</section>
+
+<div class="gate">
+<div class="card"><i class="cb"></i><code>by(blue)</code></div>
+<div class="m"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#r" class="b"/></svg></div>
+<div class="m"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#s" class="b"/></svg></div>
+</div>
+
+<section class="tray" style="--n:3">
+<header>ButtonTray <b>9</b></header>
+<svg viewBox="0 0 210 210" role="img" aria-label="Nine blue buttons, the four square ones ringed">
+<use href="#r" x="35" y="35" class="b"/><use href="#s" x="105" y="35" class="b p"/><use href="#r" x="175" y="35" class="b"/>
+<use href="#r" x="35" y="105" class="b"/><use href="#s" x="105" y="105" class="b p"/><use href="#s" x="175" y="105" class="b p"/>
+<use href="#r" x="35" y="175" class="b"/><use href="#r" x="105" y="175" class="b"/><use href="#s" x="175" y="175" class="b p"/>
+</svg>
+<p>New tray, same type</p>
+</section>
+
+<div class="gate">
+<div class="card"><i class="sq"></i><code>by(square)</code></div>
+<div class="m"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#s" class="b"/></svg></div>
+<div class="m"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#s" class="b"/></svg></div>
+</div>
+
+<section class="tray" style="--n:2">
+<header>ButtonTray <b>4</b></header>
+<svg viewBox="0 0 140 140" role="img" aria-label="Four blue square buttons">
+<use href="#s" x="35" y="35" class="b"/><use href="#s" x="105" y="35" class="b"/><use href="#s" x="35" y="105" class="b"/><use href="#s" x="105" y="105" class="b"/>
+</svg>
+<p>Still a tray: ask it again</p>
+</section>
+</main>
+
+<div class="spare">
+<span>Or hand it another card</span>
+<div class="card"><i class="cr"></i><code>by(red)</code></div>
+<div class="card"><i class="ro"></i><code>by(round)</code></div>
+<div class="card"><i class="cy"></i><code>by(mustard)</code></div>
+</div>
+</body>
+</html>

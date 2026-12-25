@@ -1,0 +1,37 @@
+{
+  "name": "motjuste-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "preview": "npm run build && npm run serve",
+    "build": "astro build",
+    "demo": "node ../tools/check-demo.cjs",
+    "check": "node scripts/check-content.mjs && astro check && tsc --noEmit -p worker/tsconfig.json",
+    "test": "node --test scripts/checks.test.mjs scripts/search.test.mjs scripts/worker.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "deploy": "npm run build && node scripts/check-dist.mjs && wrangler deploy --domain motjuste.ethanhbzhou.com",
+    "verify": "npm run check && npm test && npm run build && node scripts/check-dist.mjs && node --test scripts/pages.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.2.1",
+    "@fontsource-variable/newsreader": "^5.2.10",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource/ibm-plex-sans": "^5.2.8",
+    "@fontsource/noto-serif-sc": "^5.2.9",
+    "astro": "^7.1.4",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@cloudflare/workers-types": "^4.20260701.0",
+    "playwright-core": "^1.61.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.114.0"
+  }
+}

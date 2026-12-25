@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same watering code, dry floor</title>
+<style id="scene">
+:root{--ink:#11322b;--mint:#d8e6db;--thread:#f2481d;--rust:#a93410;--fake:#f7ca45;--real:#235f9e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--mint)}
+svg.v{display:block;width:100%;height:100vh;height:100dvh}
+svg.d{position:absolute;width:0;height:0}
+.tall{display:none!important}
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m,.m text{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:pre}
+.b{font-weight:700}
+.sheet{fill:var(--ink)}
+.band{fill:#22564a}
+.code text{fill:#9fc4b3}
+.code .call{fill:#fff;font-weight:700}
+.on{fill:#ff8a63;font-weight:700}
+.zero{fill:#d9f2e3;font-weight:700}
+.pick{fill:var(--rust);font-weight:700}
+.row{fill:#f6faf6}
+.slot{fill:none;stroke:#86a797;stroke-width:2;stroke-dasharray:3 9}
+.pf{fill:var(--fake)}.pr{fill:var(--real)}
+.w{fill:#fff}
+.rod{fill:none;stroke:var(--thread);stroke-width:5;stroke-linejoin:round}
+.st{fill:none;stroke:var(--thread)}
+
+/* resting state: the stand-in is fitted, the real one is parked */
+.F,.R,.H,.S,.W,.N{animation:14s ease-in-out infinite}
+.R{transform:translate(90px,-235px);opacity:.65}
+.W{opacity:0;stroke-dasharray:11 8}
+.wide .F{animation-name:f}
+.wide .R{animation-name:r}
+.wide .H{animation-name:h}
+.S{animation-name:s}
+.N{animation-name:n}
+.W{animation:w 14s linear infinite,drip .9s linear infinite}
+@keyframes f{0%,43%{transform:translate(0,0);opacity:1}46%{transform:translate(90px,0);opacity:1}50%,93%{transform:translate(90px,235px);opacity:.65}97%{transform:translate(90px,0);opacity:1}100%{transform:translate(0,0);opacity:1}}
+@keyframes r{0%,46%{transform:translate(90px,-235px);opacity:.65}50%{transform:translate(90px,0);opacity:1}53%,90%{transform:translate(0,0);opacity:1}93%{transform:translate(90px,0);opacity:1}97%,100%{transform:translate(90px,-235px);opacity:.65}}
+@keyframes h{0%,39%{transform:translate(0,0)}42%,86%{transform:translate(0,-78px)}89%,100%{transform:translate(0,0)}}
+@keyframes s{0%,41%{opacity:1}43%,53%{opacity:0}55%,88%{opacity:1}90%,99%{opacity:0}100%{opacity:1}}
+@keyframes n{0%,43%{opacity:1}46%,98%{opacity:0}100%{opacity:1}}
+@keyframes w{0%,54%{opacity:0}56%,88%{opacity:1}90%,100%{opacity:0}}
+@keyframes drip{to{stroke-dashoffset:-19}}
+
+@media (max-width:700px){
+.wide{display:none!important}
+.tall{display:block!important}
+.tall .R{transform:translate(0,208px);animation-name:mr}
+.tall .F{animation-name:mf}
+.tall .H{animation-name:mh}
+@keyframes mf{0%,43%{transform:translate(0,0);opacity:1}46.5%{transform:translate(0,104px);opacity:0}50%,91%{transform:translate(0,208px);opacity:.65}95%{transform:translate(0,104px);opacity:0}99%,100%{transform:translate(0,0);opacity:1}}
+@keyframes mr{0%,43%{transform:translate(0,208px);opacity:.65}46.5%{transform:translate(0,104px);opacity:0}50%,91%{transform:translate(0,0);opacity:1}95%{transform:translate(0,104px);opacity:0}99%,100%{transform:translate(0,208px);opacity:.65}}
+@keyframes mh{0%,39%{transform:translate(0,0)}42%,86%{transform:translate(0,-46px)}89%,100%{transform:translate(0,0)}}
+}
+@media (prefers-reduced-motion:reduce){
+.wide g,.tall g{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg class="d" aria-hidden="true">
+<defs>
+<path id="side" d="M0-105H430V105H0V34L-36 46V-46L0-34Z"/>
+<path id="top" d="M0-105H179L167-134H263L251-105H430V105H0Z"/>
+<g id="tap">
+<path d="M110-6V-38M78-42H142" fill="none" stroke-width="10" stroke-linecap="round"/>
+<circle cx="110" cy="0" r="23" stroke-width="4"/>
+</g>
+<g id="fake">
+<text class="m b" x="28" y="-59" font-size="35">FakeValve</text>
+<path d="M0-10H212V10H0" fill="#fff3c4" stroke="#11322b" stroke-width="3" stroke-dasharray="8 6"/>
+<use href="#tap" fill="#fff3c4" stroke="#11322b"/>
+<text x="28" y="78" font-size="22">only writes it down</text>
+<path d="M248-78H406V84H248Z" fill="#fffdf4"/>
+<path d="M248-78H406V-56H248Z" fill="#11322b"/>
+<path d="M262 0H392M262 48H392" stroke="#c9d6cc" stroke-width="2"/>
+</g>
+<g id="note">
+<text class="m b" x="264" y="-10" font-size="26">open(20)</text>
+<path d="M266 26l9 10 17-22" fill="none" stroke="#1d7a4c" stroke-width="6"/>
+<text class="b" x="304" y="37" font-size="22" style="fill:#1d7a4c">passed</text>
+</g>
+<g id="real">
+<text class="m b w" x="28" y="-59" font-size="35">BrassValve</text>
+<path d="M0 0H330Q352 0 352 22" fill="none" stroke="#e9b04a" stroke-width="22"/>
+<use href="#tap" fill="#c98a24" stroke="#ffd98a"/>
+<text class="w" x="28" y="78" font-size="22">20 litres pour out</text>
+<path d="M276 105V86Q352 70 430 86V105Z" fill="#2c1d16"/>
+<path id="leaf" d="M312 82V56M312 66Q292 62 290 44Q310 46 312 62Q314 44 334 42Q332 62 312 66" fill="#8ddb93" stroke="#8ddb93" stroke-width="3"/>
+<use href="#leaf" x="82"/>
+</g>
+<path id="water" d="M344 26V78M352 26V76M360 26V78" fill="none" stroke="#c4e8ff" stroke-width="5"/>
+</defs>
+</svg>
+
+<svg class="v wide" viewBox="0 0 1280 800" role="img" aria-label="Watering code calls this.valve.open(20). A stand-in valve or the real valve is fitted at that line, chosen in a different file, while the code itself stays unchanged.">
+<use class="slot" href="#side" x="790" y="165"/>
+<use class="slot" href="#side" x="790" y="635"/>
+
+<path class="sheet" d="M60 60H700V366L664 354V446L700 434V505H60Z"/>
+<path class="band" d="M60 354H664V446H60Z"/>
+<g class="m code" font-size="30">
+<text x="96" y="126">class NightWatering {</text>
+<text x="132" y="196">run(bed) {</text>
+<text x="168" y="266">if (bed.isDry())</text>
+<text class="call" x="170" y="414" font-size="40">this.valve.open(20)</text>
+<text x="96" y="484">}</text>
+</g>
+<text class="on" x="672" y="336" font-size="24" text-anchor="end">swaps here</text>
+<text class="zero" x="672" y="484" font-size="24" text-anchor="end">0 lines changed</text>
+
+<text class="pick" x="60" y="574" font-size="24">chosen here</text>
+<path class="row" d="M60 592H700V658H60ZM60 670H700V736H60Z"/>
+<path class="pr" d="M60 592H78V658H60Z"/>
+<path class="pf" d="M60 670H78V736H60Z"/>
+<g class="m" font-size="21">
+<text x="96" y="632">main.js</text><text x="206" y="632">new NightWatering(new <tspan class="b">BrassValve</tspan>())</text>
+<text x="96" y="710">test.js</text><text x="206" y="710">new NightWatering(new <tspan class="b">FakeValve</tspan>())</text>
+</g>
+<g class="H"><path class="rod" d="M60 670H700V736H60ZM700 703H727V470"/></g>
+
+<g transform="translate(700 400)">
+<g class="R"><use class="pr" href="#side"/><path d="M-22 0H2" stroke="#e9b04a" stroke-width="22"/><use href="#real"/><g class="W"><use href="#water"/></g></g>
+<g class="F"><use class="pf" href="#side"/><path d="M0-10H-22V10H0" fill="#fff3c4" stroke="#11322b" stroke-width="3" stroke-dasharray="8 6"/><use href="#fake"/><g class="N"><use href="#note"/></g></g>
+</g>
+<g class="S"><path class="st" d="M700 300V366L664 354V446L700 434V503" stroke-width="22" stroke-dasharray="5 10"/></g>
+</svg>
+
+<svg class="v tall" viewBox="0 0 390 800" role="img" aria-label="Watering code calls this.valve.open(20). A stand-in valve or the real valve is fitted below that line, chosen in a different file, while the code itself stays unchanged.">
+<path class="sheet" d="M16 16H373V282H224.3L234.3 258H154.6L164.6 282H16Z"/>
+<path class="band" d="M16 138H373V202H226V258H163V202H16Z"/>
+<g class="m code" font-size="17">
+<text x="32" y="48">class NightWatering {</text>
+<text x="52" y="82">run(bed) {</text>
+<text x="72" y="116">if (bed.isDry())</text>
+<text class="call" x="58" y="178" font-size="24">this.valve.open(20)</text>
+</g>
+<text class="on" x="32" y="246" font-size="16">swaps here</text>
+<text class="zero" x="360" y="246" font-size="15" text-anchor="end">0 lines changed</text>
+
+<text class="pick" x="16" y="690" font-size="16">chosen here</text>
+<path class="row" d="M16 700H374V740H16ZM16 746H374V786H16Z"/>
+<path class="pr" d="M16 700H23V740H16Z"/>
+<path class="pf" d="M16 746H23V786H16Z"/>
+<g class="m" font-size="13">
+<text x="30" y="725">main.js</text><text x="93" y="725">new NightWatering(new <tspan class="b">BrassValve</tspan>())</text>
+<text x="30" y="771">test.js</text><text x="93" y="771">new NightWatering(new <tspan class="b">FakeValve</tspan>())</text>
+</g>
+<g class="H"><path class="rod" style="stroke-width:3.5" d="M16 746H374V786H16ZM16 766H7V400H20"/></g>
+
+<g transform="translate(16 369)">
+<g class="R"><g transform="scale(.83)"><use class="pr" href="#top"/><use href="#real"/><g class="W"><use href="#water"/></g></g></g>
+<g class="F"><g transform="scale(.83)"><use class="pf" href="#top"/><use href="#fake"/><g class="N"><use href="#note"/></g></g></g>
+</g>
+<g class="S"><path class="st" d="M20 282H164.6L154.6 258H234.3L224.3 282H371" stroke-width="15" stroke-dasharray="4 8"/></g>
+</svg>
+</body>
+</html>

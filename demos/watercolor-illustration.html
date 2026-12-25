@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Light, Pellow Harbour</title>
+<style id="core">
+.watercolor-illustration {
+  --wc-paper: #fbf8f0;    /* sheet colour, also every highlight */
+  --wc-fog: #7690a0;      /* pale grey pigment */
+  --wc-sea: #3d857b;      /* sea green pigment */
+  --wc-apricot: #f0935a;  /* warm accent pigment */
+  --wc-ink: #234450;      /* deepest pigment */
+  --wc-wet: .5;           /* strength of the soft wet-in-wet colour */
+  --wc-lift: .62;         /* how much pigment a lift takes away */
+  display: block;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='800'><filter id='p' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.15' numOctaves='3' seed='3'/><feDiffuseLighting surfaceScale='1.7' diffuseConstant='1.15' lighting-color='white'><feDistantLight azimuth='225' elevation='60'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>") var(--wc-paper);
+  background-blend-mode: multiply;
+}
+/* One transparent wash: wobbly edge, dark dried rim, granulated body.
+   __layers makes every child its own wash, so overlaps darken. */
+.watercolor-illustration__wash,
+.watercolor-illustration__layers > * {
+  mix-blend-mode: multiply;
+  filter: url(#wc-wash);
+}
+/* Colour dropped into wet paper: no edge, it just runs */
+.watercolor-illustration__wet {
+  mix-blend-mode: multiply;
+  opacity: var(--wc-wet);
+  filter: url(#wc-wet);
+}
+/* Back-run: a crinkled tide line that fades inwards */
+.watercolor-illustration__bloom {
+  mix-blend-mode: multiply;
+  filter: url(#wc-bloom);
+}
+/* Fast, dry brush: broken streaks with paper between them */
+.watercolor-illustration__dry {
+  mix-blend-mode: multiply;
+  filter: url(#wc-dry);
+}
+/* Paper kept white, crisp */
+.watercolor-illustration__reserve {
+  fill: var(--wc-paper);
+  filter: url(#wc-reserve);
+}
+/* Pigment dabbed off while damp, soft */
+.watercolor-illustration__lift {
+  fill: var(--wc-paper);
+  opacity: var(--wc-lift);
+  filter: url(#wc-wet);
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.harbour { width: 1280px; height: 800px; overflow: hidden; isolation: isolate; }
+.harbour svg { overflow: visible; }
+</style>
+</head>
+<body>
+<svg class="watercolor-illustration harbour" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Fishing boats in a foggy harbour at first light">
+<defs>
+  <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="640" gradientTransform="translate(720 260) scale(1 1.6)">
+    <stop offset=".07" stop-color="var(--wc-fog)" stop-opacity="0"/>
+    <stop offset=".4" stop-color="var(--wc-fog)" stop-opacity=".42"/>
+    <stop offset="1" stop-color="var(--wc-fog)" stop-opacity=".95"/>
+  </radialGradient>
+  <linearGradient id="deep" href="#wc-sea" gradientTransform="rotate(180 .5 .5)"/>
+  <g id="boat">
+    <path d="M0 40C30 48 70 48 96 40L118 27C113 44 107 54 100 58C70 62 30 62 10 58Z"/>
+    <path d="M62 44L63-34L66-34L68 44ZM28 42L30 17L25 17L26 12L58 11L58 16L54 16L55 43Z"/>
+    <path d="M65-32L116 28M64-32L2 40" fill="none" stroke="var(--wc-ink)" stroke-width="1.3"/>
+  </g>
+  <path id="echo" d="M8 62C40 67 80 67 104 62C108 80 84 92 92 106C74 120 66 128 68 156L60 156C58 130 40 116 30 104C12 90 18 76 8 62Z"/>
+  <path id="rip" d="M0 0q60-10 130-3q46 6 92 1q-60 13-122 9q-58 3-100-7z"/>
+</defs>
+
+<!-- first wash over the whole sheet, thinning to nothing at the sun -->
+<path class="watercolor-illustration__wash" fill="url(#sky)" d="M54 70C190 50 400 66 640 54S1070 68 1228 58C1240 210 1220 400 1234 560C1238 640 1226 700 1230 742C1000 756 820 738 620 750S230 740 58 748C48 600 62 420 50 300C46 200 60 130 54 70Z"/>
+<g class="watercolor-illustration__wet" fill="var(--wc-fog)">
+  <ellipse cx="235" cy="128" rx="165" ry="34"/><ellipse cx="1050" cy="116" rx="150" ry="32"/>
+  <ellipse cx="560" cy="102" rx="120" ry="16"/><ellipse cx="1120" cy="236" rx="90" ry="18"/>
+</g>
+<g class="watercolor-illustration__lift">
+  <ellipse cx="262" cy="196" rx="84" ry="44"/><ellipse cx="1080" cy="176" rx="66" ry="32"/>
+</g>
+<g class="watercolor-illustration__bloom" fill="var(--wc-fog)">
+  <ellipse cx="262" cy="192" rx="112" ry="66"/><ellipse cx="1080" cy="172" rx="92" ry="52"/>
+</g>
+
+<!-- far shore, quay and light -->
+<g class="watercolor-illustration__layers">
+  <path fill="url(#wc-fog)" d="M610 404C700 372 790 366 850 332C920 294 990 304 1050 322C1120 340 1180 322 1232 330L1232 440L610 440Z"/>
+  <path fill="url(#wc-fog)" d="M880 408C960 380 1040 372 1100 350C1150 334 1200 352 1231 346L1231 446L880 446Z"/>
+  <path fill="url(#wc-sea)" d="M54 338L92 332V296L118 272L146 296V326L170 324V286L196 264L224 288V330L246 330V306L268 290L292 308V344C330 356 372 372 408 396L408 456H54Z"/>
+  <path fill="url(#wc-ink)" d="M53 372C120 356 180 366 236 360C290 362 330 380 372 402L372 462H53Z"/>
+  <path fill="var(--wc-apricot)" d="M86 299L118 269L152 299ZM164 291L196 261L230 292ZM241 309L268 287L298 311Z"/>
+</g>
+<path class="watercolor-illustration__reserve" d="M1096 296L1117 296L1124 402L1088 402Z"/>
+<g class="watercolor-illustration__layers">
+  <path fill="var(--wc-fog)" d="M1096 296L1107 296L1108 402L1088 402Z"/>
+  <path fill="var(--wc-ink)" d="M1091 298L1094 280L1106 264L1119 280L1122 298Z"/>
+  <path fill="url(#wc-ink)" d="M984 416C1020 398 1080 396 1130 398C1170 394 1200 400 1232 396L1232 458L984 458Z"/>
+  <path fill="none" stroke="var(--wc-ink)" stroke-width="2.4" d="M930 150q12-12 22 0q10-12 24-4M985 190q8-8 15 0q7-8 16-3M896 200q7-7 13 0q6-7 14-2"/>
+</g>
+<g class="watercolor-illustration__lift">
+  <ellipse cx="330" cy="432" rx="250" ry="17"/><ellipse cx="960" cy="440" rx="220" ry="15"/><ellipse cx="700" cy="400" rx="130" ry="14"/>
+</g>
+
+<!-- water -->
+<ellipse class="watercolor-illustration__wet" fill="var(--wc-apricot)" cx="724" cy="570" rx="58" ry="104"/>
+<path class="watercolor-illustration__wash" fill="url(#deep)" d="M53 424H1231C1224 540 1240 640 1226 740C1000 752 800 734 620 747S240 738 60 744C50 640 62 520 53 424Z"/>
+<path class="watercolor-illustration__dry" fill="url(#deep)" d="M58 590C300 578 900 584 1230 588C1224 640 1234 690 1226 738C900 748 400 736 62 742C54 690 64 640 58 590Z"/>
+<g class="watercolor-illustration__bloom" fill="var(--wc-sea)">
+  <ellipse cx="236" cy="624" rx="126" ry="46"/><ellipse cx="960" cy="614" rx="98" ry="36"/>
+</g>
+<path class="watercolor-illustration__reserve" d="M668 650q74-13 150 0q-76 13-150 0zM704 684q50-9 104 0q-54 9-104 0zM650 716q70-11 144 0q-70 11-144 0z"/>
+
+<!-- the small fleet -->
+<use class="watercolor-illustration__wet" href="#echo" fill="var(--wc-ink)" transform="translate(334 452) scale(-1.12 1.12)"/>
+<use class="watercolor-illustration__wet" href="#echo" fill="var(--wc-sea)" transform="translate(880 434)"/>
+<use class="watercolor-illustration__wet" href="#echo" fill="var(--wc-fog)" transform="translate(1030 424) scale(.62)"/>
+<g class="watercolor-illustration__layers" fill="var(--wc-ink)">
+  <use href="#boat" transform="translate(334 452) scale(-1.12 1.12)"/>
+  <path d="M203 484C240 508 300 508 332 498L320 517C290 522 240 522 214 516Z"/>
+  <use href="#boat" transform="translate(880 434)"/>
+  <path fill="var(--wc-apricot)" d="M882 476C920 484 960 482 992 468L980 491C950 495 910 495 890 491Z"/>
+  <use href="#boat" fill="var(--wc-fog)" transform="translate(1030 424) scale(.62)"/>
+</g>
+
+<!-- use:start -->
+<svg class="watercolor-illustration" x="300" y="110" width="600" height="620" viewBox="0 0 600 620">
+  <defs>
+    <filter id="wc-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="5" seed="4" result="water"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="9" result="tooth"/>
+      <feComposite in="water" in2="tooth" operator="arithmetic" k2="2" k3="1" k4="-.7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="water" scale="18" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur stdDeviation="5" result="soft"/>
+      <feComposite in="shape" in2="soft" operator="arithmetic" k2="1.5" k3="-1"/>
+      <feComposite in2="grain" operator="in"/>
+    </filter>
+    <filter id="wc-wet" x="-60%" y="-100%" width="220%" height="300%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="4" seed="8" result="water"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="13"/>
+      <feDisplacementMap in2="water" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wc-bloom" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="4" seed="2" result="water"/>
+      <feDisplacementMap in="SourceGraphic" in2="water" scale="60" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur stdDeviation="9" result="soft"/>
+      <feComposite in="shape" in2="soft" operator="arithmetic" k2="1.08" k3="-1"/>
+    </filter>
+    <filter id="wc-dry" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .09" numOctaves="3" seed="7" result="hair"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 -3.2" result="gaps"/>
+      <feDisplacementMap in="SourceGraphic" in2="hair" scale="30" xChannelSelector="R" yChannelSelector="G"/>
+      <feComposite in2="gaps" operator="in" result="shape"/>
+      <feGaussianBlur stdDeviation="2.5" result="soft"/>
+      <feComposite in="shape" in2="soft" operator="arithmetic" k2="1.4" k3="-1"/>
+    </filter>
+    <filter id="wc-reserve" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="5" seed="4" result="water"/>
+      <feDisplacementMap in="SourceGraphic" in2="water" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="wc-fog" x2="0" y2="1"><stop stop-color="var(--wc-fog)"/><stop offset="1" stop-color="var(--wc-fog)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wc-sea" x2="0" y2="1"><stop stop-color="var(--wc-sea)"/><stop offset="1" stop-color="var(--wc-sea)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wc-ink" x2="0" y2="1"><stop stop-color="var(--wc-ink)"/><stop offset="1" stop-color="var(--wc-ink)" stop-opacity="0"/></linearGradient>
+    <radialGradient id="wc-sun"><stop offset=".28" stop-color="var(--wc-apricot)" stop-opacity=".85"/><stop offset=".6" stop-color="var(--wc-apricot)" stop-opacity=".38"/><stop offset="1" stop-color="var(--wc-apricot)" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- sky: the sun is a hole in the wash -->
+  <g class="watercolor-illustration__layers">
+    <path fill="url(#wc-sun)" fill-rule="evenodd" d="M260 150a160 160 0 1 0 320 0a160 160 0 1 0-320 0M374 150a46 46 0 1 0 92 0a46 46 0 1 0-92 0"/>
+    <path fill="url(#wc-fog)" d="M14 300C60 268 110 256 170 238C230 224 270 250 330 264C400 274 480 272 588 298L588 350L14 350Z"/>
+  </g>
+  <g class="watercolor-illustration__wet">
+    <ellipse cx="130" cy="120" rx="76" ry="24" fill="var(--wc-fog)"/>
+    <ellipse cx="330" cy="236" rx="90" ry="12" fill="var(--wc-fog)"/>
+    <ellipse cx="222" cy="462" rx="104" ry="42" fill="var(--wc-ink)"/>
+    <ellipse cx="212" cy="520" rx="46" ry="34" fill="var(--wc-apricot)"/>
+  </g>
+  <path class="watercolor-illustration__dry" fill="url(#wc-sea)" d="M24 404C160 396 440 396 578 406C560 440 590 480 556 520C420 540 160 544 40 520C20 480 36 440 24 404Z"/>
+  <path class="watercolor-illustration__reserve" d="M150 286L226 282L230 368L152 368ZM87 349C150 369 250 369 317 347L373 314L369 327L319 359C250 381 150 381 91 361ZM376 434q52-9 108 0q-54 9-108 0zM396 470q50-10 96 0q-48 10-96 0zM364 506q64-12 132 0q-66 12-132 0z"/>
+  <!-- boat: glaze over glaze -->
+  <g class="watercolor-illustration__layers" fill="var(--wc-ink)">
+    <path fill="url(#wc-ink)" d="M106 410C180 418 270 418 338 410C352 424 322 432 334 446C344 460 300 466 312 482C318 498 280 504 286 522C276 540 270 546 264 560C272 574 258 586 264 602L258 602C252 588 262 574 254 562C250 548 232 548 214 540C190 528 176 516 186 502C150 494 140 480 152 466C116 458 108 444 122 434C100 428 100 418 106 410Z"/>
+    <path fill="var(--wc-fog)" d="M150 286L180 285L183 367L152 366Z"/>
+    <path fill="var(--wc-sea)" d="M91 361C150 381 250 381 319 359L369 327C363 354 348 384 330 402C250 410 160 410 112 402C101 390 94 374 91 361Z"/>
+    <path d="M91 361C150 381 200 381 240 378C230 388 238 398 232 407C180 408 140 406 112 402C101 390 94 374 91 361Z"/>
+    <path d="M96 374C170 392 280 390 358 358C350 380 340 394 330 402C250 410 160 410 112 402Z"/>
+    <path fill="var(--wc-apricot)" d="M104 392C170 402 270 402 338 390L330 402C250 410 160 410 112 402Z"/>
+    <path fill="var(--wc-apricot)" d="M257 150C238 204 214 244 174 266C204 273 234 271 258 268Z"/>
+    <path fill="var(--wc-apricot)" d="M252 206C232 240 210 258 180 266C208 273 236 271 258 268Z"/>
+    <path fill="var(--wc-apricot)" d="M384 452q46-8 92 0q-44 10-92 0zM390 488q40-8 84 0q-40 10-84 0z"/>
+    <path d="M259 367L262 132L267 132L270 367ZM140 288L144 277L234 271L237 281ZM190 300L203 299L204 318L191 319ZM210 299L221 298L222 317L211 318ZM291 356C289 332 293 320 301 319C310 320 313 334 312 351ZM294 311a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/>
+    <path fill="none" stroke="var(--wc-ink)" stroke-width="1.8" d="M265 134L372 314M264 134L89 349M228 284L230 362M87 349C150 369 250 369 317 347L373 314"/>
+  </g>
+</svg>
+<!-- use:end -->
+
+<!-- foreground accents -->
+<g class="watercolor-illustration__wash" fill="var(--wc-sea)">
+  <use href="#rip" transform="translate(84 690) scale(1.3)"/><use href="#rip" transform="translate(372 716) scale(1.15)"/>
+  <use href="#rip" transform="translate(120 566) scale(.8)"/><use href="#rip" transform="translate(850 664)"/>
+  <use href="#rip" transform="translate(830 722) scale(1.1)"/><use href="#rip" transform="translate(930 556) scale(.7)"/>
+  <use href="#rip" transform="translate(380 668) scale(.8)"/>
+</g>
+<path class="watercolor-illustration__wet" fill="var(--wc-ink)" d="M1068 690h34l-8 44h-18zM1128 706h28l-8 28h-12z"/>
+<g class="watercolor-illustration__layers" fill="var(--wc-ink)">
+  <path d="M1070 552L1094 548L1099 690L1073 692ZM1128 588L1148 585L1153 706L1131 708Z"/>
+  <path d="M1070 552L1084 550L1088 691L1073 692ZM1128 588L1139 586L1143 707L1131 708Z"/>
+  <path fill="none" stroke="var(--wc-ink)" stroke-width="3" d="M1072 580L1096 576M1084 580C1096 626 1122 634 1140 608M1129 610L1150 607"/>
+  <path fill="var(--wc-sea)" d="M1050 690q50-10 122 6q22 10 40 8q-60 14-110 8q-40-4-52-22z"/>
+</g>
+<g class="watercolor-illustration__wash" fill="var(--wc-fog)">
+  <circle cx="1190" cy="96" r="5"/><circle cx="1207" cy="118" r="3"/><circle cx="1166" cy="82" r="2.5"/>
+  <circle cx="96" cy="770" r="5"/><circle cx="118" cy="778" r="3"/><circle cx="1010" cy="772" r="4"/>
+</g>
+</svg>
+</body>
+</html>

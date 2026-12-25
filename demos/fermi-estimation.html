@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umbrellas on the trams of Port Ellery</title>
+<style id="scene">
+:root{
+  --bg:#f5c531;--pale:#ffe48c;--ink:#17264a;--red:#a80f28;
+  --p:40px;--L:404px;--x:32px;--f:152px;--ut:26px;--u:114px;--t:8px;--bh:34px;
+  --h:max(84px,calc((100vh - 396px)/4));--y:calc(var(--h)*.5);
+  --ly:calc(var(--h)*4 + var(--ut) + var(--u)*.72)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100vh;padding:var(--p) 48px;overflow:hidden}
+h1{font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.022em;max-width:1040px;height:112px;margin-bottom:20px;text-wrap:balance}
+ul{list-style:none}
+.chart{position:relative;padding-top:var(--x)}
+.plot{position:absolute;left:var(--L);right:0;top:var(--x);bottom:0}
+.plot>*,.hop>*,.hop::before,.hop::after{position:absolute}
+
+.strip{left:40%;width:13.3334%;top:0;bottom:calc(var(--p)*-1);background:var(--pale)}
+.ax{left:0;right:0;top:calc(var(--x)*-1)}
+.ax li{position:absolute;left:calc(var(--a)/7.5*100%);transform:translateX(-50%);white-space:nowrap;font-size:15px;line-height:20px;font-weight:600}
+.ax li::before{content:attr(data-l)}
+
+/* one hop of the route on the powers-of-ten scale */
+.hop{left:0;right:0;top:calc(var(--i)*var(--h));height:var(--h)}
+.grid{left:0;right:0;top:0;height:100%;background:linear-gradient(90deg,rgba(23,38,74,.26) 1px,transparent 1px) 0 0/13.3334% 100%}
+.band{left:calc((var(--e) - var(--r))/7.5*100%);width:calc(var(--r)/3.75*100%);top:calc(var(--y) - var(--bh)/2);height:var(--bh);background:#fff;border:solid var(--ink);border-width:0 3px}
+.hop::before{content:"";left:calc(var(--s)/7.5*100% - var(--t)/2);width:calc(var(--w)/7.5*100% + var(--t));top:calc(var(--y) - var(--t)/2);height:var(--t);border-radius:var(--t);background:var(--ink);z-index:1}
+.down{left:calc(var(--e)/7.5*100% - var(--t)/2);width:var(--t);top:var(--y);height:var(--h);background:var(--ink);z-index:1}
+.hop:nth-of-type(4) .down{height:calc(var(--h) - var(--y) + var(--ut) + 3px)}
+.hop::after{content:"";left:calc(var(--e)/7.5*100%);top:var(--y);width:calc(var(--t)*2.6);height:calc(var(--t)*2.6);border:calc(var(--t)*.6) solid var(--ink);border-radius:50%;background:#fff;transform:translate(-50%,-50%);z-index:2}
+
+.umb{left:46.4%;top:calc(var(--h)*4 + var(--ut));width:var(--u);height:var(--u);transform:translateX(-50%);animation:land 15s ease-in-out infinite}
+.lead{left:48.27%;width:6.6%;top:calc(var(--ly) - 1px);height:2px;background:var(--ink)}
+.lead::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.cnt{left:56%;top:calc(var(--ly) - 54px);white-space:nowrap;font-size:17px;line-height:24px;font-weight:500}
+.cnt b{display:block;font-size:44px;line-height:60px;letter-spacing:-.02em}
+
+.dot{width:24px;height:24px;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 0 0 3px var(--red);transform:translate(-50%,-50%);z-index:4;opacity:0;left:0;top:var(--y);animation:ride 15s ease-in-out infinite}
+
+/* line heights here clear the full glyph box, so no line touches the next */
+.say{position:relative;width:var(--L)}
+.say li{height:var(--h);display:flex;flex-direction:column;justify-content:center;font-size:20px;line-height:1.2;font-weight:500;white-space:nowrap}
+.say span{display:block}
+.say b{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.42}
+.say small{display:block;font-size:16px;line-height:1.42}
+.say li:last-child{height:var(--f);justify-content:flex-start;padding-top:8px;color:var(--red);font-size:24px;line-height:1.38;font-weight:600}
+.say li:last-child b{font-size:80px;line-height:1.38;letter-spacing:-.04em}
+
+@keyframes ride{
+  0%{left:0;top:var(--y);opacity:0}
+  3%{left:0;top:var(--y);opacity:1}
+  18%,22%{left:66.67%;top:var(--y)}
+  27%{left:66.67%;top:calc(var(--h) + var(--y))}
+  37%,41%{left:93.33%;top:calc(var(--h) + var(--y))}
+  46%{left:93.33%;top:calc(var(--h)*2 + var(--y))}
+  51%,55%{left:86.4%;top:calc(var(--h)*2 + var(--y))}
+  60%{left:86.4%;top:calc(var(--h)*3 + var(--y))}
+  73%,77%{left:46.4%;top:calc(var(--h)*3 + var(--y))}
+  82%{left:46.4%;top:calc(var(--h)*4 + var(--ut));opacity:1}
+  84%,100%{left:46.4%;top:calc(var(--h)*4 + var(--ut));opacity:0}
+}
+@keyframes land{
+  0%,81%,92%,100%{transform:translateX(-50%)}
+  85%{transform:translateX(-50%) translateY(5px) scale(1.06,.97)}
+}
+
+@media (max-width:1100px){
+  :root{--p:18px;--L:0px;--x:26px;--f:120px;--ut:18px;--u:76px;--t:6px;--bh:24px;
+    --h:max(112px,calc((100vh - 292px)/4));--y:calc(var(--h)*.69)}
+  main{padding:var(--p)}
+  h1{font-size:28px;line-height:1.12;height:auto;min-height:94px;margin-bottom:12px}
+  .ax li{font-size:13px}
+  .ax li::before{content:attr(data-s)}
+  .grid{top:calc(var(--y) - 15px);height:30px}
+  .say{width:100%}
+  .say li{justify-content:flex-start;padding-top:calc(var(--h)*.07);font-size:15px}
+  .say b{font-size:24px}
+  .say small{font-size:13px}
+  .say li:last-child{padding-top:12px;font-size:15px}
+  .say li:last-child b{font-size:40px}
+  .cnt{top:calc(var(--ly) - 42px);font-size:14px;line-height:20px}
+  .cnt b{font-size:32px;line-height:44px}
+  .lead::before{width:7px;height:7px;left:-3px;top:-2.5px}
+  .dot{width:18px;height:18px;border-width:3px;box-shadow:0 0 0 2px var(--red)}
+}
+@media (prefers-reduced-motion:reduce){.dot,.umb{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>How many umbrellas get left on Port Ellery’s trams each year?</h1>
+  <div class="chart">
+    <div class="plot">
+      <span class="strip"></span>
+      <ul class="ax">
+        <li style="--a:0" data-l="1" data-s="1"></li>
+        <li style="--a:1" data-l="10" data-s="10"></li>
+        <li style="--a:2" data-l="100" data-s="100"></li>
+        <li style="--a:3" data-l="1,000" data-s="1k"></li>
+        <li style="--a:4" data-l="10,000" data-s="10k"></li>
+        <li style="--a:5" data-l="100,000" data-s="100k"></li>
+        <li style="--a:6" data-l="1 million" data-s="1M"></li>
+        <li style="--a:7" data-l="10 million" data-s="10M"></li>
+      </ul>
+      <div class="hop" style="--i:0;--s:0;--w:5;--e:5;--r:.4"><i class="grid"></i><i class="band"></i><i class="down"></i></div>
+      <div class="hop" style="--i:1;--s:5;--w:2;--e:7;--r:.3"><i class="grid"></i><i class="band"></i><i class="down"></i></div>
+      <div class="hop" style="--i:2;--s:6.48;--w:.52;--e:6.48;--r:.48"><i class="grid"></i><i class="band"></i><i class="down"></i></div>
+      <div class="hop" style="--i:3;--s:3.48;--w:3;--e:3.48;--r:.6"><i class="grid"></i><i class="band"></i><i class="down"></i></div>
+      <svg class="umb" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 8V3M50 50V86a8 8 0 0 1-16 0" fill="none" stroke="#a80f28" stroke-width="5" stroke-linecap="round"/>
+        <path d="M5 52A45 45 0 0 1 95 52Q83.75 41 72.5 52 61.25 41 50 52 38.75 41 27.5 52 16.25 41 5 52Z" fill="#a80f28"/>
+        <path d="M50 8Q29 24 27.5 51M50 8Q71 24 72.5 51" fill="none" stroke="#ffe48c" stroke-width="1.6"/>
+      </svg>
+      <span class="lead"></span>
+      <p class="cnt">Later counted:<b>4,180</b>the right power of ten</p>
+      <span class="dot"></span>
+    </div>
+    <ul class="say">
+      <li><span><b>100,000</b> riders a day</span><small>at least 40,000, at most 250,000</small></li>
+      <li><span><b>× 100</b> wet days a year</span><small>at least 50, at most 200</small></li>
+      <li><span><b>× 3 in 10</b> carry an umbrella</span><small>at least 1 in 10, at most 9 in 10</small></li>
+      <li><span><b>× 1 in 1,000</b> forget it</span><small>at least 1 in 4,000, at most 1 in 250</small></li>
+      <li>About<b>3,000</b></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

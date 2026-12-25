@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Снежник, a type specimen</title>
+<style id="core">
+/* One word, upright above italic, with a line where a letter changes shape.
+   Keep lang on the markup: fonts with local forms pick them by that tag. */
+.cyrillic {
+  --size: clamp(5rem, 22vw, 13rem);  /* letter size */
+  --ink: #211e1b;                    /* letters */
+  --line: #211e1b;                   /* connecting lines */
+  --gap: .08em;                      /* extra space between the two rows */
+  --track: .035em;                   /* space between letters */
+  /* every face here has Cyrillic letters and a true italic */
+  --face: Georgia, "PT Serif", "Noto Serif", "Times New Roman", "Liberation Serif", serif;
+
+  display: flex;
+  justify-content: center;
+  gap: var(--track);
+  padding-bottom: .1em;
+  font: 400 var(--size)/1 var(--face);
+  font-synthesis: none;              /* never fake the italic by slanting */
+  color: var(--ink);
+}
+.cyrillic__letter {
+  display: grid;
+  justify-items: center;
+}
+.cyrillic__letter i {
+  position: relative;
+  margin-top: var(--gap);
+  font-style: italic;
+}
+.cyrillic__letter--turns i::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 4px);
+  width: 8px;
+  top: calc(var(--tail, 0em) - var(--gap) - .07em);  /* --tail clears a descender */
+  bottom: .7em;
+  background:
+    radial-gradient(circle, var(--line) 3px, transparent 3.6px) top / 8px 8px no-repeat,
+    radial-gradient(circle, var(--line) 3px, transparent 3.6px) bottom / 8px 8px no-repeat,
+    linear-gradient(var(--line) 0 0) center / 2px calc(100% - 8px) no-repeat;
+}
+</style>
+<style id="scene">
+:root {
+  --paper: #cdc8c1; --light: #e4e0da; --dark: #211e1b; --soft: #4a4540; --cobalt: #0047ab;
+  --serif: Georgia, "PT Serif", "Noto Serif", "Times New Roman", "Liberation Serif", serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  color: var(--dark);
+  font: 14px/1.4 "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+header, main, .local { padding-inline: 56px; }
+header {
+  display: flex; align-items: baseline; gap: 56px;
+  padding-top: 26px;
+  font-family: var(--serif);
+}
+h1 { font-size: 24px; font-weight: 700; }
+.abc { flex: 1; font-size: 24px; text-align: justify; text-align-last: justify; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 56px;
+  align-items: center;
+}
+main .cyrillic { --size: min(17.2vw, 27.5vh); justify-content: start; margin-top: -.2em; }
+.notes { display: grid; gap: 32px; }
+.notes p, .notes dt { font-family: var(--serif); }
+small, dd { display: block; font: 14px/1.4 "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--soft); }
+
+/* the light band is exactly one x-height tall and sits on the baseline */
+.even p { font-size: min(30px, 7vw); line-height: 1.65; white-space: nowrap; }
+.even p::before {
+  content: ""; display: inline-block;
+  width: 100%; height: 1ex; margin-right: -100%;
+  background: var(--light);
+}
+.snow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 16px; }
+.snow dt { font-size: 32px; line-height: 1.2; }
+.check { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.check p { font-size: 44px; line-height: 1.25; }
+.check b { font-family: Verdana, Arial, sans-serif; font-weight: 400; }
+
+.local {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 1fr);
+  gap: 48px;
+  padding-block: 26px 28px;
+  background: var(--light);
+}
+h2 { font: 400 25px/1.25 var(--serif); margin-bottom: 12px; }
+.key { color: var(--cobalt); }
+figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 16px; }
+code { font: 13px ui-monospace, Menlo, Consolas, monospace; color: var(--soft); }
+.local svg { display: block; width: 100%; max-height: 24vh; fill: none; stroke: currentColor; stroke-width: 7; }
+.local .own { stroke: var(--cobalt); }
+
+@media (max-width: 1200px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 24px 40px; }
+  main .cyrillic { --size: min(27vw, 240px); margin-top: 0; }
+  .notes { max-width: 480px; }
+}
+@media (max-width: 760px) {
+  header, main, .local { padding-inline: 20px; }
+  header { display: block; padding-top: 20px; }
+  .abc { margin-top: 8px; font-size: 21px; line-height: 1.5; }
+  main { padding-top: 0; }
+  .local { grid-template-columns: 1fr; gap: 28px; }
+  figure { display: grid; grid-template-columns: 90px 1fr; gap: 16px; }
+  figcaption { display: block; }
+  .local svg { max-height: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 lang="ru">Снежник</h1>
+  <p class="abc" lang="ru">а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я</p>
+</header>
+
+<main>
+<!-- use:start -->
+<div class="cyrillic" lang="ru" role="img" aria-label="тогда">
+  <span class="cyrillic__letter cyrillic__letter--turns">т<i>т</i></span>
+  <span class="cyrillic__letter">о<i>о</i></span>
+  <span class="cyrillic__letter cyrillic__letter--turns">г<i>г</i></span>
+  <span class="cyrillic__letter cyrillic__letter--turns" style="--tail:.16em">д<i>д</i></span>
+  <span class="cyrillic__letter">а<i>а</i></span>
+</div>
+<!-- use:end -->
+
+  <div class="notes">
+    <section class="even">
+      <p lang="ru">снег почти растаял</p>
+      <p>the snow has almost melted</p>
+    </section>
+    <dl class="snow">
+      <div><dt lang="ru">снег</dt><dd>Russian</dd></div>
+      <div><dt lang="uk">сніг</dt><dd>Ukrainian</dd></div>
+      <div><dt lang="bg">сняг</dt><dd>Bulgarian</dd></div>
+      <div><dt lang="mn">цас</dt><dd>Mongolian</dd></div>
+      <div><dt lang="ky">кар</dt><dd>Kyrgyz</dd></div>
+      <div><dt lang="tg">барф</dt><dd>Tajik</dd></div>
+    </dl>
+    <section class="check">
+      <div><p lang="sr">љиљан</p><small>Every letter in the font</small></div>
+      <div><p lang="sr"><b>љ</b>и<b>љ</b>ан</p><small>љ missing, borrowed from another font</small></div>
+    </section>
+  </div>
+</main>
+
+<section class="local">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <path id="plain" d="M14 70V23.5H42M80 82V66.5H126V82M89 66.5C93 58 94 45 94 23.5H118V66.5M158 70V23.5H190V70M224 23.5H268M246 23.5V70"/>
+    <path id="de" d="M118 20V78C118 88 112 92.5 102 92.5C94 92.5 89 90 86 86M118 45C118 31 112 23.5 101.5 23.5C91 23.5 85 32 85 45C85 58 91 66.5 101.5 66.5C112 66.5 118 59 118 45Z"/>
+    <path id="round" d="M15 34C17 26 23 23.5 29 23.5C37 23.5 42 27.5 42 34C42 47 15 46 15 58C15 64 20 66.5 28 66.5C36 66.5 41 63 43 56M158 20V70M158 42C158 30 165 23.5 174 23.5C184 23.5 190 29 190 40V70M226 20V70M226 40C226 29 231 23.5 238.5 23.5C246 23.5 250 28 250 38V70M250 40C250 29 255 23.5 262.5 23.5C270 23.5 274 28 274 38V70"/>
+    <path id="barred" d="M28 20V57C28 64 31 66.5 39 66.5M17 7H41M158 20V50C158 61 164 66.5 174 66.5C183 66.5 190 60 190 48M190 20V70M160 7H188M226 20V52C226 62 230 66.5 237.5 66.5C245 66.5 250 61 250 50M250 20V52C250 62 254 66.5 261.5 66.5C269 66.5 274 61 274 50M274 20V70M234 7H266"/>
+  </defs></svg>
+  <div>
+    <h2>Four letters, three language tags</h2>
+    <p class="key">Cobalt marks a local form</p>
+  </div>
+  <figure>
+    <figcaption>Russian <code>lang="ru"</code></figcaption>
+    <svg viewBox="8 14 282 186" role="img" aria-label="г д п т, Russian upright and italic">
+      <use href="#plain"/>
+      <g transform="translate(14 100) skewX(-12)"><use href="#round"/><use href="#de"/></g>
+    </svg>
+  </figure>
+  <figure>
+    <figcaption>Bulgarian <code>lang="bg"</code></figcaption>
+    <svg viewBox="8 14 282 186" role="img" aria-label="г д п т, Bulgarian upright and italic; all four upright letters differ">
+      <g class="own"><use href="#round"/><use href="#de"/></g>
+      <g transform="translate(14 100) skewX(-12)"><use href="#round"/><use href="#de"/></g>
+    </svg>
+  </figure>
+  <figure>
+    <figcaption>Serbian <code>lang="sr"</code></figcaption>
+    <svg viewBox="8 14 282 186" role="img" aria-label="г д п т, Serbian upright and italic; italic г, п and т differ">
+      <use href="#plain"/>
+      <g transform="translate(14 100) skewX(-12)"><use class="own" href="#barred"/><use href="#de"/></g>
+    </svg>
+  </figure>
+</section>
+</body>
+</html>

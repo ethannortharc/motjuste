@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada and the kiln</title>
+<style id="scene">
+:root{--ink:#123a34;--glaze:#cbdfd3;--night:#360f1b;--heat:#ff6b3f;--slip:#ffe04a;--pale:#f6dcd2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night)}
+svg.v{display:block;width:100vw;height:100vh;height:100dvh;overflow:visible;--dot:20px;--a:177.5;--b:122.3;--c:113.3;--rest:104.7}
+svg.m{display:none;--dot:14px;--a:164;--b:136.1;--c:120.6;--rest:105.8}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Optima,Candara,"Trebuchet MS",sans-serif;font-size:28px;stroke:none}
+.code{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:30px;font-weight:600}
+.name{font-size:58px;font-weight:700}
+.role{font-size:26px;font-weight:400}
+.big{font-size:36px;font-weight:700}
+.small{font-size:23px}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.up{fill:var(--ink)}
+.down{fill:var(--pale)}
+.hot{fill:var(--slip)}
+.m text{font-size:17px}
+.m .code{font-size:22px}
+.m .name{font-size:36px}
+.m .role{font-size:18px}
+.m .big{font-size:25px}
+.m .small{font-size:16px}
+.slipcode{font-size:40px;font-weight:700;fill:var(--ink)}
+.line{fill:none;stroke-width:4}
+.m .line{stroke-width:3}
+.l1{stroke:var(--ink)}
+.l2{stroke:var(--slip)}
+.curve{stroke:var(--heat);stroke-width:7}
+.m .curve{stroke-width:5}
+.under{fill:#64202a}
+.axis{stroke:#9a5a58;stroke-width:2}
+.shelf{stroke:var(--ink);stroke-width:4}
+.given{fill:#f3f0c4;stroke:var(--ink);stroke-width:3;stroke-dasharray:9 7}
+.runs{fill:var(--slip)}
+.echo{fill:none;stroke:var(--slip);stroke-width:4;animation:echo 11s linear infinite}
+.bowls use{fill:#2f7a69;animation:bob 11s ease-in-out infinite}
+.bowls use:nth-child(even){fill:#f4f7ef}
+.bowls use:nth-child(2){animation-delay:1.25s}
+.bowls use:nth-child(3){animation-delay:2.5s}
+.bowls use:nth-child(4){animation-delay:3.75s}
+.bowls use:nth-child(5){animation-delay:5s}
+.bell{fill:var(--ink);animation:swing 11s ease-in-out infinite}
+.dot{fill:none;stroke:var(--slip);stroke-width:var(--dot);stroke-linecap:round;stroke-dasharray:.01 199.99;stroke-dashoffset:var(--rest);animation:go 11s linear infinite}
+.rim{stroke:var(--ink);stroke-width:calc(var(--dot) + 9px)}
+@keyframes go{
+0%{stroke-dashoffset:200;opacity:1}
+11%{stroke-dashoffset:var(--a)}
+62%{stroke-dashoffset:var(--b)}
+67%,77%{stroke-dashoffset:var(--c)}
+85%,95%{stroke-dashoffset:100;opacity:1}
+98%{stroke-dashoffset:100;opacity:0}
+99%,100%{stroke-dashoffset:200;opacity:0}
+}
+@keyframes echo{0%,65%{opacity:.35}69%,80%{opacity:1}92%,100%{opacity:.35}}
+@keyframes swing{0%,84%,100%{transform:rotate(0)}86%,92%{transform:rotate(13deg)}89%,95%{transform:rotate(-13deg)}}
+@keyframes bob{0%,9%,21%,100%{transform:translateY(0)}15%{transform:translateY(-12px)}}
+@media (max-width:700px),(max-aspect-ratio:1/1){svg.d{display:none}svg.m{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.echo,.bell,.bowls use{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="brick" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M0 1H40M0 15H40M10 1V15M30 15V28" stroke="#5c1d26" stroke-width="2.5"/></pattern>
+<g id="slip"><path d="M0 0H374L400 26V100H0Z"/><text class="code slipcode mid" x="200" y="64">() =&gt; ring(ada)</text></g>
+<g id="echo"><path d="M-8 -8H377L408 23V108H-8Z"/><path d="M-16 -16H380L416 20V116H-16Z" opacity=".45"/></g>
+<path id="bowl" d="M-32 0H32Q29 32 11 35V39H-11V35Q-29 32 -32 0Z"/>
+<g id="bell"><circle r="7"/><circle cy="90" r="11"/><path d="M-46 84C-28 68 -34 12 0 8C34 12 28 68 46 84Z"/></g>
+<g id="kiln">
+<path id="arch" d="M0 260V100A100 100 0 0 1 200 100V260Z" fill="#a5433c"/>
+<path d="M0 260V100A100 100 0 0 1 200 100V260Z" fill="url(#brick)"/>
+<path d="M36 260V122A64 64 0 0 1 164 122V260Z" fill="#ff6b3f"/>
+<path d="M58 260V142A42 42 0 0 1 142 142V260Z" fill="#ffb045"/>
+<g fill="#360f1b"><use href="#bowl" x="100" y="160"/><use href="#bowl" x="100" y="218"/><path d="M50 199H150V205H50Z"/></g>
+</g>
+</defs>
+</svg>
+
+<svg class="v d" viewBox="0 0 1280 800" role="img" aria-label="Ada passes the instruction ring(ada) to the kiln at 08:00 and keeps working. The kiln holds it and runs it itself at 17:40, when the bowls have cooled. Ada's bell rings.">
+<path fill="#cbdfd3" d="M-3000 -3000H5000V330H-3000Z"/>
+<path fill="#360f1b" d="M-3000 330H5000V4000H-3000Z"/>
+
+<text class="name up" x="64" y="92">Ada<tspan class="role" dx="14">caller</tspan></text>
+<text class="code up" x="64" y="194">kiln.fire(bowls,</text>
+<text class="code up" x="374" y="264">)</text>
+
+<text class="up" x="480" y="90">Ada keeps throwing bowls</text>
+<g class="bowls" transform="translate(520 200) scale(1.2)"><use href="#bowl"/><use href="#bowl" x="72"/><use href="#bowl" x="144"/><use href="#bowl" x="216"/><use href="#bowl" x="288"/></g>
+<path class="shelf" d="M478 249H908"/>
+
+<text class="up mid" x="1040" y="90">Ada hears the bell</text>
+<g transform="translate(1040 120) scale(1.4)"><use class="bell" href="#bell"/></g>
+
+<text class="name down" x="64" y="398">Kiln<tspan class="role" dx="14">executor</tspan></text>
+<use href="#kiln" x="66" y="440"/>
+<path class="under" d="M330 700V690C400 690 430 430 520 430H600C680 430 690 680 1040 680V700Z"/>
+<path class="axis" d="M330 701H1240"/>
+<path class="line l1" d="M330 285V330M1040 330V284M1027 296L1040 280L1053 296"/>
+<path class="line l2" d="M330 330V690M317 440L330 456L343 440M1040 680V330"/>
+<path class="line curve" d="M330 690C400 690 430 430 520 430H600C680 430 690 680 1040 680"/>
+<text class="small down" x="352" y="376">handed over, not run</text>
+<text class="small down mid" x="560" y="414">1240°</text>
+<text class="big down mid" x="560" y="598">holds it</text>
+<text class="small down mid" x="560" y="634">until the bowls are cool</text>
+<text class="down mid" x="330" y="742">08:00</text>
+<text class="down mid" x="1040" y="742">17:40, cooled to 90°</text>
+<text class="big hot end" x="1014" y="428">The kiln runs it</text>
+
+<path class="dot rim" pathLength="100" d="M330 291V690C400 690 430 430 520 430H600C680 430 690 680 1040 680V285"/>
+<path class="dot" pathLength="100" d="M330 291V690C400 690 430 430 520 430H600C680 430 690 680 1040 680V285"/>
+<use class="given" href="#slip" transform="translate(64 216) scale(.75)"/>
+<g transform="translate(840 470)"><use class="echo" href="#echo"/><use class="runs" href="#slip"/></g>
+</svg>
+
+<svg class="v m" viewBox="0 0 390 800" role="img" aria-label="Ada passes the instruction ring(ada) to the kiln at 08:00 and keeps working. The kiln holds it and runs it itself at 17:40, when the bowls have cooled. Ada's bell rings.">
+<path fill="#cbdfd3" d="M-3000 -3000H5000V275H-3000Z"/>
+<path fill="#360f1b" d="M-3000 275H5000V4000H-3000Z"/>
+
+<text class="name up" x="24" y="50">Ada<tspan class="role" dx="8">caller</tspan></text>
+<text class="code up" x="24" y="90">kiln.fire(bowls,</text>
+<text class="code up" x="261" y="140">)</text>
+<text class="up" x="75" y="200">Ada keeps throwing bowls</text>
+<g class="bowls" transform="translate(97 218) scale(.6)"><use href="#bowl"/><use href="#bowl" x="72"/><use href="#bowl" x="144"/><use href="#bowl" x="216"/><use href="#bowl" x="288"/></g>
+<path class="shelf" d="M75 243H292"/>
+<text class="up mid" x="332" y="40">Ada hears it</text>
+<g transform="translate(335 58) scale(.75)"><use class="bell" href="#bell"/></g>
+
+<text class="name down" x="74" y="322">Kiln<tspan class="role" dx="8">executor</tspan></text>
+<text class="small down" x="74" y="350">handed over, not run</text>
+<use href="#kiln" transform="translate(246 296) scale(.33)"/>
+<path class="under" d="M50 735V725C95 725 90 575 130 575H160C205 575 215 715 335 715V735Z"/>
+<path class="axis" d="M50 736H375"/>
+<path class="line l1" d="M50 160V275M335 275V149M326 158L335 147L344 158"/>
+<path class="line l2" d="M50 275V725M41 420L50 431L59 420M335 715V275"/>
+<path class="line curve" d="M50 725C95 725 90 575 130 575H160C205 575 215 715 335 715"/>
+<text class="big hot" x="72" y="411">The kiln runs it</text>
+<text class="small down mid" x="145" y="562">1240°</text>
+<text class="down mid" x="146" y="662">holds it</text>
+<text class="small down mid" x="146" y="686">until cool</text>
+<text class="down mid" x="50" y="763">08:00</text>
+<text class="down end" x="375" y="763">17:40, cooled to 90°</text>
+
+<path class="dot rim" pathLength="100" d="M50 162V725C95 725 90 575 130 575H160C205 575 215 715 335 715V150"/>
+<path class="dot" pathLength="100" d="M50 162V725C95 725 90 575 130 575H160C205 575 215 715 335 715V150"/>
+<use class="given" href="#slip" transform="translate(24 104) scale(.58)"/>
+<g transform="translate(72 435) scale(.75)"><use class="echo" href="#echo"/><use class="runs" href="#slip"/></g>
+</svg>
+</body>
+</html>

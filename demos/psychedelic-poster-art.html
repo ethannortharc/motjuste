@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moonmelt: three nights at Salt Basin</title>
+<style id="core">
+.psychedelic-poster-art {
+  --pink: #ff3d9e;    /* three inks of nearly equal brightness: */
+  --orange: #ff6a00;  /* change the hue, keep the lightness,    */
+  --teal: #00a99d;    /* and the edges keep vibrating           */
+  --ink: #2a0845;     /* the one dark, for silhouettes */
+  --paper: #fff0cf;   /* bare paper, for tiny accents */
+  --band: 20px;       /* thickness of one ripple */
+  --body: 0px;        /* thickness of the shape the ripples start from */
+  --gap: 14px;        /* outline that keeps packed letters apart */
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: var(--teal);
+}
+
+/* Ripples: repeat one path, widest first, each copy with its own --n */
+.psychedelic-poster-art__ripple {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.psychedelic-poster-art__ripple > * {
+  stroke: var(--pink);
+  stroke-width: calc(var(--body) + var(--n) * 2 * var(--band));
+}
+.psychedelic-poster-art__ripple > :nth-last-child(3n+2) { stroke: var(--orange); }
+.psychedelic-poster-art__ripple > :nth-last-child(3n) { stroke: var(--teal); }
+.psychedelic-poster-art__ripple > :last-child { stroke: var(--ink); }
+
+/* Lettering: each letter is a swollen block, opened only by thin cuts */
+.psychedelic-poster-art__sun { fill: var(--pink); }
+.psychedelic-poster-art__letter {
+  fill: var(--orange);
+  stroke: var(--teal);
+  stroke-width: var(--gap);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.psychedelic-poster-art__letter--melt { fill: var(--pink); }
+.psychedelic-poster-art__cut { fill: var(--teal); }
+
+/* Eyes: they sit where the counters of the round letters would be */
+.psychedelic-poster-art__eye {
+  fill: var(--paper);
+  stroke: var(--teal);
+  stroke-width: 12px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.psychedelic-poster-art__lash {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 26px;
+  stroke-dasharray: 8 12.2;
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.poster { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+.poster__top { position: absolute; inset: 0; background: none; }
+.bloom { fill: none; stroke: var(--paper); stroke-width: 36px; stroke-linecap: round; }
+.bloom__vein { stroke: var(--pink); stroke-width: 4px; }
+.bloom__heart { fill: var(--pink); stroke: var(--ink); stroke-width: 6px; }
+.spines { fill: none; stroke: var(--orange); stroke-width: 5px; stroke-linecap: round; stroke-dasharray: .1 14; }
+.ground { fill: var(--ink); }
+.bill {
+  fill: var(--orange);
+  font: 900 26px "Cooper Black", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  letter-spacing: 2px;
+  text-anchor: middle;
+}
+</style>
+</head>
+<body>
+<div class="poster">
+<!-- use:start -->
+<svg class="psychedelic-poster-art" viewBox="0 0 1280 800" role="img" aria-label="Moonmelt, lettered as a sun with two eyes above a rippling cactus">
+  <defs>
+    <path id="ppa-sun" d="M-424 910Q-530 845-424 780Q-540 715-424 650Q-540 585-424 520Q-540 460-424 400Q-522 324-398 274Q-459 180-325 163Q-341 63-212 81Q-181 0-74 38Q0-20 74 38Q181 0 212 81Q341 63 325 163Q459 180 398 274Q522 324 424 400Q540 460 424 520Q540 585 424 650Q540 715 424 780Q530 845 424 910Z"/>
+    <path id="ppa-cactus" d="M0 900V560M0 720H-64Q-116 720-116 668V640M0 690H64Q116 690 116 638V600"/>
+    <path id="ppa-dot" d="M0 0h.01"/>
+    <path id="ppa-side" d="M-192 94C-232 134-236 268-207 326L-209 336Q-300 352-394 386C-392 270-310 140-192 94Z"/>
+    <g id="ppa-o">
+      <path class="psychedelic-poster-art__letter" d="M-30 52C-80 54-140 66-178 88C-222 130-226 270-196 322C-190 334-170 332-150 328C-100 322-60 318-30 318C-8 318-5 300-5 270V100C-5 70-8 52-30 52Z"/>
+      <g transform="translate(-108 192)">
+        <path class="psychedelic-poster-art__lash" d="M-58-52Q0-100 58-52M-58 52Q0 100 58 52"/>
+        <path class="psychedelic-poster-art__eye" d="M-64 0C-36-53 36-53 64 0C36 53-36 53-64 0Z"/>
+        <g class="psychedelic-poster-art__ripple" style="--body:24px;--band:8px">
+          <use href="#ppa-dot" style="--n:3"/><use href="#ppa-dot" style="--n:2"/><use href="#ppa-dot" style="--n:1"/><use href="#ppa-dot" style="--n:0"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(640)">
+    <g class="psychedelic-poster-art__ripple" style="--band:26px">
+      <use href="#ppa-sun" style="--n:10"/><use href="#ppa-sun" style="--n:9"/><use href="#ppa-sun" style="--n:8"/><use href="#ppa-sun" style="--n:7"/><use href="#ppa-sun" style="--n:6"/><use href="#ppa-sun" style="--n:5"/><use href="#ppa-sun" style="--n:4"/><use href="#ppa-sun" style="--n:3"/><use href="#ppa-sun" style="--n:2"/><use href="#ppa-sun" style="--n:1"/><use href="#ppa-sun" style="--n:.4"/>
+    </g>
+    <use class="psychedelic-poster-art__sun" href="#ppa-sun"/>
+    <g class="psychedelic-poster-art__ripple" style="--body:72px">
+      <use href="#ppa-cactus" style="--n:8"/><use href="#ppa-cactus" style="--n:7"/><use href="#ppa-cactus" style="--n:6"/><use href="#ppa-cactus" style="--n:5"/><use href="#ppa-cactus" style="--n:4"/><use href="#ppa-cactus" style="--n:3"/><use href="#ppa-cactus" style="--n:2"/><use href="#ppa-cactus" style="--n:1"/><use href="#ppa-cactus" style="--n:0"/>
+    </g>
+    <!-- upper row -->
+    <use class="psychedelic-poster-art__letter" href="#ppa-side"/>
+    <use href="#ppa-o"/>
+    <use href="#ppa-o" transform="scale(-1 1)"/>
+    <use class="psychedelic-poster-art__letter" href="#ppa-side" transform="scale(-1 1)"/>
+    <!-- lower row -->
+    <g class="psychedelic-poster-art__letter psychedelic-poster-art__letter--melt">
+      <path d="M-209 346C-198 430-226 500-236 570C-242 620-228 650-232 690C-234 724-280 724-282 690C-284 630-272 560-274 470C-284 540-294 600-296 630C-298 656-330 656-332 630C-336 580-346 520-346 470C-350 560-352 640-352 700C-352 742-404 742-404 700C-414 620-390 520-404 402Q-310 364-209 346Z"/>
+      <path d="M-199 344C-189 400-196 450-209 504C-160 470-90 448-5 448V328Q-110 330-199 344Z"/>
+      <path d="M5 328Q40 327 66 330L67 384Q68 396 80 396C130 398 180 404 212 418C212 450 216 480 220 508C160 470 90 448 5 448Z"/>
+      <path d="M78 331Q240 340 404 401C408 440 406 470 404 500C402 530 366 530 364 500C362 470 360 450 346 428C346 480 346 528 368 540C404 552 410 620 406 700C404 742 342 742 340 700C338 680 334 662 326 662C318 662 316 676 314 688C312 720 240 720 236 688C232 650 246 610 240 570C234 520 222 470 222 410C180 392 120 388 78 386Z"/>
+    </g>
+    <path class="psychedelic-poster-art__cut" d="M-338 204Q-306 232-298 290Q-296 210-282 148Q-316 168-338 204ZM-356 378Q-342 336-338 288Q-334 336-330 369ZM-274 354Q-262 290-258 212Q-252 290-246 348ZM282 148Q316 240 340 334Q344 270 338 206Q318 168 282 148ZM250 350Q258 270 264 190Q278 280 302 362Q274 352 250 350ZM-348 380Q-318 450-312 560Q-306 440-272 356Q-310 364-348 380ZM-2 360Q-80 366-152 386Q-80 382-2 376ZM-2 402Q-80 408-156 434Q-80 424-2 418Z"/>
+  </g>
+</svg>
+<!-- use:end -->
+<svg class="psychedelic-poster-art poster__top" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <path id="petals" d="M0-52V52M-52 0H52M-37-37 37 37M-37 37 37-37"/>
+    <path id="dune" d="M30 788Q640 764 1250 788"/>
+    <g id="bloom">
+      <use class="bloom" href="#petals"/>
+      <use class="bloom__vein" href="#petals" transform="rotate(22.5) scale(.86)"/>
+      <circle class="bloom__heart" r="17"/>
+    </g>
+    <g id="flower">
+      <g class="psychedelic-poster-art__ripple" style="--body:36px;--band:16px">
+        <use href="#petals" style="--n:4"/><use href="#petals" style="--n:3"/><use href="#petals" style="--n:2"/><use href="#petals" style="--n:1"/><use href="#petals" style="--n:.35"/>
+      </g>
+      <use href="#bloom"/>
+    </g>
+  </defs>
+  <use href="#flower" transform="translate(100 104)"/>
+  <use href="#flower" transform="translate(1180 104)"/>
+  <use href="#flower" transform="translate(78 655) scale(1.05)"/>
+  <use href="#flower" transform="translate(1202 655) scale(1.05)"/>
+  <use class="spines" href="#ppa-cactus" x="640"/>
+  <use href="#bloom" transform="translate(640 530) scale(.4)"/>
+  <path class="ground" d="M0 800V754Q640 730 1280 754V800Z"/>
+  <text class="bill"><textPath href="#dune" startOffset="50%">THREE NIGHTS ✦ SALT BASIN FLATS ✦ JUNE 19 20 21</textPath></text>
+</svg>
+</div>
+</body>
+</html>

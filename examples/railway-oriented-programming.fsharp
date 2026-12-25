@@ -1,0 +1,37 @@
+open System
+
+type OrderError =                       // the failure track carries a designed type
+    | Unreadable of line: string
+    | DayFull of nextFree: DayOfWeek
+    | CardDeclined
+    | OvenBooked
+
+type Order = { Id: int; Cake: string; Day: DayOfWeek; Card: string }
+
+let readOrder (line: string) : Result<Order, OrderError> =
+    match line.Split(';') with
+    | [| id; cake; day; card |] ->
+        match Int32.TryParse(id), Enum.TryParse<DayOfWeek>(day) with
+        | (true, id), (true, day) -> Ok { Id = id; Cake = cake; Day = day; Card = card }
+        | _ -> Error(Unreadable line)
+    | _ -> Error(Unreadable line)
+
+let checkDate (order: Order) =
+    if order.Day = DayOfWeek.Saturday
+    then Error(DayFull DayOfWeek.Sunday)  // the switch: divert to the failure track
+    else Ok order                         // or stay on the success track
+
+let chargeCard (order: Order) =
+    if order.Card = "expired" then Error CardDeclined else Ok order
+
+let bookOven (order: Order) =
+    if order.Cake = "croquembouche" then Error OvenBooked else Ok $"{order.Id} is booked"
+
+let placeOrder line =
+    readOrder line
+    |> Result.bind checkDate              // bind runs a step only on Ok
+    |> Result.bind chargeCard             // an Error passes by untouched
+    |> Result.bind bookOven
+
+printfn "%A" (placeOrder "41;lemon tart;Friday;valid")     // Ok "41 is booked"
+printfn "%A" (placeOrder "42;walnut cake;Saturday;valid")  // Error (DayFull Sunday)

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodewater Ferry, summer quarter</title>
+<style id="scene">
+:root{
+  --ink:#12303b; --sun:#f7cb3f; --water:#86c9cc; --red:#dc4327; --foam:#fff;
+  --pad:52px; --gut:150px; --bw:150px; --bh:171px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"Avenir Next","Gill Sans Nova","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--ink);line-height:1.15;
+}
+main{min-height:100%;display:grid;grid-template-rows:auto minmax(330px,1fr) auto}
+.row{display:grid;grid-template-columns:var(--gut) repeat(3,minmax(0,1fr));padding:0 var(--pad)}
+.tag{font-size:21px;font-weight:700}
+
+/* far bank: the destination */
+.far{background:var(--sun);padding-top:30px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;padding:0 var(--pad)}
+h1{font-size:60px;line-height:1.03;font-weight:800;letter-spacing:-.022em;max-width:900px;margin-top:6px;text-wrap:balance}
+.when{width:216px;font-size:16px;font-weight:600}
+.when ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-bottom:9px}
+.when li{text-align:center;padding:7px 0;font-weight:700}
+.when li+li{border-left:2px solid var(--ink)}
+.when li:nth-child(3){background:var(--ink);color:var(--sun)}
+.goal{margin-top:20px;align-items:end}
+.goal b{font-size:38px;line-height:1.05;font-weight:800;text-align:center}
+.end{font-size:16px;font-weight:600}
+.end strong{font-size:22px;font-weight:800;margin-left:4px}
+
+/* river: the scale from 0.0 to 1.0 */
+.river{position:relative;background:var(--water);overflow:hidden}
+.shore{position:absolute;left:0;width:100%;display:block}
+.shore.a{top:-1px;height:22px;fill:var(--sun)}
+.shore.b{bottom:-1px;height:12px;fill:var(--ink);transform:scaleY(-1)}
+.ripples{position:absolute;top:26px;left:calc(var(--pad) + var(--gut));right:0;width:calc(100% - var(--pad) - var(--gut));height:calc(100% - 26px)}
+.lanes{position:absolute;inset:28px 0 8px}
+.mark{position:absolute;top:30%;left:var(--pad);width:calc(var(--gut) - 14px);transform:translateY(-50%);font-size:16px;font-weight:600}
+.mark strong{display:block;font-size:40px;line-height:1;font-weight:800}
+.short{display:none}
+.rope{
+  position:absolute;top:30%;height:12px;margin-top:-6px;left:calc(var(--pad) + var(--gut));right:0;
+  background:radial-gradient(circle,var(--red) 4.6px,transparent 5.2px) 0 0/24px 12px,
+    linear-gradient(var(--ink),var(--ink)) 0 50%/100% 2px no-repeat;
+}
+.lanes>.row{position:absolute;inset:0}
+.lane{position:relative}
+.lane:nth-child(2){--s:.7;--d:0s}
+.lane:nth-child(3){--s:.8;--d:-2.3s}
+.lane:nth-child(4){--s:.6;--d:-4.1s}
+.lane::before{ /* jetty */
+  content:"";position:absolute;left:50%;top:-28px;width:64px;height:30px;margin-left:-32px;
+  background:repeating-linear-gradient(var(--ink) 0 5px,#f9e3a0 5px 7px);
+}
+.lane::after{ /* still to go */
+  content:"";position:absolute;left:50%;top:8px;width:8px;margin-left:-4px;
+  height:calc((1 - var(--s))*100% - 14px);
+  background:radial-gradient(circle,var(--foam) 3px,transparent 3.6px) 50% 0/8px 14px;
+}
+.wake{
+  position:absolute;left:50%;width:80px;margin-left:-40px;bottom:0;overflow:hidden;
+  top:calc((1 - var(--s))*100% + var(--bh) - 10px);
+  height:calc(var(--s)*100% - var(--bh) + 10px);
+}
+.wake rect{animation:flow 3.2s linear infinite}
+.boat{
+  position:absolute;z-index:2;left:50%;top:calc((1 - var(--s))*100%);
+  width:var(--bw);height:var(--bh);margin-left:calc(var(--bw)/-2);
+  animation:bob 7s ease-in-out var(--d) infinite;
+}
+.boat svg{position:absolute;inset:0;width:100%;height:100%}
+.boat p{position:absolute;left:0;right:0;top:39%;text-align:center;font-size:18px;font-weight:600}
+.boat strong{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em}
+
+/* near bank: where each measure began */
+.near{background:var(--ink);color:#fff;padding:8px 0 26px}
+.near div>*{display:block}
+.near .cell{text-align:center;padding:0 8px}
+.near .from{font-size:26px;line-height:1.1;font-weight:700;margin-bottom:12px}
+.near .kr{font-size:17px;font-weight:600;color:var(--sun);margin-bottom:2px}
+.near .name{font-size:26px;font-weight:700;line-height:1.12}
+.near .end{padding-top:4px}
+.near .end strong{display:inline}
+
+@keyframes flow{to{transform:translateY(26px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(5px) rotate(.7deg)}}
+
+@media (max-width:760px){
+  :root{--pad:14px;--gut:44px;--bw:92px;--bh:105px}
+  .far{padding-top:16px}
+  .top{grid-template-columns:1fr;row-gap:10px}
+  .tag{font-size:17px}
+  h1{font-size:32px;margin-top:3px}
+  .when{width:auto;display:flex;align-items:center;gap:12px;font-size:14px;grid-row:2}
+  .when ol{width:136px;flex:none;margin:0}
+  .when li{padding:3px 0}
+  .goal{margin-top:14px}
+  .goal b{font-size:26px}
+  .end{font-size:13px}
+  .end strong{display:block!important;font-size:17px;margin:0}
+  .long{display:none}
+  .short{display:inline}
+  .mark{font-size:13px;width:42px}
+  .mark strong{font-size:22px}
+  .boat p{font-size:13px;top:38%}
+  .boat strong{font-size:33px}
+  .wake{width:60px;margin-left:-30px}
+  .lane::before{width:44px;margin-left:-22px}
+  .near{padding-bottom:16px}
+  .near .cell{padding:0 4px}
+  .near .from{font-size:18px;margin-bottom:8px}
+  .near .kr{font-size:13px}
+  .near .name{font-size:16px}
+  .near .end{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){.boat,.wake rect{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="boat" viewBox="0 0 140 160">
+      <path d="M70 5C104 22 134 50 134 90V146Q134 155 125 155H15Q6 155 6 146V90C6 50 36 22 70 5Z" fill="#fff" stroke="#dc4327" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M52 48V40Q70 26 88 40V48Z" fill="#12303b"/>
+    </symbol>
+    <symbol id="edge" viewBox="0 0 1200 22" preserveAspectRatio="none">
+      <path d="M0 0H1200V12C1130 22 1080 6 1000 11S880 21 800 14 680 5 600 12 470 22 390 14 270 4 190 11 70 21 0 13Z"/>
+    </symbol>
+    <pattern id="chev" width="80" height="26" patternUnits="userSpaceOnUse">
+      <path d="M14 21L40 7L66 21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </pattern>
+    <pattern id="rip" width="190" height="92" patternUnits="userSpaceOnUse">
+      <path d="M12 20q9-7 18 0t18 0M112 66q9-7 18 0t18 0" fill="none" stroke="#5fb0b6" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+</svg>
+
+<main>
+  <header class="far">
+    <div class="top">
+      <div>
+        <p class="tag">Objective</p>
+        <h1>This summer, make the old ferry the best part of the trip</h1>
+      </div>
+      <div class="when">
+        <ol><li>Q1</li><li>Q2</li><li>Q3</li><li>Q4</li></ol>
+        <p>July to September, graded 30 Sept</p>
+      </div>
+    </div>
+    <div class="row goal">
+      <p class="end">Target <strong>1.0</strong></p>
+      <b>400</b><b>95%</b><b>9.0</b>
+    </div>
+  </header>
+
+  <section class="river" aria-label="Three ferries, each placed by its score between start and target">
+    <svg class="ripples" aria-hidden="true"><rect width="100%" height="100%" fill="url(#rip)"/></svg>
+    <svg class="shore a" aria-hidden="true"><use href="#edge"/></svg>
+    <div class="lanes">
+      <div class="rope"></div>
+      <p class="mark"><strong>0.7</strong><span class="long">is a success when you aim high</span><span class="short">is good</span></p>
+      <div class="row">
+        <i></i>
+        <div class="lane">
+          <svg class="wake" aria-hidden="true"><rect y="-26" width="80" height="600" fill="url(#chev)"/></svg>
+          <div class="boat"><svg aria-hidden="true"><use href="#boat"/></svg><p><strong>0.7</strong>now 322</p></div>
+        </div>
+        <div class="lane">
+          <svg class="wake" aria-hidden="true"><rect y="-26" width="80" height="600" fill="url(#chev)"/></svg>
+          <div class="boat"><svg aria-hidden="true"><use href="#boat"/></svg><p><strong>0.8</strong>now 90%</p></div>
+        </div>
+        <div class="lane">
+          <svg class="wake" aria-hidden="true"><rect y="-26" width="80" height="600" fill="url(#chev)"/></svg>
+          <div class="boat"><svg aria-hidden="true"><use href="#boat"/></svg><p><strong>0.6</strong>now 7.8</p></div>
+        </div>
+      </div>
+    </div>
+    <svg class="shore b" aria-hidden="true"><use href="#edge"/></svg>
+  </section>
+
+  <footer class="near row">
+    <p class="end">Start <strong>0.0</strong></p>
+    <div class="cell"><span class="from">140</span><span class="kr">Key result 1</span><span class="name">Riders a day</span></div>
+    <div class="cell"><span class="from">70%</span><span class="kr">Key result 2</span><span class="name">Crossings on time</span></div>
+    <div class="cell"><span class="from">6.0</span><span class="kr">Key result 3</span><span class="name">Rider rating of 10</span></div>
+  </footer>
+</main>
+</body>
+</html>

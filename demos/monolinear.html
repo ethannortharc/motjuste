@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Udon Round, a specimen</title>
+<style id="core">
+.monolinear {
+  --monolinear-weight: 52px;      /* the one stroke width, in drawing units (16 to 56) */
+  --monolinear-ends: round;       /* stroke ends: round, butt or square */
+  --monolinear-ink: #f0452c;      /* letter colour */
+  --monolinear-gauge: #5c130d;    /* colour of the circles inside the stroke */
+  --monolinear-fit: 1;            /* circle size: 1 touches both edges of the stroke */
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--monolinear-ink);
+  stroke-width: var(--monolinear-weight);
+  stroke-linecap: var(--monolinear-ends);
+  stroke-linejoin: round;
+}
+.monolinear path {
+  transition: stroke-width .5s cubic-bezier(.3, 0, .2, 1);
+}
+/* Each circle is a dot-long line with round ends, so it always follows the weight */
+.monolinear .monolinear__gauge {
+  stroke: var(--monolinear-gauge);
+  stroke-width: calc(var(--monolinear-weight) * var(--monolinear-fit));
+  stroke-linecap: round;
+}
+/* Letters only, no circles */
+.monolinear--plain .monolinear__gauge {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .monolinear path { transition: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body { background: #ffe5d4; color: #5c130d; }
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  gap: 40px;
+  overflow-x: clip;
+}
+.hero { align-self: center; }
+.hero .monolinear { max-width: 160svh; }
+.page:has(#thin:checked) .monolinear { --monolinear-weight: 16px; }
+.page:has(#medium:checked) .monolinear { --monolinear-weight: 34px; }
+
+.foot { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+.name { font-size: 26px; line-height: 32px; }
+.round {
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  font-weight: 600;
+}
+.weights { display: flex; align-items: end; gap: 28px; margin-bottom: 28px; }
+.weights label {
+  display: grid;
+  gap: 10px;
+  align-content: end;
+  min-width: 44px;
+  min-height: 78px;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.weights input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #f0452c;
+  cursor: pointer;
+  transition: background .2s;
+}
+.weights label:hover input { background: #c9301b; }
+.weights label input:checked { background: #5c130d; }
+.weights input:checked + span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.weights input:focus-visible { outline: 3px solid #5c130d; outline-offset: 3px; }
+
+.other { width: 47%; }
+.other svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.other .face { fill: #5c130d; fill-rule: evenodd; stroke: #5c130d; stroke-width: 3; }
+.other .balls { stroke: #f0452c; }
+.other figcaption { margin-top: 24px; font-family: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", Georgia, serif; }
+
+@media (max-width: 700px) {
+  .page { padding: 16px 16px 24px; gap: 32px; }
+  /* the word breaks into two lines, each letter nearly twice as large */
+  .hero { padding-bottom: 49.3%; }
+  .hero .monolinear { width: 186.27%; max-width: none; }
+  .hero .monolinear g:last-child { transform: translate(-732px, 352px); }
+  .foot { flex-direction: column; align-items: stretch; gap: 32px; }
+  .controls { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: end; }
+  .weights { margin: 0; gap: 14px; }
+  .weights label { font-size: 14px; }
+  .name { font-size: 20px; line-height: 20px; }
+  .other { width: 100%; }
+  .other figcaption { margin-top: 14px; line-height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weights input { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="hero">
+<!-- use:start -->
+<svg class="monolinear" viewBox="0 0 1330 326" role="img" aria-label="noodle">
+  <g>
+    <path d="M26 300V120M26 195a75 75 0 0 1 150 0V300"/>
+    <path d="M258 210a90 90 0 1 1 180 0a90 90 0 1 1-180 0z"/>
+    <path d="M508 210a90 90 0 1 1 180 0a90 90 0 1 1-180 0z"/>
+    <path class="monolinear__gauge" d="M26 250h.01M101 120h.01M176 300h.01M284.4 146.4h.01M411.6 273.6h.01M661.6 146.4h.01M534.4 273.6h.01"/>
+  </g>
+  <g>
+    <path d="M758 210a90 90 0 1 1 180 0a90 90 0 1 1-180 0zM938 26V300"/>
+    <path d="M1032 26V260a40 40 0 0 0 40 40"/>
+    <path d="M1124 210H1304A90 90 0 1 0 1277.6 273.6"/>
+    <path class="monolinear__gauge" d="M758 210h.01M848 300h.01M938 70h.01M1032 130h.01M1043.7 288.3h.01M1214 120h.01M1214 210h.01M1277.6 273.6h.01"/>
+  </g>
+</svg>
+<!-- use:end -->
+  </div>
+
+  <div class="foot">
+    <div class="controls round">
+      <div class="weights" role="radiogroup" aria-label="Weight">
+        <label><input type="radio" name="weight" id="thin" style="--s:14px"><span>Thin</span></label>
+        <label><input type="radio" name="weight" id="medium" style="--s:28px"><span>Medium</span></label>
+        <label><input type="radio" name="weight" id="fat" style="--s:44px" checked><span>Fat</span></label>
+      </div>
+      <p class="name">Udon Round</p>
+    </div>
+
+    <figure class="other">
+      <svg viewBox="-2 7 1067 298" role="img" aria-label="noodle">
+        <g class="face">
+          <path d="M0 112H64V150C76 124 98 108 126 108C164 108 184 130 184 172V295H208V300H120V295H144V165C144 128 138 114 120 114C94 114 72 138 64 168V295H88V300H0V295H24V117H0Z"/>
+          <path id="serif-o" d="M224 205a86 98 0 1 0 172 0a86 98 0 1 0-172 0zM266 205a44 93 0 1 1 88 0a44 93 0 1 1-88 0z"/>
+          <use href="#serif-o" x="188"/>
+          <path transform="translate(600)" d="M104 10H168V295H192V300H128V270C118 292 102 303 80 303C32 303 0 262 0 205C0 148 32 107 80 107C102 107 118 118 128 140V15H104ZM128 148C118 124 104 113 86 113C56 113 42 148 42 205C42 262 56 297 86 297C104 297 118 286 128 262Z"/>
+          <path transform="translate(802)" d="M0 10H64V295H88V300H0V295H24V15H0Z"/>
+          <path transform="translate(902)" d="M0 205C0 148 34 107 84 107C134 107 158 146 158 200H42V205C42 262 62 296 98 296C126 296 146 280 155 252L160 254C150 286 124 303 88 303C34 303 0 262 0 205ZM42 195H118C118 140 108 112 84 112C56 112 42 144 42 195Z"/>
+        </g>
+        <g class="balls">
+          <path stroke-width="43" d="M44 230h.01M164 240h.01M245 205h.01M563 205h.01M748 70h.01M846 150h.01M923 205h.01"/>
+          <path stroke-width="17" d="M282.3 290.2h.01M525.7 119.8h.01"/>
+          <path stroke-width="8" d="M12 297.5h.01M123 111h.01M310 109.5h.01M498 300.5h.01M683 300h.01M878 297.5h.01M987 197.5h.01"/>
+        </g>
+      </svg>
+      <figcaption class="name">Vermouth Display</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

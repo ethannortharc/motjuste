@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lane Four Stopwatch</title>
+<style id="scene">
+/* 1rem = 10px at 1280x800 and at 390x800 */
+html{font-size:max(7.2px,min(100vw/128,100vh/80));--ink:#0d2b3a;--ready:#ffcb2e;--run:#ff7558;--stop:#a3b5ff;
+ --a1:-27.2deg;--a2:0deg;--a3:27.2deg;--pull:-5rem;--from:21rem;--to:42.5rem}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:#a8d7d5;color:var(--ink);
+ font-family:Futura,"Century Gothic","Avenir Next","Trebuchet MS",sans-serif}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+main{position:relative;width:128rem;height:80rem;overflow:hidden}
+main>*{position:absolute}
+h1,h2{font-size:3rem;line-height:1.2;font-weight:700}
+.one{left:4rem;width:22rem;top:11rem;text-align:right}
+.one code{display:block;font-size:2.2rem;line-height:1.5}
+.three{left:75rem;top:7.6rem;white-space:nowrap}
+.pass{left:14rem;width:40rem;top:70.6rem;text-align:center;font-size:2rem;line-height:1.45}
+.pass code{display:block;font-size:2.2rem}
+
+/* the watch */
+.watch{left:9rem;top:5rem;width:50rem;height:64rem;z-index:3;color:var(--run);pointer-events:none}
+.ink{fill:var(--ink)}
+.face{fill:currentColor}
+.ticks,.arc{fill:none;transform:rotate(-90deg)}
+.ticks{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:.3 4.7;stroke-dashoffset:.15}
+.arc{stroke:#fff;stroke-width:4;stroke-dasharray:360;stroke-dashoffset:220}
+.hand{stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;transform:rotate(140deg)}
+.cap{fill:#fff;stroke:var(--ink);stroke-width:1}
+.watch text{fill:#fff;font-size:2.7px;font-weight:700;text-anchor:middle}
+
+/* the arm: the watch's one reference */
+.arm{left:34rem;top:43.3rem;width:46rem;height:1.4rem;background:var(--ink);transform-origin:0 50%;
+ transform:rotate(var(--a2)) translateX(0);z-index:2;color:var(--run)}
+.arm::after{content:"";position:absolute;right:-1.6rem;top:-.9rem;width:3.2rem;height:3.2rem;border-radius:50%;
+ background:currentColor;border:.5rem solid var(--ink)}
+.arm i{position:absolute;left:-1.4rem;top:-.7rem;width:2.8rem;height:2.8rem;border-radius:50%;background:#fff;
+ border:.45rem solid var(--ink);transform:translateX(32rem)}
+
+/* the three states */
+ol{inset:0;list-style:none;z-index:1}
+li{--i:0;--c:var(--ready);position:absolute;left:75rem;top:14rem;width:42rem;height:18rem;padding:0 1.5rem 0 4.2rem;
+ display:flex;flex-direction:column;justify-content:center;background:#d3ebe9;border-radius:.6rem;
+ box-shadow:inset 0 -.7rem var(--c)}
+li:nth-child(2){--i:1;--c:var(--run);left:80rem;top:35rem}
+li:nth-child(3){--i:2;--c:var(--stop);top:56rem}
+li::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c);
+ border:.5rem solid var(--ink);opacity:0}
+li:nth-child(2)::before{opacity:1}
+li>*{position:relative}
+h3{font-size:4.4rem;line-height:1.1;font-weight:700}
+li p{font-size:2.1rem;line-height:1.5;margin:.5rem 0 .3rem}
+li p code{margin-right:.8rem}
+li span{background:linear-gradient(#fff,#fff) no-repeat 0 0/0 100%;padding:.1rem .3rem}
+li:nth-child(2) span{background-size:100% 100%}
+li small{font-size:1.75rem;line-height:1.3}
+
+@media (max-aspect-ratio:1/1){
+ html{font-size:min(100vw/39,100vh/80);--a1:117.8deg;--a2:90deg;--a3:62.2deg;--pull:-4rem;--from:11rem;--to:24.4rem}
+ main{width:39rem}
+ h1,h2{font-size:2rem}
+ .one{left:2rem;top:3rem;width:12rem;text-align:left}
+ .one code{font-size:1.5rem}
+ .pass{left:24.4rem;top:3.2rem;width:14rem;text-align:left;font-size:1.5rem}
+ .pass code{font-size:1.5rem}
+ .three{left:0;width:100%;top:75.8rem;text-align:center}
+ .watch{left:5.92rem;top:2.82rem;width:27.16rem;height:34.76rem}
+ .arm{left:19.5rem;top:23.5rem;width:27rem;height:1rem}
+ .arm::after{right:-1.2rem;top:-.7rem;width:2.4rem;height:2.4rem;border-width:.4rem}
+ .arm i{left:-1rem;top:-.5rem;width:2rem;height:2rem;border-width:.35rem;transform:translateX(18rem)}
+ li,li:nth-child(n){left:1rem;top:47.9rem;width:11.8rem;height:23rem;padding:2.4rem .8rem 1rem 1rem;justify-content:flex-start}
+ li:nth-child(2){left:13.6rem;top:51rem}
+ li:nth-child(3){left:26.2rem}
+ li::before{border-width:.35rem}
+ h3{font-size:2.05rem;line-height:1.3}
+ li p{font-size:1.5rem;line-height:1.45;flex:1}
+ li p code{display:block;margin:0 0 .5rem}
+ li span{padding:.1rem 0}
+ li small{font-size:1.5rem}
+}
+
+/* 12s loop, 4s per state: press, pass on, act, re-plug */
+@media (prefers-reduced-motion:no-preference){
+ .watch,.arm{animation:tint 12s -5s infinite}
+ .arm{animation:tint 12s -5s infinite,plug 12s -5s infinite}
+ .arm i{animation:send 4s -5s infinite}
+ .cap,.cue{animation:push 4s -5s infinite}
+ .hand{animation:hand 12s -5s linear infinite}
+ .arc{animation:arc 12s -5s linear infinite}
+ li::before{animation:on 12s calc(var(--i)*4s - 17s) infinite}
+ li span{animation:act 12s calc(var(--i)*4s - 17s) infinite}
+}
+@keyframes tint{0%,28%{color:var(--ready)}32%,61%{color:var(--run)}65%,94.5%{color:var(--stop)}98.7%,100%{color:var(--ready)}}
+@keyframes plug{
+ 0%,26.7%{transform:rotate(var(--a1)) translateX(0)}
+ 28.2%{transform:rotate(var(--a1)) translateX(var(--pull))}
+ 31%{transform:rotate(var(--a2)) translateX(var(--pull))}
+ 32.5%,60%{transform:rotate(var(--a2)) translateX(0)}
+ 61.5%{transform:rotate(var(--a2)) translateX(var(--pull))}
+ 64.3%{transform:rotate(var(--a3)) translateX(var(--pull))}
+ 65.8%,93.3%{transform:rotate(var(--a3)) translateX(0)}
+ 94.8%{transform:rotate(var(--a3)) translateX(var(--pull))}
+ 97.7%{transform:rotate(var(--a1)) translateX(var(--pull))}
+ 99.2%,100%{transform:rotate(var(--a1)) translateX(0)}}
+@keyframes send{0%,36%{transform:translateX(var(--from));opacity:0}38%{transform:translateX(var(--from));opacity:1}
+ 62%{transform:translateX(var(--to));opacity:1}66%,100%{transform:translateX(var(--to));opacity:0}}
+@keyframes push{0%,26%{transform:translateY(0)}33%,38%{transform:translateY(2.2px)}46%,100%{transform:translateY(0)}}
+@keyframes hand{0%,21.7%{transform:rotate(0)}55%,88.3%{transform:rotate(230deg)}91%,100%{transform:rotate(0)}}
+@keyframes arc{0%,21.7%{stroke-dashoffset:360}55%,88.3%{stroke-dashoffset:130}91%,100%{stroke-dashoffset:360}}
+@keyframes on{0%,27.5%{opacity:1}31%,95.5%{opacity:0}99%,100%{opacity:1}}
+@keyframes act{0%,20.5%{background-size:0 100%}23.5%,27.5%{background-size:100% 100%}31%,100%{background-size:0 100%}}
+</style>
+</head>
+<body>
+<main>
+ <div class="one"><h1>One button</h1><code>press()</code></div>
+ <svg class="watch" viewBox="-25 -39 50 64" aria-hidden="true">
+  <path class="ink cue" d="M-2.6-38.6h5.2l-2.6 3.6z"/>
+  <rect class="cap" x="-5.5" y="-32.4" width="11" height="5.4" rx="1.4"/>
+  <path class="ink" d="M-2.4-26.5h4.8v5h-4.8z"/>
+  <circle class="ink" r="23"/>
+  <circle class="face" r="20.6"/>
+  <circle class="ticks" r="18.6" pathLength="60"/>
+  <circle class="arc" r="14" pathLength="360"/>
+  <path class="hand" d="M0-8V-18.6"/>
+  <circle class="ink" r="10"/>
+  <text y=".95">Stopwatch</text>
+ </svg>
+ <p class="pass">only passes it on<code>state.press()</code></p>
+ <div class="arm"><i></i></div>
+ <h2 class="three">Three states, three answers</h2>
+ <ol>
+  <li><h3>Ready</h3><p><code>press()</code><span>starts the hand</span></p><small>then Running</small></li>
+  <li><h3>Running</h3><p><code>press()</code><span>stops the hand</span></p><small>then Stopped</small></li>
+  <li><h3>Stopped</h3><p><code>press()</code><span>returns it to zero</span></p><small>then Ready</small></li>
+ </ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Harbour Light, plotted from calm to calm</title>
+<style id="scene">
+:root{--ink:#1c2326;--cream:#fff4dc;--lamp:#f4c24b;--night:#1a2f4b;--ember:#f2764b;--wine:#2b0a12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(13px,min(1.25vw,2vh),30px)}
+body{font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Candara,"Trebuchet MS",sans-serif;line-height:1.3;background:var(--night);color:var(--ink)}
+main{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.pic{position:absolute;inset:0}
+svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+header,.d,.b,.pc{position:absolute}
+header{top:4%}
+header span{display:block;font-size:1.1rem;font-weight:600}
+h2{font-size:2.7rem;line-height:1.08;letter-spacing:-.01em}
+.d{top:13.6%;width:16.5rem;font-size:1.06rem}
+.a1 header,.a1 .d{left:2.5%}
+.a2 header,.a2 .d{left:27.5%}
+.a2 .d{width:24rem}
+.a3 header{left:77.5%}
+.a2{color:var(--cream)}
+.a3{color:var(--wine)}
+h3{font-size:1.2rem;line-height:1.25}
+.b{width:15.5rem}
+.b1{right:76.5%;top:73.4%;text-align:right;color:var(--cream)}
+.b2{left:50%;bottom:62.4%;width:17rem;transform:translateX(-50%);text-align:center}
+.b3{right:26.2%;top:84%;text-align:right}
+.a2 h3,.b1 h3,.b5 h3{color:var(--lamp)}
+.b4{left:88%;top:26.5%;width:8.9rem}
+.b5{right:1.9%;top:73.4%;width:14.5rem;text-align:right;color:var(--cream)}
+.pc{left:calc(var(--x)*1%);bottom:2.6%;color:var(--cream);font-size:3.4rem;font-weight:700;line-height:1}
+.pc span{font-size:1.06rem;font-weight:400;margin-left:.4rem}
+
+.m{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--cream);border:4px solid var(--wine)}
+.m::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--cream);opacity:0;animation:ring 24s linear infinite;animation-delay:calc(var(--x)*.24s)}
+@keyframes ring{0%{opacity:1;transform:scale(1)}7%,100%{opacity:0;transform:scale(3.4)}}
+
+.tx{transform:translateX(420px);animation:tx 24s linear infinite}
+.ty{transform:translateY(470px);animation:ty 24s infinite cubic-bezier(.45,0,.55,1)}
+@keyframes tx{
+0%{transform:translateX(0);opacity:0}2%{opacity:1}
+66%{opacity:1}70.3%{opacity:.45}76%{opacity:1}98%{opacity:1}
+100%{transform:translateX(1280px);opacity:0}}
+@keyframes ty{
+0%,12.5%,25%{transform:translateY(566px)}
+6.25%,18.75%{transform:translateY(552px)}
+32.8125%{transform:translateY(470px)}
+38.28125%{transform:translateY(530px)}
+50%{transform:translateY(370px)}
+57.03125%{transform:translateY(480px)}
+61.71875%{transform:translateY(420px)}
+70.3125%{transform:translateY(650px)}
+82.03125%{transform:translateY(250px)}
+92.96875%{transform:translateY(548px)}
+100%{transform:translateY(540px)}}
+.fl{animation:fl 2.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,.92)}to{transform:scale(.95,1.06)}}
+
+@media (max-width:1000px){
+html{font-size:16px}
+main{height:auto;min-height:100vh;display:flex;flex-direction:column}
+.pic{position:relative;inset:auto;height:330px;margin-top:-34px;flex:none}
+.s{transform:scale(2,1.5)}
+.pc{font-size:22px;bottom:9px;margin-left:-2px}
+.pc span{display:none}
+section{flex:1 0 auto;padding:11px 16px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px;font-size:15px;line-height:1.28}
+.a1{background:var(--lamp)}.a2{background:var(--night);flex-grow:2}.a3{background:var(--ember)}
+section header,section .d,section .b{position:static;width:auto;transform:none;text-align:left;color:inherit;font-size:15px}
+header{display:flex;align-items:baseline;gap:8px}
+header span{font-size:15px}
+h2{font-size:25px}
+.b{padding-left:28px;position:relative!important;inset:auto!important}
+.b h3{font-size:15px}
+.b1 h3,.b5 h3{color:inherit}
+.b p{display:block}
+.m,.b::before{width:20px;height:20px;border:0;border-radius:50%;background:var(--cream);color:var(--wine);font:700 13px/20px "Gill Sans","Trebuchet MS",sans-serif;text-align:center}
+.m{margin:3px 0 0 -10px}
+.m::before,.b::before{content:var(--n)}
+.m::after{inset:0}
+.b::before{position:absolute;left:0;top:0}
+}
+@media (prefers-reduced-motion:reduce){.tx,.ty,.fl,.m::after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="pic">
+<svg viewBox="0 0 1280 800" preserveAspectRatio="none" role="img" aria-label="A sea whose waves rise and fall with the story: calm under a lighthouse, a growing storm at night, one great wave with a burning boat on top, then calm again">
+<defs>
+<linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1280" y2="0">
+<stop offset=".25" stop-color="#1f5f66"/><stop offset=".25" stop-color="#0a1526"/>
+<stop offset=".75" stop-color="#0a1526"/><stop offset=".75" stop-color="#6b1b2c"/>
+</linearGradient>
+<pattern id="rain" width="26" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+<path d="M6 2v20M19 24v16" stroke="#5f7fa3" stroke-width="2.5" stroke-linecap="round"/>
+</pattern>
+<path id="hull" d="M-38-18Q0-9 38-18Q30 7 0 7Q-30 7-38-18Z"/>
+<path id="sail" d="M-3-14V-62L-30-14ZM3-14V-54L24-14ZM-34-10H30L20 6H-24Z"/>
+<path id="fire" d="M0 0C-36-12-28-48-10-64C-9-50 1-52 4-92C32-62 38-14 0 0Z"/>
+</defs>
+
+<path fill="#f4c24b" d="M0 0h320v800H0z"/>
+<path fill="#1a2f4b" d="M320 0h640v800H320z"/>
+<path fill="#f2764b" d="M960 0h320v800H960z"/>
+
+<path fill="#ffeaa9" d="M88 351L320 286V416ZM80 351L0 328V374Z"/>
+<path fill="#1c2326" d="M16 590L48 534Q84 514 122 534L156 590Z"/>
+<path fill="#fff4dc" d="M64 530L72 370H96L104 530Z"/>
+<path fill="#c93f2b" d="M68.500 440L70.500 400H97.500L99.500 440ZM66 490L67.500 465H100.500L102 490Z"/>
+<path fill="#1c2326" d="M62 363h44v8H62zM66 339L84 318L102 339Z"/>
+<path fill="#fff" stroke="#1c2326" stroke-width="3" d="M74 340h20v23H74z"/>
+
+<path fill="url(#rain)" d="M822 180H960V640H770Z"/>
+<path fill="#34506f" d="M790 184a26 26 0 0 1 8-51a40 40 0 0 1 70-22a34 34 0 0 1 56 18a28 28 0 0 1 36-2V184Z"/>
+
+<circle cx="1048" cy="194" r="72" fill="#ffab5c"/>
+
+<g transform="translate(640 368)"><g class="s">
+<path fill="#fff4dc" d="M-15-12L-9-36H3L10-12Z"/><circle cx="-2" cy="-44" r="7.500" fill="#fff4dc"/>
+<path d="M32-16V-40" stroke="#fff4dc" stroke-width="3"/><circle cx="32" cy="-40" r="6" fill="#f4c24b"/>
+<use href="#hull" fill="#f2764b"/>
+<path d="M-2-28L-34 6" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/>
+</g></g>
+
+<g transform="translate(897 626)"><g class="s">
+<path d="M18 26L30-34" stroke="#fff4dc" stroke-width="4" stroke-linecap="round"/>
+<use href="#hull" fill="#f2764b" transform="rotate(166)"/>
+</g></g>
+
+<g transform="translate(1050 248)"><g class="s">
+<g transform="translate(0 -9)"><g class="fl"><use href="#fire" fill="#fff4dc"/><use href="#fire" fill="#f4a021" transform="translate(1 -2) scale(.52)"/></g></g>
+<use href="#hull" fill="#2b0a12"/>
+</g></g>
+
+<g fill="#2b0a12">
+<g transform="translate(1180 543) scale(.5)"><use class="s" href="#sail"/></g>
+<g transform="translate(1217 541) scale(.62)"><use class="s" href="#sail"/></g>
+<g transform="translate(1257 538) scale(.5)"><use class="s" href="#sail"/></g>
+</g>
+
+<path fill="url(#sea)" stroke="#fff4dc" stroke-width="6" d="M-10 566H0C36 566 44 552 80 552C116 552 124 566 160 566C196 566 204 552 240 552C276 552 284 566 320 566C365 566 375 470 420 470C451.500 470 458.500 530 490 530C557.500 530 572.500 370 640 370C680.500 370 689.500 480 730 480C757 480 763 420 790 420C839.500 420 850.500 650 900 650C967.500 650 982.500 250 1050 250C1113 250 1127 548 1190 548C1230.500 548 1239.500 540 1280 540H1290V820H-10Z"/>
+
+<g class="tx"><g class="ty"><g class="s">
+<circle r="19" fill="#f4c24b" opacity=".4"/><circle r="10" fill="#f4c24b" stroke="#2b0a12" stroke-width="3"/>
+</g></g></g>
+</svg>
+<i class="m" style="--x:25;--y:70.75;--n:'1'"></i>
+<i class="m" style="--x:50;--y:46.25;--n:'2'"></i>
+<i class="m" style="--x:70.31;--y:81.25;--n:'3'"></i>
+<i class="m" style="--x:82.03;--y:31.25;--n:'4'"></i>
+<i class="m" style="--x:96.5;--y:68;--n:'5'"></i>
+<div class="pc" style="--x:2.5">25%<span>of the story</span></div>
+<div class="pc" style="--x:27.5">50%</div>
+<div class="pc" style="--x:77.5">25%</div>
+</div>
+
+<section class="a1">
+<header><span>Act 1</span><h2>Setup</h2></header>
+<p class="d">Nell keeps the harbour light. Every night is the same.</p>
+<div class="b b1" style="--n:'1'"><h3>Inciting incident</h3><p>The lamp dies with the whole fleet still at sea.</p></div>
+</section>
+<section class="a2">
+<header><span>Act 2</span><h2>Confrontation</h2></header>
+<p class="d">She begs port after port for a lamp. The sea gets worse.</p>
+<div class="b b2" style="--n:'2'"><h3>Midpoint reversal</h3><p>She stops asking for help and rows out to the fleet herself.</p></div>
+<div class="b b3" style="--n:'3'"><h3>All is lost</h3><p>Boat swamped, lantern drowned, no sail in sight.</p></div>
+</section>
+<section class="a3">
+<header><span>Act 3</span><h2>Resolution</h2></header>
+<div class="b b4" style="--n:'4'"><h3>Climax</h3><p>She sets her own boat on fire to be the light.</p></div>
+<div class="b b5" style="--n:'5'"><h3>New calm</h3><p>The fleet steers home by it. The town builds her a new boat.</p></div>
+</section>
+</main>
+</body>
+</html>

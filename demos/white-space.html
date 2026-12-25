@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ombrelle, two proofs</title>
+<style id="core">
+.white-space {
+  --margin: clamp(2.5rem, 7vw, 6rem);    /* empty frame around everything */
+  --far: clamp(2.25rem, 4.5vw, 4rem);    /* between unrelated groups */
+  --near: .375rem;                       /* between related lines */
+  --focus: clamp(4.5rem, 10vw, 8rem);    /* width of the one main element */
+  --halo: .625rem;                       /* clear zone around text when hatched */
+  --paper: #f8f4fd;
+  --ink: #2b1d42;
+  --muted: #66557f;
+  --hatch: rgb(112 66 190 / .24);        /* set to transparent to hide the marks */
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: var(--focus) minmax(0, 15rem);
+  gap: var(--far);
+  place-content: center;
+  align-items: center;
+  padding: calc(var(--margin) * 1.5) var(--margin);
+  color: var(--ink);
+  font: 1rem/1.5 "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-variant-numeric: lining-nums;
+  background: var(--paper) repeating-linear-gradient(-45deg,
+    transparent 0 12px, var(--hatch) 12.5px 13.5px, transparent 14px);
+}
+.white-space__focus { display: block; width: 100%; height: auto; }
+.white-space__content {
+  display: grid;
+  gap: var(--far);
+  justify-items: start;
+}
+.white-space__group {
+  display: grid;
+  gap: var(--near);
+  margin: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 var(--halo) var(--paper);
+}
+.white-space__name,
+.white-space__price,
+.white-space__note { margin: 0; font-weight: 400; }
+.white-space__name { font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1; letter-spacing: -.02em; }
+.white-space__price { font-size: 1.5rem; line-height: 1.1; }
+.white-space__note { color: var(--muted); font-size: .875rem; line-height: 1.35; }
+</style>
+<style id="scene">
+body { margin: 0; background: #d5c8ea; color: #2b1d42; }
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2.5vw, 32px);
+  padding: clamp(14px, 3.1vw, 40px);
+  padding-bottom: clamp(8px, 1.8vw, 24px);
+}
+figure { margin: 0; min-width: 0; display: grid; grid-template-rows: 1fr auto; container-type: inline-size; }
+figcaption {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 32px; padding-top: 4px;
+  font: 14px/1.3 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+input { width: 16px; height: 16px; margin: 0; accent-color: #5b35a0; }
+body:has(#marks:not(:checked)) .white-space { --hatch: transparent; }
+
+/* the same panel with every gap spent */
+.crammed {
+  --margin: 5px; --halo: 0px; --muted: #2b1d42;
+  --art: 46%; --copy: 7.4cqi; --sum: 21cqi;
+  position: relative;
+  grid-template: "name name" auto "art kind" auto "art text" auto "price refill" 1fr / var(--art) minmax(0, 1fr);
+  gap: 0;
+  place-content: stretch;
+  align-items: stretch;
+  padding: var(--margin);
+  background-image: none;
+}
+.crammed .white-space__content,
+.crammed div.white-space__group { display: contents; }
+.crammed .white-space__focus { grid-area: art; position: absolute; inset: 0; width: 100%; height: 100%; }
+.crammed .white-space__name { grid-area: name; font-size: 21cqi; line-height: .8; padding-top: .1em; text-align: center; }
+.crammed .white-space__note { grid-area: kind; font-size: var(--copy); line-height: 1; font-weight: 700; }
+.crammed p.white-space__group { grid-area: text; font-size: var(--copy); line-height: 1; }
+.crammed .white-space__price,
+.crammed .white-space__price + .white-space__note {
+  grid-area: price; display: grid; place-content: center;
+  margin: 0 0 calc(var(--margin) * -1) calc(var(--margin) * -1);
+  background: #5b35a0; color: #fff; font-size: var(--sum); line-height: 1;
+}
+.crammed .white-space__price + .white-space__note {
+  grid-area: refill; margin: 0 calc(var(--margin) * -1) calc(var(--margin) * -1) 0; font-size: 10cqi;
+}
+
+@media (max-width: 899px) {
+  main { grid-template-columns: minmax(0, 34rem); grid-template-rows: auto 1fr; justify-content: center; }
+  .crammed { --art: 30%; --copy: 7.2cqi; --sum: 16cqi; }
+}
+</style>
+</head>
+<body>
+<main>
+  <figure>
+    <article class="white-space crammed">
+      <svg class="white-space__focus" viewBox="0 0 120 210" aria-hidden="true"><use href="#ws-bottle"/></svg>
+      <div class="white-space__content">
+        <div class="white-space__group">
+          <h2 class="white-space__name">Ombrelle</h2>
+          <p class="white-space__note">Eau de parfum, 50 ml</p>
+        </div>
+        <p class="white-space__group">Fig leaf, cold iris and rain on warm slate. Made in small batches, worn close to the skin.</p>
+        <div class="white-space__group">
+          <p class="white-space__price">£84</p>
+          <p class="white-space__note">Refill £52</p>
+        </div>
+      </div>
+    </article>
+    <figcaption>Proof 1</figcaption>
+  </figure>
+
+  <figure>
+    <!-- use:start -->
+    <article class="white-space">
+      <svg class="white-space__focus" viewBox="0 0 120 210" role="img" aria-label="Domed bottle of amber perfume">
+        <defs>
+          <linearGradient id="ws-juice" x2="0" y2="1"><stop stop-color="#f8c65c"/><stop offset="1" stop-color="#dd5a2b"/></linearGradient>
+          <linearGradient id="ws-glass"><stop stop-color="#fff1da"/><stop offset="1" stop-color="#e6a878"/></linearGradient>
+        </defs>
+        <g id="ws-bottle">
+          <path fill="#c3a5e6" d="M50 44h20v20H50z"/>
+          <circle cx="60" cy="21" r="19" fill="#2b1d42"/>
+          <rect x="43" y="38" width="34" height="9" rx="2" fill="#2b1d42"/>
+          <path d="M48 19a13 13 0 0 1 9-10" fill="none" stroke="#a98ad6" stroke-width="3" stroke-linecap="round"/>
+          <path fill="url(#ws-glass)" d="M6 112a54 54 0 0 1 108 0v88a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/>
+          <path fill="url(#ws-juice)" d="M14 116a46 46 0 0 1 92 0v80a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/>
+          <path fill="#fff" opacity=".24" d="M60 70C42 84 38 104 38 200h44C82 104 78 84 60 70z"/>
+          <path fill="#7a1f3d" opacity=".22" d="M60 70c18 14 22 34 22 130h20a4 4 0 0 0 4-4v-80a46 46 0 0 0-46-46z"/>
+          <path d="M24 120v58" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+        </g>
+      </svg>
+      <div class="white-space__content">
+        <div class="white-space__group">
+          <h2 class="white-space__name">Ombrelle</h2>
+          <p class="white-space__note">Eau de parfum, 50 ml</p>
+        </div>
+        <p class="white-space__group">Fig leaf, cold iris and rain on warm slate. Made in small batches, worn close to the skin.</p>
+        <div class="white-space__group">
+          <p class="white-space__price">£84</p>
+          <p class="white-space__note">Refill £52</p>
+        </div>
+      </div>
+    </article>
+    <!-- use:end -->
+    <figcaption>Proof 2 <label><input type="checkbox" id="marks" checked> Show hatching</label></figcaption>
+  </figure>
+</main>
+</body>
+</html>

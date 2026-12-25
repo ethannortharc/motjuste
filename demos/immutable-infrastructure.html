@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pier 3 ticket desk: from v7 to v8</title>
+<style id="scene">
+:root{--ink:#14203c;--sun:#f5c62f;--slot:#dca91a;--red:#bf142d;--paper:#fffdf4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sun)}
+.d,.m{display:block;width:100%;height:100vh}
+.d{min-height:560px}
+.m{display:none;min-height:760px}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",sans-serif;font-weight:700;fill:var(--ink)}
+.c{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:500}
+.mid{text-anchor:middle}
+.w{fill:var(--paper)}
+.r{fill:var(--red)}
+.ink{fill:var(--ink)}
+.paper{fill:var(--paper)}
+.slot{fill:var(--slot)}
+.ln{fill:none;stroke:var(--ink);stroke-width:3}
+.lane{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.old{--b:#fffdf4;--t:#14203c}
+.new{--b:#14203c;--t:#fffdf4}
+.box{fill:var(--b);stroke:var(--ink);stroke-width:3}
+.t{fill:var(--t)}
+.s{fill:none;stroke:var(--t);stroke-width:3}
+.d{--d:252px;--y:196px}
+.m{--d:108px;--y:133px}
+.in,.out{transform-box:fill-box;transform-origin:center}
+.in{transform:translateX(calc(var(--d)*-.5));animation:in 12s ease-in-out infinite}
+.out{transform:translateX(calc(var(--d)*.5));animation:out 12s ease-in-out infinite}
+.feed{fill:none;stroke:var(--ink);stroke-width:8;stroke-dasharray:12 6;animation:feed 1.8s linear infinite}
+.pen{animation:pen 4s ease-in-out infinite}
+.wall{stroke:var(--red);stroke-width:7;stroke-linecap:round;animation:wall 4s ease-in-out infinite}
+@keyframes in{
+0%{transform:translateX(calc(var(--d)*-1.99));opacity:1}
+7%,14%{transform:translateX(calc(var(--d)*-1));opacity:1}
+52%,94%{transform:translateX(0);opacity:1}
+97%,100%{transform:translateX(0);opacity:0}}
+@keyframes out{
+0%,14%{transform:translate(0,0) scale(1);opacity:1}
+52%,57%{transform:translate(var(--d),0) scale(1);opacity:1}
+67%{transform:translate(calc(var(--d)*1.13),var(--y)) scale(.75);opacity:1}
+68%,96%{transform:translate(calc(var(--d)*1.13),var(--y)) scale(.75);opacity:0}
+96.1%{transform:translate(0,0) scale(1);opacity:0}
+100%{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes feed{to{stroke-dashoffset:-36}}
+@keyframes pen{0%,100%{transform:translateX(var(--p))}45%,52%{transform:translateX(0)}}
+@keyframes wall{0%,36%,70%,100%{stroke-width:5}48%{stroke-width:10}}
+.d .pen{--p:24px}
+.m .pen{--p:9px}
+@media (max-width:900px){.d{display:none}.m{display:block}}
+@media (prefers-reduced-motion:reduce){.in,.out,.feed,.pen,.wall{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="L"><path class="s" d="M6 13V9a6 6 0 0 1 12 0v4"/><rect class="t" x="1" y="13" width="22" height="17" rx="2"/></g>
+<g id="B"><rect class="box" x="1.5" y="1.5" width="237" height="117" rx="6"/><path class="s" d="M184 2v116M112 28h50M112 39h50M112 50h50"/><use href="#L" x="200" y="43"/></g>
+<g id="A7" class="old"><use href="#B"/><text class="t" x="20" y="60" font-size="50">v7</text><text class="c t" x="20" y="98" font-size="22">fare 4.20</text></g>
+<g id="A8" class="new"><use href="#B"/><text class="t" x="20" y="60" font-size="50">v8</text><text class="c t" x="20" y="98" font-size="22">fare 4.80</text></g>
+<g id="N"><rect class="box" x="1.5" y="1.5" width="101" height="93" rx="5"/><path class="s" d="M2 56h100"/><use href="#L" x="70" y="14"/></g>
+<g id="M7" class="old"><use href="#N"/><text class="t" x="12" y="41" font-size="32">v7</text><text class="c t" x="12" y="80" font-size="13">fare 4.20</text></g>
+<g id="M8" class="new"><use href="#N"/><text class="t" x="12" y="41" font-size="32">v8</text><text class="c t" x="12" y="80" font-size="13">fare 4.80</text></g>
+<clipPath id="cd"><rect x="446" y="330" width="830" height="140"/></clipPath>
+<clipPath id="cm"><rect x="40" y="460" width="350" height="120"/></clipPath>
+</defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A fare change is made in the recipe, built into image v8, and a sealed v8 server pushes the v7 server out of the rack into a bin. A hand edit on a live server is refused.">
+<text x="28" y="112" font-size="25">Change the recipe</text>
+<text class="mid" x="413" y="112" font-size="22">Image</text>
+<text class="mid" x="820" y="112" font-size="25">Live servers</text>
+
+<rect class="paper" x="28" y="138" width="280" height="524"/>
+<text x="50" y="188" font-size="27">ticket-desk</text>
+<path class="ln" d="M50 207h236"/>
+<g class="c" font-size="21">
+<text class="c" x="74" y="246">from linux-12</text>
+<text class="c" x="74" y="284">add timetable</text>
+<text class="c" x="74" y="322">add seat-map</text>
+<text class="c r" x="50" y="362">−</text><text class="c r" x="74" y="362" text-decoration="line-through">fare 4.20</text>
+<rect class="ink" x="28" y="378" width="280" height="44"/>
+<text class="c w" x="50" y="407">+</text><text class="c w" x="74" y="407">fare 4.80</text>
+<text class="c" x="74" y="456">seal</text>
+</g>
+<path class="ln" d="M50 490h236M72 546h192"/>
+<circle class="paper ln" style="fill:#fffdf4" cx="72" cy="546" r="11"/><circle class="ln" style="fill:#fffdf4" cx="168" cy="546" r="11"/><circle class="ink" cx="264" cy="546" r="14"/>
+<g class="mid" font-size="20"><text x="72" y="588">v6</text><text x="168" y="588">v7</text><text x="264" y="588">v8</text>
+<text x="168" y="632" font-size="18">every version kept</text></g>
+
+<text class="mid" x="344" y="384" font-size="18">build</text>
+<path class="feed" d="M308 400h72"/>
+
+<rect class="slot" x="684" y="138" width="272" height="524"/>
+<path d="M676 138h288M676 662h288" stroke="#14203c" stroke-width="12"/>
+<path class="lane" d="M456 220h222M456 580h222"/>
+<g class="mid" font-size="20"><text x="566" y="204">next</text><text x="566" y="564">done</text></g>
+<use href="#A7" x="700" y="160"/>
+<use href="#A8" x="700" y="520"/>
+<g class="out"><use href="#A7" x="700" y="340"/></g>
+<g clip-path="url(#cd)"><g class="in"><use href="#A8" x="700" y="340"/></g></g>
+
+<rect class="ink" x="380" y="138" width="66" height="524"/>
+<path d="M380 310h66M380 490h66" stroke="#f5c62f" stroke-width="3"/>
+<text class="mid w" x="413" y="413" font-size="38">v8</text>
+
+<text x="984" y="184" font-size="22">Hand edit</text>
+<rect class="r" x="1112" y="160" width="106" height="33" rx="3"/><text class="mid w" x="1165" y="183" font-size="19">refused</text>
+<path class="wall" d="M962 164v112"/>
+<g class="pen"><path class="r" d="M1006 214h212v44h-212z"/><path d="M1006 214v44l-34-22z" fill="#fffdf4" stroke="#bf142d" stroke-width="2"/><path class="ink" d="M984 228v16l-12-8z"/><path class="ink" d="M1188 214h10v44h-10z"/>
+<text class="c w" x="1028" y="244" font-size="22">fare 4.80</text></g>
+
+<g class="old" transform="translate(1002 490) rotate(6) scale(.85)"><use href="#B"/></g>
+<path d="M975 530h260l-20 132h-220z" fill="#dca91a" stroke="#14203c" stroke-width="4"/>
+<path class="ln" d="M1040 548l7 98M1170 548l-7 98"/>
+<text class="mid" x="1105" y="608" font-size="30">v7</text>
+<text class="mid" x="1105" y="703" font-size="20">Thrown away whole</text>
+<text class="mid" x="820" y="706" font-size="26">Replaced, never edited</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="A fare change is made in the recipe, built into image v8, and a sealed v8 server pushes the v7 server out of the rack into a bin. A hand edit on a live server is refused.">
+<text x="10" y="32" font-size="19">Change the recipe</text>
+<rect class="paper" x="10" y="44" width="370" height="214"/>
+<text x="24" y="71" font-size="18">ticket-desk</text>
+<g font-size="15">
+<text class="c" x="42" y="98">from linux-12</text>
+<text class="c" x="42" y="121">add timetable</text>
+<text class="c r" x="24" y="145">−</text><text class="c r" x="42" y="145" text-decoration="line-through">fare 4.20</text>
+<rect class="ink" x="10" y="155" width="370" height="30"/>
+<text class="c w" x="24" y="175">+</text><text class="c w" x="42" y="175">fare 4.80</text>
+<text class="c" x="42" y="208">seal</text>
+</g>
+<path class="ln" d="M24 219h342" style="stroke-width:1.5"/>
+<g font-size="14"><circle class="ln" cx="31" cy="238" r="5"/><text x="42" y="243">v6</text><circle class="ln" cx="91" cy="238" r="5"/><text x="102" y="243">v7</text><circle class="ink" cx="151" cy="238" r="7"/><text x="163" y="243">v8</text><text class="c" x="366" y="243" text-anchor="end" font-size="13">every version kept</text></g>
+
+<path class="feed" d="M25 258v80"/>
+<text x="38" y="296" font-size="14">build image</text>
+<text class="mid" x="202" y="324" font-size="16">Live servers</text>
+
+<rect class="slot" x="144" y="338" width="116" height="360"/>
+<path d="M140 338h124M140 698h124" stroke="#14203c" stroke-width="7"/>
+<path class="lane" d="M48 402h92M48 642h92"/>
+<g class="mid" font-size="15"><text x="93" y="391">next</text><text x="93" y="631">done</text></g>
+<use href="#M7" x="150" y="350"/>
+<use href="#M8" x="150" y="590"/>
+<g class="out"><use href="#M7" x="150" y="470"/></g>
+<g clip-path="url(#cm)"><g class="in"><use href="#M8" x="150" y="470"/></g></g>
+
+<rect class="ink" x="10" y="338" width="30" height="360"/>
+<path d="M10 458h30M10 578h30" stroke="#f5c62f" stroke-width="2"/>
+<text class="mid w" x="25" y="524" font-size="18">v8</text>
+
+<text x="274" y="366" font-size="15">Hand edit</text>
+<path class="wall" d="M264 354v88"/>
+<g class="pen"><path class="r" d="M289 380h84v28h-84z"/><path d="M289 380v28l-18-14z" fill="#fffdf4" stroke="#bf142d" stroke-width="1.5"/><path class="ink" d="M278 389v10l-7-5z"/>
+<text class="c w" x="296" y="399" font-size="13">fare 4.80</text></g>
+<rect class="r" x="274" y="418" width="70" height="24" rx="2"/><text class="mid w" x="309" y="435" font-size="14">refused</text>
+
+<g class="old" transform="translate(282 582) rotate(6) scale(.8)"><use href="#N"/></g>
+<path d="M268 608h108l-9 90h-90z" fill="#dca91a" stroke="#14203c" stroke-width="3"/>
+<text class="mid" x="322" y="662" font-size="22">v7</text>
+<g class="mid" font-size="14"><text x="322" y="718">Thrown away</text><text x="322" y="735">whole</text></g>
+<text class="mid" x="195" y="776" font-size="22">Replaced, never edited</text>
+</svg>
+</body>
+</html>

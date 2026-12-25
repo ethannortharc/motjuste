@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hollow Lane Seed Library</title>
+<style id="core">
+.card-grid {
+  --card-w: 168px;            /* fixed card width; the column count follows from it */
+  --card-gap: 12px;           /* same gutter between rows and columns */
+  --card-image: 168 / 160;    /* image proportions */
+  --card-pad: 12px;           /* space around the text */
+  --card-radius: 6px;
+  --card-bg: #fffdf5;
+  --card-ink: #2a2a1e;
+  --card-title-font: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+  --card-text-font: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--card-w)); /* as many as fit, never stretched */
+  grid-auto-rows: 1fr;        /* every row is as tall as the tallest card */
+  gap: var(--card-gap);
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-grid__card {
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  color: var(--card-ink);
+  box-shadow: 0 0 0 1px rgb(80 55 0 / .13), 0 2px 5px rgb(80 55 0 / .1);
+}
+.card-grid__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--card-image);
+  object-fit: cover;
+}
+.card-grid__title {
+  margin: 0;
+  padding: var(--card-pad) var(--card-pad) 4px;
+  font: 700 16px/1.25 var(--card-title-font);
+}
+.card-grid__text {
+  margin: 0;
+  padding: 0 var(--card-pad) calc(var(--card-pad) + 2px);
+  font: 400 13px/1.4 var(--card-text-font);
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  padding: 28px 6px;
+  background: #fbeaa6;
+  color: #234f3f;
+  font: 400 16px/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.shelf { --cols: 2; width: calc(var(--cols) * 180px - 12px); }
+.head { margin-bottom: 26px; }
+.head p { margin: 0; }
+.head .name { font-weight: 600; }
+.head h1, .phone h2 { font-family: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif; }
+.head h1 { margin: 10px 0; font-size: 36px; line-height: 1.05; letter-spacing: -.02em; }
+.inset { display: none; }
+@media (min-width: 560px) { .shelf { --cols: 3; } }
+@media (min-width: 740px) {
+  .shelf { --cols: 4; }
+  .head { margin-bottom: 42px; }
+  .head h1 { margin: 12px 0; font-size: 45px; }
+}
+@media (min-width: 1200px) {
+  body { grid-template-columns: 708px 386px; gap: 72px; }
+  .inset { display: block; position: relative; }
+}
+.phone {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 12px 20px;
+  border: 7px solid #234f3f;
+  border-radius: 34px;
+  background: #fff5cf;
+  box-shadow: 0 18px 40px -14px rgb(90 65 0 / .45);
+}
+.phone::-webkit-scrollbar { display: none; }
+.phone:focus-visible { outline: 3px solid #d9482f; outline-offset: 4px; }
+.phone h2.bar { margin: 0; padding: 20px 6px 14px; font-size: 20px; line-height: 26px; }
+</style>
+</head>
+<body>
+<main class="shelf">
+  <header class="head">
+    <p class="name">Hollow Lane Seed Library</p>
+    <h1>Take a packet, return the seed</h1>
+    <p>The spring shelf is open Tuesdays and Saturdays, 10 to 4.</p>
+  </header>
+<!-- use:start -->
+<ul class="card-grid">
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-tomato"><path fill="#f6bfa6" d="M0 0h168v160H0z"/><path fill="#d63c2b" d="M84 52c10-8 56-8 56 38 0 32-26 48-56 48s-56-16-56-48c0-46 46-46 56-38z"/><path fill="#b92c22" d="M84 138c30 0 56-16 56-48 0-20-9-32-21-38 8 40-6 70-35 86z"/><path fill="none" stroke="#f28a72" stroke-width="6" stroke-linecap="round" d="M42 90c0-14 5-20 13-24"/><path fill="#2f6b3f" d="M84 50 50 60 70 45 58 28 78 37 86 14 92 37 112 30 100 46 118 61 91 54 84 76z"/></g></svg>
+    <h2 class="card-grid__title">Ember Tomato</h2>
+    <p class="card-grid__text">Sow indoors in March, one seed per pot.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-carrot"><path fill="#234f3f" d="M0 0h168v160H0z"/><path fill="none" stroke="#8fbf5a" stroke-width="7" stroke-linecap="round" d="M84 60V12M82 60C76 40 66 30 54 22M86 60c6-20 16-30 28-38M84 34 74 24M84 34l10-10M68 36H52M100 36h16"/><use href="#cg-root" transform="rotate(25 84 30)"/><use href="#cg-root" transform="rotate(-25 84 30)"/><g id="cg-root"><path fill="#f08a2c" d="M84 148C70 130 58 92 60 66c1-12 47-12 48 0 2 26-10 64-24 82z"/><path fill="#d66f1c" d="M84 148c14-18 26-56 24-82-.5-6-10-9-20-9 8 30 4 66-4 91z"/><path stroke="#b9560f" stroke-width="3" stroke-linecap="round" d="M63 78h13M68 100h9M96 88h9"/></g></g></svg>
+    <h2 class="card-grid__title">Lantern Carrot</h2>
+    <p class="card-grid__text">Sow thinly from April where it will grow.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-aubergine"><path fill="#f3c6cd" d="M0 0h168v160H0z"/><g transform="rotate(25 84 86)"><path fill="#4a2a5c" d="M84 40c16 0 20 16 24 34 5 18 16 24 16 42 0 20-18 32-40 32s-40-12-40-32c0-18 11-24 16-42 4-18 8-34 24-34z"/><path fill="none" stroke="#8159a0" stroke-width="6" stroke-linecap="round" d="M59 112c1-14 9-20 13-34"/><path fill="none" stroke="#4b7d3a" stroke-width="9" stroke-linecap="round" d="M84 40c0-10 2-16 8-22"/><path fill="#5d9448" d="M84 34c14 0 25 9 28 32l-16-8-12 15-12-15-16 8c3-23 14-32 28-32z"/></g></g></svg>
+    <h2 class="card-grid__title">Dusk Aubergine</h2>
+    <p class="card-grid__text">Start warm in February, on a sunny sill.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-pea"><path fill="#2f6690" d="M0 0h168v160H0z"/><g transform="rotate(-30 84 80)"><path fill="none" stroke="#8cc152" stroke-width="6" stroke-linecap="round" d="M150 80c10 0 14-6 12-15"/><path fill="#5aa544" d="M12 80C40 36 128 36 156 80 128 124 40 124 12 80z"/><path fill="#2c6a34" d="M26 80c28-26 88-26 116 0-28 26-88 26-116 0z"/><g fill="#c3e36a"><circle cx="48" cy="80" r="10"/><circle cx="71" cy="80" r="13"/><circle cx="97" cy="80" r="13"/><circle cx="120" cy="80" r="10"/></g></g></g></svg>
+    <h2 class="card-grid__title">Ladder Pea</h2>
+    <p class="card-grid__text">Push in 5 cm deep from March to June.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-squash"><path fill="#4d2e5a" d="M0 0h168v160H0z"/><path fill="#7fa650" d="M76 58c0-14-2-22-10-30l15-6c9 9 12 20 12 36z"/><g fill="#d97a16"><ellipse cx="50" cy="96" rx="31" ry="37"/><ellipse cx="118" cy="96" rx="31" ry="37"/></g><g fill="#ee9422"><ellipse cx="67" cy="96" rx="27" ry="42"/><ellipse cx="101" cy="96" rx="27" ry="42"/></g><ellipse cx="84" cy="96" rx="19" ry="44" fill="#f9b642"/></g></svg>
+    <h2 class="card-grid__title">Cellar Squash</h2>
+    <p class="card-grid__text">Set seed on edge in May, under cover.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-radish"><path fill="#f5c12e" d="M0 0h168v160H0z"/><path fill="#3f8a45" d="M82 66C58 60 42 40 44 14c24 4 40 22 38 52z"/><path fill="#5ba54a" d="M86 66c24-6 40-26 38-52-24 4-40 22-38 52z"/><path fill="#2f7340" d="M84 66C72 46 74 24 84 8c10 16 12 38 0 58z"/><path fill="#d6335f" d="M84 62c28-6 42 10 42 28 0 24-24 34-36 42-2 6-4 12-6 20-2-8-4-14-6-20-12-8-36-18-36-42 0-18 14-34 42-28z"/><path fill="#fff3e6" d="M60 121c8 6 14 8 18 11 2 6 4 12 6 20 2-8 4-14 6-20 4-3 10-5 18-11-14-6-34-6-48 0z"/><path fill="none" stroke="#f3859f" stroke-width="6" stroke-linecap="round" d="M54 92c0-10 4-15 11-18"/></g></svg>
+    <h2 class="card-grid__title">Button Radish</h2>
+    <p class="card-grid__text">Sow a short row every two weeks.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-leek"><path fill="#d9482f" d="M0 0h168v160H0z"/><path stroke="#fff6e2" stroke-width="3" stroke-linecap="round" d="M75 140l-5 12M84 142v12M93 140l5 12"/><path fill="#fff6e2" d="M67 82h34v54c0 10-34 10-34 0z"/><path fill="#cfe0a0" d="M67 82h34v22c-10 8-24 8-34 0z"/><path stroke="#dccb9c" stroke-width="2" stroke-linecap="round" d="M78 114v24M90 114v24"/><path fill="#2f6b3f" d="M67 92C66 62 48 38 24 22c32 2 52 20 60 44 8-24 28-42 60-44-24 16-42 40-43 70z"/><path fill="#8fc06a" d="M84 96C68 64 72 34 84 10c12 24 16 54 0 86z"/></g></svg>
+    <h2 class="card-grid__title">Ferry Leek</h2>
+    <p class="card-grid__text">Sow in April, move when pencil thick.</p>
+  </li>
+  <li class="card-grid__card">
+    <svg class="card-grid__image" viewBox="0 0 168 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="cg-beet"><path fill="#b9dccb" d="M0 0h168v160H0z"/><g fill="#2f6b3f"><ellipse cx="84" cy="28" rx="14" ry="21"/><ellipse cx="48" cy="38" rx="13" ry="22" transform="rotate(-55 48 38)"/><ellipse cx="120" cy="38" rx="13" ry="22" transform="rotate(55 120 38)"/></g><path fill="none" stroke="#cf3a6a" stroke-width="6" stroke-linecap="round" d="M84 70V26M80 70C76 54 64 46 48 38M88 70c4-16 16-24 32-32"/><path fill="#8e1f4d" d="M84 66c32-4 50 10 50 30 0 22-24 32-38 36-6 4-9 12-12 22-3-10-6-18-12-22-14-4-38-14-38-36 0-20 18-34 50-30z"/><path fill="none" stroke="#c25a85" stroke-width="6" stroke-linecap="round" d="M47 97c0-10 6-15 15-18"/></g></svg>
+    <h2 class="card-grid__title">Inkwell Beet</h2>
+    <p class="card-grid__text">Soak overnight, then sow from April.</p>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+<aside class="inset">
+  <div class="phone" tabindex="0" role="region" aria-label="The spring shelf on a narrow screen">
+    <h2 class="bar">Spring shelf</h2>
+    <ul class="card-grid">
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-tomato"/></svg><h3 class="card-grid__title">Ember Tomato</h3><p class="card-grid__text">Sow indoors in March, one seed per pot.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-carrot"/></svg><h3 class="card-grid__title">Lantern Carrot</h3><p class="card-grid__text">Sow thinly from April where it will grow.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-aubergine"/></svg><h3 class="card-grid__title">Dusk Aubergine</h3><p class="card-grid__text">Start warm in February, on a sunny sill.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-pea"/></svg><h3 class="card-grid__title">Ladder Pea</h3><p class="card-grid__text">Push in 5 cm deep from March to June.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-squash"/></svg><h3 class="card-grid__title">Cellar Squash</h3><p class="card-grid__text">Set seed on edge in May, under cover.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-radish"/></svg><h3 class="card-grid__title">Button Radish</h3><p class="card-grid__text">Sow a short row every two weeks.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-leek"/></svg><h3 class="card-grid__title">Ferry Leek</h3><p class="card-grid__text">Sow in April, move when pencil thick.</p></li>
+      <li class="card-grid__card"><svg class="card-grid__image" viewBox="0 0 168 160" aria-hidden="true"><use href="#cg-beet"/></svg><h3 class="card-grid__title">Inkwell Beet</h3><p class="card-grid__text">Soak overnight, then sow from April.</p></li>
+    </ul>
+  </div>
+</aside>
+</body>
+</html>

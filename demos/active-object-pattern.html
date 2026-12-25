@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three pots for the kiln at Fennick Lane Studio</title>
+<style id="scene">
+:root{--bg:#d3dfd6;--ink:#1d2c2d;--blue:#1f3fae;--ember:#a83c0c;--flame:#f0702a;--clay:#dfbd9a;--hot:#fff1c4;--done:#a5322a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh;min-height:520px}
+.tall{display:none;width:100%;max-width:560px;height:auto;margin:0 auto}
+text{font-family:"Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.code text,.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.big{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:700}
+.b{font-weight:700}
+.blue{fill:var(--blue)}
+.ember{fill:var(--ember)}
+.pale{fill:#dbe6de}
+.glow{fill:#ff9d5c}
+.mid{text-anchor:middle}
+.body{fill:var(--ink)}
+.thread{stroke:var(--blue);fill:none;stroke-linecap:round}
+.stop{fill:var(--bg);stroke:var(--blue)}
+.send{stroke:var(--blue);fill:none;stroke-linecap:round;opacity:.6}
+.board{stroke:#7d9791;stroke-linecap:round}
+.out{stroke:var(--ink);stroke-linecap:round}
+
+/* where things stand in each layout */
+.wide{--z:1.2;--g:492px,535px;--s3:590px,540px;--s2:694px,540px;--s1:798px,540px;--k:985px,540px;--o:1196px,540px;--t0:160px;--t1:700px}
+.wide use:nth-child(3n+1){--c:374px,226px}
+.wide use:nth-child(3n+2){--c:374px,322px}
+.wide use:nth-child(3n){--c:374px,408px}
+.tall{--z:.72;--g:312px,400px;--s3:312px,470px;--s2:312px,550px;--s1:312px,630px;--k:135px,630px;--o:135px,772px;--t0:86px;--t1:288.5px}
+.tall use:nth-child(3n+1){--c:312px,116px}
+.tall use:nth-child(3n+2){--c:312px,150px}
+.tall use:nth-child(3n){--c:312px,182px}
+
+/* six pots, two rounds of three; the picture opens at second 6 */
+.pots use{animation:a 24s ease-in-out -6s infinite both;color:var(--clay)}
+.pots use:nth-child(3n+2){animation-name:b}
+.pots use:nth-child(3n){animation-name:c}
+.pots use:nth-child(n+4){animation-delay:-18s}
+.walker{fill:var(--blue);animation:walk 12s linear -6s infinite both}
+.lap{stroke:#ffc08f;stroke-dasharray:.1 99.9;stroke-linecap:round;animation:lap 4s linear -3.5s infinite}
+.heart{animation:breathe 4s ease-in-out infinite}
+
+@keyframes walk{
+0%{transform:translateY(var(--t0));opacity:0}
+2%,98%{opacity:1}
+100%{transform:translateY(var(--t1));opacity:0}}
+@keyframes lap{to{stroke-dashoffset:-100}}
+@keyframes breathe{50%{opacity:.72}}
+@keyframes a{
+0%,3.5%{transform:translate(var(--c)) scale(calc(var(--z)*.45));opacity:0;color:var(--clay)}
+4.2%{transform:translate(var(--c)) scale(calc(var(--z)*.5));opacity:1}
+6.7%{transform:translate(var(--g)) scale(calc(var(--z)*.85))}
+8.3%,10.4%{transform:translate(var(--s2)) scale(var(--z))}
+12.5%,27.1%{transform:translate(var(--s1)) scale(var(--z));color:var(--clay)}
+29.6%{transform:translate(var(--k)) scale(var(--z))}
+33%{color:var(--hot)}
+43.7%{transform:translate(var(--k)) scale(var(--z));color:var(--hot)}
+46.2%,58.3%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:1}
+60%,100%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:0}}
+@keyframes b{
+0%,11.6%{transform:translate(var(--c)) scale(calc(var(--z)*.45));opacity:0;color:var(--clay)}
+12.4%{transform:translate(var(--c)) scale(calc(var(--z)*.5));opacity:1}
+14.9%{transform:translate(var(--g)) scale(calc(var(--z)*.85))}
+16.6%,27.1%{transform:translate(var(--s2)) scale(var(--z))}
+29.6%,43.7%{transform:translate(var(--s1)) scale(var(--z));color:var(--clay)}
+46.2%{transform:translate(var(--k)) scale(var(--z))}
+50%{color:var(--hot)}
+60.4%{transform:translate(var(--k)) scale(var(--z));color:var(--hot)}
+62.9%,75%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:1}
+76.7%,100%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:0}}
+@keyframes c{
+0%,19.8%{transform:translate(var(--c)) scale(calc(var(--z)*.45));opacity:0;color:var(--clay)}
+20.6%{transform:translate(var(--c)) scale(calc(var(--z)*.5));opacity:1}
+23.1%{transform:translate(var(--g)) scale(calc(var(--z)*.85))}
+24.4%,27.1%{transform:translate(var(--s3)) scale(var(--z))}
+29.6%,43.7%{transform:translate(var(--s2)) scale(var(--z))}
+46.2%,60.4%{transform:translate(var(--s1)) scale(var(--z));color:var(--clay)}
+62.9%{transform:translate(var(--k)) scale(var(--z))}
+66%{color:var(--hot)}
+77.1%{transform:translate(var(--k)) scale(var(--z));color:var(--hot)}
+79.6%,91.7%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:1}
+93.3%,100%{transform:translate(var(--o)) scale(var(--z));color:var(--done);opacity:0}}
+
+@media (max-width:820px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.pots use,.walker,.lap,.heart{animation-play-state:paused}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="bowl"><path fill="currentColor" d="M-38-46H38C36-20 22-9 14-7V0H-14V-7C-22-9-36-20-38-46Z"/><path d="M-36-35H36" stroke="#000" stroke-opacity=".22" stroke-width="4"/></g>
+<g id="vase"><path fill="currentColor" d="M-14-88H14C8-74 9-64 20-54C36-40 31-12 16 0H-16C-31-12-36-40-20-54C-9-64-8-74-14-88Z"/><path d="M-28-36H28M-28-28H28" stroke="#000" stroke-opacity=".22" stroke-width="3"/></g>
+<g id="jug"><path fill="none" stroke="currentColor" stroke-width="7" d="M17-56C46-62 46-18 23-18"/><path fill="currentColor" d="M-38-70L20-66C16-54 27-40 27-24C27-10 21-3 16 0H-20C-27-4-33-12-33-24C-33-42-21-52-38-70Z"/><path d="M-31-30H26" stroke="#000" stroke-opacity=".22" stroke-width="4"/></g>
+<g id="mouth">
+<path fill="#f0702a" d="M-82 0V-110A82 82 0 0 1 82-110V0Z"/>
+<path class="heart" fill="#ffa548" d="M-58 0V-100A58 58 0 0 1 58-100V0Z"/>
+<path fill="none" stroke="#ff9d5c" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round" d="M-108 22V-110A108 108 0 0 1 108-110V22Z"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A studio calls fire on a kiln for a bowl, a vase and a jug and carries on with other work. The pots wait in the kiln's queue while the kiln's own thread fires them one at a time.">
+<text class="big blue" x="478" y="132" font-size="64">Call now,</text>
+<text class="big ember" x="562" y="230" font-size="64">fire later.</text>
+
+<text class="b blue" x="70" y="122" font-size="27">Studio’s thread</text>
+<path class="thread" stroke-width="6" d="M84 154V706"/>
+<g class="stop" stroke-width="4"><circle cx="84" cy="200" r="7"/><circle cx="84" cy="288" r="7"/><circle cx="84" cy="376" r="7"/><circle cx="84" cy="464" r="7"/><circle cx="84" cy="552" r="7"/><circle cx="84" cy="640" r="7"/></g>
+<g class="code" font-size="24"><text x="112" y="208">kiln.fire(bowl)</text><text x="112" y="296">kiln.fire(vase)</text><text x="112" y="384">kiln.fire(jug)</text><text x="112" y="472">packOrder()</text><text x="112" y="560">answerDoor()</text><text x="112" y="648">brewTea()</text></g>
+<path class="thread" stroke-width="3" d="M310 450H320V654H310"/>
+<text class="b blue" x="338" y="559" font-size="22">never waits</text>
+<path class="send" stroke-width="4" stroke-dasharray=".1 10" d="M346 200L488 494M346 288L488 494M346 376L488 494"/>
+<circle class="walker" cx="84" r="14"/>
+
+<path class="body" d="M954 150H1016V310H954Z"/>
+<path class="body" d="M490 690V370H853A145 145 0 0 1 1130 430V690Z"/>
+<path fill="#d3dfd6" d="M489 436H499V540H489Z"/>
+<text class="mono b pale" x="530" y="414" font-size="28">kiln</text>
+<path class="board" stroke-width="6" d="M534 543H850"/>
+<text class="b pale" x="530" y="598" font-size="27">Queue</text>
+<text class="pale" x="530" y="632" font-size="21">fire() calls, waiting their turn</text>
+<use href="#mouth" x="985" y="540"/>
+<path class="lap" fill="none" stroke-width="28" pathLength="100" d="M877 562V430A108 108 0 0 1 1093 430V562Z"/>
+<text class="b glow mid" x="985" y="614" font-size="27">Its own thread</text>
+<text class="pale mid" x="985" y="646" font-size="21">fires one at a time</text>
+<path class="out" stroke-width="6" d="M1130 543H1252"/>
+<text class="b mid" x="1196" y="580" font-size="21">done, later</text>
+<g class="pots"><use href="#bowl"/><use href="#vase"/><use href="#jug"/><use href="#bowl"/><use href="#vase"/><use href="#jug"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A studio calls fire on a kiln three times and carries on. The pots wait in the kiln's queue while the kiln's own thread fires them one at a time.">
+<text class="big blue" x="20" y="42" font-size="31">Call now, <tspan class="ember">fire later.</tspan></text>
+<text class="b blue" x="20" y="71" font-size="16">Studio’s thread</text>
+<path class="thread" stroke-width="4" d="M30 84V290"/>
+<g class="stop" stroke-width="3"><circle cx="30" cy="101" r="4.5"/><circle cx="30" cy="134" r="4.5"/><circle cx="30" cy="167" r="4.5"/><circle cx="30" cy="200" r="4.5"/><circle cx="30" cy="233" r="4.5"/><circle cx="30" cy="266" r="4.5"/></g>
+<g class="code" font-size="16"><text x="48" y="106">kiln.fire(bowl)</text><text x="48" y="139">kiln.fire(vase)</text><text x="48" y="172">kiln.fire(jug)</text><text x="48" y="205">packOrder()</text><text x="48" y="238">answerDoor()</text><text x="48" y="271">brewTea()</text></g>
+<path class="thread" stroke-width="2" d="M174 192H180V274H174"/>
+<text class="b blue" x="190" y="238" font-size="15">never waits</text>
+<path class="send" stroke-width="3" stroke-dasharray=".1 7" d="M204 101H312V390M204 134H312M204 167H312"/>
+<circle class="walker" cx="30" r="9"/>
+
+<path class="body" d="M120 298H152V330H120Z"/>
+<path class="body" d="M20 674V430A115 115 0 0 1 244.6 395H370V674Z"/>
+<path fill="#d3dfd6" d="M276 394H348V400H276Z"/>
+<text class="b glow mid" x="135" y="394" font-size="17">Kiln’s own thread</text>
+<text class="pale mid" x="135" y="418" font-size="15">fires one at a time</text>
+<path class="board" stroke-width="4" d="M276 472H348M276 552H348M276 632H348"/>
+<text class="b pale mid" x="312" y="659" font-size="17">Queue</text>
+<g transform="translate(135 630) scale(.8)"><use href="#mouth"/><path class="lap" fill="none" stroke-width="23" pathLength="100" d="M-108 22V-110A108 108 0 0 1 108-110V22Z"/></g>
+<path class="out" stroke-width="4" d="M88 774H182"/>
+<text class="b" x="196" y="755" font-size="16">done, later</text>
+<g class="pots"><use href="#bowl"/><use href="#vase"/><use href="#jug"/><use href="#bowl"/><use href="#vase"/><use href="#jug"/></g>
+</svg>
+</body>
+</html>

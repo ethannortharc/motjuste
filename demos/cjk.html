@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three Springs, One Evening</title>
+<style id="core">
+.cjk {
+  --cjk-lantern: min(420px, 42vw); /* lantern height, everything scales from it */
+  --cjk-cord: 48px;                /* length of the hanging cord */
+  --cjk-tassel: 36px;              /* length of the tassel */
+  --cjk-cap: 10px;                 /* thickness of the wooden rims */
+  --cjk-ink: #221f2b;              /* rims, cord and text */
+  --cjk-chinese: #d5351d;          /* vermilion */
+  --cjk-japanese: #28367f;         /* indigo */
+  --cjk-korean: #0d7a60;           /* jade */
+  --cjk-width: calc(var(--cjk-lantern) * .7);
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-evenly;
+  margin: 0; padding: 0; list-style: none;
+  color: var(--cjk-ink); font-family: Optima, Candara, "Noto Sans", sans-serif;
+}
+/* one dedicated typeface per writing system, picked by lang */
+.cjk :lang(zh-Hans) { font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif; }
+.cjk :lang(zh-Hant) { font-family: "Songti TC", "Noto Serif CJK TC", "Noto Serif TC", PMingLiU, serif; }
+.cjk :lang(ja) { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP", serif; }
+.cjk :lang(ko) { font-family: "Nanum Myeongjo", AppleMyungjo, "Noto Serif CJK KR", "Noto Serif KR", Batang, serif; }
+
+.cjk__panel { --paper: var(--cjk-chinese); width: var(--cjk-width); padding-top: calc(var(--cjk-cord) + var(--cjk-cap)); }
+.cjk__panel--ja { --paper: var(--cjk-japanese); }
+.cjk__panel--ko { --paper: var(--cjk-korean); }
+
+.cjk__lantern {
+  --rib: calc(var(--cjk-lantern) / 15);
+  position: relative; display: grid; place-items: center;
+  width: var(--cjk-width); height: var(--cjk-lantern);
+  margin-bottom: calc(var(--cjk-cap) + var(--cjk-tassel) + 12px);
+  border-radius: 9% / 50%;
+  background:
+    repeating-linear-gradient(rgb(0 0 0 / .24) 0, rgb(255 255 255 / .1) calc(var(--rib) * .12), transparent calc(var(--rib) * .55), rgb(0 0 0 / .08) var(--rib)),
+    linear-gradient(90deg, rgb(0 0 0 / .36), transparent 30% 70%, rgb(0 0 0 / .36)),
+    radial-gradient(62% 48% at 50% 54%, rgb(255 190 120 / .24), transparent),
+    var(--paper);
+  box-shadow: 0 34px 60px -26px var(--paper);
+}
+.cjk__lantern::before { /* both rims */
+  content: ""; position: absolute; inset: calc(var(--cjk-cap) * -1) 8%;
+  border-block: var(--cjk-cap) solid var(--cjk-ink); border-radius: 3px;
+}
+.cjk__lantern::after { /* cord above, tassel below */
+  content: ""; position: absolute; left: calc(50% - 7px); width: 14px;
+  top: calc((var(--cjk-cord) + var(--cjk-cap)) * -1); bottom: calc((var(--cjk-tassel) + var(--cjk-cap)) * -1);
+  background:
+    linear-gradient(var(--cjk-ink) 0 0) top / 2px var(--cjk-cord) no-repeat,
+    repeating-linear-gradient(90deg, var(--paper) 0 2px, transparent 2px 4px) bottom / 100% var(--cjk-tassel) no-repeat;
+}
+.cjk__word {
+  writing-mode: vertical-rl; white-space: nowrap; line-height: 1; font-weight: 700;
+  font-size: calc(var(--cjk-lantern) * .54); color: #fff; text-shadow: 0 0 .12em rgb(255 226 185 / .45);
+}
+.cjk__panel--ja .cjk__word { font-size: calc(var(--cjk-lantern) * .4); }
+
+.cjk__name {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px;
+  margin: 0 0 10px; padding-bottom: 7px; border-bottom: 2px solid var(--paper);
+  font-size: 28px; font-weight: 600; line-height: 1.2;
+}
+.cjk__name small { font-size: 14px; font-weight: 400; }
+.cjk__scripts { display: flex; gap: 22px; margin: 0; }
+.cjk__scripts div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.cjk__scripts dt { font-size: 13px; line-height: 1.25; }
+.cjk__scripts dd { margin: 0; font-size: 40px; line-height: 1.1; color: var(--paper); }
+
+@media (max-width: 720px) { /* one string of lanterns, notes alongside */
+  .cjk { --cjk-lantern: 188px; --cjk-cord: 24px; --cjk-tassel: 0px; --cjk-cap: 8px; grid-template-columns: 1fr; }
+  .cjk__panel { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center; width: auto; }
+  .cjk__lantern { grid-row: 1 / 3; margin-bottom: var(--cjk-cap); }
+  .cjk__name { align-self: end; flex-direction: column; font-size: 25px; }
+  .cjk__scripts { align-self: start; gap: 14px; }
+  .cjk__scripts dd { font-size: 34px; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: linear-gradient(#f8f0ef, #f3d9d7) fixed; color: #221f2b; }
+.walk { box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; overflow-x: clip; }
+.walk__note {
+  order: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 28px;
+  padding: 0 4.5vw 24px; font: 16px/1.4 Optima, Candara, "Noto Sans", sans-serif;
+}
+.walk__note h1 { margin: 0; font-size: 20px; font-weight: 600; }
+.walk__note p { margin: 0; }
+@media (min-width: 721px) {
+  .walk .cjk { --cjk-lantern: max(280px, min(57vh, 42vw)); }
+}
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .walk .cjk__lantern { transform-origin: 50% -58px; animation: sway 7s ease-in-out infinite alternate; }
+  .walk .cjk__panel--ja .cjk__lantern { animation-duration: 8.5s; animation-delay: -3s; }
+  .walk .cjk__panel--ko .cjk__lantern { animation-duration: 7.8s; animation-delay: -5.5s; }
+}
+@keyframes sway { from { transform: rotate(-.9deg); } to { transform: rotate(.9deg); } }
+@media (max-width: 720px) {
+  .walk .cjk { padding: 0 20px; }
+  .walk__note { padding: 0 20px 20px; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<main class="walk">
+  <header class="walk__note">
+    <h1>Three Springs, One Evening</h1>
+    <p>Lantern walk, Alder Quay. 20 March, from dusk</p>
+  </header>
+<!-- use:start -->
+<ul class="cjk">
+  <li class="cjk__panel">
+    <div class="cjk__lantern"><span class="cjk__word" lang="zh-Hans">春</span></div>
+    <h2 class="cjk__name">Chinese <small>Songti <span lang="zh-Hans">宋体</span></small></h2>
+    <dl class="cjk__scripts">
+      <div><dt>Traditional</dt><dd lang="zh-Hant">書</dd></div>
+      <div><dt>Simplified</dt><dd lang="zh-Hans">书</dd></div>
+    </dl>
+  </li>
+  <li class="cjk__panel cjk__panel--ja">
+    <div class="cjk__lantern"><span class="cjk__word" lang="ja">はる</span></div>
+    <h2 class="cjk__name">Japanese <small>Mincho <span lang="ja">明朝</span></small></h2>
+    <dl class="cjk__scripts">
+      <div><dt>Hiragana</dt><dd lang="ja">あ</dd></div>
+      <div><dt>Katakana</dt><dd lang="ja">ア</dd></div>
+      <div><dt>Kanji</dt><dd lang="ja">亜</dd></div>
+    </dl>
+  </li>
+  <li class="cjk__panel cjk__panel--ko">
+    <div class="cjk__lantern"><span class="cjk__word" lang="ko">봄</span></div>
+    <h2 class="cjk__name">Korean <small>Myeongjo <span lang="ko">명조</span></small></h2>
+    <dl class="cjk__scripts">
+      <div><dt>Hangeul</dt><dd lang="ko">한</dd></div>
+      <div><dt>Hanja</dt><dd lang="ko">韓</dd></div>
+    </dl>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+</body>
+</html>

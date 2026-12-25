@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln 3, already firing</title>
+<style id="scene">
+:root{--sky:#cbdacf;--floor:#afc5b6;--ink:#16302c;--cream:#fbf6e6;--ember:#e8481a;--gold:#ffc84f;--cobalt:#2340c4}
+html,body{margin:0;background:var(--sky)}
+body{overflow-x:hidden}
+svg{display:block;font-family:"Gill Sans","Gill Sans MT",Optima,Candara,"Trebuchet MS",sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.d,.m{width:100%;height:100vh;overflow:visible}
+.d{min-height:480px}
+.m{display:none}
+.c{text-anchor:middle}
+.floor{fill:var(--floor)}
+.slab{fill:var(--ink)}
+.hole{fill:#9cbaa7}
+.stop{fill:var(--cobalt)}
+.cream{fill:var(--cream)}
+.gold{fill:var(--gold)}
+.lane{fill:none;stroke:var(--ink);stroke-width:8}
+.back{stroke:var(--cobalt)}
+.run{stroke:var(--ember);stroke-width:12}
+.flow{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 27}
+.em{fill:var(--ember)}
+.mono{font:600 26px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
+.pots{fill:#4a1a12}
+.d .a{transform:translate(400px,480px)}
+.d .b{transform:translate(400px,590px)}
+.m .a{transform:translate(230px,215px)}
+.m .b{transform:translate(330px,215px)}
+.a .f2,.b .f1{opacity:0}
+.heat{transform-box:fill-box;transform-origin:50% 100%}
+@media (max-width:759px){
+.d{display:none}
+.m{display:block}
+.m .lane{stroke-width:7}
+.m .run{stroke-width:10}
+}
+@media (prefers-reduced-motion:no-preference){
+.d .t{animation:go 8s linear infinite}
+.m .t{animation:down 8s linear infinite}
+.f1{animation:out 8s linear infinite}
+.f2{animation:in 8s linear infinite}
+.t.b,.b use{animation-delay:-4s}
+.stop{animation:hit 4s ease-out infinite}
+.flow{animation:flow 1.8s linear infinite}
+.heat{animation:heat 2.6s ease-in-out infinite alternate}
+.heat+.heat{animation-duration:1.9s}
+}
+@keyframes go{
+0%{transform:translate(315px,480px);opacity:0}
+6%{transform:translate(345px,480px);opacity:1}
+37%{transform:translate(500px,480px)}
+43%{transform:translate(536px,493px)}
+50%{transform:translate(551px,535px)}
+57%{transform:translate(536px,577px)}
+63%{transform:translate(500px,590px)}
+94%{transform:translate(345px,590px);opacity:1}
+100%{transform:translate(315px,590px);opacity:0}
+}
+@keyframes down{
+0%{transform:translate(230px,170px);opacity:0}
+6%{transform:translate(230px,186px);opacity:1}
+35%{transform:translate(230px,260px)}
+42%{transform:translate(247px,288px)}
+50%{transform:translate(280px,301px)}
+58%{transform:translate(313px,288px)}
+65%{transform:translate(330px,260px)}
+94%{transform:translate(330px,186px);opacity:1}
+100%{transform:translate(330px,170px);opacity:0}
+}
+@keyframes out{0%,49%{opacity:1}51%,100%{opacity:0}}
+@keyframes in{0%,49%{opacity:0}51%,100%{opacity:1}}
+@keyframes hit{0%{fill:#4a68f0}30%,100%{fill:#2340c4}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes heat{from{transform:scaleY(1)}to{transform:scaleY(.965)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="brick" width="48" height="32" patternUnits="userSpaceOnUse">
+<rect width="48" height="32" fill="#6b2d21"/>
+<path d="M0 1H48M0 17H48M12 1V17M36 17V33" stroke="#85402f" stroke-width="2"/>
+</pattern>
+<g id="fire"><rect x="-58" y="-24" width="116" height="48" rx="4" fill="#fbf6e6" stroke="#16302c" stroke-width="3"/><text class="mono" y="9">fire()</text></g>
+<g id="false"><rect x="-58" y="-24" width="116" height="48" rx="4" fill="#2340c4" stroke="#fbf6e6" stroke-width="3"/><text class="mono" y="9" style="fill:#fff">false</text></g>
+<path id="vase" d="M-14 0C-40-30-34-62-10-76V-92H10V-76C34-62 40-30 14 0Z"/>
+<path id="bowl" d="M-12 0L-16-8C-36-14-42-34-42-48H42C42-34 36-14 16-8L12 0Z"/>
+<g id="lock"><rect x="-14" y="-2" width="28" height="21" rx="2" fill="#fbf6e6"/><path d="M-8-2v-7a8 8 0 0 1 16 0v7" fill="none" stroke="#fbf6e6" stroke-width="4"/></g>
+<g id="kiln">
+<path d="M1110 90h60v160h-60z" fill="#4f1f17"/>
+<path d="M820 710V330a200 200 0 0 1 400 0V710Z" fill="url(#brick)"/>
+<path d="M890 640V340a130 130 0 0 1 260 0V640Z" fill="#e8481a"/>
+<path class="heat" d="M918 640V340a102 102 0 0 1 204 0V640Z" fill="#ff8a2b"/>
+<path class="heat" d="M946 640V340a74 74 0 0 1 148 0V640Z" fill="#ffd266"/>
+<text class="c" x="1022" y="348" font-size="46" font-weight="700" fill="#4a1a12">1240°</text>
+<g class="pots">
+<path d="M890 500h260v10H890zM890 632h260v10H890z"/>
+<use href="#vase" x="938" y="501"/><use href="#bowl" x="1020" y="501"/><use href="#vase" x="1102" y="501"/>
+<use href="#bowl" x="938" y="633"/><use href="#vase" x="1020" y="633"/><use href="#bowl" x="1102" y="633"/>
+</g>
+<path d="M890 655h260v45H890z" fill="#2a0f0b"/>
+<text class="c gold" x="1022" y="689" font-size="33" font-weight="700" letter-spacing="4">FIRING</text>
+</g>
+</defs>
+</svg>
+
+<svg class="d" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="At 9:00 Ines calls fire on a cold kiln and it lights. At 9:04 Theo calls fire while it is firing and gets false back at once.">
+<rect class="floor" x="-3000" y="710" width="7280" height="90"/>
+<text x="70" y="108" font-size="52">Light only a cold kiln.</text>
+
+<use href="#kiln"/>
+<rect class="slab" x="610" y="150" width="150" height="560"/>
+<rect class="hole" x="610" y="250" width="150" height="80"/>
+<rect class="stop" x="610" y="430" width="150" height="210"/>
+<g class="c">
+<text class="cream" x="685" y="215" font-size="46">cold?</text>
+<text class="gold" x="685" y="380" font-size="42" font-weight="700">yes</text>
+<text class="cream" x="685" y="562" font-size="86" font-weight="700">no</text>
+</g>
+<use href="#lock" x="685" y="672"/>
+
+<text x="70" y="238" font-size="27">9:00</text>
+<text x="70" y="308" font-size="54">Ines</text>
+<path class="lane run" d="M250 290H912"/>
+<path class="flow" d="M256 290H890"/>
+<path class="em" d="M778 268l36 22-36 22z"/>
+<circle class="em" cx="250" cy="290" r="13"/>
+<use href="#fire" x="430" y="290"/>
+
+<text x="70" y="483" font-size="27">9:04</text>
+<text x="70" y="553" font-size="54">Theo</text>
+<path class="lane" d="M250 480H548a55 55 0 0 1 55 55"/>
+<path class="lane back" d="M603 535a55 55 0 0 1-55 55H268"/>
+<circle cx="250" cy="480" r="13"/>
+<path class="stop" d="M274 568l-36 22 36 22z" style="animation:none"/>
+<text x="264" y="546" font-size="34" style="fill:var(--cobalt)">at once</text>
+<g class="t a"><use class="f1" href="#fire"/><use class="f2" href="#false"/></g>
+<g class="t b"><use class="f1" href="#fire"/><use class="f2" href="#false"/></g>
+
+<path d="M318 660h194v11H318zM338 671h11v39h-11zM481 671h11v39h-11z"/>
+<g class="c" font-size="24">
+<text x="415" y="754">nobody waits</text>
+<text x="685" y="754">one caller at a time</text>
+<text x="1020" y="754">Kiln 3</text>
+</g>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="At 9:00 Ines calls fire on a cold kiln and it lights. At 9:04 Theo calls fire while it is firing and gets false back at once.">
+<rect class="floor" x="-1000" y="762" width="2390" height="38"/>
+<text x="20" y="44" font-size="31">Light only a cold kiln.</text>
+
+<use href="#kiln" transform="translate(-258.2 399.9) scale(.51)"/>
+<rect class="slab" x="20" y="320" width="350" height="110"/>
+<rect class="hole" x="58" y="320" width="64" height="110"/>
+<rect class="stop" x="200" y="320" width="170" height="110"/>
+<g class="c">
+<text x="90" y="85" font-size="18">9:00</text>
+<text x="90" y="127" font-size="31">Ines</text>
+<text x="280" y="85" font-size="18">9:04</text>
+<text x="280" y="127" font-size="31">Theo</text>
+<text class="cream" x="161" y="360" font-size="26">cold?</text>
+<text class="gold" x="161" y="406" font-size="28" font-weight="700">yes</text>
+<text class="cream" x="285" y="373" font-size="50" font-weight="700">no</text>
+<text class="cream" x="285" y="415" font-size="18">nobody waits</text>
+<text x="262" y="787" font-size="17">Kiln 3</text>
+</g>
+<text x="112" y="453" font-size="15">one caller at a time</text>
+
+<path class="lane run" d="M90 145V610a30 30 0 0 0 30 30H205"/>
+<path class="flow" d="M90 150V610a30 30 0 0 0 30 30H192"/>
+<path class="em" d="M73 480h34l-17 28z"/>
+<circle class="em" cx="90" cy="146" r="9"/>
+<use href="#fire" transform="translate(90 225) scale(.72)"/>
+
+<path class="lane" d="M230 145V265a50 50 0 0 0 50 50"/>
+<path class="lane back" d="M280 315a50 50 0 0 0 50-50V158"/>
+<circle cx="230" cy="146" r="9"/>
+<path class="stop" d="M314 163l16-26 16 26z" style="animation:none"/>
+<g class="t a"><g transform="scale(.72)"><use class="f1" href="#fire"/><use class="f2" href="#false"/></g></g>
+<g class="t b"><g transform="scale(.72)"><use class="f1" href="#fire"/><use class="f2" href="#false"/></g></g>
+</svg>
+</body>
+</html>

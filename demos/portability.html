@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Line moves house</title>
+<style id="scene">
+:root{--ink:#10262e;--sea:#dbe7e4;--sun:#ffce1f;--hot:#d23c12;--pale:#f4f8ef}
+html,body{margin:0;background:var(--sea)}
+body{overflow-x:hidden}
+svg{display:block;font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh}
+.tall{display:none;min-height:780px}
+
+/* the three grounds: a lighter crust over a darker body */
+.a1{fill:#3b9096}.a2{fill:#0e5560}
+.b1{fill:#6d76bd}.b2{fill:#373e7d}
+.c1{fill:#7d9a5c}.c2{fill:#3c5630}
+
+.hot{fill:var(--hot)}
+.ghost{fill:var(--sun);fill-opacity:.3;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:9 7}
+.shell{fill:var(--sun);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.arrow{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.on{fill:var(--pale)}
+.mid{text-anchor:middle}
+.b{font-weight:700}
+.time{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;fill:var(--sun)}
+.off{fill:none;stroke:var(--pale);stroke-opacity:.6;stroke-width:2}
+.lamp{fill:#a8f06a}
+
+.wide .head{font-size:40px;letter-spacing:-.5px}
+.wide .name{font-size:32px}
+.wide .sub{font-size:20px}
+.wide .set{font-size:20px}
+.wide .rows{font-size:24px}
+.tall .head{font-size:23px}
+.tall .name{font-size:17px}
+.tall .sub{font-size:14px}
+.tall .rows{font-size:15px}
+
+/* one app, carried from ground to ground */
+.wide{--a:translate(230px,510px);--au:translate(230px,412px);
+--b:translate(640px,510px);--bu:translate(640px,412px);
+--c:translate(1050px,510px);--cu:translate(1050px,412px)}
+.tall{--a:translate(113px,205px);--au:translate(91px,205px);
+--b:translate(113px,435px);--bu:translate(91px,435px);
+--c:translate(113px,665px);--cu:translate(91px,665px)}
+.app{transform:var(--b);animation:move 20s ease-in-out -5s infinite}
+@keyframes move{
+0%,14%{transform:var(--a)}
+17%{transform:var(--au)}
+22%{transform:var(--bu)}
+25%,39%{transform:var(--b)}
+42%{transform:var(--bu)}
+47%{transform:var(--cu)}
+50%,64%{transform:var(--c)}
+67%{transform:var(--cu)}
+72%{transform:var(--bu)}
+75%,89%{transform:var(--b)}
+92%{transform:var(--bu)}
+97%{transform:var(--au)}
+100%{transform:var(--a)}}
+.ra,.rc{opacity:0}
+.ra{animation:ra 20s linear -5s infinite}
+.rb{animation:rb 20s linear -5s infinite}
+.rc{animation:rc 20s linear -5s infinite}
+@keyframes ra{0%,14%{opacity:1}15%,99%{opacity:0}100%{opacity:1}}
+@keyframes rb{0%,24%{opacity:0}25%,39%{opacity:1}40%,74%{opacity:0}75%,89%{opacity:1}90%,100%{opacity:0}}
+@keyframes rc{0%,49%{opacity:0}50%,64%{opacity:1}65%,100%{opacity:0}}
+
+@media (max-width:899px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.app,.ra,.rb,.rc{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="pa" d="M-180 70a30 24 0 0 1 60 0a30 24 0 0 1 60 0a30 24 0 0 1 60 0a30 24 0 0 1 60 0a30 24 0 0 1 60 0a30 24 0 0 1 60 0V1400H-180z"/>
+<path id="pb" d="M-180 70l20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24 20-24 20 24V1400H-180z"/>
+<path id="pc" d="M-180 46h40v24h40v-24h40v24h40v-24h40v24h40v-24h40v24h40v-24h40V1400H-180z"/>
+<path id="fit" d="M-150 0H-100V-22H-60V0H60V-22H100V0H150V73H-150z"/>
+<path id="body" d="M-136-285H136a14 14 0 0 1 14 14V0H100V-22H60V0H-60V-22H-100V0H-150V-271a14 14 0 0 1 14-14z"/>
+<path id="fitT" d="M85-95H160V95H85V60H69V30H85V-30H69V-60H85z"/>
+<path id="bodyT" d="M-75-95H75a10 10 0 0 1 10 10V-60H69V-30H85V30H69V60H85V85a10 10 0 0 1-10 10H-75a10 10 0 0 1-10-10V-85a10 10 0 0 1 10-10z"/>
+<path id="swap" d="M-32 0H32M-19-13L-32 0-19 13M19-13L32 0 19 13"/>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry departures app is lifted from one cloud provider to another and to an own server. The app is unchanged; only a thin orange adapter differs in each place.">
+<text class="head b" x="50" y="86">Same app everywhere. <tspan class="hot">Only the orange part is new.</tspan></text>
+
+<g transform="translate(230 510)">
+<use href="#fit" class="hot"/><use href="#pa" class="a1"/><use href="#pa" class="a2" y="26"/>
+<use href="#body" class="ghost"/>
+<g class="on"><text class="set b mid" y="31">40 lines of set-up</text>
+<text class="name b" x="-150" y="154">Nimbora</text><text class="sub" x="-150" y="184">cloud provider</text>
+<circle class="off" cx="-142" cy="229" r="8"/><g class="ra"><circle class="lamp" cx="-142" cy="229" r="9"/><text class="sub b" x="-122" y="236">running</text></g></g>
+</g>
+
+<g transform="translate(640 510)">
+<use href="#fit" class="hot"/><use href="#pb" class="b1"/><use href="#pb" class="b2" y="26"/>
+<use href="#body" class="ghost"/>
+<g class="on"><text class="set b mid" y="31">55 lines of set-up</text>
+<text class="name b" x="-150" y="154">Ostrel</text><text class="sub" x="-150" y="184">another cloud provider</text>
+<circle class="off" cx="-142" cy="229" r="8"/><g class="rb"><circle class="lamp" cx="-142" cy="229" r="9"/><text class="sub b" x="-122" y="236">running</text></g></g>
+</g>
+
+<g transform="translate(1050 510)">
+<use href="#fit" class="hot"/><use href="#pc" class="c1"/><use href="#pc" class="c2" y="26"/>
+<use href="#body" class="ghost"/>
+<g class="on"><text class="set b mid" y="31">48 lines of set-up</text>
+<text class="name b" x="-150" y="154">Harbour office</text><text class="sub" x="-150" y="184">own server, another OS</text>
+<circle class="off" cx="-142" cy="229" r="8"/><g class="rc"><circle class="lamp" cx="-142" cy="229" r="9"/><text class="sub b" x="-122" y="236">running</text></g></g>
+</g>
+
+<use href="#swap" class="arrow" x="435" y="365"/>
+<use href="#swap" class="arrow" x="845" y="365"/>
+
+<g class="app">
+<use href="#body" class="shell"/>
+<text class="b" x="-130" y="-245" font-size="26">Skerry Line</text>
+<path d="M78-257h52l-9 15H87zM92-260v-11h22v11z"/>
+<rect x="-130" y="-228" width="260" height="136" rx="6"/>
+<g class="rows on">
+<text class="time" x="-112" y="-189">14:20</text><text x="-22" y="-189">Holm</text>
+<text class="time" x="-112" y="-151">14:45</text><text x="-22" y="-151">Vassey</text>
+<text class="time" x="-112" y="-113">15:10</text><text x="-22" y="-113">Little Orr</text>
+</g>
+<text class="b mid" y="-52" font-size="19">0 of 18,240 lines changed</text>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ferry departures app is unplugged from one cloud provider and plugged into another, then into an own server. The app is unchanged; only a thin orange adapter differs in each place.">
+<text class="head b" x="27" y="44">Same app everywhere.</text>
+<text class="head b hot" x="27" y="77">Only the orange part is new.</text>
+
+<g transform="translate(0 205)">
+<use href="#fitT" class="hot" x="113"/>
+<g transform="translate(230) rotate(-90) scale(.575)"><use href="#pa" class="a1"/><use href="#pa" class="a2" y="26"/></g>
+<use href="#bodyT" class="ghost" x="113"/>
+<g class="on"><text class="b mid" x="227" y="-7" font-size="22">40</text><text class="sub b mid" x="227" y="20">lines</text>
+<text class="name b" x="294" y="-48">Nimbora</text><text class="sub" x="294" y="-24">cloud</text><text class="sub" x="294" y="-3">provider</text>
+<circle class="off" cx="300" cy="55" r="5"/><g class="ra"><circle class="lamp" cx="300" cy="55" r="6"/><text class="sub b" x="312" y="60">running</text></g></g>
+</g>
+
+<g transform="translate(0 435)">
+<use href="#fitT" class="hot" x="113"/>
+<g transform="translate(230) rotate(-90) scale(.575)"><use href="#pb" class="b1"/><use href="#pb" class="b2" y="26"/></g>
+<use href="#bodyT" class="ghost" x="113"/>
+<g class="on"><text class="b mid" x="227" y="-7" font-size="22">55</text><text class="sub b mid" x="227" y="20">lines</text>
+<text class="name b" x="294" y="-48">Ostrel</text><text class="sub" x="294" y="-24">another</text><text class="sub" x="294" y="-3">cloud</text>
+<circle class="off" cx="300" cy="55" r="5"/><g class="rb"><circle class="lamp" cx="300" cy="55" r="6"/><text class="sub b" x="312" y="60">running</text></g></g>
+</g>
+
+<g transform="translate(0 665)">
+<use href="#fitT" class="hot" x="113"/>
+<g transform="translate(230) rotate(-90) scale(.575)"><use href="#pc" class="c1"/><use href="#pc" class="c2" y="26"/></g>
+<use href="#bodyT" class="ghost" x="113"/>
+<g class="on"><text class="b mid" x="227" y="-7" font-size="22">48</text><text class="sub b mid" x="227" y="20">lines</text>
+<text class="name b" x="294" y="-63">Harbour</text><text class="name b" x="294" y="-38">office</text><text class="sub" x="294" y="-13">own server,</text><text class="sub" x="294" y="8">another OS</text>
+<circle class="off" cx="300" cy="55" r="5"/><g class="rc"><circle class="lamp" cx="300" cy="55" r="6"/><text class="sub b" x="312" y="60">running</text></g></g>
+</g>
+
+<use href="#swap" class="arrow" transform="translate(113 320) rotate(90) scale(.42)"/>
+<use href="#swap" class="arrow" transform="translate(113 550) rotate(90) scale(.42)"/>
+
+<g class="app">
+<use href="#bodyT" class="shell" style="stroke-width:3"/>
+<text class="b" x="-73" y="-65" font-size="18">Skerry Line</text>
+<rect x="-73" y="-52" width="136" height="90" rx="4"/>
+<g class="rows on">
+<text class="time" x="-65" y="-29">14:20</text><text x="-11" y="-29">Holm</text>
+<text class="time" x="-65" y="-2">14:45</text><text x="-11" y="-2">Vassey</text>
+<text class="time" x="-65" y="25">15:10</text><text x="-11" y="25">Little Orr</text>
+</g>
+<text class="b" x="-73" y="58" font-size="15">0 of 18,240</text>
+<text class="b" x="-73" y="80" font-size="15">lines changed</text>
+</g>
+</svg>
+</body>
+</html>

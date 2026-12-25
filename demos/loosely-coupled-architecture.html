@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skarvholm Ferries: new payment desk, shop still open</title>
+<style id="scene">
+:root{--ink:#12323f;--sea:#cfe0e0;--red:#ee4f27;--sun:#ffc83a;--teal:#17747c;--ok:#138a55}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+body{min-height:100vh;overflow-x:hidden}
+svg{display:block;overflow:visible;font-family:"Gill Sans","Gill Sans MT","Trebuchet MS",Calibri,sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100%;height:100vh}
+.tall{display:none;width:100%;height:max(100vh,min(205vw,800px))}
+body{overflow-y:auto}
+.wire{fill:none;stroke:var(--ink)}
+.name{font-weight:700}
+.wide .name{font-size:28px}
+.wide .sub{font-size:21px}
+.wide .big{font-size:40px}
+.tall .name{font-size:18px}
+.tall .sub{font-size:15px}
+.tall .big{font-size:23px}
+.dot{fill:var(--ok);animation:blink 3s ease-in-out infinite}
+.order{fill:var(--red)}
+.msg{fill:var(--sun)}
+.m{animation:9s linear infinite}
+.wide .a{animation-name:wa;animation-duration:5s;animation-direction:alternate}
+.wide .b{animation-name:wb}
+.wide .c{animation-name:wc;animation-duration:8s;animation-delay:-3s}
+.wide .o{animation-name:wo;animation-duration:14s;animation-delay:-5s}
+.tall .a{animation-name:ta;animation-duration:7s;animation-direction:alternate}
+.tall .b{animation-name:tb;animation-duration:8s;animation-delay:-3s}
+.tall .c{animation-name:tc;animation-duration:5s;animation-delay:-2s}
+.tall .o{animation-name:to;animation-duration:14s;animation-delay:-5s}
+.wide .bob{animation:wbob 5s ease-in-out infinite alternate}
+.tall .bob{animation:tbob 5s ease-in-out infinite alternate}
+@keyframes blink{50%{opacity:.35}}
+@keyframes wbob{from{transform:translate(0,-6px)}to{transform:translate(0,10px)}}
+@keyframes tbob{from{transform:translate(3px,0)}to{transform:translate(-5px,0)}}
+@keyframes wa{0%{transform:translate(195px,185px)}42%{transform:translate(195px,440px)}65%{transform:translate(345px,440px)}100%{transform:translate(345px,655px)}}
+@keyframes wb{0%{transform:translate(345px,655px)}18%{transform:translate(345px,440px)}79%{transform:translate(1085px,440px)}100%{transform:translate(1085px,195px)}}
+@keyframes wc{0%{transform:translate(345px,655px)}21%{transform:translate(345px,440px)}80%{transform:translate(935px,440px)}100%{transform:translate(935px,625px)}}
+@keyframes wo{0%{transform:translate(195px,185px);opacity:1}14%{transform:translate(195px,440px)}34%{transform:translate(578px,440px)}37%,94%{transform:translate(578px,489px);opacity:1}97%,100%{transform:translate(578px,489px);opacity:0}}
+@keyframes ta{0%{transform:translate(88px,110px)}14%{transform:translate(195px,110px)}86%{transform:translate(195px,635px)}100%{transform:translate(88px,635px)}}
+@keyframes tb{0%{transform:translate(88px,635px)}15%{transform:translate(195px,635px)}85%{transform:translate(195px,145px)}100%{transform:translate(302px,145px)}}
+@keyframes tc{0%{transform:translate(88px,635px)}42%{transform:translate(195px,635px)}57%{transform:translate(195px,600px)}100%{transform:translate(298px,600px)}}
+@keyframes to{0%{transform:translate(88px,110px);opacity:1}7%{transform:translate(195px,110px)}28%{transform:translate(195px,395px)}31%,94%{transform:translate(160px,395px);opacity:1}97%,100%{transform:translate(160px,395px);opacity:0}}
+@media (max-width:640px){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="env" stroke="#12323f" stroke-width="1.6" stroke-linejoin="round"><path d="M-13-9h26V9h-26z"/><path d="M-13-9L0 3 13-9" fill="none"/></g>
+
+<g id="shop">
+<path d="M-75-52H75V52H-75z" fill="#fff" stroke="#12323f" stroke-width="2.5"/>
+<path d="M-75-52H75v16H-75z"/>
+<path d="M-66-44h26" stroke="#cfe0e0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 10"/>
+<text y="-16" text-anchor="middle" font-size="14" font-weight="700">Skarvholm Ferries</text>
+<path d="M-54 8h34v12h-34zM-34-2h8v10h-8z" fill="#17747c"/>
+<path d="M-66 20H-4l-9 14h-45z"/>
+<path d="M-66 40H-4" stroke="#17747c" stroke-width="3" stroke-dasharray="11 6"/>
+<path d="M10 6h52v28H10z" fill="#ffc83a"/>
+<text x="36" y="25" text-anchor="middle" font-size="15" font-weight="700">Book</text>
+</g>
+
+<g id="board">
+<path d="M-75-52H75V52H-75z"/>
+<path d="M-66-17H66M-66 17H66" stroke="#4d6d78" stroke-width="1.5"/>
+<g font-family="Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="16" font-weight="700" fill="#fff">
+<text x="-62" y="-28" fill="#ffc83a">09:40 Skarv</text><text x="-62" y="6">11:15 Tarn</text><text x="-62" y="40">13:50 Skarv</text></g>
+</g>
+
+<path id="tk" d="M-75-35H75v24a11 11 0 0 0 0 22v24H-75V11a11 11 0 0 0 0-22z" fill="#ffc83a" stroke="#12323f" stroke-width="2.5" stroke-linejoin="round"/>
+<g id="tix">
+<use href="#tk" x="8" y="36"/><use href="#tk" x="4" y="18"/><use href="#tk"/>
+<text x="-54" y="-5" font-size="18" font-weight="700">Skarv</text>
+<text x="-54" y="16" font-size="15">Seat 14</text>
+<path d="M14-28V28" stroke="#12323f" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M26-20v40M33-20v40M41-20v40M47-20v40M54-20v40" stroke="#12323f" stroke-width="3"/>
+</g>
+
+<g id="texts">
+<path d="M-70-38H70V38H50L34 56V38H-70z" fill="#17747c" stroke="#12323f" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="#fff" font-size="17" font-weight="700"><text x="-55" y="-5">Boarding</text><text x="-55" y="17">at gate 3</text></g>
+</g>
+
+<g id="pay">
+<rect x="-55" y="-85" width="110" height="170" rx="13" fill="#ee4f27" stroke="#12323f" stroke-width="2.5"/>
+<path d="M-42-70h84v50h-84z"/>
+<text y="-33" text-anchor="middle" font-size="36" font-weight="700" fill="#fff">v5</text>
+<path d="M-42 1h84M-42 24h84M-42 47h84" stroke="#fff" stroke-width="14" stroke-dasharray="22 9"/>
+<path d="M-30 69h60" stroke="#12323f" stroke-width="4"/>
+</g>
+
+<path id="plug" d="M-18 0h36v10h-36zM-10.500 10h5v10h-5zM5.500 10h5v10h-5z"/>
+<path id="joint" d="M-32-20h64V0h-64z"/>
+<g id="socket"><use href="#joint"/><path d="M-20-21h11v15h-11zM9-21h11v15H9z" fill="#cfe0e0"/></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Ferry booking parts share one message line. Payment is unplugged for a new version while the web shop, timetable, tickets and texts keep running.">
+<path class="wire" stroke-width="20" d="M-3000 440H4280"/>
+<path class="wire" stroke-width="6" d="M195 185V440M345 440V655M935 440V625M1085 195V440"/>
+<use href="#joint" x="195" y="430"/><use href="#joint" x="1085" y="430"/>
+<use href="#joint" x="345" y="470"/><use href="#joint" x="935" y="470"/>
+<use href="#socket" x="640" y="430"/>
+<path class="wire" stroke-width="6" d="M540 448V521H740V448"/>
+<path class="wire" stroke-width="4" stroke-dasharray="3 7" d="M640 380V408"/>
+
+<g class="order"><use href="#env" transform="translate(640 489) scale(2)"/><use href="#env" transform="translate(702 489) scale(2)"/>
+<g class="m o" transform="translate(578 489)"><use href="#env" transform="scale(2)"/></g></g>
+<g class="msg">
+<g class="m a" transform="translate(270 440)"><use href="#env" transform="scale(2)"/></g>
+<g class="m b" transform="translate(1010 440)"><use href="#env" transform="scale(2)"/></g>
+<g class="m c" transform="translate(800 440)"><use href="#env" transform="scale(2)"/></g>
+</g>
+
+<use href="#shop" transform="translate(195 185) scale(1.75)"/>
+<use href="#board" transform="translate(345 655) scale(1.75)"/>
+<use href="#tix" transform="translate(935 625) scale(1.75)"/>
+<use href="#texts" transform="translate(1085 185) scale(1.8)"/>
+<g class="bob"><g transform="translate(660 184) rotate(6) scale(1.8)"><use href="#plug" y="85"/><use href="#pay"/></g></g>
+
+<text class="name" x="233" y="336">Web shop</text><circle class="dot" cx="240" cy="358" r="7"/><text class="sub" x="254" y="365">v31 running</text>
+<text class="name" x="383" y="500">Timetable</text><circle class="dot" cx="390" cy="522" r="7"/><text class="sub" x="404" y="529">v8 running</text>
+<text class="name" x="973" y="500">Tickets ×3</text><circle class="dot" cx="980" cy="522" r="7"/><text class="sub" x="994" y="529">v12 running</text>
+<text class="name" x="1123" y="336">Texts</text><circle class="dot" cx="1130" cy="358" r="7"/><text class="sub" x="1144" y="365">v5 running</text>
+<text class="name big" x="794" y="336">Payment</text><text class="sub" x="796" y="365">v4 out, v5 in</text>
+<text class="name" x="640" y="560" text-anchor="middle">Orders wait</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Ferry booking parts share one message line. Payment is unplugged for a new version while the web shop, timetable, tickets and texts keep running.">
+<path class="wire" stroke-width="14" d="M195-2000V2800"/>
+<path class="wire" stroke-width="5" d="M88 110H195M195 145H302M88 635H195M195 600H298"/>
+<use href="#socket" transform="translate(202 395) rotate(90) scale(.8)"/>
+<path class="wire" stroke-width="4" d="M190 371H66V419H190"/>
+<path class="wire" stroke-width="3" stroke-dasharray="2 4" d="M220 395H236"/>
+
+<g class="order"><use href="#env" transform="translate(122 395) scale(1.2)"/><use href="#env" transform="translate(86 395) scale(1.2)"/>
+<g class="m o" transform="translate(160 395)"><use href="#env" transform="scale(1.2)"/></g></g>
+<g class="msg">
+<g class="m a" transform="translate(195 260)"><use href="#env" transform="scale(1.2)"/></g>
+<g class="m b" transform="translate(195 330)"><use href="#env" transform="scale(1.2)"/></g>
+<g class="m c" transform="translate(195 560)"><use href="#env" transform="scale(1.2)"/></g>
+</g>
+
+<use href="#shop" x="88" y="110"/>
+<use href="#texts" x="302" y="145"/>
+<use href="#board" x="88" y="635"/>
+<use href="#tix" x="298" y="600"/>
+<g class="bob"><g transform="translate(315 401) rotate(5)"><use href="#plug" transform="translate(-55 0) rotate(90)"/><use href="#pay"/></g></g>
+
+<text class="name" x="13" y="184">Web shop</text><circle class="dot" cx="18" cy="199" r="5"/><text class="sub" x="28" y="204">v31 running</text>
+<text class="name" x="232" y="224">Texts</text><circle class="dot" cx="237" cy="239" r="5"/><text class="sub" x="247" y="244">v5 running</text>
+<text class="name big" x="252" y="516">Payment</text><text class="sub" x="253" y="536">v4 out, v5 in</text>
+<text class="name" x="66" y="443">Orders wait</text>
+<text class="name" x="13" y="709">Timetable</text><circle class="dot" cx="18" cy="724" r="5"/><text class="sub" x="28" y="729">v8 running</text>
+<text class="name" x="232" y="695">Tickets ×3</text><circle class="dot" cx="237" cy="710" r="5"/><text class="sub" x="247" y="715">v12 running</text>
+</svg>
+</body>
+</html>

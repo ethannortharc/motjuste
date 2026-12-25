@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerryline tickets: one edit in Fares</title>
+<style id="scene">
+:root{
+  --sea:#1d484f;--mist:#cbdcda;--ink:#10282c;--foam:#f6f3e6;--hot:#ff5b35;
+  --r:42px;--o:calc(var(--r)*.7);--c:calc(var(--r)*.3 - 3px);
+  --sign:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --code:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--mist);color:var(--ink);font-family:var(--sign);
+  height:100vh;height:100dvh;min-height:680px;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:18px;
+  padding:22px 32px 24px;
+}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap;font-size:19px;line-height:1.2}
+header b{font-size:26px;font-weight:700}
+
+/* the five parts, cut to fit each other */
+main{position:relative}
+article{
+  position:absolute;overflow:hidden;isolation:isolate;
+  background:var(--sea);color:var(--foam);
+  border:0 solid transparent;border-radius:3px;
+  left:calc(var(--l) + 2.5px);top:calc(var(--t) + 2.5px);
+  width:calc(var(--w) - 5px);height:calc(var(--h) - 5px);
+}
+.booking{--l:0%;--t:0%;--w:65%;--h:30%;--x:76.9%;--y:calc(100% - var(--o));--d:0s}
+.checkout{--l:65%;--t:0%;--w:35%;--h:70%;--x:var(--o);--y:71.4%;--d:.5s}
+.refunds{--l:35%;--t:70%;--w:65%;--h:30%;--x:23.1%;--y:var(--o);--d:1s}
+.reports{--l:0%;--t:30%;--w:35%;--h:70%;--x:calc(100% - var(--o));--y:28.6%;--d:1.5s}
+.fares{--l:35%;--t:30%;--w:30%;--h:40%;background:var(--hot);color:#240c05}
+
+/* the edit spreading into each neighbour */
+article:not(.fares)::before,article:not(.fares)::after{
+  content:"";position:absolute;z-index:-1;left:var(--x);top:var(--y);
+  width:calc(var(--r)*14);height:calc(var(--r)*14);
+  margin:calc(var(--r)*-7) 0 0 calc(var(--r)*-7);border-radius:50%;
+}
+article:not(.fares)::before{
+  background:radial-gradient(circle,
+    #ad3a21 0 calc(var(--r)*2.7),
+    #7d3b2d calc(var(--r)*2.7 + 1px) calc(var(--r)*4.5),
+    #4d4341 calc(var(--r)*4.5 + 1px) calc(var(--r)*6.5),
+    transparent calc(var(--r)*6.5 + 1px));
+}
+article:not(.fares)::after{
+  border:4px solid var(--hot);opacity:0;
+  animation:wave 6s linear var(--d) infinite;
+}
+@keyframes wave{
+  0%{transform:scale(.14);opacity:0}
+  6%{opacity:.95}
+  45%{opacity:.5}
+  62%,100%{transform:scale(1.25);opacity:0}
+}
+
+article div{padding:20px 24px}
+.booking div{width:53.8%}
+.refunds div{margin-left:46.2%}
+.reports div{position:absolute;left:0;right:0;bottom:0}
+h2{font-size:46px;line-height:1;font-weight:700;letter-spacing:-.01em}
+code{display:block;font:17px/1.35 var(--code);margin:9px 0 13px}
+del{text-decoration:line-through 3px var(--hot)}
+.tag{
+  display:inline-block;background:var(--hot);color:#240c05;
+  font-size:17px;line-height:1.2;font-weight:600;padding:4px 9px;
+  animation:tag 6s linear var(--d) infinite;
+}
+@keyframes tag{0%,16%,48%,100%{background:var(--hot)}26%,34%{background:var(--foam)}}
+
+.fares div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.fares h2{font-size:76px;line-height:.95}
+.fares code{display:flex;gap:12px;font-size:23px;margin:10px 0 14px}
+.fares del{text-decoration-color:#240c05}
+.fares ins{text-decoration:none;font-weight:700}
+.fares .tag{background:#240c05;color:var(--foam);animation:none}
+
+/* tabs: each part reaches inside the next */
+.k{
+  position:absolute;left:var(--x);top:var(--y);
+  width:calc(var(--r)*2);height:calc(var(--r)*2);
+  margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);
+  border-radius:50%;display:grid;place-items:center;
+  background:var(--sea);color:var(--foam);box-shadow:0 0 0 5px var(--mist);
+  font:15px/1 var(--code);
+}
+.up{transform:translateY(calc(var(--o)*-1));clip-path:inset(-6px -6px var(--c) -6px)}
+.dn{transform:translateY(var(--o));clip-path:inset(var(--c) -6px -6px -6px)}
+.lt{transform:translateX(calc(var(--o)*-1));clip-path:inset(-6px var(--c) -6px -6px)}
+.rt{transform:translateX(var(--o));clip-path:inset(-6px -6px -6px var(--c))}
+.f{background:var(--hot);color:#240c05;font-weight:700;animation:push 6s linear var(--d) infinite}
+@keyframes push{0%,14%,100%{background:var(--hot)}5%{background:#ffb194}}
+.n{animation:pass 6s linear var(--d) infinite}
+@keyframes pass{0%,26%,62%,100%{background:var(--sea)}36%,48%{background:#ad3a21}}
+
+/* one release, nobody goes alone */
+footer{display:flex;align-items:center;gap:22px;font-size:22px;line-height:1.15;font-weight:600}
+footer p{white-space:nowrap}
+ol{flex:1;display:flex;list-style:none;border:4px solid var(--ink);background:var(--ink);border-radius:3px}
+li{flex:1;text-align:center;padding:8px 2px;font-size:18px;background:var(--sea);color:var(--foam)}
+li+li{border-left:2px solid var(--ink)}
+li:first-child{background:var(--hot);color:#240c05}
+
+@media (max-width:760px){
+  :root{--r:30px}
+  body{padding:14px 12px;gap:12px}
+  header{font-size:15px}
+  header b{font-size:20px}
+  article div{padding:11px 8px 11px 9px}
+  h2{font-size:23px}
+  code{font-size:12px;margin:6px 0 9px}
+  .tag{font-size:13px;padding:3px 5px}
+  .fares div{padding:4px}
+  .fares h2{font-size:36px}
+  .fares code{flex-direction:column;gap:2px;font-size:18px;margin:8px 0 12px}
+  .fares code span{display:none}
+  .k{font-size:12px}
+  footer{flex-direction:column;align-items:stretch;gap:6px;font-size:17px}
+  ol{flex:none;border-width:3px}
+  li{font-size:13px;padding:7px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header><b>Skerryline ferry tickets</b><span>Built in three weeks, part wired to part</span></header>
+
+<main>
+  <article class="booking"><div><h2>Booking</h2><code>hold(seat, fares.<del>price</del>)</code><span class="tag">must change too</span></div></article>
+  <article class="checkout"><div><h2>Checkout</h2><code>total = fares.<del>price</del></code><span class="tag">must change too</span></div></article>
+  <article class="refunds"><div><h2>Refunds</h2><code>owed = fares.<del>price</del></code><span class="tag">must change too</span></div></article>
+  <article class="reports"><div><h2>Reports</h2><code>sales += fares.<del>price</del></code><span class="tag">must change too</span></div></article>
+  <article class="fares"><div><h2>Fares</h2><code><del>price</del><span>→</span><ins>cents</ins></code><span class="tag">one line edited</span></div></article>
+
+  <i class="k n lt" style="--x:65%;--y:12%;--d:.5s">paid</i>
+  <i class="k n up" style="--x:84%;--y:70%;--d:1s">owed</i>
+  <i class="k n rt" style="--x:35%;--y:87%;--d:1.5s">month</i>
+  <i class="k n dn" style="--x:17%;--y:30%;--d:0s">seats</i>
+  <i class="k f up" style="--x:50%;--y:30%;--d:0s">cents</i>
+  <i class="k f rt" style="--x:65%;--y:50%;--d:.5s">cents</i>
+  <i class="k f dn" style="--x:50%;--y:70%;--d:1s">cents</i>
+  <i class="k f lt" style="--x:35%;--y:50%;--d:1.5s">cents</i>
+</main>
+
+<footer>
+  <p>All five ship at once, Sunday 02:00</p>
+  <ol><li>Fares</li><li>Booking</li><li>Checkout</li><li>Refunds</li><li>Reports</li></ol>
+</footer>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Thursday Boat</title>
+<style id="scene">
+:root{--ink:#1f2a3a;--sky:#d3e4e6;--calm:#f1f5ea;--sea:#2a6f79;--deep:#0b3f4a;--foam:#eaf6f3;--ok:#f4b73b;--over:#d8341c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sky)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{display:block;width:100%;height:100vh}
+.wide{min-height:600px}
+.tall{display:none;min-height:min(205vw,800px)}
+text{fill:var(--ink)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.hull{fill:var(--ink)}
+.belly{fill:#fbf8ee}
+.cabin{fill:#fbf8ee;stroke:var(--ink);stroke-width:3}
+.box{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.slat{stroke:var(--ink);stroke-width:2.5;fill:none}
+.ghost{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 5;opacity:.65}
+.ok{fill:var(--ok)}
+.over{fill:var(--over)}
+.max{fill:#fbf8ee;font-size:18px;font-weight:700;text-anchor:middle}
+.sky2{fill:var(--calm)}
+.base{fill:var(--sea)}
+.water{fill:var(--deep);opacity:.6}
+.arrow{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wet text,.wet{fill:var(--foam)}
+.wet .hot{fill:#ff9275}
+.red{fill:#b92812}
+.h{font-weight:800;letter-spacing:-.02em}
+.n{font-weight:800}
+.wide .h{font-size:48px}
+.wide .s{font-size:22px;font-weight:500}
+.wide .t{font-size:18px;font-weight:600}
+.wide .n{font-size:42px}
+.wide .hot{font-size:54px}
+.wide .q{font-size:31px;font-weight:800;letter-spacing:-.01em}
+.tall .h{font-size:26px}
+.tall .s{font-size:14.5px;font-weight:500}
+.tall .t{font-size:14px;font-weight:600}
+.tall .n{font-size:26px}
+.tall .hot{font-size:32px}
+.tall .q{font-size:22px;font-weight:800}
+.bob{animation:bob 5s ease-in-out infinite alternate}
+.rock{animation:rock 4.5s ease-in-out infinite alternate}
+.fall{animation:fall 12s linear infinite}
+@keyframes bob{from{transform:translateY(-1.5px)}to{transform:translateY(2px)}}
+@keyframes rock{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+@keyframes fall{
+0%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+4%,12%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}
+16%{transform:translate(calc(var(--x)*.6),calc(var(--y)*.95)) rotate(18deg)}
+23%{transform:translate(0,10px) rotate(6deg)}
+29%{transform:translate(0,-4px) rotate(-4deg)}
+36%{transform:translate(0,2px) rotate(2deg)}
+58%{transform:translate(0,-2px) rotate(-2deg)}
+82%{transform:translate(0,0);opacity:1}
+90%{transform:translate(0,-34px);opacity:0}
+100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+}
+@media (max-width:899px){.wide,.max{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.bob,.rock,.fall{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="c"><rect class="box" x="-18.5" y="-18.5" width="37" height="37"/><path class="slat" d="M-18-6H18M-18 7H18"/></g>
+<rect id="g" class="ghost" x="-16" y="-17" width="32" height="32"/>
+<g id="boat">
+<rect class="hull" x="23" y="-62" width="11" height="18"/>
+<rect class="cabin" x="10" y="-46" width="38" height="48"/>
+<rect class="hull" x="19" y="-36" width="20" height="14"/>
+<path class="hull" d="M-2-6H7V0H176L195-11 173 53Q167 65 150 65H28Q12 65 9 53Z"/>
+<path class="belly" d="M8 36H176L170 52Q165 62 150 62H28Q14 62 12 52Z"/>
+</g>
+<g id="row"><use href="#c" x="80" y="-20"/><use href="#c" x="120" y="-20"/><use href="#c" x="160" y="-20"/></g>
+<g id="none"><use href="#g" x="80" y="-20"/><use href="#g" x="120" y="-20"/><use href="#g" x="160" y="-20"/></g>
+<g id="level"><use href="#boat"/><use href="#row" class="ok"/></g>
+
+<g id="early">
+<g transform="translate(36 352)"><g class="bob"><use href="#boat"/><use href="#c" class="ok" x="80" y="-20"/><use href="#g" x="120" y="-20"/><use href="#g" x="160" y="-20"/><text class="max" x="92" y="25">max 3</text></g></g>
+<g transform="translate(246 359)"><g class="bob"><use href="#boat"/><use href="#c" class="ok" x="80" y="-20"/><use href="#c" class="ok" x="120" y="-20"/><use href="#g" x="160" y="-20"/><text class="max" x="92" y="25">max 3</text></g></g>
+<g transform="translate(456 346)"><g class="bob"><use href="#boat"/><use href="#none"/><text class="max" x="92" y="25">max 3</text></g></g>
+</g>
+
+<g id="late">
+<g transform="translate(775 398) rotate(5)"><g class="rock"><g transform="translate(-95 0)">
+<use href="#boat"/><use href="#row" class="ok"/><use href="#row" class="over" x="3" y="-40"/><use href="#row" class="over" x="-1" y="-80"/>
+</g></g></g>
+<g class="over">
+<g transform="translate(905 398)"><g class="fall" style="--x:-53px;--y:-134px;--r:-9deg"><use href="#c" transform="rotate(14)"/></g></g>
+<g transform="translate(960 409)"><g class="fall" style="--x:-108px;--y:-145px;--r:27deg;animation-delay:-4s"><use href="#c" transform="rotate(-22)"/></g></g>
+<g transform="translate(1015 397)"><g class="fall" style="--x:-163px;--y:-133px;--r:-3deg;animation-delay:-8s"><use href="#c" transform="rotate(8)"/></g></g>
+</g>
+<g transform="translate(1060 346)"><g class="bob"><use href="#boat"/><use href="#none"/><text class="max" x="92" y="25">max 3</text></g></g>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A cargo boat built for 3 crates a day carries 1, 2, 0, 12 and 0 crates across a week. The uneven load overburdens Thursday's boat, which sinks past its load line and drops crates in the sea, while other trips run empty. Below, the same 15 crates go 3 a day and nothing is lost.">
+<rect class="base" x="-3000" y="400" width="7000" height="190"/>
+<use href="#early"/><use href="#late"/>
+<rect class="water" x="-3000" y="400" width="7000" height="190"/>
+
+<text class="h" x="38" y="102">Uneven</text>
+<text class="s" x="40" y="152">15 crates, one week</text>
+<text class="t mid" x="412" y="70">forces</text>
+<path class="arrow" d="M250 87H574M562 77 574 87 562 97"/>
+<text class="h mid red" x="775" y="102">Overburdened</text>
+<text class="s mid" x="775" y="152">takes 3, gets 12</text>
+<text class="t mid" x="1002" y="70">makes</text>
+<path class="arrow" d="M972 87H1032M1020 77 1032 87 1020 97"/>
+<text class="h" x="1050" y="102">Waste</text>
+<text class="s" x="1052" y="152">3 lost, 9 spaces idle</text>
+
+<g class="wet mid">
+<text class="t" x="131" y="500">Mon</text><text class="n" x="131" y="567">1</text>
+<text class="t" x="341" y="500">Tue</text><text class="n" x="341" y="567">2</text>
+<text class="t" x="551" y="500">Wed</text><text class="n" x="551" y="567">0</text>
+<text class="t" x="775" y="500">Thu</text><text class="n hot" x="775" y="567">12</text>
+<text class="t" x="960" y="500">Fished out weekly,</text><text class="t" x="960" y="528">back weekly</text>
+<text class="t" x="1155" y="500">Fri</text><text class="n" x="1155" y="567">0</text>
+</g>
+
+<rect class="sky2" x="-3000" y="590" width="7000" height="122"/>
+<rect class="base" x="-3000" y="712" width="7000" height="3000"/>
+<g transform="translate(360 687.5) scale(.68)"><use href="#level"/><use href="#level" x="262"/><use href="#level" x="524"/><use href="#level" x="786"/><use href="#level" x="1048"/></g>
+<rect class="water" x="-3000" y="712" width="7000" height="3000"/>
+<text class="q" x="40" y="639">Same 15 crates,</text>
+<text class="q" x="40" y="686">3 a day</text>
+<g class="wet">
+<text class="t" x="40" y="768">Nothing to fish out</text>
+<g class="mid"><text class="t" x="425" y="768">Mon 3</text><text class="t" x="603" y="768">Tue 3</text><text class="t" x="781" y="768">Wed 3</text><text class="t" x="959" y="768">Thu 3</text><text class="t" x="1137" y="768">Fri 3</text></g>
+</g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A boat built for 3 crates a day carries 1, 2, 0, 12 and 0. The uneven week overburdens Thursday's boat, which drops crates in the sea while other trips run empty. The same 15 crates at 3 a day lose nothing.">
+<rect class="base" x="-2000" y="165" width="5000" height="67"/>
+<use href="#early" transform="translate(-9.6 -75) scale(.6)"/>
+<rect class="water" x="-2000" y="165" width="5000" height="67"/>
+<text class="h" x="14" y="44">Uneven</text>
+<text class="s" x="14" y="73">15 crates, one week</text>
+<g class="wet mid">
+<text class="t" x="69" y="216">Mon <tspan class="n">1</tspan></text>
+<text class="t" x="195" y="216">Tue <tspan class="n">2</tspan></text>
+<text class="t" x="321" y="216">Wed <tspan class="n">0</tspan></text>
+</g>
+
+<rect class="base" x="-2000" y="450" width="5000" height="106"/>
+<use href="#late" transform="translate(-384 210) scale(.6)"/>
+<rect class="water" x="-2000" y="450" width="5000" height="106"/>
+<path class="arrow" d="M22 242V268M15 261 22 268 29 261"/>
+<text class="t" x="38" y="260">forces</text>
+<text class="h red" x="14" y="302">Overburdened</text>
+<text class="s" x="14" y="331">takes 3, gets 12</text>
+<text class="t mid" x="252" y="281">makes</text>
+<path class="arrow" d="M228 294H276M269 287 276 294 269 301"/>
+<text class="h end" x="376" y="302">Waste</text>
+<text class="s end" x="376" y="331">3 lost, 9 idle</text>
+<g class="wet mid">
+<text class="t" x="81" y="534">Thu <tspan class="n hot">12</tspan></text>
+<text class="t" x="195" y="510">Fished out,</text><text class="t" x="195" y="534">back weekly</text>
+<text class="t" x="309" y="534">Fri <tspan class="n">0</tspan></text>
+</g>
+
+<rect class="sky2" x="-2000" y="556" width="5000" height="134"/>
+<rect class="base" x="-2000" y="690" width="5000" height="3000"/>
+<g transform="translate(12 677) scale(.36)"><use href="#level"/><use href="#level" x="207"/><use href="#level" x="414"/><use href="#level" x="621"/><use href="#level" x="828"/></g>
+<rect class="water" x="-2000" y="690" width="5000" height="3000"/>
+<text class="q" x="14" y="606">Same 15 crates, 3 a day</text>
+<g class="wet mid">
+<text class="t" x="46" y="730">Mon 3</text><text class="t" x="121" y="730">Tue 3</text><text class="t" x="195" y="730">Wed 3</text><text class="t" x="270" y="730">Thu 3</text><text class="t" x="344" y="730">Fri 3</text>
+<text class="s" x="195" y="768">Nothing to fish out</text>
+</g>
+</svg>
+</body>
+</html>

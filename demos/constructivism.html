@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Read Louder: Tallow Street Library Drive</title>
+<style id="core">
+.constructivism {
+  --constructivism-red: #d1261b;    /* the one loud colour */
+  --constructivism-ink: #16130f;    /* warm black */
+  --constructivism-paper: #efe5cf;  /* unbleached stock, also used for type on colour */
+  --constructivism-angle: -30deg;   /* every beam, bar and word follows this */
+  --constructivism-x: 380px;        /* where the diagonal starts, in viewBox units */
+  --constructivism-y: 530px;
+  --constructivism-face: Impact, Haettenschweiler, "Franklin Gothic Heavy", "Roboto Condensed", "Arial Narrow", sans-serif;
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--constructivism-ink);
+  background: var(--constructivism-paper);
+}
+/* tilted drawing space: x runs along the diagonal, y across it */
+.constructivism__axis {
+  transform: translate(var(--constructivism-x), var(--constructivism-y)) rotate(var(--constructivism-angle));
+}
+/* three flat inks and a halftone */
+.constructivism__red { fill: var(--constructivism-red); }
+.constructivism__ink { fill: var(--constructivism-ink); }
+.constructivism__paper { fill: var(--constructivism-paper); }
+.constructivism__tone { fill: url(#constructivism-dots); }
+/* scissored edge for montage pieces */
+.constructivism__cut {
+  stroke: var(--constructivism-paper);
+  stroke-width: 12;
+  paint-order: stroke;
+}
+/* live type for bars and discs */
+.constructivism__type {
+  font: 900 22px/1 var(--constructivism-face);
+  font-synthesis: none;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+/* worn letterpress: wobbly edges, specks of missing ink */
+.constructivism__print { filter: url(#constructivism-rough); }
+</style>
+<style id="scene">
+body { margin: 0; }
+.scene { position: relative; width: 1280px; height: 800px; overflow: hidden; }
+.scene__art { position: absolute; inset: 0; background: none; }
+.scene__books use:nth-child(even) { color: var(--constructivism-red); }
+.scene__line { fill: none; stroke: var(--constructivism-ink); stroke-width: 2.5; }
+.scene__bars { font-size: 30px; }
+.scene__small { letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="scene">
+<!-- use:start -->
+<svg class="constructivism" viewBox="0 0 1280 800" role="img" aria-label="Poster: Read Louder">
+  <defs>
+    <pattern id="constructivism-dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="2.3" fill="currentColor"/></pattern>
+    <filter id="constructivism-rough" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="800" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 12 -3.1" result="specks"/>
+      <feComposite in="edge" in2="specks" operator="in"/>
+    </filter>
+    <!-- block letters, 60 x 100 -->
+    <g fill-rule="evenodd">
+      <path id="constructivism-r" d="M0 0H44L60 16V46L50 56 60 66V100H38V64H22V100H0ZM22 20V44H38V20Z"/>
+      <path id="constructivism-e" d="M0 0H56V20H22V40H50V60H22V80H56V100H0Z"/>
+      <path id="constructivism-a" d="M16 0H44L60 16V100H38V66H22V100H0V16ZM22 20V46H38V20Z"/>
+      <path id="constructivism-d" d="M0 0H44L60 16V84L44 100H0ZM22 20V80H38V20Z"/>
+      <path id="constructivism-l" d="M0 0H22V80H54V100H0Z"/>
+      <path id="constructivism-o" d="M16 0H44L60 16V84L44 100H16L0 84V16ZM22 20V80H38V20Z"/>
+      <path id="constructivism-u" d="M0 0H22V80H38V0H60V84L44 100H16L0 84Z"/>
+    </g>
+  </defs>
+  <g class="constructivism__print">
+    <circle class="constructivism__ink" cx="165" cy="635" r="165"/>
+    <circle class="constructivism__ink" cx="1130" cy="690" r="190"/>
+    <g class="constructivism__axis">
+      <path class="constructivism__tone" d="M-120 0L900 449V500Z"/>
+      <path class="constructivism__red" d="M-120 0H1120L900 449Z"/>
+      <path class="constructivism__ink" d="M-120 0H1120V14H-120Z"/>
+      <path class="constructivism__red" d="M-136 -560H-122V-141H-136Z"/>
+      <g class="constructivism__ink" transform="translate(-110 -365) scale(1.7)">
+        <use href="#constructivism-r"/><use href="#constructivism-e" x="66"/><use href="#constructivism-a" x="132"/><use href="#constructivism-d" x="198"/>
+      </g>
+      <g class="constructivism__paper">
+        <use href="#constructivism-l" transform="translate(140 22) scale(.78)"/>
+        <use href="#constructivism-o" transform="translate(194 22) scale(1.02)"/>
+        <use href="#constructivism-u" transform="translate(263 22) scale(1.32)"/>
+        <use href="#constructivism-d" transform="translate(351 22) scale(1.71)"/>
+        <use href="#constructivism-e" transform="translate(464 22) scale(2.21)"/>
+        <use href="#constructivism-r" transform="translate(609 22) scale(2.85)"/>
+      </g>
+      <path class="constructivism__ink" d="M-110 -175H328V-141H-110Z"/>
+      <text class="constructivism__type constructivism__paper" x="-96" y="-149" textLength="412" lengthAdjust="spacingAndGlyphs">Tallow Street Library Drive</text>
+    </g>
+  </g>
+</svg>
+<!-- use:end -->
+<svg class="constructivism scene__art" viewBox="0 0 1280 800" role="img" aria-label="A shouting reader with a megaphone; books grow taller along the beam while small figures climb them. Bring one book, take two home, read it aloud. 40 nights, open till dawn.">
+  <defs>
+    <symbol id="book" viewBox="0 0 30 100" preserveAspectRatio="none">
+      <path fill="currentColor" d="M0 0H30V100H0Z"/>
+      <path class="constructivism__paper" d="M0 9H30V12H0ZM0 16H30V18H0ZM0 85H30V89H0ZM10 30H20V64H10Z"/>
+    </symbol>
+    <g id="climber">
+      <path class="constructivism__ink" d="M-15 8L-6 -28 -8 -50H8V-28L17 -12 14 -8H8L1 -24 -8 9ZM2 -50L13 -72 18 -69 8 -40Z"/>
+      <circle class="constructivism__ink" cy="-58" r="6.5"/>
+      <path class="constructivism__red" d="M6 -80l18 -5 4 13 -18 5z"/>
+    </g>
+  </defs>
+  <g class="constructivism__print">
+    <g class="constructivism__axis">
+      <path class="constructivism__red" d="M-110 -387H328V-377H-110Z"/>
+
+      <g class="scene__books">
+        <use href="#book" x="48" y="-36" width="24" height="36"/>
+        <use href="#book" x="74" y="-44" width="28" height="44"/>
+        <use href="#book" x="104" y="-54" width="26" height="54"/>
+        <use href="#book" x="132" y="-62" width="38" height="62"/>
+        <use href="#book" x="172" y="-76" width="32" height="76"/>
+        <use href="#book" x="206" y="-86" width="44" height="86"/>
+        <use href="#book" x="252" y="-100" width="38" height="100"/>
+        <use href="#book" x="292" y="-110" width="54" height="110"/>
+        <use href="#book" x="348" y="-128" width="66" height="128"/>
+        <use href="#book" x="416" y="-146" width="50" height="146"/>
+        <use href="#book" x="468" y="-160" width="76" height="160"/>
+        <use href="#book" x="546" y="-182" width="60" height="182"/>
+        <use href="#book" x="608" y="-200" width="88" height="200"/>
+        <use href="#book" x="698" y="-222" width="70" height="222"/>
+        <use href="#book" x="770" y="-240" width="96" height="240"/>
+        <use href="#book" x="868" y="-270" width="110" height="270"/>
+        <use href="#book" x="980" y="-300" width="120" height="300"/>
+      </g>
+      <use href="#climber" transform="translate(381 -128) rotate(30) scale(.8)"/>
+      <use href="#climber" transform="translate(441 -146) rotate(30) scale(.8)"/>
+      <use href="#climber" transform="translate(506 -160) rotate(30) scale(.8)"/>
+      <use href="#climber" transform="translate(576 -182) rotate(30) scale(.8)"/>
+
+      <!-- the reader -->
+      <path class="constructivism__paper" d="M-222 -92L-208 -58 -213 -46 -182 -16 -201 -8 -195 2 -224 12 -197 22 -204 48 -238 57 -250 104 -358 90 -322 10 -300 -80Z"/>
+      <path class="constructivism__tone" d="M-204 48L-238 57 -250 104 -358 90 -322 10 -262 0 -240 34Z"/>
+      <path class="constructivism__ink" d="M-244 -64L-210 -59 -212 -53 -242 -56ZM-238 -48L-215 -44 -232 -36Z"/>
+      <path class="constructivism__ink constructivism__cut" d="M-210 -92L-250 -66 -264 -30 -258 6 -296 32 -330 42 -358 0 -350 -70 -310 -118 -250 -126Z"/>
+      <path class="constructivism__red constructivism__cut" d="M-250 92L-356 74 -460 90 -180 230Z"/>
+
+      <!-- the megaphone -->
+      <path class="constructivism__red constructivism__cut" d="M-172 -15L14 -92V92L-172 15Z"/>
+      <path class="constructivism__paper" d="M-172 -9L14 -66V-46L-172 -5Z"/>
+      <path class="constructivism__tone" d="M-172 1L14 0V40L-172 7Z"/>
+      <path class="constructivism__ink" d="M-172 7L14 40V92L-172 15ZM-190 -22H-170V22H-190Z"/>
+      <path class="constructivism__ink constructivism__cut" d="M14 -104H32V104H14Z"/>
+
+      <!-- arm and fist -->
+      <path class="constructivism__red constructivism__cut" d="M-132 84H-62L-160 235 -320 150Z"/>
+      <path class="constructivism__paper" d="M-132 72V22H-117V18H-102V16H-87V20H-70V72Z"/>
+      <path class="scene__line" d="M-117 20V50M-102 17V52M-87 18V50M-132 54L-96 60"/>
+      <path class="constructivism__ink" d="M-138 70H-60V88H-138Z"/>
+
+      <!-- bars -->
+      <path class="constructivism__red" d="M-40 215H290V251H-40ZM80 307H410V343H80Z"/>
+      <path class="constructivism__ink" d="M20 261H350V297H20Z"/>
+      <g class="constructivism__paper">
+        <text class="constructivism__type scene__bars" x="-24" y="245" textLength="300" lengthAdjust="spacingAndGlyphs">Bring one book</text>
+        <text class="constructivism__type scene__bars" x="36" y="291" textLength="300" lengthAdjust="spacingAndGlyphs">Take two home</text>
+        <text class="constructivism__type scene__bars" x="96" y="337" textLength="300" lengthAdjust="spacingAndGlyphs">Read it aloud</text>
+        <!-- 40, cut from the same block letters as the slogan -->
+        <g transform="translate(496 384) scale(1.19 1.12)">
+          <path d="M0 0H22V46H38V0H60V100H38V66H0Z"/>
+          <use href="#constructivism-o" x="66"/>
+        </g>
+        <text class="constructivism__type scene__small" style="font-size:44px" x="496" y="545" textLength="150" lengthAdjust="spacingAndGlyphs">nights</text>
+      </g>
+      <text class="constructivism__type constructivism__red scene__small" x="496" y="578" textLength="150" lengthAdjust="spacingAndGlyphs">Open till dawn</text>
+    </g>
+  </g>
+</svg>
+</div>
+</body>
+</html>

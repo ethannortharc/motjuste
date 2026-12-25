@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Steepwell: tasting notes</title>
+<style id="core">
+.flow-layout {
+  --flow-gap: .5em;                                  /* one gap, between items and between rows */
+  --flow-height: max(44px, 2.4em);                   /* shared by every item */
+  --flow-pad: .9em;                                  /* space left and right of the text */
+  --flow-size: clamp(16px, 9px + 1.2vw, 24px);       /* text size, everything scales with it */
+  --flow-radius: 99px;                               /* corner rounding */
+  --flow-ink: #182a23;                               /* text, dot and ring */
+  --flow-persimmon: #f2794b;
+  --flow-butter: #f7d774;
+  --flow-sage: #a9c5a1;
+
+  display: flex;
+  flex-wrap: wrap;                                   /* continue on the next row */
+  justify-content: flex-start;                       /* leave the row ends ragged */
+  gap: var(--flow-gap);
+  font: 500 var(--flow-size)/1.2 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  color: var(--flow-ink);
+}
+.flow-layout__item {
+  --flow-tint: var(--flow-persimmon);
+  flex: none;                                        /* keep the natural width */
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--flow-height);
+  padding: 0 var(--flow-pad);
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
+  border-radius: var(--flow-radius);
+  background: var(--flow-tint);
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+.flow-layout__item--butter { --flow-tint: var(--flow-butter); }
+.flow-layout__item--sage { --flow-tint: var(--flow-sage); }
+.flow-layout__item:hover { background: color-mix(in srgb, var(--flow-tint), white 28%); }
+.flow-layout__item:has(:checked) { box-shadow: inset 0 0 0 3px var(--flow-ink); }
+.flow-layout__item:has(:focus-visible) { outline: 3px solid var(--flow-ink); outline-offset: 3px; }
+.flow-layout__item input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: .6em;
+  height: .6em;
+  margin: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  color: inherit;
+  outline: 0;
+  cursor: inherit;
+}
+.flow-layout__item input:checked { background: currentColor; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.table {
+  min-height: 100vh;
+  display: flex;
+  background: #1f3a30 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Cdefs%3E%3CradialGradient id='t' cx='.42' cy='.38' r='.7'%3E%3Cstop stop-color='%23f7b155'/%3E%3Cstop offset='.6' stop-color='%23ea7a3c'/%3E%3Cstop offset='1' stop-color='%23c4502a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='250' cy='250' r='240' fill='%23a9c5a1'/%3E%3Ccircle cx='250' cy='250' r='212' fill='none' stroke='%231f3a30' stroke-opacity='.25' stroke-width='3'/%3E%3Cg fill='%23182a23' opacity='.22'%3E%3Ccircle cx='260' cy='266' r='152'/%3E%3C/g%3E%3Crect x='372' y='231' width='92' height='38' rx='19' fill='%23fdf8ef' transform='rotate(38 250 250)'/%3E%3Ccircle cx='250' cy='250' r='150' fill='%23fdf8ef'/%3E%3Ccircle cx='250' cy='250' r='133' fill='url(%23t)'/%3E%3Cpath d='M146 222A108 108 0 0 1 222 146' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M268 304c8-34 38-48 68-44-4 32-32 54-68 44z' fill='%231f3a30'/%3E%3C/svg%3E") no-repeat right 2.8vw center / 37.5vw;
+}
+.pane {
+  box-sizing: border-box;
+  width: 62%;
+  min-height: 100vh;
+  padding: 40px 40px 36px 64px;
+  display: flex;
+  flex-direction: column;
+  counter-reset: picked;
+  background: #fdf8ef;
+  border-radius: 0 36px 36px 0;
+  color: #182a23;
+  font: 500 18px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  animation: squeeze 13s ease-in-out -4s infinite alternate;
+}
+.pane:has(.flow-layout:hover, :focus-visible) { animation-play-state: paused; }
+@keyframes squeeze {
+  0%, 10% { width: var(--wide, 92%); }
+  90%, 100% { width: var(--slim, 57%); }
+}
+.brand { margin: 0; font-weight: 700; line-height: 22px; }
+h1 { margin: 34px 0 8px; font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.tea { margin: 0 0 30px; color: #4b6056; }
+.flow-layout :checked { counter-increment: picked; }
+.foot { margin-top: auto; padding-top: 14px; display: flex; gap: 24px; align-items: center; }
+.foot p { margin: 0; }
+.foot p::after { content: " " counter(picked); font-weight: 700; }
+.foot button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #a83f1a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.foot button:hover { color: #182a23; }
+.foot button:focus-visible { outline: 3px solid #182a23; outline-offset: 4px; border-radius: 4px; }
+
+@media (max-width: 700px) {
+  .table { background-position: calc(100% + 190px) 50%; background-size: 380px; }
+  .pane { --wide: 96%; --slim: 82%; width: 88%; padding: 22px 14px 18px 20px; border-radius: 0 24px 24px 0; font-size: 16px; }
+  h1 { margin: 20px 0 6px; font-size: 42px; }
+  .tea { margin-bottom: 20px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane { animation: none; }
+  .flow-layout__item { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="table">
+  <form class="pane">
+    <p class="brand">Steepwell</p>
+    <h1>What lingers?</h1>
+    <p class="tea">Lantern Ridge oolong, second steep</p>
+    <!-- use:start -->
+    <div class="flow-layout" role="group" aria-label="Tasting notes">
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox">Oat</label>
+      <label class="flow-layout__item flow-layout__item--sage"><input type="checkbox" checked>Rain on Warm Stone</label>
+      <label class="flow-layout__item"><input type="checkbox">Honey</label>
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox">Toasted Rice</label>
+      <label class="flow-layout__item"><input type="checkbox" checked>Fig</label>
+      <label class="flow-layout__item flow-layout__item--sage"><input type="checkbox">Wet Moss</label>
+      <label class="flow-layout__item"><input type="checkbox">Orange Peel on the Stove</label>
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox">Malt</label>
+      <label class="flow-layout__item flow-layout__item--sage"><input type="checkbox">Sea Air</label>
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox" checked>Burnt Sugar</label>
+      <label class="flow-layout__item"><input type="checkbox">Old Library</label>
+      <label class="flow-layout__item flow-layout__item--sage"><input type="checkbox">Pear</label>
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox">Buttered Toast</label>
+      <label class="flow-layout__item"><input type="checkbox">Cedar Smoke</label>
+      <label class="flow-layout__item"><input type="checkbox">Plum Skin</label>
+      <label class="flow-layout__item flow-layout__item--butter"><input type="checkbox">Hay</label>
+      <label class="flow-layout__item flow-layout__item--sage"><input type="checkbox">Pine Needle</label>
+    </div>
+    <!-- use:end -->
+    <div class="foot">
+      <p>Notes picked:</p>
+      <button type="reset">Reset picks</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fernhold – Seedling batches</title>
+<style id="core">
+.admin-console-layout{
+  --side:208px;          /* side navigation width */
+  --bar:52px;            /* top bar height */
+  --row:38px;            /* table row height */
+  --deep:#1d3226;        /* side navigation */
+  --glow:#cfe19b;        /* current navigation item */
+  --accent:#54722a;      /* buttons, ticks, bulk bar */
+  --ink:#1d261f;
+  --muted:#5b675c;
+  --line:#e1e6da;
+  --ground:#f4f6ef;      /* page behind the white surfaces */
+  display:grid;grid-template:var(--bar) minmax(0,1fr)/var(--side) minmax(0,1fr);
+  height:100vh;height:100dvh;overflow:hidden;counter-reset:rows picked;color-scheme:light;
+  font:14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+body:has(>.admin-console-layout){margin:0}
+.admin-console-layout *{box-sizing:border-box}
+.admin-console-layout a{color:inherit;text-decoration:none}
+.admin-console-layout svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.admin-console-layout :is(button,select){font:600 13px/1 inherit;font-family:inherit;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.admin-console-layout button:hover{border-color:var(--accent)}
+.admin-console-layout :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.admin-console-layout__side{grid-row:1/3;display:flex;flex-direction:column;gap:2px;padding:0 12px;background:var(--deep);color:#d5dfd3}
+.admin-console-layout__brand{display:flex;align-items:center;gap:9px;height:var(--bar);margin-bottom:12px;padding:0 10px;font-size:18px;color:#fff}
+.admin-console-layout__side a{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:7px;font-weight:500}
+.admin-console-layout__side a:hover{background:#ffffff14}
+.admin-console-layout__side a[aria-current]{background:var(--glow);color:var(--deep);font-weight:700}
+.admin-console-layout__side :focus-visible{outline-color:#fff}
+
+.admin-console-layout__bar{display:flex;align-items:center;gap:16px;padding:0 24px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.admin-console-layout__crumbs{margin-right:auto;white-space:nowrap;font-weight:600}
+.admin-console-layout__crumbs a{color:var(--muted);font-weight:500}
+.admin-console-layout__crumbs a::after{content:"/";margin:0 7px;opacity:.6}
+.admin-console-layout__search{display:flex;align-items:center;gap:7px;flex:0 1 270px;min-width:0;height:32px;padding:0 10px;border-radius:7px;background:var(--ground);color:var(--muted)}
+.admin-console-layout__search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink)}
+.admin-console-layout__search input::placeholder{color:var(--muted);opacity:1}
+.admin-console-layout__search:focus-within{outline:2px solid var(--accent)}
+.admin-console-layout__account{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.admin-console-layout__account b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--glow);color:var(--deep);font-size:12px}
+
+.admin-console-layout__main{display:flex;flex-direction:column;min-width:0;padding:16px 24px 20px}
+.admin-console-layout__head{display:flex;align-items:center;justify-content:space-between;height:36px;margin-bottom:14px}
+.admin-console-layout__head h1{margin:0;font-size:23px;line-height:1.2}
+.admin-console-layout__head button{height:34px;background:var(--accent);border-color:var(--accent);color:#fff}
+.admin-console-layout__card{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+
+.admin-console-layout__filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.admin-console-layout__filters label{position:relative;display:grid;place-items:center;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:15px;font-size:13px;font-weight:500}
+.admin-console-layout__filters input{position:absolute;inset:0;margin:0;appearance:none;border-radius:15px;cursor:pointer}
+.admin-console-layout__filters label:has(:checked){background:var(--deep);border-color:var(--deep);color:#fff}
+.admin-console-layout__filters select{margin-left:auto;padding:0 8px}
+
+.admin-console-layout__list{flex:1;min-height:0;overflow:auto}
+.admin-console-layout table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.admin-console-layout th{position:sticky;top:0;z-index:1;height:34px;padding:0 12px;background:var(--ground);border-block:1px solid var(--line);text-align:left;font-size:12px;font-weight:600;color:var(--muted)}
+.admin-console-layout td{height:var(--row);padding:0 12px;border-bottom:1px solid var(--line)}
+.admin-console-layout :is(th,td):nth-child(5){text-align:right;padding-right:36px}
+.admin-console-layout :is(th,td):last-child{text-align:right}
+.admin-console-layout td:first-child{width:40px;padding-right:0}
+.admin-console-layout td input{display:block;width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.admin-console-layout td small{margin-right:10px;font-size:12.5px;color:var(--muted)}
+.admin-console-layout td i{display:inline-block;width:76px;height:5px;margin-right:9px;border-radius:3px;vertical-align:2px;background:linear-gradient(90deg,var(--accent) var(--v),var(--line) 0)}
+.admin-console-layout td button{height:26px;padding:0 9px;font-size:12px;color:var(--accent)}
+.admin-console-layout tbody tr{counter-increment:rows}
+.admin-console-layout tbody tr:hover{background:#fafbf7}
+.admin-console-layout tbody tr:has(:checked){background:#eff4e1;box-shadow:inset 3px 0 var(--accent)}
+.admin-console-layout td :checked{counter-increment:picked}
+.admin-console-layout__tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:12px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+
+/* one pair per filter value: tag colour, then which rows it hides */
+.admin-console-layout [data-is~=sprouting]{--c:#7a5a00}
+.admin-console-layout [data-is~=potted]{--c:#9a4420}
+.admin-console-layout [data-is~=hardening]{--c:#22607c}
+.admin-console-layout [data-is~=ready]{--c:#1b6a3a}
+.admin-console-layout:has([value=sprouting]:checked) tbody tr:not([data-is~=sprouting]),
+.admin-console-layout:has([value=potted]:checked) tbody tr:not([data-is~=potted]),
+.admin-console-layout:has([value=hardening]:checked) tbody tr:not([data-is~=hardening]),
+.admin-console-layout:has([value=ready]:checked) tbody tr:not([data-is~=ready]),
+.admin-console-layout:has([value=g1]:checked) tbody tr:not([data-is~=g1]),
+.admin-console-layout:has([value=g2]:checked) tbody tr:not([data-is~=g2]),
+.admin-console-layout:has([value=tu]:checked) tbody tr:not([data-is~=tu]){display:none}
+
+.admin-console-layout__bulk{display:none;align-items:center;gap:8px;height:44px;margin:6px 12px 0;padding:0 8px 0 14px;border-radius:8px;background:var(--accent);color:#fff}
+.admin-console-layout:has(td :checked) .admin-console-layout__bulk{display:flex}
+.admin-console-layout__bulk b{margin-right:10px}
+.admin-console-layout__bulk b::before{content:counter(picked) " "}
+.admin-console-layout__bulk button{border-color:#fff;color:var(--deep)}
+.admin-console-layout__bulk button:hover{background:var(--glow)}
+.admin-console-layout__foot{display:flex;align-items:center;justify-content:flex-end;gap:18px;height:48px;padding:0 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.admin-console-layout__foot span::before{content:counter(rows)}
+.admin-console-layout__pages{display:flex;gap:2px}
+.admin-console-layout__pages>*{display:grid;place-items:center;min-width:28px;height:28px;border-radius:6px;font-weight:600}
+.admin-console-layout__pages a:hover{background:var(--ground)}
+.admin-console-layout__pages a[aria-current]{background:var(--accent);color:#fff}
+
+@media (max-width:760px){ /* phone: navigation becomes a tab bar, rows become two-line cards */
+  .admin-console-layout{grid-template:var(--bar) minmax(0,1fr) auto/minmax(0,1fr)}
+  .admin-console-layout__side{grid-row:3;flex-direction:row;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .admin-console-layout__brand,.admin-console-layout__account span,.admin-console-layout thead,.admin-console-layout td:nth-child(6){display:none}
+  .admin-console-layout__side a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;height:48px;padding:0;font-size:12px}
+  .admin-console-layout__bar{gap:12px;padding:0 16px}
+  .admin-console-layout__main{padding:10px 0 0}
+  .admin-console-layout__head{margin-bottom:10px;padding:0 16px}
+  .admin-console-layout__card{border-width:1px 0 0;border-radius:0}
+  .admin-console-layout__filters{padding:10px 16px;border-bottom:1px solid var(--line)}
+  .admin-console-layout__filters label{padding:0 9px}
+  .admin-console-layout__filters select{flex:1 0 100%}
+  .admin-console-layout :is(table,tbody){display:block}
+  .admin-console-layout tbody tr{display:grid;grid-template-columns:24px auto auto 1fr auto;gap:2px 8px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .admin-console-layout tbody td{width:auto;height:auto;padding:0;border:0;text-align:left;font-size:13px;color:var(--muted)}
+  .admin-console-layout td:first-child{grid-row:1/3}
+  .admin-console-layout td:nth-child(2){grid-column:2/5;color:var(--ink)}
+  .admin-console-layout td:nth-child(5)::after{content:" trays"}
+  .admin-console-layout tbody td:nth-child(7){grid-area:1/5;text-align:right}
+  .admin-console-layout tbody td:last-child{grid-area:2/5;text-align:right}
+  .admin-console-layout__foot{justify-content:space-between;gap:8px;padding:0 16px}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#f4f6ef}
+h1,.admin-console-layout__brand{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.01em}
+@media (min-width:761px) and (min-height:620px){
+  .admin-console-layout__side{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' fill='none' stroke='%23aecb78' stroke-opacity='.2' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(14 60 200)'%3E%3Cpath stroke-width='4' d='M60 210V16'/%3E%3Cpath d='M6 142l54 32 54-32M10 116l50 30 50-30M17 91l43 27 43-27M25 68l35 23 35-23M33 47l27 19 27-19M42 29l18 13 18-13M51 14l9 7 9-7'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-size:210px;background-position:-34px calc(100% + 26px)}
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="admin-console-layout">
+  <nav class="admin-console-layout__side" aria-label="Main">
+    <strong class="admin-console-layout__brand"><svg viewBox="0 0 24 24"><path d="M12 22V3M4 13l8 5 8-5M6 8l6 4 6-4M8.500 4l3.500 2.500L15.500 4"/></svg>Fernhold</strong>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 4h6v8H4zM14 4h6v4h-6zM14 12h6v8h-6zM4 16h6v4H4z"/></svg>Overview</a>
+    <a href="#" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 20v-9c0-4-3-6-8-6 0 4 3 6 8 6M12 15c0-3 3-5 8-5 0 3-3 5-8 5"/></svg>Batches</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3zM3 14h18M12 4v16"/></svg>Houses</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Orders</a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stock</a>
+    <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c0-4 3-5 7-5s7 1 7 5"/></svg>Staff</a>
+  </nav>
+  <header class="admin-console-layout__bar">
+    <nav class="admin-console-layout__crumbs" aria-label="Breadcrumb"><a href="#">Propagation</a><span aria-current="page">Batches</span></nav>
+    <label class="admin-console-layout__search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.500 15.500 20 20"/></svg><input type="search" placeholder="Search batches" aria-label="Search batches"></label>
+    <a class="admin-console-layout__account" href="#" aria-label="Account, Ines Marrow"><b>IM</b><span>Ines Marrow</span></a>
+  </header>
+  <main class="admin-console-layout__main">
+    <div class="admin-console-layout__head"><h1>Seedling batches</h1><button type="button">New batch</button></div>
+    <div class="admin-console-layout__card">
+      <div class="admin-console-layout__filters" role="group" aria-label="Filters">
+        <label><input type="radio" name="stage" value="all" checked>All</label>
+        <label><input type="radio" name="stage" value="sprouting">Sprouting</label>
+        <label><input type="radio" name="stage" value="potted">Potted</label>
+        <label><input type="radio" name="stage" value="hardening">Hardening</label>
+        <label><input type="radio" name="stage" value="ready">Ready</label>
+        <select aria-label="House"><option value="any">All houses</option><option value="g1">Glass 1</option><option value="g2">Glass 2</option><option value="tu">Tunnel</option></select>
+      </div>
+      <div class="admin-console-layout__list">
+        <table>
+          <thead><tr><th aria-label="Select"></th><th>Batch</th><th>House</th><th>Sown</th><th>Trays</th><th>Germinated</th><th>Stage</th><th aria-label="Actions"></th></tr></thead>
+          <tbody>
+            <tr data-is="sprouting g1"><td><input type="checkbox" aria-label="Select 2431"></td><td><small>2431</small><b>Lady fern</b></td><td>Glass 1</td><td>8 Dec</td><td>64</td><td><i style="--v:22%"></i>22%</td><td><span class="admin-console-layout__tag">Sprouting</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="sprouting g1"><td><input type="checkbox" aria-label="Select 2430" checked></td><td><small>2430</small><b>Hart’s tongue fern</b></td><td>Glass 1</td><td>5 Dec</td><td>48</td><td><i style="--v:35%"></i>35%</td><td><span class="admin-console-layout__tag">Sprouting</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="potted g2"><td><input type="checkbox" aria-label="Select 2428" checked></td><td><small>2428</small><b>Wood anemone</b></td><td>Glass 2</td><td>21 Nov</td><td>120</td><td><i style="--v:71%"></i>71%</td><td><span class="admin-console-layout__tag">Potted</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="ready tu"><td><input type="checkbox" aria-label="Select 2425"></td><td><small>2425</small><b>Foxglove</b></td><td>Tunnel</td><td>2 Oct</td><td>210</td><td><i style="--v:94%"></i>94%</td><td><span class="admin-console-layout__tag">Ready</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="hardening tu"><td><input type="checkbox" aria-label="Select 2424" checked></td><td><small>2424</small><b>Sweet woodruff</b></td><td>Tunnel</td><td>18 Oct</td><td>96</td><td><i style="--v:83%"></i>83%</td><td><span class="admin-console-layout__tag">Hardening</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="potted g2"><td><input type="checkbox" aria-label="Select 2422"></td><td><small>2422</small><b>Red campion</b></td><td>Glass 2</td><td>14 Nov</td><td>144</td><td><i style="--v:78%"></i>78%</td><td><span class="admin-console-layout__tag">Potted</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="ready tu"><td><input type="checkbox" aria-label="Select 2419"></td><td><small>2419</small><b>Cowslip</b></td><td>Tunnel</td><td>25 Sep</td><td>180</td><td><i style="--v:89%"></i>89%</td><td><span class="admin-console-layout__tag">Ready</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="sprouting g2"><td><input type="checkbox" aria-label="Select 2418"></td><td><small>2418</small><b>Wild thyme</b></td><td>Glass 2</td><td>1 Dec</td><td>72</td><td><i style="--v:41%"></i>41%</td><td><span class="admin-console-layout__tag">Sprouting</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="hardening tu"><td><input type="checkbox" aria-label="Select 2416"></td><td><small>2416</small><b>Sea holly</b></td><td>Tunnel</td><td>9 Oct</td><td>84</td><td><i style="--v:66%"></i>66%</td><td><span class="admin-console-layout__tag">Hardening</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="potted g1"><td><input type="checkbox" aria-label="Select 2413"></td><td><small>2413</small><b>Lungwort</b></td><td>Glass 1</td><td>7 Nov</td><td>110</td><td><i style="--v:80%"></i>80%</td><td><span class="admin-console-layout__tag">Potted</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="ready g2"><td><input type="checkbox" aria-label="Select 2410"></td><td><small>2410</small><b>Meadow clary</b></td><td>Glass 2</td><td>19 Sep</td><td>156</td><td><i style="--v:92%"></i>92%</td><td><span class="admin-console-layout__tag">Ready</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+            <tr data-is="hardening tu"><td><input type="checkbox" aria-label="Select 2407"></td><td><small>2407</small><b>Oxeye daisy</b></td><td>Tunnel</td><td>3 Oct</td><td>132</td><td><i style="--v:87%"></i>87%</td><td><span class="admin-console-layout__tag">Hardening</span></td><td><button>Edit</button> <button>Split</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="admin-console-layout__bulk" role="group" aria-label="Bulk actions"><b>selected</b><button>Move</button><button>Label</button><button>Archive</button></div>
+      <div class="admin-console-layout__foot">
+        <div>Showing <span></span> of 248 batches</div>
+        <nav class="admin-console-layout__pages" aria-label="Pages"><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><i>…</i><a href="#">21</a></nav>
+      </div>
+    </div>
+  </main>
+</div>
+<!-- use:end -->
+</body>
+</html>

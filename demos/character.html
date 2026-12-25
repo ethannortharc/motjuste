@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lettering Room, board 12</title>
+<style id="core">
+.character{
+  --character-paper:#33659b;                    /* board behind the diagram */
+  --character-chalk:#f8f5ea;                    /* wires, labels, drawn shapes */
+  --character-tile:#ffd97a;                     /* the code point tile */
+  --character-ink:#15355a;                      /* text on the tile */
+  --character-size:clamp(40px,6.6cqi,72px);     /* code point text size */
+  --character-reach:clamp(76px,9.4cqi,104px);   /* length of the wires */
+  --character-pace:1.6s;                        /* time for one dot step */
+  --character-pad:clamp(16px,4vw,40px);         /* space around the diagram */
+  --character-xline:20.9%;                      /* x-height guide */
+  --character-baseline:88.4%;                   /* baseline guide */
+  container-type:inline-size;
+  box-sizing:border-box;width:100%;margin:0;padding:var(--character-pad);
+  display:grid;grid-template-columns:minmax(0,1fr);
+  background:var(--character-paper);color:var(--character-chalk);
+  font:500 16px/1.25 "Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+.character__code{
+  justify-self:center;display:grid;align-content:center;gap:.4em;
+  padding:clamp(10px,1.7cqi,18px) clamp(14px,2.6cqi,28px);border-radius:3px;
+  background:var(--character-tile);color:var(--character-ink);
+  font-size:clamp(12px,1.6cqi,17px);text-align:center;
+}
+.character__code b{
+  font:700 var(--character-size)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  letter-spacing:-.03em;
+}
+.character__wires{
+  display:block;width:100%;height:var(--character-reach);overflow:visible;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-opacity:.6;stroke-linecap:round;
+}
+.character__pulse{
+  stroke-width:6;stroke-opacity:1;stroke-dasharray:.1 18;
+  animation:character-flow var(--character-pace) linear infinite;
+}
+@keyframes character-flow{to{stroke-dashoffset:-18.1}}
+.character__glyphs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.character__glyph{position:relative;text-align:center;font-size:clamp(12px,1.5cqi,16px)}
+.character__glyph::before{
+  content:"";position:absolute;top:-5px;left:calc(50% - 5px);
+  width:10px;height:10px;border-radius:50%;background:currentColor;
+}
+.character__glyph svg{
+  --line:linear-gradient(rgb(255 255 255/.38) 0 0);
+  display:block;width:100%;height:auto;margin-bottom:8px;overflow:visible;fill:currentColor;
+  background:var(--line) 0 var(--character-xline)/100% 1px no-repeat,
+             var(--line) 0 var(--character-baseline)/100% 1px no-repeat;
+}
+/* several codes on the left, one drawn shape on the right */
+.character--join{
+  --character-size:clamp(22px,5.2cqi,32px);
+  --character-xline:37%;--character-baseline:93.5%;
+  grid-template-columns:auto minmax(0,1fr) 31%;row-gap:16px;
+}
+.character--join .character__code{grid-column:1;justify-self:stretch;font-size:clamp(12px,2.3cqi,14px)}
+.character--join .character__wires{grid-area:1/2/3/3;height:0;min-height:100%}
+.character--join .character__glyph{grid-area:1/3/3/4;align-self:center}
+.character--join .character__glyph::before{top:calc(50% - 5px);left:-5px}
+.character--join .character__glyph svg{margin:0}
+@media (prefers-reduced-motion:reduce){.character__pulse{animation:none}}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  margin:0;color:#f8f5ea;
+  background:
+    radial-gradient(60% 34% at 22% 30%,rgb(255 255 255/.07),transparent),
+    radial-gradient(46% 30% at 82% 74%,rgb(255 255 255/.06),transparent),
+    #33659b;
+}
+main{
+  min-height:100vh;min-height:100svh;max-width:1200px;margin:auto;padding:28px 40px;
+  display:grid;align-content:space-evenly;
+}
+.character{--character-paper:transparent;--character-pad:0px}
+.board{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr}
+.board h2{
+  grid-area:1/1;margin:0;
+  font:italic 400 30px/1.1 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+}
+.board--out .character{grid-area:1/1/2/-1}
+.board--in{border-top:1px solid rgb(255 255 255/.3);padding-top:28px}
+.board--in h2,.board p{align-self:end}
+.board p{margin:0;text-align:right;font:500 14px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+/* chalk grain over the drawn shapes only */
+.character__glyph::after{
+  content:"";position:absolute;inset:0 0 auto;aspect-ratio:100/86;pointer-events:none;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .4 0 0 0 0 .61 0 0 0 4 -2.1'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+}
+@media (max-width:760px){
+  main{padding:24px 16px}
+  .board{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .board h2,.board--out .character{grid-area:auto}
+  .board h2{font-size:25px}
+  .board--out .character{--character-reach:112px}
+  .board--in{padding-top:24px}
+  .board p{text-align:left;font-size:13px}
+  .board p br{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="board board--out">
+<h2>One to five</h2>
+<!-- use:start -->
+<figure class="character">
+  <div class="character__code"><b>U+0061</b>Latin small letter a</div>
+  <svg class="character__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path id="character-out" vector-effect="non-scaling-stroke" d="M50 0C50 60 10 40 10 100M50 0C50 60 30 40 30 100M50 0V100M50 0C50 60 70 40 70 100M50 0C50 60 90 40 90 100"/>
+    <use class="character__pulse" href="#character-out"/>
+  </svg>
+  <ul class="character__glyphs">
+    <li class="character__glyph"><svg viewBox="0 4 100 86" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="10" d="M31 40C32 31 39 26.5 49 26.5C61 26.5 68 32 68 43V80M68 48C66 53 58 52.5 48 54C36 55.5 29.5 59 29.5 66.5C29.5 73 35 76.5 43.5 76.5C58 76.5 68 68 68 56"/>
+    </svg>Double-storey</li>
+    <li class="character__glyph"><svg viewBox="0 4 100 86" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="10"><circle cx="49" cy="51" r="25"/><path d="M75 22V80"/></g>
+    </svg>Single-storey</li>
+    <li class="character__glyph"><svg viewBox="0 4 100 86" aria-hidden="true">
+      <g id="character-italic" transform="translate(11 0) skewX(-12)">
+        <path fill-rule="evenodd" d="M64 27C60 23.5 56 22 51 22C37 22 26 39 26 59C26 73 31 81 39 81C49 81 58 70 63 56ZM60 32C58 28 55 26.5 52 26.5C43 26.5 36 43 36 60C36 69 38.5 73.5 43 73.5C50 73.5 57 62 60 48Z"/>
+        <path d="M62 24L71.5 22V68C71.5 73 73 75 75.5 75C78.5 75 81 72 83.5 68L85.5 69.5C82 77 77 81 71 81C65 81 62 77.5 62 70Z"/>
+      </g>
+    </svg>Italic</li>
+    <li class="character__glyph"><svg viewBox="0 4 100 86" aria-hidden="true">
+      <path fill="none" stroke="currentColor" stroke-width="12" d="M30 34C35 29 41 28 48 28C60 28 65 33 65 44V80M65 48C61 53 55 52 46 53.5C34 55.5 28 59.5 28 66.5C28 72.500 33 75 41 75C55 75 65 68 65 57"/>
+      <path d="M23 28H36V43H23ZM62 71H84V80H62Z"/>
+    </svg>Slab</li>
+    <li class="character__glyph"><svg viewBox="0 4 100 86" aria-hidden="true">
+      <use href="#character-italic" x="-3"/>
+      <g transform="translate(8 0) skewX(-12)">
+        <path d="M71.500 22C54 4 18 4 8 22C2 33 10 42 17 37C11 38 7 32 12 24C22 9 50 10 64 27Z"/>
+        <path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" d="M84 69.500C89 60 95 58 98 63C99 67 95 70 93 67"/>
+      </g>
+    </svg>Swash</li>
+  </ul>
+</figure>
+<!-- use:end -->
+</section>
+<section class="board board--in">
+<h2>Two to one</h2>
+<figure class="character character--join">
+  <div class="character__code"><b>U+0066</b>Latin small letter f</div>
+  <div class="character__code"><b>U+0069</b>Latin small letter i</div>
+  <svg class="character__wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path id="character-in" vector-effect="non-scaling-stroke" d="M0 23C60 23 40 50 100 50M0 77C60 77 40 50 100 50"/>
+    <use class="character__pulse" href="#character-in"/>
+  </svg>
+  <div class="character__glyph"><svg viewBox="0 2 104 92" role="img" aria-label="f and i drawn as one joined shape">
+    <path d="M29 88V34C29 16 40 8 54 8C66 8 76 13 76 22A6.500 6.500 0 0 1 63 22C63 16 60 12 54 12C44 12 40 19 40 34V88ZM18 36H76V88H65V41H18ZM20 84H49V88H20ZM56 84H85V88H56Z"/>
+  </svg></div>
+</figure>
+<p>Lettering Room, <br>board 12</p>
+</section>
+</main>
+</body>
+</html>

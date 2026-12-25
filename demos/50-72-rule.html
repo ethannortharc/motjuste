@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit 7c1e: the car gate at Orrin Ferry</title>
+<style id="scene">
+:root{--fog:#dbe6e2;--sea:#113a40;--red:#c63719;--ink:#a52a12;--pale:#e9f3ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fog);color:var(--sea)}
+main{
+  --l:5ch;--u:1ch;--n:10em;
+  font:clamp(14px,min(1.64vw,2.65vh),34px)/1.8 Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:1.4em 0;overflow-x:hidden
+}
+.slab{
+  position:relative;color:var(--pale);
+  width:calc(var(--l) + var(--c)*var(--u) + .4ch);
+  padding:1.3em 0 1.2em var(--l)
+}
+/* one tick per character, a long one every ten */
+.slab::before{
+  content:"";position:absolute;top:0;left:var(--l);height:.55em;
+  width:calc(var(--c)*var(--u));opacity:.6;
+  background:
+    repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px var(--u)) 0 0/100% 45% no-repeat,
+    repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px calc(10*var(--u))) 0 0/100% 100% no-repeat
+}
+.s{--c:50;background:var(--red);color:#fff;height:7.2em}
+.b{--c:72;background:var(--sea)}
+.k,.n small,.gap span,.log h2{
+  font:500 max(13px,.72em)/1.3 "Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",Arial,sans-serif
+}
+.k{margin-bottom:.8em}
+h1{font-size:1em;font-weight:700;white-space:nowrap;padding-top:.9em}
+h1 b{box-shadow:0 .2em 0 -.02em #fff}
+.b p+p{margin-top:1.8em}
+.b p span{display:block;white-space:pre}
+.n{
+  position:absolute;top:0;left:calc(100% + .6em);
+  color:var(--red);display:flex;align-items:flex-end;gap:.8em
+}
+.n strong{
+  font:800 var(--n)/.72 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  letter-spacing:-.04em
+}
+.n small{color:var(--sea);max-width:9em}
+.b .n{color:var(--sea);display:block}
+.b .n strong{display:block}
+.b .n small{display:block;max-width:none;white-space:nowrap;margin-top:.8em}
+.gap{height:2.9em;padding-left:var(--l);display:flex;align-items:center;gap:1ch}
+.gap i{width:1ch;height:1.25em;background:var(--sea);animation:caret 2.4s ease-in-out infinite}
+/* the word that would cross the edge, and where it lands */
+.out{font-style:normal;font-weight:700;color:var(--ink);display:inline-block;opacity:.45;animation:out 9s ease-in-out infinite}
+.in{
+  font-weight:700;color:#fff;
+  background:linear-gradient(var(--red),var(--red)) 0 50%/100% 100% no-repeat;
+  animation:in 9s ease-in-out infinite
+}
+.sil{display:none}
+.log{padding:1.9em 0 0 var(--l)}
+.log h2{margin-bottom:.5em}
+.log li{list-style:none;font-size:max(13px,.76em);line-height:1.75;white-space:nowrap}
+.log li i{font-style:normal;opacity:.7;margin-right:2ch}
+.log li:nth-child(2){font-weight:700}
+.log em{font-style:normal;font-weight:700;color:var(--ink)}
+@keyframes caret{0%,45%,100%{opacity:1}65%,80%{opacity:.2}}
+@keyframes out{
+  0%,30%{opacity:1;transform:none}
+  45%,85%{opacity:.35;transform:translateY(.5em)}
+  100%{opacity:1;transform:none}
+}
+@keyframes in{0%,38%{background-size:0 100%}52%,88%{background-size:100% 100%}100%{background-size:0 100%}}
+@media (max-width:900px){
+  main{--l:14px;--u:calc((100vw - 48px)/72);--n:min(26vw,150px);font-size:13px;line-height:1.45;padding:16px 0}
+  .slab{padding-top:15px;padding-bottom:12px}
+  .slab::before{height:9px}
+  .s{height:auto;min-height:calc(var(--n)*.72)}
+  .k,.n small,.gap span,.log h2{font-size:13px}
+  .k{margin-bottom:6px}
+  h1{white-space:normal;padding:0}
+  h1 b{box-shadow:0 2px 0 #fff}
+  .n{left:calc(100% + 7px)}
+  .s .n{display:block}
+  .s .n strong{display:block}
+  .s .n small{display:block;margin-top:9px;white-space:nowrap}
+  .s .n small span{display:none}
+  .gap{height:54px}
+  .gap i{height:17px}
+  .b{margin-bottom:calc(var(--n)*.72 + 14px)}
+  .b .n{top:calc(100% + 14px);left:var(--l);display:flex;gap:12px}
+  .b p span{display:inline;white-space:normal}
+  .b p{padding-right:8px}
+  .b p+p{margin-top:10px}
+  .out{display:none}
+  .in{background:none;font-weight:inherit;color:inherit;animation:none}
+  /* the real line lengths, to scale */
+  .sil{
+    --g:linear-gradient(#8fbab4,#8fbab4);
+    display:block;position:relative;height:44px;width:calc(72*var(--u));margin:2px 0 10px;
+    background:var(--g) 0 0/98.6% 4px,var(--g) 0 8px/95.8% 4px,var(--g) 0 16px/93% 4px,var(--g) 0 32px/100% 4px,var(--g) 0 40px/83.3% 4px;
+    background-repeat:no-repeat
+  }
+  .sil::before,.sil::after{content:"";position:absolute;height:4px;width:calc(4*var(--u));background:var(--red)}
+  .sil::before{top:40px;left:0;background:#ff8a6b}
+  .sil::after{top:32px;left:calc(100% + 1.4*var(--u));opacity:.45;animation:out 9s ease-in-out infinite}
+  .log{padding-top:20px}
+  .log li{font-size:12px;line-height:1.7}
+  .log li i{display:none}
+}
+@media (max-width:384px){.log li{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="slab s">
+    <p class="k">As a command: Keep, not Kept</p>
+    <h1><b>Keep</b> the car gate shut until the ramp stops moving</h1>
+    <div class="n"><strong>50</strong><small>characters <span>for the subject line</span></small></div>
+  </header>
+
+  <div class="gap"><i></i><span>one blank line</span></div>
+
+  <section class="slab b">
+    <p class="k">Why it was needed</p>
+    <div class="sil" aria-hidden="true"></div>
+    <p><span>At low tide the ramp bounces for a few seconds after it lands. The gate</span>
+    <span>opened on first contact, so cars at the front rolled onto a deck that</span>
+    <span>was still moving. Twice this spring the crew had to wave them back.</span></p>
+    <p><span>Waiting costs about four seconds per crossing. The harbour office agreed<i class="out" aria-hidden="true"> that</i></span>
+    <span><b class="in">that</b> a slower boarding is better than a bumper in the water.</span></p>
+    <div class="n"><strong>72</strong><small>characters, then a new line</small></div>
+  </section>
+
+  <section class="log">
+    <h2>In the log, only subjects show</h2>
+    <ul>
+      <li><i>a41f</i>Add Sunday sailings to the winter timetable</li>
+      <li><i>7c1e</i>Keep the car gate shut until the ramp stops moving</li>
+      <li><i>e90b</i>Fixed the thing where the tide board sometimes <em>sh…</em></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

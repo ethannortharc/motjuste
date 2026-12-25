@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One grand piano, fourth floor</title>
+<style id="scene">
+:root{--sky:#c6dde9;--navy:#12304a;--red:#b0142a;--page:#fcfeff;--rule:#c3d6e1;--shade:#8db1c5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;gap:22px;padding:34px 76px 26px 56px;background:var(--sky);color:var(--navy);font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;overflow-x:hidden}
+header{display:flex;align-items:center;gap:26px;padding-left:14px}
+header svg{width:136px;height:95px;flex:none}
+h1{font-size:clamp(34px,3.8vw,50px);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+header p{font-size:22px;margin-top:6px}
+
+.flow{position:relative;flex:1;min-height:520px;display:grid;grid-template-columns:repeat(4,1fr)}
+.out,.back{position:absolute}
+.back{left:-100vw;right:-28px;top:73px;bottom:73px;border:6px solid var(--red);border-left:0;border-radius:0 38px 38px 0}
+.out{left:-100vw;right:12.5%;top:73px;height:6px;background:var(--navy)}
+
+article{position:relative;display:grid;grid-template:"do" 44px "a" 64px "book" 1fr "b" 64px "un" 44px / 1fr;justify-items:center}
+article::before,article::after{content:"";position:absolute;left:-9px;width:18px;height:22px;clip-path:polygon(0 0,100% 50%,0 100%)}
+article::before{top:65px;background:var(--navy)}
+article::after{bottom:65px;background:var(--red);transform:rotate(180deg)}
+.do,.un{font-size:clamp(18px,2.1vw,28px);line-height:32px;font-weight:600;white-space:nowrap}
+.do{grid-area:do}
+.un{grid-area:un;align-self:end;color:var(--red)}
+.a,.b{position:relative;z-index:2;place-self:center;width:58px;height:58px;border-radius:50%;border:5px solid var(--sky);display:grid;place-items:center;color:#fff;font-size:27px;font-weight:700;line-height:1}
+.a{grid-area:a;background:var(--navy)}
+.b{grid-area:b;background:var(--red)}
+.fail{width:82px;height:82px;background:var(--red)}
+.fail svg{width:36px;height:36px}
+
+.book{grid-area:book;width:calc(100% - 28px);margin:12px 0;padding:16px 20px 14px;display:grid;grid-template-rows:auto 1fr 1fr auto;background:var(--page);box-shadow:7px 7px 0 var(--shade)}
+h2{font-size:21px;font-weight:600;padding-bottom:9px;border-bottom:2px solid var(--navy)}
+.book p{align-self:end;font-size:22px;white-space:nowrap}
+.book b{font-size:clamp(38px,5vw,64px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.plus{border-bottom:2px solid var(--rule);padding:8px 0;--w:#d3e6f1}
+.minus{color:var(--red);padding:8px 0;--w:#f8d5d8}
+.book .sum{border-top:6px double var(--navy);padding-top:8px}
+.sum b{font-size:clamp(34px,3.6vw,46px)}
+.no{grid-row:2/4;place-self:center;display:grid;justify-items:center;gap:14px;color:var(--red);font-size:clamp(24px,2.8vw,36px);font-weight:700;white-space:nowrap}
+.no svg{width:clamp(110px,12vw,156px);height:auto;aspect-ratio:120/62}
+
+.note{position:absolute;z-index:1;width:38px;height:27px;margin:-13.5px 0 0 -19px;color:var(--red);left:69%;top:calc(100% - 76px)}
+.note svg{display:block;width:100%;height:100%}
+
+@keyframes trip{
+0%{left:-56px;top:76px;opacity:0;color:var(--navy)}
+3%{opacity:1}
+8%,12%{left:12.5%;top:76px}
+20%,24%{left:37.5%;top:76px}
+32%,36%{left:62.5%;top:76px}
+44%{left:87.5%;top:76px;color:var(--navy)}
+49%{left:87.5%;top:76px;color:var(--red)}
+53%{left:calc(100% + 10px);top:78px}
+54.5%{left:calc(100% + 25px);top:96px}
+61%{left:calc(100% + 25px);top:calc(100% - 96px)}
+62.5%{left:calc(100% + 10px);top:calc(100% - 78px)}
+70%,73%{left:62.5%;top:calc(100% - 76px)}
+80%,84%{left:37.5%;top:calc(100% - 76px)}
+91%,94%{left:12.5%;top:calc(100% - 76px)}
+97%{opacity:1}
+100%{left:-56px;top:calc(100% - 76px);opacity:0;color:var(--red)}
+}
+@keyframes write{0%,14%,100%{background:transparent}2%,7%{background:var(--w)}}
+@keyframes gust{50%{transform:translateX(7px)}}
+.note{animation:trip 15s linear infinite}
+.plus,.minus{animation:write 15s linear infinite;animation-delay:var(--t)}
+.no svg{animation:gust 3s ease-in-out infinite}
+article:nth-of-type(1){--p:1.2s;--m:13.6s}
+article:nth-of-type(2){--p:3s;--m:12s}
+article:nth-of-type(3){--p:4.8s;--m:10.5s}
+.plus{--t:var(--p)}
+.minus{--t:var(--m)}
+
+@media (max-width:859px){
+body{padding:14px 12px 24px;gap:12px}
+header{gap:12px;padding-left:4px}
+header svg{width:66px;height:46px}
+h1{font-size:21px}
+header p{font-size:15px;margin-top:3px}
+.flow{min-height:580px;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}
+.back{left:18px;right:18px;top:0;bottom:-10px;border:4px solid var(--red);border-top:0;border-radius:0 0 24px 24px}
+.out{left:18px;right:auto;width:4px;top:0;bottom:12.5%;height:auto}
+article{grid-template:"a do b" 22px "a book b" 1fr "a un b" 22px / 40px 1fr 40px;padding:8px 0;justify-items:stretch}
+article::before,article::after{left:12px;top:-7px;bottom:auto;width:16px;height:14px;clip-path:polygon(0 0,100% 0,50% 100%)}
+article::after{left:auto;right:12px}
+.do,.un{font-size:16px;line-height:20px;padding:0 6px}
+.un{text-align:right}
+.a,.b{width:38px;height:38px;border-width:3px;font-size:17px}
+.fail{width:46px;height:46px;margin:0 -3px}
+.fail svg{width:20px;height:20px}
+.book{width:auto;margin:3px 6px 6px;padding:7px 12px 8px;grid-template:auto 1fr/1fr 1fr 46px;column-gap:8px;box-shadow:4px 4px 0 var(--shade)}
+h2{grid-column:1/-1;font-size:15px;padding-bottom:4px}
+.book p{align-self:center;font-size:14px;padding:5px 0;border:0}
+.book b,.sum b{font-size:27px}
+.book .sum{border:0;border-left:5px double var(--navy);text-align:right;padding:5px 0}
+.no{grid-row:2;grid-column:1/3;place-self:center start;grid-auto-flow:column;align-items:center;gap:12px;font-size:21px}
+.no svg{width:58px}
+.note{width:28px;height:20px;margin:-10px 0 0 -14px;left:calc(100% - 20px);top:68.6%;animation-name:tripdown}
+}
+@keyframes tripdown{
+0%{left:20px;top:0;opacity:0;color:var(--navy)}
+3%{opacity:1}
+8%,12%{left:20px;top:12.5%}
+20%,24%{left:20px;top:37.5%}
+32%,36%{left:20px;top:62.5%}
+44%{left:20px;top:87.5%;color:var(--navy)}
+49%{left:20px;top:87.5%;color:var(--red)}
+53%{left:22px;top:calc(100% - 8px)}
+54.5%{left:38px;top:calc(100% + 8px)}
+60%{left:calc(100% - 38px);top:calc(100% + 8px)}
+61.5%{left:calc(100% - 22px);top:calc(100% - 8px)}
+70%,73%{left:calc(100% - 20px);top:62.5%}
+80%,84%{left:calc(100% - 20px);top:37.5%}
+91%,94%{left:calc(100% - 20px);top:12.5%}
+97%{opacity:1}
+100%{left:calc(100% - 20px);top:0;opacity:0;color:var(--red)}
+}
+@media (prefers-reduced-motion:reduce){.note,.plus,.minus,.no svg{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 120 84" aria-hidden="true">
+<path d="M30 43 37 6C58 3 68 17 84 21c17 4 26 9 28 22z" fill="#3f6485"/>
+<path d="M70 43 77 20" stroke="#c6dde9" stroke-width="2"/>
+<path d="M6 46h12l3-5h89q4 0 4 4v10q0 5-5 5H20l-3-5H6z" fill="#0c1a28"/>
+<path d="M8 48h11" stroke="#fcfeff" stroke-width="3"/>
+<path d="M22 60h9l-3 17h-3zM92 60h9l-3 17h-3z" fill="#0c1a28"/>
+<path d="M43 60v14M49 60v14M40 75h12" stroke="#0c1a28" stroke-width="2"/>
+<circle cx="26.500" cy="79" r="3.500" fill="#0c1a28"/><circle cx="96.500" cy="79" r="3.500" fill="#0c1a28"/>
+</svg>
+<div>
+<h1>One grand piano, fourth floor</h1>
+<p>Four services, each with its own book</p>
+</div>
+</header>
+
+<main class="flow">
+<div class="back"></div>
+<div class="out"></div>
+
+<article>
+<div class="do">Reserve piano</div><div class="a">1</div>
+<section class="book"><h2>Warehouse</h2>
+<p class="plus"><b>+1</b> piano</p>
+<p class="minus"><b>−1</b> piano</p>
+<p class="sum"><b>= 0</b></p></section>
+<div class="b">7</div><div class="un">Release piano</div>
+</article>
+
+<article>
+<div class="do">Charge card</div><div class="a">2</div>
+<section class="book"><h2>Payments</h2>
+<p class="plus"><b>+€640</b></p>
+<p class="minus"><b>−€640</b></p>
+<p class="sum"><b>= 0</b></p></section>
+<div class="b">6</div><div class="un">Refund card</div>
+</article>
+
+<article>
+<div class="do">Book van</div><div class="a">3</div>
+<section class="book"><h2>Transport</h2>
+<p class="plus"><b>+1</b> van</p>
+<p class="minus"><b>−1</b> van</p>
+<p class="sum"><b>= 0</b></p></section>
+<div class="b">5</div><div class="un">Cancel van</div>
+</article>
+
+<article>
+<div class="do">Hire crane</div>
+<div class="a fail" role="img" aria-label="Step 4 failed"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5l26 26M31 5 5 31" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+<section class="book"><h2>Crane yard</h2>
+<div class="no"><svg viewBox="0 0 120 62" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 20h62a8 8 0 1 0-8-8M4 33h98a9 9 0 1 0-9-9M20 46h58a6 6 0 1 1-6 6"/></svg>Too windy</div>
+<p class="sum"><b>= 0</b></p></section>
+<div class="un">Undo, last first</div>
+</article>
+
+<div class="note" aria-hidden="true"><svg viewBox="0 0 38 27"><path d="M2 2h34v23H2z" fill="#fcfeff" stroke="currentColor" stroke-width="3.500"/><path d="m3 4 16 11L35 4" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buttons for the Coat</title>
+<style id="scene">
+:root { --ink: #1b2447; --felt: #b9d6c6; --paper: #fffdf7; }
+html, body { margin: 0; background: var(--felt); }
+.lib { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wide, .tall { display: block; width: 100%; }
+.wide { height: 100vh; min-height: 640px; }
+.tall { display: none; height: 100vh; min-height: 800px; }
+text { fill: var(--ink); font-family: "Gill Sans", "Gill Sans MT", "Avenir Next", Candara, "Trebuchet MS", sans-serif; }
+.ask { font-size: 54px; font-weight: 600; letter-spacing: -.5px; }
+.cap { font-size: 20px; fill: #234039; }
+.name { font: 600 17px ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.op text { fill: var(--paper); font-size: 24px; font-weight: 600; text-anchor: middle; }
+.thread path {
+  fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 9 7; animation: sew 1.8s linear infinite;
+}
+.thread .out { marker-end: url(#tip); }
+.ring {
+  fill: none; stroke: var(--ink); stroke-width: 2.6;
+  transform: translate(150px, 0);
+  animation: ask 16s ease-in-out -6.1s infinite;
+}
+.mid .ring { animation-delay: -5.7s; }
+.end .ring { animation-delay: -5.3s; }
+.tall .ask { font-size: 25px; letter-spacing: 0; }
+.tall .cap { font-size: 15px; }
+.tall .op text { font-size: 18px; }
+.tall .leaf .name { font-size: 26px; }
+.tall .mid .name { font-size: 22px; }
+@keyframes sew { to { stroke-dashoffset: -16; } }
+@keyframes ask {
+  0%, 9% { transform: translate(0, 0); }
+  12.5%, 21.5% { transform: translate(50px, 0); }
+  25%, 34% { transform: translate(100px, 0); }
+  37.5%, 46.5% { transform: translate(150px, 0); }
+  50%, 59% { transform: translate(150px, 48px); }
+  62.5%, 71.5% { transform: translate(100px, 48px); }
+  75%, 84% { transform: translate(50px, 48px); }
+  87.5%, 96.5% { transform: translate(0, 48px); }
+  100% { transform: translate(0, 0); }
+}
+@media (max-width: 899px) {
+  .wide { display: none; }
+  .tall { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring, .thread path { animation: none; }
+}
+</style>
+</head>
+<body>
+<svg class="lib" aria-hidden="true">
+  <defs>
+    <marker id="tip" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#1b2447"/></marker>
+    <g id="holes" fill="#fffdf7"><circle cx="-5" cy="-5" r="2.6"/><circle cx="5" cy="-5" r="2.6"/><circle cx="-5" cy="5" r="2.6"/><circle cx="5" cy="5" r="2.6"/></g>
+    <g id="whole">
+      <circle r="19" fill="currentColor"/>
+      <circle r="13" fill="none" stroke="#1b2447" stroke-opacity=".28" stroke-width="2"/>
+      <use href="#holes"/>
+    </g>
+    <g id="chip">
+      <path d="M3.3-18.7L6-9.5L11-10.5L10.5-4L18.7-3.3A19 19 0 1 1 3.3-18.7Z" fill="currentColor"/>
+      <path d="M13 2A13 13 0 1 1-1-13" fill="none" stroke="#1b2447" stroke-opacity=".28" stroke-width="2"/>
+      <use href="#holes"/>
+    </g>
+    <use id="b1" href="#whole" x="40" y="72" color="#dc2f45"/>
+    <use id="b2" href="#chip" x="90" y="72" color="#2f5fd0"/>
+    <use id="b3" href="#whole" x="140" y="72" color="#efab1c"/>
+    <use id="b4" href="#whole" x="190" y="72" color="#2f5fd0"/>
+    <use id="b5" href="#chip" x="40" y="120" color="#dc2f45"/>
+    <use id="b6" href="#chip" x="90" y="120" color="#efab1c"/>
+    <use id="b7" href="#whole" x="140" y="120" color="#2f5fd0"/>
+    <use id="b8" href="#whole" x="190" y="120" color="#dc2f45"/>
+    <g id="card">
+      <rect x="4" y="5" width="230" height="156" rx="5" fill="#7fae98"/>
+      <rect width="230" height="156" rx="5" fill="#fffdf7"/>
+      <g opacity=".17"><use href="#b1"/><use href="#b2"/><use href="#b3"/><use href="#b4"/><use href="#b5"/><use href="#b6"/><use href="#b7"/><use href="#b8"/></g>
+    </g>
+    <g id="red"><use href="#card"/><use href="#b1"/><use href="#b5"/><use href="#b8"/></g>
+    <g id="blue"><use href="#card"/><use href="#b2"/><use href="#b4"/><use href="#b7"/></g>
+    <g id="chipped"><use href="#card"/><use href="#b2"/><use href="#b5"/><use href="#b6"/></g>
+    <g id="either"><use href="#red"/><use href="#b2"/><use href="#b4"/><use href="#b7"/></g>
+    <g id="sound"><use href="#card"/><use href="#b1"/><use href="#b3"/><use href="#b4"/><use href="#b7"/><use href="#b8"/></g>
+    <g id="coat"><use href="#card"/><use href="#b1"/><use href="#b4"/><use href="#b7"/><use href="#b8"/></g>
+    <g id="disc"><circle r="34" fill="#1b2447"/><circle r="28.5" fill="none" stroke="#b9d6c6" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Three small button tests, isRed, isBlue and isChipped, are joined by or, not and and into one new test, fitsTheCoat, which lets through only whole red or blue buttons.">
+  <text class="ask" x="782" y="150">Which buttons</text>
+  <text class="ask" x="782" y="232">fit the coat?</text>
+  <text class="cap" x="48" y="92">Three small functions</text>
+  <text class="cap" x="404" y="202">Joined: still functions</text>
+  <text class="cap" x="782" y="660">Joined again: one function, ready to use</text>
+  <g class="thread">
+    <path d="M280 190C326 190 342 215 342 264"/>
+    <path d="M280 410C326 410 342 385 342 336"/>
+    <path d="M280 630H306"/>
+    <path class="out" d="M378 300H403"/>
+    <path class="out" d="M378 630H403"/>
+    <path d="M636 300C684 300 704 350 704 429"/>
+    <path d="M636 630C684 630 704 580 704 501"/>
+    <path class="out" d="M740 465H781"/>
+  </g>
+  <g class="op">
+    <use href="#disc" x="342" y="300"/><text x="342" y="307">or</text>
+    <use href="#disc" x="342" y="630"/><text x="342" y="637">not</text>
+    <use href="#disc" x="704" y="465"/><text x="704" y="473">and</text>
+  </g>
+  <g class="leaf">
+    <g transform="translate(48 112)"><use href="#red"/><text class="name" x="20" y="32">isRed(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(48 332)"><use href="#blue"/><text class="name" x="20" y="32">isBlue(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(48 552)"><use href="#chipped"/><text class="name" x="20" y="32">isChipped(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+  </g>
+  <g class="mid">
+    <g transform="translate(404 222)"><use href="#either"/><text class="name" x="20" y="32">redOrBlue(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(404 552)"><use href="#sound"/><text class="name" x="20" y="32">notChipped(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+  </g>
+  <g class="end" transform="translate(782 312) scale(1.96)"><use href="#coat"/><text class="name" x="20" y="32">fitsTheCoat(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three small button tests are joined by or, not and and into one new test, fitsTheCoat, which lets through only whole red or blue buttons.">
+  <text class="ask" x="12" y="46">Which buttons fit the coat?</text>
+  <text class="cap" x="12" y="79">Three small functions</text>
+  <text class="cap" x="23" y="759">Joined again: one function, ready to use</text>
+  <g class="thread">
+    <path d="M69.5 171C69.5 206 82 222 104 222"/>
+    <path d="M195 171C195 206 182 222 160 222"/>
+    <path d="M320.5 171V194"/>
+    <path class="out" d="M132 249V269"/>
+    <path class="out" d="M320.5 249V269"/>
+    <path d="M132 377C132 416 142 432 167 432"/>
+    <path d="M302 377C302 416 280 432 223 432"/>
+    <path class="out" d="M195 460V489"/>
+  </g>
+  <g class="op">
+    <use href="#disc" transform="translate(132 222) scale(.74)"/><text x="132" y="227">or</text>
+    <use href="#disc" transform="translate(320.5 222) scale(.74)"/><text x="320.5" y="227">not</text>
+    <use href="#disc" transform="translate(195 432) scale(.78)"/><text x="195" y="438">and</text>
+  </g>
+  <g class="leaf">
+    <g transform="translate(12 90) scale(.5)"><use href="#red"/><text class="name" x="20" y="35">isRed()</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(137.5 90) scale(.5)"><use href="#blue"/><text class="name" x="20" y="35">isBlue()</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(263 90) scale(.5)"><use href="#chipped"/><text class="name" x="20" y="35">isChipped()</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+  </g>
+  <g class="mid">
+    <g transform="translate(56 270) scale(.66)"><use href="#either"/><text class="name" x="20" y="34">redOrBlue()</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+    <g transform="translate(226 270) scale(.66)"><use href="#sound"/><text class="name" x="20" y="34">notChipped()</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+  </g>
+  <g class="end" transform="translate(22.5 490) scale(1.5)"><use href="#coat"/><text class="name" x="20" y="32">fitsTheCoat(button)</text><circle class="ring" cx="40" cy="72" r="23.5"/></g>
+</svg>
+</body>
+</html>

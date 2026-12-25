@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Look Twice: Wall Chart 7</title>
+<style id="core">
+.icon-symbol {
+  --icon-symbol-depict: #1f45d8;   /* panel where the mark looks like the thing */
+  --icon-symbol-stand: #ffcb1f;    /* panel where the mark has to be learned */
+  --icon-symbol-ink: #14130f;      /* text and marks on the second panel */
+  --icon-symbol-paper: #fff;       /* text and marks on the first panel */
+  --icon-symbol-accent: #dc2d1b;   /* dotted link */
+  --icon-symbol-glyph: 22cqi;      /* mark size, relative to its panel */
+  --icon-symbol-line: 1.5cqi;      /* link thickness, relative to its panel */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  font: 700 1rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.icon-symbol__side {
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1.25rem, 3.4vw, 3rem);
+  background: var(--icon-symbol-depict);
+  color: var(--icon-symbol-paper);
+}
+.icon-symbol__side--stand {
+  background: var(--icon-symbol-stand);
+  color: var(--icon-symbol-ink);
+}
+.icon-symbol__title {
+  margin: 0;
+  font-size: 16cqi;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.icon-symbol__list {
+  display: grid;
+  gap: 2cqi;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-symbol__pair {
+  display: grid;
+  grid-template-columns: 42cqi 1fr var(--icon-symbol-glyph);
+  align-items: center;
+  gap: 3cqi;
+}
+.icon-symbol__side--stand .icon-symbol__pair {
+  grid-template-columns: var(--icon-symbol-glyph) 1fr 46cqi;
+}
+.icon-symbol__pair svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+/* solid = it is this thing, dotted = we agreed on this meaning */
+.icon-symbol__link { border-top: var(--icon-symbol-line) solid; }
+.icon-symbol__side--stand .icon-symbol__link {
+  border-top-style: dotted;
+  border-color: var(--icon-symbol-accent);
+}
+.icon-symbol__word {
+  position: relative;
+  font-size: 13cqi;
+  letter-spacing: -.04em;
+}
+.icon-symbol__word small {
+  position: absolute;
+  top: 100%;
+  left: .2em;
+  font-size: max(13px, 3.7cqi);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+</style>
+<style id="scene">
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  background: #dc2d1b;
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
+  margin: 0;
+  padding: .8rem clamp(1.25rem, 3.4vw, 3rem);
+  color: #fff;
+  font: 700 .875rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<div class="icon-symbol">
+  <section class="icon-symbol__side">
+    <h2 class="icon-symbol__title">Depicts</h2>
+    <ul class="icon-symbol__list">
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 120 80" role="img" aria-label="A sealed paper envelope">
+          <g transform="rotate(-7 60 40)">
+            <path fill="#16309a" d="M18 16h92v58H18z"/>
+            <path fill="#fff" d="M14 11h92v58H14z"/>
+            <path fill="#e4dfd2" d="M14 69l37-32h18l37 32z"/>
+            <path fill="#c3bcab" d="M14 13h92L64 47q-4 3-8 0z"/>
+            <path fill="#f7f4ec" d="M14 11h92L64 44q-4 3-8 0z"/>
+            <circle cx="60" cy="43" r="9" fill="#dc2d1b"/>
+            <circle cx="60" cy="43" r="5.5" fill="none" stroke="#ff8a73" stroke-width="1.5"/>
+          </g>
+        </svg>
+        <span class="icon-symbol__link"></span>
+        <svg viewBox="0 0 24 24" role="img" aria-label="Envelope mark"><path d="M1 4h22v1.8l-11 7.4L1 5.800zM1 8.400l11 7.400 11-7.400V20H1z"/></svg>
+      </li>
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 120 80" role="img" aria-label="A red film camera">
+          <rect x="18" y="26" width="92" height="50" rx="6" fill="#16309a"/>
+          <path fill="#14130f" d="M23 15h13v8H23zM84 17h14v6H84z"/>
+          <path fill="#f3eee1" d="M43 23l5-13h24l5 13z"/>
+          <rect x="14" y="21" width="92" height="51" rx="6" fill="#f3eee1"/>
+          <path fill="#dc2d1b" d="M14 33h92v28H14z"/>
+          <path fill="#14130f" d="M53 14h14v6H53z"/>
+          <path fill="#ffcb1f" d="M86 25h14v5H86z"/>
+          <circle cx="60" cy="47" r="22" fill="#14130f"/>
+          <circle cx="60" cy="47" r="17.500" fill="none" stroke="#f3eee1" stroke-width="1.500"/>
+          <circle cx="60" cy="47" r="13" fill="#1f45d8"/>
+          <circle cx="60" cy="47" r="6.500" fill="#14130f"/>
+          <circle cx="54.500" cy="41" r="3.200" fill="#fff"/>
+        </svg>
+        <span class="icon-symbol__link"></span>
+        <svg viewBox="0 0 24 24" role="img" aria-label="Camera mark"><path fill-rule="evenodd" d="M8.300 3h7.400l2 3.500H23V21H1V6.500h5.300zM12 8.800a4.600 4.600 0 1 0 0 9.200 4.600 4.600 0 0 0 0-9.200zM12 11a2.400 2.400 0 1 0 0 4.800 2.400 2.400 0 0 0 0-4.800z"/></svg>
+      </li>
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 120 80" role="img" aria-label="A desktop printer with a page coming out">
+          <rect x="18" y="28" width="92" height="38" rx="6" fill="#16309a"/>
+          <path fill="#fff" d="M35 3h50v24H35z"/>
+          <path fill="#d5cfbf" d="M35 19h50v6H35z"/>
+          <rect x="14" y="23" width="92" height="38" rx="6" fill="#f3eee1"/>
+          <path fill="#ffcb1f" d="M14 38h92v5H14z"/>
+          <path fill="#14130f" d="M26 47h68v6H26z"/>
+          <circle cx="96" cy="30.500" r="3" fill="#dc2d1b"/>
+          <circle cx="87" cy="30.500" r="3" fill="#1f45d8"/>
+          <path fill="#fff" d="M33 50h54l5 28H28z"/>
+          <circle cx="44" cy="63" r="6.500" fill="#dc2d1b"/>
+          <path fill="#14130f" d="M56 57h25v2.500H56zM56 62.500h26V65H56zM56 68h17v2.500H56z"/>
+        </svg>
+        <span class="icon-symbol__link"></span>
+        <svg viewBox="0 0 24 24" role="img" aria-label="Printer mark"><path d="M5.500 1.500h13v5h-13zM1 8h22v10.500h-3.500V13h-15v5.500H1zM6 14.500h12v8H6z"/></svg>
+      </li>
+    </ul>
+  </section>
+  <section class="icon-symbol__side icon-symbol__side--stand">
+    <h2 class="icon-symbol__title">Stands for</h2>
+    <ul class="icon-symbol__list">
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Cog">
+          <path id="icon-symbol-teeth" d="M10.500 .8h3l.8 4.700H9.700zM10.500 23.200h3l.8-4.700H9.700z"/>
+          <use href="#icon-symbol-teeth" transform="rotate(45 12 12)"/>
+          <use href="#icon-symbol-teeth" transform="rotate(90 12 12)"/>
+          <use href="#icon-symbol-teeth" transform="rotate(135 12 12)"/>
+          <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="4.600"/>
+        </svg>
+        <span class="icon-symbol__link"></span>
+        <span class="icon-symbol__word">settings</span>
+      </li>
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Three lines"><path d="M1 3.500h22v3.600H1zM1 10.200h22v3.600H1zM1 16.900h22v3.600H1z"/></svg>
+        <span class="icon-symbol__link"></span>
+        <span class="icon-symbol__word">menu</span>
+      </li>
+      <li class="icon-symbol__pair">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Floppy disk"><path fill-rule="evenodd" d="M1.500 1.500h17l4 4v17h-17-4zM6 3.300h10.500v6H6zM12.500 4.300h2.200v4h-2.200zM5 12.300h14v8.400H5zM7 14.400h10V16H7zM7 17.300h6.500v1.600H7z"/></svg>
+        <span class="icon-symbol__link"></span>
+        <span class="icon-symbol__word">save<small>once, just a disk</small></span>
+      </li>
+    </ul>
+  </section>
+</div>
+<!-- use:end -->
+<p class="strip"><span>Look Twice, wall chart 7</span><span>Orrin Lane Print Room</span></p>
+</body>
+</html>

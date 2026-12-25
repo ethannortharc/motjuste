@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Quillfeathers' kitchen-table plan</title>
+<style id="core">
+.mind-map{
+  --hub:#1f2c46;        /* centre fill */
+  --hub-text:#fff6df;   /* centre words */
+  --text:#2b2622;       /* twig words */
+  --hub-size:min(3.45cqi,52px);     /* type, level 1 */
+  --branch-size:min(2.65cqi,40px);  /* type, level 2 */
+  --twig-size:min(1.87cqi,28px);    /* type, level 3 */
+  --branch-line:8px;    /* line, level 2 */
+  --twig-line:3.5px;    /* line, level 3 */
+  --hub-width:6.6em;
+  --arm:6.8em;          /* centre to branch word */
+  --arm-mid:7.8em;      /* same, for the branch level with the centre */
+  --twig-arm:2.4em;     /* branch word to twig word */
+  --spread:2.5;         /* twig spacing, times twig size */
+  container-type:inline-size;isolation:isolate;
+  display:grid;grid-template:1fr/repeat(2,minmax(0,1fr));
+  font:700 1rem/1.15 "Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+}
+.mind-map ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr}
+.mind-map .mind-map__side{grid-area:1/2}
+.mind-map .mind-map__side--left{grid-area:1/1;direction:rtl} /* mirrors the whole side */
+.mind-map__hub{
+  grid-area:1/1/2/3;place-self:center;position:relative;z-index:1;box-sizing:border-box;
+  width:var(--hub-width);margin:0;padding:.8em .5em 1em;
+  font-size:var(--hub-size);line-height:1.05;text-align:center;text-wrap:balance;
+  color:var(--hub-text);background:var(--hub);border-radius:48% 52% 55% 45%/58% 46% 54% 42%;
+}
+/* every item knows how many siblings sit above (--a) and below (--b) it, up to four */
+.mind-map li{
+  --a:0;--b:0;--lift:0px;
+  --reach:var(--arm);--from:calc(var(--arm)*.18);--line:var(--branch-line);
+  --start:calc(var(--line)*2.2);--mid:calc(var(--line)*1.6);
+  --s:calc((var(--b) - var(--a))*50% + var(--lift));
+  --rise:max(var(--s),-1*var(--s));
+  --dir:clamp(-1,(var(--b) - var(--a))*2 + 1,1);
+  --half:calc((var(--reach) - var(--from) + var(--mid))/2);
+  position:relative;top:calc(var(--lift)*-1);
+  display:flex;align-items:center;padding-inline-start:var(--reach);
+  font-size:var(--branch-size);color:var(--ink);
+}
+.mind-map li li{
+  --reach:var(--twig-arm);--from:-2px;--line:var(--twig-line);
+  height:calc(var(--twig-size)*var(--spread));font-size:var(--twig-size);color:var(--text);
+}
+.mind-map li:nth-child(2){--a:1} .mind-map li:nth-last-child(2){--b:1}
+.mind-map li:nth-child(3){--a:2} .mind-map li:nth-last-child(3){--b:2}
+.mind-map li:nth-child(4){--a:3} .mind-map li:nth-last-child(4){--b:3}
+.mind-map li:nth-child(2):nth-last-child(2){--lift:.35em}
+.mind-map .mind-map__side>li:nth-child(2):nth-last-child(2){--lift:1em;--reach:var(--arm-mid);--from:calc(var(--arm-mid)*.5)}
+/* the word sits on its line */
+.mind-map li>span{
+  flex:none;padding:0 .2em;white-space:nowrap;unicode-bidi:plaintext;
+  border-bottom:var(--line) solid var(--ink);translate:0 calc(-50% + var(--line)/2);
+}
+/* two quarter ellipses make one tapering S-curve */
+.mind-map li::before,.mind-map li::after{
+  content:"";position:absolute;box-sizing:border-box;width:var(--half);
+  border:0 solid var(--ink);transform:scaleY(var(--dir));
+}
+.mind-map li::before{
+  inset-inline-start:var(--from);top:calc(50% + var(--rise)/2);height:calc(var(--rise)/2 + var(--start)/2);
+  border-block-end-width:var(--start);border-inline-end-width:var(--mid);border-end-end-radius:100%;
+  transform-origin:0 calc(var(--start)/2 - 100%);
+}
+.mind-map li::after{
+  inset-inline-start:calc(var(--reach) - var(--half));top:calc(50% - var(--line)/2);height:calc(var(--rise)/2 + var(--line)/2 + .5px);
+  border-block-start-width:var(--line);border-inline-start-width:var(--mid);border-start-start-radius:100%;
+  transform-origin:0 calc(var(--line)/2);
+}
+/* narrow: twigs hang below their branch word */
+@container (max-width:800px){
+  .mind-map>*{
+    --hub-size:clamp(24px,6.2cqi,38px);--branch-size:clamp(20px,5.1cqi,30px);--twig-size:clamp(14px,3.7cqi,20px);
+    --branch-line:5px;--twig-line:2.2px;--hub-width:4.9em;
+    --arm:2.6em;--arm-mid:3.75em;--twig-arm:1.2em;--spread:2;
+  }
+  .mind-map__side>li{min-height:8.6em}
+  .mind-map li>ul{position:absolute;top:calc(50% + var(--twig-size)*var(--spread)/2);inset-inline-start:calc(var(--reach) + .2em)}
+  .mind-map li li{--s:calc((var(--a) + 1)*-100% + var(--lift));--dir:-1}
+}
+</style>
+<style id="scene">
+body{margin:0;background:#e7d7b7}
+.board{
+  position:relative;box-sizing:border-box;min-height:max(100dvh,680px);padding:56px 0 16px;display:grid;
+  background:
+    radial-gradient(ellipse at 50% 48%,#fff4d680,#fff4d600 55%,#8a5f2426),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.035 .7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 .7 0 0 0 -.26'/></filter><rect width='420' height='420' filter='url(%23n)'/></svg>"),
+    #e7d7b7;
+}
+.note{
+  position:absolute;top:24px;left:50%;margin:0;padding:.45em 1.5em;white-space:nowrap;
+  font:700 19px/1.2 "Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;color:#4a3d2c;
+  background:#fffaeab8;transform:translateX(-50%) rotate(-1.4deg);
+  clip-path:polygon(0 0,100% 0,99% 20%,100% 40%,98.8% 60%,100% 80%,99% 100%,0 100%,1.2% 80%,0 60%,1% 40%,0 20%);
+}
+/* pen ring and little island on the centre */
+.mind-map__hub::after{
+  content:"";position:absolute;inset:-9px -10px -8px -9px;border:2.5px solid #1f2c46;
+  border-radius:53% 47% 46% 54%/45% 57% 43% 55%;transform:rotate(-2deg);
+}
+.mind-map__hub::before{
+  content:"";display:block;width:2.5em;height:1.34em;margin:0 auto .12em;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 64' fill='none' stroke='%23fff6df' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M14 48c14-18 30-26 46-26s34 8 46 26M46 23l3-17h9l3 16M48 14h11M76 25V14l8-7 8 7v17M6 58q9-7 18 0t18 0t18 0t18 0t18 0t18 0'/><circle cx='22' cy='15' r='7' fill='%23f6c445' stroke='%23f6c445'/></svg>") center/contain no-repeat;
+}
+/* one strip of 18 doodles, three cells per branch, coloured by the branch */
+.mind-map__side{--cell:9}
+.mind-map__side--left{--cell:0}
+.mind-map__side>li{--row:calc(var(--a)*3)}
+.mind-map li li>span{position:relative}
+.mind-map li li>span::after{
+  content:"";position:absolute;inset-inline-start:calc(100% + .25em);bottom:-.3em;width:1.6em;height:1.6em;background:var(--ink);
+  mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1800 100' fill='none' stroke='black' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'><path d='M8 58h84l-14 26H22zM26 58V38h44v20M52 38V20h12v18M38 48h.1M56 48h.1M112 30h62v38h-62zM174 68h18M132 76a10 10 0 1 0 20 0a10 10 0 1 0-20 0M215 50a35 35 0 1 0 70 0a35 35 0 1 0-70 0M235 50a15 15 0 1 0 30 0a15 15 0 1 0-30 0M226 26l13 13M274 26l-13 13M226 74l13-13M274 74l-13-13M318 40h64v42h-64zM318 40c0 26 64 26 64 0M338 40c0-24 24-24 24 0M408 66a16 16 0 1 0 32 0a16 16 0 1 0-32 0M460 66a16 16 0 1 0 32 0a16 16 0 1 0-32 0M424 66l14-28h28l10 28M424 66h26l16-28M438 38l12 28M466 38l-4-12h10M430 32h14M616 56c-4-24 22-34 38-22s36 10 32 32s-28 22-44 16s-24-8-26-26zM640 50h.1M662 60h.1M646 68h.1M714 32c0 34 14 46 36 46s30-20 28-42c-1-14-20-14-22 0c-2 14-26 14-42-4zM779 36l11 5-11 5M768 37h.1M744 78v12M758 78v12M761 22l5-9 6 9M820 80c-4-40 10-62 30-62s34 22 30 62zM822 56h56M830 36h40M842 80V69h16v11M912 50a17 17 0 1 0 34 0a17 17 0 1 0-34 0M946 50h42v16M972 50v12M1022 40h56l-6 44h-44zM1022 40c4-34 52-34 56 0M1040 40v14M1054 40v26M1122 34h56v48h-56zM1135 48h30v20h-30zM1150 34V12M1128 82v8M1172 82v8M1224 28h52v36h-52zM1224 64l-12 14h76l-12-14M1350 52l-16 36M1350 52l16 36M1341 72h18M1336 38c6-12 22-12 28 0M1322 28c12-22 44-22 56 0M1518 84l20-44 26 26zM1560 36c2-12 12-8 12-20M1574 54h.1M1580 42l8-4M1546 22h.1M1576 68l12 4M1614 30h72v46h-72zM1614 32l36 26 36-26M1722 18h56v66h-56zM1733 29h34v32h-34zM1733 59l11-13 8 8 6-9 9 12'/></svg>")
+    calc((var(--cell) + var(--row) + var(--a))*-1.6em) 0/28.8em 1.6em no-repeat;
+}
+@media (min-width:801px){
+  .mind-map__side--left>li:first-child{--reach:6.3em}
+  .mind-map__side--left>li:last-child{--reach:7em}
+  .mind-map__side>li:first-child{--lift:.2em}
+  .mind-map .mind-map__side:not(.mind-map__side--left)>li:first-child{--reach:7.2em}
+  .mind-map .mind-map__side:not(.mind-map__side--left)>li:last-child{--reach:6.4em}
+}
+@media (max-width:800px){
+  .board{min-height:max(100dvh,740px);padding:40px 0 8px}
+  .note{top:16px;font-size:15px}
+  .mind-map__hub::after{inset:-6px;border-width:2px}
+}
+</style>
+</head>
+<body>
+<main class="board">
+<p class="note">The Quillfeathers, Sunday evening</p>
+<!-- use:start -->
+<div class="mind-map">
+  <h1 class="mind-map__hub">Moving to the island</h1>
+  <ul class="mind-map__side mind-map__side--left">
+    <li style="--ink:#1f5fa8"><span>Boat</span>
+      <ul><li><span>Ferry</span></li><li><span>Trailer</span></li><li><span>Life ring</span></li></ul></li>
+    <li style="--ink:#bd460a"><span>School</span>
+      <ul><li><span>Satchel</span></li><li><span>Bicycle</span></li></ul></li>
+    <li style="--ink:#2c7833"><span>Garden</span>
+      <ul><li><span>Potatoes</span></li><li><span>Hens</span></li><li><span>Beehive</span></li></ul></li>
+  </ul>
+  <ul class="mind-map__side">
+    <li style="--ink:#c0242f"><span>House</span>
+      <ul><li><span>Keys</span></li><li><span>Paint</span></li><li><span>Stove</span></li></ul></li>
+    <li style="--ink:#733f9b"><span>Work</span>
+      <ul><li><span>Laptop</span></li><li><span>Signal</span></li></ul></li>
+    <li style="--ink:#00757b"><span>Goodbyes</span>
+      <ul><li><span>Party</span></li><li><span>Letters</span></li><li><span>Photos</span></li></ul></li>
+  </ul>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

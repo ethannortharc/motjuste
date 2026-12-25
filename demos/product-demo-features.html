@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yokeline, the knitting chart editor</title>
+<style id="core">
+.product-demo-features{
+  --ink:#521846;      /* text, player frame, button */
+  --accent:#f0674f;   /* play control, progress, artwork */
+  --paper:#fffaf8;    /* screen background */
+  --player:880px;     /* widest the demo may get */
+  --loop:16s;         /* length of the demo */
+  --from:-9s;         /* frame shown first (negative) */
+  --bars:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%);
+  --tri:polygon(14% 0,100% 50%,14% 100%);
+  --state:running;--icon:var(--bars);
+  container-type:inline-size;width:100%;padding:16px;
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;
+  color:var(--ink);font:400 14px/1.5 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+}
+:where(.product-demo-features,.product-demo-features *){box-sizing:border-box;margin:0}
+.product-demo-features__title{font-size:clamp(30px,3.4cqi,40px);line-height:1.1;font-weight:700;letter-spacing:-.025em;text-align:center;text-wrap:balance}
+
+/* the demo: a screen and its control bar */
+.product-demo-features__player{width:100%;max-width:var(--player);border-radius:16px;overflow:hidden;background:var(--ink);border:2px solid var(--ink);box-shadow:0 24px 48px -20px rgb(82 24 70/.55)}
+.product-demo-features__screen{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--paper)}
+.product-demo-features__pane{display:grid;grid-template-rows:24px 1fr;gap:12px;padding:14px 22px 20px}
+.product-demo-features__pane + .product-demo-features__pane{background:rgb(240 103 79/.13)}
+.product-demo-features__pane p{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.product-demo-features__pane > svg{display:block;width:100%;height:auto;align-self:center;overflow:visible}
+.product-demo-features__bar{display:flex;align-items:center;gap:16px;padding:6px 18px 6px 12px;color:var(--paper);font-size:13px;font-variant-numeric:tabular-nums}
+.product-demo-features__play{appearance:none;-webkit-appearance:none;flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);display:grid;place-items:center;cursor:pointer}
+.product-demo-features__play::before{content:"";width:13px;height:14px;background:var(--ink);clip-path:var(--icon)}
+.product-demo-features__scrub{position:relative;flex:1;height:6px;border-radius:3px;background:rgb(255 255 255/.28)}
+.product-demo-features__scrub::before{content:"";position:absolute;inset:0;border-radius:3px;background:var(--accent);transform-origin:0 0}
+.product-demo-features__scrub::after{content:"";position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper)}
+
+/* one clock drives the artwork and the scrubber */
+.product-demo-features__cover,.product-demo-features__cursor,.product-demo-features__scrub::before,.product-demo-features__scrub::after{animation:var(--loop) linear var(--from) infinite var(--state)}
+.product-demo-features__cover{fill:none;stroke:var(--accent);stroke-width:2.05;stroke-dasharray:1 2;animation-name:pdf-uncover}
+.product-demo-features__cursor{animation-name:pdf-cursor}
+.product-demo-features__scrub::before{animation-name:pdf-fill}
+.product-demo-features__scrub::after{animation-name:pdf-knob}
+@keyframes pdf-uncover{0%{stroke-dashoffset:0;opacity:0}3%,4%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:-1.01;opacity:1}}
+@keyframes pdf-cursor{0%,4%,100%{transform:translate(0,10px)}24.9%{transform:translate(35px,10px)}26.1%{transform:translate(35px,8px)}46.4%{transform:translate(1px,8px)}47.6%{transform:translate(1px,6px)}67.9%{transform:translate(35px,6px)}69.1%{transform:translate(35px,4px)}90%,94%{transform:translate(0,4px)}}
+@keyframes pdf-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pdf-knob{from{left:0}to{left:100%}}
+.product-demo-features:has(.product-demo-features__play:checked){--state:paused;--icon:var(--tri)}
+
+/* call to action, then the breakdown */
+.product-demo-features__action{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px}
+.product-demo-features__cta{padding:11px 30px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:700;text-decoration:none;transition:background .2s}
+.product-demo-features__cta:hover{background:#7a2a69}
+.product-demo-features :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.product-demo-features__list{list-style:none;padding:0;margin-top:6px;width:min(100%,1140px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.product-demo-features__list li{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:start}
+.product-demo-features__list svg{width:100%;aspect-ratio:4/3;border-radius:10px;background:var(--paper)}
+.product-demo-features__list h2{font-size:17px;line-height:1.25;margin-bottom:3px}
+
+@container (max-width:760px){
+  .product-demo-features__screen,.product-demo-features__list{grid-template-columns:minmax(0,1fr)}
+  .product-demo-features__pane{padding:12px 16px 16px;gap:10px}
+  .product-demo-features__pane + .product-demo-features__pane > svg{height:180px}
+}
+/* reduced motion: opens on a still frame, play is opt-in */
+@media (prefers-reduced-motion:reduce){
+  .product-demo-features{--state:paused;--icon:var(--tri)}
+  .product-demo-features:has(.product-demo-features__play:checked){--state:running;--icon:var(--bars)}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:#521846;font:600 15px/1.4 "Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:#f9d2c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath d='M2 3l9 10 9-10' fill='none' stroke='%23f5c6ba' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.top{display:flex;align-items:center;gap:26px;padding:14px 32px 6px}
+.top b{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:19px;letter-spacing:-.01em}
+.top a{color:inherit;text-decoration:none}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top a:focus-visible{outline:3px solid #521846;outline-offset:4px;border-radius:2px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+main>.product-demo-features{--player:clamp(880px,110vh,1240px);padding-top:6px}
+@media (max-width:600px){.top{padding:12px 16px 6px;gap:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke-width="5" aria-hidden="true"><path d="M2 2l10 8L22 2" stroke="#f0674f"/><path d="M2 10l10 8 10-8" stroke="#521846"/></svg>Yokeline</b>
+  <a href="#features">Features</a><a href="#">Sign in</a>
+</header>
+<main>
+<!-- use:start -->
+<section class="product-demo-features">
+  <h1 class="product-demo-features__title">Paint the chart. Watch the sweater.</h1>
+
+  <div class="product-demo-features__player">
+    <div class="product-demo-features__screen">
+      <div class="product-demo-features__pane">
+        <p>Midwinter star chart
+          <svg width="92" height="24" viewBox="0 0 92 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="var(--accent)"/><circle cx="36" cy="12" r="8" fill="var(--ink)"/><circle cx="36" cy="12" r="10.8" fill="none" stroke="var(--ink)" stroke-width="1.6"/><circle cx="60" cy="12" r="8" fill="#e5ab3d"/><circle cx="82" cy="12" r="8" fill="#8fa79a"/></svg></p>
+        <svg viewBox="0 0 36 22" role="img" aria-label="A cursor paints plum stars onto a coral knitting chart">
+          <defs>
+            <pattern id="pdf-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 0H1M0 0V1M.25 .35 .5 .7 .75 .35" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width=".07"/></pattern>
+            <g id="pdf-star" fill="none" stroke="var(--ink)" shape-rendering="crispEdges">
+              <path id="pdf-half" d="M5 3.5h1m5 0h1m5 0h1M0 4.5h1m4 0h2m3 0h2m4 0h2M5 5.5h3m1 0h3m5 0h1M5 6.5h3m1 0h3M1 7.5h4m1 0h2m1 0h2m1 0h4M2 8.5h4m1 0h1m1 0h1m1 0h4M3 9.5h4m3 0h4m3 0h1M0 10.5h1m15 0h2"/>
+              <use href="#pdf-half" transform="matrix(1 0 0 -1 0 21)"/>
+              <path d="M0 20.5h18"/><path d="M0 19.5h18M0 21.5h18" stroke-dasharray="1"/>
+            </g>
+            <g id="pdf-knit"><rect width="36" height="22" fill="var(--accent)"/><use href="#pdf-star"/><use href="#pdf-star" x="18"/></g>
+          </defs>
+          <use href="#pdf-knit"/>
+          <path class="product-demo-features__cover" pathLength="1" d="M0 10H35V8H1V6H35V4H0"/>
+          <rect width="36" height="22" fill="url(#pdf-grid)"/>
+          <g class="product-demo-features__cursor">
+            <rect x="-1" y="-1" width="2" height="2" fill="var(--ink)" fill-opacity=".45" stroke="#fff" stroke-width=".16"/>
+            <path d="M.2 .2V3.3L1 2.6 1.5 3.8 2.1 3.5 1.6 2.4H2.6Z" fill="#fff" stroke="var(--ink)" stroke-width=".2" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="product-demo-features__pane">
+        <p>Live preview <span>Size M</span></p>
+        <svg viewBox="2 6 116 118" role="img" aria-label="The sweater preview gains the same stars, row by row">
+          <clipPath id="pdf-body"><path d="M45 13C48 23 72 23 75 13L90 19 87 52 88 114H32L33 52 30 19Z"/></clipPath>
+          <g id="pdf-sweater">
+            <path d="M45 13Q60 8 75 13C72 23 48 23 45 13Z" fill="var(--ink)" opacity=".4"/>
+            <g id="pdf-arm"><path d="M30 19C21 23 18 33 16 44L6 102 21 105 34 56Z" fill="var(--accent)"/><path d="M6 102 21 105 19.6 112 4.8 109Z" fill="var(--ink)"/></g>
+            <use href="#pdf-arm" transform="matrix(-1 0 0 1 120 0)"/>
+            <g clip-path="url(#pdf-body)">
+              <path d="M28 8H92V116H28Z" fill="var(--accent)"/>
+              <g transform="translate(32 36) scale(1.5556)"><use href="#pdf-knit"/><path class="product-demo-features__cover" pathLength="1" d="M0 10H35V8H1V6H35V4H0"/></g>
+            </g>
+            <path d="M30 19 33 52 32 112M90 19 87 52 88 112" fill="none" stroke="var(--ink)" stroke-opacity=".35"/>
+            <path d="M45 13C48 23 72 23 75 13" fill="none" stroke="var(--ink)" stroke-width="5"/>
+            <rect x="32" y="112" width="56" height="8" rx="1.5" fill="var(--ink)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="product-demo-features__bar">
+      <input class="product-demo-features__play" type="checkbox" aria-label="Play or pause the demo">
+      <span class="product-demo-features__scrub"></span>
+      <span>0:16</span>
+    </div>
+  </div>
+
+  <div class="product-demo-features__action">
+    <a class="product-demo-features__cta" href="#">Try it free</a>
+    <span>Opens in your browser, no card needed</span>
+  </div>
+
+  <ul class="product-demo-features__list" id="features">
+    <li>
+      <svg viewBox="-1.5 2.5 20 15" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-9 0H30V22H-9Z" fill="var(--accent)"/><use href="#pdf-star"/><path d="M8.5 0V22" stroke="#fff" stroke-width=".45" stroke-dasharray="1.2 .8"/></svg>
+      <div><h2>Draw half, get the whole</h2><p>Set a mirror line and each stitch you paint lands on both sides of the star.</p></div>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 72" aria-hidden="true"><use href="#pdf-sweater" transform="translate(5 34.4) scale(.18)"/><use href="#pdf-sweater" transform="translate(28 28.4) scale(.23)"/><use href="#pdf-sweater" transform="translate(57 21.2) scale(.29)"/></svg>
+      <div><h2>One chart, every size</h2><p>Go from toddler to 3XL and the repeats recentre themselves on the body.</p></div>
+    </li>
+    <li>
+      <svg viewBox="4 5 20 15" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#pdf-knit"/><path d="M0 0H36V12H0ZM0 14H36V22H0Z" fill="var(--paper)" opacity=".68"/><path d="M0 12H36M0 14H36" stroke="var(--ink)" stroke-width=".3"/></svg>
+      <div><h2>Keep your place</h2><p>Knit from your phone. The row on your needles stays lit while the rest fades.</p></div>
+    </li>
+  </ul>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

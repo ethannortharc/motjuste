@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The box under the stairs at Skerra Ferries</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+:root{--ink:#152238;--bg:#d2e0e2;--core:clamp(92px,16vh,190px);--foot:clamp(84px,15vh,170px);--beam:clamp(48px,10vh,120px)}
+body{background:var(--bg);color:var(--ink);font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT","Trebuchet MS",Ubuntu,sans-serif;overflow-x:hidden}
+main{height:100vh;min-height:620px;padding:32px 56px 44px;display:grid;
+ grid-template:auto minmax(0,1fr) var(--foot)/minmax(0,5fr) minmax(0,4fr) minmax(0,3fr) minmax(0,4fr)}
+h1,.metal b{font-size:44px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h1{grid-column:1/-1;margin:0 0 14px 12px}
+
+/* the one real thing */
+.metal{grid-area:2/1/4/5;align-self:end;height:calc(var(--core) + var(--foot));margin:0 -20px;padding:var(--core) 32px 0;
+ position:relative;display:flex;align-items:center;background:var(--ink);color:#fff;border-radius:10px;box-shadow:0 9px 0 #080f1c}
+.metal i{flex:1;height:34px;margin:0 36px;background:repeating-linear-gradient(90deg,#3a4a68 0 5px,transparent 5px 14px)}
+.metal span{font-size:21px;color:#cbd7e6}
+.metal::after{content:"";position:absolute;right:-36px;bottom:22px;width:36px;height:11px;background:#080f1c}
+
+/* the software ones */
+.vm{grid-row:2;position:relative;display:grid;min-height:0;grid-template:minmax(0,1fr) var(--beam) var(--core)/minmax(0,1fr)}
+.a{grid-column:1;--n:5;--c:#f4b71e;--k:#b87a00;--t:#f4b71e66}
+.b{grid-column:2;--n:4;--c:#4a86dc;--k:#2558a6;--t:#4a86dc55}
+.c{grid-column:3;--n:3;--c:#e2503a;--k:#b9321f;--t:#e2503a50}
+.d{grid-column:4;--n:4;--c:#fff;--k:#152238;--t:#ffffff8c}
+.up{display:flex;flex-direction:column;min-height:0;padding:0 12px}
+.b .up,.d .up{padding-top:26px}
+.c .up{padding-top:72px}
+.lab{padding:0 0 9px 2px;white-space:nowrap;line-height:1.2}
+.lab b{display:block;font-size:25px;font-weight:600}
+.lab span{font-size:17px}
+.mon{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:9px;background:var(--t);border:3px dashed var(--k);border-bottom:0}
+.scr{grid-area:1/1;overflow:hidden;display:flex;flex-direction:column;position:relative}
+
+.be{background:radial-gradient(circle,var(--k) 3.5px,transparent 4.2px) 0 0/calc(100%/var(--n)) 16px,
+ linear-gradient(var(--t),var(--t)) 50% 0/calc(100% - 24px) 100% no-repeat;animation:rise 1.8s linear infinite}
+.c .be{animation:none}
+@keyframes rise{to{background-position:0 -16px,50% 0}}
+
+.co{position:relative;--dir:90deg;--sz:calc(100%/var(--n)) 100%}
+.co::before,.co::after{content:"";position:absolute;inset:22px 0 4px;
+ background:radial-gradient(circle,#15223833 11px,transparent 11.6px) 0 0/var(--sz),
+ linear-gradient(var(--dir),transparent 4px,var(--f) 4px,var(--f) calc(100% - 4px),transparent calc(100% - 4px)) 0 0/var(--sz)}
+.co::before{--f:#34445f}
+.co::after{--f:var(--c)}
+
+/* four different systems */
+.a .scr{background:var(--c);padding:16px 18px 12px}
+.win{background:#fff;width:84%;box-shadow:14px 14px 0 #ffffff73;font-size:17px;line-height:1.35}
+.win em{display:block;font-style:normal;background:var(--ink);color:#fff;padding:3px 11px;font-size:15px}
+.win p{padding:9px 11px 11px}
+.win b{display:block;font-size:22px;font-weight:600}
+.dock{margin:auto auto 0;width:104px;height:20px;border-radius:10px;background:radial-gradient(circle,#fff 5px,transparent 5.6px) 50% 0/22px 20px content-box var(--ink);padding:0 8px}
+
+.b .scr{background:#12305f;color:#d5e6ff;padding:14px;font:16px/1.55 Menlo,Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap;letter-spacing:-.02em}
+.b .scr u{display:inline-block;width:10px;height:17px;background:#d5e6ff;vertical-align:-3px;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.c .scr{background:#b9321f;color:#fff;align-items:center;justify-content:center;font:13px/1.5 "Courier New",Courier,monospace;font-weight:700;white-space:nowrap}
+.c .scr b{font-size:33px;line-height:1.15}
+
+.d .scr{background:#fff;padding:14px 16px;justify-content:center;font-size:17px;animation:gone 20s -7s infinite}
+.d .scr b{font-size:22px;font-weight:600;line-height:1.2}
+.bar{height:16px;margin:12px 0 6px;border:2px solid var(--ink);padding:2px}
+.bar::before{content:"";display:block;height:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(.6);animation:day 20s -7s linear infinite}
+.t{display:flex;justify-content:space-between}
+.ghost{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;text-align:center}
+.ghost b{font-size:28px;font-weight:600}
+.d .lab,.d .be,.d .co::after{animation:fade 20s -7s infinite}
+.d .be{animation:rise 1.8s linear infinite,fade 20s -7s infinite}
+@keyframes gone{0%,72%{clip-path:inset(0)}75%,96%{clip-path:inset(100% 0 0 0)}99%,100%{clip-path:inset(0)}}
+@keyframes fade{0%,73%{opacity:1}75%,96%{opacity:0}98%,100%{opacity:1}}
+@keyframes day{0%{transform:scaleX(0)}72%,90%{transform:scaleX(1)}91%,100%{transform:scaleX(0)}}
+
+/* phone: the box stands upright, its share of cores beside each computer */
+@media (max-width:760px){
+ :root{--core:80px;--foot:84px;--beam:28px}
+ main{height:100vh;height:100svh;min-height:660px;padding:16px 16px 20px;
+  grid-template:auto minmax(0,5fr) minmax(0,4fr) minmax(0,3fr) minmax(0,4fr) var(--foot)/minmax(0,1fr)}
+ h1,.metal b{font-size:22px}
+ h1{grid-column:1;margin:0 0 20px}
+ .metal{grid-area:2/1/7/2;align-self:stretch;height:auto;margin:-10px 0 0;padding:0 0 14px 16px;flex-direction:column;align-items:flex-start;justify-content:flex-end;box-shadow:none;border-radius:8px;
+  background:linear-gradient(var(--ink),var(--ink)) 0 0/80px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 0 100%/100% 76px no-repeat}
+ .metal i{display:none}
+ .metal span{font-size:15px}
+ .metal::after{right:-16px;width:16px;bottom:16px;height:8px}
+ .vm{grid-row:auto;grid-column:1;grid-template:minmax(0,1fr)/var(--core) var(--beam) minmax(0,1fr)}
+ .a,.b,.c,.d{grid-column:1}.a{grid-row:2}.b{grid-row:3}.c{grid-row:4}.d{grid-row:5}
+ .up,.b .up,.c .up,.d .up{grid-area:1/3;padding:0 0 10px}
+ .be{grid-area:1/2;background-size:14px calc(100%/var(--n)),100% calc(100% - 34px);background-position:0 0,0 24px;animation-name:across}
+ .d .be{animation-name:across,fade}
+ @keyframes across{from{background-position:0 0,0 24px}to{background-position:14px 0,0 24px}}
+ .co{grid-area:1/1;--dir:180deg;--sz:100% calc(100%/var(--n))}
+ .co::before,.co::after{inset:0 14px}
+ .lab{display:flex;gap:8px;align-items:baseline;padding:0 0 4px;height:24px}
+ .lab b{font-size:17px}
+ .lab span{font-size:14px}
+ .mon{padding:5px;border:2px dashed var(--k);border-left:0}
+ .a .scr{padding:10px 12px 7px}
+ .win{font-size:14px;box-shadow:9px 9px 0 #ffffff73}
+ .win em{font-size:13px;padding:1px 9px}
+ .win p{padding:5px 9px 6px}
+ .win b{font-size:17px}
+ .dock{height:16px;background-size:22px 16px}
+ .b .scr{padding:8px 11px;font-size:13px;justify-content:center}
+ .b .scr u{width:8px;height:13px}
+ .c .scr b{font-size:26px}
+ .d .scr{padding:8px 13px;font-size:14px}
+ .d .scr b{font-size:17px}
+ .bar{height:13px;margin:7px 0 4px}
+ .ghost{font-size:15px}
+ .ghost b{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Computers made of software</h1>
+<div class="metal"><b>One computer made of metal</b><i></i><span>16 cores, one plug</span></div>
+
+<article class="vm a">
+<div class="up"><div class="lab"><b>Ticket desk</b><span>runs Kittiwake 11</span></div>
+<div class="mon"><div class="scr"><div class="win"><em>Tickets</em><p><b>09:40 to Skerra</b>2 adults, 1 bike</p></div><div class="dock"></div></div></div></div>
+<div class="be"></div><div class="co"></div>
+</article>
+
+<article class="vm b">
+<div class="up"><div class="lab"><b>Quay signs</b><span>runs Plover 6</span></div>
+<div class="mon"><div class="scr"><p>up 412 days</p><p>moved box twice</p><p>09:40 Skerra boards</p><p>10:15 Holm on time</p><p>&gt; <u></u></p></div></div></div>
+<div class="be"></div><div class="co"></div>
+</article>
+
+<article class="vm c">
+<div class="up"><div class="lab"><b>Old accounts</b><span>runs Tallow 3</span></div>
+<div class="mon"><div class="scr"><b>CRASHED</b><p>others keep going</p></div></div></div>
+<div class="be"></div><div class="co"></div>
+</article>
+
+<article class="vm d">
+<div class="up"><div class="lab"><b>Friday test</b><span>runs Kittiwake 12</span></div>
+<div class="mon"><div class="ghost"><b>Deleted</b><span>4 cores free again</span></div>
+<div class="scr"><b>Here for one day</b><div class="bar"></div><div class="t"><span>made 9:00</span><span>gone 17:00</span></div></div></div></div>
+<div class="be"></div><div class="co"></div>
+</article>
+</main>
+</body>
+</html>

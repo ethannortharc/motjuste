@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thistle &amp; Rye, Cooper Lane</title>
+<style id="core">
+.ampersand {
+  --ampersand-e: #c94f0e;      /* tone of the E strokes */
+  --ampersand-t: #74230b;      /* tone of the t strokes */
+  --ampersand-ink: #2a211b;    /* colour of the words */
+  --ampersand-text: clamp(2.5rem, 10vw, 6rem); /* size of the words */
+  --ampersand-size: 1.25em;    /* height of the sign against the words */
+  --ampersand-drop: -.28em;    /* how far the sign hangs below the baseline */
+  margin: 0;
+  color: var(--ampersand-ink);
+  font: 400 var(--ampersand-text)/1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+  white-space: nowrap;
+}
+.ampersand__sign {
+  display: inline-block;
+  width: auto;
+  height: var(--ampersand-size);
+  vertical-align: var(--ampersand-drop);
+  overflow: visible;
+}
+.ampersand__e,
+.ampersand__t {
+  stroke-width: 11;
+  stroke-linejoin: round;
+}
+.ampersand__e { fill: var(--ampersand-e); stroke: var(--ampersand-e); }
+.ampersand__t { fill: var(--ampersand-t); stroke: var(--ampersand-t); }
+
+/* one flat colour, for small sizes or single-ink printing */
+.ampersand--plain {
+  --ampersand-e: currentColor;
+  --ampersand-t: currentColor;
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7edda;
+  color: #4a3b30;
+  font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Baskerville, Georgia, serif;
+}
+main {
+  display: grid;
+  grid-template: "hero shop" minmax(300px, 1fr) "steps note" auto / 1.5fr 1fr;
+  gap: 28px 48px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  padding: 0 48px 36px;
+}
+
+/* the big one */
+.hero { grid-area: hero; position: relative; margin-top: 40px; }
+.hero .ampersand__sign { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the hanging board */
+.shop { grid-area: shop; justify-self: center; width: 100%; max-width: 460px; }
+.shop::before {
+  content: "";
+  display: block;
+  height: 17vh;
+  margin: 0 15%;
+  border: solid #22332b;
+  border-width: 0 3px;
+}
+.board {
+  padding: 38px 16px 34px;
+  border-radius: 12px;
+  background: #22332b;
+  box-shadow: inset 0 0 0 8px #22332b, inset 0 0 0 9px #b99b6c, 0 18px 30px -18px #22332b99;
+  color: #dccbaa;
+  text-align: center;
+}
+.board .ampersand {
+  --ampersand-ink: #f9f0df;
+  --ampersand-e: #ee7a30;
+  --ampersand-t: #f7bd8c;
+  --ampersand-text: min(4.3vw, 60px);
+}
+.board p { margin: 10px 0 0; font-style: italic; font-size: 18px; }
+
+/* from two letters to one */
+.steps, .note { border-top: 1px solid #c9b490; padding-top: 22px; }
+.steps {
+  --ampersand-text: 76px;
+  --ampersand-size: .84em;
+  grid-area: steps;
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+  list-style: none;
+  line-height: 1;
+}
+.steps li { display: flex; align-items: center; }
+.steps li + li { flex: 1; }
+.steps li + li::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin: 0 18px;
+  background: #b0946a;
+}
+.steps svg { flex: none; }
+.steps b { font-weight: 400; color: var(--ampersand-e); }
+.steps i { font-style: normal; color: var(--ampersand-t); }
+
+.note { grid-area: note; }
+.note h2 { margin: 0 0 4px; font-size: 25px; font-weight: 400; line-height: 1.25; color: #2a211b; }
+.note h2 em { color: #b8460b; }
+.note p { margin: 0; }
+
+@media (max-width: 960px) {
+  main {
+    grid-template: "shop" auto "hero" auto "steps" auto "note" auto / minmax(0, 1fr);
+    gap: 24px;
+    height: auto;
+    min-height: 0;
+    padding: 0 24px 28px;
+  }
+  .shop::before { height: 34px; }
+  .board { padding: 24px 12px 22px; }
+  .board .ampersand { --ampersand-text: min(11vw, 60px); }
+  .board p { margin-top: 4px; font-size: 16px; }
+  .hero { margin: 4px 0 0; aspect-ratio: 624 / 524; }
+  .steps { --ampersand-text: clamp(38px, 12vw, 76px); padding-top: 18px; }
+  .steps li + li::before { margin: 0 10px; }
+  .note { padding-top: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="shop">
+    <div class="board">
+<!-- use:start -->
+<h1 class="ampersand">Thistle
+  <svg class="ampersand__sign" viewBox="50 50 624 524" role="img" aria-label="and">
+    <g id="ampersand-e" class="ampersand__e">
+      <path d="M322 150C316 110 288 88 246 88C186 88 140 134 140 188C140 246 186 280 258 280L314 254C242 254 196 220 196 162C196 108 242 62 302 62C344 62 372 84 378 124Z"/>
+      <path d="M258 274C150 274 62 336 62 430C62 512 126 562 212 562C296 562 366 520 420 458L476 432C422 494 352 536 268 536C182 536 118 486 118 404C118 310 206 248 314 248Z"/>
+    </g>
+    <g id="ampersand-t" class="ampersand__t">
+      <path d="M470 160C456 250 430 380 424 452C418 524 446 562 496 562C536 562 572 540 606 504L662 478C628 514 592 536 552 536C502 536 474 498 480 426C486 354 512 224 526 134Z"/>
+      <path d="M300 292C350 262 400 290 450 286C500 282 548 276 588 236L644 210C604 250 556 256 506 260C456 264 406 236 356 266Z"/>
+    </g>
+  </svg>
+  Rye</h1>
+<!-- use:end -->
+      <p>Bread, seeds &amp; strong tea</p>
+    </div>
+  </section>
+
+  <div class="hero ampersand" aria-hidden="true">
+    <svg class="ampersand__sign" viewBox="50 50 624 524"><use href="#ampersand-e"/><use href="#ampersand-t"/></svg>
+  </div>
+
+  <ol class="steps ampersand" aria-hidden="true">
+    <li><b>E</b><i>t</i></li>
+    <li><svg class="ampersand__sign" viewBox="50 50 754 524"><use href="#ampersand-e"/><use href="#ampersand-t" x="130"/></svg></li>
+    <li><svg class="ampersand__sign" viewBox="50 50 624 524"><use href="#ampersand-e"/><use href="#ampersand-t"/></svg></li>
+    <li>&amp;</li>
+  </ol>
+
+  <section class="note">
+    <h2>Flour <em>&amp;</em> Hours</h2>
+    <p>The ovens are lit at four and the shutters go up at seven. Oats and barley come down from the next valley on Tuesdays.</p>
+  </section>
+</main>
+</body>
+</html>

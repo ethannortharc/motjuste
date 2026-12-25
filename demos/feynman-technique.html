@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fridge, told to Ida</title>
+<style id="scene">
+:root{--door:#a9cfc6;--ink:#1f2b45;--red:#9c1a14;--yel:#ffd23f;--heat:#f06a2a;
+--hand:"Bradley Hand","Segoe Print","Ink Free","Comic Neue",cursive;
+--sans:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif;
+--blob:46% 54% 50% 50%/58% 46% 54% 42%}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--door);color:var(--ink);font:600 16px/1.3 var(--sans);padding:26px 56px;position:relative}
+body::after{content:"";position:absolute;right:17px;top:28%;width:14px;height:44%;border-radius:7px;background:#f3f8f6;box-shadow:3px 4px 0 #7fada2}
+main{width:100%;max-width:1220px;display:grid;grid-template-columns:1fr 116px 1.08fr;grid-template-rows:auto auto 84px auto}
+h1{grid-column:1/-1;font:700 44px/1.15 var(--sans);letter-spacing:-.02em;margin-bottom:26px}
+svg{display:block;overflow:visible}
+.note{position:relative;background:#fff;box-shadow:0 2px 0 #7fada2,0 10px 18px -8px #2b5a5080}
+.note::before{content:"";position:absolute;left:50%;top:-12px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 5px #3d4d72,0 3px 4px #0004}
+.say{font-family:var(--hand);font-weight:700}
+.one{grid-area:2/1;padding:22px 26px;transform:rotate(-.8deg)}
+.one .say{font-size:29px;line-height:1.24;margin:8px 0 10px}
+.one u{text-decoration:underline wavy var(--red) 2px;text-underline-offset:5px}
+.row{display:flex;align-items:center;gap:8px}
+.face{width:58px;height:58px;flex:none}
+.bub{font:700 23px/1.2 var(--hand);border:2px solid var(--ink);border-radius:18px 18px 18px 3px;padding:7px 14px;background:#fff}
+.hole{margin-left:auto;flex:none;width:200px;height:72px;border-radius:var(--blob);background:var(--door);box-shadow:inset 3px 6px 7px #2b5a5099;border:3px solid var(--red);display:grid;place-items:center;font:700 32px/1 var(--hand);color:var(--red)}
+.fix{grid-area:3/1;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding-right:96px;text-align:right;color:var(--red);z-index:2}
+.fix b{display:block;font-size:20px}
+.fix svg{width:60px;height:112px;margin:-22px 0 -6px;flex:none}
+.ar{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.flow{stroke-dasharray:10 8;animation:flow 2.4s linear infinite}
+.book{grid-area:4/1;display:grid;grid-template-columns:1fr 1.2fr;background:#f8f6ee;border:7px solid #35506b;border-radius:6px;font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:400;box-shadow:0 10px 18px -8px #2b5a5080}
+.pg{padding:14px 18px 18px;min-width:0}
+.pg+.pg{border-left:2px solid #c9c6b8;box-shadow:inset 9px 0 9px -9px #0005}
+.pg small{display:block;font-size:14px;color:#5b5d62;margin-bottom:10px}
+.ln{height:128px;background:repeating-linear-gradient(#cfcec5 0 4px,transparent 4px 16px)}
+.pg mark{display:block;background:var(--yel);color:var(--ink);font-size:18px;line-height:1.35;padding:7px 10px;border-radius:5px}
+.go{color:var(--ink);font-size:15px;text-align:center;display:flex;flex-direction:column;gap:8px;justify-content:center;z-index:2}
+.go svg{width:100%;height:38px}
+.go .ar{stroke:var(--ink)}
+.out{grid-area:4/2}.back{grid-area:2/2}
+.last{grid-area:2/3/5/4;padding:24px 30px 20px;transform:rotate(.5deg);display:flex;flex-direction:column;justify-content:space-between}
+.last .say{font-size:43px;line-height:1.14;margin-top:6px}
+.fill{display:inline-block;background:var(--yel);border-radius:var(--blob);padding:5px 30px 9px;margin:3px 0 0 -12px;white-space:nowrap}
+.pic{width:100%;height:auto;margin:10px 0 6px}
+.cap{display:grid;grid-template-columns:57% 43%;font:700 20px/1.15 var(--hand);text-align:center;margin-bottom:8px}
+.dr{fill:var(--heat);animation:move 4s ease-in-out infinite}
+.dr:nth-child(2n){animation-delay:-1.3s}.dr:nth-child(3n){animation-delay:-2.6s}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@keyframes move{0%{opacity:0}25%,65%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),var(--y,0))}}
+@media(max-width:900px){
+body{padding:22px 18px 30px}body::after{display:none}
+main{display:flex;flex-direction:column;max-width:520px}
+h1{font-size:31px}
+.one,.last{padding:22px 20px}
+.one .say{font-size:25px}.bub{font-size:19px;padding:6px 11px}
+.face{width:50px;height:50px}.row{gap:6px}
+.hole{width:130px;height:62px;font-size:27px}
+.fix{height:88px;padding-right:55px}
+.pg{padding:12px 12px 14px}.book{grid-template-columns:1fr 2.4fr}
+.pg small{font-size:13px}
+.go{flex-direction:row;align-items:center;height:92px;gap:0}
+.go svg{width:70px;height:24px;transform:rotate(90deg);flex:none}
+.back{order:9;margin-bottom:-14px}
+.last .say{font-size:31px}.fill{padding:5px 24px 8px}
+.cap{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.flow,.dr{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ida" viewBox="0 0 60 60"><path d="M7 54V29a23 23 0 0 1 46 0v25z" fill="#5a2f1e"/><circle cx="30" cy="33" r="17" fill="#f2c199"/><path d="M12 32c0-23 36-23 36 0-10 0-17-3-21-9-3 6-8 9-15 9z" fill="#5a2f1e"/><circle cx="24" cy="36" r="2.2"/><circle cx="36" cy="36" r="2.2"/></symbol>
+<path id="d" d="M0-10C4-4 8 0 8 4a8 8 0 0 1-16 0C-8 0-4-4 0-10z"/>
+</svg>
+<main>
+<h1>How does a fridge get cold?</h1>
+
+<section class="note one">
+<p>Try 1, told to Ida, 12</p>
+<p class="say">The <u>refrigerant</u> undergoes a <u>phase change</u>, so it gets cold because</p>
+<div class="row">
+<svg class="face" viewBox="0 0 60 60" aria-hidden="true"><use href="#ida"/><path d="M26 45q4-4 8 0" fill="none" stroke="#1f2b45" stroke-width="2" stroke-linecap="round"/></svg>
+<span class="bub">But why?</span>
+<span class="hole">um…</span>
+</div>
+</section>
+
+<div class="fix">
+<p><b>That’s the gap.</b>Reread only this part.</p>
+<svg viewBox="0 0 60 112" aria-hidden="true"><path class="ar flow" d="M30 3C58 34 6 62 30 104"/><path class="ar" d="M15 95l16 11 8-18"/></svg>
+</div>
+
+<section class="book">
+<div class="pg"><small>84</small><div class="ln"></div></div>
+<div class="pg"><small>Home Machines</small><mark>A liquid takes in heat as it evaporates. Squeezed back into liquid, it gives that heat out.</mark></div>
+</section>
+
+<div class="go out">
+<span>Say it<br>simpler</span>
+<svg viewBox="0 0 116 38" aria-hidden="true"><path class="ar flow" d="M6 24Q56 4 106 20"/><path class="ar" d="M94 8l14 13-17 8"/></svg>
+</div>
+
+<section class="note last">
+<div>
+<p>Try 3, told to Ida</p>
+<p class="say">It doesn’t make cold. It carries heat out, <span class="fill">like a sponge.</span></p>
+</div>
+<div>
+<svg class="pic" viewBox="0 0 520 214" role="img" aria-label="A sponge soaks up drops of heat inside a fridge and is squeezed out behind it">
+<rect x="10" y="6" width="282" height="202" rx="16" fill="#dceff6" stroke="#1f2b45" stroke-width="5"/>
+<path d="M13 178H289" stroke="#1f2b45" stroke-width="3"/>
+<path d="M34 176v-44l8-14h18l8 14v44z" fill="#fff" stroke="#1f2b45" stroke-width="3"/><path d="M35 148h32v14H35z" fill="#5b93b5"/>
+<g fill="#fff" stroke="#1f2b45" stroke-width="3"><ellipse cx="244" cy="165" rx="9" ry="11"/><ellipse cx="267" cy="165" rx="9" ry="11"/></g>
+<rect x="116" y="60" width="116" height="68" rx="16" fill="#ffd23f" stroke="#1f2b45" stroke-width="4"/>
+<g fill="#d9a514"><circle cx="134" cy="78" r="5"/><circle cx="168" cy="74" r="4"/><circle cx="214" cy="80" r="6"/><circle cx="138" cy="112" r="6"/><circle cx="184" cy="114" r="5"/><circle cx="216" cy="110" r="4"/></g>
+<g fill="#f06a2a"><use href="#d" x="153" y="96"/><use href="#d" x="190" y="94"/></g>
+<g>
+<use class="dr" href="#d" x="84" y="54" style="--x:36px;--y:16px"/>
+<use class="dr" href="#d" x="88" y="102" style="--x:34px"/>
+<use class="dr" href="#d" x="174" y="34" style="--y:32px"/>
+<use class="dr" href="#d" x="262" y="48" style="--x:-34px;--y:18px"/>
+<use class="dr" href="#d" x="128" y="156" style="--x:12px;--y:-30px"/>
+<use class="dr" href="#d" x="200" y="156" style="--x:-8px;--y:-30px"/>
+</g>
+<path class="ar flow" style="stroke:#1f2b45" d="M242 98H350"/><path class="ar" style="stroke:#1f2b45" d="M340 87l13 11-13 11"/>
+<path d="M368 72H504" stroke="#1f2b45" stroke-width="10" stroke-linecap="round"/>
+<path class="ar" style="stroke:#1f2b45" d="M404 24v32M394 46l10 11 10-11M468 24v32M458 46l10 11 10-11"/>
+<rect x="366" y="80" width="140" height="28" rx="11" fill="#ffd23f" stroke="#1f2b45" stroke-width="4"/>
+<g fill="#d9a514"><ellipse cx="388" cy="94" rx="7" ry="3"/><ellipse cx="424" cy="98" rx="7" ry="3"/><ellipse cx="456" cy="91" rx="7" ry="3"/><ellipse cx="486" cy="97" rx="7" ry="3"/></g>
+<g style="--y:44px">
+<use class="dr" href="#d" x="386" y="132"/>
+<use class="dr" href="#d" x="420" y="150"/>
+<use class="dr" href="#d" x="454" y="134"/>
+<use class="dr" href="#d" x="488" y="152"/>
+</g>
+</svg>
+<p class="cap"><span>soaks up heat inside</span><span>wrung out at the back</span></p>
+</div>
+<div class="row">
+<svg class="face" viewBox="0 0 60 60" aria-hidden="true"><use href="#ida"/><path d="M23 41q7 8 14 0z" fill="#fff" stroke="#1f2b45" stroke-width="2" stroke-linejoin="round"/></svg>
+<span class="bub">Oh! So the back feels warm?</span>
+</div>
+</section>
+
+<div class="go back">
+<svg viewBox="0 0 116 38" aria-hidden="true"><path class="ar flow" d="M110 24Q60 4 10 20"/><path class="ar" d="M22 8L8 21l17 8"/></svg>
+<span>Still a gap?<br>Go again</span>
+</div>
+</main>
+</body>
+</html>

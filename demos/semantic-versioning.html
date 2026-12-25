@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lamplight 2.4.1: what the next number promises</title>
+<style id="scene">
+:root{--ink:#1b1f3b;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;font:16px/1.35 var(--sans);color:var(--ink);background:#fff}
+.defs{position:absolute;width:0;height:0}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 28px;font-size:15px}
+header span::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.55em;border:2px solid var(--ink);vertical-align:-.08em}
+header span:first-child::before{background:var(--ink)}
+
+main{display:grid;grid-template-columns:repeat(3,1fr)}
+.col{display:flex;flex-direction:column}
+.major{--c:#f25c40}
+.minor{--c:#ffc53d}
+.patch{--c:#cfdcec}
+.digit,.rel{background:var(--c)}
+.digit{position:relative;flex:1;min-height:270px;display:flex;align-items:center}
+.tag{position:absolute;left:28px;top:20px;font-size:17px;line-height:1.3}
+.tag b{display:block;letter-spacing:.04em}
+.n{position:relative;display:block;width:100%;height:.72em;line-height:.72em;font-size:min(25.5vw,330px);font-weight:700;text-align:center}
+.col:not(:last-child) .n::after{content:"";position:absolute;z-index:2;right:-.075em;bottom:.01em;width:.15em;height:.15em;background:var(--ink)}
+
+.rel{position:relative;border-top:3px solid var(--ink);padding:26px 28px 24px}
+.rel::before{content:"";position:absolute;top:-1px;left:50%;margin-left:-13px;border:13px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.say{display:flex;align-items:center;gap:18px;min-height:66px}
+.v{font-size:48px;font-weight:700;line-height:1.1;white-space:nowrap}
+.v b{background:var(--ink);color:var(--c);padding:0 .1em;margin-right:.04em}
+.say p{font-size:16px}
+.rel svg{display:block;width:100%;max-width:336px;margin:14px auto 0}
+
+/* drawn through <use>: each shape is named directly */
+.block{fill:var(--ink)}
+.hole{fill:var(--c)}
+.body{fill:#fff;stroke:var(--ink);stroke-width:3}
+.fn{text-anchor:middle;font:600 13px var(--mono);fill:#fff}
+.app{text-anchor:middle;font:700 14px var(--sans);fill:var(--ink)}
+.new{fill:var(--c)}
+.mark{fill:none;stroke:var(--ink);stroke-width:9}
+.hit{fill:none;stroke:var(--ink);stroke-width:3}
+.stuck{transform:translateY(-34px)}
+
+ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:16px 28px 18px;background:var(--ink);color:#fff}
+li{position:relative;font-size:14px;color:#bcc3e0}
+li code{display:block;font:600 18px/1.4 var(--mono);color:#fff}
+li:not(:last-child)::after{content:"<";position:absolute;right:26px;top:7px;font:600 22px/1 var(--mono);color:#7f88b5}
+li i{font-style:normal;color:#ffc53d}
+li:last-child i{color:#98a1c9}
+.now code{color:#ffc53d}
+
+@media (max-width:960px){
+  header{padding:10px 14px;font-size:12px}
+  main{align-content:start;grid-template-rows:auto 1fr 1fr 1fr}
+  .col{display:contents}
+  .digit{order:1;min-height:0;flex-direction:column;align-items:stretch;padding:10px 0 18px}
+  .tag{position:static;text-align:center;font-size:12px;margin-bottom:12px}
+  .tag b{display:inline}
+  .n{font-size:min(31vw,210px)}
+  .rel{order:2;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px}
+  .rel::before{display:none}
+  .say{display:block;min-height:0}
+  .v{font-size:34px;margin-bottom:6px}
+  .say p{font-size:13px;line-height:1.3}
+  .rel svg{flex:none;width:clamp(190px,45vw,340px);margin:0}
+  .fn{font-size:17px}
+  .app{font-size:17px}
+  ol{display:block;padding:11px 14px}
+  li{display:grid;grid-template-columns:122px 1fr;align-items:baseline;font-size:13px;line-height:22px}
+  li code{font-size:14px;line-height:22px}
+  li:not(:last-child)::after{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fits{animation:seat 6s ease-in-out infinite}
+  .patch .fits{animation-delay:-.5s}
+  .stuck{animation:bump 6s ease-in-out infinite}
+}
+@keyframes seat{0%,100%{transform:translateY(-15px)}14%,84%{transform:translateY(0)}}
+@keyframes bump{0%,100%{transform:translateY(-47px)}12%{transform:translateY(-34px)}18%{transform:translateY(-41px)}24%,84%{transform:translateY(-34px)}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="plug">
+      <path class="body" d="M30 56H144a8 8 0 0 1 8 8V100H133V133H103V100H63V123a11 11 0 0 1-22 0V100H22V64a8 8 0 0 1 8-8z"/>
+      <text class="app" x="87" y="84">Reading Nook</text>
+    </g>
+    <g id="base">
+      <rect class="block" x="8" y="100" width="244" height="74"/>
+      <path class="hole" d="M39 99H65V123a13 13 0 0 1-26 0z"/>
+      <text class="fn" x="52" y="161">on()</text>
+      <text class="fn" x="118" y="161">dim()</text>
+    </g>
+    <path id="slot" class="hole" d="M101 99h34v36h-34z"/>
+    <path id="yes" class="mark" d="M182 48l16 17 28-35"/>
+  </defs>
+</svg>
+
+<header>
+  <span><b>lamplight</b>, the library</span>
+  <span><b>Reading Nook</b>, built on 2.4.1</span>
+</header>
+
+<main>
+  <section class="col major">
+    <div class="digit"><p class="tag"><b>MAJOR</b> breaks</p><span class="n">2</span></div>
+    <div class="rel">
+      <div class="say"><div class="v"><b>3</b>.0.0</div><p>dim() now takes two values. Old callers break.</p></div>
+      <svg viewBox="0 0 260 180" role="img" aria-label="The app's plug no longer fits: the dim socket has changed shape">
+        <use href="#base"/>
+        <path class="hole" d="M93 99h13v36h-13zM130 99h13v36h-13z"/>
+        <g class="stuck"><use href="#plug"/></g>
+        <path class="hit" d="M142 93l13-5M140 83l10-9"/>
+        <path class="mark" d="M187 30l35 35m0-35l-35 35"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="col minor">
+    <div class="digit"><p class="tag"><b>MINOR</b> adds</p><span class="n">4</span></div>
+    <div class="rel">
+      <div class="say"><div class="v">2.<b>5</b>.0</div><p>fade() is new. Old callers still fit.</p></div>
+      <svg viewBox="0 0 260 180" role="img" aria-label="The app's plug still fits, and there is a new fade socket beside it">
+        <use href="#base"/><use href="#slot"/>
+        <path class="hole" d="M180 99h40l-20 38z"/>
+        <text class="fn new" x="200" y="161">fade()</text>
+        <g class="fits"><use href="#plug"/></g>
+        <use href="#yes"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="col patch">
+    <div class="digit"><p class="tag"><b>PATCH</b> fixes</p><span class="n">1</span></div>
+    <div class="rel">
+      <div class="say"><div class="v">2.4.<b>2</b></div><p>Flicker mended inside. Same sockets.</p></div>
+      <svg viewBox="0 0 260 180" role="img" aria-label="The app's plug still fits; the library is mended inside">
+        <use href="#base"/><use href="#slot"/>
+        <g transform="rotate(-14 200 137)">
+          <rect class="hole" x="178" y="120" width="44" height="34" rx="3"/>
+          <rect class="hit" x="183" y="125" width="34" height="24" stroke-dasharray="5 4"/>
+        </g>
+        <g class="fits"><use href="#plug"/></g>
+        <use href="#yes"/>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<ol aria-label="lamplight releases, lowest to highest">
+  <li><code>0.9.0</code>anything may change</li>
+  <li><code>1.0.0</code>public API declared</li>
+  <li class="now"><code>2.4.1</code>today</li>
+  <li><code>3.0.0<i>-beta.1</i></code>a trial, ranks before</li>
+  <li><code>3.0.0<i>+b71</i></code>+b71 is ignored in rank</li>
+</ol>
+</body>
+</html>

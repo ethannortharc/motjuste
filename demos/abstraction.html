@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twenty-one degrees, please</title>
+<style id="scene">
+:root{--wall:#f5c84b;--ink:#12332f;--bay:#1d4a43;--mint:#bfe3d3;--hot:#e8532f;--pale:#fffaea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:600}
+svg{display:block;width:100%;height:100%}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+.wide{--s:420px}
+.tall{--s:310px}
+.wall{fill:var(--wall)}
+.under{fill:var(--ink)}
+.slab{fill:var(--pale)}
+.bay{fill:var(--bay)}
+.veil{fill:var(--ink);opacity:.62}
+.i{fill:var(--ink)}
+.m{fill:var(--mint)}
+.p{fill:var(--pale)}
+.mid{text-anchor:middle}
+
+/* machine drawings */
+.l{fill:none;stroke:var(--mint);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c{fill:var(--ink);stroke:var(--mint);stroke-width:3;stroke-linejoin:round}
+.h{fill:none;stroke:var(--hot);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--hot);animation:flick 1.8s ease-in-out infinite alternate}
+.fan{animation:spin 7s linear infinite}
+
+/* the two fixed connections */
+.wire{fill:none;stroke:var(--mint);stroke-width:4}
+.wire.w{stroke:var(--ink)}
+.ask{fill:none;stroke:var(--wall);stroke-width:8;stroke-linecap:round;stroke-dasharray:.1 26;animation:run 1.7s linear infinite}
+.pipe{fill:none;stroke:var(--hot);stroke-width:16;stroke-linejoin:round}
+.flow{fill:none;stroke:#ffd9a8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 17;animation:run 1.7s linear infinite}
+.live{animation:live 5s linear infinite}
+.heat{fill:none;stroke:var(--hot);stroke-width:5;stroke-linecap:round;animation:rise 3.5s ease-in-out infinite alternate}
+
+/* what lies beneath changes */
+.strip{animation:swap 15s ease-in-out infinite}
+.name text{opacity:0;animation:name 15s linear infinite}
+.name text:nth-child(1){opacity:1}
+.name text:nth-child(2){animation-delay:-10s}
+.name text:nth-child(3){animation-delay:-5s}
+
+@keyframes swap{
+0%,27%{transform:translateX(0)}
+33.3%,60.3%{transform:translateX(calc(var(--s)*-1))}
+66.6%,93.6%{transform:translateX(calc(var(--s)*-2))}
+100%{transform:translateX(calc(var(--s)*-3))}}
+@keyframes name{0%,25%{opacity:1}28%,97%{opacity:0}100%{opacity:1}}
+@keyframes live{0%,77%{opacity:1}81%,97%{opacity:0}100%{opacity:1}}
+@keyframes run{to{stroke-dashoffset:-26.1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{from{transform:scaleY(.86)}to{transform:scaleY(1.06)}}
+@keyframes rise{from{transform:translateY(5px);opacity:.65}to{transform:translateY(-4px);opacity:1}}
+
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="pel" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M2 3l4 2M7 9l3-2" stroke="#f5c84b" stroke-width="3" stroke-linecap="round"/></pattern>
+<path id="f" class="fl" d="M0 0C-15-9-9-23 0-36C9-23 15-9 0 0Z"/>
+<path id="bl" class="l" d="M0 0C-30-16-22-54 0-58C11-42 9-18 0 0Z"/>
+
+<g id="k">
+<rect class="c" x="-130" y="24" width="260" height="181" rx="10"/>
+<path class="l" d="M-80 14V36"/><path class="h" d="M80 14V36"/>
+<path class="m" d="M-95 0h30v14h-30zM65 0h30v14h-30z"/>
+</g>
+
+<g id="a">
+<use href="#k"/>
+<path class="h" d="M80 30V52H-30a11 11 0 0 0 0 22H80a11 11 0 0 1 0 22H-30a11 11 0 0 0 0 22H80"/>
+<path class="l" d="M-112 40h50v38h-50zM-103 52h20M-103 64h30M-86 78V93M-86 111l9-9M-115 178H98M-98 168V188L-74 168V188Z"/>
+<circle class="l" cx="-86" cy="111" r="18"/>
+<use href="#f" x="-22" y="173"/><use href="#f" x="4" y="173"/><use href="#f" x="30" y="173"/><use href="#f" x="56" y="173"/><use href="#f" x="82" y="173"/>
+</g>
+
+<g id="b">
+<use href="#k"/>
+<path class="l" d="M-80 30V58"/>
+<circle class="l" cx="-50" cy="120" r="68"/>
+<g transform="translate(-50 120)"><g class="fan"><use href="#bl"/><use href="#bl" transform="rotate(90)"/><use href="#bl" transform="rotate(180)"/><use href="#bl" transform="rotate(270)"/></g><circle class="m" r="9"/></g>
+<path class="h" d="M80 30V52H46a9 9 0 0 0 0 18H106a9 9 0 0 1 0 18H46a9 9 0 0 0 0 18H106a9 9 0 0 1 0 18H76V136"/>
+<path class="c" d="M48 156a14 14 0 0 1 14-14H90a14 14 0 0 1 14 14V192H48Z"/>
+<path class="l" d="M60 160H92M60 170H92M60 180H92"/>
+</g>
+
+<g id="c">
+<use href="#k"/>
+<path class="l" d="M-98 34h36v14h-36z"/>
+<path d="M-120 54H-40L-66 112H-94Z" fill="url(#pel)"/>
+<path class="l" d="M-120 54H-40L-66 112V140M-120 54L-94 112V140M-108 140H24V166H-108ZM-104 162l11-18 11 18 11-18 11 18 11-18 11 18 11-18 11 18 11-18 11 18 11-18M-108 184H8"/>
+<path class="h" d="M80 30V62"/>
+<path class="c" d="M24 192V112a48 48 0 0 1 96 0V192Z"/>
+<path class="l" d="M36 184V112a36 36 0 0 1 72 0V184" stroke-dasharray=".1 9"/>
+<use href="#f" transform="translate(72 186) scale(1.7)"/><use href="#f" x="52" y="186"/><use href="#f" x="92" y="186"/>
+</g>
+
+<g id="d">
+<circle r="130" fill="#d9a92c" cy="7"/>
+<circle class="p" r="130"/>
+<g fill="none" stroke-width="15" stroke-linecap="round"><path d="M-76.4 76.4A108 108 0 1 1 76.4 76.4" stroke="#e6dfc6"/><path d="M-76.4 76.4A108 108 0 0 1 57.9-91.2" stroke="#e8532f"/></g>
+<circle class="i" cx="57.9" cy="-91.2" r="15"/>
+<text class="i mid" x="7" y="32" font-size="94" font-weight="700">21°</text>
+<g class="i mid" font-size="20"><text x="-33" y="96">cool</text><text x="33" y="96">warm</text></g>
+</g>
+
+<g id="r" fill="none" stroke="#fffaea" stroke-linecap="round">
+<path d="M12 28H162M12 84H162" stroke-width="10"/>
+<path d="M12 12V98M42 12V98M72 12V98M102 12V98M132 12V98M162 12V98" stroke-width="23"/>
+</g>
+<path id="w" class="heat" d="M0 0c-9-11 9-19 0-30s9-19 0-30M44 0c-9-11 9-19 0-30s9-19 0-30M88 0c-9-11 9-19 0-30s9-19 0-30"/>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A room with one dial set to 21 degrees and a warm radiator. Under the floor a gas boiler, a heat pump and a pellet furnace take turns on the same two connections, while the dial stays the same.">
+<rect class="wall" x="-3000" y="-3000" width="7000" height="3390"/>
+<rect class="under" x="-3000" y="380" width="7000" height="4000"/>
+<rect class="bay" x="470" y="380" width="340" height="346"/>
+
+<g transform="translate(640 510)"><g class="strip">
+<use href="#b" x="-840"/><use href="#c" x="-420"/><use href="#a"/><use href="#b" x="420"/><use href="#c" x="840"/><use href="#a" x="1260"/><use href="#b" x="1680"/><use href="#c" x="2100"/>
+</g></g>
+<path class="veil" d="M-3000 500H470V726H-3000ZM810 500H4000V726H810Z"/>
+
+<rect class="slab" x="-3000" y="380" width="7000" height="24"/>
+<path class="wire w" d="M560 330V404"/>
+<path class="wire" d="M560 404V500"/>
+<path class="pipe" d="M720 502V446H894V350"/>
+<path class="m" d="M543 494h34v14h-34zM703 494h34v14h-34z"/>
+<g class="live"><path class="ask" d="M560 414V490"/><path class="flow" d="M720 490V446H894V366"/></g>
+
+<use href="#d" transform="translate(560 190) scale(1.15)"/>
+<use href="#r" transform="translate(880 228) scale(1.2)"/>
+<use href="#w" x="940" y="206"/>
+<g class="i" transform="translate(1118 380)">
+<path d="M0 0C-8-36 22-64 62-62C100-60 118-28 108 0Z"/>
+<path d="M-8-20L-9-52L8-42H24L40-52V-20A24 22 0 0 1-8-20Z" stroke="#f5c84b" stroke-width="3"/>
+<path d="M0-22q5 5 10 0M21-22q5 5 10 0M100-6H36" fill="none" stroke="#f5c84b" stroke-width="3" stroke-linecap="round"/>
+</g>
+
+<g class="i"><text x="80" y="134" font-size="26">All Ines needs to know</text><text x="77" y="236" font-size="66" font-weight="700">One dial.</text></g>
+<text class="m" x="80" y="458" font-size="26">Hidden below, free to change</text>
+<g class="p" font-size="20"><text x="578" y="454">21°, please</text><text x="744" y="484">warm water</text></g>
+<g class="name p mid" font-size="40" font-weight="700"><text x="640" y="774">Gas boiler</text><text x="640" y="774">Heat pump</text><text x="640" y="774">Pellet furnace</text></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A room with one dial set to 21 degrees and a warm radiator. Under the floor three different heaters take turns on the same two connections, while the dial stays the same.">
+<rect class="wall" x="-3000" y="-3000" width="7000" height="3380"/>
+<rect class="under" x="-3000" y="370" width="7000" height="4000"/>
+<rect class="bay" x="45" y="370" width="300" height="338"/>
+
+<g transform="translate(195 490)"><g class="strip">
+<use href="#b" x="-620"/><use href="#c" x="-310"/><use href="#a"/><use href="#b" x="310"/><use href="#c" x="620"/><use href="#a" x="930"/><use href="#b" x="1240"/><use href="#c" x="1550"/>
+</g></g>
+<path class="veil" d="M-3000 480H45V708H-3000ZM345 480H4000V708H345Z"/>
+
+<rect class="slab" x="-3000" y="370" width="7000" height="18"/>
+<path class="wire w" d="M115 310V388"/>
+<path class="wire" d="M115 388V480"/>
+<path class="pipe" d="M275 482V345"/>
+<path class="m" d="M98 474h34v14H98zM258 474h34v14h-34z"/>
+<g class="live"><path class="ask" d="M115 398V470"/><path class="flow" d="M275 470V362"/></g>
+
+<use href="#d" transform="translate(115 230) scale(.71)"/>
+<use href="#r" transform="translate(267.6 256) scale(.62 .88)"/>
+<use href="#w" transform="translate(292 240) scale(.7)"/>
+
+<g class="i"><text x="24" y="34" font-size="18">All Ines needs to know</text><text x="22" y="102" font-size="46" font-weight="700">One dial.</text></g>
+<g class="p" font-size="15"><text x="130" y="438">21°, please</text><text x="291" y="426">warm</text><text x="291" y="450">water</text></g>
+<g class="name p mid" font-size="30" font-weight="700"><text x="195" y="742">Gas boiler</text><text x="195" y="742">Heat pump</text><text x="195" y="742">Pellet furnace</text></g>
+<text class="m mid" x="195" y="778" font-size="16">Hidden below, free to change</text>
+</svg>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valve 7, Fern House</title>
+<style id="scene">
+:root{--ground:#e2ebd8;--dry:#f3f7ec;--ink:#14342b;--water:#2380d6;--deep:#0f539c;--foam:#9fd0fb;--alarm:#e8481f;--alarmtext:#b5300c;--run:#ffd23f;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground)}
+body{overflow-x:hidden;font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+.pic{display:block;width:100%;height:100vh;height:100dvh;min-height:560px;overflow:visible}
+.tall{display:none}
+text{fill:var(--ink);font-size:18px}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.c{text-anchor:middle}.e{text-anchor:end}
+.big{font-size:30px;font-weight:700}
+.sub{font-size:20px}
+.life{font-size:25px;font-weight:700;fill:var(--deep)}
+.hand{font-size:22px}
+.b{font-weight:700}
+.al{fill:var(--alarmtext);font-weight:700}
+.off{text-decoration:line-through;fill:#55695f}
+path{fill:none}
+.wall{stroke:var(--ink);stroke-width:66}
+.dry{stroke:var(--dry);stroke-width:58}
+.wet{stroke:var(--water);stroke-width:58}
+.flow{stroke:var(--foam);stroke-width:5;stroke-linecap:round;stroke-dasharray:34 76;animation:flow 5s linear infinite}
+.line{stroke:#fff;stroke-width:4}
+.skip{stroke-dasharray:3 9;opacity:.75}
+.brace{stroke:var(--ink);stroke-width:26;stroke-linecap:round}
+.dim{stroke:var(--deep);stroke-width:3}
+.arc{stroke:var(--alarm);stroke-width:7}
+.arrow,.star{fill:var(--alarm)}
+.star{stroke:var(--ground);stroke-width:4}
+.node{fill:#fff}
+.ghost{fill:var(--water);stroke:#fff;stroke-width:3;stroke-dasharray:5 5}
+.disc{fill:var(--dry);stroke:var(--ink);stroke-width:7}
+.open{fill:var(--water)}.shut{fill:var(--ink)}
+.bead{stroke-linecap:round;stroke-dasharray:.1 200;stroke-dashoffset:-70;animation:run 10s linear infinite}
+.b1{stroke:var(--ink);stroke-width:30}
+.b2{stroke:var(--run);stroke-width:20}
+.ring{fill:none;stroke:var(--ink);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 10s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-110}}
+@keyframes run{0%{stroke-dashoffset:0;opacity:0}4%{opacity:1}95%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes ring{0%,82%{opacity:0;transform:scale(1)}84%{opacity:.9;transform:scale(1.05)}93%,100%{opacity:0;transform:scale(1.45)}}
+@media (max-width:900px){
+.wide{display:none}
+.tall{display:block;min-height:min(780px,200vw)}
+.tall text{font-size:15px}
+.tall .big{font-size:23px}
+.tall .life{font-size:17px}
+.tall .wall{stroke-width:48}
+.tall .dry,.tall .wet{stroke-width:42}
+.tall .brace{stroke-width:17}
+.tall .flow{stroke-width:4}
+.tall .arc{stroke-width:6}
+.tall .b1{stroke-width:24}
+.tall .b2{stroke-width:15}
+}
+@media (prefers-reduced-motion:reduce){.flow,.bead,.ring{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="valve"><circle class="disc" r="34"/><rect x="-23" y="-7" width="46" height="14" rx="7"/></g>
+<polygon id="burst" points="46,0 24,10 33,33 10,24 0,46 -10,24 -33,33 -24,10 -46,0 -24,-10 -33,-33 -10,-24 0,-46 10,-24 33,-33 24,-10"/>
+<path id="tip" d="M0 0L-24 -12V12Z"/>
+<path id="brace" d="M330 140H310Q260 140 260 190V350Q260 400 210 400Q260 400 260 450V610Q260 660 310 660H330"/>
+<path id="cap" d="M20 224V220Q20 190 50 190H165Q195 190 195 160Q195 190 225 190H340Q370 190 370 220V224"/>
+<g id="pipe"><path class="wall" d="M-1500 0H2800"/><path class="dry" d="M-1500 0H2800"/><path class="wet" d="M260 0H1020"/><path class="flow" d="M285 -18H1000"/><path class="flow" d="M325 18H1000"/></g>
+<g id="drop"><path class="wall" d="M0 92V692"/><path class="dry" d="M0 92V692"/><path class="wet" d="M0 190V600"/><path class="flow" d="M-13 205V590"/><path class="flow" d="M13 235V590"/></g>
+</defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="Two runs of the same code pass between a pair of giant braces. Water flows only between them. One run finishes, the other throws halfway, and valve 7 closes at the closing brace both times.">
+<text class="m big" x="200" y="72">OpenValve tap{7};</text>
+<text class="sub" x="200" y="104">tap is made, valve 7 opens</text>
+<text class="big e" x="1080" y="72">scope ends</text>
+<text class="sub e" x="1080" y="104">tap is destroyed, valve 7 closes</text>
+
+<use href="#pipe" y="275"/>
+<use href="#pipe" y="525"/>
+<use href="#brace" class="brace"/>
+<use href="#brace" class="brace" transform="matrix(-1 0 0 1 1280 0)"/>
+
+<path class="line" d="M260 275H1020M260 525H640"/>
+<path class="line skip" d="M690 525H1000"/>
+<circle class="node" cx="440" cy="275" r="11"/><circle class="node" cx="640" cy="275" r="11"/><circle class="node" cx="850" cy="275" r="11"/>
+<circle class="node" cx="440" cy="525" r="11"/><circle class="ghost" cx="850" cy="525" r="12"/>
+<path class="arc" d="M640 525C680 410 960 410 1012 512"/>
+<use href="#tip" class="arrow" transform="translate(995 492) rotate(43)"/>
+<use href="#burst" class="star" x="640" y="525"/>
+
+<path class="bead b1" pathLength="100" d="M60 275H1230"/><path class="bead b2" pathLength="100" d="M60 275H1230"/>
+<path class="bead b1" pathLength="100" d="M60 525H640C680 410 960 410 1020 525H1230"/><path class="bead b2" pathLength="100" d="M60 525H640C680 410 960 410 1020 525H1230"/>
+
+<circle class="ring" cx="1020" cy="275" r="34"/><circle class="ring" cx="1020" cy="525" r="34"/>
+<use href="#valve" class="open" x="260" y="275"/><use href="#valve" class="open" x="260" y="525"/>
+<use href="#valve" class="shut" transform="translate(1020 275) rotate(90)"/><use href="#valve" class="shut" transform="translate(1020 525) rotate(90)"/>
+
+<text class="b" x="40" y="224">normal run</text><text x="40" y="336">closed</text>
+<text class="al" x="40" y="474">run that throws</text><text x="40" y="586">closed</text>
+<text class="b e" x="1240" y="224">returns</text><text class="e" x="1240" y="336">closed</text>
+<text class="al e" x="1240" y="474">error moves on</text><text class="e" x="1240" y="586">closed</text>
+
+<text class="m c" x="440" y="222">soak(ferns)</text><text class="m c" x="640" y="222">checkPressure()</text><text class="m c" x="850" y="222">writeLog()</text>
+<text class="m c" x="440" y="598">soak(ferns)</text><text class="m c al" x="640" y="598">checkPressure() throws</text><text class="m c off" x="850" y="598">writeLog()</text>
+
+<path class="dim" d="M296 382V402M296 392H420M860 392H984M984 382V402"/>
+<text class="life c" x="640" y="400">valve 7 is open while <tspan class="m">tap</tspan> lives</text>
+<text class="al c" x="830" y="478">straight to the brace</text>
+<text class="hand c" x="640" y="730"><tspan class="m b">close()</tspan> is never called by hand</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="Two runs of the same code fall from an opening brace to a closing brace. Water flows only between them. One run finishes, the other throws halfway, and valve 7 closes at the closing brace both times.">
+<text class="m big c" x="195" y="38">OpenValve tap{7};</text>
+<text class="c" x="195" y="64">tap is made, valve 7 opens</text>
+
+<use href="#drop" x="70"/>
+<use href="#drop" x="320"/>
+<use href="#cap" class="brace"/>
+<use href="#cap" class="brace" transform="matrix(1 0 0 -1 0 790)"/>
+
+<path class="line" d="M70 190V600M320 190V345"/>
+<path class="line skip" d="M320 385V580"/>
+<circle class="node" cx="70" cy="265" r="8"/><circle class="node" cx="70" cy="345" r="8"/><circle class="node" cx="70" cy="510" r="8"/>
+<circle class="node" cx="320" cy="265" r="8"/><circle class="ghost" cx="320" cy="510" r="9"/>
+<path class="arc" d="M320 345C245 370 245 540 313 592"/>
+<use href="#tip" class="arrow" transform="translate(300 579) rotate(53) scale(.8)"/>
+<use href="#burst" class="star" transform="translate(320 345) scale(.7)"/>
+
+<path class="bead b1" pathLength="100" d="M70 108V680"/><path class="bead b2" pathLength="100" d="M70 108V680"/>
+<path class="bead b1" pathLength="100" d="M320 108V345C245 370 245 540 320 600V680"/><path class="bead b2" pathLength="100" d="M320 108V345C245 370 245 540 320 600V680"/>
+
+<circle class="ring" cx="70" cy="600" r="23"/><circle class="ring" cx="320" cy="600" r="23"/>
+<use href="#valve" class="open" transform="translate(70 190) rotate(90) scale(.68)"/><use href="#valve" class="open" transform="translate(320 190) rotate(90) scale(.68)"/>
+<use href="#valve" class="shut" transform="translate(70 600) scale(.68)"/><use href="#valve" class="shut" transform="translate(320 600) scale(.68)"/>
+
+<text class="b" x="102" y="116">normal run</text><text class="al e" x="288" y="116">throws</text>
+<text class="m c" x="175" y="270">soak(ferns)</text>
+<text class="m c" x="175" y="350">checkPressure()</text>
+<text class="life c" x="175" y="422">valve 7 is open</text>
+<text class="life c" x="175" y="445">while <tspan class="m">tap</tspan> lives</text>
+<text class="m c" x="175" y="515">writeLog()</text>
+<text class="b" x="102" y="680">returns</text><text class="al e" x="288" y="680">error moves on</text>
+
+<text class="big c" x="195" y="724">scope ends</text>
+<text class="c" x="195" y="748">tap is destroyed, valve 7 closes</text>
+<text class="c" x="195" y="782"><tspan class="m b">close()</tspan> is never called by hand</text>
+</svg>
+</body>
+</html>

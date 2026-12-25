@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernlea Pharmacy: how a refill gets in</title>
+<style id="scene">
+:root{--ink:#0e3b34;--sky:#d3e3ec;--gate:#f8c62c;--red:#c9301f;--ok:#17805b;--mint:#bfe6d3}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+body{font-family:"Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",sans-serif}
+.defs{position:absolute;width:0;height:0}
+.scene{display:block;width:100%;height:100vh;height:100svh}
+.w{min-height:680px;
+--a:250px,400px;--b:400px,520px;--g:630px,520px;--q1:840px,520px;--q2:994px,520px;--s:1166px,520px;
+--c:250px,640px;--d:325px,580px;--r:430px,520px;--t:430px,700px;--p0:1168px,428px;--p1:1168px,305px}
+.n{display:none;min-height:700px;
+--a:290px,190px;--b:290px,190px;--g:290px,411px;--q1:290px,525px;--q2:290px,613px;--s:290px,708px;
+--c:190px,105px;--d:190px,190px;--r:290px,296px;--t:138px,296px;--p0:225px,724px;--p1:130px,724px}
+@media (max-width:1099px),(max-aspect-ratio:5/4){.w{display:none}.n{display:block}}
+
+text{fill:var(--ink);font-weight:600}
+.m{text-anchor:middle}
+.h{font-weight:700;letter-spacing:-.02em}
+.lite{fill:#eaf6f0}
+.soft{fill:#a9d3c3}
+.warn{fill:var(--red)}
+.sky{fill:var(--sky)}
+.in{fill:var(--ink)}
+.gate{fill:var(--gate)}
+.lane{fill:none;stroke:#7fa0b0;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.back{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dash{stroke-dasharray:3 11}
+.rail{fill:none;stroke:#4f8f7c;stroke-width:3;stroke-linecap:round}
+.link{fill:none;stroke:#8fcab3;stroke-width:4}
+.mint{fill:var(--mint)}
+
+.good{transform:translate(var(--g))}
+.bad,.tray{transform:translate(var(--t))}
+.wait{transform:translate(var(--q2))}
+.dot{transform:translate(var(--p0));fill:var(--gate)}
+.no{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+.good,.bad,.wait,.dot,.st,.sx,.k1,.k2,.k3,.no{animation:14s linear -3.4s infinite}
+.good{animation-name:good}
+.bad{animation-name:bad}
+.wait{animation-name:wait}
+.dot{animation-name:dot}
+.st{animation-name:st}
+.sx{animation-name:sx}
+.k1{animation-name:k1}
+.k2{animation-name:k2}
+.k3{animation-name:k3}
+.no{animation-name:no}
+}
+@keyframes good{
+0%{transform:translate(var(--a));opacity:0}
+3%{transform:translate(var(--a));opacity:1;animation-timing-function:ease-in}
+9%{transform:translate(var(--b));animation-timing-function:ease-out}
+16%{transform:translate(var(--g))}
+29%{transform:translate(var(--g));animation-timing-function:ease-in-out}
+37%,62%{transform:translate(var(--q1));animation-timing-function:ease-in-out}
+70%,100%{transform:translate(var(--q2));opacity:1}}
+@keyframes wait{
+0%,62%{transform:translate(var(--q2));opacity:1;animation-timing-function:ease-in-out}
+70%,92%{transform:translate(var(--s));opacity:1}
+98%,100%{transform:translate(var(--s));opacity:0}}
+@keyframes bad{
+0%,42%{transform:translate(var(--c));opacity:0}
+45%{transform:translate(var(--c));opacity:1;animation-timing-function:ease-in}
+49%{transform:translate(var(--d))}
+53%{transform:translate(var(--b));animation-timing-function:ease-out}
+59%{transform:translate(var(--g))}
+72%{transform:translate(var(--g));animation-timing-function:ease-in}
+78%{transform:translate(var(--r));animation-timing-function:ease-out}
+85%,100%{transform:translate(var(--t));opacity:1}}
+@keyframes dot{
+0%,73%{transform:translate(var(--p0));animation-timing-function:ease-in-out}
+84%,100%{transform:translate(var(--p1))}}
+@keyframes st{0%,26%{opacity:0}27.5%,100%{opacity:1}}
+@keyframes sx{0%,67%{opacity:0}68.5%,100%{opacity:1}}
+@keyframes k1{0%,17%{opacity:0}18.5%,31%{opacity:1}33%,60%{opacity:0}61.5%,74%{opacity:1}76%,100%{opacity:0}}
+@keyframes k2{0%,20%{opacity:0}21.5%,31%{opacity:1}33%,100%{opacity:0}}
+@keyframes k3{0%,23%{opacity:0}24.5%,31%{opacity:1}33%,100%{opacity:0}}
+@keyframes no{0%,64%{opacity:0}65.5%,74%{opacity:1}76%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse">
+<path fill="#fbfdfb" d="M0 0h40v40H0z"/>
+<path d="M0 0H40M0 20H40M0 0V20M20 20V40M40 0V20M0 40H40" stroke="#9cc0b4" stroke-width="2"/>
+</pattern>
+<g id="ti"><circle r="15" fill="#17805b"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#fff" stroke-width="4"/></g>
+<g id="cr"><circle r="15" fill="#c9301f"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="4"/></g>
+<g id="ok">
+<rect x="-72" y="-40" width="144" height="80" rx="4" fill="#fff" stroke="#17805b" stroke-width="3"/>
+<text class="m" y="-9" font-size="15">Refill</text>
+<text class="m h" y="17" font-size="19">30 tablets</text>
+</g>
+<g id="ko">
+<rect x="-72" y="-40" width="144" height="80" rx="4" fill="#ffe0d9" stroke="#c9301f" stroke-width="3"/>
+<text class="m warn" y="-9" font-size="15">Refill</text>
+<text class="m h warn" y="17" font-size="19">9,000 tablets</text>
+</g>
+<g id="phone">
+<rect x="-45" y="-85" width="90" height="170" rx="15" fill="#0e3b34"/>
+<rect x="-36" y="-70" width="72" height="140" rx="5" fill="#f3f9fb"/>
+<g transform="rotate(-40)"><rect x="-27" y="-12" width="54" height="24" rx="12" fill="#17805b"/><path d="M0-12h15a12 12 0 0 1 0 24H0z" fill="#f8c62c"/></g>
+</g>
+<g id="lap">
+<rect x="-50" y="-50" width="100" height="78" rx="7" fill="#3b1814"/>
+<path d="M-64 34H64l-8 14H-56z" fill="#3b1814"/>
+<path d="M-28-26l16 14-16 14M-4 6H22" fill="none" stroke="#ff8a75" stroke-width="6"/>
+</g>
+<g id="db">
+<path d="M-72-50a72 20 0 0 1 144 0V50a72 20 0 0 1-144 0z" fill="#7cc4a7"/>
+<ellipse cy="-50" rx="72" ry="20" fill="#a6dcc6"/>
+<text class="m" y="4" font-size="22">Patient</text>
+<text class="m" y="36" font-size="22">records</text>
+</g>
+<g id="ck">
+<text class="h" x="-14" font-size="33">Refill desk</text>
+<g fill="#fff3c4" stroke="#0e3b34" stroke-width="2"><circle cy="44" r="13"/><circle cy="82" r="13"/><circle cy="120" r="13"/></g>
+<g font-size="24"><text x="26" y="52">Signed in</text><text x="26" y="90">Real dose</text><text x="26" y="128">Note cleaned</text></g>
+</g>
+</defs>
+</svg>
+
+<svg class="scene w" viewBox="0 0 1280 800" role="img" aria-label="Refill requests from the open internet stop at one desk in a wall. A request for 30 tablets is checked and passes to a queue, a refill service and patient records. A request for 9,000 tablets is turned away outside.">
+<rect class="sky" x="-3000" y="-2000" width="3630" height="5000"/>
+<rect class="in" x="630" y="-2000" width="4000" height="5000"/>
+<g transform="translate(590 0)"><rect y="-2000" width="80" height="5000" fill="url(#tile)"/></g>
+
+<text class="h" x="46" y="86" font-size="42">Open internet</text>
+<text class="h lite" x="772" y="86" font-size="42">Private network</text>
+<text class="soft" x="774" y="124" font-size="21">no public address</text>
+
+<path class="back dash" d="M110 304V200H566"/>
+<text class="warn" x="136" y="184" font-size="21">No direct route</text>
+<use href="#cr" transform="translate(590 200) scale(1.5)"/>
+
+<path class="lane" d="M155 400H250L400 520H500M165 640H250L400 520"/>
+<path class="back" d="M430 566V648"/>
+<use href="#phone" x="110" y="400"/>
+<text class="m" x="110" y="512" font-size="19">Patient app</text>
+<use href="#lap" x="110" y="640"/>
+<text class="m" x="110" y="716" font-size="19">Unknown script</text>
+<path class="back" d="M342 712V754H518V712"/>
+<text class="m warn" x="430" y="783" font-size="21">Turned away</text>
+
+<path class="rail" d="M760 468H1092M760 572H1092"/>
+<text class="soft" x="774" y="606" font-size="21">Queue</text>
+<path class="link" d="M1168 310V424"/>
+<circle class="dot" r="10"/>
+<use href="#db" x="1168" y="250"/>
+<rect class="mint" x="1082" y="408" width="172" height="172" rx="4"/>
+<text class="m h" x="1168" y="446" font-size="22">Refill service</text>
+
+<rect class="gate" x="500" y="260" width="260" height="356" rx="6"/>
+<rect class="in" x="500" y="460" width="260" height="120"/>
+<g transform="translate(530 308)">
+<use href="#ck"/>
+<use class="k1" href="#ti" y="44"/><use class="k2" href="#ti" y="82"/><use class="k3" href="#ti" y="120"/><use class="no" href="#cr" y="82"/>
+</g>
+
+<g class="tray"><use href="#ko"/><use href="#cr" x="62" y="-32"/></g>
+<g class="wait"><use href="#ok"/><use href="#ti" x="62" y="-32"/></g>
+<g class="good"><use href="#ok"/><use class="st" href="#ti" x="62" y="-32"/></g>
+<g class="bad"><use href="#ko"/><use class="sx" href="#cr" x="62" y="-32"/></g>
+</svg>
+
+<svg class="scene n" viewBox="0 0 390 800" role="img" aria-label="Refill requests from the open internet stop at one desk in a wall. Checked requests go down to a queue, a refill service and patient records. A request for 9,000 tablets is turned away outside.">
+<rect class="sky" x="-2000" y="-2000" width="5000" height="2411"/>
+<rect class="in" x="-2000" y="411" width="5000" height="3000"/>
+<g transform="translate(0 391)"><rect x="-2000" width="5000" height="40" fill="url(#tile)"/></g>
+
+<text class="h" x="18" y="37" font-size="26">Open internet</text>
+<text class="h lite" x="18" y="516" font-size="24">Private network</text>
+<text class="soft" x="18" y="542" font-size="15">no public address</text>
+
+<path class="back dash" d="M30 174V376"/>
+<use href="#cr" x="30" y="391"/>
+<path class="lane" d="M290 140V346M100 105H190V190H290"/>
+<path class="back" d="M290 296H216"/>
+<use href="#phone" transform="translate(290 95) scale(.6)"/>
+<text x="325" y="90" font-size="15">Patient</text><text x="325" y="112" font-size="15">app</text>
+<use href="#lap" transform="translate(62 105) scale(.6)"/>
+<text class="m" x="62" y="159" font-size="14">Unknown script</text>
+<text class="warn" x="66" y="247" font-size="15">Turned away</text>
+
+<path class="rail" d="M208 476V674M372 476V674"/>
+<text class="soft" x="194" y="630" font-size="16" text-anchor="end">Queue</text>
+<path class="link" d="M130 724H220"/>
+<circle class="dot" r="8"/>
+<use href="#db" transform="translate(88 724) scale(.75)"/>
+<rect class="mint" x="208" y="660" width="164" height="130" rx="4"/>
+<text class="m h" x="290" y="776" font-size="19">Refill service</text>
+
+<rect class="gate" x="62" y="346" width="318" height="130" rx="5"/>
+<rect class="in" x="208" y="346" width="164" height="130"/>
+<g transform="translate(84 376) scale(.62)">
+<use href="#ck"/>
+<use class="k1" href="#ti" y="44"/><use class="k2" href="#ti" y="82"/><use class="k3" href="#ti" y="120"/><use class="no" href="#cr" y="82"/>
+</g>
+
+<g class="tray"><use href="#ko"/><use href="#cr" x="62" y="-32"/></g>
+<g class="wait"><use href="#ok"/><use href="#ti" x="62" y="-32"/></g>
+<g class="good"><use href="#ok"/><use class="st" href="#ti" x="62" y="-32"/></g>
+<g class="bad"><use href="#ko"/><use class="sx" href="#cr" x="62" y="-32"/></g>
+</svg>
+</body>
+</html>

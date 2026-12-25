@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parish Ledger: mill bridge</title>
+<style id="core">
+.f-pattern-layout {
+  --cue: 10rem;       /* width of the left edge column */
+  --reach: 64%;       /* length of the second row */
+  --edge: 3.5rem;     /* side margin */
+  --ink: #25211f;     /* main text */
+  --key: #6d1420;     /* key words and left cues */
+  --quiet: #59554e;   /* minor text */
+  --rule: #b9b5aa;    /* hairlines */
+  --hot: #f0a236;     /* trail, strongest */
+  --warm: #f6ca72;    /* trail, fading out */
+  --gaze: #ee8430c0;  /* moving glow in the trail */
+  display: grid;
+  grid-template: auto auto 1fr / minmax(0, var(--reach)) minmax(0, 1fr);
+  gap: 2.25rem 2rem;
+  padding: 2.25rem var(--edge) 2rem;
+  isolation: isolate;
+  color: var(--ink);
+  font: 1rem/1.4 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.f-pattern-layout :is(h1, h2, p, ol) { margin: 0; padding: 0; }
+.f-pattern-layout b { color: var(--key); }
+.f-pattern-layout__first { grid-area: 1 / 1 / auto / -1; }
+.f-pattern-layout__first h1 { font-size: clamp(1.8rem, 3.6vw, 3.8rem); line-height: 1.1; letter-spacing: -.01em; }
+.f-pattern-layout__first p { margin-top: 1.5rem; font-size: 1.0625rem; line-height: 1.5; }
+.f-pattern-layout__second { grid-area: 2 / 1; font-size: clamp(1.25rem, 2.2vw, 2.2rem); line-height: 1.2; }
+.f-pattern-layout__list { grid-area: 3 / 1; list-style: none; }
+.f-pattern-layout__list li {
+  display: grid; grid-template-columns: var(--cue) minmax(0, 1fr); column-gap: 1.25rem;
+  padding: .85rem 0; border-top: 1px solid var(--rule);
+}
+.f-pattern-layout__list li:first-child { border: 0; }
+.f-pattern-layout__list b { font-size: 1.5rem; line-height: 1.1; }
+.f-pattern-layout__list p { color: var(--quiet); }
+.f-pattern-layout__list strong { display: block; margin-bottom: .2rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.f-pattern-layout__rest { grid-area: 3 / 2; place-self: end; max-width: 15rem; color: var(--quiet); font-size: .875rem; }
+
+/* Optional: the reading trail behind the text */
+.f-pattern-layout__bar { position: relative; }
+.f-pattern-layout--traced::before,
+.f-pattern-layout--traced .f-pattern-layout__bar::before { content: ""; z-index: -1; border-radius: .5rem; filter: blur(5px); }
+.f-pattern-layout--traced::before {
+  grid-area: 1 / 1 / 4 / 2; width: calc(var(--cue) + 1rem); margin: -.85rem 0 0 -1rem;
+  background: linear-gradient(transparent, var(--gaze), transparent) 0 -50% / 100% 30% no-repeat,
+    linear-gradient(var(--hot) 45%, transparent 97%);
+}
+.f-pattern-layout--traced .f-pattern-layout__bar::before {
+  position: absolute; inset: -.85rem -1rem;
+  background: linear-gradient(90deg, transparent, var(--gaze), transparent) -50% 0 / 30% 100% no-repeat,
+    linear-gradient(90deg, var(--hot) calc(var(--cue) + 1rem), var(--warm));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .f-pattern-layout--traced::before { animation: f-pattern-layout-down 10s 4.4s linear infinite; }
+  .f-pattern-layout--traced .f-pattern-layout__bar::before { animation: f-pattern-layout-across 10s linear infinite; }
+  .f-pattern-layout--traced .f-pattern-layout__second::before { animation-delay: 2.6s; }
+}
+@keyframes f-pattern-layout-across { 30%, 100% { background-position: 150% 0, 0 0; } }
+@keyframes f-pattern-layout-down { 45%, 100% { background-position: 0 150%, 0 0; } }
+
+@media (max-width: 44rem) {
+  .f-pattern-layout { --cue: 5.4rem; --reach: 76%; --edge: 1.25rem; grid-template-rows: auto auto auto 1fr; row-gap: 2.1rem; padding-block: 1.75rem; }
+  .f-pattern-layout__list { grid-column: 1 / -1; }
+  .f-pattern-layout__list li { column-gap: 1rem; padding: .75rem 0; }
+  .f-pattern-layout__list b { font-size: 1.0625rem; line-height: 1.3; }
+  .f-pattern-layout__list strong { font-size: 1.0625rem; }
+  .f-pattern-layout__list p { font-size: .9375rem; }
+  .f-pattern-layout__first p { font-size: 1rem; }
+  .f-pattern-layout__rest { grid-area: 4 / 1 / auto / -1; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #dcdad3; }
+.sheet { display: grid; grid-template-rows: auto 1fr; min-height: 100vh; max-width: 90rem; margin: auto; }
+.mast {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem;
+  margin: 0 3.5rem; padding: .4rem 0; border-bottom: 3px double #98948a;
+  color: #59554e; font: 1rem/1.4 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.mast strong { color: #25211f; font-size: 1.375rem; font-style: italic; font-weight: 600; }
+.mast p { margin: 0; }
+.mast label { display: flex; align-items: center; gap: .6rem; min-height: 44px; margin-left: auto; cursor: pointer; }
+.mast label:hover { color: #25211f; }
+.trail { appearance: none; box-sizing: border-box; width: 1.15rem; height: 1.15rem; margin: 0; border: 1.5px solid #59554e; border-radius: 3px; cursor: pointer; }
+.trail:checked { background: #f0a236; box-shadow: inset 0 0 0 2px #dcdad3; }
+.trail:focus-visible { outline: 2px solid #6d1420; outline-offset: 3px; }
+.f-pattern-layout::before, .f-pattern-layout__bar::before { transition: opacity .4s; }
+.sheet:has(.trail:not(:checked)) :is(.f-pattern-layout, .f-pattern-layout__bar)::before { opacity: 0; }
+.f-pattern-layout__rest::before {
+  content: ""; display: block; height: 4.75rem; margin-bottom: .75rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 76'%3E%3Cpattern id='s' width='12' height='8' patternUnits='userSpaceOnUse'%3E%3Cpath fill='%23c9c6bc' d='M0 0h12v8H0z'/%3E%3Cpath d='M0 .5h12M0 4.5h12M3 0v4M9 4v4' stroke='%23aeaa9f' stroke-width='.7'/%3E%3C/pattern%3E%3Cpath fill='url(%23s)' stroke='%23989489' d='M0 14H128l5 7-6 6 5 8-4 7V60H116V46a22 22 0 0 0-44 0V60H58V46a22 22 0 0 0-44 0V60H0ZM240 14H206l-5 8 6 5-4 9V60H240Z'/%3E%3Cpath fill='none' stroke='%23989489' d='M0 60.500h240M16 65.500h70M104 65.500h104M44 70.500h52M126 70.500h48M140 75.500h22'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (max-width: 44rem) {
+  .mast { margin: 0 1.25rem; }
+  .mast p { order: 1; width: 100%; padding-bottom: .3rem; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <strong>Parish Ledger</strong>
+  <p>38 entries for “mill bridge”</p>
+  <label><input class="trail" type="checkbox" checked> Reading trail</label>
+</header>
+<!-- use:start -->
+<main class="f-pattern-layout f-pattern-layout--traced">
+  <header class="f-pattern-layout__first">
+    <h1 class="f-pattern-layout__bar"><b>Mill bridge</b> swept away in the flood of 1847</h1>
+    <p>Two arches fell before midnight, the third by dawn. Wenlow was cut off from its church for nine days.</p>
+  </header>
+  <h2 class="f-pattern-layout__second f-pattern-layout__bar"><b>Toll keeper</b> seen on the bank with a lantern</h2>
+  <ol class="f-pattern-layout__list">
+    <li><b>Toll book</b><p><strong>Last penny taken at nine that evening</strong> The page ends in the middle of a sum.</p></li>
+    <li><b>Inquest</b><p><strong>Eleven witnesses heard in two days</strong> Held at the inn, with the river still in the yard.</p></li>
+    <li><b>Masons</b><p><strong>Three firms bid to raise the arches</strong> The lowest asked £940 and a dry winter.</p></li>
+    <li><b>Ferry</b><p><strong>Rope boat serves the parish six years</strong> Double fare on market days, free for burials.</p></li>
+    <li><b>Survey</b><p><strong>New crossing drawn upstream</strong> Ink and wash on linen, folded twice.</p></li>
+  </ol>
+  <aside class="f-pattern-layout__rest">Reading room open Tuesdays and Fridays, ten till four. Bring a pencil.</aside>
+</main>
+<!-- use:end -->
+</div>
+</body>
+</html>

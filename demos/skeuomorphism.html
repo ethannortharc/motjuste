@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnwick Table Set</title>
+<style id="core">
+.skeuomorphism{
+  --size:min(16px,1.3vw); /* scales the whole object */
+  --wood:#8f5631;         /* case, under the grain */
+  --leather:#d58d4b;      /* strap */
+  --ivory:#f0e4c8;        /* keys */
+  --glow:#f3951f;         /* lamp behind the glass */
+  --hot:#ffe9a8;          /* lamp centre */
+  --spill:3.5em;          /* lamp light on the wood */
+  --tune:0;               /* 0-3, set by the pressed key */
+  font:500 var(--size)/1.2 "Avenir Next",Futura,"Century Gothic","Segoe UI",sans-serif;
+  display:grid;grid-template:"grille strap dial dial" 12em "grille strap knob keys" 18em/26em 5em 17em 12em;
+  gap:2em;width:70em;padding:2em;border-radius:2.2em;
+  background:linear-gradient(135deg,rgba(255,222,170,.34),transparent 42%,rgba(20,6,0,.5)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'><filter id='g' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.002 .035' numOctaves='5' seed='8'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .035 0 0 0 0 .01 3.4 0 0 0 -1.35'/></filter><rect width='1200' height='700' filter='url(%23g)'/></svg>") 50%/cover,var(--wood);
+  box-shadow:inset .14em .16em .1em rgba(255,228,185,.7),inset .6em .7em 1em rgba(255,210,150,.2),inset -.5em -.6em 1em rgba(0,0,0,.55),
+    .4em .5em .6em rgba(0,0,0,.45),1.6em 2em 2.4em rgba(0,0,0,.35),3em 4em 5em rgba(0,0,0,.25)}
+.skeuomorphism,.skeuomorphism *{box-sizing:border-box}
+.skeuomorphism:has(.skeuomorphism__key:nth-child(2) :checked){--tune:1}
+.skeuomorphism:has(.skeuomorphism__key:nth-child(3) :checked){--tune:2}
+.skeuomorphism:has(.skeuomorphism__key:nth-child(4) :checked){--tune:3}
+.skeuomorphism:has(.skeuomorphism__switch input:not(:checked)){--glow:#8c7a5a;--hot:#b5a582;--spill:0em}
+
+/* holes: dark bore, shaded wall, lit lower-right lip */
+.skeuomorphism__grille{grid-area:grille;background:radial-gradient(circle at 47% 47%,#0c0502 .48em,transparent .55em),
+  radial-gradient(circle,#4b2510 .58em,transparent .63em),radial-gradient(circle at 54% 54%,rgba(255,220,170,.7) .56em,transparent .66em);
+  background-size:2em 2em;background-repeat:round}
+
+.skeuomorphism__strap{grid-area:strap;position:relative;display:grid;place-items:center;margin:-2.4em 0;border-radius:.5em;writing-mode:vertical-rl;
+  background:linear-gradient(135deg,rgba(255,236,200,.4),transparent 45%,rgba(60,20,0,.45)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='l' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.2' numOctaves='3' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' lighting-color='white'><feDistantLight azimuth='225' elevation='55'/></feDiffuseLighting></filter><rect width='240' height='240' filter='url(%23l)'/></svg>"),var(--leather);
+  background-blend-mode:normal,multiply;
+  box-shadow:inset .12em .12em .12em rgba(255,235,205,.75),inset -.2em -.2em .4em rgba(60,20,0,.7),.2em .25em .2em rgba(0,0,0,.5),.7em .8em 1.2em rgba(0,0,0,.55)}
+.skeuomorphism__strap::before{content:"";position:absolute;inset:0 .5em;border:dashed #fbe6b9;border-width:0 .2em;filter:drop-shadow(.07em .09em 0 rgba(70,25,0,.85))}
+.skeuomorphism__strap::after{content:"";position:absolute;left:calc(50% - .9em);bottom:2.6em;width:1.8em;height:1.8em;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff8de,#d6a853 38%,#6d4616);box-shadow:.15em .2em .25em rgba(40,12,0,.8),0 0 0 .14em rgba(70,30,5,.55)}
+.skeuomorphism__strap span{font-size:1.9em;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#43200a;text-shadow:.05em .06em 0 rgba(255,226,180,.6)}
+
+.skeuomorphism__dial{grid-area:dial;position:relative;display:grid;grid-template-columns:repeat(4,1fr);border:.7em solid transparent;border-radius:1.3em;color:#371402;
+  background:repeating-linear-gradient(90deg,#4a1d04 0 .1em,transparent .1em 2.5%) 50%/100% 1.2em no-repeat padding-box,
+    repeating-linear-gradient(90deg,#4a1d04 0 .14em,transparent .14em 12.5%) 50%/100% 2.2em no-repeat padding-box,
+    radial-gradient(ellipse at 50% 45%,var(--hot),var(--glow) 75%) padding-box,linear-gradient(135deg,#fff5d6,#c0934a 25%,#6b481b 65%,#dcb76f) border-box;
+  box-shadow:inset .4em .5em .8em rgba(70,18,0,.75),inset 0 0 1.6em rgba(160,60,0,.5),.25em .3em .3em rgba(0,0,0,.6),.8em 1em 1.4em rgba(0,0,0,.45),0 0 var(--spill) var(--glow)}
+.skeuomorphism__dial::after{content:"";position:absolute;inset:0;border-radius:.6em;background:linear-gradient(112deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 34%,transparent 34.4%);pointer-events:none}
+.skeuomorphism__dial span{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:.6em 0;font-weight:600}
+.skeuomorphism__dial b{font-size:2.1em;line-height:1}
+.skeuomorphism__dial small{font-size:max(12px,1em)}
+.skeuomorphism__needle{position:absolute;top:2.9em;bottom:2.1em;left:calc(12.5% + var(--tune)*25%);width:.3em;margin-left:-.1em;border-radius:.15em;
+  background:linear-gradient(90deg,#ff5a36,#b81405);box-shadow:.25em .3em .2em rgba(70,20,0,.55);transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+
+/* the sheen belongs to the light, so only the mark turns */
+.skeuomorphism__knob{grid-area:knob;align-self:center;position:relative;aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),transparent 45%,rgba(0,0,0,.75)),repeating-conic-gradient(#2b2825 0 2deg,#96908a 2deg 4deg);
+  box-shadow:.2em .25em .2em rgba(0,0,0,.65),.9em 1.1em 1.2em rgba(0,0,0,.55),2em 2.5em 3em rgba(0,0,0,.45)}
+.skeuomorphism__knob::before,.skeuomorphism__knob::after{content:"";position:absolute;inset:7%;border-radius:50%}
+.skeuomorphism__knob::before{background:repeating-radial-gradient(circle,rgba(255,255,255,.13) 0,rgba(0,0,0,.1) .13em,rgba(255,255,255,.13) .26em),
+  conic-gradient(from 315deg,#fff,#b3b0ab 32deg,#716e69 88deg,#bdbab4 145deg,#f4f2ed 180deg,#b0ada7 214deg,#6b6863 272deg,#b3b0ab 328deg,#fff);
+  box-shadow:inset .12em .14em .12em #fff,inset -.2em -.25em .35em rgba(0,0,0,.5),.15em .2em .35em rgba(0,0,0,.7)}
+.skeuomorphism__knob::after{background:linear-gradient(90deg,#5e1204,#f0532a 45% 80%,#ffd0b8) 50% 7%/.55em 24% no-repeat;transform:rotate(calc(-60deg + var(--tune)*40deg));transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+
+.skeuomorphism__keys{grid-area:keys;display:grid;grid-template:1fr 1fr 3.8em/1fr 1fr;gap:.9em}
+.skeuomorphism__key,.skeuomorphism__switch{position:relative;display:grid;padding:.3em;border-radius:1em;background:#170a04;cursor:pointer;
+  box-shadow:inset .3em .35em .5em #000,.1em .12em .08em rgba(255,218,165,.6)}
+.skeuomorphism input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.skeuomorphism__key span{display:grid;place-items:center;border-radius:.75em;color:#5f3f1a;background:linear-gradient(135deg,#fffef6,var(--ivory) 45%,#cbb486);transform:translate(-.25em,-.45em);
+  box-shadow:inset .12em .14em .1em #fff,inset -.15em -.2em .35em rgba(120,85,35,.5),.12em .22em 0 #bda677,.25em .45em 0 #8f7446,.8em 1.1em .9em rgba(0,0,0,.6);transition:.13s ease-out}
+.skeuomorphism__key b{font-size:2em;text-shadow:.04em .05em 0 #fff}
+.skeuomorphism__key :checked+span,.skeuomorphism__key:active span{transform:none;filter:brightness(.84);
+  box-shadow:inset .3em .4em .6em rgba(70,40,5,.7),inset -.08em -.1em .1em rgba(255,255,255,.7),0 0 0 #0000,0 0 0 #0000,0 0 0 #0000}
+.skeuomorphism__switch{grid-column:1/-1;background:radial-gradient(circle at 25% 50%,var(--hot),var(--glow) .55em,transparent 1.5em),#170a04}
+.skeuomorphism__switch span{width:50%;border-radius:.75em;background:linear-gradient(135deg,rgba(255,255,255,.7),transparent 50%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#e2ded7 0 .2em,#77736d .4em .5em);
+  box-shadow:inset .1em .1em .1em #fff,.2em .25em .3em #000,.5em .5em .8em rgba(0,0,0,.7);transition:transform .2s ease-in}
+.skeuomorphism__switch :checked+span{transform:translateX(100%)}
+.skeuomorphism :focus-visible+span{outline:.2em solid #fff;outline-offset:.25em}
+
+@media (max-width:720px){
+  .skeuomorphism{--size:min(16px,4.1vw);grid-template:"grille grille" 13em "strap strap" 3.6em "dial dial" 9.5em "knob keys" 12em/10em 1fr;gap:1.6em 1.4em;width:22.5em;padding:1.4em}
+  .skeuomorphism__strap{margin:0 -1.8em;writing-mode:horizontal-tb}
+  .skeuomorphism__strap::before{inset:.4em 0;border-width:.2em 0}
+  .skeuomorphism__strap::after{left:auto;right:2.4em;bottom:.9em}
+  .skeuomorphism__strap span{font-size:1.5em}
+  .skeuomorphism__keys{grid-template-rows:1fr 1fr 2.8em;gap:.7em}
+}
+@media (prefers-reduced-motion:reduce){.skeuomorphism *,.skeuomorphism ::after{transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:clip;
+  background:linear-gradient(rgba(220,240,225,.5),transparent) 0 79.4%/100% 3px no-repeat,
+    linear-gradient(100deg,#7a978b,#24352f 85%) 0 100%/100% 21% no-repeat,
+    linear-gradient(118deg,transparent 6%,rgba(255,243,208,.4) 7.5% 19%,transparent 20.5% 22%,rgba(255,243,208,.32) 23.5% 36%,transparent 38%),
+    radial-gradient(circle at 12% 0,#b4cbbd,#6c8d81 48%,#38504a)}
+.room{position:relative;isolation:isolate;font-size:min(1.25vw,2vh)}
+.room .skeuomorphism{--size:1em}
+.room::before,.room::after{content:"";position:absolute;z-index:-1}
+.room::before{inset:auto 6% -1em;height:2em;background:linear-gradient(90deg,#4a3a22,#e3bf7c 25%,#6b4a1e) 0 0/5em 100% no-repeat,linear-gradient(90deg,#4a3a22,#c79f5a 25%,#4b3212) 100% 0/5em 100% no-repeat}
+.room::after{inset:auto 0 -2.2em 3%;height:3em;border-radius:50%;background:rgba(5,14,11,.75);filter:blur(.7em);z-index:-2}
+@media (max-width:720px){.room{font-size:min(4.1vw,2vh)}.room::before{background-size:3em 100%}}
+</style>
+</head>
+<body>
+<main class="room" aria-label="Tarnwick table radio">
+<!-- use:start -->
+<div class="skeuomorphism">
+  <div class="skeuomorphism__grille"></div>
+  <div class="skeuomorphism__strap"><span>Tarnwick</span></div>
+  <div class="skeuomorphism__dial">
+    <span><b>90</b><small>Harbour</small></span>
+    <span><b>95</b><small>Attic</small></span>
+    <span><b>100</b><small>Meadow</small></span>
+    <span><b>105</b><small>Comet</small></span>
+    <i class="skeuomorphism__needle"></i>
+  </div>
+  <div class="skeuomorphism__knob"></div>
+  <div class="skeuomorphism__keys">
+    <label class="skeuomorphism__key"><input type="radio" name="station" aria-label="Harbour, 90"><span><b>1</b></span></label>
+    <label class="skeuomorphism__key"><input type="radio" name="station" aria-label="Attic, 95" checked><span><b>2</b></span></label>
+    <label class="skeuomorphism__key"><input type="radio" name="station" aria-label="Meadow, 100"><span><b>3</b></span></label>
+    <label class="skeuomorphism__key"><input type="radio" name="station" aria-label="Comet, 105"><span><b>4</b></span></label>
+    <label class="skeuomorphism__switch"><input type="checkbox" aria-label="Power" checked><span></span></label>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

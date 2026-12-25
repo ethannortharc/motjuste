@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whale 417 goes to the museum</title>
+<style id="scene">
+:root{--sky:#c8d8ea;--room:#f5f8fb;--deep:#123c38;--line:#7fc0b0;--whale:#ff6b3f;--ticket:#ffd440}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sky)}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--deep)}
+main{height:100vh;min-height:500px;overflow:hidden;background:var(--sky)}
+main svg{display:block;width:100%;height:100%;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+text{fill:var(--deep)}
+.mid{text-anchor:middle}
+.name{font-weight:700;font-size:34px}
+.sub{font-weight:500;font-size:21px}
+.big{font-weight:800;font-size:48px;letter-spacing:-.5px}
+.on{fill:#fff}
+.num{font-weight:800;font-size:26px;text-anchor:middle;letter-spacing:1px}
+.room{fill:var(--room)}
+.deep{fill:var(--deep)}
+.slab{fill:#9db4cf}
+.wall{stroke:var(--deep);stroke-width:5;fill:none}
+.belt{stroke:#b5c6d8;stroke-width:3;stroke-dasharray:3 11;stroke-linecap:round;fill:none}
+.cable{stroke:var(--line);stroke-width:3;fill:none}
+.way{stroke:var(--line);stroke-width:5;stroke-dasharray:14 10;fill:none;marker-end:url(#head)}
+.ghost{fill:none;stroke:#7d95ab;stroke-width:4;stroke-dasharray:12 9}
+.dark{stroke:var(--line)}
+.phone{display:none}
+
+/* stops: a sender, b shaft, c store, d shaft, e receiver; ticket: s start, m middle, r arrives, q turns, t matches */
+.wide{
+--a:translate(232px,240px) scale(.55);--b:translate(232px,590px) scale(.55);
+--c:translate(640px,590px) scale(.95);
+--d:translate(1050px,590px) scale(.55);--e:translate(1050px,240px) scale(.55);
+--s:translate(232px,232px) scale(1.25);--m:translate(640px,232px) scale(1.25);
+--r:translate(1050px,232px) scale(1.25);--q:translate(1050px,590px) scale(1.25);
+--t:translate(640px,590px) scale(1.38)}
+/* on a phone the whale dives head first through the shafts, clear of the labels */
+.phone{
+--a:translate(262px,112px) rotate(0deg) scale(.36);--b:translate(310px,255px) rotate(60deg) scale(.33);
+--c:translate(280px,400px) rotate(0deg) scale(.4);
+--d:translate(310px,545px) rotate(60deg) scale(.33);--e:translate(262px,690px) rotate(0deg) scale(.36);
+--s:translate(60px,130px) scale(.7);--m:translate(60px,400px) scale(.7);
+--r:translate(60px,684px) scale(.7);--q:translate(262px,690px) scale(.7);
+--t:translate(280px,400px) scale(.58)}
+.A{transform:var(--a)}.C{transform:var(--c)}.E{transform:var(--e)}
+
+.put,.get,.tick{animation:16s ease-in-out -4.8s infinite}
+.put{transform:var(--c);animation-name:put}
+.get{transform:var(--c);opacity:0;animation-name:get}
+.tick{transform:var(--m);animation-name:tick}
+@keyframes put{
+0%{transform:var(--a);opacity:0}
+3%,5%{transform:var(--a);opacity:1}
+12%{transform:var(--b)}
+19%,96%{transform:var(--c);opacity:1}
+100%{transform:var(--c);opacity:0}}
+@keyframes tick{
+0%,19%{transform:var(--s);opacity:0}
+22%{transform:var(--s);opacity:1;animation-timing-function:linear}
+50%{transform:var(--r)}
+58%{transform:var(--q)}
+67%,71%{transform:var(--t);opacity:1}
+73%,100%{transform:var(--t);opacity:0}}
+@keyframes get{
+0%,70%{transform:var(--c);opacity:0}
+71%{transform:var(--c);opacity:1}
+79%{transform:var(--d)}
+87%,96%{transform:var(--e);opacity:1}
+100%{transform:var(--e);opacity:0}}
+
+@media (max-width:820px){
+main{min-height:700px}
+.wide{display:none}
+.phone{display:block}
+.phone .name{font-size:22px}
+.phone .sub{font-size:15px}
+.phone .q{font-size:15px;font-weight:700}
+.phone .way{stroke-width:4;stroke-dasharray:9 7}
+.phone .wall{stroke-width:4}
+}
+@media (prefers-reduced-motion:reduce){.put,.get,.tick{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="mesh" width="34" height="30" patternUnits="userSpaceOnUse">
+<path d="M0 0H34M0 0L17 30L34 0M0 30H34" fill="none" stroke="#b93a17" stroke-opacity=".5" stroke-width="1.6"/>
+</pattern>
+<marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7fc0b0"/></marker>
+<path id="body" d="M-206-42C-202-30-190-24-170-26C-100-32-50-88 60-90C170-92 256-60 258 0C259 44 226 76 150 82C30 92-110 62-190 8C-214-8-228-22-232-40C-250-42-276-54-282-82C-258-84-236-76-222-58C-216-80-198-96-170-98C-170-76-184-54-206-42Z"/>
+<g id="ticket">
+<path d="M-46-22H46V-7A7 7 0 0 0 46 7V22H-46V7A7 7 0 0 0-46-7Z" fill="#ffd440" stroke="#123c38" stroke-width="2.5" stroke-linejoin="round"/>
+<text class="num" y="9">417</text>
+</g>
+<g id="whale">
+<use href="#body" fill="#ff6b3f"/>
+<use href="#body" fill="url(#mesh)"/>
+<path d="M88 52C78 92 44 120 0 126C4 100 22 72 44 50Z" fill="#c9431d"/>
+<path d="M257 12C214 24 176 20 140 4" fill="none" stroke="#123c38" stroke-width="5" stroke-linecap="round"/>
+<circle cx="126" cy="-16" r="8" fill="#123c38"/>
+<use href="#ticket" transform="scale(1.45)"/>
+</g>
+</defs>
+</svg>
+
+<main>
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A field station puts a 2.4 GB whale scan into a store. Only ticket 417 travels through the queue. The museum lab uses the ticket to fetch the scan from the store.">
+<rect class="deep" x="-3000" y="340" width="7280" height="4000"/>
+<path class="slab" d="M-3000 340H62V352H-3000ZM402 340H880V352H402ZM1220 340H4280V352H1220Z"/>
+<path class="room" d="M62 84H402V340H62ZM880 84H1220V340H880Z"/>
+<path class="deep" d="M42 84L82 46H382L422 84ZM860 84L1050 20L1240 84Z"/>
+<path class="wall" d="M340 48V16M322 16H358"/>
+<rect class="room" x="400" y="194" width="482" height="76"/>
+<path class="wall" d="M402 194H880M402 270H880"/>
+<path class="belt" d="M414 232H872"/>
+
+<text class="name mid" x="232" y="126">Field station</text>
+<text class="sub mid" x="232" y="156">stores the whale scan</text>
+<text class="name mid" x="1050" y="126">Museum lab</text>
+<text class="sub mid" x="1050" y="156">claims it with 417</text>
+<text class="name mid" x="641" y="132">Queue</text>
+<text class="sub mid" x="641" y="168">carries only a 1 KB ticket</text>
+<text class="sub mid" x="641" y="310">size limit 256 KB</text>
+<text class="name mid on" x="660" y="424">Store</text>
+<text class="big mid on" x="640" y="772">2.4 GB whale scan</text>
+
+<path class="cable" d="M560 352V545M760 352V518"/>
+<path class="way" d="M232 362V560Q232 590 262 590H416"/>
+<path class="way" d="M906 590H1020Q1050 590 1050 560V368"/>
+<use class="ghost A" href="#body"/>
+<use class="ghost dark C" href="#body"/>
+<use class="ghost E" href="#body"/>
+
+<g class="get"><use href="#whale"/></g>
+<g class="put"><use href="#whale"/></g>
+<g class="tick"><use href="#ticket"/></g>
+</svg>
+
+<svg class="phone" viewBox="0 0 390 800" role="img" aria-label="A field station puts a 2.4 GB whale scan into a store. Only ticket 417 travels down the queue. The museum lab uses the ticket to fetch the scan from the store.">
+<rect class="deep" x="158" y="166" width="3000" height="468"/>
+<path class="room" d="M12 16H378V166H12ZM12 634H378V784H12Z"/>
+<rect class="room" x="24" y="164" width="72" height="472"/>
+<path class="wall" d="M24 166V634M96 166V634"/>
+<path class="belt" d="M60 178V626"/>
+
+<text class="name" x="28" y="50">Field station</text>
+<text class="sub" x="28" y="74">stores the scan</text>
+<text class="name" x="28" y="746">Museum lab</text>
+<text class="sub" x="28" y="771">claims it with 417</text>
+<text class="q" x="103" y="380">Queue</text>
+<text class="sub" x="103" y="403">ticket</text>
+<text class="sub" x="103" y="426">only</text>
+<text class="name on" x="170" y="200">Store</text>
+<text class="name on" x="170" y="235">2.4 GB</text>
+
+<path class="way" d="M310 178V342"/>
+<path class="way" d="M310 466V618"/>
+<use class="ghost A" href="#body"/>
+<use class="ghost dark C" href="#body"/>
+<use class="ghost E" href="#body"/>
+
+<g class="get"><use href="#whale"/></g>
+<g class="put"><use href="#whale"/></g>
+<g class="tick"><use href="#ticket"/></g>
+</svg>
+</main>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Water Garden, proof 3</title>
+<style id="core">
+.typographer{
+  --typographer-display:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif; /* headline face */
+  --typographer-text:"Iowan Old Style",Charter,Georgia,serif; /* reading face */
+  --typographer-hand:"Bradley Hand","Segoe Print","Ink Free","Comic Sans MS",cursive; /* pencil notes */
+  --typographer-lead:24px; /* baseline unit, all heights are multiples of it */
+  --typographer-base:18px; /* where the baseline falls inside one unit */
+  --typographer-paper:#fdfdfa; /* sheet */
+  --typographer-ink:#18211e; /* printed text */
+  --typographer-pencil:#1f55cf; /* corrections */
+  --typographer-grid:#2a9bd040; /* baseline grid */
+  container-type:inline-size;max-width:780px;
+  color:var(--typographer-ink);font:16px/var(--typographer-lead) var(--typographer-text)
+}
+.typographer *{box-sizing:border-box;margin:0}
+.typographer__sheet{
+  display:grid;column-gap:24px;padding:calc(var(--typographer-lead)*2) 24px;
+  background:linear-gradient(#0000 var(--typographer-base),var(--typographer-grid) 0 calc(var(--typographer-base) + 1px),#0000 0) 0 0/100% var(--typographer-lead) var(--typographer-paper);
+  box-shadow:0 1px 2px #0005,0 14px 34px -8px #0008
+}
+.typographer__head{display:flex;justify-content:space-between;gap:16px}
+.typographer__title{
+  position:relative;top:calc(var(--typographer-lead)/2);white-space:nowrap;letter-spacing:-.01em;
+  font:700 min(100px,17.5cqi)/calc(var(--typographer-lead)*3) var(--typographer-display)
+}
+.typographer__art{display:block;width:100%;height:calc(var(--typographer-lead)*7 - 12px);margin:var(--typographer-lead) 0 12px}
+.typographer__caption{position:relative;font-size:22px;font-style:italic}
+.typographer__text{position:relative;margin-top:var(--typographer-lead)}
+.typographer__text--tight{line-height:17px}
+.typographer__text--off{translate:0 -8px}
+/* pencil strokes: bracket, loop, bracket, rule */
+.typographer :is(.typographer__title,.typographer__caption,.typographer__text)::after{
+  content:"";position:absolute;border:2.5px solid var(--typographer-pencil)}
+.typographer .typographer__title::after{inset:8px -12px 16px auto;width:10px;border-left:0;border-radius:0 7px 5px 0}
+.typographer .typographer__caption::after{inset:-5px -12px;border-radius:22px 15px 24px 14px/18px;rotate:-.4deg}
+.typographer .typographer__text--tight::after{inset:0 auto 0 -14px;width:9px;border-right:0;border-radius:6px 0 0 8px}
+.typographer .typographer__text--off::after{
+  inset:calc(var(--typographer-base) + 8px + var(--typographer-lead)*2) -12px auto 0;border-width:2.5px 0 0;rotate:-.4deg}
+/* handwritten notes */
+.typographer__note{
+  display:flex;align-items:center;gap:6px;height:calc(var(--typographer-lead)*2);
+  color:var(--typographer-pencil);font:700 26px/1 var(--typographer-hand)
+}
+.typographer__note span{rotate:-3deg}
+.typographer__note svg{flex:none;width:44px;height:44px;rotate:90deg;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+@container (min-width:660px){
+  .typographer__sheet{grid-template-columns:1fr 1fr 180px;padding-inline:44px 24px}
+  .typographer__head{grid-column:1/-1}
+  .typographer__title,.typographer__art,.typographer__caption{grid-column:1/3}
+  .typographer__title{line-height:calc(var(--typographer-lead)*4)}
+  .typographer__note--side{grid-column:3;align-self:center;height:var(--typographer-lead);margin-left:-8px}
+  .typographer__note--side svg{rotate:none}
+}
+</style>
+<style id="scene">
+:root{
+  --f1:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;
+  --f2:Futura,"Century Gothic","URW Gothic",sans-serif;
+  --f3:Rockwell,"American Typewriter","Roboto Slab","Courier New",serif;
+  --f4:"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --f5:"DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;
+  --f6:"Helvetica Neue",Arial,sans-serif;
+  --ui:"Avenir Next","Segoe UI",system-ui,sans-serif
+}
+body:has(#c2:checked) .typographer{--typographer-display:var(--f2)}
+body:has(#c3:checked) .typographer{--typographer-display:var(--f3)}
+body:has(#c4:checked) .typographer{--typographer-display:var(--f4)}
+body:has(#c5:checked) .typographer{--typographer-display:var(--f5)}
+body:has(#c6:checked) .typographer{--typographer-display:var(--f6)}
+body{
+  --l:#a6e0bb1c;--m:#a6e0bb4d;
+  box-sizing:border-box;min-height:100vh;margin:0;padding:28px 40px;
+  display:grid;grid-template-columns:780px 376px;gap:44px;place-content:center;
+  background:
+    linear-gradient(var(--m) 1px,#0000 0) 0 0/100px 100px,linear-gradient(90deg,var(--m) 1px,#0000 0) 0 0/100px 100px,
+    linear-gradient(var(--l) 1px,#0000 0) 0 0/20px 20px,linear-gradient(90deg,var(--l) 1px,#0000 0) 0 0/20px 20px,#14493b;
+  font:13px/18px var(--ui);color:#18211e
+}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.tray{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 14px 14px;
+  background:#c39f6b;border:10px solid #dfc69d;border-radius:6px;
+  box-shadow:inset 0 5px 12px #4a2f0c80,0 12px 28px -8px #0009
+}
+.tray p{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0;color:#241703}
+.tray strong{font-size:15px}
+.card{
+  position:relative;display:grid;justify-items:center;align-content:space-between;box-sizing:border-box;height:134px;padding:18px 6px 8px;
+  background:#fff;border-radius:3px;box-shadow:0 2px 5px #2c1a0480;cursor:pointer;transition:translate .2s,rotate .2s
+}
+.card:nth-of-type(3n+2){background:#f6e2a4}
+.card:nth-of-type(4){background:#f3cfc4}
+.card b{font:700 68px/76px var(--f)}
+.card input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.card:hover{translate:0 -3px}
+.card:has(:checked){translate:0 -4px;rotate:-2.5deg;box-shadow:0 9px 14px -3px #2c1a04a0}
+.card:has(:checked)::after{content:"";position:absolute;inset:7px 9px 30px;border:3px solid #1f55cf;border-radius:52% 48% 50% 50%/55% 48% 52% 45%;rotate:-4deg}
+.card:has(:focus-visible){outline:3px solid #1f55cf;outline-offset:3px}
+.pencil{display:block;width:100%;rotate:-2.5deg;filter:drop-shadow(0 6px 4px #0007)}
+.gauge{
+  display:flex;justify-content:space-between;align-items:flex-end;margin:0;padding:28px 16px 8px;list-style:none;
+  background:
+    repeating-linear-gradient(90deg,#18211e 0 1px,#0000 0 40px) 16px 0/100% 15px no-repeat,
+    repeating-linear-gradient(90deg,#18211e 0 1px,#0000 0 8px) 16px 0/100% 8px no-repeat,#eef4f0ed;
+  border-radius:4px;box-shadow:0 8px 20px -6px #0009;font-variant-numeric:tabular-nums
+}
+.gauge li{display:grid;justify-items:center;gap:6px}
+.gauge b{font-family:var(--f6);line-height:.8}
+@media (max-width:1239px){
+  body{grid-template-columns:minmax(0,780px);gap:28px}
+}
+@media (max-width:660px){
+  body{padding:16px}
+  .tray{grid-template-columns:repeat(3,1fr);gap:8px;padding:10px}
+  .card{height:108px;padding-top:12px}
+  .card b{font-size:48px;line-height:58px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<article class="typographer">
+  <div class="typographer__sheet">
+    <p class="typographer__head"><span>Hollin Vale Botanic Garden</span><span>Proof 3</span></p>
+    <h1 class="typographer__title">The Water<br>Garden</h1>
+    <p class="typographer__note typographer__note--side"><svg viewBox="0 0 48 48" aria-hidden="true"><path id="typographer-arrow" d="M45 33C33 37 18 34 5 23l13-2M5 23l6 12"/></svg><span>keep this typeface</span></p>
+    <svg class="typographer__art" viewBox="0 0 508 156" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Water lily seen from above among round leaves">
+      <defs>
+        <g id="typographer-pad"><path d="M0 0 38-12A40 40 0 1 0 38 12Z"/><path d="M0 0H-36M0 0-19-31M0 0-19 31M0 0 13-34M0 0 13 34" stroke="#d9ecb4" stroke-opacity=".55"/></g>
+        <path id="typographer-petal" d="M0 0C-14-14-11-34 0-46 11-34 14-14 0 0Z"/>
+        <g id="typographer-four"><use href="#typographer-petal"/><use href="#typographer-petal" transform="rotate(90)"/><use href="#typographer-petal" transform="rotate(180)"/><use href="#typographer-petal" transform="rotate(270)"/></g>
+        <g id="typographer-lily" stroke="#cf7f88" stroke-width=".8">
+          <g fill="#f7d3d1"><use href="#typographer-four"/><use href="#typographer-four" transform="rotate(45)"/></g>
+          <g fill="#fff3ef" transform="rotate(22.5) scale(.7)"><use href="#typographer-four"/><use href="#typographer-four" transform="rotate(45)"/></g>
+          <circle r="8" fill="#e9a91f" stroke="#f7cf5e" stroke-width="5" stroke-dasharray="1.6 1.5"/>
+        </g>
+      </defs>
+      <path fill="#0f403c" d="M0 0h508v156H0z"/>
+      <g fill="#4f8a58">
+        <use href="#typographer-pad" transform="translate(52 44) rotate(70) scale(1.2)"/>
+        <use href="#typographer-pad" transform="translate(262 84) rotate(200) scale(2.1)"/>
+        <use href="#typographer-pad" transform="translate(462 122) rotate(230) scale(1.35)"/>
+      </g>
+      <g fill="#7fae5f">
+        <use href="#typographer-pad" transform="translate(142 116) rotate(-50) scale(1.3)"/>
+        <use href="#typographer-pad" transform="translate(396 34) rotate(130) scale(1.35)"/>
+        <use href="#typographer-pad" transform="translate(152 18) rotate(20) scale(.6)"/>
+      </g>
+      <use href="#typographer-lily" transform="translate(268 78) scale(1.5)"/>
+      <use href="#typographer-lily" transform="translate(444 104) rotate(12) scale(.75)"/>
+    </svg>
+    <p class="typographer__caption">White water lilies on the lower pool, in July</p>
+    <p class="typographer__note typographer__note--side"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#typographer-arrow"/></svg><span>smaller caption</span></p>
+    <div>
+      <p class="typographer__text typographer__text--tight">Follow the stone path down from the glasshouse to three linked pools. The lowest is the warmest, and its lilies open by ten each morning and close again at tea time.</p>
+      <p class="typographer__note"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#typographer-arrow"/></svg><span>more leading</span></p>
+    </div>
+    <p class="typographer__text typographer__text--off">Paths are level and step-free. Benches face the water on the west side, and the pump house sells tea, seed packets and a map of the beds. Open daily, nine to six.</p>
+    <p class="typographer__note typographer__note--side"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#typographer-arrow"/></svg><span>align to baseline</span></p>
+  </div>
+</article>
+<!-- use:end -->
+<div class="side">
+  <div class="tray" role="radiogroup" aria-label="Headline typeface">
+    <p><strong>Typefaces in stock</strong><span>Pick one for the headline</span></p>
+    <label class="card" style="--f:var(--f1)"><input type="radio" name="face" id="c1" checked><b aria-hidden="true">Ag</b>Modern 12</label>
+    <label class="card" style="--f:var(--f2)"><input type="radio" name="face" id="c2"><b aria-hidden="true">Ag</b>Geometric 9</label>
+    <label class="card" style="--f:var(--f3)"><input type="radio" name="face" id="c3"><b aria-hidden="true">Ag</b>Slab 7</label>
+    <label class="card" style="--f:var(--f4)"><input type="radio" name="face" id="c4"><b aria-hidden="true">Ag</b>Old style 4</label>
+    <label class="card" style="--f:var(--f5)"><input type="radio" name="face" id="c5"><b aria-hidden="true">Ag</b>Condensed 5</label>
+    <label class="card" style="--f:var(--f6)"><input type="radio" name="face" id="c6"><b aria-hidden="true">Ag</b>Grotesque 2</label>
+  </div>
+  <svg class="pencil" viewBox="0 0 376 26" aria-hidden="true">
+    <path fill="#e8caa0" d="M12 9 46 2v22L12 17z"/><path fill="#1f55cf" d="M0 13 15 8.4v9.2z"/>
+    <path fill="#2a62de" d="M46 2h308v22H46l-5-3.500 5-4-5-3.500 5-4-5-3.500z"/><path fill="#6b95f0" d="M46 2h308v6H46z"/><path fill="#173f9f" d="M46 18h308v6H46z"/>
+    <path fill="#f4f1e8" d="M354 2h16q6 0 6 6v10q0 6-6 6h-16z"/>
+  </svg>
+  <ol class="gauge" aria-label="Type size gauge">
+    <li><b style="font-size:12px">E</b>12</li>
+    <li><b style="font-size:16px">E</b>16</li>
+    <li><b style="font-size:20px">E</b>20</li>
+    <li><b style="font-size:24px">E</b>24</li>
+    <li><b style="font-size:32px">E</b>32</li>
+    <li><b style="font-size:40px">E</b>40</li>
+    <li><b style="font-size:56px">E</b>56</li>
+    <li><b style="font-size:72px">E</b>72</li>
+  </ol>
+</div>
+</body>
+</html>

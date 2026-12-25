@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledgerow: grow something with the neighbours</title>
+<style id="core">
+.community-forum-landing{
+  --leaf:#1f5b37;    /* hero */
+  --clay:#b8442a;    /* closing join band */
+  --cream:#fbf3e0;   /* page, buttons */
+  --ink:#1c2f22;     /* text */
+  --split:58%;       /* width of the left column, shared by hero and content */
+  --gutter:clamp(20px,4.4vw,80px); /* outer margin */
+  --display:Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif; /* headings */
+  display:grid;grid-template:1fr auto auto/minmax(0,1fr);min-height:100vh;min-height:100svh;
+  background:var(--cream);color:var(--ink);font:400 15px/1.3 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.community-forum-landing *{box-sizing:border-box}
+.community-forum-landing :where(h1,h2,h3,p,ul){margin:0;padding:0;list-style:none}
+.community-forum-landing :where(h1,h2,h3){font:700 22px/1.15 var(--display)}
+.community-forum-landing small{font-size:13px;opacity:.82}
+.community-forum-landing :focus-visible{outline:3px solid #efb443;outline-offset:3px}
+
+.community-forum-landing__hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:var(--leaf);color:var(--cream)}
+.community-forum-landing__pitch{align-self:center;width:var(--split);padding:24px 28px 24px var(--gutter)}
+.community-forum-landing__pitch h1{font-size:clamp(2.45rem,4.7vw,6rem);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.community-forum-landing__pitch p{max-width:34em;margin:16px 0 22px;font-size:18px;line-height:1.45}
+.community-forum-landing__pitch small{margin-left:16px;font-size:15px}
+.community-forum-landing__art{position:absolute;top:0;left:var(--split);width:calc(100% - var(--split));height:100%}
+.community-forum-landing__join{display:inline-block;padding:15px 34px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font:700 20px/1.1 var(--display);text-decoration:none;white-space:nowrap;cursor:pointer}
+.community-forum-landing__join:hover{background:#fff;box-shadow:0 0 0 4px #ffffff40}
+
+.community-forum-landing__body{display:grid;grid-template-columns:var(--split) minmax(0,1fr)}
+.community-forum-landing__body section{padding:24px 28px 24px var(--gutter)}
+.community-forum-landing__body section+section{padding:24px var(--gutter) 24px 0}
+.community-forum-landing__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.community-forum-landing__head small{white-space:nowrap}
+.community-forum-landing__topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.community-forum-landing__topic{display:flex;flex-direction:column;height:100%;min-height:200px;padding:14px 16px 0;border-radius:14px;overflow:hidden;background:var(--tile);color:inherit;text-decoration:none}
+.community-forum-landing__topic p{margin:6px 0 8px}
+.community-forum-landing__topic svg{width:100%;height:88px;margin-top:auto}
+.community-forum-landing__topic:hover h3{text-decoration:underline;text-underline-offset:4px}
+.community-forum-landing__posts{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:200px}
+.community-forum-landing__posts li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:22px 8px 8px 22px}
+.community-forum-landing__posts li:target{background:#efb44366;box-shadow:0 0 0 4px #efb44366}
+.community-forum-landing__posts p{font-weight:600}
+.community-forum-landing__avatar{display:block;width:44px;height:44px;border-radius:50%}
+
+.community-forum-landing__band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;padding:16px var(--gutter);background:var(--clay);color:var(--cream)}
+.community-forum-landing__band h2{font-size:26px}
+.community-forum-landing__band form{display:flex;gap:10px}
+.community-forum-landing__band input{width:250px;min-width:0;padding:0 16px;border:2px solid;border-radius:12px;background:none;color:inherit;font:inherit;font-size:16px}
+.community-forum-landing__band input::placeholder{color:inherit;opacity:1}
+
+@media (max-width:900px){
+  .community-forum-landing{--split:100%}
+  .community-forum-landing__pitch{padding-right:var(--gutter)}
+  .community-forum-landing__art{position:static;width:100%;height:auto;aspect-ratio:540/215}
+  .community-forum-landing__body{display:block}
+  .community-forum-landing__body section,.community-forum-landing__body section+section{padding:26px var(--gutter) 10px}
+  .community-forum-landing__posts{gap:16px;padding-bottom:18px}
+}
+@media (max-width:560px){
+  .community-forum-landing__head h2{font-size:20px}
+  .community-forum-landing__topics{grid-template-columns:minmax(0,1fr);gap:10px}
+  .community-forum-landing__topic{display:grid;grid-template-columns:minmax(0,1fr) 130px;min-height:0}
+  .community-forum-landing__topic p{margin-bottom:14px}
+  .community-forum-landing__topic svg{grid-area:1/2/4;align-self:end;height:78px}
+  .community-forum-landing__band form,.community-forum-landing__band input{width:100%}
+  .community-forum-landing__band button{padding-inline:20px}
+}
+</style>
+<style id="scene">
+body{position:relative;margin:0;background:#fbf3e0}
+.top{position:absolute;z-index:1;top:0;left:0;box-sizing:border-box;width:58%;padding:20px 28px 0 clamp(20px,4.4vw,80px);display:flex;align-items:center;gap:24px;font:600 15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.top a{color:#fbf3e0;text-decoration:none}
+.top a:hover{text-decoration:underline;text-underline-offset:4px}
+.top a:focus-visible{outline:3px solid #efb443;outline-offset:3px}
+.top b{display:flex;align-items:center;gap:8px;margin-right:auto;color:#fbf3e0;font:700 21px/1.2 Rockwell,"Rockwell Nova","Roboto Slab",Georgia,serif}
+.community-forum-landing__pitch{padding-top:70px}
+@media (max-width:900px){.top{width:100%;padding-right:clamp(20px,4.4vw,80px)}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+  <b><svg width="26" height="26" viewBox="-20 -38 40 40" fill="#93c353" aria-hidden="true"><use href="#cf-fan"/></svg>Ledgerow</b>
+  <a href="#topics">Topics</a><a href="#latest">Latest</a>
+</header>
+<!-- use:start -->
+<main class="community-forum-landing">
+  <div class="community-forum-landing__hero">
+    <div class="community-forum-landing__pitch">
+      <h1>Grow something with 12,000 neighbours</h1>
+      <p>For anyone with a balcony and a few pots. Get answers the same day, seedlings to swap, and a planting list for the light you have.</p>
+      <a class="community-forum-landing__join" href="#join-email">Join free</a>
+      <small>38 people joined today</small>
+    </div>
+    <svg class="community-forum-landing__art" viewBox="0 0 540 430" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Neighbours at their windows behind planted balconies">
+      <defs>
+        <path id="cf-leaf" d="M0 0q-10-18 0-36q10 18 0 36z"/>
+        <g id="cf-fan"><use href="#cf-leaf" transform="rotate(-64)"/><use href="#cf-leaf" transform="rotate(64)"/><use href="#cf-leaf" transform="rotate(-32)"/><use href="#cf-leaf" transform="rotate(32)"/><use href="#cf-leaf"/></g>
+        <g id="cf-tom"><circle r="11" fill="#d23a20"/><path d="M0-13l2 5 6-1-5 5-3 5-3-5-5-5 6 1z" fill="#2f7a3d"/></g>
+        <!-- bust: fill = clothes, color = skin -->
+        <g id="cf-bust"><path d="M6 48c0-11 8-15 18-15s18 4 18 15z"/><path d="M20 26h8v8a4 4 0 0 1-8 0z" fill="currentColor"/><rect x="15" y="10" width="18" height="21" rx="9" fill="currentColor"/><path d="M20.500 19v1M27.500 19v1M21 25q3 2.500 6 0" fill="none" stroke="#2b1a12" stroke-width="1.600" stroke-linecap="round"/></g>
+        <symbol id="cf-p1" viewBox="0 0 48 48"><path d="M11 32V18a13 13 0 0 1 26 0v14z" fill="#4a2417"/><use href="#cf-bust" fill="#efb443" color="#e3a67e"/><path d="M15 19c5 0 9-3 11-7 1 4 3 6 7 7 0-9-4-12-9-12s-9 3-9 12z" fill="#4a2417"/></symbol>
+        <symbol id="cf-p2" viewBox="0 0 48 48"><use href="#cf-bust" fill="#6f9fb5" color="#eab795"/><path d="M15 20c0 14 4 15 9 15s9-1 9-15c-1 4-3 3-9 3s-8 1-9-3z" fill="#f1e8d8"/><path d="M8 14q16-5 32 0-16 5-32 0zM16 13q0-9 8-9t8 9z" fill="#e2b458"/></symbol>
+        <symbol id="cf-p3" viewBox="0 0 48 48"><circle cx="24" cy="17" r="14.500" fill="#2a1712"/><use href="#cf-bust" fill="#f3e3c3" color="#9a5f3c"/><path d="M15 17q9-6 18 0c0-7-4-9-9-9s-9 2-9 9z" fill="#2a1712"/></symbol>
+        <symbol id="cf-p4" viewBox="0 0 48 48"><circle cx="24" cy="6" r="5" fill="#1d1a1a"/><use href="#cf-bust" fill="#d9694a" color="#efc49c"/><path d="M14 18q10-1 20 0c0-7-4-10-10-10s-10 3-10 10z" fill="#1d1a1a"/><path d="M17 20a3.500 3.500 0 1 0 7 0 3.500 3.500 0 1 0 7 0 3.500 3.500 0 1 0-7 0 3.500 3.500 0 1 0-7 0" fill="none" stroke="#1d1a1a"/></symbol>
+        <pattern id="cf-wall" width="180" height="215" patternUnits="userSpaceOnUse">
+          <path d="M0 0h180v215H0z" fill="#cb6540"/><path d="M0 212h180" stroke="#b04e2e" stroke-width="5"/>
+          <path d="M16 72h22v114H16zM142 72h22v114h-22z" fill="#2f7a3d"/><path d="M27 78v102M153 78v102" stroke="#1f5b37" stroke-width="14" stroke-dasharray="3 6"/>
+          <path d="M42 186V72a48 48 0 0 1 96 0v114z" fill="#fbf3e0"/><g fill="#173d28"><path id="cf-pane" d="M50 186V72a40 40 0 0 1 80 0v114z"/></g>
+        </pattern>
+        <pattern id="cf-rail" width="180" height="215" patternUnits="userSpaceOnUse" stroke="#fbf3e0">
+          <path d="M18 162h147" stroke-width="48" stroke-dasharray="3 9"/><path d="M14 137h152" stroke-width="5"/><path d="M8 190h164" stroke-width="9"/><path d="M28 151h124" stroke="#efb443" stroke-width="22"/>
+        </pattern>
+      </defs>
+      <path d="M0 0h540v430H0z" fill="url(#cf-wall)"/>
+      <g fill="#f3c766"><use href="#cf-pane" x="180"/><use href="#cf-pane" x="360" y="215"/></g>
+      <use href="#cf-p1" x="46" y="60" width="88" height="88"/><use href="#cf-p3" x="406" y="60" width="88" height="88"/>
+      <use href="#cf-p4" x="46" y="275" width="88" height="88"/><use href="#cf-p2" x="226" y="275" width="88" height="88"/>
+      <path d="M430 365v-41l9 10h21l9-10v41z" fill="#1c2f22" stroke="#1c2f22" stroke-width="4" stroke-linejoin="round"/><path d="M442 343v4M457 343v4" stroke="#f3c766" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#93c353"><use href="#cf-fan" x="40" y="144"/><use href="#cf-fan" x="402" y="144"/><use href="#cf-fan" x="142" y="359"/><use href="#cf-fan" x="220" y="359"/><use href="#cf-fan" x="504" y="359"/></g>
+      <g fill="#3f8a45"><use href="#cf-fan" x="270" y="144"/><use href="#cf-fan" x="270" y="118"/><use href="#cf-fan" x="270" y="92"/></g>
+      <path d="M0 0h540v430H0z" fill="url(#cf-rail)"/>
+      <g fill="#93c353"><use href="#cf-fan" transform="translate(134 156) rotate(180)"/><use href="#cf-fan" transform="translate(488 156) rotate(180)"/><use href="#cf-fan" transform="translate(46 371) rotate(180)"/><use href="#cf-fan" transform="translate(312 371) rotate(180)"/></g>
+      <use href="#cf-tom" x="252" y="116"/><use href="#cf-tom" x="289" y="104"/><use href="#cf-tom" x="274" y="130"/>
+    </svg>
+  </div>
+
+  <div class="community-forum-landing__body">
+    <section id="topics">
+      <div class="community-forum-landing__head"><h2>What we talk about</h2><small>38 topics</small></div>
+      <ul class="community-forum-landing__topics">
+        <li><a class="community-forum-landing__topic" href="#tomatoes" style="--tile:#f6cdb4"><h3>Tomatoes</h3><small>1,840 threads</small><p>Why do mine split in July?</p>
+          <svg viewBox="0 0 160 80" preserveAspectRatio="xMidYMax" aria-hidden="true"><path d="M0 10q80 26 160 2" fill="none" stroke="#2f7a3d" stroke-width="4"/><use href="#cf-tom" transform="translate(30 42) scale(2)"/><use href="#cf-tom" transform="translate(83 50) scale(2.400)"/><use href="#cf-tom" transform="translate(134 38) scale(1.800)"/></svg></a></li>
+        <li><a class="community-forum-landing__topic" href="#compost" style="--tile:#e8d2a2"><h3>Compost</h3><small>960 threads</small><p>Can a bin live indoors?</p>
+          <svg viewBox="0 0 160 80" preserveAspectRatio="xMidYMax" aria-hidden="true"><path d="M6 80q14-58 74-58t74 58z" fill="#5f3d28"/><path d="M19 56q61 16 122 0l13 24H6z" fill="#7f5535"/><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M46 48q8-10 14 0t14 0" stroke="#eba392"/><path d="M106 66a12 9 0 0 0 22 1" stroke="#efb443"/></g><use href="#cf-leaf" transform="translate(94 48) rotate(70)" fill="#93c353"/><use href="#cf-fan" transform="translate(80 25) scale(.65)" fill="#2f7a3d"/></svg></a></li>
+        <li><a class="community-forum-landing__topic" href="#shade" style="--tile:#c5dba6"><h3>Shade plants</h3><small>1,215 threads</small><p>What survives facing north?</p>
+          <svg viewBox="0 0 160 80" preserveAspectRatio="xMidYMax" aria-hidden="true"><use href="#cf-fan" transform="translate(80 82) scale(2.100)" fill="#2f7a3d"/><use href="#cf-fan" transform="translate(80 84) rotate(16) scale(1.400)" fill="#6da84a"/></svg></a></li>
+      </ul>
+    </section>
+    <section id="latest">
+      <div class="community-forum-landing__head"><h2>Latest from the balconies</h2><small>214 online</small></div>
+      <ul class="community-forum-landing__posts">
+        <li id="tomatoes"><svg class="community-forum-landing__avatar" style="background:#93c353" aria-hidden="true"><use href="#cf-p3"/></svg><div><p>First ripe one, eleven weeks from seed</p><small>Amara, 6th floor, 4 min ago</small></div><small>12 replies</small></li>
+        <li id="compost"><svg class="community-forum-landing__avatar" style="background:#f0a583" aria-hidden="true"><use href="#cf-p2"/></svg><div><p>My bin smells of nothing. Is that good?</p><small>Tomasz, 2nd floor, 9 min ago</small></div><small>27 replies</small></li>
+        <li id="shade"><svg class="community-forum-landing__avatar" style="background:#f3c766" aria-hidden="true"><use href="#cf-p4"/></svg><div><p>This fern gets no sun and loves it</p><small>Jun, ground floor, 16 min ago</small></div><small>8 replies</small></li>
+        <li><svg class="community-forum-landing__avatar" style="background:#1f5b37" aria-hidden="true"><use href="#cf-p1"/></svg><div><p>Spare basil, come up and knock</p><small>Ines, 4th floor, 21 min ago</small></div><small>19 replies</small></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="community-forum-landing__band">
+    <div><h2>There’s room for one more pot</h2><p>Free, no ads, and beginners are welcome.</p></div>
+    <!-- method="dialog" keeps the demo on this page; set your own action here -->
+    <form method="dialog"><input id="join-email" type="email" required autocomplete="email" aria-label="Email address" placeholder="Your email address"><button class="community-forum-landing__join">Join free</button></form>
+  </div>
+</main>
+<!-- use:end -->
+</body>
+</html>

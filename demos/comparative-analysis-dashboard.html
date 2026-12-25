@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fennimoor Beekeepers, season 2026</title>
+<style id="core">
+.comparative-analysis-dashboard{
+  --a:#eda21c; --on-a:#241a26;   /* first series, and text on it */
+  --b:#6d2a5e; --on-b:#fff;      /* second series, and text on it */
+  --better:#08734d;              /* delta that beats the reference */
+  --worse:#c42f1c;               /* delta that falls short */
+  --ink:#241a26;                 /* text and the dashed reference line */
+  --ground:#e4eae3;              /* behind the panels */
+  --num:40px; --chip:16px;       /* size of the figures and their deltas */
+  --plot:150px;                  /* least chart height; charts grow to fill */
+  display:grid;grid-template:auto 1.2fr 1fr/minmax(0,1.45fr) minmax(0,1fr);gap:14px;padding:18px;
+  background:var(--ground);color:var(--ink);
+  font:500 14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:where(.comparative-analysis-dashboard) :where(*){box-sizing:border-box;margin:0;padding:0;list-style:none}
+
+/* one place decides which series gets which colour */
+:is(.comparative-analysis-dashboard__legend,.comparative-analysis-dashboard__pair,.comparative-analysis-dashboard__months li,.comparative-analysis-dashboard__lines,.comparative-analysis-dashboard__rows)>*{
+  &:nth-child(1){--c:var(--a);--on:var(--on-a)}
+  &:nth-child(2){--c:var(--b);--on:var(--on-b)}}
+
+.comparative-analysis-dashboard__legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;
+  li{display:flex;align-items:center;gap:8px}
+  li:nth-child(-n+2)::before{content:"";width:16px;height:16px;border-radius:4px;background:var(--c)}}
+.comparative-analysis-dashboard__avg::before{content:"";display:inline-block;width:26px;height:2px;margin-right:8px;vertical-align:.28em;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 6px,#0000 6px 10px)}
+
+.comparative-analysis-dashboard__metric{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:10px;background:#fff;
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+  h2{font-size:17px;font-weight:600;line-height:1.35}
+  small{font-size:14px;font-weight:400;margin-left:4px}}
+.comparative-analysis-dashboard__metric--lead{grid-row:span 2;--num:64px;--chip:21px;--plot:280px}
+
+.comparative-analysis-dashboard__pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 6px;padding:10px 12px;border-radius:6px;
+    background:color-mix(in srgb,var(--c) 20%,#fff)}
+  dt{flex-basis:100%;font-weight:600}
+  dt+dd{font-size:var(--num);font-weight:600;line-height:1;letter-spacing:-.03em}}
+
+.comparative-analysis-dashboard__up,.comparative-analysis-dashboard__down{--tone:var(--better);display:inline-flex;align-items:center;gap:.32em;
+  padding:.2em .5em;border-radius:5px;background:var(--tone);color:#fff;font-size:var(--chip);font-weight:600;white-space:nowrap;
+  &::before{content:"";width:.72em;height:.78em;background:currentColor;clip-path:polygon(50% 0,100% 52%,68% 52%,68% 100%,32% 100%,32% 52%,0 52%)}}
+.comparative-analysis-dashboard__down{--tone:var(--worse);&::before{rotate:180deg}}
+.comparative-analysis-dashboard :is(li>span,li>b){--chip:14px}
+
+.comparative-analysis-dashboard__plot{--foot:24px;position:relative;flex:1;min-height:var(--plot)}
+.comparative-analysis-dashboard__months{position:absolute;inset:0;display:grid;grid:100%/auto-flow 1fr;
+  li{display:grid;grid:minmax(0,1fr) 24px/1fr 1fr;grid-auto-rows:30px;column-gap:3px}
+  i{align-self:end;justify-self:end;width:84%;height:calc(var(--v)/var(--max)*100%);display:grid;place-items:end center;padding-bottom:5px;
+    border-radius:4px 4px 0 0;background:var(--c);color:var(--on);font-size:13px;font-style:normal}
+  i+i{justify-self:start}
+  span{grid-area:2/1/auto/-1;padding-top:3px;border-top:1px solid #241a2640;text-align:center}
+  b{grid-column:1/-1;place-self:center;padding:0;background:none;color:var(--tone)}}
+.comparative-analysis-dashboard__lines{position:absolute;inset:0;width:100%;height:calc(100% - var(--foot));overflow:visible;
+  *{fill:none;stroke:var(--c);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  polygon{fill:var(--c);fill-opacity:.17;stroke:none}
+  path{stroke-width:13}}
+.comparative-analysis-dashboard__rows{position:absolute;inset:0;display:grid;gap:8px;
+  li{display:flex;align-items:center;padding-left:14px;border-radius:5px;color:var(--on);font-weight:600;
+    background:linear-gradient(var(--c) 0 0) 0/calc(var(--v)*1%) 100% no-repeat color-mix(in srgb,var(--c) 20%,#fff)}}
+
+/* the reference: --at is its place on the scale, 0 to 1 */
+.comparative-analysis-dashboard__base{position:absolute;left:0;right:0;bottom:calc(var(--foot) + (100% - var(--foot))*var(--at) - 1px);height:2px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 7px,#fff 7px 12px);box-shadow:0 0 0 1.5px #fff;
+  span{position:absolute;right:0;bottom:5px;font-size:13px;line-height:1.2}}
+.comparative-analysis-dashboard__base--upright{inset:-5px auto -5px calc(var(--at)*100% - 1px);width:2px;height:auto;
+  background:repeating-linear-gradient(var(--ink) 0 7px,#fff 7px 12px)}
+
+@media (max-width:760px){
+  .comparative-analysis-dashboard{grid-template:none/minmax(0,1fr);gap:12px;--num:31px;--chip:13px}
+  .comparative-analysis-dashboard__metric{padding:14px}
+  .comparative-analysis-dashboard__metric--lead{grid-row:auto;--num:31px;--chip:13px}}
+</style>
+<style id="scene">
+body{box-sizing:border-box;min-height:100vh;min-height:100dvh;margin:0;padding:26px 36px;display:flex;flex-direction:column;gap:18px;
+  background:#e4eae3;color:#241a26;font:500 15px/1.35 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:16px}
+.top svg{flex:none;width:52px;height:58px}
+.top h1{margin:0;font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:2px 0 0;color:#544b59}
+.comparative-analysis-dashboard{flex:1;padding:0}
+@media (max-width:760px){
+  body{padding:18px 12px}
+  .top{align-items:flex-start;gap:12px}
+  .top svg{width:36px;height:40px;margin-top:4px}
+  .top h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 52 58" aria-hidden="true"><path fill="#eda21c" d="M25 1v56L1 43V15z"/><path fill="#6d2a5e" d="M28 1v56l23-14V15z"/></svg>
+  <div><h1>Meadow makes more honey, Orchard loses fewer hives</h1><p>Fennimoor Beekeepers, April to September 2026</p></div>
+</header>
+<!-- use:start -->
+<div class="comparative-analysis-dashboard">
+  <ul class="comparative-analysis-dashboard__legend">
+    <li>Meadow, 41 hives</li><li>Orchard, 43 hives</li>
+    <li class="comparative-analysis-dashboard__avg">Regional average</li>
+    <li><span class="comparative-analysis-dashboard__up">Better</span><span class="comparative-analysis-dashboard__down">Worse</span>than average</li>
+  </ul>
+
+  <section class="comparative-analysis-dashboard__metric comparative-analysis-dashboard__metric--lead">
+    <header><h2>Honey yield <small>kg per hive</small></h2><p class="comparative-analysis-dashboard__avg">Average 30.0</p></header>
+    <dl class="comparative-analysis-dashboard__pair">
+      <div><dt>Meadow</dt><dd>34.2</dd><dd class="comparative-analysis-dashboard__up">+14%</dd></div>
+      <div><dt>Orchard</dt><dd>27.6</dd><dd class="comparative-analysis-dashboard__down">−8%</dd></div>
+    </dl>
+    <div class="comparative-analysis-dashboard__plot" style="--max:11;--foot:54px">
+      <ol class="comparative-analysis-dashboard__months">
+        <li><i style="--v:2.1">2.1</i><i style="--v:4.6">4.6</i><span>Apr</span><b class="comparative-analysis-dashboard__down">−2.5</b></li>
+        <li><i style="--v:5.4">5.4</i><i style="--v:7.3">7.3</i><span>May</span><b class="comparative-analysis-dashboard__down">−1.9</b></li>
+        <li><i style="--v:8.2">8.2</i><i style="--v:5.1">5.1</i><span>Jun</span><b class="comparative-analysis-dashboard__up">+3.1</b></li>
+        <li><i style="--v:9.6">9.6</i><i style="--v:4.4">4.4</i><span>Jul</span><b class="comparative-analysis-dashboard__up">+5.2</b></li>
+        <li><i style="--v:6.1">6.1</i><i style="--v:3.9">3.9</i><span>Aug</span><b class="comparative-analysis-dashboard__up">+2.2</b></li>
+        <li><i style="--v:2.8">2.8</i><i style="--v:2.3">2.3</i><span>Sep</span><b class="comparative-analysis-dashboard__up">+0.5</b></li>
+      </ol>
+      <div class="comparative-analysis-dashboard__base" style="--at:calc(5/11)"><span>5.0 a month</span></div>
+    </div>
+    <p>Arrows under each month: Meadow minus Orchard, kg</p>
+  </section>
+
+  <section class="comparative-analysis-dashboard__metric">
+    <header><h2>Colony size <small>bees at peak</small></h2><p class="comparative-analysis-dashboard__avg">Average 50k</p></header>
+    <dl class="comparative-analysis-dashboard__pair">
+      <div><dt>Meadow</dt><dd>56k</dd><dd class="comparative-analysis-dashboard__up">+12%</dd></div>
+      <div><dt>Orchard</dt><dd>47k</dd><dd class="comparative-analysis-dashboard__down">−6%</dd></div>
+    </dl>
+    <div class="comparative-analysis-dashboard__plot">
+      <ol class="comparative-analysis-dashboard__months"><li><span>Apr</span></li><li><span>May</span></li><li><span>Jun</span></li><li><span>Jul</span></li><li><span>Aug</span></li><li><span>Sep</span></li></ol>
+      <div class="comparative-analysis-dashboard__base" style="--at:calc(50/60)"></div>
+      <svg class="comparative-analysis-dashboard__lines" viewBox="0 0 120 60" preserveAspectRatio="none" role="img" aria-label="Orchard colonies peak in June at 47 thousand bees, Meadow in July at 56 thousand">
+        <g><polygon points="53.75,13.75 70,4 90,11 110,27 110,34 90,24 70,17"/><polyline points="10,42 30,31 50,16 70,4 90,11 110,27"/><path d="M70 4h.01"/></g>
+        <g><polygon points="10,42 30,31 50,16 53.75,13.75 50,13 30,19 10,36"/><polyline points="10,36 30,19 50,13 70,17 90,24 110,34"/><path d="M50 13h.01"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="comparative-analysis-dashboard__metric">
+    <header><h2>Winter survival <small>of hives</small></h2><p class="comparative-analysis-dashboard__avg">Average 84%</p></header>
+    <dl class="comparative-analysis-dashboard__pair">
+      <div><dt>Meadow</dt><dd>78%</dd><dd class="comparative-analysis-dashboard__down">−6 pt</dd></div>
+      <div><dt>Orchard</dt><dd>91%</dd><dd class="comparative-analysis-dashboard__up">+7 pt</dd></div>
+    </dl>
+    <div class="comparative-analysis-dashboard__plot" style="--plot:92px">
+      <ul class="comparative-analysis-dashboard__rows"><li style="--v:78">32 of 41 hives</li><li style="--v:91">39 of 43 hives</li></ul>
+      <div class="comparative-analysis-dashboard__base comparative-analysis-dashboard__base--upright" style="--at:.84"></div>
+    </div>
+  </section>
+</div>
+<!-- use:end -->
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sleeperd: nt-417</title>
+<style id="core">
+.terminal-cli-mobile {
+  --ink: #00ff41;   /* phosphor colour, try #ffb000 for amber */
+  --bg: #000;       /* OLED black */
+  --dim: color-mix(in srgb, var(--ink) 64%, var(--bg)); /* borders, output */
+  --size: 16px;     /* the one type size */
+  --line: 1.4;      /* row height; everything sits on this grid */
+  --cols: 32;       /* characters per line */
+  box-sizing: border-box;
+  width: calc((var(--cols) + 2) * 1ch);
+  padding: .5em 1ch;
+  display: flex; flex-direction: column; gap: .7em;
+  background: var(--bg); color: var(--ink);
+  font: var(--size)/var(--line) ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  font-variant-ligatures: none;
+  text-shadow: 0 0 .55em color-mix(in srgb, var(--ink) 45%, transparent);
+  -webkit-text-size-adjust: 100%;
+}
+.terminal-cli-mobile :where(p, h2, pre, i) { margin: 0; font: inherit; }
+.terminal-cli-mobile__pair { display: flex; justify-content: space-between; }
+.terminal-cli-mobile__head { flex-wrap: wrap; color: var(--dim); }
+.terminal-cli-mobile__head::after {
+  content: "================================================================";
+  flex: 0 0 100%; overflow: hidden; white-space: nowrap;
+}
+.terminal-cli-mobile .terminal-cli-mobile__art { font-weight: 700; line-height: .92; }
+
+/* box: pipes down both sides, a rule element for top and bottom */
+.terminal-cli-mobile__box { position: relative; padding: 0 2ch; }
+.terminal-cli-mobile__box::before, .terminal-cli-mobile__box::after {
+  content: "||||||||||||||||||||||||||||||||||||||||";
+  position: absolute; left: 0; top: calc(var(--line) * 1em); bottom: calc(var(--line) * 1em);
+  width: 1ch; overflow: hidden; overflow-wrap: anywhere; color: var(--dim);
+}
+.terminal-cli-mobile__box::after { left: auto; right: 0; }
+.terminal-cli-mobile__rule { display: flex; margin: 0 -2ch !important; white-space: nowrap; }
+.terminal-cli-mobile__rule:not(:empty) { gap: 1ch; }
+.terminal-cli-mobile__rule::before { content: "+--"; color: var(--dim); }
+.terminal-cli-mobile__rule::after {
+  content: "----------------------------------------------------------------+";
+  flex: 1; display: flex; justify-content: flex-end; overflow: hidden; color: var(--dim);
+}
+
+/* progress: --done of --cells characters */
+.terminal-cli-mobile__bar { display: inline-flex; width: calc(var(--cells) * 1ch); vertical-align: top; }
+.terminal-cli-mobile__bar::before, .terminal-cli-mobile__bar::after { overflow: hidden; white-space: nowrap; }
+.terminal-cli-mobile__bar::before { content: "################################"; width: calc(var(--done) * 1ch); }
+.terminal-cli-mobile__bar::after { content: "................................"; flex: 1; }
+
+/* menu row: pressed or open = instant inversion, never a transition */
+.terminal-cli-mobile__row {
+  display: flex; justify-content: space-between;
+  margin: 0 -1ch; padding: 0 1ch; line-height: calc(var(--line) * 2);
+  list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.terminal-cli-mobile__row::-webkit-details-marker { display: none; }
+.terminal-cli-mobile__row::after { content: "[+]"; }
+[open] > .terminal-cli-mobile__row::after { content: "[-]"; }
+.terminal-cli-mobile__row:hover { text-decoration: underline; }
+.terminal-cli-mobile__row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.terminal-cli-mobile__row:active, [open] > .terminal-cli-mobile__row {
+  background: var(--ink); color: var(--bg); text-shadow: none; font-weight: 700;
+}
+[open] > .terminal-cli-mobile__row:active { background: var(--bg); color: var(--ink); }
+.terminal-cli-mobile__out { color: var(--dim); }
+
+/* prompt, typed text (--n = its length) and block cursor */
+.terminal-cli-mobile__prompt { white-space: pre; }
+.terminal-cli-mobile__prompt::before { content: "$ "; color: var(--dim); }
+.terminal-cli-mobile__typed {
+  display: inline-block; overflow: hidden; vertical-align: top;
+  animation: terminal-cli-mobile-type 9s steps(var(--n)) -4s infinite;
+}
+.terminal-cli-mobile__cursor {
+  display: inline-block; width: 1ch; height: 1.2em; vertical-align: text-bottom;
+  background: var(--ink); animation: terminal-cli-mobile-blink 1.1s steps(1) infinite;
+}
+@keyframes terminal-cli-mobile-type {
+  0%, 8%, 100% { width: 0; }
+  35%, 90% { width: calc(var(--n) * 1ch); }
+}
+@keyframes terminal-cli-mobile-blink { 60% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cli-mobile__typed, .terminal-cli-mobile__cursor { animation: none; }
+}
+</style>
+<style id="scene">
+:root { --u: clamp(12px, min(2.15vh, 1.36vw), 22px); background: #17181a; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; overflow-x: clip;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .16 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(90% 110% at 18% 0, #3a3c3f, #222426 48%, #141516);
+}
+main { position: relative; font-size: var(--u); }
+.phone {
+  position: relative; z-index: 1; box-sizing: border-box; display: grid;
+  min-height: calc(var(--u) * 42.6); padding: 14px 10px;
+  background: #000; border: 3px solid #4b4f52; border-color: #6a6f72 #45494c #2c2f31 #565b5e;
+  border-radius: 34px;
+  box-shadow: 0 0 0 1px #0b0c0c, 0 34px 60px -6px #000c, 0 8px 18px #0009, 0 0 150px #00ff4121;
+}
+.phone .terminal-cli-mobile { --size: var(--u); justify-content: space-between; }
+.prop { display: none; position: absolute; font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.ticket {
+  right: calc(100% - 2.6em); bottom: 5em; width: 22em; box-sizing: border-box; padding: 1.5em 1.7em;
+  rotate: -6deg; color: #a9aeab; line-height: 1.5;
+  background: linear-gradient(100deg, #35383a, #292b2d);
+  box-shadow: 0 1px 0 #ffffff14 inset, 0 14px 24px -6px #000a;
+}
+.ticket b { display: block; font-size: 1.9em; line-height: 1.15; letter-spacing: .06em; color: #c9cdca; }
+.ticket span { display: block; margin: 1em 0; font-size: .8em; white-space: pre; }
+.ticket i {
+  display: block; width: 14em; height: 2.4em; opacity: .55;
+  background: repeating-linear-gradient(90deg, #a9aeab 0 2px, #0000 2px 5px, #a9aeab 5px 9px, #0000 9px 11px, #a9aeab 11px 12px, #0000 12px 17px);
+}
+.key { left: calc(100% + 3.4em); top: 5em; width: 16em; filter: drop-shadow(0 9px 9px #0009); }
+@media (min-width: 1100px) and (min-height: 740px) { .prop { display: block; } }
+@media (max-width: 600px) {
+  :root { --u: clamp(12px, 4.55vw, 22px); background: #000; }
+  body { background: #000; }
+  .phone { min-height: 100vh; min-height: 100dvh; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="prop ticket" aria-hidden="true"><b>HALVERN<br>OSTMERE</b><span>NT-417   DEP 21:10
+CAR 7    BERTH 42</span><i></i></div>
+  <svg class="prop key" viewBox="0 0 300 290" aria-hidden="true">
+    <defs><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#7d8285"/><stop offset="1" stop-color="#4c5053"/></linearGradient></defs>
+    <path transform="translate(110 110) rotate(75) translate(39 0)" fill="url(#steel)" fill-rule="evenodd" d="M28-7H122V24H112V10H104V20H92V7H28A29 29 0 1 1 28-7ZM-4 0a9 9 0 1 0-18 0a9 9 0 1 0 18 0Z"/>
+    <g transform="translate(110 110) rotate(-12) translate(26 0)">
+      <rect x="-18" y="-29" width="152" height="58" rx="5" fill="#303336" stroke="#54595c"/>
+      <circle r="8" fill="#17181a"/>
+      <text x="78" y="13" text-anchor="middle" font-size="37" font-weight="700" fill="#b4b9b6">42</text>
+    </g>
+    <circle cx="110" cy="110" r="26" fill="none" stroke="#8b9093" stroke-width="4"/>
+  </svg>
+  <div class="phone">
+<!-- use:start -->
+<div class="terminal-cli-mobile">
+  <p class="terminal-cli-mobile__pair terminal-cli-mobile__head"><span>sleeperd 2.4</span><span>tty1 02:38</span></p>
+  <p class="terminal-cli-mobile__prompt">track nt-417 --live</p>
+  <pre class="terminal-cli-mobile__art" role="img" aria-label="Arrival 06:52">###### ######      ###### ######
+##  ## ##      ##  ##         ##
+##  ## ######      ###### ######
+##  ## ##  ##  ##      ## ##
+###### ######      ###### ######</pre>
+  <p class="terminal-cli-mobile__pair"><span>arrives in 4h 14m</span><span>on time</span></p>
+
+  <section class="terminal-cli-mobile__box">
+    <h2 class="terminal-cli-mobile__rule">halvern &gt; ostmere</h2>
+    <p>[<i class="terminal-cli-mobile__bar" style="--cells:22;--done:12"></i>] 56%</p>
+    <p class="terminal-cli-mobile__pair terminal-cli-mobile__out"><span>412 km gone</span><span>324 km left</span></p>
+    <i class="terminal-cli-mobile__rule"></i>
+  </section>
+
+  <section class="terminal-cli-mobile__box">
+    <h2 class="terminal-cli-mobile__rule">menu</h2>
+    <details name="tcm" open>
+      <summary class="terminal-cli-mobile__row">1 next stops</summary>
+      <pre class="terminal-cli-mobile__out">03:21  corvel junction  pl 2
+04:47  tarn bridge      pl 1
+06:52  ostmere          pl 5</pre>
+    </details>
+    <details name="tcm">
+      <summary class="terminal-cli-mobile__row">2 my berth</summary>
+      <pre class="terminal-cli-mobile__out">car 7    berth 42, lower
+water    bottle on shelf
+quiet    until 06:00</pre>
+    </details>
+    <details name="tcm">
+      <summary class="terminal-cli-mobile__row">3 wake-up call</summary>
+      <pre class="terminal-cli-mobile__out">[x] 06:30  soft chime
+[ ] 06:45  again, louder
+[x] wake me if delayed</pre>
+    </details>
+    <details name="tcm">
+      <summary class="terminal-cli-mobile__row">4 ticket</summary>
+      <pre class="terminal-cli-mobile__out">ref      kx7-204-q
+class    sleeper, 2 beds
+status   checked 21:34</pre>
+    </details>
+    <i class="terminal-cli-mobile__rule"></i>
+  </section>
+
+  <p class="terminal-cli-mobile__prompt"><span class="terminal-cli-mobile__typed" style="--n:15">wake --at 06:30</span><i class="terminal-cli-mobile__cursor"></i></p>
+</div>
+<!-- use:end -->
+  </div>
+</main>
+</body>
+</html>

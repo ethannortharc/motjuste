@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Marigold fly at 18:20?</title>
+<style id="scene">
+:root{
+  --ink:#1c2947;--deep:#111a31;--wire:#7d93c4;--sky:#b5d0db;--card:#ffc944;--pass:#0b7355;--fail:#c2341d;
+  --head:72px;--p:96px;--r:84px;--tl:66px;--tx:28px;--rep:270px;--gap:44px;--pad:16px;--g1:56px;--from:3;
+  --fx:calc(var(--g1) + var(--tx));--fy:0px;--drop:46px;--lift:28px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--sky);color:var(--ink);
+  font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;line-height:1.2}
+main{width:100%;max-width:1280px;padding:36px 40px 64px;display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:var(--g1)}
+i{font-style:normal}
+
+/* the shared facts */
+.ctx{background:#fff;border-radius:4px;padding:22px;display:flex;flex-direction:column}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.01em}
+.ctx svg{flex:1;min-height:0;width:100%;margin:14px 0 8px}
+dl div{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid #cfdae2}
+dt{font-size:17px}
+dd{font-size:21px;font-weight:700}
+
+/* rack and report */
+.run{position:relative}
+.rack,.sheet{position:absolute;top:0}
+.rack{left:0;right:calc(var(--rep) + var(--gap));height:calc(var(--head) + 6*var(--p));background:var(--ink);border-radius:6px}
+.sheet{right:0;bottom:0;width:var(--rep);background:#fff;border-radius:4px}
+.top{position:relative;height:var(--head);display:grid;grid-template-columns:1fr var(--rep);column-gap:calc(var(--gap) + var(--pad));align-items:center;padding-left:var(--tl)}
+.top p{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-size:17px}
+.top b{font-size:27px}
+.top h2{font-size:27px;padding-left:24px}
+.feed{position:absolute;left:calc(-1*var(--g1));top:calc(var(--head) + 2*var(--p) + var(--r)/2 - 3px);width:var(--fx);height:6px;
+  background:linear-gradient(90deg,var(--ink) var(--g1),var(--wire) 0)}
+.feed::before,.slot::before,.res::before{content:"";position:absolute;z-index:2;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.feed::before{left:-9px;top:-6px;transform:translate(calc(var(--fx)/2),calc(var(--fy)/2))}
+
+ol{list-style:none;position:relative}
+ol::before{content:"";position:absolute;left:calc(var(--tx) - 3px);top:calc(var(--r)/2 - 3px);width:6px;height:calc(4*var(--p) + 6px);background:var(--wire)}
+li{--c:var(--pass);--a:rgba(28,41,71,.2);--b:var(--ink);--o:calc((var(--from) - var(--i))*var(--p));--e:calc(var(--tl) - var(--tx) - 8px);
+  position:relative;height:var(--r);margin-bottom:calc(var(--p) - var(--r));
+  display:grid;grid-template-columns:var(--tl) minmax(0,1fr) calc(var(--gap) + var(--pad)) var(--rep)}
+li:nth-child(1){--i:1}li:nth-child(2){--i:2}li:nth-child(3){--i:3}li:nth-child(4){--i:4}li:nth-child(5){--i:5}
+.max{--a:var(--ink);--b:rgba(28,41,71,.2)}
+.no{--c:var(--fail)}
+li:not(.new)::before,li:not(.new)::after{content:"";position:absolute;top:calc(50% - 3px);height:6px}
+li:not(.new)::before{left:var(--tx);width:calc(var(--tl) - var(--tx));background:var(--wire)}
+li:not(.new)::after{right:var(--rep);width:var(--gap);background:var(--ink)}
+.slot{grid-column:2;background:var(--deep);padding:5px;border-radius:5px}
+.slot::before{left:calc(var(--tx) - 9px);top:calc(50% - 9px);transform:translate(calc(var(--e)/2),0)}
+.card{height:100%;background:var(--card);border-radius:3px;display:flex;align-items:center;padding:0 22px 0 16px}
+.card::before{content:"";flex:none;width:16px;height:24px;margin-right:14px;background:radial-gradient(circle,rgba(28,41,71,.5) 2px,transparent 2.6px) 0 0/8px 8px}
+.card strong{font-size:25px;white-space:nowrap;margin-right:auto}
+.g{position:relative;flex:0 1 130px;height:8px;top:11px;background:linear-gradient(90deg,var(--a) 50%,var(--b) 0)}
+.g::after{content:"";position:absolute;left:var(--v);top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--c);border:3px solid #fff}
+.g b{position:absolute;left:var(--v);bottom:16px;transform:translateX(-50%);font-size:16px;white-space:nowrap}
+.res{grid-column:4;display:flex;align-items:center;gap:14px;padding-left:24px;color:var(--c);font-size:26px;font-weight:700}
+.res svg{width:42px;height:42px;flex:none}
+.res small{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+.res::before{right:calc(var(--rep) + var(--gap) - 9px);top:calc(50% - 9px);background:var(--c);border-color:#fff;transform:translate(calc(var(--gap)/2),0)}
+.new .slot::before{display:none}
+.new .card{position:relative;z-index:3;transform:translateY(var(--drop)) rotate(-2deg);box-shadow:0 8px 0 rgba(17,26,49,.28)}
+.new i{font-size:17px;white-space:nowrap}
+.end{position:absolute;right:0;bottom:0;width:var(--rep);height:var(--p);padding:0 24px;background:var(--fail);color:#fff;border-radius:0 0 4px 4px;display:flex;flex-direction:column;justify-content:center;font-size:17px}
+.end b{font-size:33px;line-height:1.1}
+
+@media (max-width:1219px){
+  :root{--head:46px;--p:64px;--r:56px;--tl:34px;--tx:15px;--rep:52px;--gap:14px;--pad:8px;--g1:26px;--from:1;
+    --fx:0px;--fy:calc(var(--g1) + var(--head) + var(--r)/2);--drop:30px;--lift:18px}
+  main{max-width:600px;padding:12px;grid-template-columns:minmax(0,1fr);row-gap:var(--g1)}
+  .ctx{display:grid;grid-template-columns:1fr 92px;align-items:center;padding:12px 16px}
+  h1{font-size:23px}
+  .ctx svg{height:88px;margin:0}
+  dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px}
+  dl div{display:block;padding:5px 0}
+  dt{font-size:13px}dd{font-size:17px}
+  .top p{font-size:13px}.top b{font-size:17px}.top h2{font-size:13px;padding:0;text-align:center}
+  .feed{left:calc(var(--tx) - 3px);top:calc(-1*var(--g1));width:6px;height:var(--fy);background:linear-gradient(var(--ink) var(--g1),var(--wire) 0)}
+  .feed::before{left:-6px;top:-9px}
+  .slot{padding:4px}
+  .card{padding:0 16px 0 10px}.card::before{display:none}
+  .card strong{font-size:15px}
+  .g{flex-basis:62px;height:6px;top:9px}
+  .g::after{width:14px;height:14px;margin-left:-7px;top:-4px;border-width:2px}
+  .g b{font-size:13px;bottom:11px}
+  .new i{font-size:13px}
+  .res{padding:0;justify-content:center}.res span{display:none}.res svg{width:32px;height:32px}
+  .end{position:relative;width:100%;height:52px;margin-top:38px;padding:0 16px;flex-direction:row;align-items:center;justify-content:space-between;font-size:15px;border-radius:4px 0 4px 4px}
+  .end b{font-size:24px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .feed::before{animation:feed 7s linear infinite}
+  .slot::before{animation:in 7s linear infinite}
+  li:not(.new) .card{animation:think 7s ease infinite}
+  .res::before{animation:out 7s linear infinite}
+  .res svg{animation:mark 7s ease infinite}
+  .new .card{animation:offer 3.5s ease-in-out infinite alternate}
+}
+@keyframes feed{0%{transform:none;opacity:0}3%{opacity:1}20%{transform:translate(var(--fx),var(--fy));opacity:1}21%,100%{transform:translate(var(--fx),var(--fy));opacity:0}}
+@keyframes in{0%,19%{transform:translate(0,var(--o));opacity:0}20%{transform:translate(0,var(--o));opacity:1}38%{transform:translate(0,0);opacity:1}46%{transform:translate(var(--e),0);opacity:1}48%,100%{transform:translate(var(--e),0);opacity:0}}
+@keyframes think{0%,45%,64%,100%{background:var(--card)}52%{background:#ffe9ae}}
+@keyframes out{0%,54%{transform:none;opacity:0}56%{opacity:1}68%{transform:translate(var(--gap),0);opacity:1}70%,100%{transform:translate(var(--gap),0);opacity:0}}
+@keyframes mark{0%,67%,82%,100%{transform:none}73%{transform:scale(1.2)}}
+@keyframes offer{to{transform:translateY(var(--lift)) rotate(-1deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="y" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="currentColor"/><path d="M11 21l6 7 12-15" fill="none" stroke="#fff" stroke-width="5"/></symbol>
+  <symbol id="n" viewBox="0 0 40 40"><path d="M0 0h40v40H0z" fill="currentColor"/><path d="M11 11l18 18M29 11L11 29" stroke="#fff" stroke-width="5"/></symbol>
+</svg>
+<main>
+  <section class="ctx" aria-label="Flight facts">
+    <h1>Can Marigold fly at 18:20?</h1>
+    <svg viewBox="0 0 230 240" role="img" aria-label="A striped balloon tied to the ground, leaning in the wind">
+      <path d="M0 226q60-22 120-14t110 6v22H0z" fill="#5c8a6b"/>
+      <path d="M96 200L48 220M118 202l54 12" stroke="#1c2947" stroke-width="2"/>
+      <g transform="rotate(8 108 214)">
+        <path d="M108 8C52 8 26 46 26 86c0 42 50 66 68 92h28c18-26 68-50 68-92 0-40-26-78-82-78z" fill="#ee7d18"/>
+        <path d="M108 8C80 8 66 50 66 86c0 42 28 68 36 92h12c8-24 36-50 36-92 0-36-14-78-42-78z" fill="#fff1cf"/>
+        <path d="M108 8C98 8 90 50 90 86c0 42 12 68 15 92h6c3-24 15-50 15-92 0-36-8-78-18-78z" fill="#ee7d18"/>
+        <path d="M95 178l3 20M121 178l-3 20" stroke="#1c2947" stroke-width="2"/>
+        <path d="M95 196h26l-3 20H98z" fill="#6d4327"/>
+      </g>
+      <path d="M2 84h22M0 104h34M6 124h24" stroke="#8fb4c4" stroke-width="4"/>
+    </svg>
+    <dl>
+      <div><dt>Wind</dt><dd>14 kn</dd></div>
+      <div><dt>Visibility</dt><dd>8 km</dd></div>
+      <div><dt>Fuel</dt><dd>62 L</dd></div>
+      <div><dt>Load</dt><dd>410 kg</dd></div>
+      <div><dt>Daylight</dt><dd>95 min</dd></div>
+      <div><dt>Pilot rest</dt><dd>9 h</dd></div>
+    </dl>
+  </section>
+  <section class="run" aria-label="Launch checker and its report">
+    <div class="rack"></div><div class="sheet"></div>
+    <div class="top"><p><b>Launch checker</b> runs all 5 rules</p><h2>Report</h2></div>
+    <div class="feed"></div>
+    <ol>
+      <li class="max no"><div class="slot"><div class="card"><strong>Wind ≤ 10 kn</strong><i class="g" style="--v:70%"><b>14 kn</b></i></div></div><div class="res"><svg role="img" aria-label="fail"><use href="#n"/></svg><span>fail<small>4 kn over</small></span></div></li>
+      <li><div class="slot"><div class="card"><strong>Visibility ≥ 5 km</strong><i class="g" style="--v:80%"><b>8 km</b></i></div></div><div class="res"><svg role="img" aria-label="pass"><use href="#y"/></svg><span>pass</span></div></li>
+      <li><div class="slot"><div class="card"><strong>Fuel ≥ 60 L</strong><i class="g" style="--v:57%"><b>62 L</b></i></div></div><div class="res"><svg role="img" aria-label="pass"><use href="#y"/></svg><span>pass</span></div></li>
+      <li class="max no"><div class="slot"><div class="card"><strong>Load ≤ 400 kg</strong><i class="g" style="--v:58%"><b>410 kg</b></i></div></div><div class="res"><svg role="img" aria-label="fail"><use href="#n"/></svg><span>fail<small>10 kg over</small></span></div></li>
+      <li><div class="slot"><div class="card"><strong>Daylight ≥ 60 min</strong><i class="g" style="--v:79%"><b>95 min</b></i></div></div><div class="res"><svg role="img" aria-label="pass"><use href="#y"/></svg><span>pass</span></div></li>
+      <li class="new"><div class="slot"><div class="card"><strong>Pilot rest ≥ 8 h</strong><i>+ new rule</i></div></div></li>
+    </ol>
+    <p class="end"><b>Not today</b> 3 passed, 2 failed</p>
+  </section>
+</main>
+</body>
+</html>

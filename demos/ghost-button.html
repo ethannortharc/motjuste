@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skarnvik, cabins under the northern sky</title>
+<style id="core">
+.ghost-button {
+  --ghost-button-ink: #2b1a66;      /* one colour for label and outline */
+  --ghost-button-on-ink: #fff;      /* label colour on the filled partner */
+  --ghost-button-line: 2px;         /* outline thickness */
+  --ghost-button-radius: 8px;       /* corner rounding */
+  --ghost-button-size: 1.125rem;    /* text size; padding scales with it */
+  --ghost-button-font: system-ui, sans-serif;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: .85em 1.6em;
+  border: var(--ghost-button-line) solid currentColor;
+  border-radius: var(--ghost-button-radius);
+  background: transparent;
+  color: var(--ghost-button-ink);
+  font: 600 var(--ghost-button-size)/1.2 var(--ghost-button-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.ghost-button:hover {
+  background-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+.ghost-button:active { transform: translateY(1px); }
+.ghost-button:focus-visible {
+  outline: 3px solid var(--ghost-button-ink);
+  outline-offset: 4px;
+}
+
+/* The filled primary it is paired with */
+.ghost-button--solid {
+  border-color: var(--ghost-button-ink);
+  background: var(--ghost-button-ink);
+  color: var(--ghost-button-on-ink);
+}
+.ghost-button--solid:hover {
+  background-color: color-mix(in srgb, var(--ghost-button-ink) 86%, var(--ghost-button-on-ink));
+}
+
+.ghost-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost-button { transition: none; }
+}
+</style>
+<style id="scene">
+:root { --face: Optima, Candara, "Noto Sans", "Segoe UI", sans-serif; }
+body { margin: 0; background: #140a3a; color: #fff; font-family: var(--face); }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr;
+  padding: 36px clamp(24px, 6.25vw, 120px) 26.75vh;
+  background: linear-gradient(#130936, #26125f 45%, #4b2b92 82%);
+}
+.art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.aurora { transform-origin: 50% 100%; animation: drift 16s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: translateX(-1.4%) skewX(-3deg); }
+  to { transform: translateX(1.4%) skewX(3deg); }
+}
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 17px; }
+header b { font-size: 26px; letter-spacing: .01em; }
+.copy { align-self: end; padding-top: 40px; }
+h1 { margin: 0; font-size: clamp(2.9rem, 7.5vw, 6rem); line-height: 1; font-weight: 500; letter-spacing: -.02em; }
+.copy p { margin: 24px 0 40px; max-width: 25em; font-size: 21px; line-height: 1.5; }
+.copy .ghost-button {
+  --ghost-button-ink: #fff;
+  --ghost-button-on-ink: #1d1147;
+  --ghost-button-size: 1.625rem;
+}
+.ghost-button { --ghost-button-font: var(--face); }
+.far { color: #150d3d; --snow: #58619f; }
+.near { color: #0e0830; --snow: #c3cdf8; }
+
+[popover] {
+  box-sizing: border-box; width: min(440px, calc(100vw - 48px)); margin: auto; padding: 32px;
+  border: 0; border-radius: 14px; background: #f1f3ff; color: #1d1147;
+}
+[popover]::backdrop { background: rgb(16 8 48 / .65); }
+[popover] h2 { margin: 0 0 12px; font-size: 30px; font-weight: 500; }
+[popover] ul { margin: 0 0 28px; padding: 0; list-style: none; font-size: 18px; }
+[popover] li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #c4c8ea; }
+[popover] .ghost-button { --ghost-button-size: 1rem; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 24px; padding-bottom: 29vh; }
+  .art { width: 1280px; left: -600px; right: auto; }
+  .aurora { opacity: .58; }
+  header { font-size: 15px; }
+  .copy p { margin: 18px 0 28px; font-size: 17px; }
+  .copy .ghost-button-group { flex-direction: column; gap: 14px; }
+  .copy .ghost-button { --ghost-button-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .aurora { animation: none; } }
+</style>
+</head>
+<body>
+<main class="hero">
+  <svg class="art aurora" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rays" gradientUnits="userSpaceOnUse" x2="170" y2="12" spreadMethod="repeat">
+        <stop stop-color="#fff"/><stop offset=".12" stop-color="#999"/><stop offset=".2" stop-color="#eee"/>
+        <stop offset=".34" stop-color="#777"/><stop offset=".45" stop-color="#fff"/><stop offset=".6" stop-color="#aaa"/>
+        <stop offset=".72" stop-color="#f5f5f5"/><stop offset=".86" stop-color="#888"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <linearGradient id="dim" gradientUnits="userSpaceOnUse" x1="320" x2="780">
+        <stop stop-opacity=".5"/><stop offset="1" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="veil" maskUnits="userSpaceOnUse" x="-300" y="-400" width="1900" height="1200">
+        <path fill="url(#rays)" d="M-300-400h1900v1200h-1900z"/>
+        <path fill="url(#dim)" d="M-300-400h1900v1200h-1900z"/>
+      </mask>
+      <filter id="soft" filterUnits="userSpaceOnUse" x="-300" y="-400" width="1900" height="1200">
+        <feGaussianBlur stdDeviation="3 17"/>
+      </filter>
+      <path id="fold" d="M1500 60C1240 330 980 60 820 230C690 370 860 470 640 535C480 582 300 490-280 590"/>
+    </defs>
+    <g id="curtain" mask="url(#veil)">
+      <g filter="url(#soft)" fill="none" stroke-width="62">
+        <use href="#fold" y="-255" stroke="#9a5cf0" opacity=".2"/>
+        <use href="#fold" y="-195" stroke="#6a72e0" opacity=".28"/>
+        <use href="#fold" y="-140" stroke="#2f9fae" opacity=".4"/>
+        <use href="#fold" y="-88" stroke="#2cc99a" opacity=".52"/>
+        <use href="#fold" y="-42" stroke="#4ff0a5" opacity=".7"/>
+        <use href="#fold" stroke="#84ffbd" stroke-width="44" opacity=".92"/>
+      </g>
+    </g>
+    <use href="#curtain" transform="translate(260 -190) scale(1 .8)" opacity=".45"/>
+  </svg>
+
+  <svg class="art" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="stars" width="230" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(17)">
+        <g fill="#fff"><circle cx="20" cy="34" r="1.3"/><circle cx="92" cy="12" r=".8"/><circle cx="148" cy="71" r="1.5"/><circle cx="61" cy="104" r=".9"/><circle cx="206" cy="128" r="1.1"/><circle cx="118" cy="160" r=".8"/><circle cx="187" cy="24" r=".7"/></g>
+      </pattern>
+      <linearGradient id="drift" x2="0" y2="1"><stop stop-color="#b9dfe6"/><stop offset=".5" stop-color="#8f98dc"/><stop offset="1" stop-color="#6a6cc0"/></linearGradient>
+      <linearGradient id="bank" x2="0" y2="1"><stop stop-color="#eef2ff"/><stop offset="1" stop-color="#b4bdf0"/></linearGradient>
+      <radialGradient id="glow"><stop stop-color="#ffbe62" stop-opacity=".75"/><stop offset="1" stop-color="#ffbe62" stop-opacity="0"/></radialGradient>
+      <symbol id="pine" viewBox="0 0 120 240">
+        <path fill="currentColor" d="M60 0 80 46 70 44 94 98 80 95 108 156 92 153 120 214 66 206V240H54V206L0 214 28 153 12 156 40 95 26 98 50 44 40 46Z"/>
+        <path style="fill:var(--snow)" d="M60 0 44 37 53 31 60 38 66 30 75 36ZM50 46 26 98 42 86 50 92 58 76ZM40 97 12 156 32 142 44 150 54 131ZM28 155 0 214 24 199 38 208 50 187Z"/>
+      </symbol>
+    </defs>
+    <path fill="url(#stars)" opacity=".8" d="M0 0h1280v490H0z"/>
+    <path fill="#2f1e70" d="M0 640 140 590 260 628 420 582 560 624 700 580 860 622 1010 560 1180 612 1280 580V730H0Z"/>
+    <g class="far">
+      <use href="#pine" x="70" y="535" width="100" height="200"/>
+      <use href="#pine" x="180" y="500" width="118" height="236"/>
+      <use href="#pine" x="282" y="548" width="95" height="190"/>
+      <use href="#pine" x="365" y="480" width="125" height="250"/>
+      <use href="#pine" x="486" y="528" width="100" height="200"/>
+      <use href="#pine" x="575" y="496" width="118" height="236"/>
+      <use href="#pine" x="676" y="560" width="85" height="170"/>
+      <use href="#pine" x="738" y="474" width="126" height="252"/>
+      <use href="#pine" x="968" y="512" width="104" height="208"/>
+      <use href="#pine" x="1040" y="462" width="130" height="260"/>
+    </g>
+    <path fill="#3a2350" d="M930 562h16v40h-16z"/>
+    <path fill="#22123c" d="M846 626h122v74H846z"/>
+    <path fill="#e3eaff" d="M828 634 866 582H950L986 634Z"/>
+    <path fill="#ffc869" d="M860 644h24v22h-24zM894 644h24v22h-24zM934 644h20v56h-20z"/>
+    <path fill="url(#drift)" d="M0 706C200 668 420 722 640 704S1000 668 1280 700V800H0Z"/>
+    <ellipse cx="908" cy="700" rx="130" ry="26" fill="url(#glow)"/>
+    <g class="near">
+      <use href="#pine" x="-78" y="470" width="152" height="304"/>
+      <use href="#pine" x="1100" y="352" width="210" height="420"/>
+    </g>
+    <path fill="url(#bank)" d="M0 764C320 728 700 800 1280 742V800H0Z"/>
+  </svg>
+
+  <header><b>Skarnvik</b><span>November to April</span></header>
+
+  <section class="copy">
+    <h1>Sleep under<br>the green sky.</h1>
+    <p>Six timber cabins in the pines, a stove in each, and no streetlight for forty kilometres.</p>
+    <!-- use:start -->
+    <div class="ghost-button-group">
+      <button class="ghost-button ghost-button--solid" type="button" popovertarget="cabins">Book a cabin</button>
+      <button class="ghost-button" type="button" popovertarget="trails">See the trails</button>
+    </div>
+    <!-- use:end -->
+  </section>
+</main>
+
+<div id="cabins" popover aria-label="Cabins">
+  <h2>Free this week</h2>
+  <ul>
+    <li><span>Lantern</span><span>sleeps 2</span></li>
+    <li><span>Birch Loft</span><span>sleeps 4</span></li>
+    <li><span>Far Stove</span><span>sleeps 6</span></li>
+  </ul>
+  <button class="ghost-button" type="button" popovertarget="cabins" popovertargetaction="hide">Close</button>
+</div>
+<div id="trails" popover aria-label="Trails">
+  <h2>From the front door</h2>
+  <ul>
+    <li><span>Frozen lake loop</span><span>3 km</span></li>
+    <li><span>Owl ridge</span><span>7 km</span></li>
+    <li><span>Old ski track</span><span>12 km</span></li>
+  </ul>
+  <button class="ghost-button" type="button" popovertarget="trails" popovertargetaction="hide">Close</button>
+</div>
+</body>
+</html>

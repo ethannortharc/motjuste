@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry to Lighthouse, three ways</title>
+<style id="scene">
+html{font-size:min(calc(100vw/128),calc(100vh/80));background:#d6e2de}
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ font-family:"Avenir Next",Avenir,"Segoe UI",Ubuntu,"Helvetica Neue",sans-serif;color:#fff}
+main{position:relative;flex:none;width:128rem;height:80rem}
+main *{box-sizing:border-box}
+
+/* the walk: never changes */
+.device{position:absolute;left:4rem;top:6rem;width:71rem;height:68rem;background:#17414a;border-radius:2.4rem}
+.map{position:absolute;left:1.6rem;top:1.6rem;width:51.4rem;height:64.8rem;border-radius:1.2rem;background:#a9d0d4}
+.trip,.sig,.out{position:absolute;left:54.6rem;margin:0;white-space:nowrap}
+.trip{top:3rem;font-size:2.2rem;line-height:1.35;font-weight:600}
+.sig{top:26.2rem;font:600 1.65rem/1.3 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#f4c95d}
+.hole{position:absolute;right:0;top:29.8rem;width:5rem;height:8.4rem;background:#06181c;border-radius:.8rem 0 0 .8rem}
+.out{top:54.4rem;font-size:1.9rem;line-height:1.3;color:#c5dcdc;opacity:0}
+.out b{display:block;font-size:3.1rem;line-height:1.25;color:#fff}
+
+/* the family: same plug, different insides */
+.k1{--x:104rem;--y:6rem;--d:1;--ink:#d2401b;--t:-1.2s}
+.k2{--x:104rem;--y:31.5rem;--d:0;--ink:#2350bd;--t:-13.2s}
+.k3{--x:104rem;--y:57rem;--d:-1;--ink:#7b2a78;--t:-7.2s}
+.home,.cart{position:absolute;left:var(--x);top:var(--y);width:20rem;height:17rem;border-radius:1.4rem}
+.home{border:.25rem dashed #86a3a0}
+.cart{background:var(--ink);
+ --a:translate(-24.5rem,0rem);
+ --b:translate(-24.5rem,calc(var(--d)*25.5rem));
+ --c:translate(-29rem,calc(var(--d)*25.5rem))}
+.cart::before{content:"";position:absolute;left:-4rem;top:5.2rem;width:4.1rem;height:6.6rem;
+ background:repeating-linear-gradient(#f4c95d 0 .8rem,#b98a22 .8rem 1.1rem);
+ clip-path:polygon(0 16%,34% 16%,34% 0,100% 0,100% 100%,34% 100%,34% 84%,0 84%)}
+.cart::after{content:"";position:absolute;right:1rem;top:1.6rem;bottom:1.6rem;width:1.1rem;
+ background:repeating-linear-gradient(#0003 0 .35rem,#0000 .35rem .9rem)}
+.cart b,.cart i{position:absolute;left:1.6rem;white-space:nowrap;font-style:normal;line-height:1.2}
+.cart b{top:1.2rem;font-size:3rem;letter-spacing:-.02em}
+.cart i{top:4.9rem;font-size:1.8rem;font-weight:500}
+.cart svg{position:absolute;right:3rem;bottom:1rem;width:8.8rem;height:8.8rem;
+ fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round}
+.cart circle{fill:#fff;stroke:none}
+
+.r{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:1 2;opacity:0}
+.r :first-child{stroke:#fff;stroke-width:25}
+.map text{font-size:22px;font-weight:600;fill:#17414a}
+
+/* resting state: first one plugged in */
+.cart.k1{transform:var(--c)}
+.r.k1,.out.k1{opacity:1}
+
+@media (max-aspect-ratio:1/1){
+ html{font-size:min(calc(100vw/39),calc(100vh/80))}
+ main{width:39rem}
+ .device{left:1.6rem;top:1.6rem;width:35.8rem;height:45rem;border-radius:1.8rem}
+ .map{left:1rem;top:6.2rem;width:33.8rem;height:33rem;border-radius:1rem}
+ .trip{left:1.6rem;top:.9rem;font-size:1.7rem}
+ .out{left:auto;right:1.6rem;top:.7rem;font-size:1.5rem;text-align:right}
+ .out b{font-size:2.2rem}
+ .sig{left:0;width:100%;text-align:center;top:39.7rem;font-size:1.4rem}
+ .hole{left:14.8rem;right:auto;top:42.1rem;width:6.2rem;height:2.9rem;border-radius:.6rem .6rem 0 0}
+ .k1{--x:1.6rem;--y:65rem}
+ .k2{--x:14rem;--y:65rem}
+ .k3{--x:26.4rem;--y:65rem}
+ .home,.cart{width:11rem;height:13rem;border-radius:1.1rem}
+ .cart{--a:translate(0rem,-15.8rem);
+  --b:translate(calc(var(--d)*12.4rem),-15.8rem);
+  --c:translate(calc(var(--d)*12.4rem),-18.4rem)}
+ .cart::before{left:3rem;top:-2.4rem;width:5rem;height:2.5rem;
+  background:repeating-linear-gradient(90deg,#f4c95d 0 .7rem,#b98a22 .7rem .95rem);
+  clip-path:polygon(16% 0,84% 0,84% 34%,100% 34%,100% 100%,0 100%,0 34%,16% 34%)}
+ .cart::after{left:1rem;right:1rem;top:auto;bottom:.6rem;width:auto;height:.7rem;
+  background:repeating-linear-gradient(90deg,#0003 0 .3rem,#0000 .3rem .75rem)}
+ .cart b{left:1rem;top:.7rem;font-size:2rem}
+ .cart i{left:1rem;top:3.1rem;font-size:1.45rem}
+ .cart svg{right:2.4rem;bottom:1.6rem;width:6.2rem;height:6.2rem}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ .cart{animation:swap 18s ease-in-out var(--t) infinite}
+ .r{animation:draw 18s ease-in-out var(--t) infinite}
+ .out{animation:show 18s linear var(--t) infinite}
+}
+@keyframes swap{
+ 0%{transform:translate(0rem,0rem)}
+ 1.8%{transform:var(--a)}
+ 3.8%{transform:var(--b)}
+ 5%,28.3%{transform:var(--c)}
+ 29.5%{transform:var(--b)}
+ 31.5%{transform:var(--a)}
+ 33.3%,100%{transform:translate(0rem,0rem)}
+}
+@keyframes draw{
+ 0%,5%{opacity:0;stroke-dashoffset:1}
+ 5.1%{opacity:1;stroke-dashoffset:1}
+ 12%,28%{opacity:1;stroke-dashoffset:0}
+ 29.5%,100%{opacity:0;stroke-dashoffset:0}
+}
+@keyframes show{
+ 0%,6%{opacity:0}
+ 9%,28%{opacity:1}
+ 29.5%,100%{opacity:0}
+}
+</style>
+</head>
+<body>
+<main role="img" aria-label="A walk planner for the trip from Ferry to Lighthouse has one socket. Three cartridges with the same plug, Shortest, Flattest and Shadiest, take turns in it, and the route on the map changes with each.">
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <path id="p1" pathLength="1" d="M100 470L395 180"/>
+  <path id="p2" pathLength="1" d="M100 470C150 520 270 520 330 460C390 400 360 350 392 300C415 260 380 220 395 180"/>
+  <path id="p3" pathLength="1" d="M100 470C70 400 130 370 108 310C95 260 165 250 165 205C170 150 250 160 290 170C330 180 350 150 395 180"/>
+  <g id="ends"><circle cx="100" cy="470" r="33"/><circle cx="395" cy="180" r="33"/></g>
+  <g id="wood">
+   <g fill="#4f8a63"><circle r="15"/><circle cx="25" cy="9" r="12"/><circle cx="7" cy="24" r="13"/></g>
+   <g fill="#74ab7f"><circle cx="-4" cy="-4" r="8"/><circle cx="22" cy="6" r="6"/><circle cx="4" cy="20" r="7"/></g>
+  </g>
+ </defs>
+</svg>
+
+<div class="device">
+ <svg class="map" viewBox="0 0 500 630" preserveAspectRatio="xMidYMid slice">
+  <path d="M70 470C40 400 60 330 90 270C110 200 140 130 225 118C300 105 420 130 446 190C468 250 440 310 446 370C452 450 400 535 300 555C210 568 110 560 70 470Z" fill="#dfe8c4" stroke="#c9e3e3" stroke-width="16" paint-order="stroke"/>
+  <g transform="translate(248 325) rotate(-20)" stroke="#b79a62" stroke-width="2">
+   <ellipse rx="104" ry="84" fill="#e6dfb2"/>
+   <ellipse rx="78" ry="61" fill="#e5d29b"/>
+   <ellipse rx="51" ry="38" fill="#dfc083"/>
+   <ellipse rx="25" ry="17" fill="#d4a969"/>
+  </g>
+  <use href="#wood" x="88" y="385"/><use href="#wood" x="126" y="402"/>
+  <use href="#wood" x="80" y="318"/><use href="#wood" x="120" y="270"/>
+  <use href="#wood" x="122" y="218"/><use href="#wood" x="170" y="168"/>
+  <use href="#wood" x="205" y="190"/><use href="#wood" x="232" y="142"/>
+  <use href="#wood" x="284" y="184"/><use href="#wood" x="302" y="143"/>
+
+  <g class="r k1"><use href="#p1"/><use href="#p1"/></g>
+  <g class="r k2"><use href="#p2"/><use href="#p2"/></g>
+  <g class="r k3"><use href="#p3"/><use href="#p3"/></g>
+
+  <g fill="#fff" stroke="#17414a" stroke-width="7"><circle cx="100" cy="470" r="13"/><circle cx="395" cy="180" r="13"/></g>
+  <text x="12" y="520">Ferry</text>
+  <text x="486" y="108" text-anchor="end">Lighthouse</text>
+ </svg>
+ <p class="trip">Ferry<br>→ Lighthouse</p>
+ <p class="sig">route(from, to)</p>
+ <span class="hole"></span>
+ <p class="out k1"><b>3.2 km</b>240 m up</p>
+ <p class="out k2"><b>30 m up</b>4.9 km</p>
+ <p class="out k3"><b>85% shade</b>4.4 km</p>
+</div>
+
+<span class="home k1"></span><span class="home k2"></span><span class="home k3"></span>
+
+<div class="cart k1"><b>Shortest</b><i>by length</i><svg viewBox="50 130 395 395"><use href="#p1"/><use href="#ends"/></svg></div>
+<div class="cart k2"><b>Flattest</b><i>by slope</i><svg viewBox="50 130 395 395"><use href="#p2"/><use href="#ends"/></svg></div>
+<div class="cart k3"><b>Shadiest</b><i>by shade</i><svg viewBox="50 130 395 395"><use href="#p3"/><use href="#ends"/></svg></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The longest night at Skarvoy</title>
+<style id="scene">
+:root{
+  --sea:#0e3a45;--shelf:#1b515d;--paper:#f2f6f4;--ink:#0b2730;
+  --lamp:#ffd84a;--amber:#f1b41c;--hand:#ffa391;--mist:#b4cfd1;
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --pen:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sea);-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;max-width:1360px;margin:0 auto;padding:26px 40px 30px;
+  display:flex;flex-direction:column;gap:20px;
+  color:var(--paper);font:400 16px/1.35 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+header,main{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:60px}
+main{flex:1}
+header p{color:var(--mist);font-size:17px;padding-top:14px}
+h1{font-size:35px;line-height:1.45;font-weight:600;letter-spacing:-.01em}
+h1 span{display:block}
+h2{font-size:18px;font-weight:700;line-height:1.3}
+
+/* task library */
+.tasks{display:flex;flex-direction:column;gap:14px}
+.tasks>div:first-child{padding-top:10px}
+.tasks>div p{color:var(--mist);font-size:15px}
+.picked{position:relative;border:3px solid var(--paper);padding:9px;display:grid;gap:9px}
+.demo{background:var(--shelf);padding:11px 12px 13px;min-width:0}
+.demo h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.bars{display:grid;gap:3px}
+.bars i,.bars b{display:block;height:8px;background:var(--paper);width:66%}
+.bars b{background:var(--lamp);width:100%}
+.fix{margin-top:10px;font:15px/1.4 var(--mono)}
+.fix s{color:var(--mist);text-decoration:line-through 2px var(--hand)}
+.fix em,.pen{font:700 18px/1.3 var(--pen);color:var(--hand)}
+.fix em{display:inline-block}
+.fix .pen{display:block;font-size:16px}
+.rest{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rest .demo{background:none;border:1px solid #3d707a;color:var(--mist)}
+.rest .bars{opacity:.45}
+
+/* lines */
+.feed,.call{position:absolute;color:var(--paper)}
+.feed{left:calc(100% + 3px);top:36px;width:50px;border-top:3px solid}
+.call{left:0;top:50%;bottom:7px;width:58%;border:solid;border-width:3px 3px 0 0}
+.feed::after,.call::after{
+  content:"";position:absolute;border:solid transparent;border-width:11px 8px 0;border-top-color:var(--paper);
+}
+.call::after{right:-9.5px;bottom:-7px}
+.feed::after{right:-11px;top:-7px;transform:rotate(-90deg)}
+.feed i,.call i{
+  position:absolute;left:45%;top:0;width:18px;height:18px;margin:-10.5px 0 0 -9px;
+  border-radius:50%;background:var(--paper);
+}
+.call i{left:50%}
+
+/* program */
+.prog{
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;
+  grid-template-rows:auto 1.1fr 1fr 1.1fr 1fr 1.25fr;
+}
+.sheet{grid-column:1;background:var(--paper);color:var(--ink);position:relative;min-width:0}
+.side{grid-column:2;position:relative;min-width:0}
+.head{padding:13px 24px 5px}
+.side.head{padding-left:50px}
+.step{
+  display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;
+  padding:10px 0 10px 24px;font:22px/1.3 var(--mono);
+}
+.step::before{
+  content:"";position:absolute;left:0;top:14%;bottom:14%;width:7px;background:var(--ink);opacity:0;
+}
+.n{opacity:.7}
+.ask{background:var(--ink);color:var(--paper);font-size:18px;padding:7px 10px;margin-left:14px}
+.end{font-size:18px;padding:0 24px 0 14px}
+.answer strong{font:700 46px/1.05 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+.note{position:absolute;left:16px;top:calc(50% + 12px);font-size:15px;color:var(--mist)}
+
+.strip{
+  grid-column:1/-1;position:relative;overflow:hidden;margin-left:-14px;
+  display:grid;grid-template-columns:minmax(0,1fr) 250px;
+  background:var(--lamp);color:var(--ink);
+}
+.strip::after{
+  content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:#fff;opacity:.6;
+}
+.strip>*{position:relative;z-index:1}
+.got{
+  display:grid;grid-template-columns:48px auto 1fr;align-items:center;
+  padding:10px 0 10px 38px;font:22px/1.2 var(--mono);
+}
+.got strong{font-size:34px;letter-spacing:-.03em;white-space:nowrap}
+.got small{font:600 15px/1.3 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;padding-left:26px}
+.tool{background:var(--amber);padding:8px 18px;display:flex;flex-direction:column;justify-content:center}
+.tool b{font-size:22px;line-height:1.4}
+.tool code{font:15px/1.35 var(--mono)}
+.new{
+  grid-column:2;align-self:end;margin:20px 0 0 50px;padding:12px 18px;border:2px dashed var(--hand);
+}
+.new b{display:block;font-size:23px}
+
+/* one calm pass: example, write, call, result, write, call, result, answer */
+.feed i{animation:feed 12s linear infinite}
+.call i{animation:call 12s linear -10s infinite}
+.two .call i,.call.two i{animation-delay:-6s}
+.strip::after{animation:back 12s ease-in-out -8.3s infinite}
+.strip.two::after{animation-delay:-4.3s}
+.step::before{animation:write 12s linear -11.2s infinite}
+.step.two::before{animation-delay:-7.2s}
+.step.answer::before{animation-delay:-2.8s}
+@keyframes feed{0%{left:0;top:0;opacity:1}8%{left:100%;top:100%;opacity:1}9%,100%{left:100%;top:100%;opacity:0}}
+@keyframes call{0%{left:0;top:0;opacity:1}8%{left:100%;top:0;opacity:1}14%{left:100%;top:100%;opacity:1}15%,100%{left:100%;top:100%;opacity:0}}
+@keyframes back{0%{left:100%}16%,100%{left:-30%}}
+@keyframes write{0%{opacity:0}3%,14%{opacity:1}18%,100%{opacity:0}}
+
+@media (max-width:1079px){
+  body{max-width:640px;padding:14px 16px;gap:14px}
+  header,main{display:block}
+  header p{font-size:14px;padding:0 0 2px}
+  h1{font-size:20px;line-height:1.45}
+  h2{font-size:15px}
+  .tasks{gap:8px}
+  .tasks>div:first-child{padding:0}
+  .tasks>div p{font-size:13px}
+  .rest,.note,.side.head,.got small{display:none}
+  .picked{grid-template-columns:1fr 1fr;padding:7px;gap:7px}
+  .demo{padding:8px 9px 9px}
+  .demo h3{font-size:14px;margin-bottom:6px}
+  .bars i,.bars b{height:6px}
+  .fix{font-size:13px;margin-top:6px}
+  .fix em,.fix .pen{font-size:14px}
+  .feed{left:50%;top:calc(100% + 3px);width:0;height:19px;border:0;border-left:3px solid}
+  .feed::after{right:auto;left:-9.5px;top:auto;bottom:-10px;transform:none}
+  .feed i{left:0;top:30%;margin:-9px 0 0 -10.5px}
+  .prog{margin-top:32px;grid-template-columns:minmax(0,1fr) 46px;grid-template-rows:none}
+  .head{padding:9px 14px 2px}
+  .step{grid-template-columns:30px minmax(0,1fr) auto;padding:12px 0 12px 14px;font-size:15px}
+  .ask{font-size:13px;padding:6px;margin-left:8px}
+  .end{font-size:13px;padding:0 10px 0 8px}
+  .answer strong{font-size:29px}
+  .call{width:50%}
+  .strip{margin-left:-6px;grid-template-columns:minmax(0,1fr) 146px}
+  .got{grid-template-columns:30px auto;justify-content:start;padding:12px 0 12px 20px;font-size:15px}
+  .got strong{font-size:21px}
+  .tool{padding:8px 11px}
+  .tool b{font-size:17px}
+  .tool code{font-size:12px}
+  .new{grid-column:1/-1;margin:12px 0 0;padding:7px 14px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}
+  .new b{font-size:18px}
+  .new.pen{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <p>A new task, with no worked example of its own</p>
+  <h1><span>The Skarvoy light flashes every 12 seconds.</span> <span>How many flashes on its longest night?</span></h1>
+</header>
+<main>
+  <section class="tasks">
+    <div><h2>Task library</h2><p>Two similar tasks show the way</p></div>
+    <div class="picked">
+      <div class="demo"><h3>Tide sums</h3><div class="bars"><i></i><b></b><i></i><b></b><i></i></div></div>
+      <div class="demo"><h3>Ferry trips a day</h3><div class="bars"><i></i><b></b><i></i><b></b><i></i></div>
+        <p class="fix">hours <s>× 24</s> <em>× 60</em><span class="pen">fixed by hand</span></p></div>
+      <span class="feed"><i></i></span>
+    </div>
+    <div class="rest">
+      <div class="demo"><h3>Rhymes</h3><div class="bars"><i></i><i></i><i></i></div></div>
+      <div class="demo"><h3>Old maps</h3><div class="bars"><i></i><i></i><b></b></div></div>
+    </div>
+  </section>
+  <section class="prog">
+    <h2 class="sheet head">Frozen model writes the steps</h2>
+    <h2 class="side head">Tool library</h2>
+
+    <div class="sheet step"><span class="n">Q1</span><span>How long is the longest night at Skarvoy?</span><span class="ask">[search]</span></div>
+    <div class="side"><span class="call"><i></i></span><span class="note">model pauses</span></div>
+
+    <div class="strip">
+      <div class="got"><span class="n">#1</span><strong>17 h 42 min</strong><small>← result drops in</small></div>
+      <div class="tool"><b>search</b><code>sunset 15:31<br>sunrise 09:13</code></div>
+    </div>
+
+    <div class="sheet step two"><span class="n">Q2</span><span>How many 12 s flashes fit in that?</span><span class="ask">[code]</span></div>
+    <div class="side two"><span class="call"><i></i></span><span class="note">pauses again</span></div>
+
+    <div class="strip two">
+      <div class="got"><span class="n">#2</span><strong>5310</strong></div>
+      <div class="tool"><b>code</b><code>(17*60 + 42) * 60 / 12</code></div>
+    </div>
+
+    <div class="sheet step answer"><span class="n">Q3</span><strong>5,310 flashes</strong><span class="end">[answer]</span></div>
+    <div class="new pen"><b>+ tide table</b>new tool, added by hand</div>
+  </section>
+</main>
+</body>
+</html>

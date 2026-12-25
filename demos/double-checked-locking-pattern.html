@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerrin Harbour: one tide table, two looks</title>
+<style id="scene">
+:root{--ink:#13264b;--mag:#b3176d;--land:#f5da8c;--sea:#cbe4ed;--paper:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sea)}
+body{font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT","Trebuchet MS",sans-serif;color:var(--ink)}
+.pic{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+text{fill:var(--ink)}
+.h{font-weight:700;letter-spacing:.02em}
+.m{fill:var(--mag)}
+.w{fill:#fff}
+.e{text-anchor:end}
+.c{text-anchor:middle}
+.tok circle{fill:var(--ink);stroke:#fff;stroke-width:3}
+.tok text{fill:#fff;font-size:27px;font-weight:700;text-anchor:middle}
+.tok.b circle{fill:var(--mag)}
+.edge,.lane{fill:none}
+.edge{stroke:var(--ink)}
+.lane{stroke:var(--paper)}
+.wide .edge{stroke-width:62}
+.wide .lane{stroke-width:55}
+.tall .edge{stroke-width:41}
+.tall .lane{stroke-width:36}
+.room{fill:var(--land);stroke:var(--ink)}
+.ink{fill:var(--ink)}
+.card{fill:var(--paper);stroke:var(--ink);stroke-width:4}
+.track{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:5 9;stroke-linecap:round}
+.tall .track{stroke-width:3;stroke-dasharray:3 7}
+.wave{fill:none;stroke:#4a9ab6;stroke-linecap:round}
+.rule{stroke:var(--ink);stroke-width:2}
+.door{fill:var(--ink);transform-box:fill-box;transform-origin:0 0}
+
+/* resting state = the telling moment: B looks again while holding the lock */
+.wide{--wait:translate(300px,480px);--look:translate(620px,480px);--done:translate(1070px,480px);--from:translate(-300px,180px);--to:translate(1060px,180px);--open:scaleY(.08)}
+.tall{--wait:translate(265px,190px);--look:translate(265px,350px);--done:translate(265px,660px);--from:translate(50px,-220px);--to:translate(50px,680px);--open:scaleX(.08)}
+.bee{transform:var(--look)}
+.fast>g{--i:0;transform:translate(calc(190px + var(--i)*160px),180px)}
+.tall .fast>g{transform:translate(50px,calc(110px + var(--i)*110px))}
+.fast>g:nth-child(2){--i:1}
+.fast>g:nth-child(3){--i:2}
+.fast>g:nth-child(4){--i:3}
+.fast>g:nth-child(5){--i:4}
+
+@media (prefers-reduced-motion:no-preference){
+  .fast>g,.tall .fast>g{animation:pass 14s linear infinite;animation-delay:calc(var(--i)*-2.8s - 1s)}
+  .bee{animation:bee 10s ease-in-out -3s infinite}
+  .in{animation:in 10s ease-in-out -3s infinite}
+  .out{animation:out 10s ease-in-out -3s infinite}
+}
+@keyframes pass{from{transform:var(--from)}to{transform:var(--to)}}
+@keyframes bee{
+  0%,6%{transform:var(--wait);opacity:1}
+  22%,66%{transform:var(--look);opacity:1}
+  84%{transform:var(--done);opacity:1}
+  85%{transform:var(--done);opacity:0}
+  86%{transform:var(--wait);opacity:0}
+  91%,100%{transform:var(--wait);opacity:1}
+}
+@keyframes in{0%,15%{transform:var(--open)}19%,95%{transform:none}100%{transform:var(--open)}}
+@keyframes out{0%,66%{transform:none}70%,85%{transform:var(--open)}89%,100%{transform:none}}
+
+@media (max-width:700px){.wide{display:none}.tall{display:block}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="a" class="tok"><circle r="24"/><text y="9">A</text></g>
+    <g id="b" class="tok b"><circle r="24"/><text y="9">B</text></g>
+    <g id="c" class="tok"><circle r="24"/><text y="9">C</text></g>
+    <g id="d" class="tok"><circle r="24"/><text y="9">D</text></g>
+    <g id="e" class="tok"><circle r="24"/><text y="9">E</text></g>
+    <g id="f" class="tok"><circle r="24"/><text y="9">F</text></g>
+    <g id="g" class="tok"><circle r="24"/><text y="9">G</text></g>
+    <circle id="ring" r="44" fill="#fff" stroke="#b3176d" stroke-width="10"/>
+    <path id="go" d="M-6-11 6 0-6 11" fill="none" stroke="#13264b" stroke-width="5"/>
+    <g id="pad"><path d="M-8-2v-8a8 8 0 0 1 16 0v8" fill="none" stroke="#f5da8c" stroke-width="5"/><rect x="-14" y="-3" width="28" height="22" rx="2" fill="#f5da8c"/></g>
+    <path id="w1" d="M-1500 180H1060"/>
+    <path id="w2" d="M190 180V440Q190 480 230 480H1060"/>
+    <path id="t1" d="M50-600V680"/>
+    <path id="t2" d="M50 110H240Q265 110 265 135V680"/>
+  </defs>
+</svg>
+
+<svg class="pic wide" viewBox="0 0 1280 800" role="img" aria-label="Threads C to G look once, find the tide table and go straight on without a lock. Thread B, holding the lock, looks a second time, finds the table A has built, and skips the build.">
+  <text x="60" y="58" font-size="28">Is the tide table there?</text>
+  <text class="h c" x="190" y="112" font-size="40">CHECK 1</text>
+  <text class="h" x="310" y="130" font-size="34">there, no lock</text>
+
+  <rect class="room" x="380" y="350" width="570" height="390" stroke-width="10"/>
+  <path class="ink" d="M375 290H715V352H375z"/>
+  <use href="#pad" x="408" y="318"/>
+  <text class="h w" x="436" y="334" font-size="38">LOCK</text>
+  <text class="w" x="558" y="332" font-size="24">one at a time</text>
+
+  <g class="edge"><use href="#w1"/><use href="#w2"/></g>
+  <g class="lane"><use href="#w1"/><use href="#w2"/></g>
+  <use href="#go" x="976" y="180"/><use href="#go" x="976" y="480"/>
+
+  <text class="h" x="238" y="334" font-size="30">missing</text>
+  <text x="60" y="566" font-size="25">A and B came early:</text>
+  <text x="60" y="598" font-size="25">both saw it missing</text>
+
+  <path class="track" d="M620 536V655H684M892 655H918V518"/>
+  <text class="e" x="594" y="604" font-size="26">still missing</text>
+  <rect class="card" x="690" y="598" width="196" height="112"/>
+  <text class="h" x="708" y="644" font-size="34">BUILD</text>
+  <text x="708" y="686" font-size="24">4 s, only once</text>
+  <use href="#a" transform="translate(853 633) scale(.85)"/>
+
+  <use href="#ring" x="190" y="180"/>
+  <use href="#ring" x="620" y="480"/>
+  <text class="h c" x="614" y="412" font-size="40">CHECK 2</text>
+  <text class="h m" x="726" y="437" font-size="34">there now</text>
+
+  <g class="fast"><g><use href="#g"/></g><g><use href="#f"/></g><g><use href="#e"/></g><g><use href="#d"/></g><g><use href="#c"/></g></g>
+  <g class="bee"><use href="#b" transform="scale(1.2)"/></g>
+  <rect class="door in" x="375" y="447" width="10" height="66"/>
+  <rect class="door out" x="945" y="447" width="10" height="66"/>
+
+  <rect class="card" x="1000" y="100" width="232" height="640"/>
+  <path class="ink" d="M1000 100h232v62h-232z"/>
+  <text class="h w c" x="1116" y="141" font-size="29">TIDE TABLE</text>
+  <text class="c" x="1116" y="204" font-size="24">Skerrin Harbour</text>
+  <path class="rule" d="M1020 226h192"/>
+  <g font-size="25">
+    <text x="1020" y="272">04:12</text><text class="e" x="1212" y="272">0.6 m</text>
+    <text class="h" x="1020" y="322">10:31</text><text class="h e" x="1212" y="322">4.8 m</text>
+    <text x="1020" y="372">16:40</text><text class="e" x="1212" y="372">0.7 m</text>
+    <text class="h" x="1020" y="422">22:58</text><text class="h e" x="1212" y="422">4.6 m</text>
+  </g>
+  <path class="wave" stroke-width="7" d="M1022 580c24 0 24-100 48-100s24 100 48 100 24-100 48-100 24 100 46 100"/>
+  <path class="rule" d="M1020 630h192"/>
+  <text class="h c" x="1116" y="674" font-size="27">one copy,</text>
+  <text class="h c" x="1116" y="708" font-size="27">shared by all</text>
+</svg>
+
+<svg class="pic tall" viewBox="0 0 390 800" role="img" aria-label="Threads C to G look once, find the tide table and go straight on without a lock. Thread B, holding the lock, looks a second time, finds the table A has built, and skips the build.">
+  <text x="96" y="34" font-size="20">Is the tide table there?</text>
+  <text class="h" x="96" y="78" font-size="25">CHECK 1</text>
+  <text class="h" x="246" y="78" font-size="19">missing</text>
+  <text class="h" x="84" y="160" font-size="20">there,</text>
+  <text class="h" x="84" y="183" font-size="20">no lock</text>
+  <g font-size="16"><text x="296" y="156">A and B</text><text x="296" y="176">both saw</text><text x="296" y="196">it missing</text></g>
+
+  <rect class="room" x="100" y="250" width="274" height="330" stroke-width="7"/>
+  <path class="ink" d="M96.500 212H214V252H96.500z"/>
+  <use href="#pad" transform="translate(118 230) scale(.72)"/>
+  <text class="h w" x="138" y="240" font-size="24">LOCK</text>
+  <text x="114" y="277" font-size="16">one at a time</text>
+
+  <g class="edge"><use href="#t1"/><use href="#t2"/></g>
+  <g class="lane"><use href="#t1"/><use href="#t2"/></g>
+  <use href="#go" transform="translate(50 603) rotate(90) scale(.7)"/>
+  <use href="#go" transform="translate(265 603) rotate(90) scale(.7)"/>
+
+  <path class="track" d="M228 350H190V434M190 520V548H241"/>
+  <text x="114" y="386" font-size="16">still</text>
+  <text x="114" y="405" font-size="16">missing</text>
+  <rect class="card" x="114" y="438" width="121" height="78" style="stroke-width:3"/>
+  <text class="h" x="124" y="468" font-size="22">BUILD</text>
+  <text x="124" y="500" font-size="15">4 s, only once</text>
+  <use href="#a" transform="translate(215 460) scale(.56)"/>
+
+  <use href="#ring" transform="translate(50 110) scale(.68)"/>
+  <use href="#ring" transform="translate(265 350) scale(.72)"/>
+  <text class="h e" x="228" y="328" font-size="25">CHECK 2</text>
+  <text class="h m" x="296" y="414" font-size="22">there</text>
+  <text class="h m" x="296" y="438" font-size="22">now</text>
+
+  <g class="fast"><g><use href="#g" transform="scale(.68)"/></g><g><use href="#f" transform="scale(.68)"/></g><g><use href="#e" transform="scale(.68)"/></g><g><use href="#d" transform="scale(.68)"/></g><g><use href="#c" transform="scale(.68)"/></g></g>
+  <g class="bee"><use href="#b" transform="scale(.82)"/></g>
+  <rect class="door in" x="243" y="246.500" width="44" height="7"/>
+  <rect class="door out" x="243" y="576.500" width="44" height="7"/>
+
+  <rect class="card" x="16" y="622" width="358" height="162" style="stroke-width:3"/>
+  <path class="ink" d="M16 622h358v34H16z"/>
+  <text class="h w" x="28" y="646" font-size="19">TIDE TABLE</text>
+  <text class="w e" x="362" y="645" font-size="16">Skerrin Harbour</text>
+  <g font-size="17">
+    <text x="28" y="683">04:12</text><text class="e" x="172" y="683">0.6 m</text>
+    <text class="h" x="218" y="683">10:31</text><text class="h e" x="362" y="683">4.8 m</text>
+    <text x="28" y="709">16:40</text><text class="e" x="172" y="709">0.7 m</text>
+    <text class="h" x="218" y="709">22:58</text><text class="h e" x="362" y="709">4.6 m</text>
+  </g>
+  <path class="wave" stroke-width="4" d="M30 744c42 0 42-20 83-20s42 20 83 20 42-20 83-20 42 20 81 20"/>
+  <text class="h c" x="195" y="772" font-size="17">one copy, shared by all</text>
+</svg>
+</body>
+</html>

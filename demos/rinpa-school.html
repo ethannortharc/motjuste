@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Late Blooms at the River Bend</title>
+<style id="core">
+.rinpa-school{
+  --leaf:#d0a244;        /* metal leaf ground; try #b9b8ae for silver */
+  --leaf-pale:#f3d98f;   /* brighter squares and overlaps */
+  --leaf-deep:#94651f;   /* worn squares and seams */
+  --water:#24465a;       /* stream body */
+  --current:#dcc88e;     /* swirl lines */
+  --green:#3f704d;       /* foliage */
+  --moss:#8c9748;        /* banks */
+  --pool:#13262d;        /* dark pigment dropped in wet */
+  --pool-pale:#a9bf86;   /* pale pigment dropped in wet */
+  --petal:#f8f1e2;       /* main bloom colour */
+  --petal-alt:#b2431c;   /* second bloom colour */
+  --lacquer:#1b1311;     /* frame */
+  display:block;width:100%;height:auto;
+}
+/* square leaf ground */
+.rinpa-school__leaf{fill:var(--leaf)}
+.rinpa-school__leaf--pale{fill:var(--leaf-pale);opacity:.36}
+.rinpa-school__leaf--deep{fill:var(--leaf-deep);opacity:.26}
+.rinpa-school__seam{fill:none;stroke:var(--leaf-pale);stroke-width:2.6;opacity:.6}
+.rinpa-school__seam--deep{stroke:var(--leaf-deep);stroke-width:1.1;opacity:.75}
+/* pigment pooled inside a shape: put this on any flat fill */
+.rinpa-school__pooled{filter:url(#rs-pool)}
+.rinpa-school__drop{flood-color:var(--pool);flood-opacity:.78}
+.rinpa-school__drop--pale{flood-color:var(--pool-pale);flood-opacity:.5}
+/* water */
+.rinpa-school__water{fill:var(--water)}
+.rinpa-school__current{fill:none;stroke:var(--current);stroke-width:2;stroke-linecap:round;clip-path:url(#rs-bank)}
+.rinpa-school__eddy{fill:var(--pool);stroke:none}
+/* plants */
+.rinpa-school__moss{fill:var(--moss)}
+.rinpa-school__foliage{fill:var(--green)}
+.rinpa-school__vein{fill:none;stroke:var(--leaf-pale);stroke-width:1.3;stroke-linecap:round}
+.rinpa-school__stem{fill:none;stroke:var(--green);stroke-width:3.4;stroke-linecap:round}
+.rinpa-school__clump--turned{--petal:#b2431c;--petal-alt:#f8f1e2}
+.rinpa-school__bloom--alt{--petal:var(--petal-alt)}
+.rinpa-school__petals{fill:var(--petal);stroke:var(--petal);stroke-width:9;stroke-linecap:round;stroke-dasharray:.01 8.629}
+.rinpa-school__slits{fill:none;stroke:#4a1f0a;stroke-opacity:.5;stroke-width:18;stroke-dasharray:.9 4.598;stroke-dashoffset:-2.3}
+.rinpa-school__eye{fill:var(--leaf);stroke:var(--leaf-deep);stroke-width:1.5}
+.rinpa-school__seal{fill:none;stroke:#a92a1b;stroke-width:2.6}
+/* folding panels, each catching its own light */
+.rinpa-school__frame{fill:none;stroke:var(--lacquer);stroke-width:9}
+.rinpa-school__frame--silk{stroke:#5b3a2a;stroke-width:9}
+.rinpa-school__frame--fillet{stroke:var(--leaf-pale);stroke-width:1.2}
+.rinpa-school__panel{clip-path:url(#rs-panel)}
+.rinpa-school__light{fill:url(#rs-shade);stroke:#2a1705;stroke-opacity:.4}
+.rinpa-school__panel:nth-of-type(odd) .rinpa-school__light{fill:url(#rs-lit)}
+</style>
+<style id="scene">
+body{margin:0}
+.room{position:relative;width:1280px;height:800px;overflow:hidden;
+  background:
+    radial-gradient(760px 420px at 40% 38%,#6a5f4d88,#0000),
+    linear-gradient(#3b3731 0,#2d2925 596px,#0f0b09 597px,#1d1612 700px,#130e0b)}
+.room__screen{position:absolute;left:24px;top:104px;width:1232px}
+.room__floor{position:absolute;left:24px;top:636px;width:1232px;height:150px;opacity:.5;filter:blur(4px);
+  -webkit-mask:linear-gradient(#000,#0000 88%);mask:linear-gradient(#000,#0000 88%)}
+.room__contact{position:absolute;left:10px;top:626px;width:1260px;height:34px;background:#000;opacity:.6;filter:blur(9px)}
+</style>
+</head>
+<body>
+<main class="room">
+<svg class="room__floor" viewBox="0 0 1200 146" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="floor-tone"><stop stop-color="#a98237"/><stop offset=".52" stop-color="#b98d3c"/><stop offset=".62" stop-color="#24404d"/><stop offset="1" stop-color="#1b323d"/></linearGradient></defs>
+<path fill="url(#floor-tone)" d="M0 0l200 12 200-12 200 12 200-12 200 12 200-12V146H0z"/>
+<path fill="#000" opacity=".35" d="M200 12l200-12V146H200zM600 12l200-12V146H600zM1000 12l200-12V146H1000z"/>
+</svg>
+<div class="room__contact"></div>
+<div class="room__screen">
+<!-- use:start -->
+<svg class="rinpa-school" viewBox="0 0 1200 532" role="img" aria-label="Six-panel gold folding screen with white and rust chrysanthemums beside a dark, curling stream">
+<defs>
+<pattern id="rs-leaf" width="250" height="200" patternUnits="userSpaceOnUse">
+<path class="rinpa-school__leaf" d="M0 0h250v200H0z"/>
+<path class="rinpa-school__leaf--pale" d="M51 0h48v50H51zM149 50h53v50h-53zM3 100h47v50H3zM200 150h50v50h-50z"/>
+<path class="rinpa-school__leaf--deep" d="M152 0h49v50h-49zM0 50h48v50H0zM102 100h49v50h-49zM52 150h46v50H52zM199 100h51v50h-51z"/>
+<g class="rinpa-school__seam"><path id="rs-seam" d="M0 1l120-1 130 1M0 50l90 1 160-1M0 101l140-2 110 2M0 149l70 1 180-1M2 0v50M51 0v50M99 0v50M152 0v50M201 0v50M1 50v50M48 50v50M101 50v50M149 50v50M202 50v50M3 100v50M50 100v50M102 100v50M151 100v50M199 100v50M1 150v50M52 150v50M98 150v50M150 150v50M200 150v50"/></g>
+<use href="#rs-seam" x="1.6" y="1.6" class="rinpa-school__seam rinpa-school__seam--deep"/>
+</pattern>
+<filter id="rs-pool" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".026 .036" numOctaves="2" seed="8" result="n"/>
+<feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 0 -2.9"/><feGaussianBlur stdDeviation="2" result="d"/>
+<feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 -3.2"/><feGaussianBlur stdDeviation="2" result="p"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="3" result="s"/>
+<feFlood class="rinpa-school__drop--pale"/><feComposite in2="p" operator="in" result="pale"/>
+<feFlood class="rinpa-school__drop" result="ink"/><feComposite in2="d" operator="in" result="dark"/>
+<feComposite in="ink" in2="s" operator="out" result="rim"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="pale"/><feMergeNode in="dark"/><feMergeNode in="rim"/></feMerge>
+<feComposite in2="SourceAlpha" operator="in"/>
+</filter>
+<linearGradient id="rs-lit"><stop stop-color="#2a1503" stop-opacity=".3"/><stop offset=".35" stop-color="#fff0c0" stop-opacity=".04"/><stop offset="1" stop-color="#fff3cc" stop-opacity=".3"/></linearGradient>
+<linearGradient id="rs-shade"><stop stop-color="#2a1503" stop-opacity=".14"/><stop offset="1" stop-color="#2a1503" stop-opacity=".42"/></linearGradient>
+<clipPath id="rs-panel"><path d="M0 0h200v520H0z"/></clipPath>
+<path id="rs-stream" d="M1200 62C1090 40 1000 100 890 96C760 92 650 88 560 150C470 212 462 300 520 370C590 455 700 560 850 580C980 600 1100 590 1200 600V330C1110 300 1040 350 960 346C850 340 800 303 730 292C650 280 640 228 700 190C770 146 860 160 940 150C1040 138 1100 96 1200 104z"/>
+<clipPath id="rs-bank"><use href="#rs-stream"/></clipPath>
+<g id="rs-eddy"><ellipse class="rinpa-school__eddy" rx="57" ry="37"/><path d="M0 0a6 4 0 0 1 12 0a12 8 0 0 1-24 0a18 12 0 0 1 36 0a24 16 0 0 1-48 0a30 20 0 0 1 60 0a36 24 0 0 1-72 0a42 28 0 0 1 84 0c0 44-60 44-120 36M-58 6C-62-40 10-52 90-36"/></g>
+<g id="rs-frond"><path d="M0 0C-6-6-18-4-20-12C-21-18-14-19-12-20C-20-22-24-30-19-34C-14-37-10-33-8-33C-12-40-8-50 0-54C8-50 12-40 8-33C10-33 14-37 19-34C24-30 20-22 12-20C14-19 21-18 20-12C18-4 6-6 0 0z"/><path class="rinpa-school__vein" d="M0-3V-45M-12-13L0-8 12-13M-13-30L0-22 13-30"/></g>
+<g id="rs-bloom"><circle class="rinpa-school__petals" r="22"/><circle class="rinpa-school__slits" r="14"/><circle class="rinpa-school__eye" r="5.5"/></g>
+<g id="rs-clump">
+<path class="rinpa-school__stem" d="M0 0C-4-60-30-90-50-132M0 0C4-70 6-120 2-178M0 0C10-50 36-80 58-116M0-8C-20-36-50-46-72-70M2-20Q18-40 28-62"/>
+<g class="rinpa-school__foliage rinpa-school__pooled">
+<use href="#rs-frond" transform="rotate(-78)"/><use href="#rs-frond" transform="rotate(76)"/><use href="#rs-frond" transform="translate(-4-8)rotate(-34)"/><use href="#rs-frond" transform="translate(12-38)rotate(62)"/><use href="#rs-frond" transform="translate(-14-66)rotate(-46)scale(.9)"/><use href="#rs-frond" transform="translate(38-84)rotate(84)scale(.8)"/><use href="#rs-frond" transform="translate(5-126)rotate(48)scale(.85)"/><use href="#rs-frond" transform="translate(4-134)rotate(-44)scale(.75)"/>
+</g>
+<use href="#rs-bloom" transform="translate(-50-132)scale(.94)"/><use href="#rs-bloom" transform="translate(2-178)"/><use href="#rs-bloom" transform="translate(6-112)scale(.9)"/><use href="#rs-bloom" transform="translate(28-60)scale(.84.62)"/>
+<use href="#rs-bloom" class="rinpa-school__bloom--alt" transform="translate(58-116)scale(.94)"/><use href="#rs-bloom" class="rinpa-school__bloom--alt" transform="translate(-72-70)scale(.9.66)"/>
+</g>
+<g id="rs-painting">
+<path fill="url(#rs-leaf)" d="M0 0h1200v520H0z"/>
+<use href="#rs-stream" class="rinpa-school__water rinpa-school__pooled"/>
+<g class="rinpa-school__current">
+<path d="M1200 67C1091 47 1005 105 896 102C772 100 664 95 577 155C490 214 485 298 545 361C615 437 718 534 863 552M1200 74C1093 56 1011 111 904 111C788 111 684 104 599 161C518 216 515 294 579 348C649 412 742 498 881 514C997 530 1103 509 1200 524M1200 80C1094 65 1018 117 912 120C804 122 703 114 622 168C545 219 545 291 612 336C682 388 766 463 898 477C1006 490 1104 462 1200 481M1200 87C1096 74 1024 123 920 128C820 133 722 123 644 174C572 222 575 288 646 323C716 364 790 428 916 440C1016 450 1106 416 1200 438M1200 94C1098 83 1030 129 928 137C836 144 741 132 666 180C599 224 605 285 680 311C750 339 814 393 934 402C1026 410 1108 370 1200 395M1200 100C1099 90 1036 134 935 145C850 153 758 140 686 186C623 226 631 282 709 300C779 318 835 362 949 369C1034 375 1109 329 1200 357"/>
+<use href="#rs-eddy" transform="translate(790 124)scale(.5)"/><use href="#rs-eddy" transform="translate(576 246)rotate(-72)scale(.95)"/><use href="#rs-eddy" transform="translate(752 408)rotate(34)"/><use href="#rs-eddy" transform="translate(972 440)scale(1.3)"/><use href="#rs-eddy" transform="translate(1122 408)rotate(-8)scale(.86)"/>
+</g>
+<path class="rinpa-school__moss rinpa-school__pooled" d="M0 452C50 428 150 428 190 470C230 440 330 436 372 486C410 474 470 490 500 520H0z"/>
+<use href="#rs-clump" transform="translate(115 505)scale(.92)"/>
+<use href="#rs-clump" class="rinpa-school__clump--turned" transform="translate(265 458)scale(-.92.92)"/>
+<use href="#rs-clump" transform="translate(432 500)scale(.92)"/>
+<use href="#rs-clump" class="rinpa-school__clump--turned" transform="translate(775 318)scale(.74)"/>
+<use href="#rs-clump" transform="translate(912 354)scale(-.82.82)"/>
+<use href="#rs-clump" class="rinpa-school__clump--turned" transform="translate(1052 346)scale(-.78.78)"/>
+<path class="rinpa-school__seal" d="M1143 236a12 12 0 1 0 24 0a12 12 0 1 0-24 0M1149 232h12M1155 229v14M1150 240h10"/>
+<path class="rinpa-school__frame rinpa-school__frame--silk" d="M13 13h1174v494H13z"/>
+<path class="rinpa-school__frame rinpa-school__frame--fillet" d="M18 18h1164v484H18z"/>
+<path class="rinpa-school__frame" d="M4.500 4.500h1191v511H4.500z"/>
+</g>
+</defs>
+<g class="rinpa-school__panel" transform="matrix(1 .06 0 1 0 0)"><use href="#rs-painting"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+<g class="rinpa-school__panel" transform="matrix(1 -.06 0 1 200 12)"><use href="#rs-painting" x="-200"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+<g class="rinpa-school__panel" transform="matrix(1 .06 0 1 400 0)"><use href="#rs-painting" x="-400"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+<g class="rinpa-school__panel" transform="matrix(1 -.06 0 1 600 12)"><use href="#rs-painting" x="-600"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+<g class="rinpa-school__panel" transform="matrix(1 .06 0 1 800 0)"><use href="#rs-painting" x="-800"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+<g class="rinpa-school__panel" transform="matrix(1 -.06 0 1 1000 12)"><use href="#rs-painting" x="-1000"/><path class="rinpa-school__light" d="M0 0h200v520H0z"/></g>
+</svg>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

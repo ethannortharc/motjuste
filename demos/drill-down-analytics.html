@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where the books went – Fernhollow Libraries</title>
+<style id="core">
+.drill-down-analytics{
+  --paper:#fdfaf0;  /* background of the columns */
+  --ink:#17301f;    /* text */
+  --tint:#e0e8d4;   /* rows you can open */
+  --hover:#cedbbf;  /* row under the pointer */
+  --path:#22603f;   /* selected rows */
+  --bar:#12301f;    /* path bar */
+  --mark:#e3b550;   /* path separators, focus ring */
+  --bar-h:56px;     /* height of the path bar */
+  --height:600px;   /* height when columns sit side by side */
+  --col:22;         /* width of columns 1-3 in %, the last takes the rest */
+  --level-1:"Region"; --level-2:"Town"; --level-3:"Branch"; --level-4:"Most borrowed"; /* column captions */
+  --hint:"Select a row to look inside"; /* shown beside the deepest open level */
+  position:relative; isolation:isolate; background:var(--paper); color:var(--ink);
+  font:500 15px/1.25 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums;
+
+  & *{box-sizing:border-box;margin:0;padding:0}
+  & section{--level:var(--level-1)}
+  & section section{--level:var(--level-2)}
+  & section section section{--level:var(--level-3)}
+  & section section section section{--level:var(--level-4)}
+
+  /* path: the first child of every level names its parent; choosing it closes what is below */
+  & section>:first-child{position:relative;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;background:var(--bar);color:#c3d3c0;font-size:16px}
+  & section>p,& section>label:has(:checked){color:#fff;font-weight:700}
+  & section>:first-child::after{content:var(--level);margin-left:auto;font-size:13px;font-weight:500}
+  & li section>:first-child::before{content:"›";color:var(--mark)}
+
+  /* rows: a radio opens the level that follows it */
+  & input{position:absolute;inset:0;width:100%;height:100%;appearance:none;opacity:0;cursor:pointer}
+  & ul{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px 0;list-style:none}
+  & ul>li{display:contents}
+  & li>label{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;background:var(--tint)}
+  & li>label:hover{background:var(--hover)}
+  & li>label:has(:checked){z-index:1;background:var(--path);color:#fff;font-weight:700}
+  & label:has(:focus-visible){outline:3px solid var(--mark);outline-offset:-3px}
+  & b{font-weight:inherit}
+  & li>section{display:none;order:1;grid-column:1/-1}
+  & li>label:has(:checked)+section{display:block}
+  & section:has(>label :checked)::after{content:var(--hint);display:block;padding:14px;color:#566a55}
+
+  /* last level: single records */
+  & ol{list-style:none}
+  & ol>li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--tint);font:17px/1.25 Charter,"Iowan Old Style",Georgia,serif}
+}
+@media (min-width:860px){
+  .drill-down-analytics{
+    height:var(--height); font-size:17px;
+    background:linear-gradient(var(--bar) var(--bar-h),var(--paper) 0);
+    & section{position:absolute;inset:0 auto 0 0;width:calc(var(--col)*1%)}
+    & section section{left:100%;width:100%}
+    & section:has(>ol){width:calc((100/var(--col) - 3)*100%)}
+    & section>:first-child{height:var(--bar-h);padding:0 24px;font-size:18px}
+    & section>label:not(:has(:checked)){text-decoration:underline 1px;text-underline-offset:5px}
+    & section>:first-child::after{position:absolute;left:24px;top:100%;line-height:38px;color:#566a55}
+    & li section>:first-child::before{content:"";position:absolute;box-sizing:border-box;width:calc(var(--bar-h)*.707);aspect-ratio:1;left:calc(12px - var(--bar-h)*.854);rotate:45deg;border:solid var(--mark);border-width:2px 2px 0 0}
+    & :is(ul,ol){display:flex;flex-direction:column;height:calc(100% - var(--bar-h) - 38px);margin-top:38px;padding:0}
+    & li>label{flex:var(--v) 1 0px;margin-right:3px;padding:14px 20px 14px 24px} /* height = share of the parent */
+    & li>label:has(:checked)::after{content:"";position:absolute;left:100%;top:14px;width:13px;height:24px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+    & li b{font-size:1.15em}
+    & section:has(>label :checked)::after{position:absolute;left:100%;top:calc(var(--bar-h) + 38px);width:100%;padding:14px 24px}
+    & ol{overflow:auto;padding:0 28px 0 24px}
+    & ol>li{flex:0 1 68px;padding:8px 0;border-width:1px 0 0;font-size:19px}
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  .drill-down-analytics li>section{animation:drill-down-analytics-open .28s ease-out}
+  @keyframes drill-down-analytics-open{from{translate:-14px;opacity:.4}}
+}
+</style>
+<style id="scene">
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#f3ecd9;color:#17301f;font:500 16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 32px;padding:18px 14px 16px}
+.top h1{margin:0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.top p{margin:0;font-size:15px;color:#4c604c}
+.drill-down-analytics{flex:1 0 auto}
+@media (min-width:860px){
+  .top{padding:24px 28px 22px 24px}
+  .top h1{font-size:32px}
+  .top p{font-size:16px}
+  .drill-down-analytics{height:auto;min-height:480px}
+}
+</style>
+</head>
+<body>
+<header class="top"><h1>Where the books went</h1><p>Fernhollow Libraries, 150k loans from January to June</p></header>
+<!-- use:start -->
+<div class="drill-down-analytics" role="group" aria-label="Loans by place">
+<section><label><input type="radio" name="r">All regions</label><ul>
+<li><label style="--v:56.5"><input type="radio" name="r">Harrow Vale<b>56.5k</b></label>
+ <section><label><input type="radio" name="a" checked>Harrow Vale</label><ul>
+ <li><label style="--v:33.3"><input type="radio" name="a">Tansley<b>33.3k</b></label>
+  <section><label><input type="radio" name="a1" checked>Tansley</label><ul>
+  <li><label style="--v:19.6"><input type="radio" name="a1">Market Cross<b>19.6k</b></label><section><p>Market Cross</p><ol><li>Moth Season<b>486</b><li>The Orchard Clock<b>451</b><li>Small Weather<b>397</b></ol></section>
+  <li><label style="--v:13.7"><input type="radio" name="a1">Abbey Yard<b>13.7k</b></label><section><p>Abbey Yard</p><ol><li>Nine Kinds of Hedge<b>342</b><li>Moth Season<b>318</b><li>The Bell Thief<b>276</b></ol></section>
+  </ul></section>
+ <li><label style="--v:23.2"><input type="radio" name="a">Wick Green<b>23.2k</b></label>
+  <section><label><input type="radio" name="a2" checked>Wick Green</label><ul>
+  <li><label style="--v:14.1"><input type="radio" name="a2">Station House<b>14.1k</b></label><section><p>Station House</p><ol><li>The Last Slow Train<b>365</b><li>Small Weather<b>301</b><li>Platform Birds<b>288</b></ol></section>
+  <li><label style="--v:9.1"><input type="radio" name="a2">Long Acre<b>9.1k</b></label><section><p>Long Acre</p><ol><li>Soil, Mostly<b>254</b><li>The Orchard Clock<b>239</b><li>Goat Diplomacy<b>206</b></ol></section>
+  </ul></section>
+ </ul></section>
+<li><label style="--v:48.2"><input type="radio" name="r" checked>North Coast<b>48.2k</b></label>
+ <section><label><input type="radio" name="b">North Coast</label><ul>
+ <li><label style="--v:15.3"><input type="radio" name="b">Orrin Bay<b>15.3k</b></label>
+  <section><label><input type="radio" name="b1" checked>Orrin Bay</label><ul>
+  <li><label style="--v:9.1"><input type="radio" name="b1">Lantern Hall<b>9.1k</b></label><section><p>Lantern Hall</p><ol><li>Bread for Lighthouses<b>273</b><li>The Salt Ledger<b>248</b><li>Moth Season<b>211</b></ol></section>
+  <li><label style="--v:6.2"><input type="radio" name="b1">West Pier<b>6.2k</b></label><section><p>West Pier</p><ol><li>How to Mend a Net<b>194</b><li>Letters to a Heron<b>172</b><li>Small Weather<b>145</b></ol></section>
+  </ul></section>
+ <li><label style="--v:13.1"><input type="radio" name="b">Skerry<b>13.1k</b></label>
+  <section><label><input type="radio" name="b2" checked>Skerry</label><ul>
+  <li><label style="--v:7.6"><input type="radio" name="b2">Chapel Row<b>7.6k</b></label><section><p>Chapel Row</p><ol><li>The Bell Thief<b>231</b><li>The Salt Ledger<b>219</b><li>Tidewater Arithmetic<b>180</b></ol></section>
+  <li><label style="--v:5.5"><input type="radio" name="b2">The Slip<b>5.5k</b></label><section><p>The Slip</p><ol><li>Eleven Quiet Harbours<b>177</b><li>How to Mend a Net<b>169</b><li>Moth Season<b>132</b></ol></section>
+  </ul></section>
+ <li><label style="--v:12.4"><input type="radio" name="b" checked>Pellam<b>12.4k</b></label>
+  <section><label><input type="radio" name="b3">Pellam</label><ul>
+  <li><label style="--v:5.1"><input type="radio" name="b3" checked>Quay Street<b>5.1k</b></label><section><p>Quay Street</p><ol><li>The Salt Ledger<b>212</b><li>A Field Guide to Fog<b>187</b><li>Eleven Quiet Harbours<b>164</b><li>Bread for Lighthouses<b>151</b><li>The Cartographer’s Aunt<b>138</b><li>Tidewater Arithmetic<b>126</b><li>Moth Season<b>117</b><li>How to Mend a Net<b>98</b><li>Letters to a Heron<b>91</b></ol></section>
+  <li><label style="--v:3.6"><input type="radio" name="b3">Old Mill<b>3.6k</b></label><section><p>Old Mill</p><ol><li>A Field Guide to Fog<b>143</b><li>Soil, Mostly<b>120</b><li>The Orchard Clock<b>104</b><li>Moth Season<b>88</b></ol></section>
+  <li><label style="--v:2.2"><input type="radio" name="b3">Harbour School<b>2.2k</b></label><section><p>Harbour School</p><ol><li>Goat Diplomacy<b>116</b><li>The Bell Thief<b>97</b><li>Platform Birds<b>72</b><li>Small Weather<b>58</b></ol></section>
+  <li><label style="--v:1.5"><input type="radio" name="b3">Fennel Road<b>1.5k</b></label><section><p>Fennel Road</p><ol><li>Nine Kinds of Hedge<b>64</b><li>The Salt Ledger<b>59</b><li>Letters to a Heron<b>41</b></ol></section>
+  </ul></section>
+ <li><label style="--v:7.4"><input type="radio" name="b">Marl Point<b>7.4k</b></label>
+  <section><label><input type="radio" name="b4" checked>Marl Point</label><ul>
+  <li><label style="--v:4.3"><input type="radio" name="b4">Lighthouse Lane<b>4.3k</b></label><section><p>Lighthouse Lane</p><ol><li>Bread for Lighthouses<b>158</b><li>A Field Guide to Fog<b>149</b><li>Small Weather<b>107</b></ol></section>
+  <li><label style="--v:3.1"><input type="radio" name="b4">Dune Road<b>3.1k</b></label><section><p>Dune Road</p><ol><li>Letters to a Heron<b>121</b><li>The Salt Ledger<b>110</b><li>Goat Diplomacy<b>76</b></ol></section>
+  </ul></section>
+ </ul></section>
+<li><label style="--v:27.9"><input type="radio" name="r">Eastmere<b>27.9k</b></label>
+ <section><label><input type="radio" name="c" checked>Eastmere</label><ul>
+ <li><label style="--v:16.4"><input type="radio" name="c">Dunmoor<b>16.4k</b></label>
+  <section><label><input type="radio" name="c1" checked>Dunmoor</label><ul>
+  <li><label style="--v:9.8"><input type="radio" name="c1">Corn Hall<b>9.8k</b></label><section><p>Corn Hall</p><ol><li>Soil, Mostly<b>290</b><li>The Last Slow Train<b>244</b><li>Moth Season<b>213</b></ol></section>
+  <li><label style="--v:6.6"><input type="radio" name="c1">Ferry Lane<b>6.6k</b></label><section><p>Ferry Lane</p><ol><li>Tidewater Arithmetic<b>201</b><li>Platform Birds<b>166</b><li>The Bell Thief<b>139</b></ol></section>
+  </ul></section>
+ <li><label style="--v:11.5"><input type="radio" name="c">Lode<b>11.5k</b></label>
+  <section><label><input type="radio" name="c2" checked>Lode</label><ul>
+  <li><label style="--v:6.9"><input type="radio" name="c2">Willow Walk<b>6.9k</b></label><section><p>Willow Walk</p><ol><li>Letters to a Heron<b>218</b><li>Small Weather<b>184</b><li>Nine Kinds of Hedge<b>150</b></ol></section>
+  <li><label style="--v:4.6"><input type="radio" name="c2">Sluice Street<b>4.6k</b></label><section><p>Sluice Street</p><ol><li>The Orchard Clock<b>147</b><li>Moth Season<b>133</b><li>Goat Diplomacy<b>95</b></ol></section>
+  </ul></section>
+ </ul></section>
+<li><label style="--v:17.4"><input type="radio" name="r">High Fells<b>17.4k</b></label>
+ <section><label><input type="radio" name="d" checked>High Fells</label><ul>
+ <li><label style="--v:10.2"><input type="radio" name="d">Garrow<b>10.2k</b></label>
+  <section><label><input type="radio" name="d1" checked>Garrow</label><ul>
+  <li><label style="--v:6.1"><input type="radio" name="d1">Smithy Brow<b>6.1k</b></label><section><p>Smithy Brow</p><ol><li>Goat Diplomacy<b>205</b><li>Small Weather<b>190</b><li>The Bell Thief<b>141</b></ol></section>
+  <li><label style="--v:4.1"><input type="radio" name="d1">Upper Town<b>4.1k</b></label><section><p>Upper Town</p><ol><li>A Field Guide to Fog<b>152</b><li>Moth Season<b>118</b><li>Soil, Mostly<b>89</b></ol></section>
+  </ul></section>
+ <li><label style="--v:7.2"><input type="radio" name="d">Stell<b>7.2k</b></label>
+  <section><label><input type="radio" name="d2" checked>Stell</label><ul>
+  <li><label style="--v:4.4"><input type="radio" name="d2">Beck Side<b>4.4k</b></label><section><p>Beck Side</p><ol><li>The Last Slow Train<b>160</b><li>Nine Kinds of Hedge<b>127</b><li>Platform Birds<b>93</b></ol></section>
+  <li><label style="--v:2.8"><input type="radio" name="d2">Kiln End<b>2.8k</b></label><section><p>Kiln End</p><ol><li>Small Weather<b>112</b><li>The Orchard Clock<b>86</b><li>Goat Diplomacy<b>71</b></ol></section>
+  </ul></section>
+ </ul></section>
+</ul></section>
+</div>
+<!-- use:end -->
+</body>
+</html>

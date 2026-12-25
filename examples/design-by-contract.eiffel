@@ -1,0 +1,39 @@
+class
+	CISTERN
+
+create
+	make
+
+feature {NONE} -- Initialization
+
+	make (initial_level: INTEGER)
+		require
+			fits: 0 <= initial_level and initial_level <= Capacity
+		do
+			level := initial_level
+		ensure
+			level_set: level = initial_level
+		end
+
+feature -- Access
+
+	Capacity: INTEGER = 500
+
+	level: INTEGER
+
+feature -- Basic operations
+
+	draw (litres: INTEGER)
+		require -- Caller's duty: draw (700) fails here, and the caller is to blame
+			positive: litres > 0
+			enough_water: litres <= level
+		do
+			level := level - litres
+		ensure -- Supplier's promise: if this fails, CISTERN is to blame
+			level_reduced: level = old level - litres
+		end
+
+invariant -- Holds before and after every public call
+	within_tank: 0 <= level and level <= Capacity
+
+end

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One loaf shop, two machines</title>
+<style id="scene">
+:root{
+  --sky:#d5e5e6;--ink:#2b1610;--crust:#8a3a1c;--flour:#fff3df;--gold:#ffbe2e;
+  --g:48px;--k:50px;--kw:96px;--t:28px;--peg:34px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sky)}
+body{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  background:var(--sky);color:var(--ink);
+  font-family:"Gill Sans","Gill Sans MT","Trebuchet MS",Verdana,sans-serif;
+  line-height:1.15;-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+ul{list-style:none}
+.order{position:relative;height:88px;flex:none;text-align:center;font-size:24px}
+.order::before{
+  content:"";position:absolute;left:25%;right:25%;top:34px;bottom:0;
+  border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0
+}
+.order span{
+  position:relative;display:inline-block;margin-top:20px;padding:0 20px;
+  line-height:30px;background:var(--sky)
+}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr}
+.m{
+  display:grid;min-width:0;
+  grid-template-rows:minmax(min-content,1fr) minmax(min-content,1.1fr) minmax(min-content,1fr)
+}
+.fennel{--os:#0f4a3f;--call:#c9f0dc}
+.basalt{--os:#46204f;--call:#f3d5f5}
+
+/* three columns that line up through every layer */
+.c{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+
+/* the app: the same loaf on both machines */
+.app{
+  margin:0 var(--g);background:var(--crust);color:var(--flour);
+  border-radius:120px 120px 0 0/84px 84px 0 0;
+  padding:20px 0 14px;text-align:center;
+  display:flex;flex-direction:column;justify-content:space-between
+}
+.cut{display:block;width:170px;height:26px;margin:0 auto}
+#cut{fill:none;stroke:#e39a5b;stroke-width:7;stroke-linecap:round}
+.app h2{font-size:58px;line-height:1;font-weight:700;letter-spacing:-.01em}
+.app small{display:block;font-size:18px;margin-top:6px;color:#ffd9ae}
+.app li{font-size:20px}
+
+/* the layer in between: flat on top, cut to fit underneath */
+.band{
+  background:var(--gold);display:grid;
+  grid-template-rows:minmax(74px,1.15fr) auto minmax(54px,1fr)
+}
+.up,.down{padding:0 var(--g)}
+.up span,.down span{position:relative;display:block}
+.band span::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;
+  background:var(--crust)
+}
+.down span::before{background:var(--os)}
+.band i{position:absolute;left:50%;transform:translateX(-50%)}
+.up i{
+  top:-1px;width:68px;height:var(--peg);background:var(--crust);
+  border-radius:0 0 34px 34px
+}
+.down i{top:calc(100% - 1px);width:var(--kw);height:var(--k);background:var(--gold)}
+.band span::after{
+  content:"";position:absolute;left:50%;top:0;width:var(--t);height:var(--t);
+  transform:translate(-50%,-50%)
+}
+.up span::after{
+  background:var(--crust);border-radius:50%;
+  animation:in 7.5s linear infinite
+}
+.down span::after{
+  background:var(--os);
+  animation:out 7.5s linear infinite
+}
+.basalt .down i,.basalt .down span::after{clip-path:polygon(0 0,100% 0,50% 100%)}
+.band span:nth-child(1)::after{animation-delay:-2.2s}
+.band span:nth-child(2)::after{animation-delay:-7.2s}
+.band span:nth-child(3)::after{animation-delay:-4.7s}
+.plate{
+  position:relative;z-index:2;margin:0 var(--g);padding:14px 8px;
+  background:var(--os);color:var(--gold);text-align:center;font-size:36px;line-height:1.1
+}
+
+/* the systems: different ground */
+.ground{
+  background:var(--os);color:#fff;text-align:center;
+  padding:calc(var(--k) + 14px) 0 26px;
+  display:flex;flex-direction:column;justify-content:space-between
+}
+.ground .c{padding:0 var(--g)}
+code{
+  font:600 20px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color:var(--call)
+}
+.ground h2{font-size:54px;line-height:1;font-weight:700}
+
+@keyframes in{
+  0%{top:14px}
+  42%,100%{top:calc(100% + 18px)}
+}
+@keyframes out{
+  0%,40%{top:-18px;opacity:1}
+  78%,93%{top:calc(100% + 18px);opacity:1}
+  100%{top:calc(100% + 18px);opacity:0}
+}
+
+@media (max-width:1000px){
+  :root{--g:24px}
+  .app h2,.ground h2{font-size:44px}
+  .app li,code{font-size:16px}
+  .plate{font-size:27px}
+}
+@media (max-width:760px){
+  :root{--g:12px;--k:27px;--kw:54px;--t:18px;--peg:19px}
+  .order{height:auto;font-size:15px}
+  .order::before{display:none}
+  .order span{margin:0;padding:9px 12px 0;line-height:20px}
+  main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .m{grid-template-rows:minmax(min-content,1fr) minmax(min-content,1.25fr) minmax(min-content,.95fr)}
+  .app{margin-top:10px;padding:9px 0 6px;border-radius:64px 64px 0 0/44px 44px 0 0}
+  .cut{display:none}
+  .app h2{font-size:30px}
+  .app small{font-size:13px;margin-top:1px}
+  .app li{font-size:14px}
+  .band{grid-template-rows:minmax(50px,1.2fr) auto minmax(34px,1fr)}
+  .up i{width:38px;border-radius:0 0 19px 19px}
+  .plate{font-size:21px;padding:6px}
+  .ground{padding:calc(var(--k) + 7px) 0 11px}
+  code{font-size:13px}
+  .ground h2{font-size:29px}
+  @keyframes in{
+    0%{top:8px}
+    42%,100%{top:calc(100% + 12px)}
+  }
+  @keyframes out{
+    0%,40%{top:-12px;opacity:1}
+    78%,93%{top:calc(100% + 9px);opacity:1}
+    100%{top:calc(100% + 9px);opacity:0}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .band span::after{animation:none!important}
+  .up span::after{top:68%}
+  .down span::after{top:52%}
+}
+</style>
+</head>
+<body>
+<p class="order"><span><b>Scheduler:</b> run 2 copies of loaf-orders</span></p>
+<main>
+  <section class="m fennel" aria-label="loaf-orders on a Fennel OS machine">
+    <div class="app">
+      <svg class="cut" viewBox="0 0 170 26" aria-hidden="true"><path id="cut" d="M22 21 48 5M72 21 98 5M122 21 148 5"/></svg>
+      <div><h2>loaf-orders</h2><small>the app, version 2.1</small></div>
+      <ul class="c"><li>open my files</li><li>512 MB memory</li><li>start, walled off</li></ul>
+    </div>
+    <div class="band">
+      <div class="c up"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <p class="plate">translates to <b>Fennel</b></p>
+      <div class="c down"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div>
+    <div class="ground">
+      <ul class="c"><li><code>mount()</code></li><li><code>set_limit()</code></li><li><code>clone()</code></li></ul>
+      <h2>Fennel OS</h2>
+    </div>
+  </section>
+  <section class="m basalt" aria-label="loaf-orders on a Basalt OS machine">
+    <div class="app">
+      <svg class="cut" viewBox="0 0 170 26" aria-hidden="true"><use href="#cut"/></svg>
+      <div><h2>loaf-orders</h2><small>the app, version 2.1</small></div>
+      <ul class="c"><li>open my files</li><li>512 MB memory</li><li>start, walled off</li></ul>
+    </div>
+    <div class="band">
+      <div class="c up"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <p class="plate">translates to <b>Basalt</b></p>
+      <div class="c down"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div>
+    <div class="ground">
+      <ul class="c"><li><code>AttachDisk</code></li><li><code>JobQuota</code></li><li><code>NewSilo</code></li></ul>
+      <h2>Basalt OS</h2>
+    </div>
+  </section>
+</main>
+</body>
+</html>

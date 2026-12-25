@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larkfield Choir Night: twenty clips, one converter</title>
+<style id="scene">
+:root{--bg:#ebe7f1;--ink:#2b1d3a;--rush:#ee5128;--calm:#8070b8;--deep:#54438c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+main{min-height:100vh;display:grid;place-items:center;overflow:hidden}
+svg{display:block;width:1200px;height:720px;overflow:visible;font-family:var(--sans);fill:var(--ink)}
+.big{font:700 42px/1 var(--serif);letter-spacing:-.01em}
+.name{font:700 34px/1 var(--serif);letter-spacing:-.01em}
+.mid{font-size:22px;transform:translateY(34px)}
+.sm{font-size:17px}
+.hot{fill:#cf3a12}
+.e{text-anchor:end}
+.c{text-anchor:middle}
+.w{fill:#fff;font-weight:600;font-size:20px}
+.dash{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:7 6;fill:none}
+.base{stroke:var(--ink);stroke-width:2.5;fill:none}
+.track{stroke:#b9aecb;stroke-width:2;fill:none}
+
+/* placing the parts, wide */
+.title{transform:translate(790px,98px)}
+.crowd{transform:translate(60px,48px)}
+.lane{transform:translate(522px,68px)}
+.in{transform:translate(60px,600px)}
+.out{transform:translate(790px,600px)}
+.tube{transform:translate(580px,650px)}
+.olane{transform:translate(608px,657px)}
+.conv{transform:translate(700px,646px)}
+.hin{transform:translate(222px,306px)}
+.hout{transform:translate(790px,410px)}
+.limit{transform:translate(434px,468px)}
+.wait{transform:translate(630px,330px)}
+.ax1{transform:translate(60px,628px)}
+.ax2{transform:translate(790px,628px)}
+.ax text:first-child{transform:translateX(90px)}
+.ax text:last-child{transform:translateX(342px)}
+
+/* resting state: end of 21:01, twelve clips waiting */
+.strip{transform:translateY(240px)}
+.b3,.b4,.b5,.b6{transform:translateY(-480px)}
+.traffic{transform:translateX(504px)}
+.now{transform:translateX(36px)}
+.late{opacity:0}
+
+/* one minute = 4 s; the converter takes one clip each second */
+.strip,.traffic,.now,.late,.strip>*{animation:24s linear -6.4s infinite}
+.strip{animation-name:drain}
+.traffic{animation-name:arrive}
+.now{animation-name:minute;animation-timing-function:steps(6,end)}
+.late{animation-name:late}
+.strip>*{animation-timing-function:ease-in}
+.strip>.b1{animation-name:b1}.strip>.b2{animation-name:b2}.strip>.b3{animation-name:b3}
+.strip>.b4{animation-name:b4}.strip>.b5{animation-name:b5}.strip>.b6{animation-name:b6}
+.even{animation:even 1s linear infinite}
+@keyframes drain{from{transform:translateY(0)}to{transform:translateY(720px)}}
+@keyframes arrive{from{transform:translateX(0)}to{transform:translateX(1512px)}}
+@keyframes minute{from{transform:translateX(0)}to{transform:translateX(216px)}}
+@keyframes even{from{transform:translateX(0)}to{transform:translateX(72px)}}
+@keyframes late{0%,83.3%{opacity:0}84%,100%{opacity:1}}
+@keyframes b1{0%,1%{transform:translateY(-480px)}8%,100%{transform:translateY(0)}}
+@keyframes b2{0%,18%{transform:translateY(-480px)}25%,100%{transform:translateY(0)}}
+@keyframes b3{0%,34%{transform:translateY(-480px)}41%,100%{transform:translateY(0)}}
+@keyframes b4{0%,51%{transform:translateY(-480px)}57%,100%{transform:translateY(0)}}
+@keyframes b5{0%,67%{transform:translateY(-480px)}74%,100%{transform:translateY(0)}}
+@keyframes b6{0%,84%{transform:translateY(-480px)}91%,100%{transform:translateY(0)}}
+
+@media (min-width:1700px) and (min-height:980px){svg{transform:scale(1.32)}}
+@media (max-width:1199px){
+svg{width:360px;height:730px}
+.big{font-size:27px}.name{font-size:25px}.mid{font-size:16px;transform:translateY(23px)}
+.sm{font-size:14px}
+.title{transform:translate(14px,30px)}
+.crowd{transform:translate(14px,84px)}
+.lane{transform:translate(244px,96px) scale(.6)}
+.in{transform:translate(14px,410px) scale(.6)}
+.out{transform:translate(14px,622px) scale(.6)}
+.tube{transform:translate(296px,665px)}
+.olane{transform:translate(-834px,672px)}
+.even{animation-direction:reverse}
+.conv{transform:translate(78px,661px)}
+.hin{transform:translate(112px,236px)}
+.hout{transform:translate(14px,492px)}
+.limit{transform:translate(242px,329px)}
+.wait{display:none}
+.ax1{transform:translate(14px,432px)}
+.ax2{transform:translate(14px,644px)}
+.ax text:first-child{transform:translateX(54px)}
+.ax text:last-child{transform:translateX(205px)}
+}
+@media (min-width:700px) and (max-width:1199px) and (min-height:980px){svg{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.strip,.strip>*,.traffic,.now,.late,.even{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<svg role="img" aria-label="Twenty video clips are uploaded in two minutes. They wait in a queue, and the converter takes them out at a steady four a minute, spread over five minutes.">
+<defs>
+<path id="play" d="M14 9.5l9 5.5-9 5.5z" fill="#fff"/>
+<g id="ro"><rect x="2.5" y="2.5" width="31" height="25" rx="4" fill="#ee5128"/><use href="#play"/></g>
+<g id="ca"><rect x="2.5" y="2.5" width="31" height="25" rx="4" fill="#8070b8"/><use href="#play"/></g>
+<pattern id="o" width="36" height="30" patternUnits="userSpaceOnUse"><use href="#ro"/></pattern>
+<pattern id="v" width="36" height="30" patternUnits="userSpaceOnUse"><use href="#ca"/></pattern>
+<pattern id="o2" width="72" height="30" patternUnits="userSpaceOnUse"><use href="#ro" x="18"/></pattern>
+<pattern id="v2" width="72" height="30" patternUnits="userSpaceOnUse"><use href="#ca" x="18"/></pattern>
+<clipPath id="k1"><rect x="-900" y="0" width="900" height="90"/></clipPath>
+<clipPath id="k2"><rect x="0" y="-480" width="36" height="482"/></clipPath>
+<clipPath id="k3"><rect x="0" y="0" width="1100" height="30"/></clipPath>
+</defs>
+
+<g class="title"><text class="name">Larkfield Choir Night</text><text class="mid">21:00, last song. Everyone uploads.</text></g>
+<text class="crowd sm">Uploads from the crowd</text>
+
+<!-- bursts coming in -->
+<g class="lane">
+<path class="track" d="M-900 95H0"/>
+<g clip-path="url(#k1)"><g class="traffic">
+<path fill="url(#o)" d="M0 0V90H-108V60H-144V0ZM-252 0V90H-360V0ZM-1512 0V90H-1620V60H-1656V0ZM-1764 0V90H-1872V0Z"/>
+<path fill="url(#v)" d="M-504 0V90H-540V0ZM-756 30V60H-792V30ZM-1008 30V60H-1080V30ZM-1260 30V60H-1296V30ZM-2016 0V90H-2052V0ZM-2268 30V60H-2304V30Z"/>
+</g></g>
+</g>
+
+<!-- clips uploaded, minute by minute -->
+<g class="in">
+<path fill="url(#v)" d="M0 0V-60H36V-30H72V0ZM144 0V-90H180V-30H216V-60H252V-30H288V-60H324V-30H360V0Z"/>
+<path fill="url(#o)" d="M72 0V-330H108V-270H144V0Z"/>
+<path class="base" d="M-8 2H368"/><path class="dash" d="M-14-120H374"/>
+<rect class="now" x="74" y="5" width="32" height="6"/>
+</g>
+<g class="hin"><text class="big hot">20 clips</text><text class="mid">in 2 minutes</text></g>
+<text class="limit sm e">converter’s limit: 4</text>
+<g class="ax ax1 sm c"><text>21:00</text><text>21:07</text></g>
+
+<!-- even stream going out -->
+<g class="olane">
+<path class="track" d="M0 33H1100"/>
+<g clip-path="url(#k3)"><g class="even">
+<rect x="-72" width="1244" height="30" fill="url(#o2)"/>
+<rect class="late" x="-72" width="1244" height="30" fill="url(#v2)"/>
+</g></g>
+</g>
+
+<!-- the queue -->
+<g class="tube">
+<rect x="-30" y="-480" width="60" height="482" fill="#fff"/>
+<g transform="translate(-18)" clip-path="url(#k2)"><g class="strip">
+<rect class="b1" y="-330" width="36" height="330" fill="url(#o)"/>
+<rect class="b2" y="-600" width="36" height="270" fill="url(#o)"/>
+<rect class="b3" y="-690" width="36" height="90" fill="url(#v)"/>
+<rect class="b4" y="-720" width="36" height="30" fill="url(#v)"/>
+<rect class="b5" y="-780" width="36" height="60" fill="url(#v)"/>
+<rect class="b6" y="-810" width="36" height="30" fill="url(#v)"/>
+</g></g>
+<path d="M-62-585H62V-506L34-476V44H-34V-476L-62-506ZM-28-476V0H28V-476Z" fill-rule="evenodd"/>
+<text class="w c" y="-534">Queue</text>
+</g>
+<text class="wait sm">waiting their turn</text>
+
+<g class="conv"><rect width="150" height="52" rx="5" fill="#54438c"/><text class="w c" x="75" y="33">Converter</text></g>
+
+<!-- clips converted, minute by minute -->
+<g class="out">
+<path fill="url(#v)" d="M0 0V-60H36V-30H72V0ZM252 0V-120H324V-60H360V0Z"/>
+<path fill="url(#o)" d="M72 0V-120H252V0Z"/>
+<path class="base" d="M-8 2H368"/><path class="dash" d="M-14-121H374"/>
+<rect class="now" x="74" y="5" width="32" height="6"/>
+</g>
+<g class="hout"><text class="big hot">The same 20</text><text class="mid">in 5 minutes</text></g>
+<g class="ax ax2 sm c"><text>21:00</text><text>21:07</text></g>
+</svg>
+</main>
+</body>
+</html>

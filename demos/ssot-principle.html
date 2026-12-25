@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The evening boat to Holm</title>
+<style id="scene">
+:root{--navy:#0f3550;--fog:#d8e3e6;--sun:#ffce1f;--dim:#a3bfce;--red:#d5432b;
+--num:"DIN Alternate","Bahnschrift","Helvetica Neue",Arial,sans-serif;
+--txt:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fog);color:var(--navy);font:500 16px/1.35 var(--txt)}
+.stage{position:relative;width:100%;height:100vh;min-height:680px;overflow:hidden}
+
+/* channels that carry the value */
+svg{position:absolute;inset:0;width:100%;height:100%}
+svg path{fill:none;vector-effect:non-scaling-stroke}
+.pipe{stroke:var(--navy);stroke-width:18}
+.dots{stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 20;animation:flow 1.5s linear infinite}
+.tall{display:none}
+@keyframes flow{from{stroke-dashoffset:20.1}to{stroke-dashoffset:0}}
+
+/* the value: always the same yellow plate */
+.v{display:inline-block;background:var(--sun);color:var(--navy);font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;border-radius:4px;padding:0 .28em}
+.t{display:inline-grid}
+.t i{grid-area:1/1;font-style:normal;animation:flip 16s linear infinite;animation-delay:var(--d)}
+.t i+i{transform:scaleY(0);animation-delay:calc(var(--d) - 8s)}
+@keyframes flip{0%{transform:scaleY(0)}1.5%,48.5%{transform:scaleY(1)}50%,100%{transform:scaleY(0)}}
+
+/* the register */
+.reg{--d:-3s;position:absolute;z-index:1;left:0;top:0;width:44%;height:100%;padding-left:56px;background:var(--navy);color:#fff;display:grid;grid-template:1fr auto 1fr/minmax(0,1fr)}
+.up,.lo{display:flex;flex-direction:column;padding-right:32px}
+.up{padding-top:40px}
+h1{font:700 30px/1.2 var(--num);margin-bottom:auto}
+.r{display:flex;gap:18px;font-size:18px;line-height:43px;color:var(--dim);border-top:1px solid #ffffff2e;font-variant-numeric:tabular-nums}
+.r :last-child{margin-left:auto}
+.r.on{color:#fff;font-size:22px;font-weight:600;line-height:52px}
+s{text-decoration:line-through 2px #ff8468}
+.reg .v{width:calc(50vw - 56px);font-size:min(15.6vw,31vh);line-height:1.14;text-align:center;border-radius:8px;padding:0}
+.note{font-size:20px;font-weight:600;padding:18px 0 22px}
+
+/* everything that reads it */
+.o{position:absolute;z-index:1;left:62%;width:min(34vw,520px);top:var(--y);transform:translateY(-50%)}
+.o h2{position:absolute;bottom:100%;left:0;color:var(--navy);font:600 16px/1 var(--txt);padding-bottom:8px}
+.board{--y:15.5%;--d:-1.9s;background:#0a141b;border-radius:6px;padding:18px;display:flex;gap:5px;align-items:center}
+.board>i{width:40px;font:700 34px/56px var(--num);text-align:center;color:#eef4f5;border-radius:4px;background:linear-gradient(#2a3a45 49%,#0a141b 49% 51%,#33454f 51%)}
+.board .v{margin-left:auto;font-size:36px;line-height:56px}
+.ticket{--y:39%;--d:-1.6s;background:#fff;display:flex;align-items:stretch}
+.ticket div{padding:20px 22px}
+.ticket strong{display:block;font-size:22px}
+.stub{position:relative;margin-left:auto;border-left:2px dashed #9fb4bc}
+.stub:before,.stub:after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:var(--fog);top:-9px}
+.stub:after{top:auto;bottom:-9px}
+.stub .v{display:block;font-size:34px;line-height:1.3}
+.msg{--y:62%;--d:-1.3s;background:#1b6670;color:#fff;border-radius:24px 24px 24px 4px;padding:18px 22px;font-size:18px;line-height:1.65}
+.msg .v{font-size:22px;line-height:1.3}
+
+/* the copy nobody feeds */
+.stray{--y:86%;display:flex;gap:26px;align-items:center;color:#48616d}
+.chalk{flex:none;width:176px;padding:12px 0 14px;text-align:center;background:#434b4e;border:7px solid #a5a099;color:#e3e6e4;font:400 18px/1.3 "Chalkboard SE","Segoe Print","Bradley Hand",cursive;transform:rotate(-4deg)}
+.chalk b{display:table;margin:0 auto;position:relative;font-size:36px;font-weight:400;line-height:1.25}
+.chalk b:after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:4px;background:#ff6a4d;transform:rotate(-8deg)}
+.stray strong{display:block;color:var(--navy)}
+.stray em{display:block;font-style:normal;font-weight:700;color:#a92f1a}
+
+@media (max-width:999px){
+.stage{min-height:780px}
+.wide{display:none}.tall{display:block}
+.pipe{stroke-width:12}.dots{stroke-width:5}
+.reg{width:100%;height:36%;padding:16px 16px 0;background:linear-gradient(var(--navy),var(--navy)) 0 0/100% calc(100% - 34px) no-repeat;display:flex;flex-direction:column}
+.up,.lo{padding:0}
+h1{font-size:22px;margin-bottom:6px}
+.up .r:nth-of-type(1),.lo .r{display:none}
+.r{font-size:15px;line-height:30px}
+.r.on{font-size:17px;line-height:34px}
+.note{font-size:15px;padding:7px 0 3px;margin-left:calc(20% - 12px);line-height:18px;color:var(--navy)}
+.reg .v{width:100%;margin-top:auto;font-size:112px;line-height:126px}
+.o{left:20%;width:calc(80% - 16px)}
+.o h2{font-size:14px;padding-bottom:5px}
+.board{--y:44.3%;padding:9px 12px;gap:4px}
+.board>i{width:30px;font-size:25px;line-height:44px}
+.board .v{font-size:27px;line-height:44px}
+.ticket{--y:57.7%;font-size:14px}
+.ticket div{padding:12px 14px}
+.ticket strong{font-size:17px}
+.stub .v{font-size:26px}
+.msg{--y:71.7%;padding:11px 15px;font-size:15px;line-height:1.6;border-radius:18px 18px 18px 4px}
+.msg .v{font-size:18px}
+.stray{--y:89%;gap:18px;font-size:14px}
+.chalk{width:122px;padding:8px 0 9px;border-width:5px;font-size:15px}
+.chalk b{font-size:27px}
+}
+@media (prefers-reduced-motion:reduce){.dots,.t i{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path class="pipe" d="M49 45C57 45 54 15.5 62.5 15.5M49 50C56 50 55 39 62.5 39M49 55C56 55 55 62 62.5 62"/>
+<path class="dots" d="M49 45C57 45 54 15.5 62.5 15.5M49 50C56 50 55 39 62.5 39M49 55C56 55 55 62 62.5 62"/>
+</svg>
+<svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+<path class="pipe" d="M15 34V41.3Q15 44.3 21 44.3M10.5 34V54.7Q10.5 57.7 16.5 57.7H21M6 34V68.7Q6 71.7 12 71.7H21"/>
+<path class="dots" d="M15 34V41.3Q15 44.3 21 44.3M10.5 34V54.7Q10.5 57.7 16.5 57.7H21M6 34V68.7Q6 71.7 12 71.7H21"/>
+</svg>
+
+<section class="reg">
+<div class="up">
+<h1>Harbour register</h1>
+<p class="r"><span>5</span><span>Holm to Skerra</span><span>14:20</span></p>
+<p class="r"><span>6</span><span>Skerra to Holm</span><span>16:05</span></p>
+<p class="r on"><span>7</span><span>Skerra to Holm</span><s>17:40</s></p>
+</div>
+<div class="v">18:<span class="t"><i>10</i><i aria-hidden="true">25</i></span></div>
+<div class="lo">
+<p class="note">Written once, here. The rest just read it.</p>
+<p class="r"><span>8</span><span>Holm to Skerra</span><span>19:15</span></p>
+<p class="r"><span>9</span><span>Skerra to Holm</span><span>20:40</span></p>
+</div>
+</section>
+
+<article class="o board">
+<h2>Quay board</h2>
+<i>H</i><i>O</i><i>L</i><i>M</i>
+<span class="v">18:<span class="t"><i>10</i><i aria-hidden="true">25</i></span></span>
+</article>
+
+<article class="o ticket">
+<h2>Ticket</h2>
+<div><strong>Skerra to Holm</strong>1 adult, 1 bicycle</div>
+<div class="stub">Departs<span class="v">18:<span class="t"><i>10</i><i aria-hidden="true">25</i></span></span></div>
+</article>
+
+<article class="o msg">
+<h2>Text message</h2>
+<p>Your boat to Holm leaves at <span class="v">18:<span class="t"><i>10</i><i aria-hidden="true">25</i></span></span> today. See you on the quay.</p>
+</article>
+
+<article class="o stray">
+<div class="chalk">Boat to Holm<b>17:40</b></div>
+<p><strong>Café chalkboard</strong>Copied by hand.<em>The register wins.</em></p>
+</article>
+</main>
+</body>
+</html>

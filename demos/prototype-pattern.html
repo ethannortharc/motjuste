@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One carp streamer, three copies</title>
+<style id="scene">
+:root{--u:min(1vw,1.6vh);--ink:#17204a;--sky:#dcebf2;--loft:#f2674a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{position:relative;background:var(--sky);color:var(--ink);font-family:"Avenir Next",Avenir,"Segoe UI","Trebuchet MS",Verdana,sans-serif;line-height:1.2}
+svg{display:block;overflow:visible}
+.defs{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden}
+.loft{position:absolute;left:0;top:0;height:100%;width:calc(50vw - 8*var(--u));background:var(--loft)}
+.pole{position:absolute;left:calc(50vw - 47.8*var(--u));width:calc(.6*var(--u));top:0;height:100%;background:var(--ink)}
+main{position:absolute;width:calc(100*var(--u));height:calc(62.5*var(--u));left:calc(50vw - 50*var(--u));top:calc(50vh - 31.25*var(--u))}
+main>*{position:absolute}
+h1{left:calc(6*var(--u));top:calc(5*var(--u));font-size:calc(3.4*var(--u));font-weight:500;letter-spacing:-.02em;white-space:nowrap;line-height:1.15}
+h1 b{font-weight:800}
+.sub{left:calc(6*var(--u));top:calc(9.7*var(--u));font-size:max(13px,calc(1.6*var(--u)));font-weight:500}
+dl{left:calc(6*var(--u));top:calc(47.5*var(--u));font-size:max(13px,calc(1.8*var(--u)));line-height:calc(3.4*var(--u))}
+dl div{display:flex}
+dt{width:calc(7.2*var(--u));font-weight:500}
+dd{font-weight:800}
+.one{left:calc(4*var(--u));top:calc(21.7*var(--u));width:calc(34*var(--u))}
+.way{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:7 6}
+.wide{left:calc(38*var(--u));top:0;width:calc(18*var(--u))}
+.tall{display:none}
+.c{left:calc(56*var(--u));top:calc(var(--t)*var(--u));width:calc(24*var(--u));--x:-52;--s:1.4167}
+.c1{--t:4.3;--y:17.4;--d:-11s}
+.c2{--t:24.5;--y:-2.8;--d:-7s}
+.c3{--t:44.8;--y:-23.1;--d:-3s}
+.c svg{width:100%;transform-origin:0 0}
+figcaption{position:absolute;left:calc(26*var(--u));top:calc(3.3*var(--u));white-space:nowrap;font-size:max(13px,calc(1.6*var(--u)));font-weight:500}
+figcaption s{margin-left:.35em;opacity:.75}
+figcaption strong{display:block;font-size:calc(3.6*var(--u));font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.old{opacity:0}
+
+@media (max-aspect-ratio:1/1){
+:root{--u:min(1vw,.4878vh)}
+.loft{width:100%;height:calc(50vh + 17.5*var(--u))}
+.pole{left:calc(50vw - 46*var(--u));width:calc(1.4*var(--u));height:calc(50vh + 17.5*var(--u))}
+main{height:calc(205*var(--u));top:calc(50vh - 102.5*var(--u))}
+h1{left:calc(11*var(--u));top:calc(9*var(--u));font-size:calc(9*var(--u))}
+.sub{left:calc(11*var(--u));top:calc(21*var(--u));font-size:max(13px,calc(4.1*var(--u)))}
+dl{left:calc(11*var(--u));top:calc(37*var(--u));display:flex;gap:calc(9*var(--u));font-size:max(13px,calc(4.2*var(--u)));line-height:1.3}
+dl div{display:block}
+dt{width:auto}
+.one{left:calc(10*var(--u));top:calc(59*var(--u));width:calc(86*var(--u))}
+.wide{display:none}
+.tall{display:block;left:0;top:calc(110*var(--u));width:calc(100*var(--u));stroke-width:.6;stroke-dasharray:1.5 1.2}
+.c{top:calc(149*var(--u));width:calc(31*var(--u));--y:-90;--s:2.774}
+.c1{left:calc(1.5*var(--u));--x:8.5}
+.c2{left:calc(34.5*var(--u));--x:-24.5}
+.c3{left:calc(67.5*var(--u));--x:-57.5}
+figcaption{left:0;width:100%;top:calc(22*var(--u));text-align:center;font-size:max(13px,calc(3.5*var(--u)))}
+figcaption s{display:block;margin:0}
+figcaption strong{font-size:calc(6.6*var(--u))}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.c svg{animation:fly 12s var(--d) infinite}
+.new{animation:come 12s var(--d) infinite}
+.old{animation:go 12s var(--d) infinite}
+}
+@keyframes fly{
+0%{opacity:0;transform:translate(calc(var(--x)*var(--u)),calc(var(--y)*var(--u))) scale(var(--s))}
+2%{opacity:1;transform:translate(calc(var(--x)*var(--u)),calc(var(--y)*var(--u))) scale(var(--s));animation-timing-function:ease-in-out}
+15%,95%{opacity:1;transform:translate(0,0) scale(1)}
+100%{opacity:0;transform:translate(0,0) scale(1)}
+}
+@keyframes come{0%,21%{opacity:0}26%,95%{opacity:1}100%{opacity:0}}
+@keyframes go{0%,21%{opacity:1}26%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<path id="body" d="M14 42C110 16 230 38 300 64L390 22L362 92L390 162L300 120C230 146 110 168 14 142Z"/>
+<clipPath id="cut"><use href="#body"/></clipPath>
+<pattern id="ps" width="40" height="36" patternUnits="userSpaceOnUse" y="2">
+<path d="M0 0a17 18 0 0 1 0 36M20-18a17 18 0 0 1 0 36M20 18a17 18 0 0 1 0 36" fill="none" stroke="#fff6e6" stroke-width="4"/>
+</pattern>
+<pattern id="pt" width="42" height="40" patternUnits="userSpaceOnUse" x="6"><path d="M0 0h20v40H0z" fill="#fff6e6"/></pattern>
+<g id="scales" clip-path="url(#cut)"><path d="M90 0h209v190H90z" fill="url(#ps)"/></g>
+<g id="stripes" clip-path="url(#cut)"><path d="M90 0h209v190H90z" fill="url(#pt)"/></g>
+<g id="top" stroke="#17204a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g clip-path="url(#cut)"><circle cx="20" cy="92" r="100" fill="#fff6e6"/></g>
+<path d="M314 80l50-27M318 92h30M314 104l50 27" stroke="#fff6e6"/>
+<path d="M299 64v56"/>
+<use href="#body" fill="none"/>
+<ellipse cx="14" cy="92" rx="9" ry="50" fill="#17204a"/>
+<circle cx="70" cy="78" r="25" fill="#f7bd35"/>
+<circle cx="70" cy="78" r="14" fill="#fff"/>
+<circle cx="68" cy="78" r="6" fill="#17204a"/>
+<path d="M138 108C170 104 214 128 226 178C186 180 146 156 138 108Z" fill="#f7bd35"/>
+</g>
+<g id="fins" fill="#f7bd35" stroke="#17204a" stroke-width="4" stroke-linejoin="round">
+<path d="M136 40C156 6 196-15 240-14C228 8 232 30 246 52Z"/>
+<path d="M234 134C244 160 268 184 300 186C290 162 288 140 294 116Z"/>
+</g>
+<g id="carp"><use href="#body" fill="#3044b4"/><use href="#scales"/><use href="#top"/></g>
+<marker id="tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#17204a" stroke="none"/></marker>
+</defs>
+</svg>
+
+<div class="loft"></div>
+<div class="pole"></div>
+<main>
+<h1>original<b>.clone()</b></h1>
+<p class="sub">sewn by hand, once</p>
+<dl>
+<div><dt>colour</dt><dd>indigo</dd></div>
+<div><dt>pattern</dt><dd>scales</dd></div>
+<div><dt>fins</dt><dd>1</dd></div>
+</dl>
+
+<svg class="way wide" viewBox="0 0 180 625" aria-hidden="true">
+<path marker-end="url(#tip)" d="M8 290C70 270 60 110 162 110"/><path marker-end="url(#tip)" d="M8 312H162"/><path marker-end="url(#tip)" d="M8 334C70 354 60 515 162 515"/>
+</svg>
+<svg class="way tall" viewBox="0 0 100 37" aria-hidden="true">
+<path marker-end="url(#tip)" d="M46 1C44 18 17 12 17 33"/><path marker-end="url(#tip)" d="M50 1V33"/><path marker-end="url(#tip)" d="M54 1C56 18 83 12 83 33"/>
+</svg>
+
+<svg class="one" viewBox="0 -20 400 230" role="img" aria-label="The original carp streamer, tied to its pole: indigo, scales, one fin">
+<path d="M14 44L-17 92L14 140" fill="none" stroke="#17204a" stroke-width="3"/>
+<use href="#carp"/>
+</svg>
+
+<figure class="c c1">
+<svg viewBox="0 -20 400 230" role="img" aria-label="A copy, recoloured jade">
+<use href="#body" fill="#3044b4"/><use class="new" href="#body" fill="#0c9470"/><use href="#scales"/><use href="#top"/>
+</svg>
+<figcaption class="new">colour <s>indigo</s><strong>jade</strong></figcaption>
+</figure>
+
+<figure class="c c2">
+<svg viewBox="0 -20 400 230" role="img" aria-label="A copy, with stripes instead of scales">
+<use href="#body" fill="#3044b4"/><use class="old" href="#scales"/><use class="new" href="#stripes"/><use href="#top"/>
+</svg>
+<figcaption class="new">pattern <s>scales</s><strong>stripes</strong></figcaption>
+</figure>
+
+<figure class="c c3">
+<svg viewBox="0 -20 400 230" role="img" aria-label="A copy, with three fins instead of one">
+<use class="new" href="#fins"/><use href="#carp"/>
+</svg>
+<figcaption class="new">fins <s>1</s><strong>3</strong></figcaption>
+</figure>
+</main>
+</body>
+</html>

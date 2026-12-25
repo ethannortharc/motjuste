@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ines borrows a drill: the Quarry Lane tool shed wall</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16292b;--wall:#234a4c;--gap:10px}
+html,body{height:100%}
+body{
+  background:var(--wall) radial-gradient(circle,#1c3f41 2px,transparent 2.6px) 0 0/26px 26px;
+  color:#eaf2f0;
+  font:500 15px/1.25 "Avenir Next","Segoe UI",Ubuntu,"Helvetica Neue",sans-serif
+}
+ol{list-style:none;display:grid;gap:var(--gap)}
+main{
+  min-height:100%;padding:26px 28px 28px;
+  display:grid;gap:12px;
+  grid-template-rows:auto auto auto 1.6fr 1fr 1fr
+}
+h1{font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em;padding:0 14px 4px}
+section{
+  position:relative;padding:0 14px;
+  display:grid;grid-template-columns:158px minmax(0,1fr);align-items:center
+}
+section>div,section>ol{align-self:stretch}
+h2{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+header p{font-size:15px;margin-top:5px;padding-right:18px}
+.hint{font-size:15px;color:#bcd3d0}
+
+/* backbone */
+.acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.acts li{
+  background:#ff8d62;color:var(--ink);
+  font-size:22px;font-weight:700;line-height:1.1;
+  min-height:60px;padding:6px 20px 6px 28px;
+  display:flex;align-items:center;
+  clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)
+}
+.eight{grid-template-columns:repeat(8,minmax(0,1fr))}
+.eight li{
+  position:relative;padding:10px 11px;border-radius:2px;color:var(--ink)
+}
+.tasks li{
+  background:#b5dfe8;font-weight:600;min-height:56px;
+  display:flex;align-items:center
+}
+.eight .none{visibility:hidden}
+
+/* slices */
+.slice{padding-top:12px;padding-bottom:12px}
+.one{
+  color:var(--ink);padding-bottom:26px;
+  background:
+    repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 60px) 0 100%/100% 14px no-repeat,
+    repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 12px) 0 100%/100% 7px no-repeat,
+    #ffc72e
+}
+.one::after{
+  content:"";position:absolute;right:-5px;top:0;bottom:-8px;width:6px;background:#c3cfce
+}
+.one h2{font-size:32px}
+.one header p{font-weight:600;font-size:16px}
+.one>div{display:flex;flex-direction:column}
+.one ol{flex:1;margin-top:14px}
+.one li{
+  background:#fff;font-size:16px;font-weight:600;
+  animation:reach 16s linear infinite;
+  animation-delay:calc(.12s + var(--i)*1.84s)
+}
+.one li::before{
+  content:"";position:absolute;left:calc(50% - 1.5px);bottom:100%;
+  width:3px;height:14px;background:var(--ink)
+}
+.two{background:#3c6769}
+.two li{background:#cbdedb}
+.three li{
+  background:var(--wall);color:#d5e4e1;
+  outline:1.5px dashed #7fa3a1;outline-offset:-1px
+}
+
+/* the walk */
+.track{position:relative;height:52px;border-bottom:3px solid var(--ink)}
+.track svg{
+  position:absolute;bottom:-1px;left:calc(100% - 42px);
+  width:40px;height:48px;overflow:visible;
+  fill:none;stroke:var(--ink);stroke-linecap:round;
+  animation:walk 16s linear infinite
+}
+.leg{
+  stroke-width:5;transform-origin:18px 30px;transform:rotate(22deg);
+  animation:step .8s ease-in-out infinite alternate
+}
+.leg+.leg{transform:rotate(-22deg);animation-direction:alternate-reverse}
+@keyframes walk{
+  0%{left:0;opacity:0}
+  3%{opacity:1}
+  92%{left:calc(100% - 42px)}
+  97%{left:calc(100% - 42px);opacity:1}
+  100%{left:calc(100% - 42px);opacity:0}
+}
+@keyframes step{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes reach{
+  0%,11%,100%{box-shadow:0 0 0 0 var(--ink)}
+  3%,8%{box-shadow:0 0 0 3px var(--ink)}
+}
+
+@media (max-width:900px){
+  :root{--gap:6px}
+  body{font-size:12.5px;line-height:1.2}
+  main{padding:14px 10px 16px;gap:8px;grid-template-rows:auto auto auto 1.4fr 1fr 1fr}
+  h1{font-size:25px;padding:0 8px 2px}
+  section{padding:0 8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+  .hint{display:none}
+  header{display:flex;align-items:baseline;gap:9px;padding-bottom:7px}
+  header p,.one header p{font-size:13px;margin:0;padding:0}
+  h2,.one h2{font-size:18px;white-space:nowrap}
+  .spine{grid-template-rows:auto}
+  .acts li{
+    font-size:14px;min-height:46px;padding:4px 8px 4px 14px;
+    clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%)
+  }
+  .eight{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column
+  }
+  .eight li{padding:5px 6px}
+  .tasks li{min-height:38px}
+  .slice{padding-top:8px;padding-bottom:8px}
+  .one{padding-bottom:20px}
+  .one header{padding-bottom:0}
+  .one ol{margin-top:9px;gap:9px 6px}
+  .one li{font-size:12.5px;min-height:46px}
+  .one li::before{height:9px}
+  .track{height:42px}
+  .track svg{width:32px;height:39px}
+}
+@media (prefers-reduced-motion:reduce){
+  .one li,.track svg,.leg,.leg+.leg{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ines borrows a drill</h1>
+
+  <section class="spine">
+    <p class="hint">Her journey &rarr;</p>
+    <ol class="acts">
+      <li>Find a tool</li><li>Reserve it</li><li>Pick it up</li><li>Bring it back</li>
+    </ol>
+  </section>
+
+  <section class="spine">
+    <p class="hint">Steps she takes</p>
+    <ol class="eight tasks">
+      <li>Search</li><li>Check it&rsquo;s free</li>
+      <li>Choose a day</li><li>Confirm</li>
+      <li>Get to the shed</li><li>Take the tool</li>
+      <li>Return it</li><li>Report damage</li>
+    </ol>
+  </section>
+
+  <section class="slice one">
+    <header><h2>Release 1</h2><p>The whole loan, start to finish</p></header>
+    <div>
+      <div class="track">
+        <svg viewBox="0 0 40 48" aria-hidden="true">
+          <path class="leg" d="M18 30V44"/>
+          <path class="leg" d="M18 30V44"/>
+          <path stroke-width="8" d="M18 17V28"/>
+          <circle cx="18" cy="6.5" r="5.5" fill="#16292b" stroke="none"/>
+          <path stroke-width="4" d="M18 17L26 24"/>
+          <path stroke="#c23a12" stroke-width="5" d="M27 20H33M27 21V26"/>
+          <path stroke-width="2" d="M36 20H41"/>
+        </svg>
+      </div>
+      <ol class="eight">
+        <li style="--i:0">Type a tool name</li>
+        <li style="--i:1">See if it is in</li>
+        <li style="--i:2">Pick one day</li>
+        <li style="--i:3">Get a code by text</li>
+        <li style="--i:4">Read the address</li>
+        <li style="--i:5">Show code at the door</li>
+        <li style="--i:6">Hand it to the keeper</li>
+        <li style="--i:7">Tell the keeper</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slice two">
+    <header><h2>Release 2</h2><p>Fewer wasted trips</p></header>
+    <ol class="eight">
+      <li>See photos</li><li class="none" aria-hidden="true"></li>
+      <li>Book a weekend</li><li>Pay a deposit</li>
+      <li>Map with route</li><li class="none" aria-hidden="true"></li>
+      <li>Reminder text</li><li>Send a photo</li>
+    </ol>
+  </section>
+
+  <section class="slice three">
+    <header><h2>Later</h2><p>Nice, but can wait</p></header>
+    <ol class="eight">
+      <li>Ideas by project</li><li>Join a waitlist</li>
+      <li>Repeat a booking</li><li class="none" aria-hidden="true"></li>
+      <li>Neighbour delivers</li><li>Watch a safety clip</li>
+      <li>Add an extra day</li><li class="none" aria-hidden="true"></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

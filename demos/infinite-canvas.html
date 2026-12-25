@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stringhouse: Moon Thief board</title>
+<style id="core">
+@property --ic-x { syntax: "<number>"; inherits: true; initial-value: 1140 }
+@property --ic-y { syntax: "<number>"; inherits: true; initial-value: 640 }
+@property --ic-zoom { syntax: "<number>"; inherits: true; initial-value: .92 }
+@property --ic-step { syntax: "<number>"; inherits: true; initial-value: 1 }
+@property --ic-pct { syntax: "<integer>"; inherits: true; initial-value: 92 }
+.infinite-canvas {
+  --width: min(960px, 92vw); /* size of the window onto the board */
+  --height: 640px;
+  --world-w: 2400;      /* area the mini-map covers, in board units */
+  --world-h: 1500;
+  --ic-x: 1140;         /* board point at the centre of the view */
+  --ic-y: 640;
+  --ic-zoom: .92;       /* resting zoom, 1 = 100% */
+  --tour: 48s;          /* one full pan-and-zoom loop */
+  --map: .08;           /* mini-map size relative to the board */
+  --fit: 1;             /* extra zoom factor for small screens */
+  --gap: 20px;          /* distance of the controls from the edge */
+  --ground: #f4f6fa;
+  --dot: #b3bccf;
+  --ink: #221a3f;       /* text and floating controls */
+  --accent: #ffd43b;    /* active tool, current view */
+  --scale: calc(var(--ic-zoom) * var(--ic-step) * var(--fit));
+  --ic-pct: calc(var(--scale) * 100);
+  position: relative; overflow: hidden; container-type: size;
+  width: var(--width); max-width: 100%; height: var(--height); background: var(--ground); color: var(--ink);
+  font: 600 26px/1.2 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif;
+  animation: infinite-canvas-tour var(--tour) ease-in-out infinite; transition: --ic-step .4s;
+}
+@keyframes infinite-canvas-tour {
+  33% { --ic-x: 1500; --ic-y: 720; --ic-zoom: .8 }
+  66% { --ic-x: 900; --ic-y: 760; --ic-zoom: 1.05 }
+}
+/* the board: children sit at --x / --y in board units */
+.infinite-canvas__world { position: absolute; left: 50%; top: 50%; transform-origin: 0 0;
+  transform: scale(var(--scale)) translate(calc(var(--ic-x) * -1px), calc(var(--ic-y) * -1px)) }
+.infinite-canvas__world::before { content: ""; position: absolute; inset: -4000px;
+  background: radial-gradient(circle, var(--dot) 1.7px, transparent 2.3px) 0 0 / 32px 32px }
+.infinite-canvas__world > * { position: absolute; box-sizing: border-box; margin: 0;
+  left: calc(var(--x, 0) * 1px); top: calc(var(--y, 0) * 1px) }
+.infinite-canvas__note { width: 200px; height: 200px; padding: 20px; background: var(--color, #ffd84d); rotate: var(--r, -2deg);
+  box-shadow: 0 1px 2px rgb(34 26 63 / .2), 0 18px 18px -12px rgb(34 26 63 / .35) }
+.infinite-canvas__frame { width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); background: #fff; border-radius: 8px; box-shadow: 0 0 0 3px var(--ink) }
+.infinite-canvas__frame figcaption { position: absolute; bottom: calc(100% + 9px); font-size: 22px; white-space: nowrap }
+.infinite-canvas__frame svg { display: block; width: 100%; height: 100%; border-radius: 8px }
+.infinite-canvas__frame p { margin: 0; padding: 26px 30px; line-height: 1.8 }
+/* floating controls */
+.infinite-canvas :is(.infinite-canvas__bar, .infinite-canvas__zoom, .infinite-canvas__map) { position: absolute; bottom: var(--gap);
+  background: var(--ink); color: #fff; cursor: default; box-shadow: 0 10px 28px -8px rgb(34 26 63 / .55) }
+.infinite-canvas__bar { inset-inline: 0; width: max-content; margin: auto; display: flex; gap: 4px; padding: 6px; border-radius: 99px }
+.infinite-canvas__bar label { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50% }
+.infinite-canvas__bar input { position: absolute; inset: 0; margin: 0; appearance: none; border-radius: 50%; cursor: pointer }
+.infinite-canvas__bar svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none }
+.infinite-canvas__bar label:hover { background: rgb(255 255 255 / .16) }
+.infinite-canvas__bar label:has(:checked) { background: var(--accent); color: var(--ink) }
+/* zoom: the checked radio is the readout, its neighbours are the buttons */
+.infinite-canvas__zoom { left: var(--gap); display: grid; grid-template-columns: 44px 58px 44px; height: 56px; border-radius: 99px; padding: 0 4px }
+.infinite-canvas__zoom input { appearance: none; display: none; grid-row: 1; margin: 0; place-items: center; border-radius: 99px; font: inherit; font-size: 24px; color: inherit; cursor: pointer }
+.infinite-canvas__zoom input:checked { display: grid; grid-column: 2; font-size: 17px }
+.infinite-canvas__zoom input:checked::before { counter-reset: pct var(--ic-pct); content: counter(pct) "%" }
+.infinite-canvas__zoom input:has(+ :checked) { display: grid; grid-column: 1 }
+.infinite-canvas__zoom input:has(+ :checked)::before { content: "\2212" }
+.infinite-canvas__zoom :checked + input { display: grid; grid-column: 3 }
+.infinite-canvas__zoom :checked + input::before { content: "+" }
+.infinite-canvas input:focus-visible { outline: 3px solid #7cc9ff; outline-offset: 1px }
+.infinite-canvas:has(.infinite-canvas__zoom :nth-child(1):checked) { --ic-step: .6 }
+.infinite-canvas:has(.infinite-canvas__zoom :nth-child(2):checked) { --ic-step: .8 }
+.infinite-canvas:has(.infinite-canvas__zoom :nth-child(4):checked) { --ic-step: 1.3 }
+.infinite-canvas:has(.infinite-canvas__zoom :nth-child(5):checked) { --ic-step: 1.7 }
+/* mini-map: the board at --map scale, with the view drawn from the same numbers */
+.infinite-canvas__map { right: var(--gap); overflow: hidden; border: 8px solid var(--ink); border-radius: 16px;
+  width: calc(var(--world-w) * var(--map) * 1px); height: calc(var(--world-h) * var(--map) * 1px) }
+.infinite-canvas__map svg { display: block; width: 100%; height: 100%; background-color: #4a3f74 }
+.infinite-canvas__view { position: absolute; box-sizing: border-box; translate: -50% -50%; border: 2.5px solid var(--accent); border-radius: 4px;
+  left: calc(var(--ic-x) * var(--map) * 1px); top: calc(var(--ic-y) * var(--map) * 1px);
+  width: calc(100cqw / var(--scale) * var(--map)); height: calc(100cqh / var(--scale) * var(--map));
+  box-shadow: 0 0 0 400px rgb(34 26 63 / .5) }
+/* the hand keeps the view moving, any other tool holds it still */
+.infinite-canvas:has([value=hand]:checked) { cursor: grab }
+.infinite-canvas:not(:has([value=hand]:checked)) { animation-play-state: paused }
+@media (max-width: 780px) {
+  .infinite-canvas { --fit: .7; --map: .055; --gap: 14px }
+  .infinite-canvas :is(.infinite-canvas__zoom, .infinite-canvas__map) { bottom: calc(var(--gap) * 2 + 56px) }
+}
+@media (prefers-reduced-motion: reduce) { .infinite-canvas { animation: none; transition: none } }
+</style>
+<style id="scene">
+body { margin: 0; overflow: hidden }
+/* more of the troupe's board: one drawing, used on the board and in the mini-map */
+main .infinite-canvas { --width: 100%; --height: 100dvh;
+  --art: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2400 1500' fill='none' stroke-linecap='round' stroke-linejoin='round' font-family='ui-rounded,SF Pro Rounded,Arial Rounded MT Bold,Nunito,system-ui,sans-serif' font-weight='600' font-size='26'>\
+<defs><g id='m'><path d='M0 0C-60-60-90 20-8 22C-50 70 0 60 0 26C0 60 50 70 8 22C90 20 60-60 0 0z'/><path d='M0-6v40M0-6l-12-18M0-6l12-18' stroke='%23221a3f' stroke-width='5'/></g><g id='n'><path fill='%23221a3f' opacity='.2' d='M8 12h186v196H8z'/><path d='M0 0h200v200H0z'/></g></defs>\
+<g stroke='%23221a3f' stroke-width='4'><path fill='%23fff' d='M120 300h400v480H120z'/><path fill='%23bfe5ff' d='M200 940h480v350H200z'/><path fill='%23d6332c' d='M1260 950h340v440h-340z'/><path fill='%23dcf3e2' d='M1780 800h480v340h-480z'/></g>\
+<path stroke='%23221a3f' stroke-width='3' d='M1460 600C1510 600 1510 520 1560 520M320 780C320 880 480 820 480 940M1880 670C1880 740 2020 700 2020 800'/><path stroke='%23e23d36' stroke-width='16' d='M1460 600h.01M1560 520h.01M320 780h.01M480 940h.01M1880 670h.01M2020 800h.01'/>\
+<path stroke='%23cf8232' stroke-width='3' d='M910 770L850 858M1025 770l-30 88M1140 770v88M1255 770l30 88M1370 770l60 88'/>\
+<g transform='translate(1092 500)scale(.9)'><path d='M0 0V40M-80 0L-92 190M80 0L88 140M-46-16L-34 300M46 16L36 290' stroke='%23fff' stroke-width='2'/><path d='M-80 0H80M-46-16L46 16' stroke='%23c98242' stroke-width='10'/><path d='M-14 240L-34 300-28 350M14 240L36 290 30 350' stroke='%23ff9cc4' stroke-width='18'/><path d='M-28 350h-18M30 350h18' stroke='%23e23d36' stroke-width='18'/><path d='M-24 160L-66 200-92 190M24 160L64 184 88 140' stroke='%237cc9ff' stroke-width='16'/><path d='M-28 146h56l14 100h-84z' fill='%23e23d36'/><path d='M0 176v45' stroke='%23ffd84d' stroke-width='9' stroke-dasharray='0 22'/><circle cy='112' r='32' fill='%23ffe3c4'/><path d='M-36 92L0 40 36 92z' fill='%23ffd84d'/><path d='M-12 108h.01M12 108h.01M-10 125q10 9 20 0' stroke='%23221a3f' stroke-width='5'/></g>\
+<path stroke='%23221a3f' stroke-width='3' d='M230 350h180M250 350V455M390 350V455'/><use href='%23m' transform='translate(320 480)scale(1.9)' fill='%237cc9ff'/><path stroke='%23e0598f' stroke-width='4' d='M210 650h220M210 638v24M430 638v24'/>\
+<g transform='translate(200 940)scale(.92)'><circle cx='410' cy='92' r='46' fill='%23ffd84d'/><path d='M2 330V200l78-64 80 64v60h70V150l90-74 90 74v90h40l70-50v140z' fill='%23ff9cc4'/><path d='M2 378V260l68-50 74 50v40h66v-70l86-62 84 62v80h60v-50l80-46v164z' fill='%232f2664'/><path d='M54 280h34v40H54zM258 250h30v40h-30zM306 250h30v40h-30zM466 290h30v40h-30z' fill='%23ffd84d'/><use href='%23m' x='200' y='56' fill='%23fff'/></g>\
+<circle cx='1430' cy='1110' r='116' fill='%23ffd84d'/><use href='%23m' transform='translate(1430 1086)scale(1.5)' fill='%232f2664'/><g fill='%23fff' text-anchor='middle'><text x='1430' y='1300' font-size='50'>Moon Thief</text><text x='1430' y='1346'>Opens 14 March</text></g>\
+<g transform='translate(1780 800)'><path d='M18 70C140 40 150 170 310 250S420 290 460 290' stroke='%23a9dcff' stroke-width='30'/><path d='M70 250C120 120 200 280 250 160S380 60 410 100' stroke='%23221a3f' stroke-width='5' stroke-dasharray='2 14'/><path d='M70 250h.01M250 160h.01M410 100h.01' stroke='%23e23d36' stroke-width='26'/></g>\
+<g fill='%23221a3f'><text x='286' y='704'>62 cm</text><text x='1814' y='1100'>Nettlewick</text><text x='2056' y='978'>Oxbarrow</text><text x='2110' y='866'>Low Quay</text><g font-size='22'><text x='120' y='284'>Moth, two strings</text><text x='200' y='924'>Act two, rooftops</text><text x='1260' y='934'>Poster, second try</text><text x='1780' y='784'>Van route</text></g>\
+<g transform='translate(580 680)rotate(2)'><use href='%23n' fill='%23ffa9cb'/><text x='20' y='46'>Tape.<tspan x='20' dy='31'>More tape.</tspan></text></g><g transform='translate(1640 110)rotate(-2)'><use href='%23n' fill='%23ffa9cb'/><text x='20' y='46'>Fog from a<tspan x='20' dy='31'>kettle?</tspan></text></g><g transform='translate(2090 420)rotate(2)'><use href='%23n' fill='%23ffd84d'/><text x='20' y='46'>Squeaky<tspan x='20' dy='31'>shoe</tspan><tspan x='20' dy='31'>stays in</tspan></text></g><g transform='translate(940 1190)rotate(-2)'><use href='%23n' fill='%23ffd84d'/><text x='20' y='46'>Can the<tspan x='20' dy='31'>cat sing?</tspan></text></g></g></svg>") }
+main .infinite-canvas__world::after { content: ""; position: absolute; left: 0; top: 0; width: 2400px; height: 1500px; background: var(--art) 0 0 / 100% 100%; pointer-events: none }
+main .infinite-canvas__map svg { background-image: var(--art); background-size: 100% 100% }
+header { position: fixed; z-index: 1; top: 20px; left: 20px; display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 14px; border-radius: 18px;
+  background: #221a3f; color: #fff; font: 500 14px/1.3 ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif; box-shadow: 0 10px 28px -8px rgb(34 26 63 / .55) }
+header svg { width: 36px; fill: none; stroke: #ffd43b; stroke-width: 3; stroke-linecap: round }
+h1 { margin: 0; font-size: 18px; line-height: 1.2 }
+header p { margin: 0; color: #d5cff0 }
+@media (max-width: 780px) { header { top: 14px; left: 14px } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 9h28M11 4l14 10"/><path d="M5 9v17M18 9v12M31 9v17" stroke-width="1.5"/><path d="M5 27h.01M18 23h.01M31 27h.01" stroke="#ff9cc4" stroke-width="7"/></svg>
+  <div><h1>Stringhouse</h1><p>Moon Thief, spring show</p></div>
+</header>
+<!-- use:start -->
+<section class="infinite-canvas" aria-label="Planning board">
+  <div class="infinite-canvas__world">
+    <figure class="infinite-canvas__frame" style="--x:820;--y:420;--w:640;--h:440"><figcaption>Act one, the attic</figcaption>
+      <svg viewBox="0 0 640 440" fill="#2f2664" stroke-linecap="round"><path d="M0 0h640v440H0z"/><path d="M170 96h320M190 190h300M170 280h300" stroke="#fff" stroke-width="5" stroke-dasharray="0 73"/><circle cx="430" cy="150" r="52" fill="#ffd84d"/><path fill="#f3a950" d="M0 350h640v90H0z"/><path fill="#ff8ab8" d="M0 0h150Q150 280 0 380zM640 0H490Q490 280 640 380z"/><path d="M40 10h570" stroke="#e23d36" stroke-width="110" stroke-dasharray="0 80"/></svg></figure>
+    <figure class="infinite-canvas__frame" style="--x:1560;--y:380;--w:440;--h:290"><figcaption>Running order</figcaption>
+      <p>1. Lamps down, fiddle in<br>2. The attic<br>3. Moth takes the moon<br>4. Rooftop chase<br>5. Everybody bows</p></figure>
+    <p class="infinite-canvas__note" style="--x:580;--y:420">Moon on a fishing rod?</p>
+    <p class="infinite-canvas__note" style="--x:1510;--y:740;--r:3deg">Paint the chimney pots</p>
+    <p class="infinite-canvas__note" style="--x:1010;--y:185;--r:2deg;--color:#ffa9cb">Moth needs louder wings</p>
+    <p class="infinite-canvas__note" style="--x:1000;--y:930;--color:#ffa9cb">Who plays the cat’s back legs?</p>
+    <p class="infinite-canvas__note" style="--x:1240;--y:190;--color:#96d6ff">Rehearse strings 4 and 5</p>
+    <p class="infinite-canvas__note" style="--x:760;--y:920;--r:2deg;--color:#96d6ff">Borrow two ladders</p>
+  </div>
+  <div class="infinite-canvas__zoom" role="radiogroup" aria-label="Zoom">
+    <input type="radio" name="ic-zoom" aria-label="Smallest"><input type="radio" name="ic-zoom" aria-label="Small"><input type="radio" name="ic-zoom" aria-label="Normal" checked><input type="radio" name="ic-zoom" aria-label="Large"><input type="radio" name="ic-zoom" aria-label="Largest">
+  </div>
+  <div class="infinite-canvas__bar" role="radiogroup" aria-label="Tools">
+    <label><input type="radio" name="ic-tool" aria-label="Select"><svg viewBox="0 0 24 24"><path d="M5 3l15 8-6 2-4 7z"/></svg></label>
+    <label><input type="radio" name="ic-tool" aria-label="Hand" value="hand" checked><svg viewBox="0 0 24 24"><path d="M6 14V6a2 2 0 0 1 4 0V4a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v9a7 7 0 0 1-7 7c-4 0-5-3-8-8 1-2 3-1 3 0M10 6v5M14 6v5"/></svg></label>
+    <label><input type="radio" name="ic-tool" aria-label="Note"><svg viewBox="0 0 24 24"><path d="M4 4h16v10l-6 6H4zM14 20v-6h6"/></svg></label>
+    <label><input type="radio" name="ic-tool" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg></label>
+  </div>
+  <div class="infinite-canvas__map" aria-hidden="true">
+    <svg viewBox="0 0 2400 1500" stroke-width="200" stroke-linecap="square"><path fill="#fff" d="M820 420h640v440H820zM1560 380h440v290h-440z"/><path stroke="#ffd84d" d="M680 520h1M1610 840h1"/><path stroke="#ffa9cb" d="M1110 285h1M1100 1030h1"/><path stroke="#96d6ff" d="M1340 290h1M860 1020h1"/></svg>
+    <i class="infinite-canvas__view"></i>
+  </div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

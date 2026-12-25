@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Hembaxo Line-up</title>
+<style id="core">
+.homoglyph {
+  --homoglyph-size: min(60vw, 440px);  /* font size of the glyphs */
+  --homoglyph-count: 3;                /* glyphs side by side */
+  --homoglyph-width: .5em;             /* room for each glyph, in glyph ems */
+  --homoglyph-tag: max(76px, .24em);   /* height of the strip below the floor */
+  --homoglyph-ink: #f3b540;            /* glyphs and tags */
+  --homoglyph-wall: #2f311a;           /* wall and tag text */
+  --homoglyph-line: #d9c06a3d;         /* height lines, one every .1em */
+  --homoglyph-light: #ffc24a40;        /* lamp above the wall */
+  --homoglyph-face: "Gill Sans", "Gill Sans MT", Arial, "Liberation Sans", sans-serif; /* look-alike face */
+  --homoglyph-unmask: Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; /* face that tells them apart */
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--homoglyph-count), minmax(0, var(--homoglyph-width)));
+  place-content: end center;
+  overflow: hidden;
+  padding: 16px 16px 0;
+  font-size: var(--homoglyph-size);
+  color: var(--homoglyph-ink);
+  background:
+    linear-gradient(to top, #0000003d var(--homoglyph-tag), #0000 0),
+    repeating-linear-gradient(to top, var(--homoglyph-line) 0 2px, #0000 2px .1em)
+      0 calc(var(--homoglyph-tag) * -1) / 100% 100% no-repeat,
+    radial-gradient(ellipse at 50% 0, var(--homoglyph-light), #0000 75%),
+    var(--homoglyph-wall);
+}
+.homoglyph:has(:checked) { --homoglyph-face: var(--homoglyph-unmask); }
+.homoglyph--pair {
+  --homoglyph-count: 2;
+  --homoglyph-width: .9em;
+  --homoglyph-face: Arial, "Liberation Sans", sans-serif; /* needs both scripts in one font */
+}
+.homoglyph__item {
+  display: grid;
+  grid-template: auto var(--homoglyph-tag) / 100%;
+  place-items: center;
+}
+/* No line height plus a strut: the box ends exactly on the baseline in any font */
+.homoglyph__glyph {
+  justify-self: stretch;
+  margin-inline: -.06em;
+  font-family: var(--homoglyph-face);
+  line-height: 0;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: .035em .012em .03em #0006;
+}
+.homoglyph__glyph::before { content: ""; display: inline-block; height: .8em; }
+.homoglyph__tag {
+  padding: .35em .6em;
+  font: 700 clamp(12px, .052em, 28px)/1.25 var(--homoglyph-unmask);
+  text-align: center;
+  white-space: nowrap;
+  color: var(--homoglyph-wall);
+  background: var(--homoglyph-ink);
+}
+.homoglyph--pair .homoglyph__tag { font-size: clamp(14px, .085em, 28px); }
+.homoglyph__tag code { display: block; font: 400 max(12px, .8em)/1.25 var(--homoglyph-unmask); }
+.homoglyph__switch {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  font: 17px/1.3 var(--homoglyph-face);
+  cursor: pointer;
+}
+.homoglyph__switch input {
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid;
+  border-radius: 13px;
+  color: inherit;
+  background: radial-gradient(circle, currentColor 7px, #0000 7.6px) 0 / 22px 100% no-repeat;
+  cursor: inherit;
+}
+.homoglyph__switch input:checked { background-position: 100%; }
+.homoglyph__switch input:focus-visible { outline: 2px solid; outline-offset: 3px; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; background: #23240f; color: #24230f; }
+main {
+  --c: clamp(280px, 27vw, 480px);
+  --s: min(43vw, 72svh);
+  --t: max(76px, var(--s) * .24);
+  position: relative;
+}
+.room { position: relative; }
+.room .homoglyph {
+  --homoglyph-size: var(--s);
+  --homoglyph-tag: var(--t);
+  min-height: 100svh;
+  padding: 120px calc(var(--c) + 64px) 0 56px;
+}
+.room .homoglyph__switch { justify-self: start; }
+body:has(:checked) .homoglyph { --homoglyph-face: var(--homoglyph-unmask); }
+h1 {
+  position: absolute;
+  z-index: 1;
+  top: 40px;
+  left: 56px;
+  margin: 0;
+  font: 400 clamp(30px, 4vw, 72px)/1.1 "Gill Sans", "Gill Sans MT", Arial, sans-serif;
+  letter-spacing: -.01em;
+  color: #f1e6bd;
+}
+.units {
+  position: absolute;
+  left: 16px;
+  bottom: calc(var(--t) + var(--s) * .1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 12px/1 Menlo, Consolas, monospace;
+  color: #cfc58a;
+}
+.units li { display: flex; align-items: end; height: calc(var(--s) * .1); padding-bottom: 5px; }
+aside {
+  position: absolute;
+  inset: 0 32px 0 auto;
+  width: var(--c);
+  display: grid;
+  align-content: center;
+  gap: 40px;
+}
+.card { position: relative; background: #dfcc90; box-shadow: 0 2px 3px #0006, 0 18px 34px #0008; rotate: -1.3deg; }
+.card + .card { rotate: 1deg; background: #c8c498; }
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe2a0, #e39a1c 45%, #8a5408);
+  box-shadow: 3px 6px 5px #0007;
+}
+.card .homoglyph {
+  --homoglyph-size: calc(var(--c) * .62);
+  --homoglyph-tag: 92px;
+  --homoglyph-ink: #24230f;
+  --homoglyph-wall: #dfcc90;
+  --homoglyph-line: #5d551f45;
+  --homoglyph-light: #fff3;
+  padding-top: 20px;
+}
+.card .homoglyph__glyph { text-shadow: none; }
+.slip { padding: 28px 22px 14px; font: 15px/1.35 "Gill Sans", "Gill Sans MT", Arial, sans-serif; }
+.slip p, .slip ul { margin: 0; padding: 0; list-style: none; }
+.slip b { font: 400 clamp(22px, 2vw, 32px)/1.2 Arial, "Liberation Sans", sans-serif; }
+.find { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; border: 2px solid; background: #e6e2bd; }
+.slip li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.slip li + li { border-top: 1px solid #24230f66; }
+.slip li b { padding: 2px 6px; margin-left: -6px; }
+.slip .hit b { background: #f0ae35; }
+.slip li span { text-align: right; }
+@media (max-width: 899px) {
+  main { --c: min(100vw - 40px, 400px); --s: 56vw; }
+  .room .homoglyph { min-height: 0; padding: 104px 10px 0 44px; }
+  h1 { top: 24px; left: 20px; right: 20px; }
+  .units { left: 12px; }
+  aside { position: static; margin: 40px auto; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="room">
+    <h1>Which one did the witness see?</h1>
+    <!-- use:start -->
+    <div class="homoglyph">
+      <label class="homoglyph__switch"><input type="checkbox"> Make them change typeface</label>
+      <div class="homoglyph__item">
+        <span class="homoglyph__glyph">I</span>
+        <span class="homoglyph__tag">capital I <code>U+0049</code></span>
+      </div>
+      <div class="homoglyph__item">
+        <span class="homoglyph__glyph">l</span>
+        <span class="homoglyph__tag">lowercase l <code>U+006C</code></span>
+      </div>
+      <div class="homoglyph__item">
+        <span class="homoglyph__glyph">1</span>
+        <span class="homoglyph__tag">digit one <code>U+0031</code></span>
+      </div>
+    </div>
+    <!-- use:end -->
+    <ol class="units" aria-hidden="true"><li>700</li><li>600</li><li>500</li><li>400</li><li>300</li><li>200</li><li>100</li></ol>
+  </div>
+  <aside>
+    <div class="card">
+      <div class="homoglyph homoglyph--pair">
+        <div class="homoglyph__item">
+          <span class="homoglyph__glyph">H</span>
+          <span class="homoglyph__tag">Latin H <code>U+0048</code></span>
+        </div>
+        <div class="homoglyph__item">
+          <span class="homoglyph__glyph" lang="el">&#x397;</span>
+          <span class="homoglyph__tag">Greek eta <code>U+0397</code></span>
+        </div>
+      </div>
+    </div>
+    <div class="card slip">
+      <p class="find"><span>Find guest</span><b>HEMBAXO</b></p>
+      <ul>
+        <li class="hit"><b>HEMBAXO</b><span>Found.<br>Files under H</span></li>
+        <li><b lang="el">&#x397;&#x395;&#x39C;&#x392;&#x391;&#x3A7;&#x39F;</b><span>Missed.<br>Files after Z</span></li>
+      </ul>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

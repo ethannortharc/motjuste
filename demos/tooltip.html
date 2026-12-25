@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hearth border in Hoopwell</title>
+<style id="core">
+.tooltip {
+  --tooltip-size: 16px;       /* label text size; padding, gap and arrow follow it */
+  --tooltip-target: 56px;     /* width and height of the button */
+  --tooltip-bg: #141013;      /* label and arrow */
+  --tooltip-text: #fff;       /* label text */
+  --tooltip-accent: #a3243d;  /* ring and tint on the button */
+  --tooltip-gap: .3em;        /* space between arrow tip and button */
+  --tooltip-room: 3em 2.5em;  /* free space around it; set 0 inside a toolbar */
+  position: relative;
+  display: inline-block;
+  margin: var(--tooltip-room);
+  font: 600 var(--tooltip-size)/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.tooltip__target {
+  display: grid;
+  place-items: center;
+  width: var(--tooltip-target);
+  height: var(--tooltip-target);
+  padding: 0;
+  border: 0;
+  border-radius: 18%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.tooltip__target svg { display: block; width: 64%; height: 64%; }
+.tooltip:hover .tooltip__target,
+.tooltip__target:focus-visible,
+.tooltip--open .tooltip__target {
+  background: color-mix(in srgb, var(--tooltip-accent) 15%, transparent);
+  outline: max(2px, .1em) solid var(--tooltip-accent);
+  outline-offset: 0;
+}
+.tooltip__label {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto calc(100% + .45em + var(--tooltip-gap)) 50%;
+  translate: -50% 0;
+  width: max-content;
+  padding: .4em .7em .45em;
+  border-radius: .3em;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-text);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.94);
+  transition: .14s ease-out;
+}
+.tooltip__label::after {      /* the arrow */
+  content: "";
+  position: absolute;
+  inset: calc(100% - 1px) auto auto 50%;
+  translate: -50% 0;
+  width: 1em;
+  height: calc(.45em + 1px);
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.tooltip:hover .tooltip__label,
+.tooltip__target:focus-visible + .tooltip__label,
+.tooltip--open .tooltip__label {   /* --open keeps it showing */
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tooltip__label { transition: none; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #3b1622;
+  font: 500 20px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(circle, #7a3a442e 1.2px, #0000 1.9px) 0 calc(100% + 6px) / 12px 12px #d5a5a2;
+  background-position: -6px calc(100% + 6px);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 28px 40px 0;
+}
+header strong { font-weight: 750; letter-spacing: -.01em; }
+h1 { margin: 0; font: inherit; }
+
+.bar {
+  --b: clamp(72px, min(11.4vw, 18.5vh), 176px);
+  --g: calc(var(--b) * .1);
+  --p: calc(var(--b) * .14);
+  position: relative;
+  place-self: center;
+  display: flex;
+  gap: var(--g);
+  margin: calc(var(--b) * .85) 0 calc(var(--b) * .25);
+  padding: var(--p);
+  border-radius: calc(var(--b) * .32);
+  background: #fcf4ee;
+  box-shadow: 0 1px 0 #fff inset, 0 2px 3px #6b283526, 0 26px 50px -14px #6b283573;
+}
+.bar .tooltip {
+  --tooltip-size: calc(var(--b) * .262);
+  --tooltip-target: var(--b);
+  --tooltip-room: 0;
+}
+.bar svg { fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.bar .cursor {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--p) + 2 * (var(--b) + var(--g)) + var(--b) * .7);
+  top: calc(var(--p) + var(--b) * .66);
+  width: calc(var(--b) * .38);
+  fill: #141013;
+  stroke: #fff;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 3px 4px #3b162266);
+  pointer-events: none;
+}
+/* a real pointer or keyboard focus takes over from the drawn one */
+.bar:hover .cursor, .bar:has(:focus-visible) .cursor { opacity: 0; }
+.bar:has(.tooltip:not(.tooltip--open):hover, .tooltip:not(.tooltip--open) :focus-visible) .tooltip--open {
+  & .tooltip__label { opacity: 0; visibility: hidden; }
+  & .tooltip__target { background: none; outline-color: #0000; }
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-bottom: 36px;
+  --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' stroke='%23000' stroke-width='3.3' stroke-linecap='round'%3E%3Cpath d='M2.4 2.4l7.2 7.2' opacity='.62'/%3E%3Cpath d='M9.6 2.4L2.4 9.6'/%3E%3C/svg%3E") 0 0 / 12px 12px;
+  -webkit-mask: var(--x);
+  mask: var(--x);
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  header { padding: 20px 20px 0; }
+  .band { margin-bottom: 12px; }
+  .bar {
+    --b: 74px;
+    --g: 6px;
+    --p: 10px;
+    flex-direction: column;
+    place-self: center start;
+    margin: 12px 20px;
+    border-radius: 23px;
+  }
+  .bar .tooltip { --tooltip-size: min(26px, 6.6vw); }
+  .bar .tooltip__label { inset: 50% auto auto calc(100% + .45em + var(--tooltip-gap)); translate: 0 -50%; }
+  .bar .tooltip__label::after {
+    inset: 50% calc(100% - 1px) auto auto;
+    translate: 0 -50%;
+    width: calc(.45em + 1px);
+    height: 1em;
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  }
+  .bar .cursor {
+    left: calc(var(--p) + var(--b) * .7);
+    top: calc(var(--p) + 2 * (var(--b) + var(--g)) + var(--b) * .66);
+  }
+}
+</style>
+</head>
+<body>
+<header><strong>Hoopwell</strong><h1>Hearth border</h1></header>
+
+<main class="bar" aria-label="Stitches">
+  <span class="tooltip">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-running"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17h11M27 17h11M11 31h11M32 31h10"/></svg></button>
+    <span class="tooltip__label" role="tooltip" id="tip-running">Running stitch</span>
+  </span>
+  <span class="tooltip">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-back"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 34l9-12M19 19l10 8M34 26l9-12"/></svg></button>
+    <span class="tooltip__label" role="tooltip" id="tip-back">Back stitch</span>
+  </span>
+  <!-- use:start -->
+  <span class="tooltip tooltip--open">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-cross">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#a3243d" stroke-width="4.5" stroke-linecap="round" aria-hidden="true">
+        <path opacity=".5" d="M8 8l13 13M27 8l13 13M8 27l13 13M27 27l13 13"/>
+        <path d="M21 8L8 21M40 8L27 21M21 27L8 40M40 27L27 40"/>
+      </svg>
+    </button>
+    <span class="tooltip__label" role="tooltip" id="tip-cross">Cross stitch</span>
+  </span>
+  <!-- use:end -->
+  <span class="tooltip">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-satin"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 28v-5M14.500 34V17M21 38V12M27.500 38V10M34 33V13M40.500 25v-6"/></svg></button>
+    <span class="tooltip__label" role="tooltip" id="tip-satin">Satin stitch</span>
+  </span>
+  <span class="tooltip">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-chain"><svg viewBox="0 0 48 48" aria-hidden="true"><g style="stroke-width:3.8"><ellipse cx="11" cy="24" rx="8.500" ry="6.500"/><ellipse cx="24" cy="24" rx="8.500" ry="6.500"/><ellipse cx="37" cy="24" rx="8.500" ry="6.500"/></g></svg></button>
+    <span class="tooltip__label" role="tooltip" id="tip-chain">Chain stitch</span>
+  </span>
+  <span class="tooltip">
+    <button class="tooltip__target" type="button" aria-labelledby="tip-knot"><svg viewBox="0 0 48 48" aria-hidden="true"><path style="stroke-width:3.8" d="M24 25a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0c0-10 7-16 18-17"/></svg></button>
+    <span class="tooltip__label" role="tooltip" id="tip-knot">French knot</span>
+  </span>
+  <svg class="cursor" viewBox="0 0 24 34" aria-hidden="true"><path d="M2 2v25l6-5.500 4.300 10 5-2.200-4.300-9.800H21z"/></svg>
+</main>
+
+<svg class="band" aria-hidden="true">
+  <defs>
+    <pattern id="hearth" width="192" height="180" patternUnits="userSpaceOnUse">
+      <g transform="scale(12)" fill="none" shape-rendering="crispEdges">
+        <path stroke="#8f1b35" d="M0 .5h16M0 14.500h16M8 2.500h1M7 3.500h3M6 4.500h5M5 5.500h7M4 6.500h9M3 7.500h11M4 8.500h9M5 9.500h7M6 10.500h5M7 11.500h3M8 12.500h1"/>
+        <path stroke="#fff4ea" d="M8 5.500h1M7 6.500h3M6 7.500h5M7 8.500h3M8 9.500h1M0 3.500h1M0 11.500h1"/>
+        <path stroke="#1c4d47" d="M8 7.500h1M.5 4v7M1 5.500h1M15 5.500h1M1 7.500h1M15 7.500h1M1 9.500h1M15 9.500h1"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="180" fill="url(#hearth)" opacity=".26"/>
+  <path d="M0 0h888v60h-36v48h-60v72H0z" fill="url(#hearth)"/>
+</svg>
+</body>
+</html>

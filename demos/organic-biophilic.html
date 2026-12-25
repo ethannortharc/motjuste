@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quillmoss Fernery</title>
+<style id="core">
+.organic-biophilic{
+  --ob-moss:#4e5e3b;      /* deep panel, main colour */
+  --ob-sage:#b5c29d;      /* light panel */
+  --ob-bark:#694d38;      /* warm panel, stems */
+  --ob-sky:#cddfe1;       /* cool panel, top of page */
+  --ob-sand:#e6dbc3;      /* page ground */
+  --ob-fern:#6d874b;      /* fronds */
+  --ob-bud:#b3c98d;       /* button */
+  --ob-cream:#f5efdf;     /* text on dark */
+  --ob-ink:#2c3322;       /* text on light */
+  --ob-sway:7s;           /* pace of the fronds */
+  --ob-display:"Iowan Old Style","Palatino Linotype",Palatino,P052,"Book Antiqua",Georgia,serif;
+  /* textures: paper grain, leaf veins, wood */
+  --ob-paper:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .08 0 0 0 .9 -.32'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+  --ob-veins:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='xMidYMid slice'><path fill='none' stroke='%23f5efdf' stroke-opacity='.17' stroke-width='1.3' d='M-10 290C120 250 260 170 410 20M40 273C50 220 40 170 10 130M90 250C100 190 90 120 50 60M145 219C155 150 150 80 120 0M200 182C212 120 210 60 195 0M250 145C262 100 262 50 255 0M300 108Q312 60 308 0M90 250C130 255 170 275 200 310M145 219C200 225 250 255 285 310M200 182C260 188 320 225 360 300M250 145C310 148 370 180 410 230M300 108Q360 108 410 140'/></svg>");
+  --ob-wood:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='320'><filter id='w' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='.006 .11' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .09 0 0 0 0 .05 0 0 0 1.7 -.62'/></filter><rect width='520' height='320' filter='url(%23w)'/></svg>");
+  /* three hand-drawn outlines that stretch to any box */
+  --ob-shape-a:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M3 24C4 8 14 3 30 4S57 12 72 6 96 6 97 28 90 50 96 66 94 96 74 95 46 87 30 94 5 97 4 76 1 40 3 24Z'/></svg>");
+  --ob-shape-b:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M14 14C30-2 45 8 62 4S94 14 96 36 99 66 90 82 62 99 45 95 13 97 5 78 7 56 3 42 5 23 14 14Z'/></svg>");
+  --ob-shape-c:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M4 30C3 10 16 7 34 8S70 1 84 7 99 30 96 46 99 78 90 89 64 93 48 96 10 98 5 80 5 48 4 30Z'/></svg>");
+  position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  min-height:36rem;padding:clamp(3rem,8vw,6rem) clamp(1rem,8vw,6rem);
+  background:var(--ob-paper),linear-gradient(var(--ob-sky),var(--ob-sand) 55%,#d8c8a6);
+  color:var(--ob-ink);font:1.06rem/1.55 Seravek,"Gill Sans Nova",Candara,Ubuntu,Calibri,sans-serif;
+}
+.organic-biophilic,.organic-biophilic *{box-sizing:border-box}
+.organic-biophilic__stone{
+  --ob-fill:var(--ob-moss);--ob-shape:var(--ob-shape-a);--ob-surface:var(--ob-veins);
+  position:relative;z-index:1;isolation:isolate;width:min(46rem,100%);
+  padding:clamp(3.5rem,5vw,4.4rem) clamp(2.2rem,5.6vw,4.6rem);color:var(--ob-cream);
+}
+.organic-biophilic__stone::before,.organic-biophilic__stone::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--ob-paper),var(--ob-surface) center/cover,var(--ob-fill);
+  -webkit-mask:var(--ob-shape) 0 0/100% 100% no-repeat;mask:var(--ob-shape) 0 0/100% 100% no-repeat;
+}
+.organic-biophilic__stone::after{inset:-.7rem -.6rem -.5rem -.8rem;z-index:-2;opacity:.34;rotate:-1.4deg}
+.organic-biophilic__stone--sage{--ob-fill:var(--ob-sage);--ob-shape:var(--ob-shape-b);color:var(--ob-ink)}
+.organic-biophilic__stone--bark{--ob-fill:var(--ob-bark);--ob-shape:var(--ob-shape-c);--ob-surface:var(--ob-wood)}
+.organic-biophilic__stone--sky{--ob-fill:var(--ob-sky);--ob-shape:var(--ob-shape-b);--ob-surface:none;color:var(--ob-ink)}
+.organic-biophilic__title{margin:0 0 .36em;font:400 clamp(2.2rem,4.6vw,3.7rem)/1.05 var(--ob-display);letter-spacing:-.015em;text-wrap:balance}
+.organic-biophilic__stone p{margin:0 0 1.4em;max-width:26em}
+.organic-biophilic__hollow{
+  display:inline-grid;padding:clamp(1.7rem,2.6vw,2.1rem) clamp(2rem,4.4vw,3.6rem);
+  border-radius:6% 78% 10% 84%/10% 92% 8% 88%;background:rgb(32 42 20/.32);
+  box-shadow:inset 0 .6rem 1.4rem rgb(24 32 14/.42),inset 0 -2px 3px rgb(255 250 225/.2);
+}
+.organic-biophilic__button{
+  padding:.85em 1.7em;border-radius:58% 42% 55% 45%/60% 52% 48% 40%;
+  background:var(--ob-paper),var(--ob-bud);color:var(--ob-ink);font-weight:600;text-decoration:none;white-space:nowrap;
+  box-shadow:0 .35rem .9rem rgb(24 32 14/.35);transition:border-radius .6s,background-color .4s;
+}
+.organic-biophilic__button:hover{background-color:#c6d8a4;border-radius:44% 56% 42% 58%/48% 60% 40% 52%}
+.organic-biophilic__button:focus-visible{outline:3px solid var(--ob-cream);outline-offset:4px}
+.organic-biophilic__frond{
+  --ob-turn:-8deg;position:absolute;right:-5rem;bottom:-1rem;width:clamp(9rem,22vw,17rem);overflow:visible;
+  color:var(--ob-fern);fill:currentColor;transform-origin:35% 100%;rotate:var(--ob-turn);scale:-1 1;
+  animation:organic-biophilic-sway var(--ob-sway) ease-in-out infinite alternate;
+}
+.organic-biophilic__frond--top{--ob-turn:122deg;right:auto;left:-3rem;bottom:100%;scale:1;color:#8ba269}
+.organic-biophilic__frond--left{--ob-turn:4deg;right:auto;left:-4rem;bottom:-2rem;scale:1;color:#5b7440;animation-delay:-3s}
+.organic-biophilic__stem{fill:none;stroke:var(--ob-bark);stroke-width:2.6}
+@keyframes organic-biophilic-sway{to{rotate:calc(var(--ob-turn) + 3deg)}}
+@media (prefers-reduced-motion:reduce){.organic-biophilic *{animation:none!important;transition:none!important}}
+</style>
+<style id="scene">
+body{margin:0;background:#d8c8a6}
+.page{grid-template-columns:minmax(0,1fr);place-items:stretch;min-height:100svh;padding:0 1rem 2.5rem}
+.page>section{display:contents}
+.page .organic-biophilic__stone{width:auto;align-content:center}
+.top{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 2.2rem;padding:1.1rem .6rem .9rem}
+.brand{display:flex;align-items:center;gap:.5rem;margin-right:3rem;font:1.6rem/1 var(--ob-display)}
+.brand svg{width:1.7rem;color:#5b7440;fill:currentColor}
+.top a{padding:.35rem 0;color:inherit;text-decoration-color:#6d874b88;text-underline-offset:.35em}
+.top a:hover{text-decoration-color:currentColor}
+.top a:focus-visible{outline:2px solid var(--ob-moss);outline-offset:4px;border-radius:40% 60% 50% 50%}
+.page h2{margin:0 0 .3em;font:400 1.75rem/1.15 var(--ob-display)}
+.page .sky{--ob-surface:radial-gradient(circle at 50% 32%,#f8f0d9 0 11%,#f8f0d900 48%);order:1;height:23rem}
+.crown{--ob-turn:-1deg;position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor;transform-origin:50% 100%;rotate:var(--ob-turn);animation:organic-biophilic-sway 9s ease-in-out infinite alternate}
+.page .bark{order:2;z-index:2;margin-top:-2.6rem;padding:3.4rem 3rem}
+.bark p:last-child{margin:0;font-weight:600;color:#ecd9b4}
+.page .sage{order:3;z-index:2;padding:3.6rem 3rem}
+.page :target::after{opacity:.65}
+.sage ul{display:grid;gap:1.1rem;margin:0;padding:0;list-style:none}
+.sage li{display:flex;align-items:center;gap:.8rem;line-height:1.3}
+.sage li svg{flex:none;width:2.5rem;color:#5b7440;fill:currentColor}
+.sage li:nth-child(2) svg{color:#96623d}
+.sage li:nth-child(3) svg{color:#46603f}
+.sage b{display:block;font:400 1.15rem/1.25 var(--ob-display)}
+.sage span{font-size:.95rem}
+.page .organic-biophilic__frond--top{--ob-turn:-125deg;left:auto;right:-4.3rem;width:7rem;scale:-1 1}
+.page .side{display:none}
+@media (min-width:900px){
+  .page{grid-template:5.2rem 1fr 7.5rem 9.6rem/minmax(0,1.56fr) minmax(0,1fr);column-gap:1.5rem;min-height:max(100svh,47rem);padding:0 2.5rem 1.2rem}
+  .top{grid-area:1/1/2/3;padding:.6rem 1.2rem 0}
+  .page>section>.organic-biophilic__stone{grid-area:2/1/4/2}
+  .page .sky{grid-area:2/2/3/3;height:auto;margin-bottom:-3rem}
+  .page .bark{grid-area:3/2/5/3;margin:0;padding:2.6rem 3.6rem}
+  .page .sage{grid-area:4/1/5/2;margin-top:-1.5rem;padding:1.4rem 3.4rem}
+  .sage ul{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .page>section>svg:nth-of-type(1){--ob-turn:-56deg;z-index:1;left:52.6%;right:auto;bottom:8.4rem;width:10.6rem;scale:1;color:#93a86d}
+  .page .organic-biophilic__frond--top{z-index:1;right:-5.9rem;width:10rem}
+  .page .side{--ob-turn:-27deg;display:block;z-index:1;right:-7.2rem;bottom:10rem;width:9.4rem;color:#7f9760;animation-delay:-5s}
+}
+</style>
+</head>
+<body>
+<main class="organic-biophilic page">
+  <header class="top">
+    <span class="brand"><svg viewBox="-16 -62 94 124" aria-hidden="true"><use href="#curl"/></svg>Quillmoss</span>
+    <a href="#ferns">Our ferns</a>
+    <a href="#visit">Opening days</a>
+  </header>
+
+  <div class="organic-biophilic__stone organic-biophilic__stone--sky sky" aria-hidden="true">
+    <svg class="crown" viewBox="0 0 460 420" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <g id="c1"><path d="M0 2V-17" stroke="currentColor" stroke-width="9"/><circle cx="-7" cy="-8" r="5"/></g>
+        <g id="c2"><use href="#c1"/><use href="#c1" transform="translate(0 -16)rotate(20)scale(.93)"/></g>
+        <g id="c4"><use href="#c2"/><use href="#c2" transform="translate(5.1 -30)rotate(40)scale(.865)"/></g>
+        <g id="c8"><use href="#c4"/><use href="#c4" transform="translate(25.1 -47)rotate(80)scale(.748)"/></g>
+        <g id="c16"><use href="#c8"/><use href="#c8" transform="translate(63 -34.6)rotate(160)scale(.56)"/></g>
+        <g id="curl"><path d="M0 0C-2 50 6 90 2 190" fill="none" stroke="currentColor" stroke-width="9"/><use href="#c16"/><use href="#c16" transform="translate(36.5 -4.4)rotate(320)scale(.313)"/></g>
+      </defs>
+      <g color="#87a066"><use href="#ob-frond" transform="translate(238 360)rotate(38)scale(.92)"/><use href="#ob-frond" transform="translate(222 360)scale(-.92 .92)rotate(38)"/></g>
+      <g color="#5f7a43"><use href="#ob-frond" transform="translate(236 360)rotate(12)scale(1.14)"/><use href="#ob-frond" transform="translate(224 360)scale(-1.08 1.08)rotate(15)"/></g>
+      <use href="#curl" color="#a58a55" transform="translate(206 178)"/>
+      <use href="#curl" color="#b9c583" transform="translate(252 268)scale(.68)"/>
+    </svg>
+  </div>
+
+<!-- use:start -->
+<section class="organic-biophilic">
+  <div class="organic-biophilic__stone">
+    <h1 class="organic-biophilic__title">Slow-grown ferns for shaded corners</h1>
+    <p>Raised from spore on leaf mould and rainwater, then sent out once they have learned to stand in the damp and the dim.</p>
+    <div class="organic-biophilic__hollow"><a class="organic-biophilic__button" href="#visit">Visit the glasshouse</a></div>
+  </div>
+  <svg class="organic-biophilic__frond" viewBox="-70 -275 200 345" aria-hidden="true">
+    <defs>
+      <!-- one pair of leaflets, doubled five times into a curving frond -->
+      <g id="ob-1"><path class="organic-biophilic__stem" d="M0 1V-21"/><path id="ob-leaf" transform="rotate(-20)" d="M0 0C1-8 7-11 11-7 13-13 20-13 22-7 25-12 31-11 33-6 36-10 42-8 43-4 47-6 54-3 60 2 53 5 47 6 43 4 41 8 36 9 33 6 30 11 25 12 22 7 19 13 13 13 11 7 7 10 1 8 0 0Z"/><use href="#ob-leaf" transform="scale(-1 1)" opacity=".82"/></g>
+      <g id="ob-2"><use href="#ob-1"/><use href="#ob-1" transform="translate(0 -20)rotate(2)scale(.94)"/></g>
+      <g id="ob-4"><use href="#ob-2"/><use href="#ob-2" transform="translate(.7 -38.8)rotate(4)scale(.884)"/></g>
+      <g id="ob-8"><use href="#ob-4"/><use href="#ob-4" transform="translate(3.6 -72.9)rotate(8)scale(.781)"/></g>
+      <g id="ob-16"><use href="#ob-8"/><use href="#ob-8" transform="translate(14.4 -128.9)rotate(16)scale(.61)"/></g>
+      <g id="ob-frond"><path class="organic-biophilic__stem" d="M0 0Q0 40-12 70"/><use href="#ob-16"/><use href="#ob-16" transform="translate(44.4 -202.1)rotate(32)scale(.372)"/></g>
+    </defs>
+    <use href="#ob-frond"/>
+  </svg>
+  <svg class="organic-biophilic__frond organic-biophilic__frond--top" viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg>
+  <svg class="organic-biophilic__frond organic-biophilic__frond--left" viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg>
+</section>
+<!-- use:end -->
+
+  <svg class="organic-biophilic__frond side" viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg>
+
+  <div class="organic-biophilic__stone organic-biophilic__stone--bark bark" id="visit">
+    <h2>Under the old glass</h2>
+    <p>Step in from the cold to warm moss, dripping panes and a kettle by the potting bench.</p>
+    <p>Thursday to Sunday, ten until dusk</p>
+  </div>
+
+  <div class="organic-biophilic__stone organic-biophilic__stone--sage sage" id="ferns">
+    <ul>
+      <li><svg viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg><div><b>Velvet Shuttle</b><span>Deep shade</span></div></li>
+      <li><svg viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg><div><b>Copper Crosier</b><span>Damp walls</span></div></li>
+      <li><svg viewBox="-70 -275 200 345" aria-hidden="true"><use href="#ob-frond"/></svg><div><b>Little Ladder</b><span>North sills</span></div></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

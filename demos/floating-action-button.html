@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Underpillow, a diary for dreams</title>
+<style id="core">
+.floating-action-button {
+  --fab-size: 64px;                          /* width and height */
+  --fab-gap: 24px;                           /* distance from the corner */
+  --fab-radius: 50%;                         /* 28% gives a rounded square */
+  --fab-color: #f9523f;                      /* accent, used nowhere else on the screen */
+  --fab-ink: #fff;                           /* icon */
+  --fab-shadow: 40 28 100;                   /* shadow tint, as r g b */
+  --fab-lift: calc(var(--fab-size) * .2);    /* how high it hovers */
+
+  /* Fixed to the window. To pin it inside a panel,
+     give that panel transform: translate(0). */
+  position: fixed;
+  z-index: 10;
+  right: calc(var(--fab-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--fab-gap) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fab-radius);
+  background: var(--fab-color);
+  color: var(--fab-ink);
+  cursor: pointer;
+  box-shadow:
+    0 calc(var(--fab-lift) * .2) calc(var(--fab-lift) * .45) rgb(var(--fab-shadow) / .3),
+    0 var(--fab-lift) calc(var(--fab-lift) * 1.9) rgb(var(--fab-shadow) / .42);
+  transition: transform .2s ease-out, box-shadow .2s ease-out;
+}
+.floating-action-button__icon {
+  width: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.floating-action-button:hover {
+  --fab-lift: calc(var(--fab-size) * .28);
+  transform: translateY(-4%);
+}
+.floating-action-button:active {
+  --fab-lift: calc(var(--fab-size) * .08);
+  transform: translateY(2%) scale(.97);
+}
+.floating-action-button:focus-visible {
+  outline: 3px solid var(--fab-color);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-action-button { transition: none; }
+}
+</style>
+<style id="scene">
+:root {
+  --ink: #2a2456; --soft: #4f4980; --indigo: #5a5fc4;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; height: 100dvh; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(160deg, #c3caf6, #a4aeea);
+  color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; }
+
+.tablet {
+  transform: translate(0);
+  display: grid; grid-template: minmax(0, 1fr) / 320px minmax(0, 1fr);
+  width: min(1120px, 100vw - 56px); height: calc(100% - 56px);
+  border: 14px solid #211c49; border-radius: 44px; overflow: hidden;
+  background: #e8ebfd; box-shadow: 0 30px 60px -20px rgb(40 34 110 / .55);
+}
+.tablet .floating-action-button { --fab-size: 100px; --fab-gap: 26px; }
+
+.month { position: relative; padding: 34px 36px; }
+.name { font-weight: 600; font-size: 15px; color: var(--indigo); }
+.month h1 { margin-top: 30px; font-size: 54px; line-height: 1.1; }
+.count { color: var(--soft); }
+.nights { display: block; width: 236px; margin-top: 28px; fill: none; stroke-width: 20; stroke-linecap: round; }
+.sky { position: absolute; left: 0; bottom: 0; width: 320px; overflow: visible; }
+
+.list {
+  --rows: 4; --gap: 16px; --peek: 28px;
+  height: 100%; padding: 28px 56px 0 0; list-style: none;
+  display: grid; gap: var(--gap);
+  grid-auto-rows: max(112px, calc((100% - var(--rows) * var(--gap) - var(--peek)) / var(--rows)));
+  overflow: hidden auto; scrollbar-width: none;
+  scroll-snap-type: y proximity; scroll-padding-top: 28px;
+}
+.list::-webkit-scrollbar { display: none; }
+.list:focus-visible { outline: 3px solid var(--indigo); outline-offset: -4px; }
+.list::after { content: ""; }
+
+.dream {
+  --card: #dad2f8; --air: #b7a8ec;
+  display: grid; grid-template-columns: 190px 1fr; overflow: hidden;
+  border-radius: 24px; background: var(--card); scroll-snap-align: start;
+}
+.dream:nth-child(2) { --card: #cfe3fb; --air: #97bff0; }
+.dream:nth-child(3) { --card: #cdeee5; --air: #8fd0c1; }
+.dream:nth-child(4) { --card: #fbf0cb; --air: #f1dc96; }
+.dream:nth-child(5) { --card: #f0d8ef; --air: #d7a8d9; }
+.dream:nth-child(6) { --card: #d2d8fb; --air: #9ca8ee; }
+.dream svg { width: 100%; height: 100%; min-height: 0; background: var(--air); }
+.dream div { align-self: center; padding: 0 88px 0 26px; }
+.dream time { font-size: 13px; font-weight: 600; color: var(--soft); }
+.dream h2 { font-size: 26px; line-height: 1.2; }
+.dream p { margin-top: 5px; line-height: 1.4; color: var(--soft); }
+
+.sheet {
+  width: min(460px, 100vw - 32px); padding: 28px; border: 0; border-radius: 28px;
+  background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgb(30 24 80 / .4);
+}
+.sheet::backdrop { background: rgb(33 28 73 / .5); }
+.sheet label { display: block; font: 500 28px/1.2 var(--serif); }
+.sheet textarea {
+  display: block; width: 100%; height: 150px; margin: 16px 0; padding: 14px; resize: none;
+  border: 0; border-radius: 16px; background: #e8ebfd; color: inherit; font: inherit;
+}
+.sheet textarea::placeholder { color: var(--soft); opacity: 1; }
+.sheet button {
+  padding: 12px 22px; border: 0; border-radius: 99px;
+  background: var(--indigo); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.sheet :focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+@media (max-height: 660px) { .sky { display: none; } }
+@media (max-width: 860px) {
+  .tablet {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    width: 100%; height: 100%; border: 0; border-radius: 0;
+  }
+  .tablet .floating-action-button { --fab-size: 72px; --fab-gap: 18px; }
+  .month { padding: 18px 22px 8px; }
+  .month h1 { margin-top: 4px; font-size: 38px; }
+  .nights { display: none; }
+  .sky { left: auto; right: 14px; bottom: 8px; width: 140px; }
+  .list { --rows: 5; --gap: 12px; --peek: 24px; padding: 12px 20px 0; scroll-padding-top: 12px; }
+  .dream { grid-template-columns: 100px 1fr; border-radius: 20px; }
+  .dream div { padding: 0 74px 0 14px; }
+  .dream h2 { font-size: 19px; }
+  .dream p { display: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="cloud" d="M22 60a18 18 0 0 1 0-36 28 28 0 0 1 52-8 22 22 0 0 1 30 20 12 12 0 0 1 0 24z"/>
+  <path id="moon" fill="#fff6cf" d="M40 4a30 30 0 1 0 26 44 26 26 0 0 1-26-44z"/>
+  <path id="star" fill="#fff" d="M0-7 1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6z"/>
+</defs></svg>
+
+<main class="tablet">
+  <header class="month">
+    <p class="name">Underpillow</p>
+    <h1>November</h1>
+    <p class="count">11 nights remembered</p>
+    <svg class="nights" viewBox="0 0 224 156" aria-hidden="true">
+      <path stroke="#cdd3f8" stroke-dasharray=".1 33.9" d="M180 10h35M10 44h205M10 78h205M10 112h205M10 146h205"/>
+      <path stroke="#5a5fc4" d="M214 10h.1M78 44h.1M112 44h.1M214 44h.1M78 78h.1M146 78h.1M10 112h.1M146 112h.1M214 112h.1M78 146h.1M146 146h.1"/>
+    </svg>
+    <svg class="sky" viewBox="0 0 320 220" aria-hidden="true">
+      <use href="#moon" transform="translate(110 6) scale(1.7)"/>
+      <use href="#cloud" fill="#cdd3f8" transform="translate(146 130) scale(1.5)"/>
+      <use href="#cloud" fill="#fff" transform="translate(-30 106) scale(1.9)"/>
+    </svg>
+  </header>
+
+  <ul class="list" tabindex="0" aria-label="Dreams in November">
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><path fill="#fff" d="M38 124v-18h24V88h24V70h24V52h24v72z"/><use href="#moon" transform="translate(116 12) scale(.8)"/><use href="#star" x="62" y="46"/><use href="#star" x="92" y="28"/></svg>
+      <div><time>Fri 28</time><h2>The staircase that hummed</h2><p>Each step held a note. I came down slowly so the song would last.</p></div>
+    </li>
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="104" cy="66" r="42" fill="#fff6cf"/><path fill="#efe0a4" d="M84 48a8 8 0 1 0 .1 0M118 38a5 5 0 1 0 .1 0M124 60a7 7 0 1 0 .1 0"/><use href="#cloud" fill="#fff" x="34" y="70"/><use href="#star" x="42" y="42"/></svg>
+      <div><time>Wed 26</time><h2>Borrowing the moon</h2><p>The library lent it for a fortnight. It fitted in the bicycle basket.</p></div>
+    </li>
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><use href="#cloud" fill="#fff" x="40" y="72"/><path stroke="#2f7f79" stroke-width="5" stroke-linecap="round" d="M64 62v14M84 36v16M106 18v14M108 50v12M130 40v16M148 68v12"/></svg>
+      <div><time>Sun 23</time><h2>Rain, but upwards</h2><p>Everyone held their umbrellas by the wrong end and nobody minded.</p></div>
+    </li>
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><use href="#cloud" fill="#fff" transform="translate(86 82) scale(.8)"/><path fill="#5a5fc4" d="M20 78c0-26 24-40 54-40 34 0 48 26 74 22 4-8-2-18-10-22 12-2 20 4 23 12 4-7 12-10 20-7-4 8-9 14-17 19-6 26-32 46-70 46-42 0-74-8-74-30z"/><circle cx="42" cy="74" r="3.5" fill="#fff"/><use href="#cloud" fill="#fff" transform="translate(14 96) scale(.6)"/></svg>
+      <div><time>Fri 21</time><h2>A whale over the allotments</h2><p>It cast a cool shadow on the beans, then drifted off to the coast.</p></div>
+    </li>
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><use href="#moon" transform="translate(62 14)"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M40 100q15-14 30 0t30 0 30 0 30 0M55 122q15-14 30 0t30 0 30 0"/></svg>
+      <div><time>Mon 17</time><h2>Tea with the tide</h2><p>It arrived twice, as promised, and rinsed its own cup.</p></div>
+    </li>
+    <li class="dream">
+      <svg viewBox="0 0 200 150" aria-hidden="true"><use href="#moon" transform="translate(96 8) scale(.9)"/><use href="#cloud" fill="#dfe4ff" x="66" y="52"/><use href="#cloud" fill="#fff" x="22" y="70"/></svg>
+      <div><time>Wed 12</time><h2>Night train made of cloud</h2><p>The conductor punched a small star into every ticket.</p></div>
+    </li>
+  </ul>
+
+  <!-- use:start -->
+  <button class="floating-action-button" type="button" aria-label="Write down a dream" popovertarget="new-entry">
+    <svg class="floating-action-button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+  </button>
+  <!-- use:end -->
+</main>
+
+<section class="sheet" id="new-entry" popover aria-label="New dream">
+  <label for="dream-text">What do you remember?</label>
+  <textarea id="dream-text" placeholder="Start anywhere. A colour, a room, a voice."></textarea>
+  <button type="button" popovertarget="new-entry" popovertargetaction="hide">Keep as draft</button>
+</section>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two jars sold, three left</title>
+<style id="scene">
+:root{
+  --ice:#dbe3f6; --ink:#171d52; --night:#1b2478; --mid:#8495d6;
+  --jam:#f27a12; --rust:#a84300; --pass:#0a7449;
+  --x:max(116px,calc(50vw - 524px));
+}
+*,*::before{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--ice);color:var(--ink);
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  display:grid;grid-template-rows:auto 1fr;min-height:100%;
+}
+header{padding:34px 24px 14px calc(var(--x) - 62px);font-size:24px;line-height:1.4}
+header b{font-weight:700}
+main{position:relative;display:grid;grid-template-rows:minmax(max-content,1fr) minmax(max-content,.74fr) minmax(max-content,1fr)}
+section{
+  --lid:var(--ink);--board:var(--ink);--tag:#fff;
+  display:grid;grid-template-columns:1fr 570px;gap:36px;align-items:center;
+  padding:20px max(56px,calc(50vw - 584px)) 20px var(--x);
+}
+h2{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;margin-bottom:16px}
+h2 i{font-style:normal;color:#6476c4;font-weight:400}
+h2 small{font:500 19px/1.4 "Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#3d4892}
+p{font-size:26px;line-height:1.55;white-space:nowrap}
+p b{color:var(--rust)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+
+.act{background:var(--night);color:#fff;--lid:#c9d4f7;--board:#c9d4f7}
+.act h2{margin-bottom:6px}
+.act h2 i{color:#8fa0ea}
+.act h2 small{color:#ffc27d}
+.act p{font-size:55px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.act p b{color:#ffad4f}
+
+.tick{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin-left:.5em}
+#ok circle{fill:var(--pass)}
+#ok path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.glass{fill:var(--jam)}
+.lid{fill:var(--lid)}
+.tag{fill:var(--tag)}
+.board{stroke:var(--board);stroke-width:5;stroke-linecap:round}
+.gone{fill:none;stroke:var(--board);stroke-width:2;stroke-dasharray:5 5;opacity:.65}
+.till{fill:var(--ink)}
+.keys{fill:var(--ice)}
+.sum{font-size:28px;font-weight:700;fill:#ffb55c;text-anchor:middle}
+.stay{opacity:.5}
+.arrow{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sold{transform:translate(194px,0)}
+
+/* the rail clips its own runner, so the moving dot never adds page height */
+.rail{--dot:28px;position:absolute;top:0;bottom:0;left:calc(var(--x) - 67px);width:var(--dot);overflow:hidden}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 1px);width:2px;background:var(--mid)}
+.rail i{display:block;position:relative;height:100%;transform:translateY(50%)}
+.rail i::before{content:"";position:absolute;top:calc(var(--dot) / -2);left:0;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--jam);border:4px solid #fff}
+
+@media (prefers-reduced-motion:no-preference){
+  .rail i{animation:run 11s -5s ease-in-out infinite}
+  .sold{animation:sell 11s -5s ease-in-out infinite}
+  .tick{animation:pass 11s -5s ease-in-out infinite}
+  p+p .tick{animation-delay:-4.6s}
+}
+@keyframes run{
+  0%{transform:translateY(16%);opacity:0}
+  4%,18%{transform:translateY(16%);opacity:1}
+  27%,54%{transform:translateY(50%)}
+  63%,94%{transform:translateY(84%);opacity:1}
+  99%,100%{transform:translateY(84%);opacity:0}
+}
+@keyframes sell{
+  0%,28%{transform:translate(0,0);opacity:1}
+  43%,93%{transform:translate(194px,0);opacity:1}
+  96%{transform:translate(194px,0);opacity:0}
+  96.1%{transform:translate(0,0);opacity:0}
+  100%{transform:translate(0,0);opacity:1}
+}
+@keyframes pass{
+  0%,62%,74%,100%{transform:scale(1)}
+  67%{transform:scale(1.3)}
+}
+
+@media (max-width:1220px){
+  :root{--x:46px}
+  header{padding:20px 12px 8px 18px;font-size:13px}
+  section{grid-template-columns:minmax(0,1fr);gap:14px;align-content:center;padding:16px 18px 16px var(--x)}
+  svg.pic{max-width:520px}
+  h2{font-size:27px;gap:0 12px;margin-bottom:6px}
+  h2 small{font-size:15px}
+  p{font-size:17px}
+  .act h2{margin-bottom:2px}
+  .act p{font-size:35px}
+  .rail{--dot:22px;left:11px}
+  .rail i::before{border-width:3px}
+}
+@media (min-width:700px) and (max-width:1220px){
+  header{font-size:20px}
+  h2{font-size:38px}
+  p{font-size:23px}
+  .act p{font-size:46px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <g id="jar">
+      <rect class="glass" x="2" y="12" width="48" height="60" rx="11"/>
+      <rect class="lid" x="7" width="38" height="12" rx="3"/>
+      <rect class="tag" x="2" y="32" width="48" height="22"/>
+      <circle class="glass" cx="26" cy="43" r="6"/>
+    </g>
+    <g id="trio"><use href="#jar"/><use href="#jar" x="62"/><use href="#jar" x="124"/></g>
+    <g id="pair"><use href="#jar" x="186"/><use href="#jar" x="248"/></g>
+    <rect id="hole" class="gone" x="3" y="2" width="46" height="67" rx="10"/>
+    <g id="holes"><use href="#hole" x="186"/><use href="#hole" x="248"/></g>
+    <path id="boards" class="board" d="M-4 75H306M368 75H506"/>
+    <pattern id="dots" width="16" height="13" patternUnits="userSpaceOnUse"><rect class="keys" x="3" y="3" width="10" height="7" rx="2"/></pattern>
+    <g id="till">
+      <rect class="till" x="16" width="88" height="42" rx="6"/>
+      <path class="till" d="M52 40h16v12h40l10 48H2l10-48h40z"/>
+      <rect x="28" y="58" width="64" height="26" fill="url(#dots)"/>
+    </g>
+    <g id="ok"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l4 4 7-8"/></g>
+  </defs>
+</svg>
+
+<header>def <b>test_selling_two_jars_leaves_three</b>():</header>
+
+<main>
+  <section>
+    <div>
+      <h2><span><i>#</i> Arrange</span><small>set the scene</small></h2>
+      <p>till = Till(price=<b>6</b>)</p>
+      <p>shelf = Shelf(till, jars=<b>5</b>)</p>
+    </div>
+    <svg class="pic" viewBox="0 0 520 124" role="img" aria-label="A shelf with five jars, a till showing 0">
+      <g transform="translate(6 44)"><use href="#trio"/><use href="#pair"/><use href="#boards"/></g>
+      <use href="#till" x="383" y="16"/>
+      <text class="sum" x="443" y="47">0</text>
+    </svg>
+  </section>
+
+  <section class="act">
+    <div>
+      <h2><span><i>#</i> Act</span><small>one single action</small></h2>
+      <p>shelf.sell(<b>2</b>)</p>
+    </div>
+    <svg class="pic" viewBox="0 0 520 88" role="img" aria-label="Two jars leave the shelf for the counter">
+      <g transform="translate(6 6)">
+        <use class="stay" href="#trio"/>
+        <use href="#holes"/>
+        <path class="arrow" d="M316 38H358M347 27l11 11-11 11"/>
+        <use href="#boards"/>
+        <g class="sold"><use href="#pair"/></g>
+      </g>
+    </svg>
+  </section>
+
+  <section>
+    <div>
+      <h2><span><i>#</i> Assert</span><small>then only look</small></h2>
+      <p>assert shelf.jars == <b>3</b><svg class="tick" viewBox="0 0 24 24" role="img" aria-label="passes"><use href="#ok"/></svg></p>
+      <p>assert till.total == <b>12</b><svg class="tick" viewBox="0 0 24 24" role="img" aria-label="passes"><use href="#ok"/></svg></p>
+    </div>
+    <svg class="pic" viewBox="0 0 520 124" role="img" aria-label="Three jars left on the shelf, the till showing 12">
+      <g transform="translate(6 44)"><use href="#trio"/><use href="#holes"/><use href="#boards"/></g>
+      <use href="#till" x="383" y="16"/>
+      <text class="sum" x="443" y="47">12</text>
+    </svg>
+  </section>
+
+  <div class="rail" aria-hidden="true"><i></i></div>
+</main>
+</body>
+</html>

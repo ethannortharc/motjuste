@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tern Bay gateway: one on watch, the rest in line</title>
+<style id="scene">
+:root{--ink:#1d2b3a;--sea:#b4d9e4;--land:#f4e3b2;--lead:#b01f6e;--ev:#ffd21f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea);overflow:hidden}
+svg{display:block;font-family:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",sans-serif;fill:var(--ink)}
+.defs{position:absolute;width:0;height:0}
+.w,.n{width:100vw;height:100vh;overflow:visible}
+.n{display:none}
+
+.w{--k:1;--big:1.3;--b:-58px,0px;--L:520px,400px;--P:444.6px,400px;
+ --H1:800px,190px;--H2:1060px,190px;--F1:800px,610px;--F2:960px,610px;--F3:1120px,610px}
+.n{--k:.8;--big:1.04;--b:0px,-58px;--L:195px,290px;--P:195px,229.7px;
+ --H1:305px,460px;--H2:305px,635px;--F1:85px,450px;--F2:85px,557px;--F3:85px,664px}
+
+.beam{fill:#fff;opacity:.5}
+.land{fill:var(--land);stroke:var(--ink);stroke-width:2.5}
+.depth{fill:none;stroke:#4d8ea3;stroke-width:1.5;opacity:.6}
+.wire{fill:none;stroke:var(--ink);stroke-width:2.5}
+.track{fill:none;stroke:#a58a45;stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.call{stroke:var(--lead);stroke-width:3}
+.name{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic;text-anchor:middle}
+.w .name{font-size:28px}.n .name{font-size:18px}
+.big{font-weight:700;fill:var(--lead)}
+.mid{font-weight:700}
+.w .big{font-size:62px}.w .mid{font-size:44px}.w .sub{font-size:26px}.w .cap{font-size:28px;font-weight:700}
+.n .big{font-size:32px}.n .mid{font-size:26px}.n .sub{font-size:17px}.n .cap{font-size:18px;font-weight:700}
+.end{text-anchor:end}.c{text-anchor:middle}
+
+.slots use{fill:#fbf1d2;stroke:#a58a45;stroke-width:2.5;stroke-dasharray:6 6}
+.slots use:nth-child(1){transform:translate(var(--L)) scale(var(--big));stroke:var(--lead)}
+.slots use:nth-child(2){transform:translate(var(--H1)) scale(var(--k))}
+.slots use:nth-child(3){transform:translate(var(--H2)) scale(var(--k))}
+.slots use:nth-child(4){transform:translate(var(--F1)) scale(var(--k))}
+.slots use:nth-child(5){transform:translate(var(--F2)) scale(var(--k))}
+.slots use:nth-child(6){transform:translate(var(--F3)) scale(var(--k))}
+
+/* every thread walks the same loop, one place apart */
+.t{animation:walk 21s ease-in-out infinite}
+.t>use{stroke:var(--ink);stroke-width:4}
+.t>text{fill:currentColor;font-size:34px;font-weight:700;text-anchor:middle}
+.r{fill:none;stroke:var(--ink);stroke-width:7;stroke-dasharray:100 100;animation:work 21s linear infinite}
+.b{transform:translate(var(--b));animation:hold 21s linear infinite}
+.b text,.e text{fill:var(--ink);font-size:22px;font-weight:700;text-anchor:middle}
+.e{animation:send 10.5s ease-in-out infinite}
+.t,.r,.b,.e{animation-delay:calc(var(--d)*-3.5s - 1.6s)}
+.t:nth-child(1){--d:2}.t:nth-child(2){--d:1}.t:nth-child(3){--d:0}
+.t:nth-child(4){--d:5}.t:nth-child(5){--d:4}.t:nth-child(6){--d:3}
+
+@keyframes walk{
+0%,11.7%{transform:translate(var(--L)) scale(var(--big));fill:#b01f6e;color:#fff}
+16.6%,28.4%{transform:translate(var(--H1)) scale(var(--k));fill:#1d2b3a;color:#fff}
+33.3%,45%{transform:translate(var(--H2)) scale(var(--k));fill:#1d2b3a;color:#fff}
+50%,61.7%{transform:translate(var(--F3)) scale(var(--k));fill:#fffaf0;color:#1d2b3a}
+66.6%,78.4%{transform:translate(var(--F2)) scale(var(--k));fill:#fffaf0;color:#1d2b3a}
+83.3%,95%{transform:translate(var(--F1)) scale(var(--k));fill:#fffaf0;color:#1d2b3a}
+100%{transform:translate(var(--L)) scale(var(--big));fill:#b01f6e;color:#fff}
+}
+@keyframes work{
+0%,15%{stroke-dashoffset:100;opacity:0}
+16%{stroke-dashoffset:98;opacity:1}
+45%{stroke-dashoffset:0;opacity:1}
+48%{stroke-dashoffset:0;opacity:0}
+100%{stroke-dashoffset:100;opacity:0}
+}
+@keyframes hold{0%,11.4%{opacity:0}11.6%,45%{opacity:1}47%,100%{opacity:0}}
+@keyframes send{
+0%{transform:translate(var(--s)) scale(var(--k));opacity:0}
+3%{transform:translate(var(--s)) scale(var(--k));opacity:1}
+22.6%,23.2%{transform:translate(var(--P)) scale(var(--big));opacity:1}
+23.4%,100%{transform:translate(var(--P)) scale(var(--big));opacity:0}
+}
+@media (max-aspect-ratio:1/1){.w{display:none}.n{display:block}}
+@media (prefers-reduced-motion:reduce){.t,.r,.b,.e{animation-play-state:paused}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<circle id="k" r="46"/>
+<path id="ev" d="M0-26 26 0 0 26-26 0z" fill="#ffd21f" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>
+<g id="bu" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round">
+<path d="M-15 12-7-26H7L15 12zM-33 12H33L22 34H-22z" fill="#ffd21f"/>
+<circle cy="-34" r="6" fill="#1d2b3a"/>
+<path d="M-46 38q11-8 23 0t23 0 23 0 23 0" fill="none"/></g>
+<path id="cw" d="M400-2000V0C425 90 372 160 384 240S408 330 400 400 372 540 388 620 420 730 396 800V2800H3400V-2000z"/>
+<path id="cn" d="M-2000 200H0C60 215 110 190 195 196S330 215 390 200H2400V3000H-2000z"/>
+<marker id="a" viewBox="-8 -8 16 16" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M-6-7 7 0-6 7z" fill="#8a7030"/></marker>
+</defs></svg>
+
+<svg class="w" viewBox="0 0 1280 800" role="img" aria-label="Three buoys report to one listening thread. When a reading arrives, that thread carries it off to handle it and the next thread in line takes over the watch.">
+<path class="beam" d="M445 400-1055-1475V2275z"/>
+<use href="#cw" class="depth" x="-34"/><use href="#cw" class="depth" x="-16"/>
+<use href="#cw" class="land"/>
+<path class="wire" d="M170 195 445 400 170 590M110 400H445"/>
+<use href="#bu" x="170" y="195"/><use href="#bu" x="110" y="400"/><use href="#bu" x="170" y="590"/>
+<text class="name" x="170" y="272">Skarra</text><text class="name" x="110" y="477">Mellin</text><text class="name" x="170" y="667">Gorse</text>
+<path class="track" marker-mid="url(#a)" d="M520 400 660 295 800 190H930H1060L1090 400 1120 610H1040H960H880H800L660 505 520 400"/>
+<path class="call" d="M596 400H668"/>
+<g class="slots"><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/></g>
+<text class="cap" x="440" y="58">Tern Bay gateway</text><text class="sub" x="440" y="96">6 threads, 3 buoys</text>
+<text class="big" x="685" y="394">Leader</text><text class="sub" x="687" y="448">the only one listening</text>
+<text class="mid" x="744" y="58">Handling</text><text class="sub" x="745" y="102">one reading each</text>
+<text class="mid" x="744" y="708">Followers</text><text class="sub" x="745" y="752">asleep until promoted</text>
+<text class="sub end" x="606" y="212">takes the reading</text><text class="sub end" x="630" y="596">steps up</text>
+<g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T1</text><g class="b"><use href="#ev"/><text y="8">S</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T2</text><g class="b"><use href="#ev"/><text y="8">G</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T3</text><g class="b"><use href="#ev"/><text y="8">M</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T4</text><g class="b"><use href="#ev"/><text y="8">S</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T5</text><g class="b"><use href="#ev"/><text y="8">G</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T6</text><g class="b"><use href="#ev"/><text y="8">M</text></g></g>
+</g>
+<g class="e" style="--d:0;--s:110px,400px"><use href="#ev"/><text y="8">M</text></g>
+<g class="e" style="--d:2;--s:170px,195px"><use href="#ev"/><text y="8">S</text></g>
+<g class="e" style="--d:1;--s:170px,590px"><use href="#ev"/><text y="8">G</text></g>
+</svg>
+
+<svg class="n" viewBox="0 0 390 800" role="img" aria-label="Three buoys report to one listening thread. When a reading arrives, that thread carries it off to handle it and the next thread in line takes over the watch.">
+<path class="beam" d="M195 230-2805-1270H3195z"/>
+<use href="#cn" class="depth" y="-24"/><use href="#cn" class="depth" y="-11"/>
+<use href="#cn" class="land"/>
+<path class="wire" d="M65 92 195 230 325 92M195 92V230"/>
+<g transform="scale(.75)"><use href="#bu" x="86.7" y="122"/><use href="#bu" x="260" y="122"/><use href="#bu" x="433.3" y="122"/></g>
+<text class="name" x="65" y="40">Skarra</text><text class="name" x="195" y="40">Mellin</text><text class="name" x="325" y="40">Gorse</text>
+<path class="track" marker-mid="url(#a)" d="M195 290 250 375 305 460V552V635L195 649.500 85 664V612V557V505V450L140 370 195 290"/>
+<g class="slots"><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/><use href="#k"/></g>
+<text class="cap" x="18" y="270">Tern Bay</text><text class="sub" x="18" y="297">6 threads</text>
+<text class="big" x="268" y="270">Leader</text><text class="sub" x="269" y="301">listens alone</text>
+<text class="mid c" x="305" y="740">Handling</text><text class="sub c" x="305" y="769">a reading each</text>
+<text class="mid c" x="85" y="740">Followers</text><text class="sub c" x="85" y="769">asleep, in line</text>
+<g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T1</text><g class="b"><use href="#ev"/><text y="8">S</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T2</text><g class="b"><use href="#ev"/><text y="8">G</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T3</text><g class="b"><use href="#ev"/><text y="8">M</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T4</text><g class="b"><use href="#ev"/><text y="8">S</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T5</text><g class="b"><use href="#ev"/><text y="8">G</text></g></g>
+<g class="t"><use href="#k"/><circle class="r" r="56" pathLength="100" transform="rotate(-90)"/><text y="12">T6</text><g class="b"><use href="#ev"/><text y="8">M</text></g></g>
+</g>
+<g class="e" style="--d:0;--s:195px,92px"><use href="#ev"/><text y="8">M</text></g>
+<g class="e" style="--d:2;--s:65px,92px"><use href="#ev"/><text y="8">S</text></g>
+<g class="e" style="--d:1;--s:325px,92px"><use href="#ev"/><text y="8">G</text></g>
+</svg>
+</body>
+</html>

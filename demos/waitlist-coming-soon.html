@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mothlight by Ostrey Lamp Works</title>
+<style id="core">
+.waitlist-coming-soon {
+  --days: 18;          /* days left, keep in step with the text */
+  --days-total: 30;    /* length of the whole countdown */
+  --bg: #1c0e25;       /* page */
+  --field: #2d1838;    /* email box */
+  --ink: #f8e9df;      /* text */
+  --muted: #cbadc4;    /* secondary text */
+  --accent: #ffc27a;   /* countdown and button */
+  --font: Optima, Candara, "Noto Sans", "Segoe UI", sans-serif;
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh; overflow: hidden;
+  display: grid; align-content: center; gap: 12px; padding: 28px 24px;
+  background: var(--bg); color: var(--ink); font: 18px/1.45 var(--font); color-scheme: dark;
+}
+.waitlist-coming-soon * { box-sizing: border-box; }
+.waitlist-coming-soon p { margin: 0; }
+.waitlist-coming-soon__count { color: var(--accent); font-size: clamp(26px, 2.8vw, 38px); line-height: 1.2; }
+.waitlist-coming-soon__count::after { /* one tick per day, lit while it is still to come */
+  content: ""; display: block; height: 14px; margin-top: 10px;
+  width: calc(var(--days-total) * 10px - 7px);
+  background: linear-gradient(90deg, var(--accent) calc(var(--days) * 10px), #6b4668 0);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, #0000 3px 10px);
+  mask: repeating-linear-gradient(90deg, #000 0 3px, #0000 3px 10px);
+}
+.waitlist-coming-soon__name { margin: 10px 0 0; font-size: clamp(64px, 9.4vw, 132px); font-weight: 400; line-height: 1; letter-spacing: -.025em; }
+.waitlist-coming-soon__teaser { display: block; width: 100%; height: 34vh; height: 34svh; min-height: 200px; overflow: visible; }
+.waitlist-coming-soon__ask { max-width: 540px; }
+.waitlist-coming-soon__signup { position: static; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.waitlist-coming-soon__form {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 14px; padding: 7px;
+  background: var(--field); border: 1px solid #80597c; border-radius: 16px;
+}
+.waitlist-coming-soon__form:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #ffc27a40; }
+.waitlist-coming-soon__form > * { height: 54px; border: 0; border-radius: 10px; font: inherit; }
+.waitlist-coming-soon__email { flex: 99 1 230px; min-width: 0; padding: 0 16px; background: none; color: inherit; outline: 0; }
+.waitlist-coming-soon__email::placeholder { color: var(--muted); opacity: 1; }
+.waitlist-coming-soon__join { flex: 1 0 auto; padding: 0 24px; background: var(--accent); color: #2a1030; font-weight: 700; cursor: pointer; }
+.waitlist-coming-soon__join:hover { background: #ffd6a3; }
+.waitlist-coming-soon__join:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.waitlist-coming-soon__note { color: var(--muted); font-size: 16px; }
+.waitlist-coming-soon__done strong { display: block; color: var(--accent); font-size: 34px; font-weight: 400; line-height: 1.3; }
+.waitlist-coming-soon__signup[open] + .waitlist-coming-soon__done { display: none; }
+@media (min-width: 860px) {
+  .waitlist-coming-soon { grid-template-columns: 1fr 1.15fr; gap: 20px 4vw; padding: 28px 3vw 28px 7vw; font-size: 20px; }
+  .waitlist-coming-soon__head { align-self: end; }
+  .waitlist-coming-soon__teaser { grid-area: 1 / 2 / 3 / 3; height: 82vh; height: 82svh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist-coming-soon__glow { animation: waitlist-coming-soon-glow 5s ease-in-out infinite alternate; }
+  .waitlist-coming-soon__wings { animation: waitlist-coming-soon-wings 1.6s ease-in-out infinite alternate; }
+}
+@keyframes waitlist-coming-soon-glow { to { opacity: .6; } }
+@keyframes waitlist-coming-soon-wings { to { transform: scaleX(.68); } }
+</style>
+<style id="scene">
+body { margin: 0; background: #1c0e25; }
+main { position: relative; }
+.maker { position: absolute; z-index: 1; top: 24px; left: 24px; margin: 0; color: #cbadc4; font: 16px/1.3 Optima, Candara, "Noto Sans", "Segoe UI", sans-serif; }
+.stray { position: absolute; overflow: visible; pointer-events: none; width: 38px; top: 13%; left: 49%; opacity: .5; rotate: -34deg; }
+.stray + .stray { width: 26px; top: 70%; left: 94%; opacity: .35; rotate: 48deg; }
+@media (max-width: 859px) {
+  .stray { display: none; }
+  .waitlist-coming-soon { padding-top: 60px; }
+}
+@media (min-width: 860px) { .maker { top: 40px; left: 7vw; font-size: 18px; } }
+</style>
+</head>
+<body>
+<main>
+<p class="maker">Ostrey Lamp Works</p>
+<!-- use:start -->
+<section class="waitlist-coming-soon">
+  <div class="waitlist-coming-soon__head">
+    <p class="waitlist-coming-soon__count">Arrives in 18 days</p>
+    <h1 class="waitlist-coming-soon__name">Mothlight</h1>
+  </div>
+
+  <!-- the teaser: swap in any picture that hides more than it shows -->
+  <svg class="waitlist-coming-soon__teaser" viewBox="0 0 620 600" role="img" aria-label="A lamp glowing under a cloth, one corner lifted by a moth">
+    <defs>
+      <radialGradient id="wcs-pool"><stop stop-color="#ffb870" stop-opacity=".8"/><stop offset=".45" stop-color="#c4605f" stop-opacity=".3"/><stop offset="1" stop-color="#7a3560" stop-opacity="0"/></radialGradient>
+      <radialGradient id="wcs-inside" gradientUnits="userSpaceOnUse" cx="295" cy="375" r="250"><stop stop-color="#ffdf9f"/><stop offset=".36" stop-color="#ee9a58"/><stop offset=".72" stop-color="#a0475a"/><stop offset="1" stop-color="#5a264e"/></radialGradient>
+      <radialGradient id="wcs-cloth" gradientUnits="userSpaceOnUse" cx="285" cy="270" r="300"><stop stop-color="#e8946a"/><stop offset=".3" stop-color="#b05566"/><stop offset=".65" stop-color="#6b305e"/><stop offset="1" stop-color="#432049"/></radialGradient>
+      <linearGradient id="wcs-shade" x2="0" y2="1"><stop stop-color="#f5a95f"/><stop offset="1" stop-color="#fff5d8"/></linearGradient>
+      <filter id="wcs-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+      <path id="wcs-dome" d="M160 322C160 225 215 172 290 172S420 225 420 322Q290 346 160 322Z"/>
+      <path id="wcs-front" d="M92 566C118 470 130 390 138 312C146 212 205 154 290 154C370 156 452 172 524 92C508 190 420 226 340 270C262 318 214 440 204 568C176 556 160 578 138 566C122 558 108 572 92 566Z"/>
+      <clipPath id="wcs-clip"><use href="#wcs-front"/></clipPath>
+    </defs>
+    <g class="waitlist-coming-soon__glow" fill="url(#wcs-pool)"><circle cx="310" cy="330" r="350" opacity=".55"/><ellipse cx="330" cy="564" rx="290" ry="36"/></g>
+    <path fill="url(#wcs-inside)" d="M150 300C150 210 205 156 290 155C372 156 432 205 440 290C446 380 452 470 480 554C452 562 430 546 400 555S340 548 310 555L150 555Z"/>
+    <path fill="none" stroke="#7d3452" stroke-width="7" opacity=".4" filter="url(#wcs-soft)" d="M424 330C428 420 436 490 452 556M396 350C398 430 402 500 410 552"/>
+    <use href="#wcs-dome" fill="url(#wcs-shade)"/>
+    <g fill="#27102d"><path d="M283 334h14v200h-14zM264 332q26 6 52 0l-8 14h-36z"/><path d="M213 556C216 537 250 529 290 529S364 537 367 556Q290 572 213 556Z"/><path d="M352 332h2v62h-2z"/><circle cx="353" cy="398" r="6"/></g>
+    <use href="#wcs-front" fill="url(#wcs-cloth)"/>
+    <g clip-path="url(#wcs-clip)"><g filter="url(#wcs-soft)" fill="none">
+      <use href="#wcs-dome" fill="#ffd38f" opacity=".42"/>
+      <g stroke="#2c1136" stroke-width="10" opacity=".5"><path id="wcs-folds" d="M524 92C440 190 320 168 205 192M524 92C430 214 290 214 158 318C146 400 136 490 116 570M524 92C424 232 214 250 160 570M300 268C236 330 196 430 184 570"/></g>
+      <use href="#wcs-folds" x="9" y="8" stroke="#ffcf9a" stroke-width="4" opacity=".45"/>
+    </g></g>
+    <path fill="none" stroke="#ffdca6" stroke-width="2.5" d="M524 92C508 190 420 226 340 270C262 318 214 440 204 568"/>
+    <g transform="translate(529 74) rotate(16) scale(1.15)"><g id="wcs-moth" fill="#f4dcc4">
+      <g class="waitlist-coming-soon__wings">
+        <g id="wcs-wing"><path fill="#d9ab9c" d="M2 3C24 3 38 14 31 28C20 37 6 25 1 12Z"/><path d="M0-6C14-30 40-39 54-31C51-9 30 7 1 9Z"/><circle cx="33" cy="-19" r="4" fill="#7a3a58"/></g>
+        <use href="#wcs-wing" transform="scale(-1 1)"/>
+      </g>
+      <ellipse cy="3" rx="4.5" ry="15" fill="#fff0dc"/>
+      <path fill="none" stroke="#f4dcc4" stroke-width="1.6" d="M-1-11Q-5-24-16-27M1-11Q5-24 16-27"/>
+    </g></g>
+  </svg>
+
+  <div class="waitlist-coming-soon__ask">
+    <!-- a valid address closes the dialog and reveals the thanks; to collect it, use method="post" and your own action -->
+    <dialog class="waitlist-coming-soon__signup" open aria-label="Join the waitlist">
+      <p>A bedside lamp that dims as you drift off. The rest stays under the cloth for now.</p>
+      <form class="waitlist-coming-soon__form" method="dialog">
+        <input class="waitlist-coming-soon__email" type="email" name="email" required autocomplete="email" placeholder="Your email address" aria-label="Your email address">
+        <button class="waitlist-coming-soon__join">Join the waitlist</button>
+      </form>
+      <p class="waitlist-coming-soon__note">We’ll email you once, on launch day.</p>
+    </dialog>
+    <p class="waitlist-coming-soon__done" role="status"><strong>You’re on the list.</strong> We’ll email you once, on launch day. Until then, sleep well.</p>
+  </div>
+</section>
+<!-- use:end -->
+<svg class="stray" viewBox="-60 -50 120 100" aria-hidden="true"><use href="#wcs-moth"/></svg>
+<svg class="stray" viewBox="-60 -50 120 100" aria-hidden="true"><use href="#wcs-moth"/></svg>
+</main>
+</body>
+</html>

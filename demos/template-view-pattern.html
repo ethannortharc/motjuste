@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarrow Ferries: one frame, four pages</title>
+<style id="scene">
+:root{
+  --sea:#93bfc2; --navy:#12283f; --foam:#f5f8f4; --red:#d8401f;
+  --fw:424px; --side:44px; --bar:126px; --hole:408px;
+  --cw:352px; --ch:424px; --x:432px; --y:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+ul{list-style:none}
+body{background:var(--sea);color:var(--navy);
+  font-family:"Gill Sans","Gill Sans MT",Seravek,"Trebuchet MS",sans-serif;line-height:1.15}
+main{position:relative;height:100vh;height:100svh;min-height:740px;overflow:hidden}
+
+/* the middles: each page's own part */
+.card{position:absolute;left:calc(50% - var(--cw)/2);top:calc(50% - var(--ch)/2);
+  width:var(--cw);height:var(--ch);padding:36px 32px;display:flex;flex-direction:column;
+  animation:pass 18s ease-in-out infinite}
+.card:nth-child(1){background:#ffd24a}
+.card:nth-child(2){background:#ff9a7e;transform:translate(var(--x),var(--y));animation-delay:-13.5s}
+.card:nth-child(3){background:var(--foam);opacity:0;animation-delay:-9s}
+.card:nth-child(4){background:#d8edb4;transform:translate(calc(var(--x)*-1),calc(var(--y)*-1));animation-delay:-4.5s}
+@keyframes pass{
+  0%,18%{transform:translate(0,0);opacity:1}
+  25%,43%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1));opacity:1}
+  46%{opacity:0}
+  50%{transform:translate(calc(var(--x)*-2),calc(var(--y)*-2));opacity:0}
+  50.01%,68%{transform:translate(calc(var(--x)*2),calc(var(--y)*2));opacity:0}
+  72%{opacity:0}
+  75%,93%{transform:translate(var(--x),var(--y));opacity:1}
+  100%{transform:translate(0,0);opacity:1}
+}
+h2{font-size:38px;line-height:1;margin-bottom:20px;font-weight:700}
+.card ul{flex:1;display:grid}
+.card b{font-variant-numeric:tabular-nums}
+.times li{display:flex;justify-content:space-between;align-items:center;
+  border-top:2px solid var(--navy);font-size:20px}
+.times b{font-size:32px}
+.fares ul{grid-template-columns:1fr 1fr}
+.fares li{border-top:2px solid var(--navy);padding-top:14px;font-size:20px}
+.fares b{display:block;font-size:52px;line-height:1.05}
+.map{position:relative;flex:1}
+.map svg{position:absolute;width:100%;height:100%}
+.map span{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:18px}
+.note p{font-size:46px;line-height:1.04;font-weight:700}
+.note small{font-size:20px;margin-top:auto;border-top:2px solid var(--navy);padding-top:14px}
+
+/* the frame: one sheet with a real hole in it */
+.frame{position:absolute;left:calc(50% - var(--fw)/2);
+  top:calc(50% - var(--hole)/2 - var(--bar));width:var(--fw);
+  filter:drop-shadow(0 7px 9px rgba(8,24,40,.4))}
+header,footer{height:var(--bar);background:var(--navy);color:var(--foam);
+  padding:0 var(--side);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hole{position:relative;height:var(--hole);border:solid var(--navy);border-width:0 var(--side)}
+.hole::after{content:"";position:absolute;inset:-9px;border:2px dashed rgba(245,248,244,.6)}
+.brand{display:flex;align-items:center;gap:12px;font-size:32px;font-weight:700;line-height:1}
+.brand svg{width:50px;height:36px;flex:none}
+.row{display:flex;justify-content:space-between;font-size:17px}
+header{padding-bottom:10px}
+footer{padding-top:10px}
+.waves{width:100%;height:14px}
+
+.tag{position:absolute;font-size:36px;font-weight:700;line-height:1;white-space:nowrap}
+.tag small{display:block;font-size:20px;font-weight:400;margin-top:8px}
+.tag::before{content:"";position:absolute;background:var(--navy)}
+.once{left:calc(50% + 212px);top:calc(50% - 300px);padding-left:66px}
+.once::before{left:0;top:17px;width:54px;height:3px}
+.new{left:calc(50% - 608px);top:calc(50% + 212px);padding-top:44px}
+.new::before{left:16px;top:0;width:3px;height:34px}
+
+@media (max-width:1100px){
+  :root{--fw:362px;--side:22px;--bar:70px;--hole:176px;--cw:330px;--ch:188px;--x:0px;--y:282px}
+  main{min-height:770px}
+  .card{padding:18px 20px}
+  h2{font-size:21px;margin-bottom:8px}
+  .times li{font-size:15px;border-width:1px}
+  .times li:nth-child(3){display:none}
+  .times b{font-size:20px}
+  .fares ul{grid-template-columns:repeat(4,1fr)}
+  .fares li{font-size:15px;padding-top:20px}
+  .fares b{font-size:25px}
+  .map span{font-size:14px}
+  .note p{font-size:27px}
+  .note small{font-size:15px;padding-top:8px}
+  header,footer{gap:6px}
+  header{padding-bottom:6px}
+  footer{padding-top:6px}
+  .brand{font-size:20px;gap:8px}
+  .brand svg{width:28px;height:20px}
+  .row{font-size:13px}
+  .waves{height:10px}
+  .tag{font-size:14px;line-height:22px;height:22px;padding:0 10px}
+  .tag small,.tag::before{display:none}
+  .once{left:calc(50% - 181px);top:calc(50% - 179px);background:var(--navy);color:var(--foam)}
+  .new{left:calc(50% - 165px);top:calc(50% + 166px);background:var(--foam)}
+}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section class="card times">
+    <h2>Sailings</h2>
+    <ul>
+      <li><b>07:10</b>to Orrin</li>
+      <li><b>09:40</b>to Fenna</li>
+      <li><b>12:15</b>to Orrin</li>
+      <li><b>16:30</b>to Fenna</li>
+    </ul>
+  </section>
+  <section class="card fares">
+    <h2>Fares</h2>
+    <ul>
+      <li><b>9.40</b>Adult</li>
+      <li><b>4.70</b>Child</li>
+      <li><b>2.00</b>Bicycle</li>
+      <li><b>free</b>Dog</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Map</h2>
+    <div class="map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#1f6d78">
+          <path d="M3 74C2 60 14 54 26 56S47 60 46 73 36 94 22 92 4 88 3 74Z"/>
+          <path d="M50 20C50 7 62 3 76 4S98 10 97 22 86 38 72 37 51 33 50 20Z"/>
+          <path d="M57 80C57 68 66 64 78 65S98 70 97 81 88 96 76 95 57 92 57 80Z"/>
+        </g>
+        <path d="M30 56Q34 34 51 25M76 37Q84 51 78 65" fill="none" stroke="#d8401f" stroke-width="4" stroke-dasharray="8 6" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span style="left:24.5%;top:74%">Tarrow</span>
+      <span style="left:74%;top:20.5%">Orrin</span>
+      <span style="left:77%;top:80%">Fenna</span>
+    </div>
+  </section>
+  <section class="card note">
+    <h2>Notice</h2>
+    <p>No 16:30 sailing this Sunday.</p>
+    <small>Gale warning, force 8</small>
+  </section>
+
+  <div class="frame">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 50 36" aria-hidden="true">
+          <path d="M0 22H50L43 36H8Z" fill="#f5f8f4"/>
+          <path d="M9 12H37V19H9Z" fill="#ffd24a"/>
+          <path d="M19 0H29V9H19Z" fill="#d8401f"/>
+        </svg>
+        Tarrow Ferries
+      </div>
+      <div class="row"><span>Sailings</span><span>Fares</span><span>Map</span><span>Notice</span></div>
+    </header>
+    <div class="hole"></div>
+    <footer>
+      <svg class="waves" aria-hidden="true">
+        <defs><pattern id="w" width="28" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 5Q7 -2 14 5T28 5" fill="none" stroke="#93bfc2" stroke-width="2"/>
+        </pattern></defs>
+        <rect width="100%" height="10" fill="url(#w)"/>
+      </svg>
+      <div class="row"><span>Pier office, Quay 3</span><span>06:00 to 21:00</span></div>
+    </footer>
+  </div>
+
+  <p class="tag once">Written once<small>Same header, same footer</small></p>
+  <p class="tag new">New on every page<small>Only the middle</small></p>
+</main>
+</body>
+</html>

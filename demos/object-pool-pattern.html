@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friday night at Halfmoon Lanes</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden;
+  background:#124048;color:#fff3dc;
+  font-family:Futura,"Avenir Next","Century Gothic","Trebuchet MS",sans-serif;
+}
+header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:20px 58px 0;
+}
+h1{font-size:60px;line-height:1.1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+h1 b{color:#f3c57f}
+header p{font-size:20px;color:#b9d3cf}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
+svg.alley{
+  position:absolute;left:50%;top:50%;
+  width:min(100cqw,171.4cqh);aspect-ratio:12/7;
+  transform:translate(-50%,-50%);
+}
+text{font-weight:700;font-size:34px;text-anchor:middle;fill:#fff3dc}
+.way text{fill:#f3c57f}
+.well{fill:#0a2a30;stroke:#6fa19f;stroke-width:2.5;stroke-dasharray:7 6}
+
+/* one loop: rack, lane, pins, return track, rack, then the other lane */
+.b{animation:loop 40s linear infinite;stroke:#fff3dc}
+.b text{stroke:none;font-size:36px}
+.b:nth-child(1){fill:#cf3a20;animation-delay:-2.6s}
+.b:nth-child(2){fill:#2c59c4;animation-delay:-18.6s}
+.b:nth-child(3){fill:#8a2f74;animation-delay:-34.6s}
+.b:nth-child(4){fill:#0f7552;animation-delay:-10.6s}
+.b:nth-child(5){fill:#23272d;animation-delay:-26.6s}
+@keyframes loop{
+  0%{transform:translate(150px,350px);animation-timing-function:ease-in-out}
+  2%,3%{transform:translate(150px,120px)}
+  9.5%,10%{transform:translate(1152px,120px)}
+  12%{transform:translate(1152px,350px)}
+  23%{transform:translate(326px,350px)}
+  30%{transform:translate(326px,350px);animation-timing-function:ease-in-out}
+  32%{transform:translate(238px,350px)}
+  40%{transform:translate(238px,350px);animation-timing-function:ease-in-out}
+  42%{transform:translate(150px,350px)}
+  50%{transform:translate(150px,350px);animation-timing-function:ease-in-out}
+  52%,53%{transform:translate(150px,580px)}
+  59.5%,60%{transform:translate(1152px,580px)}
+  62%{transform:translate(1152px,350px)}
+  73%{transform:translate(326px,350px)}
+  80%{transform:translate(326px,350px);animation-timing-function:ease-in-out}
+  82%{transform:translate(238px,350px)}
+  90%{transform:translate(238px,350px);animation-timing-function:ease-in-out}
+  92%,100%{transform:translate(150px,350px)}
+}
+.pin{--k:-26px;animation:fall 8s linear infinite -2.6s}
+.pin:nth-child(2){--k:26px}
+.late .pin{animation-delay:-6.6s}
+@keyframes fall{
+  0%,40%{transform:none;opacity:1}
+  47%{transform:translate(38px,var(--k));opacity:0}
+  70%{transform:none;opacity:0}
+  80%,100%{transform:none;opacity:1}
+}
+
+/* phone: the alley stands up, pins at the top, words stay level */
+@media (max-width:700px){
+  header{display:block;padding:16px 16px 4px;text-align:center}
+  h1{font-size:clamp(26px,8.2vw,40px)}
+  header p{font-size:15px;margin-top:2px}
+  svg.alley{
+    width:min(100cqh,171.4cqw);
+    transform:translate(-50%,-50%) rotate(-90deg);
+  }
+  .up{transform:rotate(90deg)}
+  text{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .b,.pin{animation-play-state:paused}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>5</b> balls, <b>312</b> throws</h1>
+  <p>Halfmoon Lanes, Friday</p>
+</header>
+<main class="stage">
+<svg class="alley" viewBox="0 0 1200 700" role="img" aria-label="Two bowlers share one rack of five numbered balls. Each ball is borrowed, rolled down a lane, and comes back along the return track to be used again.">
+  <defs>
+    <pattern id="boards" width="260" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H260M0 18.5H260M70 0V18M200 18V36" stroke="#cf9a52" stroke-width="1.5" fill="none"/>
+    </pattern>
+    <g id="lane">
+      <path d="M215-84H1112V84H215z" fill="#0a2a30"/>
+      <path d="M215-72H1112V72H215z" fill="#efc480"/>
+      <path d="M215-72H1112V72H215z" fill="url(#boards)"/>
+      <path d="M215-72h8V72h-8z" fill="#cf3a20"/>
+      <path d="M470-7l26 7-26 7zM440-35l26 7-26 7zM440 21l26 7-26 7zM410-61l26 7-26 7zM410 47l26 7-26 7z" fill="#9a5b22"/>
+    </g>
+    <g id="p">
+      <circle r="12.5" fill="#fffaf0" stroke="#8b5a2a" stroke-width="1.5"/>
+      <circle r="6" fill="none" stroke="#cf3a20" stroke-width="3"/>
+    </g>
+    <g id="pa">
+      <use href="#p"/><use href="#p" x="32" y="-18"/><use href="#p" x="64" y="-36"/>
+      <use href="#p" x="96" y="-54"/><use href="#p" x="96" y="-18"/>
+    </g>
+    <g id="pb">
+      <use href="#p" x="32" y="18"/><use href="#p" x="64"/><use href="#p" x="64" y="36"/>
+      <use href="#p" x="96" y="18"/><use href="#p" x="96" y="54"/>
+    </g>
+    <g id="who">
+      <path d="M4 32L38 16" stroke="currentColor" stroke-width="13" stroke-linecap="round"/>
+      <ellipse rx="19" ry="42" fill="currentColor"/>
+      <circle r="20" fill="#3b2422"/>
+      <circle cx="-5" r="8" fill="#5b3a34"/>
+    </g>
+    <g id="out" fill="none" stroke="#f3c57f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M150 294V186M134 204L150 186L166 204"/>
+    </g>
+    <g id="ball">
+      <circle r="36.5" stroke-width="3.5"/>
+      <g fill="#fff3dc" stroke="none" opacity=".75">
+        <circle cx="-8" cy="-23" r="3.6"/><circle cx="4" cy="-26" r="3.6"/><circle cx="3" cy="-15" r="3.6"/>
+      </g>
+    </g>
+    <circle id="w" class="well" r="38"/>
+    <path id="back" d="M10-13L-4 0L10 13" fill="none" stroke="#4f8a8b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <use href="#lane" y="120"/>
+  <use href="#lane" y="580"/>
+
+  <path d="M1152 120V580M1152 350H540" fill="none" stroke="#0a2a30" stroke-width="84" stroke-linecap="round"/>
+  <use href="#back" x="640" y="350"/><use href="#back" x="760" y="350"/>
+  <use href="#back" x="880" y="350"/><use href="#back" x="1000" y="350"/>
+
+  <rect x="102" y="303" width="448" height="94" rx="47" fill="#1f5c64" stroke="#f3c57f" stroke-width="4"/>
+  <use href="#w" x="150" y="350"/><use href="#w" x="238" y="350"/><use href="#w" x="326" y="350"/>
+  <use href="#w" x="414" y="350"/><use href="#w" x="502" y="350"/>
+
+  <use href="#out"/>
+  <use href="#out" transform="matrix(1 0 0 -1 0 700)"/>
+
+  <use href="#who" x="62" y="120" color="#f39a80"/>
+  <use href="#who" x="62" y="580" color="#9fd0bd"/>
+
+  <g transform="translate(62 205)"><text class="up" dy=".35em">Ines</text></g>
+  <g transform="translate(62 495)"><text class="up" dy=".35em">Ivo</text></g>
+  <g class="way">
+    <g transform="translate(264 255)"><text class="up" dy=".3em">borrow</text></g>
+    <g transform="translate(264 445)"><text class="up" dy=".3em">borrow</text></g>
+    <g transform="translate(820 255)"><text class="up" dy=".3em">return</text></g>
+  </g>
+
+  <g transform="translate(985 120)"><use class="pin" href="#pa"/><use class="pin" href="#pb"/></g>
+  <g class="late" transform="translate(985 580)"><use class="pin" href="#pa"/><use class="pin" href="#pb"/></g>
+
+  <g>
+    <g class="b"><g class="up"><use href="#ball"/><text y="9" dy=".35em">1</text></g></g>
+    <g class="b"><g class="up"><use href="#ball"/><text y="9" dy=".35em">2</text></g></g>
+    <g class="b"><g class="up"><use href="#ball"/><text y="9" dy=".35em">3</text></g></g>
+    <g class="b"><g class="up"><use href="#ball"/><text y="9" dy=".35em">4</text></g></g>
+    <g class="b"><g class="up"><use href="#ball"/><text y="9" dy=".35em">5</text></g></g>
+  </g>
+</svg>
+</main>
+</body>
+</html>

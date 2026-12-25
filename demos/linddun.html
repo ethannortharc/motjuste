@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightdesk: where one message leaks</title>
+<style id="scene">
+:root{--bg:#a9cfc6;--ink:#0f2b33;--msg:#ffd84a;--pale:#eef7f3;--side:220px}
+*{box-sizing:border-box;margin:0;padding:0}
+ul{list-style:none}
+body{background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100vh;padding:22px 36px 18px;display:flex;flex-direction:column}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:28px}
+h1{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+header p{font-size:16px;margin-top:5px}
+blockquote{flex:none;background:var(--msg);border:2px solid var(--ink);border-radius:20px 20px 20px 3px;padding:9px 18px 10px;font-size:18px;font-weight:600;line-height:1.25}
+blockquote cite{display:block;font-style:normal;font-weight:500;font-size:13px}
+
+.flow{display:grid;grid-template-columns:var(--side) 1fr;margin-top:12px}
+.axis{align-self:end;font-size:15px;font-weight:600;line-height:30px}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+.track li{position:relative;padding-bottom:32px;font-size:16px;font-weight:700;line-height:1.2}
+.track svg{display:block;width:46px;height:46px;margin:0 auto 3px}
+.track small{display:block;font-size:13px;font-weight:500}
+/* the wire, its stops and its direction */
+.track::before{content:"";position:absolute;left:10%;right:10%;bottom:13px;height:3px;background:var(--ink)}
+.track li::after{content:"";position:absolute;left:50%;bottom:8px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--ink)}
+.track li:nth-child(-n+4)::before{content:"";position:absolute;right:-7px;bottom:7.5px;border:7px solid transparent;border-left:11px solid var(--ink);border-right:0}
+.packet{position:absolute;z-index:1;bottom:2px;left:70%;width:38px;height:26px;margin-left:-19px;border:2px solid var(--ink);border-radius:10px 10px 10px 2px;background:linear-gradient(var(--ink) 0 0) 7px 6px/20px 2px no-repeat,linear-gradient(var(--ink) 0 0) 7px 12px/13px 2px no-repeat,var(--msg);animation:ride 10s ease-in-out infinite}
+
+.rows{flex:1;display:grid;grid-auto-rows:1fr}
+.rows>li{display:grid;grid-template-columns:var(--side) 1fr;border-top:1px solid #0f2b3359}
+h2{align-self:center;font-size:21px;line-height:1.05;font-weight:600;letter-spacing:-.01em;padding-right:12px}
+h2::first-letter{font-size:1.5em;font-weight:800}
+.lane{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+background:radial-gradient(circle at 50% 50%,var(--ink) 0 3.5px,transparent 4.2px) 0 0/20% 100%,linear-gradient(90deg,transparent calc(50% - 1px),#0f2b3370 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 0/20% 100%}
+.hit{position:relative;grid-column:var(--c);margin:3px 4px;padding:7px 10px 8px;border-radius:3px;background:var(--ink);color:var(--pale);font-size:13.5px;line-height:1.24;animation:touch 10s ease-in-out calc((var(--c) - 1)*2s) infinite}
+.hit b{display:block;color:var(--msg);font-size:15px;font-weight:700}
+
+@keyframes ride{
+0%,11%{left:10%;opacity:1}
+20%,31%{left:30%}
+40%,51%{left:50%}
+60%,71%{left:70%}
+80%,93%{left:90%;opacity:1}
+96%{left:90%;opacity:0}
+96.1%{left:10%;opacity:0}
+100%{left:10%;opacity:1}}
+@keyframes touch{
+0%,11%{box-shadow:0 0 0 4px var(--msg)}
+17%,95%{box-shadow:0 0 0 0 var(--msg)}
+100%{box-shadow:0 0 0 4px var(--msg)}}
+
+@media (max-width:999px){
+main{padding:16px 16px 20px}
+header{display:block}
+h1{font-size:25px}
+header p{font-size:14px}
+blockquote{display:inline-block;margin-top:10px;font-size:16px;padding:7px 14px 8px}
+.flow{display:block;position:sticky;top:0;z-index:2;background:var(--bg);margin:6px -16px 0;padding:8px 16px 2px;border-bottom:1px solid #0f2b3359}
+.axis,.track small{display:none}
+.track li{font-size:12.5px;padding:0 2px 32px}
+.track svg{width:34px;height:34px}
+.rows>li{display:block;border:0;padding-top:9px}
+h2{font-size:18px;padding:0}
+.lane{display:block;padding-top:19px;background:radial-gradient(circle at 50% 9px,var(--ink) 0 2.5px,transparent 3.2px) 0 0/20% 19px repeat-x,linear-gradient(90deg,transparent calc(50% - 1px),#0f2b3370 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 0/20% 19px repeat-x}
+.hit{margin:0;padding:6px 12px 8px;font-size:14px}
+.hit::before{content:"";position:absolute;top:-17px;left:calc(var(--c)*20% - 10%);width:15px;height:15px;margin-left:-7.5px;border:2px solid var(--ink);border-radius:50%;background:var(--msg)}
+}
+@media (prefers-reduced-motion:reduce){.packet,.hit{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>One anonymous message, seven privacy threats</h1>
+<p>Nightdesk, a student help chat, checked stop by stop</p>
+</div>
+<blockquote>“I think I’m drinking too much.”<cite>Mira, 02:14</cite></blockquote>
+</header>
+
+<section class="flow" aria-label="Where the message goes">
+<p class="axis">Where it goes</p>
+<ul class="track">
+<li><svg viewBox="0 0 48 48" fill="#0f2b33" aria-hidden="true"><circle cx="24" cy="14" r="10"/><path d="M5 46c0-12 8-18 19-18s19 6 19 18z"/></svg>Mira<small>person</small></li>
+<li><svg viewBox="0 0 48 48" fill="none" stroke="#0f2b33" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M5 19a27 27 0 0 1 38 0M13 28a16 16 0 0 1 22 0"/><circle cx="24" cy="38" r="2.5"/></svg>Dorm wifi<small>data flow</small></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#0f2b33" d="M24 4c12 0 21 8 21 18s-9 18-21 18c-3 0-5 0-8-1L5 45l3-11C5 31 3 27 3 22 3 12 12 4 24 4z"/><path stroke="#a9cfc6" stroke-width="5" stroke-linecap="round" d="M14 22h0M24 22h0M34 22h0"/></svg>Chat service<small>process</small></li>
+<li><svg viewBox="0 0 48 48" fill="none" stroke="#0f2b33" aria-hidden="true"><path stroke-width="5" d="M3 6h42M3 43h42"/><path stroke-width="4" d="M8 16h32M8 24.500h24M8 33h29"/></svg>Chat log<small>data store</small></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="#0f2b33" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M15 4h18M19 4v14L6 40q-2 4 3 4h30q5 0 3-4L29 18V4"/><path fill="#0f2b33" d="M15 28h18l8 14H7z"/></svg>Research lab<small>outside party</small></li>
+<li class="packet" style="padding:0" aria-hidden="true"></li>
+</ul>
+</section>
+
+<ul class="rows">
+<li><h2>Linkability</h2><div class="lane"><p class="hit" style="--c:3"><b>Same device ID</b>Two chats, one person. No name needed.</p></div></li>
+<li><h2>Identifiability</h2><div class="lane"><p class="hit" style="--c:5"><b>19, rower, Elm Hall</b>Only one student fits. It is Mira.</p></div></li>
+<li><h2>Non-repudiation</h2><div class="lane"><p class="hit" style="--c:4"><b>Signed at 02:14:07</b>She can never deny she wrote it.</p></div></li>
+<li><h2>Detectability</h2><div class="lane"><p class="hit" style="--c:2"><b>Traffic to Nightdesk</b>Encrypted, yet the dorm knows she chats.</p></div></li>
+<li><h2>Disclosure of information</h2><div class="lane"><p class="hit" style="--c:5"><b>Full chat text</b>Sent to the lab without her consent.</p></div></li>
+<li><h2>Unawareness</h2><div class="lane"><p class="hit" style="--c:1"><b>No notice shown</b>She isn’t told chats are kept and shared.</p></div></li>
+<li><h2>Non-compliance</h2><div class="lane"><p class="hit" style="--c:4"><b>Kept for 6 years</b>Its own privacy policy promises 30 days.</p></div></li>
+</ul>
+</main>
+</body>
+</html>

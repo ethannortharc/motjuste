@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Northreach Lighthouse Service: night watch</title>
+<style id="core">
+@property --wdd-h{syntax:"<integer>";inherits:false;initial-value:0}
+@property --wdd-m{syntax:"<integer>";inherits:false;initial-value:0}
+@property --wdd-s{syntax:"<integer>";inherits:false;initial-value:0}
+.wall-display-dashboard{
+  --wall-bg:#050b14;      /* the wall itself */
+  --wall-glow:#0c2737;    /* light behind the centre figure */
+  --wall-frame:#19484d;   /* quiet panel outlines */
+  --wall-line:#3fdcbb;    /* charts, map, frame corners */
+  --wall-key:#ffb938;     /* the brightest number and marks */
+  --wall-alert:#ff7f6b;   /* things that need attention */
+  --wall-text:#e8f7f2;
+  --wall-dim:#8fb2af;
+  --wall-side:21em;       /* width of each side column */
+  --wall-gap:1em;
+  --wall-digits:"DIN Alternate",Bahnschrift,"Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;display:grid;gap:var(--wall-gap);padding:var(--wall-gap);
+  grid-template:auto minmax(0,1fr)/var(--wall-side) minmax(0,1fr) var(--wall-side);
+  height:100vh;height:100dvh;min-height:46em;overflow:hidden;
+  color:var(--wall-dim);background:radial-gradient(48% 58% at 50% 60%,var(--wall-glow),transparent) var(--wall-bg);
+  /* all sizes are in em, so the whole wall scales with the screen */
+  font:400 clamp(14px,min(1.1vw,1.76vh),44px)/1.3 "Avenir Next","Segoe UI",system-ui,sans-serif}
+:where(.wall-display-dashboard :is(h1,h2,p,ul)){margin:0;padding:0;font:inherit;list-style:none}
+.wall-display-dashboard__bar{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:1px solid var(--wall-line)}
+.wall-display-dashboard__title{position:relative;z-index:0;padding:.35em 2.6em .5em;font-size:1.7em;font-weight:600;color:var(--wall-text)}
+.wall-display-dashboard__title::before{content:"";position:absolute;z-index:-1;inset:0;border:solid var(--wall-line);border-width:0 1px 2px;
+  background:linear-gradient(transparent,color-mix(in srgb,var(--wall-line) 28%,transparent));transform:perspective(4em) rotateX(-16deg);transform-origin:top}
+/* running clock: set the start time with --h --m --s */
+.wall-display-dashboard__clock{--wdd-h:var(--h);--wdd-m:var(--m);--wdd-s:var(--s);--at:calc((var(--h)*3600 + var(--m)*60 + var(--s))*-1s);
+  justify-self:end;font:2.1em/1 var(--wall-digits);font-variant-numeric:tabular-nums;color:var(--wall-text);counter-reset:h var(--wdd-h) m var(--wdd-m) s var(--wdd-s);
+  animation:wdd-h 86400s steps(24) var(--at) infinite,wdd-m 3600s steps(60) var(--at) infinite,wdd-s 60s steps(60) var(--at) infinite}
+.wall-display-dashboard__clock::before{content:counter(h,decimal-leading-zero) ":" counter(m,decimal-leading-zero) ":" counter(s,decimal-leading-zero)}
+.wall-display-dashboard__side{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--wall-gap);min-height:0}
+.wall-display-dashboard__panel{position:relative;display:flex;flex-direction:column;gap:.5em;min-width:0;padding:.8em 1em 1em;
+  border:1px solid var(--wall-frame);background:linear-gradient(color-mix(in srgb,var(--wall-line) 9%,transparent),transparent 45%)}
+.wall-display-dashboard__panel::before{content:"";position:absolute;inset:-1px;border:2px solid var(--wall-line);pointer-events:none;
+  --c:.9em;-webkit-mask:conic-gradient(at var(--c) var(--c),#0000 75%,#000 0) 0 0/calc(100% - var(--c)) calc(100% - var(--c));mask:conic-gradient(at var(--c) var(--c),#0000 75%,#000 0) 0 0/calc(100% - var(--c)) calc(100% - var(--c))}
+.wall-display-dashboard__panel--alert{--wall-line:var(--wall-alert)}
+.wall-display-dashboard__panel h2{font-weight:600;color:var(--wall-line)}
+.wall-display-dashboard__panel ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:.3em}
+.wall-display-dashboard__panel li{display:flex;justify-content:space-between;gap:1em;padding-bottom:.3em; /* --v: meter length */
+  background:linear-gradient(var(--wall-line) 0 0) 0 100%/var(--v,0) 2px no-repeat,linear-gradient(var(--wall-frame) 0 0) 0 100%/100% 1px no-repeat}
+.wall-display-dashboard__panel li b{font-weight:600;color:var(--wall-text)}
+.wall-display-dashboard__value{font:3.4em/.95 var(--wall-digits);color:var(--wall-text)}
+.wall-display-dashboard__value small{margin-left:.5em;font:.31em "Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--wall-dim)}
+.wall-display-dashboard__stage{display:flex;flex-direction:column;gap:.6em;min-width:0;min-height:0}
+.wall-display-dashboard__hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;text-align:center;padding-top:.6em}
+.wall-display-dashboard__hero b{display:block;font:3.4em/1 var(--wall-digits);color:var(--wall-text)}
+.wall-display-dashboard__total{font-size:1.6em;font-weight:600;color:var(--wall-key)}
+.wall-display-dashboard__total b{font-size:7.8em;line-height:.84;color:inherit;text-shadow:0 0 .28em color-mix(in srgb,var(--wall-key) 55%,transparent)}
+.wall-display-dashboard :is(svg){display:block;flex:1;width:100%;min-height:0;overflow:visible;fill:none;stroke:var(--wall-line)}
+.wall-display-dashboard svg text{fill:var(--wall-text);stroke:none;font-size:13px}
+.wall-display-dashboard__lit{stroke:var(--wall-key)}
+.wall-display-dashboard__beam{transform-origin:0 0;transform:rotate(var(--a));animation:wdd-beam 14s linear infinite}
+.wall-display-dashboard__pulse{fill:var(--wall-key);stroke:none}
+.wall-display-dashboard__pulse circle{opacity:.3;transform-box:fill-box;transform-origin:center;animation:wdd-pulse 3.6s ease-out infinite}
+.wall-display-dashboard__pulse circle:nth-child(3n){animation-delay:-1.2s}
+.wall-display-dashboard__pulse circle:nth-child(3n+1){animation-delay:-2.4s}
+@keyframes wdd-h{from{--wdd-h:0}to{--wdd-h:24}}
+@keyframes wdd-m{from{--wdd-m:0}to{--wdd-m:60}}
+@keyframes wdd-s{from{--wdd-s:0}to{--wdd-s:60}}
+@keyframes wdd-beam{to{transform:rotate(calc(var(--a) + 360deg))}}
+@keyframes wdd-pulse{from{transform:scale(.3);opacity:.75}to{transform:scale(1.3);opacity:0}}
+@media (max-width:860px){
+  .wall-display-dashboard{grid-template:none/minmax(0,1fr);height:auto;min-height:100dvh}
+  .wall-display-dashboard__bar{grid-template-columns:1fr auto;row-gap:.6em}
+  .wall-display-dashboard__title{grid-area:1/1/2/3;justify-self:center;padding-inline:1.6em;font-size:1.35em}
+  .wall-display-dashboard__side{order:1;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));grid-auto-rows:auto}
+  .wall-display-dashboard__panel svg{flex:none;height:7em}
+  .wall-display-dashboard__stage svg{flex:none;height:auto}
+  .wall-display-dashboard__stage svg text{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.wall-display-dashboard *{animation:none!important}}
+</style>
+<style id="scene">
+html{background:#050b14}
+body{margin:0}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="wall-display-dashboard">
+  <header class="wall-display-dashboard__bar">
+    <p>Night watch, 23 December</p>
+    <h1 class="wall-display-dashboard__title">Northreach Lighthouse Service</h1>
+    <time class="wall-display-dashboard__clock" style="--h:21;--m:47;--s:8" role="timer" aria-label="Local time"></time>
+  </header>
+
+  <div class="wall-display-dashboard__side">
+    <section class="wall-display-dashboard__panel">
+      <h2>Tide at Skarn Head</h2>
+      <p class="wall-display-dashboard__value">4.2<small>m, high at 00:53</small></p>
+      <svg viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true">
+        <linearGradient id="wdd-fade" x2="0" y2="1"><stop stop-color="#3fdcbb" stop-opacity=".4"/><stop offset="1" stop-color="#3fdcbb" stop-opacity="0"/></linearGradient>
+        <path d="M0 60C20 60 30 20 60 20S100 64 120 64 160 14 180 14 220 58 240 58V80H0z" fill="url(#wdd-fade)" stroke="none"/>
+        <g stroke-width="2" stroke-linecap="round"><path vector-effect="non-scaling-stroke" d="M0 60C20 60 30 20 60 20S100 64 120 64 160 14 180 14 220 58 240 58"/>
+        <g class="wall-display-dashboard__lit"><path vector-effect="non-scaling-stroke" stroke-width="1" d="M150 0V80"/><path vector-effect="non-scaling-stroke" stroke-width="11" d="M150 39h0"/></g></g>
+      </svg>
+    </section>
+    <section class="wall-display-dashboard__panel">
+      <h2>Fog</h2>
+      <p class="wall-display-dashboard__value">1.8<small>nm mean visibility</small></p>
+      <ul>
+        <li style="--v:8%">Hollow Sound <b>0.4 nm</b></li>
+        <li style="--v:34%">Eider Reach <b>1.7 nm</b></li>
+        <li style="--v:66%">West Skerries <b>3.3 nm</b></li>
+      </ul>
+    </section>
+    <section class="wall-display-dashboard__panel">
+      <h2>Wind, south-west</h2>
+      <p class="wall-display-dashboard__value">31<small>knots, gusting 38</small></p>
+      <svg viewBox="0 0 240 100" aria-hidden="true">
+        <g stroke-width="15" stroke-dasharray="1 1"><path d="M32 96A88 88 0 0 1 208 96" pathLength="59" opacity=".25"/>
+        <path class="wall-display-dashboard__lit" d="M32 96A88 88 0 0 1 127.1 8.3" pathLength="31"/></g>
+        <text x="120" y="88" text-anchor="middle" style="font-size:20px">Force 7</text>
+      </svg>
+    </section>
+  </div>
+
+  <div class="wall-display-dashboard__stage">
+    <div class="wall-display-dashboard__hero">
+      <p><b>51</b> stations</p>
+      <p class="wall-display-dashboard__total"><b>47</b> lights on</p>
+      <p><b>4</b> dark</p>
+    </div>
+    <svg viewBox="0 0 560 410" role="img" aria-label="Map of the Northreach coast with 47 lit and 4 dark lighthouses">
+      <defs>
+        <path id="wdd-coast" stroke-linejoin="round" d="M300 34l14 8 10-6 16 14 22-4 8 16-12 14 18 10 26-8 18 12 4 20-16 12-22-2-10 14 20 12 30-4 24 14 12 24-10 18 14 16-6 24-20 8-26-10-18 12 10 18 22 8 4 22-18 16-28-2-14 14 6 20-16 18-24-4-12 16-20 10-14-14 4-22-18-10-22 8-20-12 2-22 20-12 4-18-20-8-24 10-26-6-12-20 10-18 26-2 12-16-14-14-28 4-20-14-2-26 18-14 24 6 14-12-8-20-22-6-8-20 14-18h22l10-16-6-18 18-14 22 8 18-12zM96 120l16-12 14 6 2 18-12 16-16-4zM70 204l12-6 10 10-6 16-14-2zM112 232l20-4 10 14-10 20-18 4-10-16zM140 318l14-10 18 8 2 18-16 12-16-8zM500 96l18-8 16 12-2 20-18 8-16-14zM494 286l22-10 20 10 4 22-18 14-24-8zM462 362l14-6 10 10-8 12-14-2z"/>
+        <radialGradient id="wdd-grid" gradientUnits="userSpaceOnUse" cx="320" cy="205" r="290"><stop stop-color="#3fdcbb" stop-opacity=".34"/><stop offset="1" stop-color="#3fdcbb" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wdd-ray" gradientUnits="userSpaceOnUse" x2="150"><stop stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb938" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g transform="translate(-40)">
+        <path stroke="url(#wdd-grid)" d="M40 65H600M40 135H600M40 205H600M40 275H600M40 345H600M110 0V410M180 0V410M250 0V410M320 0V410M390 0V410M460 0V410M530 0V410"/>
+        <use href="#wdd-coast" stroke-width="50" opacity=".06"/>
+        <use href="#wdd-coast" stroke-width="30" opacity=".08"/>
+        <use href="#wdd-coast" stroke-width="12" opacity=".16"/>
+        <use href="#wdd-coast" stroke-width="1.6" fill="#0a2b35"/>
+        <g fill="url(#wdd-ray)" stroke="none">
+          <g transform="translate(300 34)"><path class="wall-display-dashboard__beam" style="--a:-160deg" d="M0 0L150-17V17z"/></g>
+          <g transform="translate(462 180)"><path class="wall-display-dashboard__beam" style="--a:-35deg" d="M0 0L150-17V17z"/></g>
+          <g transform="translate(164 172)"><path class="wall-display-dashboard__beam" style="--a:140deg" d="M0 0L150-17V17z"/></g>
+          <g transform="translate(306 384)"><path class="wall-display-dashboard__beam" style="--a:195deg" d="M0 0L150-17V17z"/></g>
+        </g>
+        <g class="wall-display-dashboard__pulse"><circle cx="300" cy="34" r="16"/><circle cx="462" cy="180" r="16"/><circle cx="164" cy="172" r="16"/><circle cx="306" cy="384" r="16"/><circle cx="534" cy="100" r="16"/><circle cx="112" cy="232" r="16"/><circle cx="432" cy="296" r="16"/><circle cx="192" cy="278" r="16"/><circle cx="424" cy="110" r="16"/></g>
+        <g class="wall-display-dashboard__lit" stroke-linecap="round">
+          <path stroke-width="9" d="M300 34h0M462 180h0M164 172h0M306 384h0M534 100h0M112 232h0M432 296h0M192 278h0M424 110h0"/>
+          <path stroke-width="5" d="M324 36h0M370 62h0M402 78h0M396 146h0M426 142h0M452 198h0M460 238h0M414 236h0M406 266h0M414 312h0M378 344h0M338 358h0M292 370h0M256 346h0M238 312h0M262 282h0M218 284h0M180 258h0M216 238h0M186 212h0M182 158h0M220 152h0M190 126h0M196 88h0M228 72h0M240 40h0M358 76h0M372 324h0M280 36h0M126 114h0M100 144h0M82 198h0M142 242h0M104 250h0M498 114h0M518 88h0M476 356h0M174 334h0"/>
+        </g>
+        <g fill="#050b14" stroke-width="2" style="stroke:var(--wall-alert)"><circle cx="214" cy="208" r="5"/><circle cx="376" cy="134" r="5"/><circle cx="516" cy="276" r="5"/><circle cx="140" cy="318" r="5"/></g>
+        <text x="312" y="25">Skarn Head</text><text x="475" y="185">Eider Point</text><text x="150" y="177" text-anchor="end">Old Marrow</text><text x="320" y="400">St Orrin</text>
+        <text x="516" y="341" text-anchor="middle" style="fill:var(--wall-alert)">Gannet Stack</text><text x="128" y="323" text-anchor="end" style="fill:var(--wall-alert)">Tern Isle</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wall-display-dashboard__side">
+    <section class="wall-display-dashboard__panel">
+      <h2>Passing ships</h2>
+      <p class="wall-display-dashboard__value">128<small>since midnight</small></p>
+      <svg viewBox="0 0 220 32" preserveAspectRatio="none" stroke-width="6" aria-hidden="true">
+        <path d="M5 32V26M15 32V23M25 32V26M35 32V29M45 32V26M55 32V20M65 32V14M75 32V8M85 32V5M95 32V11M105 32V14M115 32V17M125 32V14M135 32V11M145 32V8M155 32V5M165 32V2M175 32V5M185 32V8M195 32V11M205 32V17"/>
+        <path class="wall-display-dashboard__lit" d="M215 32V20"/>
+      </svg>
+    </section>
+    <section class="wall-display-dashboard__panel">
+      <h2>Closest to shore</h2>
+      <ul>
+        <li style="--v:88%">Marit Vane <b>0.6 nm</b></li>
+        <li style="--v:72%">Old Juniper <b>1.4 nm</b></li>
+        <li style="--v:54%">Calder Rose <b>2.3 nm</b></li>
+        <li style="--v:30%">Pale Heron <b>3.5 nm</b></li>
+      </ul>
+    </section>
+    <section class="wall-display-dashboard__panel wall-display-dashboard__panel--alert">
+      <h2>Dark tonight</h2>
+      <ul>
+        <li>Gannet Stack <b>Lamp change</b></li>
+        <li>Tern Isle <b>No power</b></li>
+        <li>Hollow Ness <b>Storm damage</b></li>
+        <li>Low Fell <b>Back at 23:10</b></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<!-- use:end -->
+</body>
+</html>

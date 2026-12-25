@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrybell, release by release</title>
+<style id="scene">
+:root{--sea:#0f2e3a;--t:max(0px,calc((100vh - 800px)/2));--sans:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+ul,ol{list-style:none}
+body{min-height:100vh;background:var(--sea);color:var(--sea);font-family:var(--sans);display:grid;grid-template-columns:minmax(384px,30%) 112px 1fr}
+.a{--c:#2fb787;--h:#d5f2e7}
+.c{--c:#5aa5f5;--h:#dcebfd}
+.r{--c:#ee7564;--h:#fce0dc}
+.d{--c:#f0b429}
+.f{--c:#ab98f2}
+.s{--c:#0f2e3a}
+
+/* the raw log */
+.log{padding:calc(var(--t) + 30px) 0 0 36px;font-family:var(--mono);color:#86a1aa}
+.log h2{height:50px;margin-bottom:20px;display:flex;align-items:center;gap:10px;font:700 24px/1 var(--sans);color:#e6eff0}
+.log h2 span{font-weight:400;font-size:17px;color:#9db4bb}
+.log li{height:40px;display:flex;align-items:center;font-size:14px;white-space:pre}
+.log li[class]{color:var(--c);font-weight:700}
+.log li[class]::after{content:"";flex:1;height:3px;margin-left:12px;background:var(--c)}
+
+/* the sheet people read */
+.sheet{grid-column:3;position:relative;background:#f8fbfa;padding:calc(var(--t) + 30px) 48px 40px 56px}
+.sheet>header,.sheet section{max-width:780px}
+header{height:50px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.01em}
+header p{font-size:17px;color:#46626c}
+section{margin-bottom:26px;--row:36px}
+section h2{height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:25px;line-height:1;font-weight:700}
+section a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#a9bdc3;text-underline-offset:.16em}
+section h2 b{font-weight:400;color:#7d959d}
+time,.open{font:400 17px/1 var(--mono);color:#46626c}
+.next{margin-bottom:28px;outline:2px dashed #9fb6bd;outline-offset:9px}
+.next h2{height:44px}
+.now{--row:40px}
+.now h2{height:64px;font-size:54px;letter-spacing:-.02em}
+.now time{font-size:25px;font-weight:700;letter-spacing:0;color:var(--sea)}
+.g{display:grid;grid-template-columns:118px 1fr;column-gap:10px}
+.g h3{margin:3px 0;padding:0 12px;display:flex;align-items:center;background:var(--c);border-radius:3px;font-size:16px;font-weight:700}
+.s h3{color:#fff}
+.g li{height:var(--row);display:flex;align-items:center;font-size:17px;line-height:1.25;padding:0 10px;border-radius:3px}
+.now .g li{font-size:20px;font-weight:500}
+
+/* what crosses over */
+.wires{position:absolute;left:-112px;top:var(--t);width:168px;height:800px;fill:none;pointer-events:none}
+.wire{stroke:var(--c);stroke-width:3}
+.dot{stroke:var(--c);stroke-width:13;stroke-linecap:round;stroke-dasharray:.001 2;stroke-dashoffset:-.5;animation:cross 10s linear infinite}
+.now li{animation:land 10s linear infinite}
+.w1{animation-delay:-1s!important}
+.w2{animation-delay:-8.5s!important}
+.w3{animation-delay:-6s!important}
+.w4{animation-delay:-3.5s!important}
+@keyframes cross{
+0%{stroke-dashoffset:0;opacity:0}
+4%{stroke-dashoffset:-.04;opacity:1}
+36%{stroke-dashoffset:-.97;opacity:1}
+40%,100%{stroke-dashoffset:-1;opacity:0}
+}
+@keyframes land{
+0%,34%{background-color:transparent}
+41%,52%{background-color:var(--h)}
+70%,100%{background-color:transparent}
+}
+
+@media (max-width:1159px){
+body{display:block;background:#f8fbfa}
+.log{background:var(--sea);padding:16px 0 14px 20px}
+.log h2{height:auto;margin-bottom:8px;font-size:19px}
+.log h2 span{font-size:15px}
+.log li{height:22px;font-size:12.5px}
+.log li:nth-child(n+5):not([class]){display:none}
+.log li:nth-child(1){display:none}
+.log li:nth-child(12):not([class]){display:flex}
+.wires{display:none}
+.sheet{padding:14px 20px 24px}
+.sheet>header,.sheet section{max-width:none}
+header{height:auto;margin-bottom:18px;align-items:baseline}
+h1{font-size:22px}
+header p{font-size:14px;text-align:right}
+section,.next{margin-bottom:16px}
+.next{outline-offset:7px;margin-bottom:20px}
+section h2,.next h2{height:32px;font-size:20px}
+.now h2{height:50px;font-size:40px}
+time,.open{font-size:14px}
+.now time{font-size:18px}
+.g{grid-template-columns:96px 1fr;column-gap:4px}
+.g h3{font-size:14px;padding:0 9px;margin:2px 0}
+.g li,.now .g li{height:auto;min-height:29px;padding:4px 8px;font-size:15px}
+.now .g li{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+.dot,.now li{animation:none}
+.now li{background-color:var(--h)}
+}
+</style>
+</head>
+<body>
+<aside class="log">
+<h2>16 commits <span>mostly noise</span></h2>
+<ol>
+<li>b7e19a merge branch 'main'</li>
+<li>04c3d2 wip</li>
+<li class="a">9fa61e alarm: ring at T-10min</li>
+<li>c2208b fix typo</li>
+<li>71d0ee bump deps</li>
+<li>e5b94f fix typo again</li>
+<li class="a">3a8c07 add seat-count feed</li>
+<li>d19f62 lint</li>
+<li>58ab3c rename tmp2 to tmp3</li>
+<li class="c">a60d71 use harbour tz</li>
+<li>f3371b revert "lint"</li>
+<li>8ce450 wip wip</li>
+<li>12b7d9 retry flaky test</li>
+<li class="r">6e04fa drop v1 widget</li>
+<li>bd95c8 merge branch 'main'</li>
+<li>0f62ae please work</li>
+</ol>
+</aside>
+<main class="sheet">
+<svg class="wires" viewBox="0 0 168 800" aria-hidden="true">
+<g class="a">
+<path class="wire" d="M0 200C80 200 60 328 168 328"/>
+<path class="wire" d="M0 360C70 360 80 368 168 368"/>
+<path class="dot w1" pathLength="1" d="M0 200C80 200 60 328 168 328"/>
+<path class="dot w2" pathLength="1" d="M0 360C70 360 80 368 168 368"/>
+</g>
+<g class="c">
+<path class="wire" d="M0 480C70 480 70 408 168 408"/>
+<path class="dot w3" pathLength="1" d="M0 480C70 480 70 408 168 408"/>
+</g>
+<g class="r">
+<path class="wire" d="M0 640C90 640 50 448 168 448"/>
+<path class="dot w4" pathLength="1" d="M0 640C90 640 50 448 168 448"/>
+</g>
+</svg>
+<header><h1>Ferrybell</h1><p>Written for passengers, newest first</p></header>
+
+<section class="next" id="next">
+<h2><a href="#next"><b>[</b>Unreleased<b>]</b></a><span class="open">still collecting</span></h2>
+<div class="g a"><h3>Added</h3><ul><li>Timetables that open without a signal</li></ul></div>
+<div class="g d"><h3>Deprecated</h3><ul><li>Text-message alerts, gone in 3.0.0</li></ul></div>
+</section>
+
+<section class="now" id="v2.0.0">
+<h2><a href="#v2.0.0"><b>[</b>2.0.0<b>]</b></a><time datetime="2026-10-03">2026-10-03</time></h2>
+<div class="g a"><h3>Added</h3><ul><li class="w1">An alarm ten minutes before your boat</li><li class="w2">See how many seats are left</li></ul></div>
+<div class="g c"><h3>Changed</h3><ul><li class="w3">Times follow the harbour’s clock</li></ul></div>
+<div class="g r"><h3>Removed</h3><ul><li class="w4">The old home-screen widget</li></ul></div>
+</section>
+
+<section id="v1.4.1">
+<h2><a href="#v1.4.1"><b>[</b>1.4.1<b>]</b></a><time datetime="2026-08-19">2026-08-19</time></h2>
+<div class="g f"><h3>Fixed</h3><ul><li>The last Sunday boat is back on the list</li></ul></div>
+<div class="g s"><h3>Security</h3><ul><li>Sign-in links expire after an hour</li></ul></div>
+</section>
+
+<section id="v1.4.0" style="margin-bottom:0">
+<h2><a href="#v1.4.0"><b>[</b>1.4.0<b>]</b></a><time datetime="2026-07-02">2026-07-02</time></h2>
+<div class="g a"><h3>Added</h3><ul><li>Search by island</li></ul></div>
+<div class="g f"><h3>Fixed</h3><ul><li>Return fares add up correctly</li></ul></div>
+</section>
+</main>
+</body>
+</html>

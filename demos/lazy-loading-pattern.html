@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerrow Island, walking map</title>
+<style id="scene">
+:root{--ink:#1b2342;--mag:#c2107a;--page:#e4e7ef;--blank:#f3f5f9;--dash:#98a2ba;
+--w:min(calc(100vw - 460px),calc((100vh - 110px)*1.25))}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--page);color:var(--ink);
+font-family:"Gill Sans","Gill Sans MT","Avenir Next","Segoe UI",Ubuntu,sans-serif;
+display:grid;grid-template-columns:var(--w) 300px;grid-template-rows:auto auto auto;
+column-gap:56px;justify-content:center;align-content:center;padding:36px 0 20px 24px}
+svg{display:block;width:100%;height:100%}
+.defs{position:absolute;width:0;height:0}
+
+.map{grid-row:1/4;position:relative;width:var(--w);aspect-ratio:5/4;align-self:center}
+.cols,.rows{position:absolute;display:grid;font-size:16px;line-height:20px;text-align:center;color:#55607d}
+.cols{left:0;right:0;top:-27px;grid-template-columns:repeat(5,1fr)}
+.rows{top:0;bottom:0;left:-26px;width:20px;grid-template-rows:repeat(4,1fr);align-items:center}
+.t,.look{position:absolute;width:20%;height:25%}
+.b3{left:20%;top:50%}
+.c3{left:40%;top:50%}
+.c2{left:40%;top:25%}
+.d2{left:60%;top:25%;clip-path:inset(0 0 40% 0)}
+
+.look{left:0;top:0;transform:translate(300%,100%);border-radius:3px;box-shadow:0 0 0 6px var(--mag)}
+.look b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+font-size:19px;line-height:1;font-weight:600;color:#fff;padding:8px 13px 9px;border-radius:3px}
+.first{bottom:calc(100% + 5px);background:var(--mag)}
+.again{top:calc(100% + 5px);background:var(--ink);opacity:0}
+
+h1{font-size:42px;line-height:1;font-weight:600;letter-spacing:-.01em}
+header p{font-size:19px;margin-top:9px;color:#46506e}
+ol{list-style:none;display:grid;gap:30px;align-self:center;margin:44px 0}
+li{display:grid;grid-template-columns:92px 1fr;gap:22px;align-items:center}
+.s{position:relative;width:92px;height:92px;background:var(--blank);border:2px dashed var(--dash)}
+.s svg{position:absolute;inset:-2px;width:92px;height:92px}
+.s::after{content:"";position:absolute;inset:-2px;border-radius:3px;box-shadow:0 0 0 5px var(--mag);opacity:0}
+li:nth-child(2) svg{clip-path:inset(0 0 42% 0)}
+li:nth-child(2) .s::after{opacity:1}
+li strong{display:block;font-size:29px;line-height:1.1;font-weight:600}
+li span{display:block;font-size:18px;margin-top:4px;color:#46506e}
+
+.mem p{font-size:18px;margin-top:11px}
+.bar{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.bar i{height:26px;border:1px dashed var(--dash);background:var(--blank);position:relative}
+.bar i:nth-child(-n+4)::before{content:"";position:absolute;inset:-1px;background:#2f9a5b}
+.bar i:nth-child(4)::before{clip-path:inset(0 0 40% 0)}
+
+@media (max-width:860px){
+:root{--w:min(calc(100vw - 50px),560px)}
+body{grid-template-columns:var(--w);grid-template-rows:none;padding:20px 0 20px 16px}
+.map{grid-row:auto;margin:42px 0 26px}
+.cols,.rows{font-size:14px}
+.cols{top:-24px}
+.rows{left:-23px}
+.look{box-shadow:0 0 0 4px var(--mag)}
+.look b{font-size:14px;padding:5px 9px 6px}
+.first{bottom:calc(100% + 3px)}
+.again{top:calc(100% + 3px)}
+h1{font-size:32px}
+header p{font-size:16px;margin-top:5px}
+ol{gap:16px;margin:0 0 24px}
+li{grid-template-columns:58px 1fr;gap:18px}
+.s,.s svg{width:58px;height:58px}
+.s::after{box-shadow:0 0 0 4px var(--mag)}
+li strong{font-size:22px}
+li span{font-size:16px;margin-top:2px}
+.bar i{height:18px}
+.mem p{font-size:16px;margin-top:8px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+.look{animation:walk 20s ease-in-out -9s infinite}
+.b3,.bar i:nth-child(1)::before{animation:f1 20s linear -9s infinite}
+.c3,.bar i:nth-child(2)::before{animation:f2 20s linear -9s infinite}
+.c2,.bar i:nth-child(3)::before{animation:f3 20s linear -9s infinite}
+.d2,.bar i:nth-child(4)::before{animation:f4 20s linear -9s infinite}
+li:nth-child(1) .s::after{animation:open 20s linear -9s infinite}
+.first,li:nth-child(2) .s::after{animation:fetch 20s linear -9s infinite}
+.again,li:nth-child(3) .s::after{animation:kept 20s linear -9s infinite}
+}
+@keyframes walk{
+0%,5%{opacity:0;transform:translate(100%,200%)}
+7%,18%{opacity:1;transform:translate(100%,200%)}
+21%,31%{transform:translate(200%,200%)}
+34%,44%{transform:translate(200%,100%)}
+47%,59%{transform:translate(300%,100%)}
+62%,71%{transform:translate(200%,100%)}
+74%,83%{transform:translate(200%,200%)}
+86%,97%{opacity:1;transform:translate(100%,200%)}
+99%,100%{opacity:0;transform:translate(100%,200%)}
+}
+@keyframes f1{0%,8%{clip-path:inset(0 0 100% 0);opacity:1}13%,97%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes f2{0%,21%{clip-path:inset(0 0 100% 0);opacity:1}26%,97%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes f3{0%,34%{clip-path:inset(0 0 100% 0);opacity:1}39%,97%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes f4{0%,47%{clip-path:inset(0 0 100% 0);opacity:1}52%,97%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes open{0%,5%{opacity:1}7%,97%{opacity:0}100%{opacity:1}}
+@keyframes fetch{0%,5%{opacity:0}7%,59%{opacity:1}61%,100%{opacity:0}}
+@keyframes kept{0%,61%{opacity:0}63%,96%{opacity:1}98%,100%{opacity:0}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="cell" width="200" height="200" patternUnits="userSpaceOnUse">
+<rect x="7" y="7" width="186" height="186" fill="#f3f5f9" stroke="#98a2ba" stroke-width="2.5" stroke-dasharray="11 8"/>
+</pattern>
+<pattern id="trees" width="22" height="22" patternUnits="userSpaceOnUse">
+<path d="M6 3l5 9H1zM17 13l5 9H12z" fill="#2f8a4e"/>
+</pattern>
+<path id="coast" d="M262 640C250 570 232 545 262 508C285 480 268 462 300 440C340 412 372 428 396 396C420 362 404 320 430 280C450 240 500 230 540 236C600 243 640 212 690 248C744 286 754 330 728 372C712 400 740 440 760 470V640Z"/>
+<path id="ring" d="M0-60C40-62 72-30 66 6C62 40 30 58-6 56C-46 54-74 26-68-8C-62-40-36-58 0-60Z"/>
+<g id="wood">
+<path d="M446 304C474 264 540 264 566 292C594 322 580 366 540 378C502 390 484 428 452 410C420 390 424 334 446 304Z"/>
+<path d="M312 508C338 478 384 486 396 524C404 562 356 588 324 572C296 558 294 530 312 508Z"/>
+</g>
+<g id="isle">
+<path d="M200 200h600v400H200z" fill="#58bfe3"/>
+<use href="#coast" fill="none" stroke="#a5e0f2" stroke-width="34"/>
+<use href="#coast" fill="#ffcf5c" stroke="#1b2342" stroke-width="4"/>
+<use href="#wood" fill="#93d487"/>
+<use href="#wood" fill="url(#trees)"/>
+<g fill="none" stroke="#b4551f" stroke-width="2.5">
+<use href="#ring" transform="translate(662 312) scale(1.05 .98)"/>
+<use href="#ring" transform="translate(662 311) scale(.78 .74)"/>
+<use href="#ring" transform="translate(662 310) scale(.52 .5)"/>
+<use href="#ring" transform="translate(556 540) rotate(30) scale(.95 .7)"/>
+<use href="#ring" transform="translate(556 540) rotate(30) scale(.62 .44)"/>
+<use href="#ring" transform="translate(556 540) rotate(30) scale(.3 .2)"/>
+</g>
+<path d="M446 486C404 500 384 446 344 456C312 464 300 474 270 482" fill="none" stroke="#2492c4" stroke-width="8"/>
+<path d="M440 480C452 450 490 446 508 466C524 486 498 516 470 514C446 512 432 500 440 480Z" fill="#58bfe3" stroke="#1b2342" stroke-width="3"/>
+<path d="M292 552C340 604 420 580 446 548C480 510 548 486 536 440C526 400 498 372 508 336C520 306 580 350 612 340C634 332 640 322 654 314" fill="none" stroke="#1b2342" stroke-width="5" stroke-dasharray="13 8"/>
+<path d="M250 536h-34v-14M274 522h16v14h-16zM280 494h14v14h-14zM300 520h12v18h-12zM274 560h20v12h-20z" fill="#1b2342" stroke="#1b2342" stroke-width="3"/>
+<path d="M250 536h-34v-14z" fill="#58bfe3"/>
+<path d="M250 536h-34v-14" fill="none" stroke="#1b2342" stroke-width="5"/>
+<path d="M662 290l15 26h-30z" fill="#fff" stroke="#1b2342" stroke-width="4"/>
+</g>
+</defs>
+</svg>
+
+<header>
+<h1>Skerrow Island</h1>
+<p>Walking map, 20 tiles, 12 MB each</p>
+</header>
+
+<div class="map" role="img" aria-label="A map grid of 20 tiles. Only the four tiles someone has looked at are drawn; the other sixteen are empty outlines.">
+<svg viewBox="0 0 1000 800"><rect width="1000" height="800" fill="url(#cell)"/></svg>
+<div class="cols"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div>
+<div class="rows"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<div class="t b3"><svg viewBox="200 400 200 200"><use href="#isle"/></svg></div>
+<div class="t c3"><svg viewBox="400 400 200 200"><use href="#isle"/></svg></div>
+<div class="t c2"><svg viewBox="400 200 200 200"><use href="#isle"/></svg></div>
+<div class="t d2"><svg viewBox="600 200 200 200"><use href="#isle"/></svg></div>
+<div class="look"><b class="first">first look, 0.6 s</b><b class="again">again, 0 s</b></div>
+</div>
+
+<ol>
+<li><div class="s"></div><div><strong>App opens</strong><span>0 tiles fetched</span></div></li>
+<li><div class="s"><svg viewBox="600 200 200 200"><use href="#isle"/></svg></div><div><strong>First look</strong><span>fetch that one, 0.6 s</span></div></li>
+<li><div class="s"><svg viewBox="600 200 200 200"><use href="#isle"/></svg></div><div><strong>Look again</strong><span>already here, 0 s</span></div></li>
+</ol>
+
+<div class="mem">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p>16 never looked at, never fetched</p>
+</div>
+</body>
+</html>

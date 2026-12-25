@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Merrow Sheet: masthead proof</title>
+<style id="core">
+/* Works with any static font: the outline is trimmed or thickened,
+   the advance widths are never touched. If your variable font has the
+   axis, use font-variation-settings: "GRAD" -50 instead of the strokes. */
+.grade {
+  --grade-low: .016em;       /* taken off every stem */
+  --grade-high: .02em;       /* added to every stem */
+  --grade-ink: #14234a;      /* text colour */
+  --grade-ground: #d3d4cf;   /* must equal the flat colour behind the text */
+  --grade-rule: #c8361f;     /* letter-edge hairlines */
+  --grade-size: 120px;       /* size of the stacked word */
+  position: relative;
+  display: inline-block;
+  padding: .1em 0;
+  font: 400 var(--grade-size)/1 Georgia, Gelasio, "Times New Roman", serif;
+  font-kerning: none;
+  color: var(--grade-ink);
+  background: var(--grade-ground);
+}
+.grade__text { display: block; margin: 0; }
+
+/* lighter: a ground-coloured outline eats into the letter */
+.grade__text--low { -webkit-text-stroke: var(--grade-low) var(--grade-ground); }
+
+/* heavier: an ink-coloured outline swells the letter */
+.grade__text--high { -webkit-text-stroke: var(--grade-high) currentColor; }
+
+/* optional: hairlines at the start and end of every letter */
+.grade__rules {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  color: transparent;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.grade__rules i { font-style: normal; box-shadow: inset 1px 0 var(--grade-rule); }
+.grade__rules::after { content: ""; width: 1px; background: var(--grade-rule); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --size: min(15vw, 25vh);
+  --red: #a92816;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr clamp(300px, 30vw, 520px);
+  background: #d3d4cf;
+  color: #14234a;
+  font: 14px/1.3 "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+p, h1, ul { margin: 0; padding: 0; }
+main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 36px 40px 36px 48px;
+}
+header { display: flex; justify-content: space-between; gap: 24px; }
+h1 { font-size: 14px; font-weight: 600; }
+
+.proof {
+  display: grid;
+  grid-template-columns: 72px max-content;
+  margin-block: auto;
+}
+.proof .grade { --grade-size: var(--size); }
+.names {
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  padding: calc(var(--size) * .1) 0;
+}
+.names li { align-self: end; padding-bottom: calc(var(--size) * .14); font-weight: 600; }
+.names span { display: block; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+.measure {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 28px;
+  border-inline: 1px solid #c8361f;
+  color: var(--red);
+}
+.measure::before, .measure::after { content: ""; flex: 1; height: 1px; background: #c8361f; }
+
+aside { display: grid; grid-template-rows: repeat(3, 1fr); }
+.sheet {
+  --grade-ink: #0c0d10;
+  --grade-ground: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 32px;
+  font-size: 17px;
+  line-height: 1.45;
+  font-kerning: normal;
+}
+.night { --grade-ink: #fff; --grade-ground: #0c0d10; }
+.night + .night { border-top: 1px solid #454952; }
+.sheet .word { font-size: clamp(40px, 4.4vw, 84px); line-height: 1.1; margin-bottom: 10px; }
+.tag {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font: 600 13px/1.3 "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.tag span { font-weight: 400; }
+
+@media (max-width: 1000px) {
+  body { --size: min(18.6vw, 200px); display: block; }
+  main { padding: 18px 20px 20px; gap: 12px; }
+  .proof { grid-template-columns: 52px max-content; }
+  .names { font-size: 13px; line-height: 1.2; }
+  .names li { padding-bottom: calc(var(--size) * .12); }
+  .sheet { padding: 15px 20px 16px; font-size: 15px; line-height: 1.4; }
+  .sheet .word { margin-bottom: 4px; }
+  .tag { margin-bottom: 4px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The Merrow Sheet</h1>
+    <p>Masthead proof, pull 41</p>
+  </header>
+
+  <div class="proof">
+    <ul class="names">
+      <li>Low <span>−16</span></li>
+      <li>Normal <span>0</span></li>
+      <li>High <span>+20</span></li>
+    </ul>
+    <!-- use:start -->
+    <div class="grade">
+      <span class="grade__text grade__text--low">Harbour</span>
+      <span class="grade__text">Harbour</span>
+      <span class="grade__text grade__text--high">Harbour</span>
+      <span class="grade__rules" aria-hidden="true"><i>H</i><i>a</i><i>r</i><i>b</i><i>o</i><i>u</i><i>r</i></span>
+    </div>
+    <!-- use:end -->
+    <p class="measure">one measure</p>
+  </div>
+</main>
+
+<aside>
+  <section class="grade sheet">
+    <p class="tag">Day page <span>Normal 0</span></p>
+    <p class="grade__text word">Slack water</p>
+    <p class="grade__text">High water at the outer mole, 06:42. Long boats wait for the second bell.</p>
+  </section>
+  <section class="grade sheet night">
+    <p class="tag">Night page, too heavy <span>Normal 0</span></p>
+    <p class="grade__text word">Slack water</p>
+    <p class="grade__text">High water at the outer mole, 06:42. Long boats wait for the second bell.</p>
+  </section>
+  <section class="grade sheet night">
+    <p class="tag">Night page, matches day <span>Low −16</span></p>
+    <p class="grade__text grade__text--low word">Slack water</p>
+    <p class="grade__text grade__text--low">High water at the outer mole, 06:42. Long boats wait for the second bell.</p>
+  </section>
+</aside>
+</body>
+</html>

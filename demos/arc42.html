@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marrowsund Ferry ticket system</title>
+<style id="scene">
+:root{--ink:#10284a;--land:#f7e6a8;--sea:#cde4ea;--deep:#a9cfda;--shop:#f0b435;--seats:#62b6c1;--gate:#b3176a;--paper:#fffdf4;
+--sans:"Gill Sans","Gill Sans MT","Avenir Next",Candara,"Segoe UI",sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--land);color:var(--ink);font-family:var(--sans);height:100vh;min-height:760px;padding:18px 24px 22px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+h1{font-size:32px;line-height:1.15;font-weight:700}
+header p{font-size:19px}
+header p:last-child{margin-left:auto;font:italic 18px var(--serif)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(60,minmax(0,1fr));grid-template-rows:186px minmax(0,1fr) 178px;gap:2px;background:var(--ink);border:2px solid var(--ink);counter-reset:s}
+section{counter-increment:s;background:var(--land);padding:12px 14px;grid-column:span 12;display:flex;flex-direction:column;gap:7px;min-width:0;min-height:0}
+section:nth-child(1){grid-column:span 13}
+section:nth-child(3){grid-column:span 20}
+section:nth-child(4){grid-column:span 15}
+section:nth-child(5){grid-column:span 23}
+section:nth-child(6){grid-column:span 20}
+section:nth-child(7){grid-column:span 17}
+section.v{background:var(--sea)}
+section.open{background:var(--ink);color:var(--paper)}
+h2{display:flex;align-items:center;gap:10px;font-size:16px;line-height:1.1;font-weight:600;min-height:42px}
+h2::before{content:counter(s);font-size:44px;line-height:42px;font-weight:700;letter-spacing:-.03em}
+.open h2{font-size:21px}
+.open h2::before{color:var(--shop)}
+section p{font:18px/1.26 var(--serif)}
+section:nth-child(-n+4) p{font-size:21px}
+b{color:var(--gate);font-weight:700}
+.stamp{align-self:flex-start;margin-top:2px;border:2px solid var(--gate);color:var(--gate);font:700 14px/1 var(--sans);padding:4px 8px;transform:rotate(-3deg)}
+svg{display:block;width:100%;flex:1 1 0;min-height:0}
+text{font:17px var(--serif);fill:var(--ink)}
+.n{font:700 18px var(--sans)}
+.m{text-anchor:middle}.e{text-anchor:end}
+.big{font-size:23px}
+.w,.open text.l{fill:var(--paper)}
+.i{font-style:italic}
+.g{fill:var(--gate);font-weight:700}
+.a{fill:var(--shop)}.b{fill:var(--seats)}.c{fill:var(--gate)}
+.k{fill:none;stroke:var(--ink);stroke-width:2}
+.open .k{stroke:var(--paper)}
+.d{stroke-dasharray:6 5}
+.o{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.t{animation:14s linear infinite}
+.t5{transform:translate(155px,203px);animation-name:t5}
+.t6{transform:translate(320px,173px);animation-name:t6}
+.t7{transform:translate(110px,173px);animation-name:t7}
+@keyframes t5{
+0%{transform:translate(140px,58px);opacity:0}
+3%{transform:translate(140px,58px);opacity:1}
+18%,21%{transform:translate(300px,58px);opacity:1}
+23%{transform:translate(300px,58px);opacity:0}
+23.1%{transform:translate(75px,96px);opacity:0}
+26%{transform:translate(75px,96px);opacity:1}
+37%{transform:translate(75px,203px);opacity:1}
+45%,70%{transform:translate(155px,203px);opacity:1}
+72%{transform:translate(155px,203px);opacity:0}
+72.1%{transform:translate(285px,203px);opacity:0}
+74%{transform:translate(285px,203px);opacity:1}
+82%{transform:translate(365px,203px);opacity:1}
+92%,96%{transform:translate(365px,96px);opacity:1}
+100%{transform:translate(365px,96px);opacity:0}}
+@keyframes t6{
+0%{transform:translate(50px,72px);opacity:0}
+3%{transform:translate(50px,72px);opacity:1}
+18%,21%{transform:translate(180px,72px);opacity:1}
+23%{transform:translate(180px,72px);opacity:0}
+23.1%{transform:translate(50px,122px);opacity:0}
+26%{transform:translate(50px,122px);opacity:1}
+45%{transform:translate(320px,122px);opacity:1}
+50%,68%{transform:translate(320px,173px);opacity:1}
+74%{transform:translate(320px,232px);opacity:1}
+92%,96%{transform:translate(180px,232px);opacity:1}
+100%{transform:translate(180px,232px);opacity:0}}
+@keyframes t7{
+0%{transform:translate(125px,64px);opacity:0}
+3%{transform:translate(125px,64px);opacity:1}
+18%,21%{transform:translate(195px,64px);opacity:1}
+23%{transform:translate(195px,64px);opacity:0}
+23.1%{transform:translate(72px,86px);opacity:0}
+26%{transform:translate(72px,86px);opacity:1}
+38%{transform:translate(72px,173px);opacity:1}
+45%,70%{transform:translate(110px,173px);opacity:1}
+72%{transform:translate(110px,173px);opacity:0}
+72.1%{transform:translate(210px,173px);opacity:0}
+74%{transform:translate(210px,173px);opacity:1}
+80%{transform:translate(247px,173px);opacity:1}
+92%,96%{transform:translate(247px,86px);opacity:1}
+100%{transform:translate(247px,86px);opacity:0}}
+@media (max-width:1000px){
+body{height:auto;min-height:0;padding:16px 14px 20px}
+h1{font-size:28px}
+header p{font-size:17px}
+header p:last-child{margin-left:0;font-size:16px}
+main{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+section:nth-child(n){grid-column:span 1;padding:12px}
+section:nth-child(3),section:nth-child(4),section:nth-child(5),section:nth-child(6),section:nth-child(7),section:nth-child(12){grid-column:1/-1}
+section:nth-child(n) p{font-size:17px}
+section:nth-child(4) p{font-size:21px}
+h2{font-size:15px;gap:8px}
+h2::before{font-size:38px}
+svg{flex:none;height:auto;max-width:560px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){.t{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Marrowsund Ferry</h1>
+<p>How the ticket system is built</p>
+<p>12 sections, always in this order</p>
+</header>
+<main>
+<section><h2>Introduction and Goals</h2><p>Sell a crossing in 30 seconds. Board 200 people in ten minutes.</p></section>
+<section><h2>Constraints</h2><p>Three boats, two piers, one developer. <b>No signal at sea.</b></p></section>
+<section class="v"><h2>Context and Scope</h2>
+<svg viewBox="0 0 380 92" role="img" aria-label="Passenger and crew use the ticket system, which uses the bank">
+<defs>
+<marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#10284a"/></marker>
+<marker id="j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" fill="#fffdf4"/></marker>
+<path id="k" d="M-11-7H11V-3A3 3 0 0 0 11 3V7H-11V3A3 3 0 0 0-11-3Z" fill="#fffdf4" stroke="#10284a" stroke-width="2"/>
+</defs>
+<path class="o" d="M2 4H106V38H2zM2 54H106V88H2zM316 29H378V63H316z"/>
+<path fill="#10284a" d="M150 2H276V90H150z"/>
+<g class="k" marker-end="url(#h)"><path d="M106 21H149" marker-end="url(#h)"/><path d="M106 71H149" marker-end="url(#h)"/><path d="M276 46H315" marker-end="url(#h)"/></g>
+<text class="m" x="54" y="27">Passenger</text><text class="m" x="54" y="77">Crew</text><text class="m" x="347" y="52">Bank</text>
+<text class="n w m" x="213" y="42">Ticket</text><text class="n w m" x="213" y="64">system</text>
+</svg></section>
+<section><h2>Solution Strategy</h2><p><b>Scan offline</b> on the boat, sync when it reaches the pier.</p></section>
+
+<section class="v open"><h2>Building Block View</h2>
+<svg viewBox="0 0 440 250" role="img" aria-label="Inside the ticket system: Shop holds a seat in Seats and gives Gate a signed ticket; Gate syncs with Seats at the pier">
+<path class="a" d="M10 20H140V96H10z"/><path class="b" d="M300 20H430V96H300z"/><path class="c" d="M155 165H285V241H155z"/>
+<path class="k" d="M140 58H299" marker-end="url(#j)"/>
+<path class="k" d="M75 96V203H154" marker-end="url(#j)"/>
+<path class="k d" d="M285 203H365V97" marker-end="url(#j)"/>
+<text class="n big m" x="75" y="54">Shop</text><text class="i m" x="75" y="78">sells</text>
+<text class="n big m" x="365" y="54">Seats</text><text class="i m" x="365" y="78">counts</text>
+<text class="n big w m" x="220" y="199">Gate</text><text class="i w m" x="220" y="223">scans</text>
+<text class="l m" x="220" y="43">hold seat</text>
+<text class="l" x="92" y="138">signed ticket</text>
+<text class="l e" x="348" y="138">sync at pier</text>
+<g class="t t5"><use href="#k"/></g>
+</svg></section>
+
+<section class="v"><h2>Runtime View</h2>
+<svg viewBox="0 0 380 254" role="img" aria-label="Over time: hold seat, signed ticket, scan at sea with no signal, sync at pier">
+<path fill="#a9cfda" d="M0 141H380V203H0z"/>
+<path class="k" stroke-dasharray="2 4" d="M50 34V252M180 34V252M320 34V252"/>
+<path class="a" d="M6 2H94V34H6z"/><path class="b" d="M136 2H224V34H136z"/><path class="c" d="M276 2H364V34H276zM314 148H326V196H314z"/>
+<text class="n m" x="50" y="24">Shop</text><text class="n m" x="180" y="24">Seats</text><text class="n w m" x="320" y="24">Gate</text>
+<path class="k" d="M50 72H179" marker-end="url(#h)"/>
+<path class="k" d="M50 122H319" marker-end="url(#h)"/>
+<path class="k d" d="M320 232H181" marker-end="url(#h)"/>
+<text class="m" x="115" y="59">hold seat</text>
+<text class="m" x="115" y="109">signed ticket</text>
+<text class="i m" x="115" y="178">at sea</text>
+<text class="g e" x="303" y="178">scan offline</text>
+<text class="m" x="250" y="220">sync at pier</text>
+<g class="t t6"><use href="#k"/></g>
+</svg></section>
+
+<section class="v"><h2>Deployment View</h2>
+<svg viewBox="0 0 320 254" role="img" aria-label="Shop and Seats run on a cloud server, Gate runs on a handheld on each boat, linked only at the pier">
+<path class="o" d="M8 6H312V100H8z"/>
+<text class="i" x="20" y="29">Cloud server</text>
+<path class="a" d="M20 42H125V86H20z"/><path class="b" d="M195 42H300V86H195z"/>
+<path class="o" d="M34 196H288L260 242H66z"/>
+<path class="c" d="M110 150H210V196H110z"/>
+<path class="k" d="M125 64H194" marker-end="url(#h)"/>
+<path class="k" d="M72 86V173H109" marker-end="url(#h)"/>
+<path class="k d" d="M210 173H247V87" marker-end="url(#h)"/>
+<text class="n m" x="72" y="70">Shop</text><text class="n m" x="247" y="70">Seats</text><text class="n w m" x="160" y="179">Gate</text>
+<text class="e" x="231" y="131">only at pier</text>
+<text class="i m" x="161" y="223">handheld, per boat</text>
+<path class="k" d="M4 246q13-8 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0"/>
+<g class="t t7"><use href="#k"/></g>
+</svg></section>
+
+<section><h2>Crosscutting Concepts</h2><p>Shop and Gate trust the same ticket signature.</p></section>
+<section><h2>Architecture Decisions</h2><p>Signed ticket, not a live lookup.</p><span class="stamp">Accepted</span></section>
+<section><h2>Quality Requirements</h2><p>Six hours <b>offline</b>, and every scan still answers in 1 second.</p></section>
+<section><h2>Risks and Technical Debt</h2><p>One ticket used on two boats <b>before they sync.</b></p></section>
+<section><h2>Glossary</h2><p><i>Crossing:</i> one boat, one way.</p><p><i>Sync:</i> scans sent ashore.</p></section>
+</main>
+</body>
+</html>

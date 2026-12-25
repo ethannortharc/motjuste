@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crumb Post, bread by mail</title>
+<style id="core">
+.single-page-checkout{
+  --spc-page:#fcdc7c;      /* colour behind the form */
+  --spc-paper:#fff;        /* fields and summary */
+  --spc-ink:#37121f;       /* text and outlines */
+  --spc-soft:#755a62;      /* labels and small print */
+  --spc-line:#e3d3c4;      /* hairlines between fields */
+  --spc-accent:#86184f;    /* pay button, focus, selection */
+  --spc-summary:400px;     /* width of the summary */
+  --spc-heads:150px;       /* width of the section headings */
+  --spc-gap:64px;          /* space between form and summary */
+  --spc-row:68px;          /* height of a field and the button */
+  --spc-stick:32px;        /* where the summary rests on scroll */
+  --spc-tooth:16px;        /* zigzag size */
+  --spc-thumb:88px;        /* item picture */
+  --spc-display:Rockwell,"Rockwell Nova","Roboto Slab","DejaVu Serif","Sitka Small",serif;
+  display:grid;grid-template-columns:minmax(0,1fr) var(--spc-summary);gap:var(--spc-gap);align-items:start;
+  padding:clamp(16px,4vw,40px);background:var(--spc-page);color:var(--spc-ink);
+  font:17px/1.3 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",sans-serif;
+}
+.single-page-checkout *{box-sizing:border-box;margin:0}
+.single-page-checkout h2{font:700 26px/1.3 var(--spc-display)}
+.single-page-checkout small{display:block;font-size:14px;color:var(--spc-soft)}
+
+/* left: every section open, one under the other */
+.single-page-checkout__fields{display:grid;gap:32px}
+.single-page-checkout__section{display:grid;grid-template-columns:var(--spc-heads) minmax(0,1fr)}
+.single-page-checkout__section h2{padding-top:14px}
+.single-page-checkout__box{display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;background:var(--spc-line);border:1.5px solid var(--spc-ink);border-radius:10px}
+.single-page-checkout__box label{display:grid;align-content:center;gap:2px;min-height:var(--spc-row);padding:8px 16px;background:var(--spc-paper);font-size:14px;color:var(--spc-soft)}
+.single-page-checkout__box label:focus-within{box-shadow:inset 0 0 0 3px var(--spc-accent)}
+.single-page-checkout__box .single-page-checkout__wide{grid-column:1/-1}
+.single-page-checkout__box input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:18px;color:var(--spc-ink)}
+.single-page-checkout__box input::placeholder{color:var(--spc-soft);opacity:1}
+.single-page-checkout__box .single-page-checkout__choice{grid-template-columns:20px 1fr;align-items:center;gap:12px;font-size:17px;color:var(--spc-ink);cursor:pointer}
+.single-page-checkout__choice input{height:20px;accent-color:var(--spc-accent)}
+.single-page-checkout__choice:has(:checked){background:#fbeaf1}
+.single-page-checkout__pay{min-height:var(--spc-row);margin-left:var(--spc-heads);border:0;border-radius:10px;background:var(--spc-accent);color:#fff;font:700 26px/1 var(--spc-display);cursor:pointer}
+.single-page-checkout__pay:hover{background:var(--spc-ink)}
+.single-page-checkout__pay:focus-visible{outline:3px solid var(--spc-ink);outline-offset:3px}
+
+/* right: the receipt that stays in view */
+.single-page-checkout__summary{position:sticky;top:var(--spc-stick);padding:44px 32px 40px;filter:drop-shadow(0 1px 0 #7a4a0038) drop-shadow(0 14px 20px #7a4a0038)}
+.single-page-checkout__summary::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--spc-paper);
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--spc-tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--spc-tooth) 51% repeat-x}
+.single-page-checkout__summary ul{margin-top:8px;padding:0;list-style:none}
+.single-page-checkout__summary li{display:flex;align-items:center;gap:16px;padding:10px 0;font-variant-numeric:tabular-nums}
+.single-page-checkout__summary li>span{flex:1}
+.single-page-checkout__summary li:last-child{margin-top:8px;border-top:1.5px dashed var(--spc-line)}
+.single-page-checkout__summary svg{flex:none;width:var(--spc-thumb);height:var(--spc-thumb)}
+.single-page-checkout__total{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:2px solid var(--spc-ink);font:700 26px/1.2 var(--spc-display)}
+.single-page-checkout__total strong{font-size:1.75em}
+
+/* amounts follow the chosen shipping */
+.single-page-checkout [data-ship=next]{display:none}
+.single-page-checkout:has([value=next]:checked) [data-ship=next]{display:inline}
+.single-page-checkout:has([value=next]:checked) [data-ship=post]{display:none}
+
+/* phone: summary first, pay button pinned to the bottom */
+@media (max-width:900px){
+  .single-page-checkout{--spc-gap:28px;--spc-thumb:48px;grid-template-columns:minmax(0,1fr)}
+  .single-page-checkout__summary{order:-1;position:relative;top:0;padding:26px 20px 22px}
+  .single-page-checkout__summary li{padding:6px 0}
+  .single-page-checkout__total{font-size:21px}
+  .single-page-checkout__section{grid-template-columns:minmax(0,1fr);gap:8px}
+  .single-page-checkout__section h2{padding:0}
+  .single-page-checkout__section:first-child label{grid-column:1/-1}
+  .single-page-checkout__pay{position:sticky;bottom:16px;margin:0;box-shadow:0 0 0 16px var(--spc-page)}
+}
+</style>
+<style id="scene">
+body{position:relative;box-sizing:border-box;min-height:100vh;margin:0;padding:28px 64px;background:#fcdc7c;color:#37121f}
+.top{display:flex;align-items:center;gap:14px;max-width:1152px;margin:0 auto 24px}
+.top svg{width:42px;height:48px}
+.top h1{margin:0;font:700 32px/1 Rockwell,"Rockwell Nova","Roboto Slab","DejaVu Serif","Sitka Small",serif;letter-spacing:-.01em}
+.top p{width:368px;margin:0 0 0 auto;font:17px/1.3 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",sans-serif}
+.single-page-checkout{position:relative;max-width:1152px;margin:auto;padding:0;background:none}
+.postmark{position:absolute;right:0;bottom:14px;width:440px;fill:none;stroke:#efc048;stroke-width:5}
+@media (max-width:900px){
+  body{padding:16px}
+  .top{margin-bottom:16px}
+  .top svg{width:35px;height:40px}
+  .top h1{font-size:27px}
+  .top p,.postmark{display:none}
+}
+</style>
+</head>
+<body>
+<svg class="postmark" viewBox="0 0 520 220" aria-hidden="true">
+  <circle cx="110" cy="110" r="100"/><circle cx="110" cy="110" r="84" stroke-width="2.5"/>
+  <use href="#ear" transform="translate(110 116) scale(2.5)" fill="#efc048" stroke="none"/>
+  <path id="wave" d="M214 62q20-18 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0"/>
+  <use href="#wave" y="24"/><use href="#wave" y="48"/><use href="#wave" y="72"/><use href="#wave" y="96"/>
+</svg>
+<header class="top">
+  <svg viewBox="0 0 56 64" aria-hidden="true">
+    <defs><g id="ear"><path d="M-1-16h2v42h-2zM0-15q-6-6 0-14q6 8 0 14"/><path id="grain" d="M0 4q-11-1-11-12q11 1 11 12q0-11 11-12q0 11-11 12"/><use href="#grain" y="-10"/><use href="#grain" y="10"/></g></defs>
+    <path d="M2 2h52v60H2z" fill="#fff" stroke="#fcdc7c" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 8"/>
+    <path d="M9 9h38v46H9z" fill="#86184f"/>
+    <use href="#ear" transform="translate(28 33) scale(.72)" fill="#fcdc7c"/>
+  </svg>
+  <h1>Crumb Post</h1>
+  <p>Baked at dawn, in the post by noon.</p>
+</header>
+<main>
+<!-- use:start -->
+<form class="single-page-checkout" method="dialog">
+  <div class="single-page-checkout__fields">
+    <section class="single-page-checkout__section">
+      <h2>Contact</h2>
+      <div class="single-page-checkout__box">
+        <label>Email <input type="email" autocomplete="email" value="ines@tansyrow.example" required></label>
+        <label>Phone <input type="tel" autocomplete="tel" value="01632 960 148"></label>
+      </div>
+    </section>
+    <section class="single-page-checkout__section">
+      <h2>Delivery</h2>
+      <div class="single-page-checkout__box">
+        <label class="single-page-checkout__wide">Full name <input autocomplete="name" value="Ines Valcourt" required></label>
+        <label class="single-page-checkout__wide">Address <input autocomplete="street-address" value="14 Tansy Row" required></label>
+        <label>Town <input autocomplete="address-level2" value="Harrow Bay" required></label>
+        <label>Postcode <input autocomplete="postal-code" value="HB4 2TN" required></label>
+        <label class="single-page-checkout__choice"><input type="radio" name="ship" value="post" checked><span>By Tuesday <small>£3.95</small></span></label>
+        <label class="single-page-checkout__choice"><input type="radio" name="ship" value="next"><span>By tomorrow <small>£6.95</small></span></label>
+      </div>
+    </section>
+    <section class="single-page-checkout__section">
+      <h2>Payment</h2>
+      <div class="single-page-checkout__box">
+        <label class="single-page-checkout__wide">Card number <input inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" required></label>
+        <label>Expiry <input inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" required></label>
+        <label>Security code <input inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" required></label>
+      </div>
+    </section>
+    <button class="single-page-checkout__pay">Pay <span data-ship="post">£18.35</span><span data-ship="next">£21.35</span></button>
+  </div>
+  <aside class="single-page-checkout__summary" aria-label="Order summary">
+    <h2>Your order</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="10" fill="#fce7ab"/><g transform="rotate(-24 40 40)"><ellipse cx="40" cy="43" rx="32" ry="19" fill="#6d3a1e"/><ellipse cx="40" cy="39" rx="32" ry="19" fill="#a2633a"/><path d="M20 32q5 6 3 14M32 27q6 9 3 21M45 26q6 10 3 22M58 30q5 7 2 15" fill="none" stroke="#f6dfb2" stroke-width="4" stroke-linecap="round"/></g></svg>
+        <span>Rye loaf <small>Dark and seeded, 800 g</small></span><b>£4.80</b>
+      </li>
+      <li>
+        <svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="10" fill="#f5d6e1"/><g id="spc-bun"><circle cx="24" cy="28" r="17" fill="#c97f38"/><circle cx="23" cy="26.500" r="15" fill="#eeb265"/><circle cx="24" cy="27" r="8.500" fill="#6b1745"/><path d="M19 26q1-4 5-4" fill="none" stroke="#d283a8" stroke-width="2" stroke-linecap="round"/></g><use href="#spc-bun" x="32" y="2"/><use href="#spc-bun" x="15" y="28"/></svg>
+        <span>Plum buns <small>Box of six</small></span><b>£9.60</b>
+      </li>
+      <li><span>Shipping <small><span data-ship="post">By Tuesday</span><span data-ship="next">By tomorrow</span></small></span><b><span data-ship="post">£3.95</span><span data-ship="next">£6.95</span></b></li>
+    </ul>
+    <p class="single-page-checkout__total">Total <strong aria-live="polite"><span data-ship="post">£18.35</span><span data-ship="next">£21.35</span></strong></p>
+  </aside>
+</form>
+<!-- use:end -->
+</main>
+</body>
+</html>

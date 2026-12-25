@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Dragon Under the Stairs: show plan</title>
+<style id="core">
+.kanban-board {
+  --lane: #e4f3fc;                      /* column background */
+  --card: #fff;                         /* card background */
+  --ink: #14324a;                       /* text and progress dials */
+  --drop: #3f8fc2;                      /* dashed drop target */
+  --gap: clamp(8px, 1.3vw, 16px);       /* space between columns */
+  --pad: clamp(10px, 1.1vw, 14px);      /* space inside a card */
+  --column-min: 140px;                  /* columns wrap below this width */
+  --tilt: -5deg;                        /* angle of the lifted card */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-min)), 1fr));
+  gap: var(--gap);
+  color: var(--ink);
+  font: 500 14px/1.35 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.kanban-board * { box-sizing: border-box; margin: 0; }
+.kanban-board__column { padding: calc(var(--gap) * .75); border-radius: 14px; background: var(--lane); }
+.kanban-board__title { display: flex; align-items: center; gap: 8px; padding: 2px 4px 12px; font-size: 17px; line-height: 24px; }
+.kanban-board__title::before {          /* dial fills up from stage to stage */
+  content: ""; flex: none; width: 16px; height: 16px; border: 2px solid; border-radius: 50%;
+  background: conic-gradient(var(--ink) var(--done, 0%), transparent 0);
+}
+.kanban-board__count { margin-left: auto; font-size: 14px; font-weight: 600; opacity: .75; }
+.kanban-board__list { display: grid; gap: 12px; padding: 0; list-style: none; }
+.kanban-board__card {
+  position: relative; padding: var(--pad); border-radius: 10px; background: var(--card);
+  box-shadow: 0 1px 2px rgb(20 50 74 / .22);
+}
+.kanban-board__cover { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 5px; }
+.kanban-board__tag { display: inline-block; padding: 3px 8px; border-radius: 5px; background: var(--tone, #ffd27a); font-size: 12px; font-weight: 600; }
+.kanban-board__name { margin: 8px 0 10px; font-size: 16px; font-weight: 700; }
+.kanban-board__foot { display: flex; align-items: center; min-height: 26px; font-size: 13px; }
+.kanban-board__foot time { margin-right: auto; }
+.kanban-board__avatar {
+  display: grid; place-items: center; width: 26px; height: 26px; margin-left: -3px; border-radius: 50%;
+  background: var(--tone, #1f5f9e); box-shadow: 0 0 0 2px var(--card); color: #fff; font-size: 12px; font-weight: 700;
+}
+/* The slot marks the landing place; the lifted card sits in it, pulled out to the left. */
+.kanban-board__slot { border-radius: 10px; outline: 2px dashed var(--drop); outline-offset: -2px; background: rgb(63 143 194 / .16); }
+.kanban-board__card--lifted {
+  z-index: 2; box-shadow: 0 22px 32px -8px rgb(20 50 74 / .45), 0 3px 8px rgb(20 50 74 / .2);
+  transform: translate(-48%, 6px) rotate(var(--tilt)) scale(1.03);
+}
+.kanban-board__pointer { position: absolute; left: 44%; bottom: -13px; width: 25px; }
+@media (prefers-reduced-motion: no-preference) {
+  .kanban-board__card--lifted { animation: kanban-board-drag 3.6s ease-in-out infinite alternate; }
+}
+@keyframes kanban-board-drag {
+  from { transform: translate(-54%, 8px) rotate(calc(var(--tilt) - 1deg)) scale(1.03); }
+  to { transform: translate(-40%, 3px) rotate(calc(var(--tilt) + 2deg)) scale(1.03); }
+}
+</style>
+<style id="scene">
+body {
+  --cloud: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -10 200 80'%3E%3Cpath fill='%23fff' fill-opacity='.42' d='M30 70a24 24 0 0 1 2-48 38 38 0 0 1 70-8 30 30 0 0 1 46 16 20 20 0 0 1 22 40z'/%3E%3C/svg%3E");
+  box-sizing: border-box; min-height: 100vh; min-height: 100svh; margin: 0;
+  padding: 46px clamp(12px, 3.2vw, 40px) 28px;
+  display: grid; grid-template: auto 1fr / minmax(0, 1fr);
+  color: #14324a;
+  font: 500 15px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  background:
+    linear-gradient(90deg, #d8412f 50%, #fff3da 0) 50% 0 / 96px 18px repeat-x,
+    radial-gradient(circle at 24px 17px, #d8412f 23.5px, #0000 24px) 50% 0 / 96px 42px repeat-x,
+    radial-gradient(circle at 72px 17px, #fff3da 23.5px, #0000 24px) 50% 0 / 96px 42px repeat-x,
+    var(--cloud) 57% 58px / 170px auto no-repeat,
+    var(--cloud) 72% 34px / 250px auto no-repeat,
+    #7cc4ec;
+}
+main { display: grid; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 4px 18px; }
+h1, header p { margin: 0; }
+h1 { font: 700 clamp(25px, 2.8vw, 36px)/1.15 Rockwell, "Roboto Slab", "Bookman Old Style", Georgia, serif; letter-spacing: -.01em; }
+.ticket {
+  padding: 9px 24px; font-weight: 700;
+  background:
+    radial-gradient(circle at 0 50%, #0000 8px, #fff3da 8.5px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 8px, #fff3da 8.5px) 100% 0 / 51% 100% no-repeat;
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>The Dragon Under the Stairs</h1>
+    <p>A puppet show by the Millpond Players</p>
+  </div>
+  <p class="ticket">Opens Saturday 27 March</p>
+</header>
+<main>
+<!-- use:start -->
+<div class="kanban-board">
+  <section class="kanban-board__column">
+    <h2 class="kanban-board__title">Ideas <span class="kanban-board__count">2</span></h2>
+    <ol class="kanban-board__list">
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#d8d0f7">Script</span>
+        <p class="kanban-board__name">A wolf who knits</p>
+        <div class="kanban-board__foot"><time datetime="2027-02-12">12 Feb</time><span class="kanban-board__avatar" style="--tone:#6a3f8f">TW</span></div>
+      </li>
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#b5e2c5">Sound</span>
+        <p class="kanban-board__name">Rain from rice</p>
+        <div class="kanban-board__foot"><time datetime="2027-02-19">19 Feb</time><span class="kanban-board__avatar">MO</span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kanban-board__column" style="--done:33%">
+    <h2 class="kanban-board__title">Building <span class="kanban-board__count">2</span></h2>
+    <ol class="kanban-board__list">
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#f9bcc6">Costume</span>
+        <p class="kanban-board__name">Sew the fox a velvet coat</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-30">30 Jan</time><span class="kanban-board__avatar" style="--tone:#0f7566">RK</span></div>
+      </li>
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag">Props</span>
+        <p class="kanban-board__name">Cut a castle from crates</p>
+        <div class="kanban-board__foot"><time datetime="2027-02-04">4 Feb</time><span class="kanban-board__avatar" style="--tone:#c23a2a">IB</span><span class="kanban-board__avatar" style="--tone:#6a3f8f">TW</span></div>
+      </li>
+      <li class="kanban-board__slot">
+        <div class="kanban-board__card kanban-board__card--lifted">
+          <svg class="kanban-board__cover" viewBox="0 0 260 100" style="background:#ffb92e" aria-hidden="true">
+            <linearGradient id="kanban-paint" gradientUnits="userSpaceOnUse" x1="0" x2="260" y1="0" y2="30"><stop offset=".56" stop-color="#1b8f63"/><stop offset=".56" stop-color="#fff8e6"/></linearGradient>
+            <path d="M66 30V100M190 45V100" stroke="#14324a" stroke-width="4"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M30 66C48 14 82 14 100 52S148 84 172 46" stroke="#d8412f" stroke-width="34" stroke-dasharray="6 9" stroke-linecap="butt"/>
+              <path d="M30 66C48 14 82 14 100 52S148 84 172 46" stroke="url(#kanban-paint)" stroke-width="23"/>
+            </g>
+            <path d="M12 92l8-32 23 12z" fill="#1b8f63"/>
+            <path d="M176 26l-9-19 19 11zM194 20l-1-17 14 17z" fill="#d8412f"/>
+            <path d="M162 46q4-30 34-30 12 0 17 12l20 3q12 3 10 14-2 11-15 11h-38q-22 4-28-10z" fill="#fff8e6"/>
+            <path d="M206 47h34" stroke="#14324a" stroke-width="2.5"/>
+            <g fill="#14324a"><circle cx="198" cy="31" r="5"/><circle cx="233" cy="38" r="2"/></g>
+          </svg>
+          <span class="kanban-board__tag">Props</span>
+          <p class="kanban-board__name">Paint the dragon</p>
+          <div class="kanban-board__foot"><time datetime="2027-02-06">6 Feb</time><span class="kanban-board__avatar" style="--tone:#c23a2a">IB</span><span class="kanban-board__avatar" style="--tone:#0f7566">RK</span></div>
+          <svg class="kanban-board__pointer" viewBox="-2 -2 20 26" aria-hidden="true"><path d="M0 0v18l4.600-4.200 3.200 7.400 3.600-1.600-3.200-7.200h6.300z" fill="#14324a" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kanban-board__column" style="--done:67%">
+    <h2 class="kanban-board__title">Rehearsing <span class="kanban-board__count">4</span></h2>
+    <ol class="kanban-board__list">
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#b5e2c5">Sound</span>
+        <p class="kanban-board__name">Tin tray thunder</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-21">21 Jan</time><span class="kanban-board__avatar">MO</span></div>
+      </li>
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#d8d0f7">Script</span>
+        <p class="kanban-board__name">Fox and owl quarrel</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-23">23 Jan</time><span class="kanban-board__avatar" style="--tone:#6a3f8f">TW</span><span class="kanban-board__avatar" style="--tone:#0f7566">RK</span></div>
+      </li>
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#f9bcc6">Costume</span>
+        <p class="kanban-board__name">Ten-second hat swap</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-26">26 Jan</time><span class="kanban-board__avatar" style="--tone:#0f7566">RK</span></div>
+      </li>
+      <li class="kanban-board__card">
+        <span class="kanban-board__tag" style="--tone:#d8d0f7">Script</span>
+        <p class="kanban-board__name">The final bow</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-28">28 Jan</time><span class="kanban-board__avatar" style="--tone:#c23a2a">IB</span><span class="kanban-board__avatar">MO</span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="kanban-board__column" style="--done:100%">
+    <h2 class="kanban-board__title">Ready <span class="kanban-board__count">1</span></h2>
+    <ol class="kanban-board__list">
+      <li class="kanban-board__card">
+        <svg class="kanban-board__cover" viewBox="0 0 260 100" style="background:#1d4470" aria-hidden="true">
+          <path d="M112 0V30" stroke="#9cc9e8" stroke-width="2"/>
+          <g fill="#ffe9b0"><circle cx="126" cy="54" r="32"/><circle cx="52" cy="34" r="4"/><circle cx="78" cy="72" r="3"/><circle cx="196" cy="26" r="3"/><circle cx="214" cy="66" r="4"/></g>
+          <circle cx="141" cy="45" r="27" fill="#1d4470"/>
+        </svg>
+        <span class="kanban-board__tag">Props</span>
+        <p class="kanban-board__name">Moon on a string</p>
+        <div class="kanban-board__foot"><time datetime="2027-01-15">15 Jan</time><span class="kanban-board__avatar" style="--tone:#c23a2a">IB</span></div>
+      </li>
+    </ol>
+  </section>
+</div>
+<!-- use:end -->
+</main>
+</body>
+</html>

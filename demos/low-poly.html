@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Light on the Ice Shelf</title>
+<style id="core">
+.low-poly {
+  --low-poly-lit: #ffb765;   /* facets that face the light */
+  --low-poly-base: #dd6320;  /* the material's own colour */
+  --low-poly-shade: #6b2614; /* facets turned away */
+  --low-poly-seam: .8;       /* hairline overlap, closes gaps between facets */
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* One path per tone; each path may hold many triangles. */
+.low-poly path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--low-poly-seam);
+  stroke-linejoin: bevel;
+}
+
+/* Seven flat tones, from full light to full shade */
+.low-poly__t1 { color: var(--low-poly-lit); }
+.low-poly__t2 { color: color-mix(in oklab, var(--low-poly-lit) 66%, var(--low-poly-base)); }
+.low-poly__t3 { color: color-mix(in oklab, var(--low-poly-lit) 33%, var(--low-poly-base)); }
+.low-poly__t4 { color: var(--low-poly-base); }
+.low-poly__t5 { color: color-mix(in oklab, var(--low-poly-shade) 33%, var(--low-poly-base)); }
+.low-poly__t6 { color: color-mix(in oklab, var(--low-poly-shade) 66%, var(--low-poly-base)); }
+.low-poly__t7 { color: var(--low-poly-shade); }
+
+/* Materials: put one on a <g>, three colours re-light everything inside */
+.low-poly--ember { --low-poly-lit: #ffb765; --low-poly-base: #dd6320; --low-poly-shade: #6b2614; }
+.low-poly--bone  { --low-poly-lit: #fff8ec; --low-poly-base: #b5a5bd; --low-poly-shade: #6f6284; }
+.low-poly--coal  { --low-poly-lit: #7a5352; --low-poly-base: #3a2430; --low-poly-shade: #150d18; }
+.low-poly--ice   { --low-poly-lit: #f6fcff; --low-poly-base: #6fb2d8; --low-poly-shade: #1f4a7d; }
+.low-poly--mist  { --low-poly-lit: #fbe9ec; --low-poly-base: #a5b8de; --low-poly-shade: #5680b5; }
+.low-poly--dawn  { --low-poly-lit: #fffaf0; --low-poly-base: #f7cdca; --low-poly-shade: #d9a5bf; }
+</style>
+<style id="scene">
+body { margin: 0; }
+.board { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #f7cdca; }
+.board__fox { position: absolute; left: 70px; top: 96px; width: 860px; }
+</style>
+</head>
+<body>
+<div class="board">
+<svg class="low-poly" viewBox="0 0 1280 800" aria-hidden="true">
+  <g class="low-poly--dawn">
+    <path class="low-poly__t7" d="M190 0 230 150 0 190Z"/>
+    <path class="low-poly__t6" d="M0 0 190 0 0 190ZM190 0 430 0 230 150ZM430 0 650 0 410 200ZM650 0 880 0 690 140ZM880 0 1090 0 850 190ZM1090 0 1280 0 1110 150ZM0 190 230 150 0 360ZM230 150 410 200 180 330Z"/>
+    <path class="low-poly__t5" d="M430 0 410 200 230 150ZM650 0 690 140 410 200ZM880 0 850 190 690 140ZM1090 0 1110 150 850 190ZM1280 0 1280 180 1110 150ZM230 150 180 330 0 360ZM410 200 450 370 180 330ZM690 140 640 310 450 370ZM850 190 900 350 640 310Z"/>
+    <path class="low-poly__t4" d="M410 200 690 140 450 370ZM690 140 850 190 640 310ZM850 190 1110 150 900 350ZM1110 150 1280 180 1060 320ZM180 330 450 370 300 600ZM640 310 900 350 640 600Z"/>
+    <path class="low-poly__t3" d="M1110 150 1060 320 900 350ZM1280 180 1280 360 1060 320ZM450 370 640 310 640 600ZM450 370 640 600 300 600ZM900 350 640 600 900 600ZM1060 320 900 600 1060 600ZM1280 360 1060 600 1280 600Z"/>
+    <path class="low-poly__t2" d="M900 350 1060 320 900 600ZM1060 320 1280 360 1060 600ZM990 330 1012 276 1066 254 1120 276 1142 330 1120 384 1066 406 1012 384Z"/>
+    <path class="low-poly__t1" d="M1048 306 1092 314 1066 352ZM990 330 1012 276 1048 306ZM1012 276 1066 254 1048 306ZM1066 254 1120 276 1092 314ZM1142 330 1092 314 1066 352ZM1012 384 990 330 1048 306ZM1066 406 1012 384 1066 352Z"/>
+  </g>
+  <g class="low-poly--mist">
+    <path class="low-poly__t1" d="M440 250 462 372 540 340ZM540 340 640 400 590 470ZM872 392 880 520 960 476ZM960 476 1060 530 980 580ZM1215 330 1130 440 1205 470Z"/>
+    <path class="low-poly__t2" d="M462 372 540 340 590 470ZM640 400 720 450 590 470ZM880 520 960 476 980 580ZM1130 440 1205 470 1150 580ZM1060 530 980 580 1150 580Z"/>
+    <path class="low-poly__t3" d="M440 250 352 352 462 372ZM462 372 590 470 390 600ZM590 470 720 450 620 610ZM872 392 800 500 880 520ZM880 520 980 580 790 610ZM1130 440 1060 530 1150 580ZM1205 470 1280 580 1150 580Z"/>
+    <path class="low-poly__t4" d="M352 352 462 372 390 600ZM220 480 390 600 160 600ZM590 470 390 600 620 610ZM720 450 620 610 790 610ZM720 450 872 392 800 500ZM800 500 880 520 790 610ZM1215 330 1205 470 1280 400Z"/>
+    <path class="low-poly__t5" d="M352 352 220 480 390 600ZM720 450 800 500 790 610ZM1205 470 1280 400 1280 580Z"/>
+    <!-- nearer peak on the left -->
+    <path class="low-poly__t3" d="M70 210 52 310 150 296Z"/>
+    <path class="low-poly__t4" d="M150 296 240 350 110 430ZM310 440 220 520 250 612ZM400 520 480 612 250 612Z"/>
+    <path class="low-poly__t5" d="M52 310 150 296 110 430ZM240 350 310 440 220 520ZM110 430 60 610 220 520ZM310 440 400 520 250 612Z"/>
+    <path class="low-poly__t6" d="M70 210 0 250 52 310ZM52 310 0 420 110 430ZM240 350 110 430 220 520ZM0 420 60 610 0 610Z"/>
+    <path class="low-poly__t7" d="M0 250 52 310 0 420ZM0 420 110 430 60 610ZM60 610 220 520 250 612Z"/>
+  </g>
+  <g class="low-poly--ice">
+    <!-- water -->
+    <path class="low-poly__t3" d="M860 576 1000 576 1040 650ZM1130 576 1040 650 1165 664Z"/>
+    <path class="low-poly__t4" d="M860 576 1040 650 900 700ZM1130 576 1280 576 1165 664ZM1165 664 1050 742 1130 800Z"/>
+    <path class="low-poly__t5" d="M1280 576 1165 664 1280 690ZM1040 650 900 700 1050 742ZM1050 742 930 800 1130 800ZM1130 800 1280 690 1280 800Z"/>
+    <path class="low-poly__t6" d="M900 700 1050 742 930 800ZM1165 664 1130 800 1280 690Z"/>
+  </g>
+  <g class="low-poly--dawn">
+    <path class="low-poly__t2" d="M1000 576 1130 576 1040 650Z"/>
+    <path class="low-poly__t4" d="M1040 650 1165 664 1050 742Z"/>
+  </g>
+  <g class="low-poly--ice">
+    <!-- floes, then the shelf -->
+    <path class="low-poly__t1" d="M1200 612 1152 694 1205 700ZM1018 676 1026 728 1056 720Z"/>
+    <path class="low-poly__t4" d="M1200 612 1205 700 1246 690ZM1018 676 1026 728 986 722Z"/>
+    <path class="low-poly__t1" d="M180 596 330 610 230 682ZM560 600 620 678 430 700ZM760 606 905 616 800 692ZM905 616 962 640 928 672Z"/>
+    <path class="low-poly__t2" d="M180 596 230 682 0 704ZM330 610 560 600 430 700ZM560 600 760 606 620 678ZM905 616 928 672 800 692ZM928 672 962 640 978 712Z"/>
+    <path class="low-poly__t3" d="M0 606 180 596 0 704ZM330 610 430 700 230 682ZM760 606 800 692 620 678ZM928 672 940 760 978 712Z"/>
+    <path class="low-poly__t4" d="M0 704 230 682 130 764ZM430 700 620 678 500 756ZM620 678 800 692 690 800ZM928 672 840 758 940 760Z"/>
+    <path class="low-poly__t5" d="M230 682 130 764 330 800ZM430 700 330 800 500 756ZM800 692 928 672 840 758Z"/>
+    <path class="low-poly__t6" d="M0 704 0 800 130 764ZM230 682 430 700 330 800ZM620 678 500 756 690 800ZM800 692 690 800 840 758ZM840 758 940 760 952 800Z"/>
+    <path class="low-poly__t7" d="M0 800 130 764 330 800ZM330 800 500 756 690 800ZM690 800 840 758 952 800Z"/>
+    <!-- cast shadow -->
+    <path class="low-poly__t3" d="M560 626 470 658 372 630Z"/>
+    <path class="low-poly__t4" d="M770 637 560 626 470 658ZM440 641 372 630 210 652Z"/>
+    <!-- crystals -->
+    <path class="low-poly__t1" d="M120 560 128 678 152 664Z"/>
+    <path class="low-poly__t2" d="M176 600 178 684 200 670Z"/>
+    <path class="low-poly__t4" d="M120 560 92 668 128 678Z"/>
+    <path class="low-poly__t5" d="M176 600 150 676 178 684Z"/>
+  </g>
+</svg>
+<div class="board__fox">
+<!-- use:start -->
+<svg class="low-poly" viewBox="70 96 860 554" role="img" aria-label="A fox standing, looking right">
+  <!-- far ear and far legs -->
+  <g class="low-poly--ember">
+    <path class="low-poly__t4" d="M808 126 796 224 814 244Z"/>
+    <path class="low-poly__t5" d="M700 490 752 474 744 560Z"/>
+    <path class="low-poly__t6" d="M700 490 744 560 718 562ZM430 470 500 462 470 545Z"/>
+    <path class="low-poly__t7" d="M430 470 470 545 440 550Z"/>
+  </g>
+  <g class="low-poly--coal">
+    <path class="low-poly__t3" d="M808 126 776 214 796 224Z"/>
+    <path class="low-poly__t5" d="M440 550 470 545 474 616ZM452 618 474 616 498 638ZM718 562 744 560 750 612ZM728 614 750 612 778 636Z"/>
+    <path class="low-poly__t6" d="M440 550 474 616 452 618ZM452 618 498 638 450 638ZM718 562 750 612 728 614ZM728 614 778 636 728 636Z"/>
+  </g>
+  <!-- coat -->
+  <g class="low-poly--ember">
+    <path class="low-poly__t2" d="M700 240 640 284 690 330ZM305 356 232 378 290 424ZM602 316 664 398 590 420ZM602 316 505 334 516 410ZM728 420 680 470 664 398ZM772 212 706 226 745 238ZM792 220 745 238 800 262ZM825 254 800 262 848 290ZM738 108 772 212 744 200Z"/>
+    <path class="low-poly__t1" d="M772 212 792 220 745 238ZM792 220 825 254 800 262ZM825 254 892 288 848 290Z"/>
+    <path class="low-poly__t3" d="M366 352 305 356 290 424ZM232 378 158 366 206 440ZM640 284 664 398 602 316ZM742 352 728 420 664 398ZM602 316 516 410 590 420ZM664 398 680 470 590 420ZM505 334 418 330 430 420ZM430 420 440 510 468 458ZM680 470 732 498 694 546ZM706 226 690 262 745 238ZM745 238 800 262 752 282ZM800 262 796 304 848 290ZM772 212 744 200 706 226Z"/>
+    <path class="low-poly__t4" d="M232 378 290 424 206 440ZM640 284 690 330 664 398ZM590 420 516 410 612 494ZM505 334 516 410 430 420ZM418 330 366 352 430 420ZM430 420 378 500 440 510ZM728 420 732 498 680 470ZM680 470 656 548 694 546ZM690 262 745 238 752 282ZM800 262 752 282 796 304Z"/>
+    <path class="low-poly__t5" d="M290 424 206 440 236 506ZM690 330 742 352 664 398ZM680 470 612 494 590 420ZM516 410 540 482 612 494ZM516 410 468 458 430 420ZM366 352 344 408 430 420ZM430 420 350 468 378 500ZM378 500 440 510 398 556ZM690 262 752 282 684 330ZM738 108 744 200 706 226Z"/>
+    <path class="low-poly__t6" d="M366 352 290 424 344 408ZM290 424 316 480 236 506ZM206 440 236 506 150 470ZM516 410 540 482 468 458ZM344 408 350 468 430 420ZM378 500 398 556 360 554ZM680 470 612 494 656 548Z"/>
+    <path class="low-poly__t7" d="M344 408 290 424 316 480ZM350 468 378 500 360 554Z"/>
+  </g>
+  <!-- tail tip, bib, cheek -->
+  <g class="low-poly--bone">
+    <path class="low-poly__t4" d="M140 410 96 402 150 470ZM742 352 792 338 778 392Z"/>
+    <path class="low-poly__t3" d="M140 410 84 312 96 402ZM206 440 150 470 140 410ZM848 290 866 322 800 340ZM752 282 800 340 742 352Z"/>
+    <path class="low-poly__t2" d="M158 366 206 440 140 410ZM742 352 778 392 728 420ZM776 446 732 498 728 420ZM848 290 888 310 866 322ZM796 304 752 282 800 340ZM752 282 742 352 684 330Z"/>
+    <path class="low-poly__t1" d="M158 366 140 410 84 312ZM778 392 776 446 728 420ZM848 290 892 288 888 310ZM848 290 796 304 800 340Z"/>
+  </g>
+  <!-- socks, ear tip, nose, eye -->
+  <g class="low-poly--coal">
+    <path class="low-poly__t2" d="M694 546 690 614 662 616ZM398 556 404 618 376 620ZM738 108 750 143 740 138ZM888 285 921 293 904 303Z"/>
+    <path class="low-poly__t3" d="M656 548 694 546 662 616ZM360 554 398 556 376 620ZM690 614 722 642 656 642ZM404 618 432 642 372 642Z"/>
+    <path class="low-poly__t4" d="M888 285 904 303 888 311ZM888 311 832 312 850 317Z"/>
+    <path class="low-poly__t5" d="M662 616 690 614 656 642ZM376 620 404 618 372 642ZM738 108 740 138 727 147ZM921 293 904 303 902 314Z"/>
+    <path class="low-poly__t7" d="M784 258 818 256 806 273ZM904 303 888 311 902 314Z"/>
+  </g>
+  <g class="low-poly--bone"><path class="low-poly__t1" d="M802 260 811 259 807 266Z"/></g>
+</svg>
+<!-- use:end -->
+</div>
+</div>
+</body>
+</html>

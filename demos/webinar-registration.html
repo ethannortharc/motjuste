@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pruning Old Apple Trees, live with Orla Fennick</title>
+<style id="core">
+@property --webinar-t{syntax:"<integer>";inherits:true;initial-value:0}
+@property --webinar-d{syntax:"<integer>";inherits:true;initial-value:0}
+@property --webinar-h{syntax:"<integer>";inherits:true;initial-value:0}
+@property --webinar-m{syntax:"<integer>";inherits:true;initial-value:0}
+.webinar-registration{
+  --starts-in:1068086; /* seconds until the session starts; set it when the page is served */
+  --field:#17392b;     /* dark ground and text */
+  --page:#f5edda;      /* light ground */
+  --band:#d8dfb8;      /* date strip */
+  --paper:#fffdf6;     /* form card */
+  --accent:#b8362a;    /* button and focus ring */
+  --on-accent:#fffdf6; /* button text */
+  --stub:132px;        /* height of the countdown part of the card */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --edge:max(clamp(20px,4.4vw,56px),50vw - 660px);
+  display:grid;isolation:isolate;min-height:100vh;
+  grid-template:". top . seat ." auto ". when . seat ." auto ". about . seat ." 1fr "end end end end end" auto / var(--edge) minmax(0,1fr) 56px 400px var(--edge);
+  color:var(--field);background:var(--page);
+  font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;
+}
+.webinar-registration::before,.webinar-registration::after{content:"";z-index:-1;grid-area:1/1/2/-1;background:var(--field)}
+.webinar-registration::after{grid-area:2/1/3/-1;background:var(--band)}
+.webinar-registration *{box-sizing:border-box}
+.webinar-registration :where(h1,h2,p,ul,dl,dd,dialog){margin:0;padding:0}
+.webinar-registration :where(h1,h2,dd){font-family:var(--serif);font-weight:500;line-height:1.15}
+.webinar-registration h2{font-size:26px}
+.webinar-registration__top{grid-area:top;display:flex;flex-direction:column;min-height:360px;padding:36px 0 32px;color:var(--page);font-size:18px}
+.webinar-registration__host{margin-bottom:auto;font-size:15px;font-weight:600}
+.webinar-registration__kind{color:var(--band)}
+.webinar-registration h1{margin:4px 0 14px;font-size:72px;line-height:1;letter-spacing:-.015em}
+.webinar-registration__lead{max-width:400px}
+.webinar-registration__when{grid-area:when;display:flex;flex-wrap:wrap;gap:8px 20px;padding:17px 0}
+.webinar-registration__when div+div{padding-left:20px;border-left:1px solid #17392b55}
+.webinar-registration dt{font-size:13px}
+.webinar-registration dd{font-size:22px;white-space:nowrap}
+.webinar-registration__seat{ /* a ticket: two notches where the countdown tears off */
+  grid-area:seat;align-self:center;margin:24px 0;padding:0 26px 26px;border-radius:10px;background:var(--paper);
+  --notch:var(--stub),#0000 10px,#000 10.5px;
+  -webkit-mask:radial-gradient(circle at 0 var(--notch)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--notch)) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 var(--notch)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--notch)) 100% 0/51% 100% no-repeat;
+}
+.webinar-registration__time{height:var(--stub);margin-bottom:24px;padding-top:15px;border-bottom:2px dashed #17392b55;font-size:14px;text-align:center}
+.webinar-registration__clock{
+  display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;
+  --webinar-t:var(--starts-in);
+  --webinar-d:calc(var(--webinar-t)/86400 - .49999);
+  --webinar-h:calc((var(--webinar-t) - var(--webinar-d)*86400)/3600 - .49999);
+  --webinar-m:calc((var(--webinar-t) - var(--webinar-d)*86400 - var(--webinar-h)*3600)/60 - .49999);
+  animation:webinar-registration-count calc(var(--starts-in)*1s) linear forwards;
+}
+.webinar-registration__clock span{--n:var(--webinar-d)}
+.webinar-registration__clock span:nth-child(2){--n:var(--webinar-h)}
+.webinar-registration__clock span:nth-child(3){--n:var(--webinar-m)}
+.webinar-registration__clock span:nth-child(4){--n:calc(var(--webinar-t) - var(--webinar-d)*86400 - var(--webinar-h)*3600 - var(--webinar-m)*60)}
+.webinar-registration__clock span::before{display:block;counter-reset:n var(--n);content:counter(n,decimal-leading-zero);font:500 54px/1.08 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+@keyframes webinar-registration-count{to{--webinar-t:0}}
+.webinar-registration dialog{position:static;width:auto;max-width:none;border:0;color:inherit;background:none}
+.webinar-registration__form{display:grid;gap:16px}
+.webinar-registration label{display:grid;gap:5px;font-size:14px;font-weight:600}
+.webinar-registration input{width:100%;min-width:0;height:48px;padding:0 14px;border:1.5px solid #17392b80;border-radius:6px;font:16px/1.2 inherit;font-family:inherit;color:#17392b;background:#fff}
+.webinar-registration button{height:52px;padding:0 24px;border:0;border-radius:6px;font:600 17px/1 inherit;font-family:inherit;white-space:nowrap;color:var(--on-accent);background:var(--accent);cursor:pointer}
+.webinar-registration button:hover{filter:brightness(1.12)}
+.webinar-registration :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.webinar-registration__note{font-size:14px}
+.webinar-registration__done{display:none;font:500 24px/1.3 var(--serif)}
+.webinar-registration:has(dialog:not([open])) dialog{display:none}
+.webinar-registration:has(dialog:not([open])) .webinar-registration__done{display:block}
+.webinar-registration__about{grid-area:about;display:grid;grid-template-columns:1.28fr 1fr;gap:36px;align-items:center;padding:24px 0;font-size:15px}
+.webinar-registration__who{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center}
+.webinar-registration__who svg{display:block;width:100%;border-radius:70px 70px 8px 8px;background:var(--band)}
+.webinar-registration__role{margin:2px 0 8px;font-weight:600}
+.webinar-registration ul{display:grid;gap:8px;margin-top:10px;list-style:none}
+.webinar-registration li{position:relative;padding-left:22px}
+.webinar-registration li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:3px;border-radius:2px;background:var(--accent);rotate:-45deg}
+.webinar-registration__end{--accent:var(--band);--on-accent:#17392b;grid-area:end;display:grid;grid-template-columns:1fr minmax(0,700px);gap:40px;align-items:center;padding:18px var(--edge);color:var(--page);background:var(--field)}
+.webinar-registration__end .webinar-registration__form{grid-template-columns:1fr 1.25fr auto;gap:14px;align-items:end}
+.webinar-registration__end button{height:48px}
+@media (max-width:900px){
+  .webinar-registration{grid-template:". top ." auto ". when ." auto ". seat ." auto ". about ." auto "end end end" auto / var(--edge) minmax(0,1fr) var(--edge)}
+  .webinar-registration::before{grid-area:1/1/4/-1}
+  .webinar-registration__top{min-height:0;padding:26px 0 24px;font-size:17px}
+  .webinar-registration__host{margin-bottom:42px;font-size:14px}
+  .webinar-registration h1{font-size:48px}
+  .webinar-registration__when{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:10px 16px}
+  .webinar-registration__when div+div{padding:0;border:0}
+  .webinar-registration dd{font-size:20px}
+  .webinar-registration__about,.webinar-registration__end,.webinar-registration__end .webinar-registration__form{grid-template-columns:minmax(0,1fr)}
+  .webinar-registration__about{gap:30px;padding:32px 0}
+  .webinar-registration__end{gap:18px;padding-block:30px}
+}
+@media (prefers-reduced-motion:reduce){.webinar-registration__clock{animation:none}}
+</style>
+<style id="scene">
+html{background:#17392b;-webkit-text-size-adjust:100%}
+body{position:relative;margin:0}
+.tree{position:absolute;top:70px;left:calc(max(56px,50vw - 660px) + 412px);width:320px;pointer-events:none;fill:none;stroke:#f5edda;stroke-linecap:round}
+@media (max-width:1180px){.tree{display:none}}
+@media (max-width:900px){.tree{display:block;top:10px;left:auto;right:20px;width:114px}}
+</style>
+</head>
+<body>
+<!-- use:start -->
+<main class="webinar-registration">
+  <header class="webinar-registration__top">
+    <p class="webinar-registration__host">Hollow Lane Orchard School</p>
+    <p class="webinar-registration__kind">Free live session, online</p>
+    <h1>Pruning Old<br>Apple Trees</h1>
+    <p class="webinar-registration__lead">One hour on bringing a neglected tree back into fruit, live from the orchard.</p>
+  </header>
+  <dl class="webinar-registration__when">
+    <div><dt>Date</dt><dd>Thursday 14 January</dd></div>
+    <div><dt>Starts</dt><dd>6:30 pm</dd></div>
+    <div><dt>Timezone</dt><dd>GMT, London</dd></div>
+    <div><dt>Length</dt><dd>60 minutes</dd></div>
+  </dl>
+  <section class="webinar-registration__seat">
+    <div class="webinar-registration__time" role="timer" aria-label="Starts Thursday 14 January at 6:30 pm GMT">
+      <p>We go live in</p>
+      <div class="webinar-registration__clock"><span>days</span><span>hours</span><span>minutes</span><span>seconds</span></div>
+    </div>
+    <!-- method="dialog" checks the fields, then shows the thank-you. For real sign-ups use method="post" and your action. -->
+    <dialog open aria-label="Reserve a seat">
+      <form class="webinar-registration__form" method="dialog">
+        <div><h2>Save your seat</h2><p>It is free. We email you the link to join.</p></div>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <button>Reserve my seat</button>
+        <p class="webinar-registration__note">Can’t make it? Sign up and we’ll send the recording.</p>
+      </form>
+    </dialog>
+    <p class="webinar-registration__done" role="status">Your seat is saved. See you on Thursday 14 January at 6:30 pm GMT.</p>
+  </section>
+  <div class="webinar-registration__about">
+    <section class="webinar-registration__who">
+      <svg viewBox="0 0 140 168" role="img" aria-label="Portrait of Orla Fennick in a straw hat">
+        <ellipse cx="70" cy="82" rx="33" ry="35" fill="#efe9dc"/>
+        <path d="M59 98h22v34H59z" fill="#cf9069"/>
+        <path d="M10 168c2-34 22-44 47-48l13 18 13-18c25 4 45 14 47 48z" fill="#2f5d45"/>
+        <path d="M57 119l-9 7 13 19 9-9 9 9 13-19-9-7-13 17z" fill="#fffdf6"/>
+        <path d="M70 146v22M36 142v26M104 142v26" stroke="#17392b" stroke-width="2"/>
+        <ellipse cx="70" cy="81" rx="25" ry="29" fill="#e9b590"/>
+        <path d="M50 91a5 5 0 1010 0 5 5 0 10-10 0m30 0a5 5 0 1010 0 5 5 0 10-10 0" fill="#d97b5f" opacity=".55"/>
+        <path d="M55 81q4-5 9 0m12 0q4-5 9 0M70 82q5 8-1 9m-9 6q10 8 20 0" fill="none" stroke="#3b2a20" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="70" cy="59" rx="51" ry="10" fill="#d9a947"/>
+        <path d="M41 58c0-30 11-38 29-38s29 8 29 38q-29 8-58 0z" fill="#ecc872"/>
+        <path d="M41 58l1-10q28 8 56 0l1 10q-29 8-58 0z" fill="#b8362a"/>
+      </svg>
+      <div>
+        <h2>Orla Fennick</h2>
+        <p class="webinar-registration__role">Orchardist for 41 years</p>
+        <p>Orla has brought over 900 neglected apple trees back into fruit. Most were older than she is.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What you will learn</h2>
+      <ul>
+        <li>Which limbs to take first, and which to leave alone</li>
+        <li>How to spread a hard prune over three winters</li>
+        <li>Where to cut so the wound closes cleanly</li>
+      </ul>
+    </section>
+  </div>
+  <section class="webinar-registration__end">
+    <h2>Got an old tree in mind? Come and ask about it.</h2>
+    <dialog open aria-label="Reserve a seat">
+      <form class="webinar-registration__form" method="dialog">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <button>Reserve my seat</button>
+      </form>
+    </dialog>
+    <p class="webinar-registration__done">Your seat is saved. See you there.</p>
+  </section>
+</main>
+<!-- use:end -->
+<svg class="tree" viewBox="0 20 300 272" aria-hidden="true">
+  <path stroke-width="20" stroke-linecap="butt" d="M150 294C144 264 157 240 148 206"/>
+  <path stroke-width="10" d="M148 212C140 180 104 172 78 138M149 210C156 172 196 168 222 126M149 212C150 170 140 140 152 96"/>
+  <path stroke-width="5" d="M100 162C84 160 60 166 40 152M80 141C80 120 84 100 70 76M196 158C214 160 236 166 262 148M219 131C212 112 224 96 216 66M147 140C130 118 124 96 112 70M151 112C164 100 172 84 170 50"/>
+  <path stroke-width="2.5" d="M40 152l-16-14M58 160l-22 10M70 76L58 54M78 100l-24-12M70 76l8-24M112 70l-10-24M121 94l-19-8M112 70l10-22M152 96l-10-34M152 96l4-40M170 50l-6-20M170 50l13-20M168 74l18-10M216 66l-8-24M216 66l14-20M217 94l22-14M262 148l17-20M244 158l22 8M262 148l23 2M222 126l24-16M78 138l-26-16"/>
+  <path stroke="#d8dfb8" stroke-width="4" stroke-dasharray="1 8" d="M122 184C116 204 96 212 66 208M178 168C172 148 192 130 188 92M236 168C246 184 262 188 280 206"/>
+  <path stroke="#f0c35a" stroke-width="5" d="M112 180l20 9M167 163l20-5M227 172l16-10"/>
+  <path stroke-width="2" d="M36 170v8M52 122v8M266 166v8"/>
+  <g fill="#e0593f" stroke="none"><circle cx="36" cy="184" r="8"/><circle cx="52" cy="136" r="8"/><circle cx="266" cy="180" r="8"/></g>
+</svg>
+</body>
+</html>

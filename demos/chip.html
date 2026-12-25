@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rindle Lane Cheese Finder</title>
+<style id="core">
+.chip {
+  --chip-size: 1rem;          /* text size; everything scales from it */
+  --chip-radius: 99em;        /* try .6em for a rounded rectangle */
+  --chip-fill: #8c1c24;       /* selected background, outline, focus ring */
+  --chip-on-fill: #fff6d8;    /* text and tick on the fill */
+  --chip-ink: #3a1714;        /* text when not selected */
+  --chip-surface: #fffaf0;    /* background when not selected */
+  --chip-entry: #f3cd6b;      /* background of removable chips */
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 2.4em;
+  padding-inline: 1.3em;
+  border: max(1.5px, .075em) solid var(--chip-fill);
+  border-radius: var(--chip-radius);
+  background: var(--chip-surface);
+  color: var(--chip-ink);
+  font: 600 var(--chip-size)/1 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  transition: background .18s, color .18s, padding .18s, scale .18s;
+}
+.chip-group { display: flex; flex-wrap: wrap; gap: .625rem; }
+.chip input { appearance: none; flex: none; margin: 0; cursor: pointer; }
+label.chip { cursor: pointer; user-select: none; -webkit-user-select: none; }
+label.chip:hover { box-shadow: inset 0 0 0 .06em var(--chip-fill); }
+label.chip:active { scale: .96; }
+.chip:has(:focus-visible) { outline: 3px solid var(--chip-fill); outline-offset: 3px; }
+
+/* The tick takes its room from the padding, so a group never reflows. */
+.chip__tick {
+  width: 0;
+  height: .75em;
+  background: currentColor;
+  clip-path: polygon(0 55%, 14% 42%, 37% 66%, 86% 10%, 100% 22%, 38% 93%);
+  transition: width .18s, margin .18s;
+}
+.chip:has(.chip__tick:checked) {
+  padding-inline: .775em;
+  background: var(--chip-fill);
+  color: var(--chip-on-fill);
+}
+.chip .chip__tick:checked { width: .75em; margin-right: .3em; }
+
+/* Checking the cross removes the chip. */
+.chip--entry { padding-inline: 1em .4em; border-color: transparent; background: var(--chip-entry); }
+.chip--entry:has(:checked) { display: none; }
+.chip .chip__cross {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-left: .2em;
+  border-radius: 50%;
+  font-size: inherit;
+}
+.chip__cross::before {
+  content: "";
+  width: .62em;
+  height: .62em;
+  background: currentColor;
+  clip-path: polygon(14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%, 0 14%);
+}
+.chip__cross:hover { background: var(--chip-fill); color: var(--chip-on-fill); }
+@media (prefers-reduced-motion: reduce) { .chip, .chip__tick { transition: none; } }
+</style>
+<style id="scene">
+:root { color-scheme: light; }
+body { margin: 0; background: #fcf0c0; color: #3a1714; font: 500 1.0625rem/1.4 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+main {
+  --side: max(4rem, (100vw - 77rem) / 2); --left: 20rem; --gap: 3rem; --shelf: 12.5rem; --between: 2rem;
+  box-sizing: border-box; min-height: 100vh; min-height: 100dvh;
+  display: grid; grid-template: auto 1fr / var(--left) minmax(0, 1fr); gap: 2rem var(--gap);
+  padding: 3.25rem var(--side) 0;
+}
+h1, h2, .count b { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 700; }
+h1 { margin: 0; font-size: 5.1rem; line-height: .95; letter-spacing: -.03em; }
+.intro p { margin: 1.25rem 0 0; max-width: 17rem; }
+form { min-width: 0; }
+.ask { display: block; margin-bottom: .5rem; font-weight: 600; }
+.field {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .625rem;
+  margin-bottom: 1.75rem; padding: .7rem; border: 2px solid #3a1714; border-radius: 1.1rem; background: #fffaf0;
+}
+.field:focus-within { box-shadow: 0 0 0 4px #f3cd6b; }
+.field .chip { --chip-size: 1.25rem; }
+.field > input { flex: 1 1 8rem; min-width: 0; height: 2.75rem; padding: 0 .4rem; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1.2rem; }
+.field > input::placeholder { color: #7a5a48; opacity: 1; }
+.field button { padding: .6rem; border: 0; border-radius: .5rem; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.field button:focus-visible { outline: 3px solid #8c1c24; }
+.filters { gap: .8rem .75rem; }
+.filters .chip-group { display: contents; }
+.filters .chip { --chip-size: 1.5rem; }
+
+.shelf {
+  grid-column: 1 / -1; align-self: end; counter-reset: cheese;
+  display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: var(--gap);
+  margin-inline: calc(var(--side) * -1); padding: 0 var(--side) 1.75rem;
+  background: linear-gradient(transparent var(--shelf), #3a1714 0 calc(var(--shelf) + 4px), #f6dc8b 0);
+}
+.shelf ul { grid-area: 1 / 2; display: flex; gap: var(--between); margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+.shelf li { flex: 0 0 calc((100% - 2 * var(--between)) / 3); counter-increment: cheese; scroll-snap-align: start; }
+.shelf li svg { display: block; width: 100%; height: var(--shelf); }
+h2 { margin: 1.1rem 0 .1rem; font-size: 1.5rem; line-height: 1.15; }
+.shelf li p { margin: 0; }
+.count { grid-area: 1 / 1; margin: 0; }
+.count b { display: block; height: var(--shelf); margin-bottom: 1.2rem; line-height: 0; }
+.count b::before { content: counter(cheese); font-size: calc(var(--shelf) * 1.15); font-variant-numeric: lining-nums; letter-spacing: -.04em; }
+.count b::after { content: ""; display: inline-block; height: var(--shelf); }
+
+main:has([name=goat]:checked) li:not(.goat),
+main:has([name=smoked]:checked) li:not(.smoked),
+main:has([name=soft]:checked) li:not(.soft),
+main:has([name=aged]:checked) li:not(.aged),
+main:has([name=blue]:checked) li:not(.blue),
+main:has([name=washed]:checked) li:not(.washed),
+main:has([name=mild]:checked) li:not(.mild),
+main:has([name=crumbly]:checked) li:not(.crumbly),
+main:has([name=sheep]:checked) li:not(.sheep),
+main:has([name=raw]:checked) li:not(.raw),
+main:has([name=nutty]:checked) li:not(.nutty),
+main:has([name=melts]:checked) li:not(.melts),
+main:has([name=price]:not(:checked)) li:not(.price),
+main:has([name=fig]:not(:checked)) li:not(.fig),
+main:has([name=rye]:not(:checked)) li:not(.rye) { display: none; }
+
+@media (max-width: 60rem) {
+  main { --side: 1.25rem; --left: 4.4rem; --gap: .75rem; --shelf: 5.6rem; --between: .6rem; grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; padding-top: 1.5rem; }
+  h1 { max-width: 7em; font-size: 3rem; }
+  .intro p { max-width: none; margin-top: .6rem; font-size: 1rem; }
+  .field { gap: .4rem .5rem; margin-bottom: 1rem; padding: .5rem; }
+  .field .chip { --chip-size: 1rem; }
+  .field > input { height: 2.25rem; font-size: 1rem; }
+  .field button { padding: .4rem; }
+  .filters { gap: .55rem .5rem; }
+  .filters .chip { --chip-size: 1.0625rem; }
+  h2 { margin-top: .8rem; font-size: 1rem; }
+  .shelf { padding-bottom: 1rem; }
+  .shelf p { font-size: .8125rem; line-height: 1.3; }
+  .count b { margin-bottom: .9rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Which cheese tonight?</h1>
+    <p>Tap what you fancy and the counter clears itself.</p>
+  </header>
+
+  <form method="dialog">
+    <label class="ask" for="pairing">It should go with</label>
+    <div class="field">
+      <span class="chip chip--entry">Fig jam<input class="chip__cross" type="checkbox" name="fig" aria-label="Remove Fig jam"></span>
+      <span class="chip chip--entry">Rye bread<input class="chip__cross" type="checkbox" name="rye" aria-label="Remove Rye bread"></span>
+      <input id="pairing" type="text" placeholder="Something else?" autocomplete="off">
+      <button type="reset">Start over</button>
+    </div>
+
+    <div class="chip-group filters" role="group" aria-label="Kind of cheese">
+      <!-- use:start -->
+      <div class="chip-group">
+        <label class="chip"><input class="chip__tick" type="checkbox" name="goat" checked>Goat</label>
+        <label class="chip"><input class="chip__tick" type="checkbox" name="smoked">Smoked</label>
+        <label class="chip"><input class="chip__tick" type="checkbox" name="soft" checked>Soft</label>
+        <label class="chip"><input class="chip__tick" type="checkbox" name="aged">Aged</label>
+        <span class="chip chip--entry">Under €20<input class="chip__cross" type="checkbox" name="price" aria-label="Remove Under €20"></span>
+      </div>
+      <!-- use:end -->
+      <label class="chip"><input class="chip__tick" type="checkbox" name="blue">Blue</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="washed">Washed rind</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="mild" checked>Mild</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="crumbly">Crumbly</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="sheep">Sheep</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="raw">Raw milk</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="nutty">Nutty</label>
+      <label class="chip"><input class="chip__tick" type="checkbox" name="melts">Melts well</label>
+    </div>
+  </form>
+
+  <section class="shelf" aria-label="Matching cheeses">
+    <ul>
+      <li class="goat soft mild raw price fig rye" style="--rind:#fffdf6;--paste:#ffeebb"><svg aria-hidden="true"><use href="#log"/></svg><h2>Pale Abbot</h2><p>€11, bright and lemony</p></li>
+      <li class="goat soft mild crumbly price fig rye" style="--rind:#8b858c"><svg aria-hidden="true"><use href="#peak"/></svg><h2>Cinder Hill</h2><p>€14, ash outside, chalk within</p></li>
+      <li class="goat soft mild washed melts price fig rye" style="--rind:#e79a3f;--paste:#fff3cd"><svg aria-hidden="true"><use href="#wheel"/></svg><h2>Buttonwick</h2><p>€16, slumps by the hour</p></li>
+      <li class="aged crumbly raw nutty fig rye" style="--rind:#a8642c;--paste:#f2b84b"><svg aria-hidden="true"><use href="#wedge"/></svg><h2>Long Winter</h2><p>€24, three years down</p></li>
+      <li class="blue sheep soft crumbly price fig" style="--rind:#d9c9a0;--paste:#fff6dc;--vein:#53708c"><svg aria-hidden="true"><use href="#wedge"/></svg><h2>Inkwell</h2><p>€18, salty and loud</p></li>
+      <li class="washed soft melts price rye" style="--rind:#c9602b;--paste:#ffe39a"><svg aria-hidden="true"><use href="#wheel"/></svg><h2>Copper Vesper</h2><p>€17, bold, open a window</p></li>
+      <li class="smoked aged nutty melts price fig rye" style="--rind:#6f3d22;--paste:#f6c766"><svg aria-hidden="true"><use href="#wheel"/></svg><h2>Hearthside</h2><p>€19, two days over beech</p></li>
+      <li class="sheep mild nutty aged raw price fig rye" style="--rind:#b98a4a;--paste:#ffe9ac"><svg aria-hidden="true"><use href="#wedge"/></svg><h2>Shepherd’s Nap</h2><p>€15, sweet and steady</p></li>
+    </ul>
+    <p class="count" role="status"><b></b>still in the running</p>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wheel" viewBox="0 0 200 130" preserveAspectRatio="xMinYMax">
+    <g fill="var(--rind)"><path id="rim" d="M10 45V100A90 30 0 0 0 60 127V72A90 30 0 0 1 10 45zM190 45V100A90 30 0 0 1 140 127V72A90 30 0 0 0 190 45z"/><path d="M60 72A90 30 0 1 1 140 72L100 45z"/></g>
+    <path fill="var(--paste)" d="M100 45L60 72V127L100 100L140 127V72z"/>
+    <g fill="#3a1714" opacity=".15"><use href="#rim"/><path d="M100 45L140 72V127L100 100z"/></g>
+  </symbol>
+  <symbol id="log" viewBox="0 0 200 130" preserveAspectRatio="xMinYMax">
+    <path fill="var(--rind)" d="M34 46H172a20 42 0 0 1 0 84H34z"/>
+    <path fill="#3a1714" opacity=".12" d="M34 100H191a20 42 0 0 1-19 30H34z"/>
+    <ellipse cx="34" cy="88" rx="24" ry="42" fill="var(--rind)"/><ellipse cx="33" cy="88" rx="19" ry="36" fill="var(--paste)"/>
+  </symbol>
+  <symbol id="wedge" viewBox="0 0 200 130" preserveAspectRatio="xMinYMax">
+    <path fill="var(--rind)" d="M8 78L130 34L192 66V118L170 120z"/>
+    <path fill="var(--paste)" d="M8 78L181 66.700V118.700L8 130z"/>
+    <path fill="none" stroke="var(--vein,transparent)" stroke-width="5" stroke-linecap="round" d="M38 100l14-6 8 7M84 88l12 5 14-9M92 112l18-4M134 96l10-8 14 4M140 110l16-2"/>
+  </symbol>
+  <symbol id="peak" viewBox="0 0 200 130" preserveAspectRatio="xMinYMax">
+    <path fill="var(--rind)" d="M62 34L112 24L138 38L184 108L78 130L12 106z"/>
+    <path fill="#fff" opacity=".28" d="M62 34L112 24L138 38L84 50z"/>
+    <path fill="#3a1714" opacity=".25" d="M84 50L138 38L184 108L78 130z"/>
+  </symbol>
+</svg>
+</body>
+</html>

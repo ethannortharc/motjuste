@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tealwater Camp</title>
+<style id="core">
+.flat-design {
+  --flat-height: 720px;   /* minimum height of the panel */
+  --flat-sky: #c3ebf0;    /* page surface */
+  --flat-ink: #16324f;    /* text, trunks, darkest shape */
+  --flat-paper: #ffffff;  /* clouds, snow, light text */
+  --flat-sun: #ffc62e;    /* accent 1 */
+  --flat-tent: #f67f2c;   /* accent 2 */
+  --flat-red: #d8343b;    /* action colour */
+  --flat-leaf: #0c857d;   /* near trees */
+  --flat-leaf2: #17a698;  /* far trees */
+  --flat-hill: #6ccbb0;   /* back hill */
+  --flat-grass: #a8dea0;  /* front meadow */
+  --flat-sand: #f8dfa4;   /* shore, paddle shaft */
+  --flat-peak: #82c6d8;   /* mountains */
+  --flat-lake: #1f74b5;   /* water */
+  --flat-ripple: #4b9ad5; /* lines on the water */
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(40px, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  min-height: var(--flat-height);
+  overflow: hidden;
+  background: var(--flat-sky);
+  color: var(--flat-ink);
+  font: 500 1.125rem/1.5 "Avenir Next", Avenir, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+/* one solid fill per shape */
+[data-fill=ink] { fill: var(--flat-ink) }
+[data-fill=paper] { fill: var(--flat-paper) }
+[data-fill=sun] { fill: var(--flat-sun) }
+[data-fill=tent] { fill: var(--flat-tent) }
+[data-fill=red] { fill: var(--flat-red) }
+[data-fill=leaf] { fill: var(--flat-leaf) }
+[data-fill=leaf2] { fill: var(--flat-leaf2) }
+[data-fill=hill] { fill: var(--flat-hill) }
+[data-fill=grass] { fill: var(--flat-grass) }
+[data-fill=sand] { fill: var(--flat-sand) }
+[data-fill=peak] { fill: var(--flat-peak) }
+[data-fill=lake] { fill: var(--flat-lake) }
+[data-fill=ripple] { fill: var(--flat-ripple) }
+
+.flat-design__art { position: absolute; left: 0; bottom: 0; grid-row: 1 / -1; width: 100%; height: 100% }
+.flat-design__copy { z-index: 1; padding: clamp(28px, 4.4vw, 56px) clamp(24px, 5.6vw, 72px) 20px }
+.flat-design__name { margin: 0; font-weight: 700 }
+.flat-design__title { margin: clamp(16px, 2.6vw, 34px) 0 0; font-size: clamp(min(3.25rem, 13.3vw), 7vw, 5.75rem); font-weight: 800; line-height: 1; letter-spacing: -.035em }
+.flat-design__text { margin: 16px 0 22px; max-width: 25em }
+.flat-design__button { padding: 14px 26px; border: 0; border-radius: 8px; background: var(--flat-red); color: var(--flat-paper); font: inherit; font-weight: 700; line-height: 24px; cursor: pointer }
+.flat-design__button:hover { background: var(--flat-ink) }
+.flat-design__button:focus-visible { outline: 4px solid var(--flat-ink); outline-offset: 4px }
+.flat-design__sheet { box-sizing: border-box; width: min(340px, 88vw); margin: auto; padding: 28px; border: 0; border-radius: 8px; background: var(--flat-sun); color: var(--flat-ink) }
+.flat-design__sheet p { margin: 0 0 18px }
+.flat-design__icons { z-index: 1; grid-row: 3; display: flex; gap: 30px; margin: 0; padding: 0 clamp(24px, 5.6vw, 72px) 40px; list-style: none; color: var(--flat-paper); font-size: .9375rem; font-weight: 700; text-align: center }
+.flat-design__icons svg { display: block; width: 64px; height: 64px; margin: 0 auto 8px }
+
+@media (max-width: 760px) {
+  .flat-design { grid-template-rows: auto minmax(240px, 1fr) auto }
+  .flat-design__art { grid-row: 2; height: 125% }
+  .flat-design__icons { justify-content: space-between; gap: 8px; margin-top: -1px; padding-block: 8px 22px; background: var(--flat-lake) }
+  .flat-design__icons svg { width: 56px; height: 56px }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #c3ebf0 }
+.flat-design { --flat-height: 100vh }
+@supports (height: 100svh) { .flat-design { --flat-height: 100svh } }
+@media (prefers-reduced-motion: no-preference) {
+  .flat-design__canoe { animation: drift 9s ease-in-out infinite alternate }
+  .flat-design__clouds { animation: drift 16s ease-in-out infinite alternate-reverse }
+}
+@keyframes drift { from { transform: translateX(-22px) } to { transform: translateX(22px) } }
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<section class="flat-design">
+  <svg class="flat-design__art" viewBox="0 0 1280 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <g id="flat-tree"><circle cy="-95" r="48"/><path data-fill="ink" d="M-5 0V-100H5V-62L22-79 28-73 5-48V0Z"/></g>
+      <g id="flat-cloud"><rect x="-70" y="-30" width="140" height="30" rx="15"/><circle cx="-18" cy="-32" r="29"/><circle cx="24" cy="-26" r="20"/></g>
+    </defs>
+    <circle data-fill="sun" cx="1060" cy="230" r="100"/>
+    <path data-fill="peak" d="M540 570 760 290 980 570ZM880 570 1120 270 1360 570Z"/>
+    <path data-fill="paper" d="M760 290 803 345H717ZM1120 270 1168 330H1072Z"/>
+    <g class="flat-design__clouds" data-fill="paper">
+      <use href="#flat-cloud" x="985" y="278"/>
+      <use href="#flat-cloud" transform="translate(800 190) scale(.8)"/>
+      <use href="#flat-cloud" transform="translate(1205 112) scale(.7)"/>
+    </g>
+    <ellipse data-fill="hill" cx="250" cy="620" rx="430" ry="122"/>
+    <ellipse data-fill="grass" cx="980" cy="640" rx="560" ry="112"/>
+    <rect data-fill="grass" y="566" width="1280" height="30"/>
+    <g data-fill="leaf2">
+      <use href="#flat-tree" transform="translate(120 584) scale(.55)"/>
+      <use href="#flat-tree" transform="translate(470 584) scale(.62)"/>
+      <use href="#flat-tree" transform="translate(632 586) scale(.95)"/>
+      <use href="#flat-tree" transform="translate(1222 588) scale(1.3)"/>
+    </g>
+    <g data-fill="leaf">
+      <use href="#flat-tree" transform="translate(182 586) scale(.66)"/>
+      <use href="#flat-tree" transform="translate(535 586) scale(.78)"/>
+      <use href="#flat-tree" transform="translate(708 588) scale(1.4)"/>
+      <use href="#flat-tree" transform="translate(1118 590) scale(1.8)"/>
+    </g>
+    <path data-fill="tent" d="M900 345 1040 588H760Z"/>
+    <path data-fill="paper" d="M859.7 415H940.3L951.9 435H848.1Z"/>
+    <path data-fill="ink" d="M900 462 944 588H856Z"/>
+    <path data-fill="sun" d="M900 462 976 588H944Z"/>
+    <rect data-fill="sand" y="588" width="1280" height="20"/>
+    <rect data-fill="lake" y="604" width="1280" height="196"/>
+    <g transform="translate(1000 690)"><g class="flat-design__canoe">
+      <g transform="rotate(-40)"><rect data-fill="sand" x="-4" y="-75" width="8" height="75"/><rect data-fill="sun" x="-12" y="-104" width="24" height="44" rx="12"/></g>
+      <path data-fill="red" d="M-160-34C-120 0 120 0 160-34 152 20 112 34 70 34H-70C-112 34-152 20-160-34Z"/>
+      <rect data-fill="paper" x="-70" y="7" width="140" height="8" rx="4"/>
+    </g></g>
+    <g data-fill="ripple">
+      <rect x="880" y="717" width="240" height="8" rx="4"/><rect x="1175" y="642" width="70" height="8" rx="4"/>
+      <rect x="690" y="650" width="96" height="8" rx="4"/><rect x="750" y="762" width="130" height="8" rx="4"/>
+      <rect x="1130" y="768" width="90" height="8" rx="4"/><rect x="90" y="630" width="110" height="8" rx="4"/>
+      <rect x="380" y="636" width="60" height="8" rx="4"/>
+    </g>
+  </svg>
+  <div class="flat-design__copy">
+    <p class="flat-design__name">Tealwater Camp</p>
+    <h1 class="flat-design__title">Sleep beside<br>still water.</h1>
+    <p class="flat-design__text">Eleven quiet pitches on the east shore, each with a fire ring and its own canoe.</p>
+    <button class="flat-design__button" popovertarget="flat-nights">See free nights</button>
+    <div class="flat-design__sheet" id="flat-nights" popover>
+      <p><b>Free in June</b></p>
+      <p>Pitch 3, 12 to 14 June<br>Pitch 7, 18 to 21 June<br>Pitch 10, 26 to 28 June</p>
+      <button class="flat-design__button" popovertarget="flat-nights" popovertargetaction="hide">Close</button>
+    </div>
+  </div>
+  <ul class="flat-design__icons">
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle data-fill="paper" cx="32" cy="32" r="32"/><path data-fill="tent" d="M32 10C44 24 46 31 46 37A14 14 0 0 1 18 37C18 31 20 24 32 10Z"/><path data-fill="sun" d="M32 28C38 35 39 38 39 41A7 7 0 0 1 25 41C25 38 26 35 32 28Z"/><rect data-fill="ink" x="16" y="49" width="32" height="5" rx="2.5"/></svg>Fire pits</li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle data-fill="sun" cx="32" cy="32" r="32"/><g data-fill="red"><ellipse cx="28" cy="32" rx="17" ry="11"/><path d="M39 32 54 21V43Z"/></g><circle data-fill="paper" cx="20" cy="30" r="3"/></svg>Fishing</li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle data-fill="tent" cx="32" cy="32" r="32"/><rect data-fill="ink" x="30" y="12" width="4" height="42"/><path data-fill="paper" d="M17 17H42L48 23 42 29H17ZM47 33H22L16 39 22 45H47Z"/></svg>Trails</li>
+    <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle data-fill="ink" cx="32" cy="32" r="32"/><path data-fill="sun" d="M38 14A19 19 0 1 0 50 42 15.5 15.5 0 0 1 38 14Z"/><g data-fill="paper"><circle cx="48" cy="20" r="2.5"/><circle cx="43" cy="31" r="2"/></g></svg>Night sky</li>
+  </ul>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

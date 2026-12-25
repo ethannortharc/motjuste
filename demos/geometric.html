@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ostrel Medium, sheet 6</title>
+<style id="core">
+.geometric {
+  --geometric-ink: #14110b;        /* letter colour */
+  --geometric-line: #1f5cff;       /* construction line colour */
+  --geometric-line-width: 2px;     /* 0 hides the construction */
+  --geometric-size: 100%;          /* width of the whole word */
+
+  display: grid;
+  grid-template-columns: 1435fr 1812fr; /* same ratio as the two viewBoxes */
+  width: var(--geometric-size);
+  fill: var(--geometric-ink);
+}
+.geometric svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+}
+.geometric__lines {
+  fill: none;
+  stroke: var(--geometric-line);
+  stroke-width: var(--geometric-line-width);
+}
+.geometric__line { vector-effect: non-scaling-stroke; }
+
+/* narrow screens: the word breaks in two, letters stay the same size */
+@media (max-width: 600px) {
+  .geometric { grid-template-columns: 1fr; }
+  .geometric svg:first-child { width: 79.2%; }
+}
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: #ffc52b;
+  color: #14110b;
+  font: 500 15px/1.4 Futura, "Century Gothic", "URW Gothic", "Avenir Next", Avenir, system-ui, sans-serif;
+}
+main {
+  display: grid;
+  align-content: space-evenly;
+  gap: 20px;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: max(700px, 165vh);
+  margin: auto;
+  padding: 24px 32px;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: 1fr repeat(3, minmax(0, 1.12fr));
+  gap: 12px;
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 20px 0 15px;
+}
+h1 { font-size: clamp(34px, 4.4vw, 60px); font-weight: 500; line-height: 1; letter-spacing: -.02em; }
+.name p { margin-top: 8px; font-size: 18px; }
+dl { display: grid; grid-template-columns: 1fr auto; }
+dt, dd { padding: 6px 0; border-top: 1px solid #14110b; }
+dd { font-variant-numeric: tabular-nums; }
+.pane svg { display: block; width: 100%; aspect-ratio: 1; background: #fff4d2; }
+.pane text { font-size: 20px; fill: #14110b; }
+.pane figcaption { padding-top: 6px; }
+.rule { stroke: #1f5cff; stroke-width: 1; }
+.size { stroke: #fff4d2; stroke-width: 1.2; fill: none; }
+
+@media (max-width: 600px) {
+  main { padding: 16px; gap: 14px; }
+  .geometric { --geometric-line-width: 1.5px; }
+  .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .name {
+    grid-column: 1 / -1;
+    order: 1;
+    flex-direction: row;
+    padding: 14px 0 0;
+  }
+  dl { width: 52%; }
+  .pane figcaption { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main>
+<!-- use:start -->
+<div class="geometric" role="img" aria-label="voyage">
+  <!-- Units: baseline 0, x-height 500, circle radius 260, so rounds overshoot by 10 -->
+  <svg viewBox="-40 -620 1435 900" aria-hidden="true">
+    <defs>
+      <path id="geometric-o" fill-rule="evenodd" d="M0-250a260 260 0 1 0 520 0a260 260 0 1 0-520 0ZM94-250a166 180 0 1 0 332 0a166 180 0 1 0-332 0Z"/>
+      <path id="geometric-bowl" fill-rule="evenodd" d="M0-250a260 260 0 1 0 520 0a260 260 0 1 0-520 0ZM94-250a190 180 0 1 0 380 0a190 180 0 1 0-380 0Z"/>
+      <path id="geometric-v" d="M0-500H100L240-184L380-500H480L240 20Z"/>
+      <g id="geometric-y"><use href="#geometric-v"/><path d="M380-500H480L152 210H52Z"/></g>
+      <g id="geometric-a"><use href="#geometric-bowl"/><path d="M452-500h92V0h-92Z"/></g>
+      <g id="geometric-g"><use href="#geometric-bowl"/><path d="M452-500h92V-40A260 260 0 0 1 85 127L155 76A168 180 0 0 0 452-40Z"/></g>
+      <path id="geometric-e" fill-rule="evenodd" d="M517-210A260 260 0 1 0 459-83L387-134A166 180 0 0 1 98-210ZM97-284A166 180 0 0 1 423-284Z"/>
+      <g id="geometric-compass">
+        <circle class="geometric__line" cx="260" cy="-250" r="260"/>
+        <path class="geometric__line" d="M230-250h60M260-280v60"/>
+      </g>
+    </defs>
+    <use href="#geometric-v"/>
+    <use href="#geometric-o" x="465"/>
+    <use href="#geometric-y" x="970"/>
+    <g class="geometric__lines">
+      <path class="geometric__line" d="M-40-500H1490M-40 0H1490M-40 210H1490"/>
+      <path class="geometric__line" d="M0-500H480L240 20ZM970-500H1450L1210 20ZM1496-600L1104 250"/>
+      <use href="#geometric-compass" x="465"/>
+    </g>
+  </svg>
+  <svg viewBox="1395 -620 1812 900" aria-hidden="true">
+    <use href="#geometric-a" x="1435"/>
+    <use href="#geometric-g" x="2041"/>
+    <use href="#geometric-e" x="2647"/>
+    <g class="geometric__lines">
+      <path class="geometric__line" d="M1395-500H3207M1395 0H3207M1395 210H3207"/>
+      <path class="geometric__line" d="M1887-600V80M1979-600V80M2493-600V80M2585-600V80"/>
+      <use href="#geometric-compass" x="1435"/>
+      <use href="#geometric-compass" x="2041"/>
+      <use href="#geometric-compass" x="2065" y="210"/>
+      <use href="#geometric-compass" x="2647"/>
+    </g>
+  </svg>
+</div>
+<!-- use:end -->
+
+<section class="sheet">
+  <div class="name">
+    <div><h1>Ostrel</h1><p>Medium</p></div>
+    <dl><dt>x-height</dt><dd>500</dd><dt>Stem</dt><dd>92</dd><dt>Descender</dt><dd>210</dd></dl>
+  </div>
+  <figure class="pane">
+    <svg viewBox="185 -540 150 150" role="img" aria-label="Top of the o, rising just past the x-height line, 80 units thick">
+      <defs>
+        <linearGradient id="over" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-510" y2="10">
+          <stop offset=".01923" stop-color="#1f5cff"/><stop offset=".01923" stop-color="#14110b"/>
+          <stop offset=".98077" stop-color="#14110b"/><stop offset=".98077" stop-color="#1f5cff"/>
+        </linearGradient>
+      </defs>
+      <use href="#geometric-o" fill="url(#over)"/>
+      <path class="rule" d="M185-500h150"/>
+      <path class="size" d="M260-507v74M254-507h12M254-433h12"/>
+      <text x="260" y="-404" text-anchor="middle">80</text>
+    </svg>
+    <figcaption>o, x-height</figcaption>
+  </figure>
+  <figure class="pane">
+    <svg viewBox="-15 -325 150 150" role="img" aria-label="Left side of the o, 94 units thick">
+      <use href="#geometric-o" fill="url(#over)"/>
+      <path class="size" d="M3-250h88M3-256v12M91-256v12"/>
+      <text x="102" y="-243">94</text>
+    </svg>
+    <figcaption>o, side</figcaption>
+  </figure>
+  <figure class="pane">
+    <svg viewBox="185 -110 150 150" role="img" aria-label="Bottom of the o, dipping 10 units below the baseline">
+      <use href="#geometric-o" fill="url(#over)"/>
+      <path class="rule" d="M185 0h150"/>
+      <text x="260" y="32" text-anchor="middle">+10</text>
+    </svg>
+    <figcaption>o, baseline</figcaption>
+  </figure>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The parcel, three tries</title>
+<style id="scene">
+:root{--ink:#0d2f38;--sea:#1d5a66;--tape:#f4c02c;--head:#ffdd63;--miss:#ff8f70;--l:40px;--v:52px;--p:max(48px,calc(50vw - max(640px,80vh) + 48px))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,"Helvetica Neue",sans-serif}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto 1fr;column-gap:40px;width:100%;min-height:100vh;padding:0 var(--p) 32px}
+main>*{position:relative;z-index:1}
+.sea{grid-area:1/1/3/-1;background:var(--sea);margin:0 calc(var(--p)*-1) -28px;z-index:0}
+header{grid-area:1/1/2/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 24px;padding:28px 0 16px}
+h1{font-size:36px;line-height:46px;font-weight:700;letter-spacing:-.02em}
+header p{font-size:17px;color:#c5e0e0}
+.try{grid-row:2}
+.t1{grid-column:1}.t2{grid-column:2}.t3{grid-column:3}
+h2{height:var(--l);font-size:24px;line-height:34px;font-weight:700}
+h2 span{font-size:16px;font-weight:500;color:#c5e0e0;margin-left:8px}
+.t2 h2 span,.t3 h2 span{color:var(--head)}
+.try svg{display:block;width:100%;aspect-ratio:360/276;border-radius:4px}
+.try p{height:var(--v);display:flex;align-items:center;gap:10px;font-size:17px;white-space:nowrap}
+.try b{background:var(--miss);color:#3b0f05;font-size:15px;line-height:28px;padding:0 10px;border-radius:3px}
+.t3 b{background:#93e6b6;color:#06331f}
+text{font:600 15px "Avenir Next","Segoe UI",system-ui,sans-serif;fill:#0d2f38}
+.route{fill:none;stroke:#0d2f38;stroke-width:4.5;stroke-linecap:round}
+.run{fill:none;stroke:#0d2f38;stroke-width:17;stroke-linecap:round;stroke-dasharray:.1 200;opacity:0}
+
+.mem{grid-area:3/1;margin-top:68px;height:96px;padding-left:62px;display:flex;flex-direction:column;justify-content:center}
+.mem strong{font-size:30px;line-height:36px;letter-spacing:-.01em}
+.mem span{font-size:16px;color:#a9cccf}
+.note{display:grid;gap:40px;height:96px;background:var(--tape);color:#2c2203;border-radius:3px;z-index:3}
+.n1{grid-area:4/1/5/-1;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;--d:198px}
+.n2{grid-area:3/2/4/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:68px;--d:80px}
+.note::before,.note::after{content:"";position:absolute;bottom:100%;left:34px;width:4px;height:var(--d);background:var(--miss)}
+.note::after{left:27px;width:18px;height:13px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.note q{quotes:none;position:relative;display:flex;flex-direction:column;justify-content:center;background:var(--head);border-radius:3px 0 0 3px;padding-left:18px;font:italic 500 min(23px,1.8vw)/1.35 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;white-space:nowrap}
+.note q em{font-weight:700}
+.note>span{position:relative;align-self:center;font-size:16px;font-weight:600;color:#4a3700}
+.note>span::before{content:"";position:absolute;left:-27px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--ink)}
+
+.thread{grid-row:2/5;margin:calc(var(--l) + 38.33% - 2px) 0 48px -22px;width:22px;border:solid var(--tape);border-width:4px 0 0 4px;border-radius:12px 0 0 0;z-index:2;--a:100%;--b:0%}
+.h2{grid-column:2}.h3{grid-column:3}
+.thread::after{content:"";position:absolute;right:-9px;top:-11px;width:14px;height:18px;background:var(--tape);clip-path:polygon(0 0,100% 50%,0 100%)}
+.thread i{position:absolute;left:-2px;top:36%;width:26px;height:19px;margin:-10px 0 0 -13px;border-radius:2px;background:repeating-linear-gradient(#fff8dc 0 4px,#8c7a3c 4px 5.5px);border:3px solid #fff8dc}
+.h3 i{box-shadow:5px -5px 0 -1px var(--head)}
+
+@media (prefers-reduced-motion:no-preference){
+.run{animation:run 15s linear infinite both}
+.t2 .run{animation-delay:5.5s}.t3 .run{animation-delay:11s}
+.thread i{animation:carry 15s ease-in-out 3s infinite both}
+.h3 i{animation-delay:8.5s}
+}
+@keyframes run{0%{stroke-dashoffset:0;opacity:1}20%{stroke-dashoffset:-100;opacity:1}24%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes carry{0%{top:var(--a);opacity:1}15%{top:var(--b);left:-2px;opacity:1}18%,100%{top:var(--b);left:12px;opacity:0}}
+
+@media (max-width:1080px){
+:root{--l:34px;--v:44px}
+body{background:var(--sea)}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;max-width:560px;min-height:0;margin:auto;padding:0 16px 16px}
+.sea,.mem,.note>span{display:none}
+header{grid-area:1/1;padding:16px 0 10px}
+h1{font-size:25px;line-height:30px}
+header p{font-size:15px}
+h2{font-size:21px;line-height:28px}
+.try{grid-area:2/1;margin-left:26px}
+.t2{grid-row:4}.t3{grid-row:6}
+.try p{font-size:16px}
+.note{height:74px;grid-template-columns:minmax(0,1fr);margin:14px 0 16px;--d:22px}
+.n1{grid-area:3/1}.n2{grid-area:5/1}
+.note::before{left:52px}.note::after{left:45px;height:11px}
+.note q{font-size:20px;padding-left:16px;border-radius:3px}
+.note q::after{content:"memory";position:absolute;right:12px;top:10px;font:600 13px "Avenir Next","Segoe UI",system-ui,sans-serif;color:#6b5000}
+.thread{grid-column:1;grid-row:3/5;margin:50px 0 calc((100% - 26px)*.3833 + var(--v) - 2px) 8px;width:20px;border-width:0 0 4px 4px;border-radius:0 0 0 12px;--a:0%;--b:100%}
+.h3{grid-row:3/7}
+.thread::after{top:auto;bottom:-11px}
+.thread i{top:60%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="w" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M4 12q6-5 12 0t12 0" fill="none" stroke="#a9d3d3" stroke-width="2"/></pattern>
+<symbol id="map" viewBox="0 0 360 276">
+<path fill="#86bcbf" d="M0 0h360v276H0z"/><path fill="url(#w)" d="M0 0h360v276H0z"/>
+<g fill="#e9edd2" stroke="#c9d3a4" stroke-width="5"><path d="M-5-5H134C150 40 122 80 138 110S118 170 140 200 120 250 128 281H-5z"/><path d="M365 30C300 26 262 50 258 90S236 150 250 186 300 250 365 246z"/></g>
+<path d="M136 187 252 177" stroke="#ecd793" stroke-width="22" stroke-linecap="round" stroke-dasharray="26 25"/>
+<path d="M132 78H268" stroke="#5b4436" stroke-width="18"/><path d="M134 78H268" stroke="#b08a68" stroke-width="12" stroke-dasharray="6 3"/>
+<path d="M147 60V96" stroke="#33231a" stroke-width="7" stroke-linecap="round"/>
+<path d="M305 92h16l5 50h-26z" fill="#fff"/><path d="M304 104h18l1 12h-20zM302 127h22l1.500 15h-25z" fill="#d9452d"/><path d="M306 80h14v12h-14z" fill="#ffd23f"/><path d="M302 80 313 70l11 10z" fill="#0d2f38"/>
+<g transform="translate(-20)"><path d="M48 238h28v22H48z" fill="#fff"/><path d="M42 240 62 224l20 16z" fill="#7a5a45"/><path d="M58 247h8v13h-8z" fill="#33231a"/></g>
+<text x="204" y="56" text-anchor="middle">bridge</text><text x="192" y="218" text-anchor="middle">sandbar</text><text x="311" y="164" text-anchor="middle">lighthouse</text><text x="66" y="256">key hut</text>
+</symbol>
+<g id="x"><circle r="16" fill="#d9381e" stroke="#fff" stroke-width="3"/><path d="M-6-6 6 6M6-6-6 6" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g>
+<circle id="me" cx="30" cy="138" r="9" stroke="#0d2f38" stroke-width="5"/>
+<path id="r1" pathLength="100" d="M30 138C70 140 90 188 136 187L186 183"/>
+<path id="r2" pathLength="100" d="M30 138C70 138 74 78 118 78"/>
+<path id="r3" pathLength="100" d="M30 138C10 180 20 212 62 212 116 212 76 78 126 78H250C276 78 284 96 284 118"/>
+</defs>
+</svg>
+<main>
+<div class="sea"></div>
+<header><h1>Get the parcel to the lighthouse by noon</h1><p>Same agent, same task, three tries</p></header>
+
+<section class="try t1"><h2>Try 1 <span>no notes yet</span></h2>
+<svg viewBox="0 0 360 276" role="img" aria-label="The agent walks onto the sandbar and is stopped halfway"><use href="#map"/><use href="#r1" class="route"/><use href="#r1" class="run"/><use href="#me" fill="#fff"/><use href="#x" x="192" y="182"/></svg>
+<p><b>Failed</b>Tide covered the sandbar</p></section>
+
+<div class="note n1"><q><span>The sandbar flooded on me.</span><em>Next time, take the bridge.</em></q><span>Read before try 2</span><span>Read again before try 3</span></div>
+
+<section class="try t2"><h2>Try 2 <span>with 1 note</span></h2>
+<svg viewBox="0 0 360 276" role="img" aria-label="The agent goes to the bridge and is stopped at a locked gate"><use href="#map"/><use href="#r2" class="route"/><use href="#r2" class="run"/><use href="#me" fill="#ffd23f"/><use href="#x" x="122" y="78"/></svg>
+<p><b>Failed</b>Gate locked, no key</p></section>
+
+<div class="note n2"><q><span>I ran into a locked gate.</span><em>Next time, get the key first.</em></q><span>Read before try 3</span></div>
+
+<section class="try t3"><h2>Try 3 <span>with 2 notes</span></h2>
+<svg viewBox="0 0 360 276" role="img" aria-label="The agent fetches the key, crosses the bridge and reaches the lighthouse"><use href="#map"/><use href="#r3" class="route"/><use href="#r3" class="run"/><use href="#me" fill="#ffd23f"/>
+<g transform="translate(62 208)"><circle r="14" fill="#ffd23f" stroke="#0d2f38" stroke-width="3"/><path d="M-1 0H8M4 0V4M8 0V4" stroke="#0d2f38" stroke-width="2.500"/><circle cx="-4" r="3.500" fill="none" stroke="#0d2f38" stroke-width="2.500"/></g>
+<g transform="translate(280 126)"><circle r="16" fill="#12804f" stroke="#fff" stroke-width="3"/><path d="M-7 0-2 6 7-5" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<p><b>Passed</b>Delivered at 11:40</p></section>
+
+<div class="mem"><strong>Memory</strong><span>After a miss, it writes itself a note</span></div>
+<div class="thread h2"><i></i></div>
+<div class="thread h3"><i></i></div>
+</main>
+</body>
+</html>

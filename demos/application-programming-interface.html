@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three openings at the ferry office</title>
+<style id="scene">
+:root{--fog:#dbeae9;--ink:#0d3a44;--deep:#08272f;--wall:#ffc21f;--ans:#17a898;--no:#d5382a;--line:#6f9ba1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--fog);overflow:hidden;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.pic{display:block;width:100%;height:100vh;overflow:visible}
+.defs{position:absolute;width:0;height:0}
+.m{display:none}
+text{fill:var(--ink)}
+.name{font-size:42px;font-weight:700;letter-spacing:-.6px}
+.sub{font-size:20px}
+.on text,.on{fill:#eaf5f4}
+.ask{font-size:38px;font-weight:700;letter-spacing:-.5px}
+.lead{font-weight:400}
+.c{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:21px}
+.re{fill:#07675e;font-weight:600}
+.nope{fill:#b02618;font-weight:700}
+.b{font-weight:700}
+.lane{stroke:var(--ink);stroke-width:3;fill:none}
+.lane.in{stroke:var(--line)}
+.lane.x{stroke:var(--no);stroke-dasharray:3 9;stroke-linecap:round}
+
+/* positions along a lane: start, midway, opening, behind wall, inner part, hit, rest */
+.d{--s:translate(76px,0);--n:translate(230px,0);--h:translate(508px,0);--o:translate(508px,0) scale(1.2);
+--w:translate(785px,0);--v:translate(905px,0);--p:translate(1016px,0);--k:translate(429px,0);--r:translate(388px,0)}
+.m{--s:translate(0,194px) scale(.75);--n:translate(0,236px) scale(.75);--h:translate(0,332px) scale(.75);--o:translate(0,332px) scale(.9);
+--w:translate(0,400px) scale(.75);--v:translate(0,467px) scale(.75);--p:translate(0,532px) scale(.75);--k:translate(0,267px) scale(.75);--r:translate(0,238px) scale(.75)}
+
+.hole{fill:var(--deep);transform:var(--o)}
+.q,.a,.qi,.ai{opacity:0;stroke-width:4;stroke-linejoin:round;animation:10s ease-in-out infinite}
+.q,.qi{fill:#fff;stroke:var(--ink)}
+.a,.ai{fill:var(--ans);stroke:var(--ink)}
+.q{transform:var(--h);animation-name:q}
+.a{transform:var(--n);animation-name:a}
+.qi{transform:var(--v);animation-name:qi}
+.ai{transform:var(--p);animation-name:ai}
+.r1 .q,.r2 .qi,.r3 .a{opacity:1}
+.r2 use{animation-delay:-3.3s}
+.r3 use{animation-delay:-6.6s}
+.bad{fill:var(--no);transform:var(--k);animation:bump 5s ease-in-out infinite}
+.old{opacity:0;animation:old 14s ease-in-out infinite}
+.new{animation:new 14s ease-in-out infinite}
+
+@keyframes q{0%{transform:var(--s);opacity:0}3%{transform:var(--s);opacity:1}20%,27%{transform:var(--h);opacity:1}29%,100%{transform:var(--h);opacity:0}}
+@keyframes qi{0%,28%{transform:var(--w);opacity:1}42%,100%{transform:var(--p);opacity:1}}
+@keyframes ai{0%,46%{transform:var(--p);opacity:1}60%,100%{transform:var(--w);opacity:1}}
+@keyframes a{0%,60%{transform:var(--h);opacity:0}62%,67%{transform:var(--h);opacity:1}87%{transform:var(--s);opacity:1}91%,100%{transform:var(--s);opacity:0}}
+@keyframes bump{0%,100%{transform:var(--r)}42%,48%{transform:var(--k)}}
+@keyframes old{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}
+@keyframes new{0%,33%{opacity:0}38%,90%{opacity:1}95%,100%{opacity:0}}
+
+@media (max-width:760px){
+.d{display:none}
+.m{display:block}
+.m text{text-anchor:middle}
+.m .l{text-anchor:start}
+.m .name{font-size:28px}
+.m .sub{font-size:15px}
+.m .ask{font-size:17px;letter-spacing:0}
+.m .c{font-size:13px}
+.m .lane{stroke-width:2.5}
+}
+@media (prefers-reduced-motion:reduce){
+.pic use{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<circle id="a" r="26"/>
+<path id="b" d="M0-28 29 23H-29Z"/>
+<rect id="c" x="-24" y="-24" width="48" height="48"/>
+<path id="x" d="M30 0 17 8 21 21 7 17 0 30-8 17-21 21-17 7-30 0-17-8-21-21-7-17 0-30 8-17 21-21 17-7Z"/>
+<pattern id="p" x="18" y="-90" width="36" height="36" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="24" height="24" rx="5" fill="#6f9ba1"/></pattern>
+<path id="hull" d="M0-118H150Q250-95 272 0 250 95 150 118H0Z" fill="#08272f" stroke="#6f9ba1" stroke-width="3"/>
+<g id="seats"><path d="M18-90H198V90H18Z" fill="url(#p)"/><path d="M96-48h24v24H96zM132-48h24v24h-24z" fill="#ffc21f"/></g>
+<path id="ledger" d="M28-72H170M28-36H200M28 0H150M28 36H200M28 72H120" stroke="#6f9ba1" stroke-width="10" fill="none"/>
+</defs>
+</svg>
+
+<svg class="pic d" viewBox="0 0 1280 800" role="img" aria-label="A trip planner program sends three kinds of request through three shaped openings in a wall to a ferry office program and gets answers back. A fourth request, straight to the database, finds no opening.">
+<path d="M640-3000H9000V4000H640Z" fill="#0d3a44"/>
+<path class="lane in" d="M820 235H990M820 380H990M820 525H990"/>
+<g class="r1" transform="translate(0 235)"><use class="qi" href="#a"/><use class="ai" href="#a"/></g>
+<g class="r2" transform="translate(0 380)"><use class="qi" href="#b"/><use class="ai" href="#b"/></g>
+<g class="r3" transform="translate(0 525)"><use class="qi" href="#c"/><use class="ai" href="#c"/></g>
+<rect x="980" y="172" width="250" height="126" fill="#08272f" stroke="#6f9ba1" stroke-width="3"/>
+<path d="M982 218H1228V252H982Z" fill="#ffc21f"/>
+<g class="on"><text class="c" x="1002" y="205">09:10 Eider</text><text class="c" x="1002" y="281">18:45 Holm</text></g>
+<text class="c b" x="1002" y="242">14:20 Skerry</text>
+<g transform="translate(980 452.5)"><use href="#hull"/><use class="old" href="#ledger"/><use class="new" href="#seats"/></g>
+<g class="on">
+<text class="name" x="880" y="80">Ferry office</text>
+<text class="sub" x="880" y="121">a program that answers</text>
+<text class="b" x="880" y="666" font-size="26">Rebuilt last night.</text>
+<text x="880" y="702" font-size="22">Trip planner never noticed.</text>
+</g>
+
+<path d="M460-3000H830V4000H460Z" fill="#ffc21f"/>
+<path class="lane" d="M48 235H500M48 380H500M48 525H500"/>
+<path class="lane x" d="M48 675H456"/>
+<text class="ask lead" x="480" y="132">You may ask to</text>
+<text class="ask" x="560" y="248">list sailings</text>
+<text class="ask" x="560" y="393">book a seat</text>
+<text class="ask" x="560" y="538">cancel it</text>
+<text class="ask lead" x="480" y="688">and nothing else</text>
+
+<text class="name" x="48" y="80">Trip planner</text>
+<text class="sub" x="48" y="121">a program that asks</text>
+<text class="c" x="48" y="198">GET /sailings?to=skerry</text>
+<text class="c re" x="48" y="284">{ "departs": "14:20" }</text>
+<text class="c" x="48" y="343">POST /seats { "seats": 2 }</text>
+<text class="c re" x="48" y="429">{ "ticket": "K7" }</text>
+<text class="c" x="48" y="488">DELETE /seats/K7</text>
+<text class="c re" x="48" y="574">{ "freed": 2 }</text>
+<text class="c" x="48" y="636">SELECT * FROM seats</text>
+<text class="c nope" x="48" y="724">refused</text>
+
+<g class="r1" transform="translate(0 235)"><use class="hole" href="#a"/><use class="q" href="#a"/><use class="a" href="#a"/></g>
+<g class="r2" transform="translate(0 380)"><use class="hole" href="#b"/><use class="q" href="#b"/><use class="a" href="#b"/></g>
+<g class="r3" transform="translate(0 525)"><use class="hole" href="#c"/><use class="q" href="#c"/><use class="a" href="#c"/></g>
+<g transform="translate(0 675)"><use class="bad" href="#x"/></g>
+</svg>
+
+<svg class="pic m" viewBox="0 0 390 800" role="img" aria-label="A trip planner program sends three kinds of request down through three shaped openings in a wall to a ferry office program. A fourth request finds no opening.">
+<path d="M-3000 360H4000V4000H-3000Z" fill="#0d3a44"/>
+<path class="lane in" d="M52 420V515M147 420V515M242 420V515"/>
+<g class="r1" transform="translate(52)"><use class="qi" href="#a"/><use class="ai" href="#a"/></g>
+<g class="r2" transform="translate(147)"><use class="qi" href="#b"/><use class="ai" href="#b"/></g>
+<g class="r3" transform="translate(242)"><use class="qi" href="#c"/><use class="ai" href="#c"/></g>
+<rect x="14" y="505" width="76" height="100" fill="#08272f" stroke="#6f9ba1" stroke-width="2"/>
+<path d="M15 541H89V569H15Z" fill="#ffc21f"/>
+<g class="on"><text class="c" x="52" y="529">09:10</text><text class="c" x="52" y="592">18:45</text></g>
+<text class="c b" x="52" y="560">14:20</text>
+<g transform="translate(194.5 505) rotate(90) scale(.6)"><use href="#hull"/><use class="old" href="#ledger"/><use class="new" href="#seats"/></g>
+<g class="on">
+<text class="l b" x="16" y="692" font-size="17">Rebuilt last night.</text>
+<text class="l" x="16" y="716" font-size="15">Trip planner never noticed.</text>
+<text class="l name" x="16" y="752">Ferry office</text>
+<text class="l sub" x="16" y="782">a program that answers</text>
+</g>
+
+<path d="M-3000 290H4000V430H-3000Z" fill="#ffc21f"/>
+<path class="lane" d="M52 172V325M147 172V325M242 172V325"/>
+<path class="lane x" d="M338 172V287"/>
+<g class="ask"><text x="52" y="383">list</text><text x="52" y="408">sailings</text>
+<text x="147" y="383">book</text><text x="147" y="408">a seat</text>
+<text x="242" y="383">cancel</text><text x="242" y="408">it</text></g>
+<g class="ask lead"><text x="338" y="383">nothing</text><text x="338" y="408">else</text></g>
+
+<text class="l name" x="16" y="37">Trip planner</text>
+<text class="l sub" x="16" y="67">a program that asks</text>
+<g class="c"><text x="52" y="98">GET</text><text x="52" y="115">/sailings</text>
+<text x="147" y="98">POST</text><text x="147" y="115">/seats</text>
+<text x="242" y="98">DELETE</text><text x="242" y="115">/seats/K7</text>
+<text x="338" y="98">SELECT *</text><text x="338" y="115">FROM seats</text>
+<text class="re" x="52" y="140">{"departs":</text><text class="re" x="52" y="157">"14:20"}</text>
+<text class="re" x="147" y="140">{"ticket":</text><text class="re" x="147" y="157">"K7"}</text>
+<text class="re" x="242" y="140">{"freed":</text><text class="re" x="242" y="157">2}</text>
+<text class="nope" x="338" y="140">refused</text></g>
+
+<g class="r1" transform="translate(52)"><use class="hole" href="#a"/><use class="q" href="#a"/><use class="a" href="#a"/></g>
+<g class="r2" transform="translate(147)"><use class="hole" href="#b"/><use class="q" href="#b"/><use class="a" href="#b"/></g>
+<g class="r3" transform="translate(242)"><use class="hole" href="#c"/><use class="q" href="#c"/><use class="a" href="#c"/></g>
+<g transform="translate(338)"><use class="bad" href="#x"/></g>
+</svg>
+</body>
+</html>

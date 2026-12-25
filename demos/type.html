@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ollerby Press Room, Proof 31</title>
+<style id="core">
+.type {
+  --type-ink: #1b1916;    /* dry ink */
+  --type-wet: #a5341f;    /* fresh ink, inked face, contour */
+  --type-metal: #bdb8ac;  /* lightest side of the metal */
+  --type-beat: 1.2s;      /* time between two impressions */
+  --type-width: 560px;    /* widest the figure may grow */
+  --type-gap: 40px;       /* space between line and proof */
+  display: grid;
+  grid-template-columns: 62% 33%;
+  justify-content: space-between;
+  align-items: end;
+  row-gap: var(--type-gap);
+  width: 100%;
+  max-width: var(--type-width);
+  margin: 0;
+}
+.type svg { display: block; width: 100%; height: auto; overflow: visible; }
+.type__guide { fill: none; stroke: var(--type-ink); stroke-width: .5; opacity: .5; }
+
+/* the printed line: one drawing, struck again and again */
+.type__line { grid-column: 1 / -1; fill: var(--type-ink); }
+.type__line use:last-of-type { fill: var(--type-wet); }
+.type__press {
+  fill: var(--type-wet); fill-opacity: .1;
+  stroke: var(--type-wet); stroke-width: 1.2;
+  transform: translateX(500px);
+}
+
+/* every impression laid on top of the others */
+.type__proof use { fill: none; stroke: var(--type-wet); stroke-width: 1.2; stroke-linejoin: round; }
+.type__part { font: italic 5px Georgia, "Times New Roman", serif; text-anchor: middle; fill: var(--type-ink); }
+
+/* the metal original, its face reversed */
+.type__body path { fill: var(--type-metal); }
+.type__body path:nth-child(2) { fill: color-mix(in srgb, var(--type-metal), #000 30%); }
+.type__body path:nth-child(3) { fill: color-mix(in srgb, var(--type-metal), #000 62%); }
+.type__body path:nth-child(4) { fill: color-mix(in srgb, var(--type-metal), #000 78%); }
+.type__body path:nth-child(5) { fill: none; stroke: color-mix(in srgb, var(--type-metal), #fff 55%); stroke-width: 1.4; }
+.type__raised { fill: color-mix(in srgb, var(--type-metal), #000 72%); }
+.type__raised use:last-child { fill: var(--type-wet); }
+
+@media (max-width: 760px) { .type__part { font-size: 6.6px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .type__press { animation: type-step calc(var(--type-beat) * 6) steps(6) infinite; }
+  .type__line use {
+    animation: type-strike calc(var(--type-beat) * 6) linear infinite;
+    animation-delay: calc(var(--type-beat) * (var(--i, 0) - 6));
+  }
+  .type__line use:nth-of-type(2) { --i: 1; }
+  .type__line use:nth-of-type(3) { --i: 2; }
+  .type__line use:nth-of-type(4) { --i: 3; }
+  .type__line use:nth-of-type(5) { --i: 4; }
+  .type__line use:nth-of-type(6) { --i: 5; }
+}
+@keyframes type-step { from { transform: translateX(0); } to { transform: translateX(600px); } }
+@keyframes type-strike { 0%, 15% { fill: var(--type-wet); } 32%, 99.9% { fill: var(--type-ink); } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  --ink: #1b1916; --red: #a5341f;
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background: #e8e0cd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .1 0 0 0 .9 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+header {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin: 0 clamp(20px, 3.2vw, 64px); padding: 16px 0 12px;
+  border-bottom: 4px double var(--ink);
+  font-size: 15px;
+}
+header b { letter-spacing: -.01em; }
+main { display: grid; grid-template-columns: 1fr 1fr; }
+.half { display: grid; place-content: center; grid-template-columns: 100%; justify-items: center; padding: 20px clamp(20px, 3.2vw, 64px); }
+.half + .half { border-left: 1px solid var(--ink); background: linear-gradient(90deg, rgba(70, 50, 20, .17), transparent 70px); }
+.stage { width: min(100%, (100vh - 290px) * 1.17); }
+h2 { margin: 0; font-size: clamp(26px, 3.75vw, 64px); line-height: 1.05; letter-spacing: -.025em; }
+.stage p { margin: 10px 0 34px; font-size: clamp(14px, 1.4vw, 22px); line-height: 1.35; }
+
+.stage .type { --type-width: 100%; }
+.hand { display: grid; grid-template-columns: 62% 33%; justify-content: space-between; align-items: end; row-gap: 40px; }
+.hand svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hand__row { grid-column: 1 / -1; }
+.pen, .hand__row use { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.rule { fill: none; stroke: var(--ink); stroke-width: .5; opacity: .5; }
+/* a red stroke with a white core, multiplied, leaves only its outline */
+.tangle, .tangle g { mix-blend-mode: multiply; }
+.tangle g { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tangle use { stroke: var(--red); stroke-width: 7; }
+.tangle use + use { stroke: #fff; stroke-width: 5; }
+.defs { position: absolute; width: 0; height: 0; }
+
+@media (max-width: 760px) {
+  header { padding: 11px 0 7px; font-size: 13px; }
+  main { grid-template-columns: 1fr; }
+  .half { padding: 14px 20px 18px; }
+  .half + .half { border-left: 0; border-top: 1px solid var(--ink); background: linear-gradient(rgba(70, 50, 20, .15), transparent 40px); }
+  .stage { width: min(100%, 320px); }
+  .stage p { margin: 3px 0 12px; }
+  .stage .type { --type-gap: 14px; }
+  .hand { row-gap: 14px; }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+  <g id="h1"><path id="p1" d="M70 18C52 4 14 18 12 56C11 88 40 96 56 72C66 56 71 36 73 14C70 38 66 70 72 82C77 92 88 86 95 74"/><use href="#p1" x="1.5" y="-2"/><use href="#p1" x="3" y="-4"/></g>
+  <g id="h2"><path id="p2" d="M64 26C50 12 20 24 17 54C14 84 36 94 52 76C64 62 72 40 76 20C70 44 62 74 69 86C75 94 86 84 92 70"/><use href="#p2" x="1.5" y="-2"/><use href="#p2" x="3" y="-4"/></g>
+  <g id="h3"><path id="p3" d="M74 28C58 14 10 22 8 60C7 92 46 92 60 70C68 58 70 46 70 22C71 46 70 66 78 80C83 88 91 88 96 84"/><use href="#p3" x="1.5" y="-2"/><use href="#p3" x="3" y="-4"/></g>
+  <g id="h4"><path id="p4" d="M60 14C40 4 18 28 18 60C18 90 40 98 54 80C62 68 66 44 66 10C67 40 62 78 74 88C82 94 90 84 94 78"/><use href="#p4" x="1.5" y="-2"/><use href="#p4" x="3" y="-4"/></g>
+  <g id="h5"><path id="p5" d="M66 22C48 10 22 14 15 44C9 76 30 98 50 82C64 70 68 46 64 18C68 42 70 68 78 78C84 85 90 78 97 66"/><use href="#p5" x="1.5" y="-2"/><use href="#p5" x="3" y="-4"/></g>
+  <g id="h6"><path id="p6" d="M72 24C60 10 26 10 14 40C4 70 22 90 44 82C62 74 74 48 80 16C74 42 64 76 70 88C74 96 86 92 90 78"/><use href="#p6" x="1.5" y="-2"/><use href="#p6" x="3" y="-4"/></g>
+</defs></svg>
+
+<header><b>Ollerby Press Room</b><span>Proof 31, lower case a</span></header>
+<main>
+  <section class="half"><div class="stage">
+    <h2>No two alike.</h2>
+    <p>Pen, six tries. The eye stops at every letter.</p>
+    <div class="hand">
+      <svg class="hand__row" viewBox="0 0 600 100" role="img" aria-label="Six handwritten letters, each one different">
+        <path class="rule" d="M0 7H600M0 92H600"/>
+        <use href="#h1" x="-4"/><use href="#h2" x="99" y="5"/><use href="#h3" x="198" y="-3"/><use href="#h4" x="303" y="3"/><use href="#h5" x="396" y="-4"/><use href="#h6" x="502" y="4"/>
+      </svg>
+      <svg class="tangle" viewBox="0 0 100 100" role="img" aria-label="The six handwritten outlines laid over each other, a tangle">
+        <g><use href="#h1"/><use href="#h1"/></g>
+        <g><use href="#h2" y="3"/><use href="#h2" y="3"/></g>
+        <g><use href="#h3" y="-2"/><use href="#h3" y="-2"/></g>
+        <g><use href="#h4" x="2"/><use href="#h4" x="2"/></g>
+        <g><use href="#h5" x="-2"/><use href="#h5" x="-2"/></g>
+        <g><use href="#h6" y="2"/><use href="#h6" y="2"/></g>
+      </svg>
+      <svg viewBox="16 36 178 282" aria-hidden="true">
+        <path class="pen" d="M-6 304C4 316 14 316 27 312"/>
+        <g transform="translate(28 312) rotate(28)">
+          <path fill="#8b877d" d="M0 0C4-26 17-48 15-78L11-104H-11L-15-78C-17-48-4-26 0 0Z"/>
+          <path fill="#bdb8ac" d="M0 0C-4-26-17-48-15-78L-11-104H0Z"/>
+          <path stroke="#1b1916" stroke-width="1.6" d="M0-2V-58"/><circle cy="-60" r="4" fill="#1b1916"/>
+          <path fill="#1b1916" d="M-12-98H12L16-165C17-210 9-262 5-306H-5C-9-262-17-210-16-165Z"/>
+          <path fill="none" stroke="#a5341f" stroke-width="5" d="M-13.500-120H13.500"/>
+          <path fill="none" stroke="#e8e0cd" stroke-width="1.6" stroke-linecap="round" opacity=".7" d="M-9-140C-11-190-6-240-2-285"/>
+        </g>
+      </svg>
+    </div>
+  </div></section>
+
+  <section class="half"><div class="stage">
+    <h2>Every one the same.</h2>
+    <p>Metal, six pulls. The eye runs straight on.</p>
+    <!-- use:start -->
+    <figure class="type">
+      <svg class="type__line" viewBox="0 0 600 100" role="img" aria-label="Six identical printed letters">
+        <defs><path id="type-a" d="M96 84C91 89 85 92 78 92C69 92 63 88 62 79C55 88 46 92 35 92C19 92 8 84 8 70C8 53 24 47 45 43L61 40V30C61 18 56 13 46 13C40 13 36 15 35 19C37 21 37 23 37 26C37 32 32 36 26 36C19 36 14 32 14 26C14 14 29 7 49 7C70 7 80 15 80 33V74C80 80 82 83 87 83C90 83 92 82 94 80ZM61 47L50 49.500C36 52.500 28 58 28 69C28 78 33 83 41 83C49 83 56 79 61 72Z" fill-rule="evenodd"/></defs>
+        <path class="type__guide" d="M0 7H600M0 92H600"/>
+        <rect class="type__press" width="100" height="100"/>
+        <use href="#type-a"/><use href="#type-a" x="100"/><use href="#type-a" x="200"/><use href="#type-a" x="300"/><use href="#type-a" x="400"/><use href="#type-a" x="500"/>
+      </svg>
+      <svg class="type__proof" viewBox="0 0 100 100" role="img" aria-label="The six outlines laid over each other, one clean contour">
+        <use href="#type-a"/><use href="#type-a"/><use href="#type-a"/><use href="#type-a"/><use href="#type-a"/><use href="#type-a"/>
+        <text class="type__part" x="25.500" y="27">ball</text>
+        <text class="type__part" x="70.500" y="52">stem</text>
+        <text class="type__part" x="18" y="71">bowl</text>
+        <text class="type__part" x="45" y="69">counter</text>
+      </svg>
+      <svg class="type__sort" viewBox="16 36 178 282" role="img" aria-label="The metal original with its letter in reverse">
+        <g class="type__body">
+          <path d="M20 110L90 48L190 82L120 144Z"/>
+          <path d="M20 110L120 144V314L20 280Z"/>
+          <path d="M120 144L190 82V252L165.500 273.700V262L144.500 280.600V292.300L120 314Z"/>
+          <path d="M20 214L120 248C127 247 127 257 120 258L20 224ZM20 234L120 268C127 267 127 277 120 278L20 244Z"/>
+          <path d="M20 110L120 144L190 82M120 144V247M20 224.500L120 258.500M20 244.500L120 278.500V313"/>
+        </g>
+        <g class="type__raised">
+          <use href="#type-a" transform="matrix(-1 -.34 -.7 .62 190 82)"/>
+          <use href="#type-a" transform="matrix(-1 -.34 -.7 .62 190 79)"/>
+          <use href="#type-a" transform="matrix(-1 -.34 -.7 .62 190 76)"/>
+          <use href="#type-a" transform="matrix(-1 -.34 -.7 .62 190 73)"/>
+          <use href="#type-a" transform="matrix(-1 -.34 -.7 .62 190 70)"/>
+        </g>
+      </svg>
+    </figure>
+    <!-- use:end -->
+  </div></section>
+</main>
+</body>
+</html>

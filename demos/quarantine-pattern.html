@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skerry Ferries: intake of outside software</title>
+<style id="scene">
+:root{--out:#3b3347;--ink:#17131f;--bay:#f7c948;--room:#f4f2e9;--ok:#12715b;--no:#a8221a;--raw:#5e536d;--pale:#fbf5e6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--out)}
+body{min-height:100vh;display:grid;place-items:center;overflow-x:hidden}
+svg{display:block;font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.defs{position:absolute;width:0;height:0}
+#w{width:100%;height:100vh}
+#m{display:none;width:100%;max-width:max(390px,48.75vh);height:auto}
+text{fill:var(--ink)}
+.h{font-size:32px;font-weight:700;letter-spacing:-.5px}
+.s,.l{font-size:18px}
+.l{font-weight:700}
+#m .h{font-size:20px;letter-spacing:0}
+#m .s,#m .l{font-size:14px}
+.o{fill:var(--pale)}
+.r{fill:#8f170f}
+.g{fill:var(--ok)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.c text{fill:var(--pale);text-anchor:middle;font:700 17px ui-monospace,Menlo,Consolas,monospace}
+.c .k{font:500 16px "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.u{fill:var(--raw);stroke:#d9cfe3;stroke-width:2.5;stroke-dasharray:7 5}
+.t{fill:var(--ok);stroke:var(--ok);stroke-width:2.5}
+.x{fill:var(--no);stroke:var(--ink);stroke-width:2.5}
+.c text{stroke:none}
+.gh{fill:var(--out);stroke:#8d809c;stroke-width:2.5;stroke-dasharray:7 5}
+.gt{fill:var(--room);stroke:var(--ok);stroke-width:2.5;stroke-dasharray:7 5}
+.wall{fill:none;stroke:var(--ink);stroke-width:14}
+#m .wall{stroke-width:10}
+.belt{fill:none;stroke:var(--ink);stroke-width:6}
+.cone{fill:#fff;opacity:.5}
+.lamp{fill:#fff3c9;stroke:var(--ink);stroke-width:3}
+.bin{fill:#e0a91f;stroke:var(--ink);stroke-width:4}
+.arr{fill:none;stroke:#8f170f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pull{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-dasharray:1 13}
+.direct{fill:none;stroke:#f08a78;stroke-width:3;stroke-dasharray:9 8}
+.gate{fill:url(#st);stroke:var(--ink);stroke-width:3}
+#w .mv{--a:translate(140px,400px);--b:translate(412px,400px);--c:translate(532px,400px);--d:translate(652px,400px);--e:translate(772px,400px);--f:translate(958px,400px)}
+#m .mv{--a:translate(100px,104px);--b:translate(100px,250px);--c:translate(100px,310px);--d:translate(100px,370px);--e:translate(100px,430px);--f:translate(100px,552px)}
+#w .gate{--go:translate(0,-98px)}
+#m .gate{--go:translate(102px,0)}
+.mv{transform:var(--d)}
+.l3,.l4,.sl{opacity:0}
+@media (max-width:980px){#w{display:none}#m{display:block}}
+@media (prefers-reduced-motion:no-preference){
+.mv{animation:mv 15s ease-in-out infinite}
+.mb{animation:mb 15s linear infinite}
+.l1{animation:k1 15s linear infinite}
+.l2{animation:k2 15s linear infinite}
+.l3{animation:k3 15s linear infinite}
+.l4{animation:k4 15s linear infinite}
+.sl{animation:k5 15s linear infinite}
+.gate{animation:gt 15s ease-in-out infinite}
+.pull{animation:pl 1.6s linear infinite}
+}
+@keyframes mv{0%,3%{transform:var(--a);opacity:1}10%,17%{transform:var(--b)}21%,28%{transform:var(--c)}32%,42%{transform:var(--d)}46%,61%{transform:var(--e)}70%,94%{transform:var(--f);opacity:1}97%{transform:var(--f);opacity:0}97.01%{transform:var(--a);opacity:0}to{transform:var(--a);opacity:1}}
+@keyframes mb{0%,55%{fill:var(--raw)}57%,97%{fill:var(--ok)}97.01%,to{fill:var(--raw)}}
+@keyframes k1{0%,13%{opacity:0}15%,94%{opacity:1}97%,to{opacity:0}}
+@keyframes k2{0%,24%{opacity:0}26%,94%{opacity:1}97%,to{opacity:0}}
+@keyframes k3{0%,37%{opacity:0}39%,94%{opacity:1}97%,to{opacity:0}}
+@keyframes k4{0%,50%{opacity:0}52%,94%{opacity:1}97%,to{opacity:0}}
+@keyframes k5{0%,55%{opacity:0}57%,97%{opacity:1}97.01%,to{opacity:0}}
+@keyframes gt{0%,57%{transform:none}61%,71%{transform:var(--go)}75%,to{transform:none}}
+@keyframes pl{to{stroke-dashoffset:-28}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<pattern id="st" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#fbf5e6"/><rect width="8" height="16" fill="#a8221a"/></pattern>
+<g id="b"><rect x="-56" y="-42" width="112" height="84" rx="5"/><path d="M-11-41h22v18h-22z" fill="#fff" stroke="none" opacity=".25"/></g>
+<g id="ok"><circle r="17" fill="#12715b" stroke="#fff" stroke-width="3"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="no"><circle r="19" fill="#a8221a" stroke="#fbf5e6" stroke-width="3"/><path d="M-7-7L7 7M7-7L-7 7" stroke="#fbf5e6" stroke-width="4.5" stroke-linecap="round"/></g>
+<g id="dr" class="c"><use href="#b" class="u"/><text y="7">driftdb</text><text y="29" class="k">binary</text></g>
+<g id="gu" class="c"><use href="#b" class="u"/><text y="7">gullkit</text><text y="29" class="k">package</text></g>
+<g id="qu" class="c"><use href="#b" class="x"/><text y="7">quillpdf</text><text y="29" class="k">package</text></g>
+<g id="kn" class="c"><use href="#b" class="t"/><text y="7">knotlib</text><text y="29" class="k">package</text><use href="#ok" x="50" y="-36"/></g>
+<g id="sa" class="c"><use href="#b" class="t"/><text y="7">saltjson</text><text y="29" class="k">package</text><use href="#ok" x="50" y="-36"/></g>
+<g id="te" class="c"><use href="#b" class="u mb"/><text y="7">tern-base</text><text y="29" class="k">image</text><use href="#ok" x="50" y="-36" class="sl"/></g>
+<g id="tk"><rect x="-60" y="-100" width="120" height="200" rx="8" fill="#17131f"/><g fill="#f4f2e9"><circle cx="-60" cy="40" r="9"/><circle cx="60" cy="40" r="9"/><path d="M-36-48h72l-11 19h-51zM-20-63h36v12h-36zM2-77h9v12H2z"/></g><path d="M-46 40h92" stroke="#f4f2e9" stroke-width="2" stroke-dasharray="4 5"/><g text-anchor="middle"><text y="0" class="o" font-size="21" font-weight="700">Ferry</text><text y="22" class="o" font-size="21" font-weight="700">tickets</text><text y="75" class="o" font-size="16">workload</text></g></g>
+</defs>
+</svg>
+
+<svg id="w" viewBox="0 0 1280 800" role="img" aria-label="Outside packages enter a holding bay, pass four checks and get a seal before reaching the trusted store. The ferry ticket workload pulls only from that store. One package with a critical flaw is rejected.">
+<path fill="#f7c948" d="M340 60h530v620H340z"/><path fill="#f4f2e9" d="M870 60h380v620H870z"/>
+<path class="direct" d="M140 620V748H1160V704"/>
+<text class="h o" x="32" y="122">Public registries</text><text class="s o" x="32" y="150">untrusted by default</text>
+<text class="h" x="372" y="122">Holding bay</text><text class="s" x="372" y="150">held until every check passes</text>
+<text class="h g" x="902" y="122">Trusted store</text><text class="s" x="902" y="150">sealed, safe to use</text>
+<path class="cone" d="M402 310h20l44 136H358zM522 310h20l44 136H478zM642 310h20l44 136H598zM762 310h20l44 136H718z"/>
+<path class="bin" d="M584 449V642H720V449"/>
+<path class="arr" d="M652 468v52m-11-11l11 11 11-11"/>
+<path class="belt" d="M84 449H1014"/>
+<path class="wall" d="M340 452V680H1250V60H340V350M870 60V350M870 452V680"/>
+<g class="l mid"><text x="412" y="264">Signature</text><text x="532" y="264">Malware</text><text x="652" y="264">Flaws</text><text x="772" y="264">Licence</text></g>
+<g class="lamp"><circle cx="412" cy="298" r="17"/><circle cx="532" cy="298" r="17"/><circle cx="652" cy="298" r="17"/><circle cx="772" cy="298" r="17"/></g>
+<use href="#ok" x="412" y="298" class="l1"/><use href="#ok" x="532" y="298" class="l2"/><use href="#ok" x="652" y="298" class="l3"/><use href="#ok" x="772" y="298" class="l4"/>
+<use href="#qu" transform="translate(652 588) rotate(-5)"/>
+<text class="l r end" x="566" y="584">Rejected</text><text class="s end" x="566" y="607">critical flaw</text>
+<use href="#dr" x="140" y="240"/><use href="#b" class="gh" x="140" y="400"/><use href="#gu" x="140" y="570"/>
+<path class="belt" d="M898 285h120M898 595h120"/>
+<use href="#kn" x="958" y="240"/><use href="#b" class="gt" x="958" y="400"/><use href="#sa" x="958" y="550"/>
+<path class="pull" d="M1026 240C1070 240 1052 365 1092 365M1026 400H1092M1026 550C1070 550 1052 425 1092 425"/>
+<use href="#tk" x="1160" y="400"/>
+<g class="mv"><use href="#te"/></g>
+<rect class="gate" x="861" y="350" width="18" height="96"/>
+<use href="#no" x="1160" y="680"/>
+<text class="l o end" x="1126" y="728">Direct pull: blocked</text>
+</svg>
+
+<svg id="m" viewBox="0 0 390 800" role="img" aria-label="Outside packages go down through a holding bay with four checks into the trusted store. The ferry ticket workload pulls only from that store.">
+<path fill="#f7c948" d="M14 158h332v327H14z"/><path fill="#f4f2e9" d="M14 485h332v250H14z"/>
+<path class="direct" d="M354 104H369V767H280V751"/>
+<text class="h o" x="16" y="30">Public registries</text><text class="s o" x="16" y="50">untrusted by default</text>
+<text class="h" x="166" y="192">Holding bay</text><text class="s" x="166" y="211">until all checks pass</text>
+<text class="h g" x="166" y="514">Trusted store</text><text class="s" x="166" y="533">sealed, safe to use</text>
+<path class="cone" d="M160 244v12L46 276V224zM160 304v12L46 336V284zM160 364v12L46 396V344zM160 424v12L46 456V404z"/>
+<path class="belt" d="M100 104V552"/>
+<path class="wall" d="M150 158H346V735H14V158H50M14 485H50M150 485H346"/>
+<g class="lamp"><circle cx="168" cy="250" r="11"/><circle cx="168" cy="310" r="11"/><circle cx="168" cy="370" r="11"/><circle cx="168" cy="430" r="11"/></g>
+<g class="l"><text x="187" y="255">Signature</text><text x="187" y="315">Malware</text><text x="187" y="375">Flaws</text><text x="187" y="435">Licence</text></g>
+<use href="#ok" transform="translate(168 250) scale(.7)" class="l1"/><use href="#ok" transform="translate(168 310) scale(.7)" class="l2"/><use href="#ok" transform="translate(168 370) scale(.7)" class="l3"/><use href="#ok" transform="translate(168 430) scale(.7)" class="l4"/>
+<use href="#qu" transform="translate(292 367) rotate(-4) scale(.8)"/>
+<text class="l r mid" x="294" y="424">Rejected</text><text class="s mid" x="294" y="441">critical flaw</text>
+<use href="#b" class="gh" transform="translate(100 104) scale(.82)"/><use href="#dr" transform="translate(205 104) scale(.82)"/><use href="#gu" transform="translate(306 104) scale(.82)"/>
+<use href="#b" class="gt" transform="translate(100 552) scale(.82)"/><use href="#kn" transform="translate(100 650) scale(.82)"/>
+<path class="pull" d="M156 552C196 552 184 618 224 618M156 650H224"/>
+<use href="#tk" transform="translate(280 640) scale(.82)"/>
+<g class="mv"><use href="#te" transform="scale(.82)"/></g>
+<rect class="gate" x="50" y="477" width="100" height="16"/>
+<use href="#no" transform="translate(280 735) scale(.7)"/>
+<text class="l o end" x="262" y="772">Direct pull: blocked</text>
+</svg>
+</body>
+</html>

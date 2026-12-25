@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbour, specimen sheet 14</title>
+<style id="core">
+.family {
+  --family-face: system-ui, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", sans-serif; /* one typeface that ships many weights */
+  --family-ink: #2c0f18;    /* words and labels */
+  --family-branch: #a8283f; /* connecting lines */
+  --family-mid: .62em;      /* height at which lines meet the letters */
+  container-type: inline-size;
+  width: 100%;
+  color: var(--family-ink);
+  font-family: var(--family-face);
+}
+.family__tree {
+  --pitch: 2.6em; /* distance between branches */
+  --root: 2.15;   /* size of the root against the branches */
+  --line: 2px;
+  font-size: 10.6cqi;
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.family__root { position: relative; font-size: calc(var(--root) * 1em); font-weight: 400; padding-left: .3em; }
+.family__root .family__font { height: 1.5em; }
+.family__branches { list-style: none; margin: 0; padding: 0; }
+.family__pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5em 4.05em;
+  height: var(--pitch);
+  padding-left: .6em;
+  font-weight: var(--weight);
+}
+.family__pair:last-child { height: auto; }
+
+/* one font: the word, its style name, and a line to its italic */
+.family__font { display: grid; grid-template-columns: auto 1fr; align-content: start; margin: 0; }
+.family__font--italic { font-style: italic; }
+.family__font small {
+  grid-area: 2 / 1 / 3 / 3;
+  margin: .25em 0 0 .4em;
+  font: 500 max(13px, .19em)/1.3 var(--family-face);
+  letter-spacing: 0;
+}
+.family__font:first-child::after {
+  content: "";
+  grid-area: 1 / 2;
+  height: var(--line);
+  margin: var(--family-mid) .12em 0;
+  background: var(--family-branch);
+}
+.family__root .family__font::after { display: none; }
+
+/* bracket on the root, elbows on the branches */
+.family__root::before, .family__pair::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  box-sizing: border-box;
+  border: 0 solid var(--family-branch);
+}
+.family__root::before {
+  top: var(--family-mid);
+  width: .27em;
+  height: calc(1.5em + var(--line));
+  border-width: var(--line) 0 var(--line) var(--line);
+  border-radius: .16em 0 0 .16em;
+}
+.family__pair::before {
+  --reach: var(--pitch);
+  top: calc(var(--family-mid) - var(--reach));
+  width: .5em;
+  height: calc(var(--reach) + var(--line));
+  border-width: 0 0 var(--line) var(--line);
+  border-radius: 0 0 0 .3em;
+}
+.family__pair:first-child::before { --reach: calc(.88em * var(--root) + .62em); }
+
+/* wide: the root moves to the left, branches fan out from its middle */
+@container (min-width: 700px) {
+  .family__tree { --pitch: 2.1em; --root: 1.15; --line: 3px; display: grid; grid-template-columns: 1fr auto; font-size: 7cqi; }
+  .family__root { margin-top: calc((1.5 * var(--pitch) + .62em) / var(--root) - .62em); }
+  .family__root .family__font:first-child::after { display: block; margin-right: 0; }
+  .family__pair:nth-child(n)::before { --reach: calc(.5 * var(--pitch)); }
+  .family__pair:first-child::before, .family__pair:nth-child(4)::before { --reach: calc(1.5 * var(--pitch)); }
+  .family__pair:nth-child(-n+2)::before { top: var(--family-mid); border-width: var(--line) 0 0 var(--line); border-radius: .3em 0 0; }
+}
+</style>
+<style id="scene">
+body {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 36px 44px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #e4bab5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .12 0 0 0 0 .14 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.45'/%3E%3C/svg%3E");
+}
+.sheet {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 15px/1.3 system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color: #2c0f18;
+}
+.sheet p { margin: 0; }
+body > .family { place-self: center; max-width: max(320px, calc((100vh - 130px) * 1.85)); }
+@media (max-width: 760px) {
+  body { padding: 20px 16px; }
+  .sheet { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="sheet"><p>Quayside Type Office</p><p>Sheet 14, ten styles</p></header>
+<!-- use:start -->
+<div class="family">
+  <div class="family__tree">
+    <div class="family__root">
+      <p class="family__font">Harbour <small>Regular</small></p>
+      <p class="family__font family__font--italic">Harbour <small>Italic</small></p>
+    </div>
+    <ul class="family__branches">
+      <li class="family__pair" style="--weight:300">
+        <p class="family__font">Harbour <small>Light</small></p>
+        <p class="family__font family__font--italic">Harbour <small>Light Italic</small></p>
+      </li>
+      <li class="family__pair" style="--weight:500">
+        <p class="family__font">Harbour <small>Medium</small></p>
+        <p class="family__font family__font--italic">Harbour <small>Medium Italic</small></p>
+      </li>
+      <li class="family__pair" style="--weight:700">
+        <p class="family__font">Harbour <small>Bold</small></p>
+        <p class="family__font family__font--italic">Harbour <small>Bold Italic</small></p>
+      </li>
+      <li class="family__pair" style="--weight:900">
+        <p class="family__font">Harbour <small>Black</small></p>
+        <p class="family__font family__font--italic">Harbour <small>Black Italic</small></p>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- use:end -->
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof 14, Wrenfield Type Room</title>
+<style id="core">
+.cap-height {
+  --cap-face: Georgia, Gelasio, "Noto Serif", serif; /* any typeface: the lines follow it */
+  --cap-size: clamp(5rem, 30vw, 26rem);  /* type size */
+  --cap-ink: #4a1237;                    /* letters and baseline */
+  --cap-over: #bd7ba4;                   /* whatever rises past the line */
+  --cap-line: #ff4b36;                   /* top line and arrow */
+  --cap-stroke: max(2px, .006em);        /* line thickness */
+  --cap-gutter: .3em;                    /* space for the arrow */
+  --cap-room: .3em;                      /* space above and below the letters */
+  --cap: .7em;                           /* fallback, replaced by the font's own value below */
+
+  position: relative;
+  display: inline-block;
+  padding: 0 .1em 0 var(--cap-gutter);
+  font: 400 var(--cap-size)/0 var(--cap-face);
+  white-space: nowrap;
+}
+@supports (height: 1cap) {
+  .cap-height { --cap: 1cap; }
+}
+
+/* Two-tone letters: the colour changes exactly at the line */
+.cap-height__word {
+  display: block;
+  padding-bottom: var(--cap-room);
+  color: transparent;
+  background-image: linear-gradient(to top,
+    var(--cap-ink) calc(var(--cap-room) + var(--cap)), var(--cap-over) 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* A strut standing on the baseline, so every offset below is exact */
+.cap-height__word::before {
+  content: "";
+  display: inline-block;
+  height: calc(var(--cap) + var(--cap-room));
+}
+
+/* Top line and baseline */
+.cap-height::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--cap-room) - var(--cap-stroke));
+  box-sizing: border-box;
+  height: calc(var(--cap) + var(--cap-stroke));
+  border: solid var(--cap-line);
+  border-width: var(--cap-stroke) 0;
+  border-bottom-color: var(--cap-ink);
+}
+
+/* Measuring arrow */
+.cap-height::after {
+  --s: calc(var(--cap-stroke) / 2);
+  --h: .075em;
+  content: "";
+  position: absolute;
+  left: calc(var(--cap-gutter) * .3);
+  bottom: var(--cap-room);
+  width: .07em;
+  height: var(--cap);
+  background: var(--cap-line);
+  clip-path: polygon(50% 0, 100% var(--h), calc(50% + var(--s)) var(--h),
+    calc(50% + var(--s)) calc(100% - var(--h)), 100% calc(100% - var(--h)), 50% 100%,
+    0 calc(100% - var(--h)), calc(50% - var(--s)) calc(100% - var(--h)),
+    calc(50% - var(--s)) var(--h), 0 var(--h));
+}
+
+/* Lines only, no arrow */
+.cap-height--bare { padding-inline: .06em; }
+.cap-height--bare::after { display: none; }
+</style>
+<style id="scene">
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: #fbe1e3; color: #4a1237; font: 15px/1.35 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+main {
+  --cap-size: 1em; --cap-room: .12em;
+  display: grid; grid-template-rows: 1fr auto; justify-content: center; row-gap: 20px;
+  min-height: 100vh; min-height: 100svh; padding: 40px 24px 32px;
+}
+main .cap-height { --cap-size: inherit; --cap-room: inherit; --cap-face: inherit; }
+header { grid-area: 1/1; justify-self: start; align-self: start; }
+h1 { margin: 0 0 4px; font: 400 32px/1.1 Georgia, Gelasio, serif; letter-spacing: -.01em; }
+header p { margin: 0; }
+
+/* Typefaces. --o: centre of the O, in em from the start of the word.
+   --rx, --ry, --ix, --iy: outer and inner curve of the O under the magnifier */
+.book, .plate {
+  --cap-face: Georgia, Gelasio, "Noto Serif", serif;
+  --o: 1.187em; --rx: 143px; --ry: 156px; --ix: 96px; --iy: 139px;
+}
+.plain, body:has(#plain:checked) .plate {
+  --cap-face: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --o: 1.111em; --rx: 148px; --ry: 159px; --ix: 107px; --iy: 122px;
+}
+.typed, body:has(#typed:checked) .plate {
+  --cap-face: "Courier New", "Liberation Mono", Courier, monospace;
+  --o: .9em; --rx: 104px; --ry: 128px; --ix: 86px; --iy: 110px;
+}
+.poster, body:has(#poster:checked) .plate {
+  --cap-face: Impact, Anton, "Arial Narrow", sans-serif;
+  --o: .84em; --rx: 102px; --ry: 175px; --ix: 37px; --iy: 132px;
+}
+
+.plate {
+  --cap-gutter: .3em; --tail: 104px; --lens: .46em; --ring: .23em; --top: .7em;
+  grid-area: 1/1; align-self: end; position: relative;
+  min-width: calc(2.4em + var(--cap-gutter) + var(--tail));
+  font: 400 min(calc((100vw - 156px) / 2.74), 49vh)/0 var(--cap-face);
+  padding-top: calc(var(--lens) + var(--ring) / 2 + .07em - var(--cap-room));
+}
+@supports (height: 1cap) { .plate { --top: 1cap; } }
+.plate > .cap-height { --cap-gutter: inherit; display: block; margin: 0; padding-right: var(--tail); }
+
+/* Labels stand on the lines, to the right of the word */
+.tag { position: absolute; right: 0; }
+.tag small { display: block; font: 500 16px/1.2 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.tag--asc { bottom: calc(var(--cap-room) + var(--top) + 7px); color: #86446f; }
+.tag--top { top: calc(100% - var(--cap-room) - var(--top) + 9px); color: #b52a18; }
+.tag--base { bottom: calc(var(--cap-room) + 7px); }
+/* In these two faces d and l stop level with the capitals */
+body:has(#plain:checked, #poster:checked) .tag--asc { display: none; }
+
+/* Magnifier, hung from the point where the O meets the line */
+.zoom { position: absolute; left: calc(var(--cap-gutter) + var(--o)); bottom: calc(var(--cap-room) + var(--top)); }
+.zoom::before, .zoom::after { content: ""; position: absolute; }
+.zoom::before { width: var(--ring); height: var(--ring); left: calc(var(--ring) / -2); bottom: calc(var(--ring) / -2); border: 2px solid; border-radius: 50%; }
+.zoom::after { width: 2px; height: .07em; left: -1px; bottom: calc(var(--ring) / 2); background: currentColor; }
+.glass {
+  position: absolute; width: var(--lens); height: var(--lens);
+  left: calc(var(--lens) / -2); bottom: calc(var(--ring) / 2 + .07em);
+  overflow: hidden; border: 3px solid; border-radius: 50%; background: #fff5f3;
+}
+.glass svg { display: block; width: 100%; height: 100%; }
+.glass ellipse { cy: calc(var(--ry) - 6px); rx: var(--rx); ry: var(--ry); fill: url(#tone); }
+.glass ellipse + ellipse { rx: var(--ix); ry: var(--iy); fill: #fff5f3; }
+
+.faces { display: flex; align-items: flex-end; gap: 44px; padding-left: 8px; }
+.faces > span { margin-right: auto; padding-bottom: 4px; }
+.pick { position: relative; display: grid; justify-items: center; row-gap: .12em; font-size: 64px; line-height: 0; cursor: pointer; border-radius: 6px; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick b { padding: 4px 12px; border-radius: 99px; font: 500 14px/1.3 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+.pick:hover b { background: #f3c5cc; }
+.pick :checked ~ b { background: #4a1237; color: #fff5f3; }
+.pick:has(:focus-visible) { outline: 2px solid #4a1237; outline-offset: 6px; }
+
+@media (max-width: 640px) {
+  main { grid-template-rows: auto 1fr auto; row-gap: 24px; padding: 28px 16px 24px; }
+  h1 { font-size: 28px; }
+  .plate { --cap-gutter: .22em; --tail: 70px; --lens: 1.6em; grid-area: 2/1; align-self: center; font-size: calc((100vw - 104px) / 2.66); }
+  .tag small { font-size: 13px; }
+  .tag--asc { bottom: calc(var(--cap-room) + var(--top) + 4px); }
+  .tag--top { top: calc(100% - var(--cap-room) - var(--top) + 6px); }
+  .tag--base { bottom: calc(var(--cap-room) + 4px); }
+  .faces { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 0; }
+  .faces > span { grid-column: 1/-1; margin: 0; padding: 0; }
+  .pick { font-size: 84px; align-self: end; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Proof 14</h1>
+    <p>Wrenfield Type Room</p>
+  </header>
+
+  <div class="plate">
+    <!-- use:start -->
+    <p class="cap-height"><span class="cap-height__word">HOld</span></p>
+    <!-- use:end -->
+    <span class="tag tag--asc"><small>ascenders</small></span>
+    <span class="tag tag--top"><small>top of H</small></span>
+    <span class="tag tag--base"><small>baseline</small></span>
+    <div class="zoom" aria-hidden="true">
+      <div class="glass">
+        <svg viewBox="-50 -50 100 100">
+          <linearGradient id="tone" gradientUnits="userSpaceOnUse" x1="0" y1="-1" x2="0" y2="1">
+            <stop offset=".5" stop-color="#bd7ba4"/><stop offset=".5" stop-color="#4a1237"/>
+          </linearGradient>
+          <ellipse/><ellipse/>
+          <path d="M-50 0h100v2.6h-100z" fill="#ff4b36"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="faces" role="radiogroup" aria-label="Typeface">
+    <span>One size, four faces</span>
+    <label class="pick book"><input type="radio" name="face" id="book" checked><span class="cap-height cap-height--bare" aria-hidden="true"><span class="cap-height__word">H</span></span><b>Book</b></label>
+    <label class="pick plain"><input type="radio" name="face" id="plain"><span class="cap-height cap-height--bare" aria-hidden="true"><span class="cap-height__word">H</span></span><b>Plain</b></label>
+    <label class="pick typed"><input type="radio" name="face" id="typed"><span class="cap-height cap-height--bare" aria-hidden="true"><span class="cap-height__word">H</span></span><b>Typewriter</b></label>
+    <label class="pick poster"><input type="radio" name="face" id="poster"><span class="cap-height cap-height--bare" aria-hidden="true"><span class="cap-height__word">H</span></span><b>Poster</b></label>
+  </div>
+</main>
+</body>
+</html>

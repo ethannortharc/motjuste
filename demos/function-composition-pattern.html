@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From paper square to kite</title>
+<style id="scene">
+html,body{margin:0;background:#b7dbe8}
+svg{display:block;width:100%;height:100vh}
+.defs{position:absolute;width:0;height:0}
+.wide{min-height:520px}
+.tall{display:none;min-height:780px}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:34px;text-anchor:middle;fill:#10304b}
+.tall text{font-size:22px}
+.tall .m text{font-size:17px}
+.n text,text.name{fill:#fff}
+text.name{font-size:78px;font-weight:700;letter-spacing:-2px;text-anchor:start}
+.tall text.name{font-size:54px;letter-spacing:-1px;text-anchor:middle}
+text.c{font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;font-size:21px;font-weight:600;text-anchor:start}
+.tall text.c{font-size:15px}
+text.e,.tall text.e{text-anchor:end}
+text.pale{fill:#b7dbe8}
+.m{color:#3f86ac;fill:#fff}
+.n{fill:#10304b}
+.y{color:#ffc928}.p{color:#ff8fb0}.g{color:#35a878}
+.shell{fill:#10304b;fill-rule:evenodd}
+.rim{fill:none;stroke:#10304b;stroke-width:12}
+.tall .rim{stroke-width:8}
+.join{fill:#fff;stroke:#10304b;stroke-width:5}
+.down{fill:none;stroke:#10304b;stroke-width:3}
+.k{color:#ee3f25;animation:across 15s ease-in-out infinite}
+.tall .k{animation-name:downward}
+.r{animation:turn 15s linear infinite}
+.s{animation:stripe 15s linear infinite}
+.t{transform-origin:0 55px;animation:tail 15s ease-out infinite}
+/* five papers, one step apart, so every stage is always filled */
+.k:nth-child(1),.k:nth-child(1) *{animation-delay:-1.35s}
+.k:nth-child(2),.k:nth-child(2) *{animation-delay:-4.35s}
+.k:nth-child(3),.k:nth-child(3) *{animation-delay:-7.35s}
+.k:nth-child(4),.k:nth-child(4) *{animation-delay:-10.35s}
+.k:nth-child(5),.k:nth-child(5) *{animation-delay:-13.35s}
+@keyframes across{
+0%,12%{transform:translate(-300px,0) scale(1)}
+20%,32%{transform:translate(0,0) scale(1)}
+40%,52%{transform:translate(330px,0) scale(1)}
+60%,72%{transform:translate(660px,0) scale(1)}
+80%,92%{transform:translate(1026px,0) scale(1.55)}
+100%{transform:translate(1300px,-90px) scale(1.55)}}
+@keyframes downward{
+0%,12%{transform:translate(0,-14px) scale(.55);opacity:0}
+20%,32%{transform:translate(0,0) scale(.55);opacity:1}
+40%,52%{transform:translate(0,120px) scale(.55);opacity:1}
+60%,72%{transform:translate(0,240px) scale(.55);opacity:1}
+80%,92%{transform:translate(0,386px) scale(.78);opacity:1}
+100%{transform:translate(0,400px) scale(.78);opacity:0}}
+@keyframes turn{0%,35%{transform:rotate(0)}37%,100%{transform:rotate(45deg)}}
+@keyframes stripe{0%,55.9%{opacity:0}56%,100%{opacity:1}}
+@keyframes tail{0%,79%{transform:scale(1,0)}83%,100%{transform:scale(1,1)}}
+@media (max-width:760px),(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+@media (prefers-reduced-motion:reduce){.k,.k *{animation-play-state:paused!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<path id="q" fill="currentColor" d="M-39-39h78v78h-78z"/>
+<path id="l" fill="none" stroke="#10304b" stroke-width="9" d="M-39-20h78M-39 0h78M-39 20h78"/>
+<g id="s"><use href="#q"/><use href="#l"/></g>
+<g id="d"><use href="#q" transform="rotate(45)"/></g>
+<g id="t"><path fill="none" stroke="#10304b" stroke-width="3.5" d="M0 55c16 11 16 20 0 32s-16 20 0 32 12 16 4 27"/><path fill="currentColor" d="M0 87l-13-8v16zM0 87l13-8v16zM0 119l-13-8v16zM0 119l13-8v16z"/></g>
+<g id="dt"><use href="#d"/><use href="#t"/></g>
+<g id="z"><use href="#s" transform="rotate(45)"/><use href="#t"/></g>
+<path id="p" d="M0-92H330V-72A72 72 0 0 0 330 72V92H0V72A72 72 0 0 0 0-72z"/>
+<path id="v" d="M-120 0H-40A40 40 0 0 0 40 0H120V120H40A40 40 0 0 0-40 120H-120z"/>
+<path id="w" d="M-52 0H-20A20 20 0 0 0 20 0H52V80H20A20 20 0 0 0-20 80H-52z"/>
+<path id="a" d="M0 0v21M-7 14l7 8 7-8"/>
+<path id="S" d="M0-205H990V-72A72 72 0 0 0 990 72V112H0V72A72 72 0 0 0 0-72zM258 0a72 72 0 1 0 144 0a72 72 0 1 0-144 0zM588 0a72 72 0 1 0 144 0a72 72 0 1 0-144 0z"/>
+<path id="V" d="M-203 0H-40A40 40 0 0 0 40 0H133V360H40A40 40 0 0 0-40 360H-203zM-40 120a40 40 0 1 0 80 0a40 40 0 1 0-80 0zM-40 240a40 40 0 1 0 80 0a40 40 0 1 0-80 0z"/>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Three small functions, turn, stripe and addTail, are joined into one called makeKite. A paper square goes in and a striped kite with a tail comes out.">
+<text class="c" x="124" y="44">Three small functions, each tested alone</text>
+<g class="m" transform="translate(295 125) scale(.55)"><use href="#p" x="-165"/><use href="#q" x="-165"/><use href="#d" x="165"/><text y="11">turn</text></g>
+<g class="m" transform="translate(625 125) scale(.55)"><use href="#p" x="-165"/><use href="#q" x="-165"/><use href="#s" x="165"/><text y="11">stripe</text></g>
+<g class="m" transform="translate(955 125) scale(.55)"><use href="#p" x="-165"/><use href="#d" x="-165"/><use href="#dt" x="165"/><text y="11">addTail</text></g>
+<g class="down"><use href="#a" x="295" y="187"/><use href="#a" x="625" y="187"/><use href="#a" x="955" y="187"/></g>
+
+<g transform="translate(130 430)">
+<g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+</g>
+<use class="shell" href="#S"/>
+<g class="join"><use href="#p"/><use href="#p" x="330"/><use href="#p" x="660"/></g>
+<use class="rim" href="#S"/>
+<text x="165" y="11">turn</text><text x="495" y="11">stripe</text><text x="825" y="11">addTail</text>
+<text class="name" x="26" y="-123">makeKite</text>
+<text class="c e pale" x="962" y="-123">joined: one new function</text>
+</g>
+
+<text class="c" x="124" y="602">Use it again, on any paper</text>
+<g class="m n y" transform="translate(295 688) scale(.62)"><use href="#p" x="-165"/><use href="#q" x="-165"/><use href="#z" x="165"/><text y="11">makeKite</text></g>
+<g class="m n p" transform="translate(625 688) scale(.62)"><use href="#p" x="-165"/><use href="#q" x="-165"/><use href="#z" x="165"/><text y="11">makeKite</text></g>
+<g class="m n g" transform="translate(955 688) scale(.62)"><use href="#p" x="-165"/><use href="#q" x="-165"/><use href="#z" x="165"/><text y="11">makeKite</text></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three small functions, turn, stripe and addTail, are joined into one called makeKite. A paper square goes in at the top and a striped kite comes out below.">
+<text class="c" x="20" y="32">Three small functions, each tested alone</text>
+<g class="m" transform="translate(72 66)"><use href="#w"/><use href="#q" transform="scale(.28)"/><use href="#d" transform="translate(0 80) scale(.28)"/><text y="46">turn</text></g>
+<g class="m" transform="translate(195 66)"><use href="#w"/><use href="#q" transform="scale(.28)"/><use href="#s" transform="translate(0 80) scale(.28)"/><text y="46">stripe</text></g>
+<g class="m" transform="translate(318 66)"><use href="#w"/><use href="#d" transform="scale(.28)"/><use href="#dt" transform="translate(0 80) scale(.28)"/><text y="46">addTail</text></g>
+<g class="down"><use href="#a" x="72" y="201"/><use href="#a" x="180" y="201"/><use href="#a" x="318" y="201"/></g>
+
+<g transform="translate(227 240)">
+<g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+<g class="k"><g class="r"><use href="#q"/><use class="s" href="#l"/></g><use class="t" href="#t"/></g>
+</g>
+<use class="shell" href="#V"/>
+<g class="join"><use href="#v"/><use href="#v" y="120"/><use href="#v" y="240"/></g>
+<use class="rim" href="#V"/>
+<text y="67">turn</text><text y="187">stripe</text><text y="307">addTail</text>
+<text class="name" transform="translate(-143 180) rotate(-90)">makeKite</text>
+</g>
+
+<text class="c" x="20" y="632">Use it again,</text>
+<text class="c e" x="374" y="632">on any paper</text>
+<g class="m n y" transform="translate(72 664)"><use href="#w"/><use href="#q" transform="scale(.28)"/><use href="#z" transform="translate(0 80) scale(.28)"/><text y="46">makeKite</text></g>
+<g class="m n p" transform="translate(322 664)"><use href="#w"/><use href="#q" transform="scale(.28)"/><use href="#z" transform="translate(0 80) scale(.28)"/><text y="46">makeKite</text></g>
+</svg>
+</body>
+</html>

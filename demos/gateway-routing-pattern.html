@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Ferries: one address, four machines</title>
+<style id="scene">
+:root{--ink:#14273d;--sea:#d9e6e2;--in:#b7cdc8;--r:#f2683f;--y:#f6bf31;--b:#64a3f2;--w:#fbfdfb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sea)}
+main{height:100vh;overflow:hidden}
+svg{display:block;width:100%;height:100%;overflow:visible;font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.m{display:none}
+.zone{fill:var(--in)}
+.r{fill:var(--r)}.y{fill:var(--y)}.b{fill:var(--b)}
+.l{fill:none;stroke-width:16;stroke-linejoin:round}
+.l.r{stroke:var(--r)}.l.y{stroke:var(--y)}.l.b{stroke:var(--b)}
+.l.k{stroke:var(--ink)}.l.w1{stroke:var(--w)}
+.fork{fill:var(--w);stroke:var(--ink);stroke-width:5}
+.screen{fill:var(--w);stroke:var(--ink);stroke-width:7}
+.new{stroke:var(--ink);stroke-width:5}
+.mono{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.h{font-weight:700}
+.on{fill:var(--w)}.dim{fill:#c3d4e2}.ty{fill:var(--y)}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.p rect,.p circle{stroke:var(--ink);stroke-width:4}
+.p text{fill:var(--ink);font-size:20px;font-weight:600;text-anchor:middle}
+.p{animation:12s linear infinite}
+
+.d .p1{transform:translate(640px,295px);animation-name:red}
+.d .p2{transform:translate(800px,400px);animation-name:one;animation-delay:-3s}
+.d .p3{transform:translate(345px,400px);animation-name:blue;animation-delay:-6s}
+.d .p4{transform:translate(1060px,460px);animation-name:two;animation-delay:-9s}
+@keyframes red{0%{transform:translate(140px,400px)}31.7%,35.7%{transform:translate(580px,400px)}53.1%{transform:translate(700px,190px)}79%,100%{transform:translate(1060px,190px)}}
+@keyframes blue{0%{transform:translate(140px,400px)}31.7%,35.7%{transform:translate(580px,400px)}53.1%{transform:translate(700px,610px)}79%,100%{transform:translate(1060px,610px)}}
+@keyframes one{0%{transform:translate(140px,400px)}31.7%,35.7%{transform:translate(580px,400px)}59.1%{transform:translate(905px,400px)}64.3%{transform:translate(945px,340px)}72.6%,100%{transform:translate(1060px,340px)}}
+@keyframes two{0%{transform:translate(140px,400px)}31.7%,35.7%{transform:translate(580px,400px)}59.1%{transform:translate(905px,400px)}64.3%{transform:translate(945px,460px)}72.6%,100%{transform:translate(1060px,460px)}}
+
+.m .p1{transform:translate(104px,365px);animation-name:mred}
+.m .p2{transform:translate(162px,560px);animation-name:mone;animation-delay:-3s}
+.m .p3{transform:translate(162px,205px);animation-name:mblue;animation-delay:-6s}
+.m .p4{transform:translate(239px,680px);animation-name:mtwo;animation-delay:-9s}
+@keyframes mred{0%{transform:translate(162px,100px)}26.3%,30.3%{transform:translate(162px,325px)}46.8%{transform:translate(46px,405px)}79%,100%{transform:translate(46px,680px)}}
+@keyframes mblue{0%{transform:translate(162px,100px)}26.3%,30.3%{transform:translate(162px,325px)}46.8%{transform:translate(278px,405px)}60.3%{transform:translate(278px,520px)}69.4%{transform:translate(333px,575px)}81.7%,100%{transform:translate(333px,680px)}}
+@keyframes mone{0%{transform:translate(162px,100px)}26.3%,30.3%{transform:translate(162px,325px)}71.8%,100%{transform:translate(162px,680px)}}
+@keyframes mtwo{0%{transform:translate(162px,100px)}26.3%,30.3%{transform:translate(162px,325px)}53.1%{transform:translate(162px,520px)}64.2%{transform:translate(239px,575px)}76.5%,100%{transform:translate(239px,680px)}}
+
+@media (max-width:899px){
+.d{display:none}.m{display:block}
+main{min-height:760px}
+.m .l{stroke-width:11}
+.m .screen{stroke-width:5}.m .new{stroke-width:4}
+.m .p *{stroke-width:3}
+}
+@media (prefers-reduced-motion:reduce){.d .p,.m .p{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="d" viewBox="0 0 1280 800" role="img" aria-label="A ferry app sends every request to skerry.example. The front door reads the path and sends each request to Tickets, one of two Sailings machines, or Freight. The second Sailings machine is new today and the app did not change.">
+<rect class="zone" x="690" y="-2000" width="4000" height="5000"/>
+<path class="l k" d="M200 400H510"/>
+<rect x="500" y="90" width="380" height="620"/>
+<path class="l w1" d="M500 400H580"/>
+<path class="l r" d="M580 400L700 190H1000"/>
+<path class="l b" d="M580 400L700 610H1000"/>
+<path class="l y" d="M580 400H905L945 340H1000M905 400L945 460H1000"/>
+<circle class="fork" cx="580" cy="400" r="19"/>
+
+<g class="p p1"><rect class="r" x="-64" y="-16" width="128" height="32" rx="16"/><text class="mono" y="6">/tickets</text></g>
+<g class="p p2"><rect class="y" x="-64" y="-16" width="128" height="32" rx="16"/><text class="mono" y="6">/sailings</text></g>
+<g class="p p3"><rect class="b" x="-64" y="-16" width="128" height="32" rx="16"/><text class="mono" y="6">/freight</text></g>
+<g class="p p4"><rect class="y" x="-64" y="-16" width="128" height="32" rx="16"/><text class="mono" y="6">/sailings</text></g>
+
+<rect class="screen" x="50" y="240" width="160" height="320" rx="24"/>
+<rect class="r" x="66" y="264" width="128" height="78"/>
+<rect class="y" x="66" y="350" width="128" height="104"/>
+<rect class="b" x="66" y="462" width="128" height="74"/>
+<g font-size="19" class="h"><text x="78" y="294">Ticket</text><text x="78" y="380">Sailings</text><text x="78" y="492">Freight</text></g>
+<g font-size="16"><text x="78" y="320">to Orrin</text><text x="78" y="406">14:20</text><text x="78" y="432">16:05</text><text x="78" y="518">2 crates</text></g>
+<g font-size="20" class="mid"><text x="130" y="598">Same app,</text><text x="130" y="624">no update</text></g>
+
+<text class="mono h" x="232" y="366" font-size="28">skerry.example</text>
+<g font-size="20"><text x="232" y="446">the only address</text><text x="232" y="472">the app knows</text></g>
+
+<text class="on h" x="526" y="140" font-size="28">Front door</text>
+<g class="dim" font-size="19"><text x="526" y="656">reads the path,</text><text x="526" y="682">picks the lane</text></g>
+<g class="mono h" font-size="28"><text class="r" x="704" y="162">/tickets</text><text class="y" x="704" y="372">/sailings</text><text class="b" x="704" y="654">/freight</text></g>
+
+<rect class="r" x="990" y="140" width="245" height="100"/>
+<rect class="y" x="990" y="288" width="245" height="100"/>
+<rect class="y new" x="990" y="412" width="245" height="100"/>
+<rect class="b" x="990" y="560" width="245" height="100"/>
+<g class="h" font-size="31"><text x="1012" y="186">Tickets</text><text x="1012" y="334">Sailings 1</text><text x="1012" y="456">Sailings 2</text><text x="1012" y="606">Freight</text></g>
+<g class="mono" font-size="19"><text x="1012" y="218">10.0.3.7</text><text x="1012" y="366">10.0.3.8</text><text x="1012" y="638">10.0.3.5</text></g>
+<rect x="1012" y="468" width="116" height="30"/>
+<text class="ty h mid" x="1070" y="489" font-size="18">new today</text>
+</svg>
+
+<svg class="m" viewBox="0 0 390 800" role="img" aria-label="A ferry app sends every request to skerry.example. The front door reads the path and sends each request to Tickets, one of two Sailings machines, or Freight. The second Sailings machine is new today and the app did not change.">
+<rect class="zone" x="-2000" y="375" width="5000" height="3000"/>
+<path class="l k" d="M162 120V240"/>
+<rect x="14" y="232" width="362" height="258"/>
+<path class="l w1" d="M162 232V325"/>
+<path class="l r" d="M162 325L46 405V650"/>
+<path class="l b" d="M162 325L278 405V520L333 575V650"/>
+<path class="l y" d="M162 325V650M162 520L239 575V650"/>
+<circle class="fork" cx="162" cy="325" r="14"/>
+
+<g class="p p1"><circle class="r" r="12"/></g>
+<g class="p p2"><circle class="y" r="12"/></g>
+<g class="p p3"><circle class="b" r="12"/></g>
+<g class="p p4"><circle class="y" r="12"/></g>
+
+<rect class="screen" x="22" y="-40" width="280" height="168" rx="22"/>
+<rect class="r" x="34" y="18" width="80" height="90"/>
+<rect class="y" x="122" y="18" width="80" height="90"/>
+<rect class="b" x="210" y="18" width="80" height="90"/>
+<g font-size="15" class="h"><text x="42" y="42">Ticket</text><text x="130" y="42">Sailings</text><text x="218" y="42">Freight</text></g>
+<g font-size="14"><text x="42" y="66">to Orrin</text><text x="130" y="66">14:20</text><text x="130" y="88">16:05</text><text x="218" y="66">2 crates</text></g>
+
+<g font-size="14" class="end"><text x="140" y="172">Same app,</text><text x="140" y="192">no update</text></g>
+<text class="mono h" x="184" y="172" font-size="17">skerry.example</text>
+<g font-size="14"><text x="184" y="193">the only address</text><text x="184" y="211">the app knows</text></g>
+
+<text class="on h" x="190" y="263" font-size="20">Front door</text>
+<g class="dim" font-size="14"><text x="190" y="284">reads the path,</text><text x="190" y="302">picks the lane</text></g>
+<g class="mono h" font-size="15"><text class="r" x="63" y="456">/tickets</text><text class="y" x="179" y="456">/sailings</text><text class="b" x="295" y="456">/freight</text></g>
+
+<rect class="r" x="14" y="640" width="80" height="110"/>
+<rect class="y" x="102" y="640" width="86" height="110"/>
+<rect class="y new" x="198" y="642" width="84" height="106"/>
+<rect class="b" x="292" y="640" width="84" height="110"/>
+<g class="h mid" font-size="15"><text x="54" y="684">Tickets</text><text x="145" y="684">Sailings 1</text><text x="240" y="684">Sailings 2</text><text x="334" y="684">Freight</text></g>
+<g class="mono mid" font-size="13"><text x="54" y="718">10.0.3.7</text><text x="145" y="718">10.0.3.8</text><text x="334" y="718">10.0.3.5</text></g>
+<rect x="203" y="702" width="74" height="24"/>
+<text class="ty h mid" x="240" y="718" font-size="13">new today</text>
+</svg>
+</main>
+</body>
+</html>

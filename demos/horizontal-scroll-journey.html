@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saltward</title>
+<style id="core">
+/* One number, --hsj-at, runs 0 to 5: intro, chapters 1-4, outro. Everything else is derived from it.
+   Without any animation it rests on chapter 2. */
+@property --hsj-at { syntax: "<number>"; inherits: true; initial-value: 2 }
+@property --hsj-n { syntax: "<integer>"; inherits: true; initial-value: 2 }
+.horizontal-scroll-journey {
+  --height: 640px;                 /* scroll box; 100svh makes it the whole page */
+  --w: min(680px, 100cqw - 70px);  /* chapter width; what is left over shows the neighbours */
+  --h: 55cqh;                      /* chapter height */
+  --top: 16cqh;                    /* space above the current chapter */
+  --page: #e4edea;                 /* page colour */
+  --fade: rgb(228 237 234 / .64);  /* veil over everything but the current chapter */
+  --ink: #11343b;                  /* text on the page colour */
+  --accent: #ff6b4a;               /* progress */
+  --length: 500%;                  /* scroll distance: 100% per step */
+  --run: 1s linear both; --by: --hsj; /* driven by the reader's scroll */
+  /* a size container has no width of its own, so it is stated: this keeps it open inside flex and grid parents */
+  box-sizing: border-box; width: 100%; min-width: 320px; height: var(--height); container-type: size;
+  position: relative; overflow: hidden auto;
+  scroll-timeline: --hsj block; background: var(--page); color: var(--ink);
+  font: 16px/1.4 "Avenir Next", Seravek, "Gill Sans Nova", Ubuntu, Calibri, system-ui, sans-serif;
+}
+/* --play runs by itself; remove the class to hand it to the scroll wheel */
+.horizontal-scroll-journey--play { --run: 36s cubic-bezier(.8,0,.2,1) -13.8s infinite; --by: auto; --length: 0% }
+@supports not (animation-timeline: scroll()) {
+  .horizontal-scroll-journey { --run: 36s cubic-bezier(.8,0,.2,1) -13.8s infinite; --length: 0% }
+}
+.horizontal-scroll-journey:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px }
+.horizontal-scroll-journey :is(h2, h3, p, ol) { margin: 0; padding: 0; list-style: none }
+.horizontal-scroll-journey__stage { animation: hsj-travel var(--run); animation-timeline: var(--by) }
+.horizontal-scroll-journey__stage > * {
+  --x: clamp(0, var(--hsj-at) - 1, 3);
+  --y: (min(1, var(--hsj-at)) + max(0, var(--hsj-at) - 4));
+}
+.horizontal-scroll-journey__world { width: var(--w); margin: 0 auto }
+.horizontal-scroll-journey__panel { position: relative; height: var(--h) }
+.horizontal-scroll-journey__panel > svg { display: block; width: 100%; height: 100% }
+.horizontal-scroll-journey__copy { position: absolute; inset: auto 24px 20px; color: #fff; text-wrap: balance }
+.horizontal-scroll-journey__copy h3 { font-size: 26px; line-height: 1.2 }
+.horizontal-scroll-journey__copy b { color: #ff9376; margin-right: .2em }
+.horizontal-scroll-journey__copy--top { inset: 20px 24px auto; color: inherit; text-align: center }
+.horizontal-scroll-journey__copy h2 { font-size: clamp(42px, 7cqw, 58px); line-height: 1.05; letter-spacing: -.03em }
+.horizontal-scroll-journey__current { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+.horizontal-scroll-journey__current :first-child { stroke-dasharray: 12 14 }
+.horizontal-scroll-journey__window { display: none }
+.horizontal-scroll-journey__progress {
+  position: sticky; bottom: 0; display: grid; justify-items: center; padding: 16px; background: var(--page);
+}
+.horizontal-scroll-journey__progress > * { grid-area: 1 / 1 }
+.horizontal-scroll-journey__progress svg { width: min(860px, 100%); fill: none; stroke: #afc7c4; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round }
+.horizontal-scroll-journey__progress p { align-self: end; font-size: clamp(15px, 2cqw, 21px); line-height: 1.2; font-weight: 700 }
+.horizontal-scroll-journey__progress b { counter-reset: hsj var(--hsj-n) }
+.horizontal-scroll-journey__progress b::before { content: counter(hsj) }
+.horizontal-scroll-journey__fill { stroke: var(--accent); stroke-dasharray: 680; stroke-dashoffset: calc(680px - var(--y) * 40px - var(--x) * 200px) }
+.horizontal-scroll-journey__head { fill: var(--accent); stroke: #fff; stroke-width: 4; translate: calc(var(--x) * 200px) calc(var(--y) * 40px) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .horizontal-scroll-journey::after { content: ""; display: block; height: var(--length) }
+  .horizontal-scroll-journey__stage { position: sticky; top: 0; height: 100%; overflow: clip }
+  .horizontal-scroll-journey__world, .horizontal-scroll-journey__window {
+    display: block; position: absolute; top: var(--top); inset-inline: 0; margin-inline: auto; width: var(--w);
+  }
+  .horizontal-scroll-journey__world { translate: calc(var(--x) * -100%) calc(var(--y) * -100% / 3); will-change: translate }
+  .horizontal-scroll-journey--play .horizontal-scroll-journey__world { animation: hsj-in var(--run) }
+  .horizontal-scroll-journey__track { display: flex }
+  .horizontal-scroll-journey__track > * { flex: 0 0 100% }
+  .horizontal-scroll-journey__track + * { margin-left: 300% }
+  .horizontal-scroll-journey__copy { opacity: calc(1 - 5 * max(var(--hsj-at) - var(--i), var(--i) - var(--hsj-at))) }
+  .horizontal-scroll-journey__window { height: var(--h); border-radius: 14px; box-shadow: 0 0 0 3px var(--ink), 0 0 0 200vmax var(--fade) }
+  .horizontal-scroll-journey__traveller {
+    position: absolute; left: 50%; top: 47.5%; width: clamp(104px, 13cqw, 156px); translate: -50% -50%; overflow: visible;
+    rotate: calc(90deg * (1 - clamp(0, (var(--hsj-at) - .7) * 3.34, 1) + clamp(0, (var(--hsj-at) - 4) * 3, 1)));
+  }
+  .horizontal-scroll-journey__progress { position: absolute; inset: auto 0 0 }
+}
+@media (prefers-reduced-motion: reduce) { /* a plain column to read downwards */
+  .horizontal-scroll-journey { --run: 1s linear both; --by: --hsj; --h: 300px }
+  .horizontal-scroll-journey__panel { margin-block: 16px; border-radius: 14px; overflow: hidden }
+  @supports not (animation-timeline: scroll()) { .horizontal-scroll-journey { --run: 1s paused both } }
+}
+@keyframes hsj-travel {
+  0% { --hsj-at: 0; --hsj-n: 1 } 20% { --hsj-at: 1; --hsj-n: 1 } 40% { --hsj-at: 2; --hsj-n: 2 }
+  60% { --hsj-at: 3; --hsj-n: 3 } 80% { --hsj-at: 4; --hsj-n: 4 } 100% { --hsj-at: 5; --hsj-n: 4 }
+}
+@keyframes hsj-in { 0% { opacity: 0 } 5%, 100% { opacity: 1 } }
+</style>
+<style id="scene">
+body { margin: 0; background: #e4edea }
+.scene .horizontal-scroll-journey { --height: 100vh; --height: 100svh }
+.scene .horizontal-scroll-journey__window {
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 0 0 3px var(--ink), 0 26px 50px 4px rgb(17 52 59 / .35), 0 0 0 200vmax var(--fade);
+}
+.scene .horizontal-scroll-journey__window::before {
+  content: "saltward.example"; position: absolute; inset: auto 0 100%; height: 36px;
+  font-size: 13px; line-height: 36px; font-weight: 600; text-align: center;
+  border-radius: 14px 14px 0 0; box-shadow: 0 0 0 3px var(--ink);
+  background: linear-gradient(90deg, #fff 14px, #0000 0 68px, #fff 0),
+    radial-gradient(circle, var(--ink) 4.5px, #fff 5.2px) 14px 0 / 18px 36px;
+}
+.switch {
+  position: fixed; z-index: 1; top: 22px; right: 28px; display: none; align-items: center; gap: 8px;
+  padding: 8px 14px 8px 10px; border-radius: 99px; background: #11343b; color: #fff; cursor: pointer;
+  font: 600 14px/1.3 "Avenir Next", Seravek, "Gill Sans Nova", Ubuntu, Calibri, system-ui, sans-serif;
+}
+.switch input { width: 17px; height: 17px; margin: 0; accent-color: #ff6b4a }
+.switch:focus-within { outline: 3px solid #ff6b4a; outline-offset: 2px }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) { .switch { display: flex } }
+  .scene:has(.switch :checked) .horizontal-scroll-journey { --run: 1s linear both; --by: --hsj; --length: 500% }
+  .scene .horizontal-scroll-journey__traveller :first-child { transform-origin: 26px 25px; animation: tail .9s ease-in-out infinite alternate }
+}
+@keyframes tail { to { transform: scaleX(.62) } }
+</style>
+</head>
+<body>
+<main class="scene">
+<label class="switch"><input type="checkbox">Scroll it yourself</label>
+<!-- use:start -->
+<section class="horizontal-scroll-journey horizontal-scroll-journey--play" tabindex="0" aria-label="Saltward, a salmon's journey">
+<div class="horizontal-scroll-journey__stage">
+<div class="horizontal-scroll-journey__world">
+  <header class="horizontal-scroll-journey__panel">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:#bfe0e8" aria-hidden="true">
+      <path fill="#9cc7d2" d="M0 260 90 170l80 90 60-60v200H0zM600 230l-80-70-110 110v130h190z"/>
+      <path fill="#2f6470" d="m90 400 40-110 30-20 30-110 60-14h100l62 18 24 90 40 36 34 110z"/>
+      <path fill="#fff" d="m190 160 60-14v40l-24-12-20 24-26-6zM350 146l62 18 12 44-26-16-22 14-26-30z"/>
+      <path fill="#62c0ca" d="M240 146h120l10 254H230z"/>
+      <path stroke="#b9ebee" stroke-width="7" d="m262 150-6 250M340 150l6 250"/>
+      <g class="horizontal-scroll-journey__current"><path d="M300 160v240"/><path d="m286 346 14 15 14-15"/></g>
+    </svg>
+    <div class="horizontal-scroll-journey__copy horizontal-scroll-journey__copy--top" style="--i:0"><h2>Saltward</h2><p>One salmon, four chapters, 900 miles of river.</p></div>
+  </header>
+  <ol class="horizontal-scroll-journey__track">
+    <li class="horizontal-scroll-journey__panel">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:#d3e9ee" aria-hidden="true">
+        <path fill="#a3cbd5" d="M0 160V80l50-40 60 70 30 50zM600 160V60l-40-30-60 80-30 50z"/>
+        <path fill="#2f6470" d="M90 0h420l20 60 26 24 24 78H20l20-66 34-30z"/>
+        <path fill="#3fabb7" d="M0 158h600v100H0z"/>
+        <path fill="#62c0ca" d="M230 0h140l12 165H218z"/>
+        <path stroke="#b9ebee" stroke-width="7" d="m256 0-8 160M346 0l8 160"/>
+        <path fill="#fff" d="M190 168q16-24 40-10 18-22 40-6 24-16 42 2 20-18 40 2 26-12 44 12z"/>
+        <path fill="#16424a" d="M0 236q90-14 180 4t200 2 220 0v158H0z"/>
+        <path stroke="#ff9376" stroke-width="10" stroke-linecap="round" d="M70 238h0m15 4h0m-7-10h0m22 9h0"/>
+        <g class="horizontal-scroll-journey__current"><path d="M300 0v190h300"/><path d="m520 176 14 14-14 14"/></g>
+      </svg>
+      <div class="horizontal-scroll-journey__copy" style="--i:1"><h3><b>1</b>Snowmelt</h3><p>She hatches under cold gravel, no longer than a fingernail.</p></div>
+    </li>
+    <li class="horizontal-scroll-journey__panel">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:#e3efca" aria-hidden="true">
+        <pattern id="hsj-pines" y="58" width="92" height="102" patternUnits="userSpaceOnUse">
+          <path id="hsj-pine" fill="#2d6a4c" d="m25 4 19 40h-9l13 32H30v26H20V76H2l13-32H6z"/>
+          <use href="#hsj-pine" transform="translate(48 36) scale(.66)"/>
+        </pattern>
+        <path fill="#a5ca94" d="M0 160V80q120-70 270-10t330-40v130z"/>
+        <path fill="url(#hsj-pines)" d="M0 58h600v102H0z"/>
+        <path fill="#2794a0" d="M0 156h600v104H0z"/>
+        <path fill="#1c4436" d="M396 166q8-34 42-32 34 0 42 32zM84 162q8-20 28-18 22 0 28 18z"/>
+        <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M20 170q22-14 44 0t44 0 44 0M372 170q22-14 44 0t44 0 44 0M190 226q18-10 36 0t36 0M440 224q18-10 36 0t36 0"/>
+        <path fill="#1c4436" d="M0 242q120 14 260 2t340 6v150H0z"/>
+        <g class="horizontal-scroll-journey__current"><path d="M0 190h600"/><path d="m520 176 14 14-14 14"/></g>
+      </svg>
+      <div class="horizontal-scroll-journey__copy" style="--i:2"><h3><b>2</b>White water</h3><p>The current takes her tail first, past eleven hundred pines.</p></div>
+    </li>
+    <li class="horizontal-scroll-journey__panel">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:radial-gradient(circle at 70% 20%,#ff8a5c 0 36px,#fbdcae 37px)" aria-hidden="true">
+        <pattern id="hsj-reeds" y="96" width="34" height="62" patternUnits="userSpaceOnUse">
+          <path fill="none" stroke="#7d6430" stroke-width="3" d="M8 62Q10 30 3 12M18 62q0-34 6-58M28 62q0-24-2-38"/>
+          <path stroke="#5a3f22" stroke-width="6" stroke-linecap="round" d="m23 6-1 12"/>
+        </pattern>
+        <path fill="none" stroke="#7d4a35" stroke-width="3" stroke-linecap="round" d="M250 58q10-11 18 0 8-11 18 0M300 84q8-9 14 0 6-9 14 0"/>
+        <path fill="#e3b072" d="M0 134q160-24 330 2t270-6v30H0z"/>
+        <path fill="url(#hsj-reeds)" d="M0 96h204v62H0zM476 96h124v62H476z"/>
+        <path fill="#1f809b" d="M0 150h600v120H0z"/>
+        <path stroke="#ffb98c" stroke-width="5" stroke-linecap="round" d="M380 160h80m-56 11h34"/>
+        <path fill="#4b3a2b" d="M0 250q150-14 300 2t300 8v140H0z"/>
+        <g class="horizontal-scroll-journey__current"><path d="M0 190h600"/><path d="m520 176 14 14-14 14"/></g>
+      </svg>
+      <div class="horizontal-scroll-journey__copy" style="--i:3"><h3><b>3</b>Where it turns salt</h3><p>Two weeks in the reeds, learning to breathe the sea.</p></div>
+    </li>
+    <li class="horizontal-scroll-journey__panel">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:radial-gradient(circle at 24% 16%,#fff1cf 0 22px,#8496cd 23px)" aria-hidden="true">
+        <path fill="#23365f" d="M462 150q8-40-4-64-30 2-40-22 32-6 46 14 14-20 46-14-10 24-40 22-2 34 10 64z"/>
+        <path fill="#1c7397" d="M0 145q38-12 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0v255H0z"/>
+        <path fill="#125680" d="M0 225q75-16 150 0t150 0 150 0 150 0v175H0z"/>
+        <path fill="#0b3a60" d="M0 262q150 16 300 0t300 0v138H0z"/>
+        <g class="horizontal-scroll-journey__current"><path d="M0 190h300v60"/><path d="m286 242 14 15 14-15"/></g>
+      </svg>
+      <div class="horizontal-scroll-journey__copy" style="--i:4"><h3><b>4</b>Open water</h3><p>No banks now. Three winters of dark blue and herring.</p></div>
+    </li>
+  </ol>
+  <footer class="horizontal-scroll-journey__panel">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="none" style="background:#0b3a60" aria-hidden="true">
+      <path fill="#082c4c" d="M0 100q150 20 300 0t300 0v300H0z"/>
+      <path fill="#051f38" d="M0 250q75-14 150 0t150 0 150 0 150 0v150H0z"/>
+      <path stroke="#7fd6de" stroke-width="5" stroke-linecap="round" d="M90 150h0m60 60h0m-90 10h0m400-90h0m70 70h0m-100 24h0"/>
+      <g class="horizontal-scroll-journey__current"><path d="M300 0v190"/><path d="m286 80 14 15 14-15"/></g>
+    </svg>
+    <div class="horizontal-scroll-journey__copy" style="--i:5"><h3>Field notes</h3><p>River map, tide tables, and the people who count the fish.</p></div>
+  </footer>
+</div>
+<div class="horizontal-scroll-journey__window">
+  <svg class="horizontal-scroll-journey__traveller" viewBox="0 0 120 50" aria-hidden="true">
+    <path fill="#e04e30" d="M28 25 3 6q8 19 0 38z"/>
+    <path fill="#e04e30" d="M52 11q12-14 32-5l4 8zM54 39l-8 10 22-6z"/>
+    <path fill="#ff6b4a" d="M18 25C38 5 80 1 117 26 82 47 40 45 18 25z"/>
+    <path fill="#ffdccb" d="M30 33c30 12 62 10 87-7-28 6-58 9-87 7z"/>
+    <path fill="none" stroke="#a5301a" stroke-width="3.4" stroke-linecap="round" d="M44 19h0m11-4h0m3 8h0m11-9h0m6 7h0m-35 5h0M91 15q-6 9-1 19"/>
+    <circle cx="102" cy="22" r="3" fill="#11343b"/>
+  </svg>
+</div>
+<div class="horizontal-scroll-journey__progress">
+  <svg viewBox="0 0 640 104" aria-hidden="true">
+    <path d="M20 10v40h600v44m-13-12 13 13 13-13"/>
+    <path stroke-width="22" d="M20 50h0m200 0h0m200 0h0m200 0h0"/>
+    <path class="horizontal-scroll-journey__fill" d="M20 10v40h600v40"/>
+    <path stroke="#fff" d="M20 50h0m200 0h0m200 0h0m200 0h0"/>
+    <circle class="horizontal-scroll-journey__head" cx="20" cy="10" r="11"/>
+  </svg>
+  <p>Chapter <b></b> of 4</p>
+</div>
+</div>
+</section>
+<!-- use:end -->
+</main>
+</body>
+</html>

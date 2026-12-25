@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tarnholt Sans, weight axis</title>
+<style id="core">
+.masters{
+  --masters-ink:#14275c;    /* solid glyphs, outlines, text */
+  --masters-link:#e2491f;   /* outline points and the lines joining them */
+  --masters-paper:#fff;     /* inside of the points */
+  --masters-light:.8;       /* stroke of the Light glyph set */
+  --masters-bold:2.7;       /* stroke of the Bold glyph set */
+  --dx:500px; --dy:0px;     /* step between letters, in glyph units */
+  display:grid; grid-template-columns:repeat(5,1fr); margin:0;
+  color:var(--masters-ink);
+  font:15px/1.35 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+/* the svg is one letter wide; the other four overflow by --i steps */
+.masters__art{grid-area:1/1; display:block; width:100%; overflow:visible}
+.masters__glyph{
+  transform:translate(calc(var(--i)*var(--dx)),calc(var(--i)*var(--dy)));
+  fill:url(#masters-hatch); fill-rule:evenodd;
+  stroke:var(--masters-ink); stroke-width:1.5px; vector-effect:non-scaling-stroke;
+  marker:url(#masters-dot);
+}
+.masters__glyph--master{fill:var(--masters-ink); stroke:none; marker:url(#masters-point)}
+.masters__links{fill:none; stroke:var(--masters-link); stroke-width:1.2px; vector-effect:non-scaling-stroke}
+.masters__links--down{display:none}
+.masters__point{fill:var(--masters-paper); stroke:var(--masters-link); stroke-width:4}
+.masters__label{
+  grid-area:2/calc(var(--i) + 1); position:relative; margin:12px 0 0; padding-top:14px;
+  border-top:1.5px solid; text-align:center;
+}
+.masters__label::before{
+  content:""; position:absolute; left:50%; top:-7px; box-sizing:border-box; width:12px; height:12px;
+  margin-left:-6px; border:1.5px solid; border-radius:50%; background:var(--masters-paper);
+}
+.masters__label b{display:block; font-size:22px; font-weight:400; line-height:1.1}
+.masters__label--master,.masters__label--master b{font-weight:700}
+.masters__label--master::before{border-radius:0; background:currentColor}
+.masters__set{
+  grid-area:3/1/auto/span 2; display:block; width:100%; margin-top:24px; overflow:visible;
+  fill:none; stroke:var(--masters-ink); stroke-width:var(--masters-light);
+  stroke-linecap:square; stroke-miterlimit:2.6;
+}
+.masters__set--bold{grid-column:4/span 2; stroke-width:var(--masters-bold)}
+.masters__set rect{stroke:var(--masters-link); stroke-width:.6}
+@media (max-width:700px){
+  .masters{--dx:0px; --dy:610px; grid-template:repeat(5,1fr)/30% 1fr; column-gap:14px}
+  .masters__art{aspect-ratio:500/610}
+  .masters__links{display:none}
+  .masters__links--down{display:block}
+  .masters__label{grid-area:calc(var(--i) + 1)/2; align-self:center; margin:0; padding:0; border:0; text-align:left}
+  .masters__label::before{display:none}
+  .masters__label b{display:inline; margin-right:.4em; font-size:inherit}
+  .masters__label--master{align-self:start}
+  .masters__set{grid-area:1/2; align-self:end; margin:0 0 6px}
+  .masters__set--bold{grid-row:5}
+}
+</style>
+<style id="scene">
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:28px 40px; display:grid; align-content:center; justify-items:center;
+  color:#14275c; font-family:"Avenir Next",Avenir,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  background:#d8e6f4 linear-gradient(#ffffff59 1px,#0000 1px) 0 0/24px 24px;
+  background-image:linear-gradient(#ffffff59 1px,#0000 1px),linear-gradient(90deg,#ffffff59 1px,#0000 1px);
+}
+main{width:min(100%,1400px)}
+.tab{width:max-content; margin:0; padding:6px 16px 5px; background:#14275c; color:#fff; font-size:14px; font-weight:500}
+.sheet{padding:22px 32px 26px; border:1.5px solid #14275c}
+header{display:flex; align-items:baseline; justify-content:space-between; gap:4px 24px; margin-bottom:26px}
+h1{margin:0; font-size:40px; font-weight:600; line-height:1.1; letter-spacing:-.02em}
+header p{margin:0; font-size:16px}
+@media (max-width:700px){
+  body{padding:12px}
+  .sheet{padding:12px 16px 8px}
+  header{margin-bottom:14px}
+  h1{font-size:23px}
+  header p{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<p class="tab">TarnholtSans[wght].ttf</p>
+<div class="sheet">
+<header><h1>Tarnholt Sans</h1><p>Weight 300 to 700</p></header>
+<!-- use:start -->
+<figure class="masters">
+  <svg class="masters__art" viewBox="-30 -20 500 560" preserveAspectRatio="xMidYMin" role="img" aria-label="The letter a in five weights. The Light and Bold ends are solid, the three between are hatched, and lines join their matching outline points.">
+    <defs>
+      <pattern id="masters-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path fill="#fff" fill-opacity=".6" d="M0 0h14v14H0z"/><path fill="#14275c" d="M0 0h3.5v14H0z"/></pattern>
+      <marker id="masters-point" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="12" refY="12"><path class="masters__point" d="M3 3h18v18H3z"/></marker>
+      <marker id="masters-dot" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6"><circle cx="6" cy="6" r="5.5" fill="#e2491f"/></marker>
+      <path id="masters-set" d="M4.200 10.600C4.600 9 6 8 8 8c2.800 0 4.300 1.400 4.300 4v6M12.300 12.600H8c-2.600 0-4.300.9-4.300 2.800S5.200 18 7.400 18c2.900 0 4.900-1.600 4.900-4.200M19.500 2V18M19.500 13a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0M43.900 10.500A4.500 5 0 1 0 43.900 15.500M60.500 2V18M51.500 13a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0M68.500 13h8a4.500 5 0 1 0-1 3.100M91.500 2h-1c-2 0-3 1-3 3v13M84 8h7.500M108.500 8v10.500c0 3-1.600 4.500-4.500 4.500-1.800 0-3.200-.6-4-1.600M99.500 13a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0M115.700 2V18M115.700 12.500c0-3 1.700-4.500 4.500-4.500s4.100 1.600 4.100 4.600V18M136 8V18M136 3v.01M153.500 8v11c0 2.700-1.200 4-3.800 4h-.7M153.500 3v.01M164 2V18M171.600 8.300L164 14.200M166.800 12l5 5.600M184 2V18
+      M2.400 35V45M2.400 38.500C2.400 36.200 3.400 35 5.300 35S8 36.200 8 38.500V45M8 38.500c0-2.300 1-3.500 2.900-3.500s2.700 1.200 2.700 3.500V45M19.700 35V45M19.700 39.500c0-3 1.700-4.500 4.500-4.500s4.100 1.600 4.100 4.600V45M35.500 40a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0zM51.500 35V50M51.500 40a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0M76.500 35V50M67.500 40a4.500 5 0 0 1 9 0 4.500 5 0 0 1-9 0M85.500 35V45M85.500 39.500c0-3 1.600-4.500 4.200-4.500h1.300M107.600 37.200C107 35.800 105.800 35 104 35c-2.300 0-3.700 1-3.700 2.600 0 3.700 7.700 1.200 7.700 4.900 0 1.600-1.500 2.500-3.900 2.500-2.100 0-3.600-.9-4.100-2.400M119 31V41.600c0 2.400.9 3.400 3 3.400h1M115.500 35h7.500M140.300 35V45M131.700 35v5.400c0 3 1.300 4.600 4.100 4.600s4.500-1.500 4.500-4.500M147.800 35l4.200 10.600 4.200-10.600M161.800 35l3 10.600 3.200-10 3.200 10 3-10.600M180.200 35.300l7.600 9.400M187.800 35.300l-7.600 9.400
+      M3.800 62l4.200 10.200M12.200 62L8.600 71.600c-1.100 3.400-2 5.400-4 5.400h-.8M20 62h7.800L20 72h8.200M37 61l4-3V72M52 61.600c.2-2.300 1.700-3.600 4-3.600s4 1.400 4 3.500c0 2-1.200 3.400-3 5.200L52 72h8.300M68.200 60.200C68.800 58.800 70 58 71.800 58c2.300 0 3.800 1.200 3.800 3.300s-1.500 3.300-3.800 3.300c2.600 0 4.200 1.400 4.200 3.700S74.400 72 71.800 72c-2.200 0-3.700-1-4.200-2.700M90 72V58l-6.500 10H93M107.500 58h-6.500l-.6 6.600c.9-.9 2.100-1.300 3.500-1.300 2.600 0 4.300 1.600 4.300 4.200S106.400 72 103.700 72c-2.200 0-3.600-.9-4.200-2.500M122.500 58C118.500 59.500 115.700 63.500 115.700 67.500a4.300 4.500 0 0 0 8.600 0 4.300 4.500 0 0 0-8.600 0M132 58h8l-5 14M148.500 61.300a3.500 3.300 0 0 1 7 0 3.500 3.300 0 0 1-7 0zM147.800 68.300a4.200 3.700 0 0 1 8.400 0 4.200 3.700 0 0 1-8.400 0zM165.500 72c4-1.500 6.800-5.500 6.800-9.500a4.300 4.500 0 0 0-8.600 0 4.300 4.500 0 0 0 8.600 0M179.800 65a4.200 7 0 0 1 8.400 0 4.200 7 0 0 1-8.400 0z"/>
+    </defs>
+    <!-- every number between = Light + t × (Bold − Light), t = .25 .5 .75 -->
+    <path class="masters__glyph" style="--i:1" d="M410 508V176C410 63 336 0 219 0C109 0 41 62 33 152L92 158C99 88 141 51 219 51C305 51 350 96 350 181V211H231C92 211 20 265 20 366C20 460 80 520 174 520C257 520 321 483 350 422V508ZM350 257H232C129 257 80 292 80 365C80 430 119 472 185 472C282 472 350 412 350 330Z"/>
+    <path class="masters__glyph" style="--i:2" d="M420 508V176C420 62 344 0 222 0C106 0 38 64 30 156L112 164C118 100 154 68 222 68C298 68 336 108 336 182V206H226C88 206 16 262 16 364C16 460 76 520 172 520C250 520 310 486 336 428V508ZM336 266H228C142 266 100 296 100 362C100 420 134 456 190 456C276 456 336 404 336 332Z"/>
+    <path class="masters__glyph" style="--i:3" d="M430 508V176C430 61 352 0 225 0C103 0 35 66 27 160L132 170C137 112 167 85 225 85C291 85 322 120 322 183V201H221C84 201 12 259 12 362C12 460 72 520 170 520C243 520 299 489 322 434V508ZM322 275H224C155 275 120 300 120 359C120 410 149 440 195 440C270 440 322 396 322 334Z"/>
+    <path class="masters__links" d="M216 0H2228M36 148L2024 164M364 248L2308 284M24 368L2008 360M180 488L2200 424M176 520H2168"/>
+    <path class="masters__links masters__links--down" d="M216 0L228 2440M36 148L24 2604M364 248L308 2724M24 368L8 2800M180 488L200 2864M400 508L440 2948"/>
+    <path class="masters__glyph masters__glyph--master" style="--i:0" d="M400 508V176C400 64 328 0 216 0C112 0 44 60 36 148L72 152C80 76 128 34 216 34C312 34 364 84 364 180V216H236C96 216 24 268 24 368C24 460 84 520 176 520C264 520 332 480 364 416V508ZM364 248H236C116 248 60 288 60 368C60 440 104 488 180 488C288 488 364 420 364 328Z"/>
+    <path class="masters__glyph masters__glyph--master" style="--i:4" d="M440 508V176C440 60 360 0 228 0C100 0 32 68 24 164L152 176C156 124 180 102 228 102C284 102 308 132 308 184V196H216C80 196 8 256 8 360C8 460 68 520 168 520C236 520 288 492 308 440V508ZM308 284H220C168 284 140 304 140 356C140 400 164 424 200 424C264 424 308 388 308 336Z"/>
+  </svg>
+  <p class="masters__label masters__label--master" style="--i:0"><b>300</b>Light master</p>
+  <svg class="masters__set" viewBox="0 0 192 79" role="img" aria-label="Light: a to z and figures"><use href="#masters-set"/><rect x=".5" y="4.500" width="15" height="17"/></svg>
+  <p class="masters__label" style="--i:1"><b>400</b>interpolated</p>
+  <p class="masters__label" style="--i:2"><b>500</b>interpolated</p>
+  <p class="masters__label" style="--i:3"><b>600</b>interpolated</p>
+  <p class="masters__label masters__label--master" style="--i:4"><b>700</b>Bold master</p>
+  <svg class="masters__set masters__set--bold" viewBox="0 0 192 79" role="img" aria-label="Bold: a to z and figures"><use href="#masters-set"/><rect x=".5" y="4.500" width="15" height="17"/></svg>
+</figure>
+<!-- use:end -->
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three sea charts, one unrolled</title>
+<style id="scene">
+:root{--page:#d5e2e3;--ink:#17323b;--ask:#b0186a;--paper:#f8fbfa}
+html,body{margin:0;background:var(--page)}
+.s{display:block;width:100%;height:100vh;min-height:660px;font-family:"Gill Sans","Gill Sans MT","Avenir Next",Calibri,"Segoe UI",sans-serif;fill:var(--ink)}
+.p{display:none;min-height:760px}
+.m{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.i{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-style:italic}
+.c{text-anchor:middle}
+.h{font-weight:600}
+.w{fill:#fff}
+.a{fill:#cfe6ea}
+.card,.tab{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.on rect{fill:var(--ask)}
+.on text{fill:#fff;font-weight:600}
+.ghost rect{fill:none;stroke:#6b878e;stroke-width:2;stroke-dasharray:10 9}
+.ghost text{fill:#3c5861}
+.sk{fill:none;stroke:#86a0a6;stroke-width:5}
+.rt{fill:none;stroke:var(--ask);stroke-width:3;marker-end:url(#ar)}
+.p .rt{stroke-width:2.5}
+.dot{fill:none;stroke:var(--ask);stroke-width:14;stroke-linecap:round;stroke-dasharray:.4 200;opacity:0;animation:ask 14s linear infinite}
+.p .dot{stroke-width:11}
+.r3{animation-delay:3s}
+.r2{animation-name:draw}
+.real{animation:real 14s linear infinite}
+.got{animation:got 14s linear infinite}
+.tiles rect{fill:var(--paper);stroke:#c3d3d6;opacity:0;animation:tile 14s calc(var(--c,0s) + var(--r,0s)) linear infinite}
+.tiles rect:nth-child(5n+2){--c:.2s}
+.tiles rect:nth-child(5n+3){--c:.4s}
+.tiles rect:nth-child(5n+4){--c:.6s}
+.tiles rect:nth-child(5n){--c:.8s}
+.tiles rect:nth-child(n+6){--r:.12s}
+@keyframes ask{0%,3%{opacity:0;stroke-dashoffset:0}4%{opacity:1;stroke-dashoffset:0}18%{opacity:1;stroke-dashoffset:-99}19%,100%{opacity:0;stroke-dashoffset:-99}}
+@keyframes draw{0%,57%{opacity:0;stroke-dashoffset:0}58%{opacity:1;stroke-dashoffset:0}65%,84%{opacity:1;stroke-dashoffset:-50}92%{opacity:1;stroke-dashoffset:-99}93%,100%{opacity:0;stroke-dashoffset:-99}}
+@keyframes real{0%,50%{opacity:1}53%,65%{opacity:0}67%,100%{opacity:1}}
+@keyframes tile{0%,51%{opacity:0}54%,67%{opacity:1}74%,100%{opacity:0}}
+@keyframes got{0%,50%{opacity:1}53%,92%{opacity:0}95%,100%{opacity:1}}
+@media (max-width:1080px){.d{display:none}.p{display:block}}
+@media (prefers-reduced-motion:reduce){.dot,.real,.got,.tiles rect{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ar" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b0186a"/></marker>
+<g id="co">
+<path d="M-60-60H530V38C430 60 400 26 360 40S300 76 262 58S200 22 160 40S90 70 50 52S20 60-60 70z"/>
+<path d="M-60 260V168C40 150 80 178 130 160S200 134 240 148S320 184 370 160S440 134 530 142V260z"/>
+<path d="M297 106C300 94 314 92 322 99S322 114 312 115S296 114 297 106z"/>
+</g>
+<symbol id="sea" viewBox="0 0 470 200">
+<path fill="#e4f3f6" d="M0 0H470V200H0z"/>
+<use href="#co" fill="none" stroke="#b4dde8" stroke-width="54"/>
+<use href="#co" fill="none" stroke="#74bdd3" stroke-width="24"/>
+<path stroke="#17323b" stroke-opacity=".28" d="M94 0V200M188 0V200M282 0V200M376 0V200"/>
+<use href="#co" fill="#ecbd5c" stroke="#17323b" stroke-width="1.6"/>
+<path fill="none" stroke="#a8751f" stroke-width="1.3" d="M96 0C120 34 160 26 196 0M116 0C130 18 156 14 172 0M270 0C274 44 320 48 352 0M288 0C296 28 318 30 332 0M150 200C170 158 230 150 262 200M172 200C186 174 220 168 240 200M350 200C370 176 420 160 470 164M380 200C400 184 430 176 470 180"/>
+<g fill="none" stroke="#17323b"><circle cx="404" cy="98" r="25" stroke-width="5" stroke-dasharray="1.2 5.34"/><circle cx="404" cy="98" r="18"/></g>
+<path fill="#17323b" d="M404 68L408 94L434 98L408 102L404 128L400 102L374 98L400 94z"/>
+</symbol>
+<g id="tabs" class="m c" font-size="16">
+<rect class="tab" x="-10" y="22" width="92" height="36"/><rect class="tab" x="-10" y="82" width="92" height="36"/><rect class="tab" x="-10" y="142" width="92" height="36"/>
+<text x="36" y="45">draw()</text><text x="36" y="105">title()</text><text x="36" y="165">size()</text>
+</g>
+<g id="tabp" class="m c" font-size="13">
+<rect class="tab" x="-6" y="24" width="64" height="32"/><rect class="tab" x="-6" y="84" width="64" height="32"/><rect class="tab" x="-6" y="144" width="64" height="32"/>
+<text x="26" y="44">draw()</text><text x="26" y="104">title()</text><text x="26" y="164">size()</text>
+</g>
+<g id="gd" class="ghost c"><rect width="470" height="200"/><text class="i" x="235" y="98" font-size="28">not built</text><text x="235" y="132" font-size="19">0 MB</text></g>
+<g id="gp" class="ghost c"><rect width="136" height="200"/><text class="i" x="68" y="98" font-size="20">not built</text><text x="68" y="126" font-size="15">0 MB</text></g>
+<g id="ond" class="on m c" font-size="16"><rect x="-10" y="22" width="92" height="36"/><text x="36" y="45">draw()</text></g>
+<g id="onp" class="on m c" font-size="13"><rect x="-6" y="24" width="64" height="32"/><text x="26" y="44">draw()</text></g>
+</defs>
+</svg>
+
+<svg class="s d" viewBox="0 0 1280 800" role="img" aria-label="A chart viewer calls three light stand-ins. Two answer by themselves and have nothing behind them. The third was asked to draw, so its 842 MB chart has been built.">
+<g class="h" font-size="24"><text x="40" y="66">Chart viewer</text><text x="390" y="66">Stand-in</text><text x="760" y="66">Real chart</text></g>
+<path d="M40 90H290V764H40z"/>
+<path stroke="#47636c" d="M62 307H268M62 529H268"/>
+<g class="m w" font-size="18"><text x="62" y="202">orrin.title()</text><text x="62" y="364">vask.draw()</text><text x="62" y="706">tolm.size()</text></g>
+<g class="i a" font-size="22"><text x="62" y="236">“Orrin Bay”</text><text x="62" y="740">90 × 38 cm</text></g>
+<svg class="got" x="62" y="386" width="206" height="88" viewBox="0 0 470 200"><use href="#sea" width="470" height="200"/></svg>
+
+<g transform="translate(400 96)">
+<rect class="card" width="240" height="200"/>
+<text class="i" x="126" y="80" font-size="20">Orrin Bay</text><text x="126" y="109" font-size="17">2 KB</text>
+<svg class="sk" x="126" y="124" width="98" height="42" viewBox="0 0 300 128"><use href="#co"/><path d="M0 0H300V128H0z"/></svg>
+<path class="rt" d="M-110 92H100a8 8 0 0 1 0 16H-98"/><path class="dot" pathLength="100" d="M-110 92H100a8 8 0 0 1 0 16H-98"/>
+<use href="#tabs"/>
+<g class="on m c" font-size="16"><rect x="-10" y="82" width="92" height="36"/><text x="36" y="105">title()</text></g>
+<use href="#gd" x="370"/>
+</g>
+
+<g transform="translate(400 540)">
+<rect class="card" width="240" height="200"/>
+<text class="i" x="126" y="80" font-size="20">Tolm Reach</text><text x="126" y="109" font-size="17">2 KB</text>
+<svg class="sk" x="126" y="124" width="98" height="42" viewBox="170 72 300 128"><use href="#co"/><path d="M170 72H470V200H170z"/></svg>
+<path class="rt" d="M-110 152H100a8 8 0 0 1 0 16H-98"/><path class="dot r3" pathLength="100" d="M-110 152H100a8 8 0 0 1 0 16H-98"/>
+<use href="#tabs"/>
+<g class="on m c" font-size="16"><rect x="-10" y="142" width="92" height="36"/><text x="36" y="165">size()</text></g>
+<use href="#gd" x="370"/>
+</g>
+
+<g transform="translate(400 318)">
+<rect class="card" width="240" height="200"/>
+<text class="i" x="126" y="80" font-size="20">Vask Strait</text><text x="126" y="109" font-size="17">2 KB</text>
+<svg class="sk" x="126" y="124" width="98" height="42" viewBox="0 0 470 200" stroke-width="7"><use href="#co"/><path d="M0 0H470V200H0z"/></svg>
+<use href="#gd" x="370"/>
+<path class="rt" d="M-110 32H366v16H-98"/><path class="dot r2" pathLength="100" d="M-110 32H366v16H-98"/>
+<use href="#tabs"/><use href="#ond"/>
+<g class="i c" font-size="19" style="fill:#b0186a"><text x="300" y="82">first use</text><text x="300" y="116">builds it</text></g>
+<g class="real"><g transform="translate(370)">
+<path d="M9 9H479V209H9z"/>
+<use href="#sea" width="470" height="200"/>
+<g class="i c" font-size="16"><text x="138" y="112">27</text><text x="214" y="102">31</text><text x="262" y="112">38</text><text x="350" y="106">19</text></g>
+<g class="tiles"><rect width="94" height="100"/><rect x="94" width="94" height="100"/><rect x="188" width="94" height="100"/><rect x="282" width="94" height="100"/><rect x="376" width="94" height="100"/><rect y="100" width="94" height="100"/><rect x="94" y="100" width="94" height="100"/><rect x="188" y="100" width="94" height="100"/><rect x="282" y="100" width="94" height="100"/><rect x="376" y="100" width="94" height="100"/></g>
+<rect class="tab" width="470" height="200" style="fill:none"/>
+<path d="M340 148H470V200H340z"/><text class="h w c" x="405" y="183" font-size="26">842 MB</text>
+<use href="#tabs"/><use href="#ond"/>
+</g></g>
+</g>
+</svg>
+
+<svg class="s p" viewBox="0 0 390 800" role="img" aria-label="A viewer calls three light stand-ins. Only the one asked to draw has its 842 MB chart built behind it.">
+<g class="h" font-size="17"><text x="8" y="42">Viewer</text><text x="116" y="42">Stand-in</text><text x="238" y="42">Real chart</text></g>
+<path d="M8 58H92V790H8z"/>
+<path stroke="#47636c" d="M18 314H82M18 554H82"/>
+<g class="m w c" font-size="14"><text x="50" y="199">title()</text><text x="50" y="379">draw()</text><text x="50" y="739">size()</text></g>
+<g class="i a c" font-size="14"><text x="50" y="222">Orrin Bay</text><text x="50" y="762">90 × 38 cm</text></g>
+<svg class="got" x="16" y="394" width="68" height="60" viewBox="200 40 136 120"><use href="#sea" width="470" height="200"/></svg>
+<g class="i" font-size="15"><text x="116" y="84">Orrin Bay, 2 KB</text><text x="116" y="324">Vask Strait, 2 KB</text><text x="116" y="564">Tolm Reach, 2 KB</text></g>
+
+<g transform="translate(122 94)">
+<rect class="card" width="92" height="200"/>
+<path class="rt" d="M-30 92H68a8 8 0 0 1 0 16H-20"/><path class="dot" pathLength="100" d="M-30 92H68a8 8 0 0 1 0 16H-20"/>
+<use href="#tabp"/>
+<g class="on m c" font-size="13"><rect x="-6" y="84" width="64" height="32"/><text x="26" y="104">title()</text></g>
+<use href="#gp" x="122"/>
+</g>
+
+<g transform="translate(122 574)">
+<rect class="card" width="92" height="200"/>
+<path class="rt" d="M-30 152H68a8 8 0 0 1 0 16H-20"/><path class="dot r3" pathLength="100" d="M-30 152H68a8 8 0 0 1 0 16H-20"/>
+<use href="#tabp"/>
+<g class="on m c" font-size="13"><rect x="-6" y="144" width="64" height="32"/><text x="26" y="164">size()</text></g>
+<use href="#gp" x="122"/>
+</g>
+
+<g transform="translate(122 334)">
+<rect class="card" width="92" height="200"/>
+<use href="#gp" x="122"/>
+<path class="rt" d="M-30 32H121v16H-20"/><path class="dot r2" pathLength="100" d="M-30 32H121v16H-20"/>
+<use href="#tabp"/><use href="#onp"/>
+<g class="real"><g transform="translate(122)">
+<path d="M5 6H141V206H5z"/>
+<svg width="136" height="200" viewBox="190 0 136 200"><use href="#sea" width="470" height="200"/></svg>
+<g class="tiles" transform="scale(1.36 1)"><rect width="20" height="100"/><rect x="20" width="20" height="100"/><rect x="40" width="20" height="100"/><rect x="60" width="20" height="100"/><rect x="80" width="20" height="100"/><rect y="100" width="20" height="100"/><rect x="20" y="100" width="20" height="100"/><rect x="40" y="100" width="20" height="100"/><rect x="60" y="100" width="20" height="100"/><rect x="80" y="100" width="20" height="100"/></g>
+<rect class="tab" width="136" height="200" style="fill:none"/>
+<path d="M64 168H136V200H64z"/><text class="h w c" x="100" y="190" font-size="16">842 MB</text>
+<use href="#tabp"/><use href="#onp"/>
+</g></g>
+</g>
+</svg>
+</body>
+</html>

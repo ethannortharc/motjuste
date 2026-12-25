@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where is seats today?</title>
+<style id="scene">
+:root{--ink:#12262e;--red:#c23616;--teal:#1d6a72;--fog:#e1ecea;--quay:#a9c6c4;--sun:#f4c145}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fog);overflow:hidden}
+svg.v{display:block;width:100%;height:100vh;height:100dvh;overflow:visible}
+svg.defs{position:absolute;width:0;height:0}
+#tall{display:none}
+text{font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;fill:var(--ink)}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:700}
+.w{fill:#fff}
+.red{fill:var(--red)}
+.mid{text-anchor:middle}
+.end{text-anchor:end}
+.flap{font-size:46px;text-anchor:middle}
+.st{font-size:var(--s,28px)}
+.rg{font-size:var(--r,32px);fill:#a9c6c4}
+.old{fill:#9db0b4}
+.l{fill:none;stroke:var(--ink);stroke-width:5}
+.call{stroke:var(--red);stroke-width:8}
+.ans{stroke:var(--red)}
+.lost{stroke-dasharray:5 11;opacity:.6}
+#tall .l{stroke-width:3}
+#tall .call{stroke-width:5}
+#tall .lost{stroke-dasharray:3 7}
+/* one travelling dot per line: a zero-length round dash */
+.d{fill:none;stroke:var(--ink);stroke-width:24;stroke-linecap:round;stroke-dasharray:.01 300;stroke-dashoffset:-50}
+.d.hot{stroke:var(--red)}
+#tall .d{stroke-width:14}
+.d{animation:10s linear infinite}
+.reg{animation-name:reg}
+.ask{animation-name:ask}
+.tell{animation-name:tell}
+.go{animation-name:go}
+@keyframes reg{0%{stroke-dashoffset:-4;opacity:0}3%{opacity:1}20%{stroke-dashoffset:-94;opacity:1}23%,100%{stroke-dashoffset:-94;opacity:0}}
+@keyframes ask{0%,23%{stroke-dashoffset:-4;opacity:0}26%{stroke-dashoffset:-4;opacity:1}42%{stroke-dashoffset:-94;opacity:1}45%,100%{stroke-dashoffset:-94;opacity:0}}
+@keyframes tell{0%,44%{stroke-dashoffset:-4;opacity:0}47%{stroke-dashoffset:-4;opacity:1}63%{stroke-dashoffset:-94;opacity:1}66%,100%{stroke-dashoffset:-94;opacity:0}}
+@keyframes go{0%,66%{stroke-dashoffset:-2;opacity:0}69%{stroke-dashoffset:-2;opacity:1}93%{stroke-dashoffset:-96;opacity:1}97%,100%{stroke-dashoffset:-96;opacity:0}}
+@media (max-aspect-ratio:1/1){
+#wide{display:none}
+#tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){.d{animation:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12262e"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c23616"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c23616"/></marker>
+<pattern id="fl" width="46" height="66" patternUnits="userSpaceOnUse"><path d="M0 33h46v33H0z" opacity=".16"/><path d="M42 0h4v66h-4z" fill="#12262e"/></pattern>
+<pattern id="co" width="11" height="122" patternUnits="userSpaceOnUse"><path d="M0 0h5v122H0z" opacity=".22"/></pattern>
+<pattern id="se" x="18" y="126" width="64" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h16v16H0zM22 0h16v16H22z" fill="#8fbcbb"/></pattern>
+
+<g id="hull">
+<path d="M70 0C118 46 140 88 140 140V350Q140 370 120 370H20Q0 370 0 350V140C0 88 22 46 70 0Z" fill="#fff" stroke="#12262e" stroke-width="5"/>
+<path d="M18 126h104v216H18z" fill="url(#se)"/>
+<path d="M18 126h16v16H18zM40 126h16v16H40zM104 150h16v16h-16zM82 198h16v16H82zM104 198h16v16h-16zM18 222h16v16H18zM40 270h16v16H40zM18 294h16v16H18zM40 294h16v16H40zM82 318h16v16H82z" fill="#12262e"/>
+<path d="M79 243h22v22H79z" fill="#c23616"/>
+</g>
+
+<g id="board">
+<path d="M0 0h740v390H0z" fill="#12262e"/>
+<text class="w" x="32" y="78" font-size="56">seats</text>
+<text class="rg end" x="708" y="76">registry</text>
+<g transform="translate(32 118)">
+<path d="M0 0h414v66H0z" fill="#c23616"/><path d="M0 0h414v66H0z" fill="url(#fl)"/>
+<text class="m flap w" x="21 67 113 159 205 251 297 343 389" y="49">10.0.7.31</text>
+<text class="st w" x="436" y="43">just started</text>
+</g>
+<g transform="translate(32 206)">
+<path d="M0 0h414v66H0z" fill="#35525c"/><path d="M0 0h414v66H0z" fill="url(#fl)"/>
+<text class="m flap w" x="21 67 113 159 205 251 297 343 389" y="49">10.0.4.17</text>
+<text class="st w" x="436" y="43">running</text>
+</g>
+<g transform="translate(32 294)">
+<path d="M0 0h414v66H0z" fill="#20363f"/><path d="M0 0h414v66H0z" fill="url(#fl)"/>
+<text class="m flap old" x="21 67 113 159 205 251 297 343 389" y="49">10.0.4.22</text>
+<path d="M4 33h402" stroke="#e1ecea" stroke-width="5"/>
+<text class="st old" x="436" y="43">stopped</text>
+</g>
+</g>
+
+<g id="box">
+<path d="M0 0h220v122H0z" fill="var(--c)"/><path d="M0 0h220v122H0z" fill="url(#co)"/>
+<path d="M14 16h192v90H14z" fill="var(--c)"/>
+<path d="M0 0h220v122H0z" fill="none" stroke="#12262e" stroke-width="5"/>
+</g>
+<g id="i1"><use href="#box" style="--c:#c23616"/><text class="w mid" x="110" y="47" font-size="27">seats</text><text class="m w mid" x="110" y="91" font-size="32">10.0.7.31</text></g>
+<g id="i2"><use href="#box" style="--c:#1d6a72"/><text class="w mid" x="110" y="47" font-size="27">seats</text><text class="m w mid" x="110" y="91" font-size="32">10.0.4.17</text></g>
+<g id="i3"><path d="M2 2h216v118H2z" fill="none" stroke="#12262e" stroke-width="4" stroke-dasharray="12 10" opacity=".55"/><text class="mid" x="110" y="47" font-size="27" style="fill:#3f585f">empty</text><text class="m mid" x="110" y="91" font-size="32" style="fill:#3f585f">10.0.4.22</text></g>
+</defs>
+</svg>
+
+<svg class="v" id="wide" viewBox="0 0 1280 800" role="img" aria-label="A ticket kiosk asks a registry board where seats is, gets the address 10.0.7.31, and calls that container directly. A stopped container is struck off the board.">
+<path d="M-3000 712h7000v3000h-7000z" fill="#a9c6c4"/>
+<path d="M560 50V-900M1140 50V-900" stroke="#12262e" stroke-width="6"/>
+
+<path d="M60 60h240v652H60z" fill="#f4c145"/>
+<path d="M46 700h268v24H46z" fill="#12262e"/>
+<text x="80" y="111" font-size="42">booking</text>
+<text x="80" y="160" font-size="26">needs “seats”</text>
+<path d="M80 190h200v430H80z" fill="#fff"/>
+<use href="#hull" x="110" y="218"/>
+<text class="mid" x="180" y="318" font-size="26">14:20</text>
+
+<use href="#board" x="480" y="50"/>
+
+<text x="314" y="48" font-size="28">“where is</text>
+<text x="314" y="91" font-size="28">seats?”</text>
+<path class="l" d="M300 118H460" marker-end="url(#ah)"/>
+<path class="l ans" d="M480 201H320" marker-end="url(#ar)"/>
+<text class="m red" x="314" y="246" font-size="28">10.0.7.31</text>
+
+<path class="l" d="M590 590V458" marker-end="url(#ah)"/>
+<path class="l" d="M850 590V458" marker-end="url(#ah)"/>
+<path class="l lost" d="M1110 584V452"/>
+<text x="612" y="526" font-size="27">new here</text>
+<text x="872" y="526" font-size="27">still here</text>
+<text x="1132" y="526" font-size="27">silent</text>
+
+<use href="#i1" x="480" y="590"/>
+<use href="#i2" x="740" y="590"/>
+<use href="#i3" x="1000" y="590"/>
+
+<text class="red" x="314" y="574" font-size="28">then calls</text>
+<text class="red" x="314" y="617" font-size="28">it directly</text>
+<path class="l call" d="M300 654H459" marker-end="url(#ac)"/>
+
+<path class="d hot reg" pathLength="100" d="M590 590V440"/>
+<path class="d reg" pathLength="100" d="M850 590V440"/>
+<path class="d ask" pathLength="100" d="M300 118H480"/>
+<path class="d hot tell" pathLength="100" d="M480 201H300"/>
+<path class="d hot go" pathLength="100" d="M300 654H480"/>
+</svg>
+
+<svg class="v" id="tall" viewBox="0 0 390 800" role="img" aria-label="A ticket kiosk asks a registry board where seats is, gets the address 10.0.7.31, and calls that container directly. A stopped container is struck off the board.">
+<path d="M-3000 743h7000v3000h-7000z" fill="#a9c6c4"/>
+
+<path d="M14 20h362v240H14z" fill="#f4c145"/>
+<text x="30" y="62" font-size="30">booking</text>
+<text class="end" x="360" y="61" font-size="18">needs “seats”</text>
+<path d="M30 82h330v162H30z" fill="#fff"/>
+<use href="#hull" transform="translate(343 107) rotate(90) scale(.8)"/>
+<text class="mid" x="276" y="169" font-size="18">14:20</text>
+
+<path class="l call" d="M24 260V772H92.8V757" marker-end="url(#ac)"/>
+<use href="#board" transform="translate(40 376) scale(.454)" style="--s:34px;--r:38px"/>
+
+<path class="l" d="M62 260V365" marker-end="url(#ah)"/>
+<text x="76" y="305" font-size="18">“where is</text>
+<text x="76" y="334" font-size="18">seats?”</text>
+<path class="l ans" d="M215 376V271" marker-end="url(#ar)"/>
+<text class="m red" x="229" y="324" font-size="20">10.0.7.31</text>
+
+<path class="l" d="M92.8 684V564" marker-end="url(#ah)"/>
+<path class="l" d="M208 684V564" marker-end="url(#ah)"/>
+<path class="l lost" d="M323 681V560"/>
+<text x="104" y="626" font-size="16">new here</text>
+<text x="219" y="626" font-size="16">still here</text>
+<text x="333" y="626" font-size="16">silent</text>
+
+<use href="#i1" transform="translate(40 684) scale(.48)"/>
+<use href="#i2" transform="translate(155.2 684) scale(.48)"/>
+<use href="#i3" transform="translate(270.4 684) scale(.48)"/>
+<text x="110" y="778" font-size="17">then calls it directly</text>
+
+<path class="d hot reg" pathLength="100" d="M92.8 684V553"/>
+<path class="d reg" pathLength="100" d="M208 684V553"/>
+<path class="d ask" pathLength="100" d="M62 260V376"/>
+<path class="d hot tell" pathLength="100" d="M215 376V260"/>
+<path class="d hot go" pathLength="100" d="M24 260V772H92.8V745"/>
+</svg>
+</body>
+</html>

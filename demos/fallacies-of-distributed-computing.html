@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Any mackerel left? One question, one wire</title>
+<style id="scene">
+:root{--sea:#0d3944;--ice:#dcece8;--wire:#b9dad8;--bad:#ff7354;--msg:#ffd34f}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--sea);color:var(--sea);font-family:"Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.25}
+h1,h2{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.plan{background:var(--ice);padding:24px 24px 34px}
+.draw{display:flex;align-items:center;margin-top:20px}
+.box{flex:none;border:5px solid var(--sea);padding:18px 30px;font-size:30px;font-weight:700;line-height:1.1;white-space:nowrap}
+.line{flex:1;position:relative;height:5px;background:var(--sea)}
+.line p{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:20px;font-weight:500}
+.line svg{position:absolute;width:46px;height:32px;top:-13px;left:50%;margin-left:-23px;animation:glide 5s ease-in-out infinite}
+.real{flex:1;display:flex;flex-direction:column;padding:26px 0 22px;color:#f4fbf8;overflow:hidden}
+h2{padding:0 24px}
+ol{flex:1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-evenly;row-gap:14px}
+li svg{display:block;width:100%;height:auto;overflow:visible}
+li p{padding:8px 12px 0 24px;font-size:16px;color:#a9cfcf}
+li p::before{content:"✕";color:var(--bad);font-weight:700;margin-right:7px}
+li h3{padding:1px 12px 0 24px;font-size:23px;font-weight:700;letter-spacing:-.01em}
+.w,.b{fill:none;stroke:var(--wire);stroke-width:7}
+.b{stroke:var(--bad);stroke-linejoin:round}
+.t{stroke-width:4}
+.f{fill:var(--bad)}
+.n{fill:var(--ice)}
+.old{stroke-dasharray:7 7;stroke-width:4;opacity:.75}
+svg text{font-size:20px;font-weight:700;text-anchor:middle;fill:var(--sea)}
+.lost{opacity:.6}
+.m{offset-path:var(--p,path("M-10 75H330"));offset-rotate:0deg;offset-distance:var(--d,50%);animation:go var(--s,6s) linear infinite}
+.pupil{animation:look 6s linear infinite}
+@keyframes go{0%{offset-distance:0%;opacity:0}8%,86%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes glide{0%{left:4%;opacity:0}10%,90%{opacity:1}100%{left:96%;opacity:0}}
+@keyframes look{0%,20%{transform:translateX(-20px)}80%,100%{transform:translateX(20px)}}
+@media(max-width:820px){
+h1,h2{font-size:18px}
+.plan{padding:14px 15px 18px}
+.draw{margin-top:14px}
+.box{border-width:3px;padding:9px 11px;font-size:17px}
+.line{height:3px}
+.line p{font-size:13px;bottom:14px}
+.line svg{width:29px;height:20px;top:-9px;margin-left:-14px}
+.real{padding:14px 0 12px}
+h2{padding:0 15px}
+ol{grid-template-columns:1fr 1fr;row-gap:6px}
+li p{font-size:12px;padding:3px 4px 0 15px}
+li p::before{margin-right:4px}
+li h3{font-size:16px;padding:0 4px 0 15px}
+}
+@media(prefers-reduced-motion:reduce){.m,.pupil,.line svg{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="e"><rect x="-15" y="-10" width="30" height="20" rx="2" fill="#ffd34f"/><path d="M-14-8 0 3 14-8" fill="none" stroke="#0d3944" stroke-width="2.5"/></g>
+<g id="q"><use href="#e" y="-26"/><use href="#e"/><use href="#e" y="26"/></g>
+<ellipse id="c" rx="23" ry="7" fill="#ff7354" stroke="#0d3944" stroke-width="2.5"/>
+</defs>
+</svg>
+
+<section class="plan">
+<h1>The wire, as drawn</h1>
+<div class="draw">
+<div class="box">Till</div>
+<div class="line"><p>Any mackerel left?</p><svg viewBox="-16 -11 32 22" aria-hidden="true"><use href="#e"/></svg></div>
+<div class="box">Cold store</div>
+</div>
+</section>
+
+<section class="real">
+<h2>The same wire, on a Friday: eight wrong guesses</h2>
+<ol>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M80 75H164M226 75H322"/>
+<path class="b t" d="M162 75l16-13M162 75l20 1M162 75l14 13M228 75l-16-12M228 75l-20 2M228 75l-13 14"/>
+<rect class="n" x="24" y="46" width="62" height="58"/><text x="55" y="82">Till</text>
+<g class="lost"><use href="#e" transform="translate(170 132) rotate(-16)"/><use href="#e" transform="translate(222 134) rotate(11)"/></g>
+<use class="m" href="#e" style="--p:path('M104 75H176Q195 76 196 128');--d:80%;--s:5s"/>
+</svg>
+<p>The network is reliable</p><h3>1 in 200 gets lost</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 100H62M258 100H322"/>
+<path class="b" d="M60 100c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84"/>
+<use class="m" href="#e" style="--p:path('M0 100H60c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84c46 0 56-84 20-84s-26 84 20 84H320');--s:16s"/>
+</svg>
+<p>Latency is zero</p><h3>340 ms each way</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 75H36M252 75H322"/>
+<path class="b" d="M36 30H152L190 58H254M36 120H152L190 92H254"/>
+<use href="#q" x="58" y="75"/><use href="#q" x="93" y="75"/><use href="#q" x="128" y="75"/>
+<use class="m" href="#e" style="--p:path('M128 75H325');--d:46%;--s:5s"/>
+</svg>
+<p>Bandwidth is infinite</p><h3>Jammed by noon</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 75H322"/>
+<path class="b t" d="M160 116V75"/>
+<path class="b" d="M146 62V88H174V62" style="stroke-width:5"/>
+<path d="M96 116Q160 62 224 116Q160 170 96 116Z" fill="#0d3944" stroke="#ff7354" stroke-width="6" stroke-linejoin="round"/>
+<circle class="f pupil" cx="160" cy="116" r="14"/>
+<use class="m" href="#e"/>
+</svg>
+<p>The network is secure</p><h3>Someone is listening</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w old" d="M74 75C120 75 120 32 180 32M184 14H238V50H184Z"/>
+<path class="w" d="M-2 75H76M270 75H322"/>
+<path class="b" d="M74 75C120 75 120 118 184 118M238 118C262 118 252 75 272 75"/>
+<path class="b t" d="M211 58V88M202 80L211 90L220 80"/>
+<rect class="f" x="182" y="99" width="58" height="38"/>
+<use class="m" href="#e" style="--p:path('M0 75H74C120 75 120 32 211 32');--d:100%"/>
+</svg>
+<p>Topology doesn’t change</p><h3>Store moved at 14:05</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 75H322"/>
+<path class="w old" d="M107 10V140M213 10V140"/>
+<path class="b t" d="M30 75V12M136 75V12M242 75V12"/>
+<path class="f" d="M30 12L84 29L30 46ZM136 12H188V46H136ZM242 12H298L282 29L298 46H242Z"/>
+<use class="m" href="#e" style="--s:8s"/>
+</svg>
+<p>There is one administrator</p><h3>It has three owners</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 75H322"/>
+<use href="#c" x="62" y="54"/>
+<g id="s"><use href="#c" x="126" y="54"/><use href="#c" x="126" y="44"/></g>
+<use href="#s" x="64"/><use href="#c" x="190" y="34"/>
+<use href="#s" x="128"/><use href="#s" x="128" y="-20"/><use href="#c" x="254" y="14"/>
+<circle class="f" cx="62" cy="25" r="17"/><text x="62" y="32">¢</text>
+<use class="m" href="#e"/>
+</svg>
+<p>Transport cost is zero</p><h3>Every trip is billed</h3>
+</li>
+<li>
+<svg viewBox="0 0 320 150" aria-hidden="true">
+<path class="w" d="M-2 75H84M200 75H236"/>
+<path class="w" d="M118 62H142M118 88H142"/>
+<rect class="n" x="80" y="48" width="40" height="54" rx="10"/>
+<path class="f" d="M164 40H204V110H164V102L182 94L164 86V83L182 75L164 67V64L182 56L164 48Z"/>
+<rect class="n" x="230" y="46" width="74" height="58"/><text x="267" y="82">Store</text>
+<use class="m" href="#e" style="--p:path('M-10 75H62');--d:75%;--s:5s"/>
+</svg>
+<p>The network is homogeneous</p><h3>The ends don’t fit</h3>
+</li>
+</ol>
+</section>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossing the bar at Skerrow</title>
+<style id="scene">
+:root{
+  --ink:#1b2c36; --soft:#53656f; --mag:#a81f6b; --fog:#eaf3f6; --sheet:#fff;
+  --sea:#a5d2e3; --sand:#e6c36d; --mark:#ffe08a;
+  --mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --chart:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --plain:"Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+  background:var(--fog);color:var(--ink);font:15px/22px var(--plain);
+}
+header,main{padding:0 max(56px,calc((100vw - 1240px)/2))}
+header{display:grid;grid-template-columns:56% 1fr;align-items:center;height:52px}
+.key{display:flex;gap:20px;padding-left:40px;white-space:nowrap}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{width:13px;height:13px;border-radius:50%;border:2px solid var(--mag)}
+.key .now{background:var(--mag)}
+.key em{margin-left:auto;color:var(--mag);font:italic 17px/22px var(--chart)}
+
+main{flex:1;display:flex;flex-direction:column}
+.row{flex:1;display:grid;grid-template-columns:56% 1fr}
+.row:nth-child(2){margin-top:12px}
+.code{
+  position:relative;display:flex;background:var(--sheet);
+  padding:26px 0 0 20px;font:23px/40px var(--mono);white-space:pre;
+}
+.code::after{
+  content:"";flex:1;height:21px;margin-left:12px;
+  border-bottom:2px dotted var(--mag);
+}
+.code small{
+  position:absolute;left:20px;top:5px;
+  font:13px/18px var(--mono);color:var(--soft);
+}
+mark{color:inherit;background:var(--mark);padding:4px 0}
+.nest{background:#fff3cc;padding:8px 0}
+.nest mark{background:#ffe597;padding:5px 0}
+.nest mark mark{background:#ffcd4a;padding:2px 0}
+
+.prop{
+  position:relative;display:grid;grid-template-columns:240px 1fr;
+  column-gap:14px;align-content:start;padding:26px 0 0 40px;
+}
+.prop::before{
+  content:"";position:absolute;left:0;top:45px;width:30px;
+  border-bottom:2px dotted var(--mag);
+}
+h2{font:italic 400 32px/40px var(--chart);color:var(--mag);white-space:nowrap}
+s{font:13px/22px var(--mono);color:var(--soft);white-space:nowrap}
+
+/* a direction with no end stop: the line simply fades out */
+.rail{position:relative;height:40px}
+.rail::before{
+  content:"";position:absolute;inset:19px 0 auto;height:2px;
+  background:linear-gradient(90deg,#8fa5ae 70%,transparent);
+}
+.rail::after{
+  content:"";position:absolute;top:18px;height:4px;
+  left:var(--a);width:calc(var(--b) - var(--a));background:var(--mag);
+}
+.rail i,.rail b{
+  position:absolute;z-index:1;border-radius:50%;border:2px solid var(--mag);
+}
+.rail i{left:var(--a);top:13px;width:14px;height:14px;background:var(--fog)}
+.rail b{
+  left:calc(var(--b) - 11px);top:9px;width:22px;height:22px;
+  background:var(--mag);animation:nearer 6s ease-in-out infinite alternate;
+}
+.row:nth-child(even) b{animation-delay:-3s}
+.row:nth-child(3n) b{animation-delay:-4.5s}
+
+.harbour{display:block;width:100%;height:180px;flex:none}
+.harbour text{font:700 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.harbour .lab{fill:var(--mark)}
+.tide{animation:tide 7s ease-in-out infinite alternate}
+@keyframes nearer{from{transform:translateX(-5px)}to{transform:translateX(6px)}}
+@keyframes tide{from{transform:translateY(8px)}to{transform:translateY(-7px)}}
+
+@media (max-width:1179px){
+  header,main{padding:0 16px}
+  header,.row{display:block}
+  header{height:auto;padding-top:12px;padding-bottom:10px}
+  header p{font-weight:600}
+  .key{padding:2px 0 0;gap:16px}
+  .row{flex:none;padding-bottom:12px}
+  .row:nth-child(2){margin-top:4px}
+  .code{padding:6px 0 6px 8px;font-size:13px;line-height:26px}
+  .code small{position:static;display:none}
+  .code::after,.prop::before{display:none}
+  .prop{grid-template-columns:minmax(0,1fr) 178px;column-gap:8px;padding:4px 0 0}
+  .prop p{font-size:13px;line-height:18px}
+  h2{font-size:21px;line-height:30px}
+  s{font-size:12px;line-height:18px}
+  .rail{height:30px}
+  .rail::before{top:14px}.rail::after{top:13px}
+  .rail i{top:8px}.rail b{top:4px}
+  mark{padding:3px 0}.nest{padding:5px 0}.nest mark{padding:3px 0}.nest mark mark{padding:1px 0}
+  .harbour{height:176px;margin-top:auto}
+}
+@media (min-width:700px) and (max-width:1179px){
+  .code{font-size:20px;line-height:34px}
+  .prop{grid-template-columns:1fr 300px}
+}
+@media (prefers-reduced-motion:reduce){.rail b,.tide{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <p>Ferry board, after a code review</p>
+  <div class="key"><span><i></i>before</span><span><i class="now"></i>now</span><em>no finish line</em></div>
+</header>
+<main>
+  <section class="row">
+    <div class="code"><small>board.py</small><mark class="nest">show(<mark>first(3, <mark>crossings(tides, boat, bar)</mark>)</mark>)</mark></div>
+    <div class="prop"><h2>Composable</h2><div class="rail" style="--a:6%;--b:64%"><i></i><b></b></div>
+      <p>plays well with other code</p><s>Harbour().run("all.ini")</s></div>
+  </section>
+  <section class="row">
+    <div class="code"><small>crossings.py</small>def <mark>crossings</mark>(tides, boat, bar):</div>
+    <div class="prop"><h2>Unix philosophy</h2><div class="rail" style="--a:16%;--b:80%"><i></i><b></b></div>
+      <p>does one thing well</p><s>load_filter_and_email()</s></div>
+  </section>
+  <section class="row">
+    <div class="code">    """<mark>No tides in, empty list out.</mark>"""</div>
+    <div class="prop"><h2>Predictable</h2><div class="rail" style="--a:28%;--b:71%"><i></i><b></b></div>
+      <p>does what you expect</p><s>if not t: return None</s></div>
+  </section>
+  <section class="row">
+    <div class="code">    return [<mark>tide for tide in tides</mark></div>
+    <div class="prop"><h2>Idiomatic</h2><div class="rail" style="--a:20%;--b:88%"><i></i><b></b></div>
+      <p>feels natural in Python</p><s>for i in range(len(t)):</s></div>
+  </section>
+  <section class="row">
+    <div class="code">        if <mark>tide.depth(bar) &gt; boat.draught</mark>]</div>
+    <div class="prop"><h2>Domain-based</h2><div class="rail" style="--a:2%;--b:76%"><i></i><b></b></div>
+      <p>uses the harbour’s words</p><s>if d[3] - x &gt; cfg["v2"]:</s></div>
+  </section>
+</main>
+<svg class="harbour" role="img" aria-label="A boat clears a sandbar at high tide. The labels tide, boat, draught, depth and bar are the same words as in the code.">
+  <defs>
+    <pattern id="grain" width="14" height="12" patternUnits="userSpaceOnUse">
+      <rect width="14" height="12" fill="#e6c36d"/>
+      <circle cx="3" cy="3" r="1" fill="#a97f28"/><circle cx="10" cy="9" r="1" fill="#a97f28"/>
+    </pattern>
+  </defs>
+  <svg x="50%" overflow="visible">
+    <g class="tide">
+      <rect x="-3000" y="62" width="6000" height="200" fill="#a5d2e3"/>
+      <path d="M-3000 62H3000" stroke="#3f87a3" stroke-width="2"/>
+      <path d="M-34 40V16H22V40Z" fill="#fff" stroke="#1b2c36" stroke-width="2"/>
+      <path d="M-24 24h10v8h-10zM-5 24h10v8h-10z" fill="#1b2c36"/>
+      <path d="M-90 40H74L58 84Q55 92 46 92H-60Q-72 92 -76 84Z" fill="#a81f6b"/>
+      <text x="-8" y="71" style="fill:#fff">boat</text>
+      <path d="M-104 62V92M-109 92H-80M96 62V190" fill="none" stroke="#1b2c36" stroke-width="2"/>
+      <rect class="lab" x="-186" y="67" width="75" height="22"/><text x="-148.500" y="83">draught</text>
+      <rect class="lab" x="103" y="82" width="57" height="22"/><text x="131.500" y="98">depth</text>
+      <rect class="lab" x="122" y="34" width="48" height="22"/><text x="146" y="50">tide</text>
+    </g>
+    <path d="M-3000 190V170H-340C-240 170 -200 134 -112 132H122C205 134 240 170 340 170H3000V190Z" fill="url(#grain)"/>
+    <path d="M-3000 170H-340C-240 170 -200 134 -112 132H122C205 134 240 170 340 170H3000" fill="none" stroke="#a97f28" stroke-width="2"/>
+    <rect class="lab" x="-27" y="144" width="38" height="22"/><text x="-8" y="160">bar</text>
+  </svg>
+</svg>
+</body>
+</html>

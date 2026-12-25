@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dog boards the Skerrow ferry</title>
+<style id="scene">
+:root{--sea:#b5d3d6;--ink:#0f2f3d;--paper:#fbfaf4;--mist:#9fc0c8;--flag:#ff7034}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sea)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{width:100%;height:100vh;height:100dvh}
+.tall{display:none}
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:700;fill:var(--ink)}
+.m{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-weight:400}
+.core{fill:var(--ink)}
+.hole{fill:var(--sea)}
+.old{fill:var(--paper)}
+.fresh{fill:var(--flag)}
+.on text{fill:var(--paper)}
+.on .q{fill:var(--mist)}
+.lock{fill:var(--paper);color:var(--paper)}
+.lamp{fill:var(--paper)}
+.ring{fill:none;stroke:var(--mist);stroke-width:3}
+.glow{fill:var(--flag);opacity:0}
+.end{text-anchor:end}
+.mid text{text-anchor:middle}
+
+.wide .name{font-size:46px}
+.wide .m{font-size:24px}
+.wide .code{font-size:28px}
+.wide .zero{font-size:210px}
+.wide .big{font-size:56px}
+.wide .add{font-size:54px}
+.wide .note{font-size:26px;font-weight:500}
+
+.tall .name{font-size:17px}
+.tall .cost{font-size:22px}
+.tall .m{font-size:13px}
+.tall .code{font-size:16px}
+.tall .zero{font-size:124px}
+.tall .big{font-size:35px}
+.tall .add{font-size:24px}
+.tall .note{font-size:16px;font-weight:500}
+
+.wide .move{transform:translateX(118px);animation:dockx 10s ease-in-out infinite}
+.tall .move{transform:translateY(80px);animation:docky 10s ease-in-out infinite}
+.glow{animation:glow 10s linear infinite}
+@keyframes dockx{0%,20%{transform:translateX(150px)}42%,82%{transform:translateX(0)}100%{transform:translateX(150px)}}
+@keyframes docky{0%,20%{transform:translateY(95px)}42%,82%{transform:translateY(0)}100%{transform:translateY(95px)}}
+@keyframes glow{0%,41%{opacity:0}45%,81%{opacity:1}85%,100%{opacity:0}}
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .wide{display:none}
+  .tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .wide .move,.tall .move,.glow{animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <path id="sock" d="M2-46H-36V-24H-80V24H-36V46H2Z"/>
+    <path id="plug" d="M12-40H-36V-18H-80V18H-36V40H12Z"/>
+    <g id="lock">
+      <path d="M12 30V19a16 16 0 0 1 32 0V30" fill="none" stroke="currentColor" stroke-width="8"/>
+      <path fill-rule="evenodd" d="M4 28H52a4 4 0 0 1 4 4V66a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4ZM28 40a6 6 0 0 0-3 11V60H31V51a6 6 0 0 0-3-11Z"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A locked fare desk with zero lines changed. Adult, Child and Bicycle fares are plugged into identical sockets. A new Dog fare, one new file, slides into the free socket.">
+  <rect class="core" x="64" y="80" width="586" height="640" rx="10"/>
+  <g class="hole">
+    <use href="#sock" x="650" y="144"/>
+    <use href="#sock" x="650" y="286"/>
+    <use href="#sock" x="650" y="428"/>
+    <use href="#sock" x="650" y="620"/>
+  </g>
+  <g class="lamp">
+    <circle cx="540" cy="144" r="9"/>
+    <circle cx="540" cy="286" r="9"/>
+    <circle cx="540" cy="428" r="9"/>
+  </g>
+  <circle class="ring" cx="540" cy="620" r="11"/>
+  <circle class="glow" cx="540" cy="620" r="13"/>
+
+  <g class="on">
+    <use class="lock" href="#lock" x="108" y="112"/>
+    <text class="m code q" x="186" y="164">fare-desk.ts</text>
+    <text class="zero" x="98" y="396">0</text>
+    <text class="big" x="246" y="314">lines</text>
+    <text class="big" x="246" y="396">changed</text>
+    <text class="m code q" x="108" y="512">for (const f of fares)</text>
+    <text class="m code q" x="142" y="554">sum += <tspan fill="#fbfaf4">f.price(trip)</tspan></text>
+    <text class="note q" x="108" y="668">Locked since March</text>
+  </g>
+
+  <g transform="translate(656 144)">
+    <use class="old" href="#plug"/><rect class="old" y="-64" width="420" height="128" rx="8"/>
+    <text class="name" x="34" y="-3">Adult</text><text class="m" x="34" y="42">price(trip)</text>
+    <text class="name end" x="388" y="16">9.00</text>
+  </g>
+  <g transform="translate(656 286)">
+    <use class="old" href="#plug"/><rect class="old" y="-64" width="420" height="128" rx="8"/>
+    <text class="name" x="34" y="-3">Child</text><text class="m" x="34" y="42">price(trip)</text>
+    <text class="name end" x="388" y="16">4.50</text>
+  </g>
+  <g transform="translate(656 428)">
+    <use class="old" href="#plug"/><rect class="old" y="-64" width="420" height="128" rx="8"/>
+    <text class="name" x="34" y="-3">Bicycle</text><text class="m" x="34" y="42">price(trip)</text>
+    <text class="name end" x="388" y="16">3.00</text>
+  </g>
+  <g transform="translate(656 620)">
+    <g class="move">
+      <use class="fresh" href="#plug"/><rect class="fresh" y="-100" width="420" height="200" rx="8"/>
+      <text class="name" x="34" y="-45">Dog</text><text class="m" x="34" y="0">price(trip)</text>
+      <text class="name end" x="388" y="-26">2.00</text>
+      <text class="add" x="32" y="72">+1 new file</text>
+    </g>
+  </g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A locked fare desk with zero lines changed. Adult, Child and Bicycle fares are plugged in below. A new Dog fare, one new file, rises into the free socket.">
+  <rect class="core" x="16" y="24" width="358" height="446" rx="8"/>
+  <g class="hole">
+    <use href="#sock" transform="translate(55 470) rotate(90) scale(.6)"/>
+    <use href="#sock" transform="translate(141 470) rotate(90) scale(.6)"/>
+    <use href="#sock" transform="translate(227 470) rotate(90) scale(.6)"/>
+    <use href="#sock" transform="translate(324 470) rotate(90) scale(.6)"/>
+  </g>
+  <g class="lamp">
+    <circle cx="55" cy="402" r="6"/>
+    <circle cx="141" cy="402" r="6"/>
+    <circle cx="227" cy="402" r="6"/>
+  </g>
+  <circle class="ring" cx="324" cy="402" r="7"/>
+  <circle class="glow" cx="324" cy="402" r="8.5"/>
+
+  <g class="on">
+    <use class="lock" href="#lock" transform="translate(36 44) scale(.56)"/>
+    <text class="m code q" x="80" y="74">fare-desk.ts</text>
+    <text class="zero" x="30" y="215">0</text>
+    <text class="big" x="120" y="163">lines</text>
+    <text class="big" x="120" y="215">changed</text>
+    <text class="m code q" x="36" y="288">for (const f of fares)</text>
+    <text class="m code q" x="55" y="314">sum += <tspan fill="#fbfaf4">f.price(trip)</tspan></text>
+    <text class="note q" x="36" y="362">Locked since March</text>
+  </g>
+
+  <g class="mid" transform="translate(55 474)">
+    <use class="old" href="#plug" transform="rotate(90) scale(.6)"/><rect class="old" x="-39" width="78" height="132" rx="6"/>
+    <text class="name" y="42">Adult</text><text class="m" y="66">price()</text><text class="cost" y="106">9.00</text>
+  </g>
+  <g class="mid" transform="translate(141 474)">
+    <use class="old" href="#plug" transform="rotate(90) scale(.6)"/><rect class="old" x="-39" width="78" height="132" rx="6"/>
+    <text class="name" y="42">Child</text><text class="m" y="66">price()</text><text class="cost" y="106">4.50</text>
+  </g>
+  <g class="mid" transform="translate(227 474)">
+    <use class="old" href="#plug" transform="rotate(90) scale(.6)"/><rect class="old" x="-39" width="78" height="132" rx="6"/>
+    <text class="name" y="42">Bicycle</text><text class="m" y="66">price()</text><text class="cost" y="106">3.00</text>
+  </g>
+  <g transform="translate(324 474)">
+    <g class="move mid">
+      <use class="fresh" href="#plug" transform="rotate(90) scale(.6)"/><rect class="fresh" x="-50" width="100" height="210" rx="6"/>
+      <text class="name" y="42">Dog</text><text class="m" y="66">price()</text><text class="cost" y="106">2.00</text>
+      <text class="add" y="150">+1 new</text><text class="add" y="188">file</text>
+    </g>
+  </g>
+</svg>
+</body>
+</html>

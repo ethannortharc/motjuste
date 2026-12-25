@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three shells over Marrow Pier</title>
+<style id="scene">
+:root{
+  --ink:#10263b;--slab:#cdd9d8;--paper:#fffdf5;
+  --teal:#5fcbbf;--coral:#ff7d61;--gold:#ffd04d;
+  --L:212px;--E:172px;--poke:30px;--y:50%;--gap:14px;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+  background:var(--ink);color:var(--paper);
+  font:17px/1.35 "Gill Sans","Gill Sans MT",Optima,Candara,"Trebuchet MS",sans-serif;
+}
+code{font-family:var(--mono)}
+.stage,.rail{
+  display:grid;
+  grid-template-columns:var(--L) repeat(3,minmax(0,1fr)) var(--E);
+}
+.stage{flex:1;min-height:340px;padding-top:18px}
+
+/* one column = one subclass: x position and time slot */
+.stage>:nth-child(2),.rail>:nth-child(2){--k:1;--s:0s}
+.stage>:nth-child(3),.rail>:nth-child(3){--k:3;--s:4s}
+.stage>:nth-child(4),.rail>:nth-child(4){--k:5;--s:8s}
+
+.note{align-self:end;padding:0 12px 14px 28px;font-size:21px;line-height:1.25}
+.eng{align-self:end;padding:0 0 14px 44px;font-size:21px}
+
+/* fireworks */
+.shell{display:flex;flex-direction:column;align-items:center}
+.sky{flex:1;position:relative;width:100%}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+svg{fill:none}
+.rise{stroke:var(--teal);stroke-width:5;stroke-dasharray:1;animation:rise 12s var(--s) infinite linear}
+.burst{stroke:var(--coral);animation:burst 12s var(--s) infinite ease-out}
+.crack{stroke:var(--gold);animation:crack 12s var(--s) infinite linear}
+.burst,.crack{transform-box:fill-box;transform-origin:center}
+.dot{stroke-width:10;stroke-linecap:round;stroke-dasharray:.001 .999}
+
+.tube{
+  width:min(190px,92%);padding:9px 4px 11px;text-align:center;
+  background:var(--paper);color:var(--ink);
+}
+.tube b{display:block;font-size:27px;line-height:1.15;font-weight:600}
+.tube code{font-size:17px}
+
+/* base class: the ground everything stands on */
+.base{
+  padding-top:var(--gap);color:var(--ink);
+  background:linear-gradient(var(--slab),var(--slab)) 0 0/calc(100% - var(--E)) 100% no-repeat;
+}
+.rail{position:relative;height:78px;margin-bottom:var(--gap);align-items:center}
+.rail::before{
+  content:"";position:absolute;inset:0 calc(var(--E) - var(--poke)) 0 0;background:var(--c);
+  clip-path:polygon(0 0,calc(100% - var(--poke)) 0,100% 50%,calc(100% - var(--poke)) 100%,0 100%);
+}
+.rail:nth-child(1){--c:var(--teal);--r:.3s}
+.rail:nth-child(2){--c:var(--coral);--r:1.35s}
+.rail:nth-child(3){--c:var(--gold);--r:2.4s}
+.op{position:relative;display:flex;align-items:center;gap:10px;padding-left:24px;font-size:20px;font-weight:700}
+.op svg{width:40px;height:40px;flex:none;stroke:var(--ink)}
+.c{--x:calc(var(--L) + (100% - var(--L) - var(--E))*var(--k)/6);text-align:center}
+.c::before{
+  content:"";position:absolute;left:var(--x);top:calc(0px - var(--gap));bottom:0;
+  width:4px;margin-left:-2px;background:var(--ink);
+}
+.end::before{bottom:calc(100% - var(--y))}
+.none::before{display:none}
+.c code{
+  position:relative;z-index:2;display:inline-block;padding:8px 14px;
+  background:var(--ink);color:var(--paper);font-size:18px;line-height:1.3;
+}
+.c code,.tube code{animation:call 12s calc(var(--s) + var(--r,0s)) infinite}
+.tube code{animation:none}
+.c i{
+  position:absolute;z-index:1;left:var(--x);top:var(--y);width:18px;height:18px;margin:-9px;
+  border-radius:50%;background:var(--paper);border:4px solid var(--ink);opacity:0;
+  animation:go 12s calc(var(--s) + var(--r)) infinite ease-in-out;
+}
+.sys{position:relative;padding-left:44px;color:var(--c);font-size:20px}
+.foot{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 28px;
+  margin-right:var(--E);padding:6px 20px 24px 24px;font-size:19px;
+}
+.foot code{font-size:25px;font-weight:700;letter-spacing:-.02em}
+
+@keyframes rise{
+  0%{opacity:1;stroke-dashoffset:0}
+  3%{opacity:0;stroke-dashoffset:0}
+  3.1%{opacity:0;stroke-dashoffset:1}
+  3.2%{opacity:1;stroke-dashoffset:1}
+  12%,100%{opacity:1;stroke-dashoffset:0}
+}
+@keyframes burst{
+  0%{opacity:1;transform:none}
+  3%{opacity:0;transform:none}
+  3.1%,12%{opacity:0;transform:scale(.1)}
+  13%{opacity:1}
+  20%,100%{opacity:1;transform:none}
+}
+@keyframes crack{
+  0%{opacity:1;transform:none}
+  3%{opacity:0;transform:none}
+  3.1%,20%{opacity:0;transform:scale(.85)}
+  23%{opacity:1}
+  25%{opacity:.45}
+  28%,100%{opacity:1;transform:none}
+}
+@keyframes call{
+  0%,14%,100%{background:var(--ink);color:var(--paper)}
+  1.5%,11%{background:var(--paper);color:var(--ink)}
+}
+@keyframes go{
+  0%{left:var(--x);opacity:0}
+  1%{left:var(--x);opacity:1}
+  11%{left:calc(100% - var(--E) + var(--poke)/2);opacity:1}
+  13%,100%{left:calc(100% - var(--E) + var(--poke)/2);opacity:0}
+}
+
+@media (max-width:760px){
+  :root{--L:0px;--E:36px;--poke:10px;--y:68px;--gap:8px}
+  .stage{position:relative}
+  .shell:nth-child(2){grid-column:2}
+  .shell:nth-child(3){grid-column:3}
+  .shell:nth-child(4){grid-column:4}
+  .note{position:absolute;top:22px;left:0;padding:0 20px;font-size:23px}
+  .eng{display:none}
+  .tube{padding:7px 2px 9px}
+  .tube b{font-size:20px}
+  .tube code{font-size:14px}
+  .rail{height:100px;grid-template-rows:36px 64px}
+  .op{grid-area:1/2/2/5;margin-left:calc(16.67% + 11px);padding:6px 0 0;font-size:16px}
+  .op svg{display:none}
+  .c{grid-row:2}
+  .c:nth-child(2){grid-column:2}
+  .c:nth-child(3){grid-column:3}
+  .c:nth-child(4){grid-column:4}
+  .c code{font-size:13px;padding:8px 7px}
+  .sys{grid-area:1/5/3/6;justify-self:end;padding:0 6px 0 0;writing-mode:vertical-rl;font-size:15px;line-height:1.2}
+  .foot{padding:6px 10px 18px 16px;font-size:16px}
+  .foot code{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important}
+  .c:nth-child(3) code{background:var(--paper);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <p class="note">Each shell writes one method</p>
+
+  <div class="shell">
+    <div class="sky"><svg viewBox="0 0 180 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="rise" d="M90 240V60" pathLength="1"/>
+      <circle class="crack dot" cx="90" cy="60" r="27" pathLength="8"/>
+    </svg></div>
+    <div class="tube"><b>Comet</b><code>launch()</code></div>
+  </div>
+
+  <div class="shell">
+    <div class="sky"><svg viewBox="0 0 180 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="rise" d="M90 240V90" pathLength="1"/>
+      <g class="burst">
+        <circle cx="90" cy="90" r="36" pathLength="10" stroke-width="54" stroke-dasharray=".2 .8"/>
+        <circle class="dot" cx="90" cy="90" r="62" pathLength="10" stroke-dashoffset="-.1"/>
+      </g>
+      <circle class="crack dot" cx="90" cy="90" r="78" pathLength="10" stroke-dashoffset="-.1"/>
+    </svg></div>
+    <div class="tube"><b>Dandelion</b><code>launch()</code></div>
+  </div>
+
+  <div class="shell">
+    <div class="sky"><svg viewBox="0 0 180 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <path class="rise" d="M90 240V120" pathLength="1"/>
+      <g class="burst">
+        <circle cx="90" cy="120" r="36" pathLength="16" stroke-width="54" stroke-dasharray=".36 .64"/>
+        <circle class="dot" cx="90" cy="120" r="62" pathLength="16" stroke-dashoffset="-.18"/>
+      </g>
+    </svg></div>
+    <div class="tube"><b>Peony</b><code>launch()</code></div>
+  </div>
+
+  <p class="eng">Engine</p>
+</main>
+
+<section class="base">
+  <div class="rail">
+    <code class="op"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 38V3" stroke-width="5"/></svg>rise()</code>
+    <span class="c"><code>rise(90)</code><i></i></span>
+    <span class="c"><code>rise(75)</code><i></i></span>
+    <span class="c"><code>rise(60)</code><i></i></span>
+    <span class="sys">Physics</span>
+  </div>
+  <div class="rail">
+    <code class="op"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" pathLength="10" stroke-width="16" stroke-dasharray=".36 .64"/></svg>burst()</code>
+    <span class="c"></span>
+    <span class="c"><code>burst(10)</code><i></i></span>
+    <span class="c end"><code>burst(16)</code><i></i></span>
+    <span class="sys">Particles</span>
+  </div>
+  <div class="rail">
+    <code class="op"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" pathLength="8" style="stroke-width:6;stroke-linecap:round;stroke-dasharray:.001 .999"/></svg>crackle()</code>
+    <span class="c end"><code>crackle(8)</code><i></i></span>
+    <span class="c end"><code>crackle(10)</code><i></i></span>
+    <span class="c none"></span>
+    <span class="sys">Audio</span>
+  </div>
+  <div class="foot"><code>abstract class Firework</code><span>Owns every effect. Only it touches the engine.</span></div>
+</section>
+</body>
+</html>

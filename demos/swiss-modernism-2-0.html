@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tunnelmuseum Oberfirn</title>
+<style id="core">
+.swiss-modernism-2-0 {
+  --accent: #e3120b;                  /* the only colour */
+  --ink: #0a0a0a;
+  --grey: #666;
+  --guide: #ececec;                   /* column guides; set to transparent to hide */
+  --paper: #fff;
+  --unit: 8px;                        /* every distance is a multiple of this */
+  --gutter: calc(var(--unit) * 2);
+  --margin: calc(var(--unit) * 4);
+  --title: clamp(88px, 13.75vw, 272px); /* headline size */
+  --col: calc((100% - 11 * var(--gutter)) / 12);
+  position: relative; isolation: isolate; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter); align-content: start;
+  padding: var(--margin);
+  background: var(--paper); color: var(--ink);
+  font: 400 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.swiss-modernism-2-0::before {        /* the twelve guides */
+  content: ""; position: absolute; z-index: -1; inset: 0 var(--margin);
+  background: repeating-linear-gradient(90deg, var(--guide) 0 var(--col), transparent 0 calc(var(--col) + var(--gutter)));
+}
+.swiss-modernism-2-0 :where(*) { margin: 0; box-sizing: border-box; }
+/* place any child with --at (first column), --span and --row; --at-s is its first column on phones */
+.swiss-modernism-2-0 > * { grid-column: var(--at, 1) / span var(--span, 12); grid-row: var(--row, auto); }
+
+.swiss-modernism-2-0__title {
+  margin: -.075em 0 0 -.035em; padding-bottom: .14em;
+  font-size: var(--title); font-weight: 700; line-height: .86; letter-spacing: -.04em;
+}
+.swiss-modernism-2-0__lead { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.swiss-modernism-2-0__head { font-size: 16px; font-weight: 700; }
+.swiss-modernism-2-0__note b { display: block; margin-bottom: var(--unit); }
+.swiss-modernism-2-0__link {
+  justify-self: start; color: inherit; font-weight: 700;
+  text-decoration: underline 2px var(--accent); text-underline-offset: 4px;
+}
+.swiss-modernism-2-0__link:hover { color: var(--accent); }
+.swiss-modernism-2-0__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* a spacer that shows its own size: --n units high */
+.swiss-modernism-2-0__gap {
+  display: flex; justify-content: flex-end; align-items: center; gap: var(--unit);
+  height: calc(var(--n) * var(--unit)); font-size: 12px; line-height: 1; color: var(--grey);
+}
+.swiss-modernism-2-0__gap::after { content: ""; width: var(--unit); height: 100%; background: var(--accent); }
+
+/* nested parts keep using the page columns */
+.swiss-modernism-2-0 :is(.swiss-modernism-2-0__stack, .swiss-modernism-2-0__block, .swiss-modernism-2-0__list, .swiss-modernism-2-0__list li) {
+  display: grid; grid-template-columns: subgrid;
+}
+.swiss-modernism-2-0__stack { align-content: start; }
+.swiss-modernism-2-0__stack > * { grid-column: 2 / -1; }
+.swiss-modernism-2-0__stack > .swiss-modernism-2-0__gap { grid-column: 1; }
+
+.swiss-modernism-2-0__block { grid-template-rows: 1fr 4fr 2fr 2fr; min-height: calc(var(--unit) * 36); background: var(--accent); }
+.swiss-modernism-2-0__block > p { grid-area: 1 / 1 / 3 / -1; padding: calc(var(--unit) * 2); color: var(--paper); }
+.swiss-modernism-2-0__arch { grid-area: 2 / 2 / -1 / -1; background: var(--ink); border-radius: 9999px 9999px 0 0; }
+.swiss-modernism-2-0__arch:nth-of-type(2) { grid-area: 3 / 3 / -1 / span 2; background: var(--grey); }
+.swiss-modernism-2-0__arch:nth-of-type(3) { grid-area: 4 / 4 / -1 / span 1; background: var(--paper); }
+
+.swiss-modernism-2-0__list { align-content: start; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.swiss-modernism-2-0__list li { grid-column: 1 / -1; margin-bottom: calc(var(--unit) - 1px); padding-bottom: var(--unit); border-bottom: 1px solid; }
+.swiss-modernism-2-0__list b { grid-column: 1; }
+.swiss-modernism-2-0__list span { grid-column: 2 / -2; }
+.swiss-modernism-2-0__list i { grid-column: -2 / -1; font-style: normal; color: var(--grey); }
+
+@media (max-width: 760px) {           /* still twelve columns, half the margins */
+  .swiss-modernism-2-0 { --gutter: var(--unit); --margin: calc(var(--unit) * 2); --title: 23vw; }
+  .swiss-modernism-2-0 > * { grid-column: var(--at-s, 4) / -1; grid-row: auto; }
+  .swiss-modernism-2-0 > :is(.swiss-modernism-2-0__block, .swiss-modernism-2-0__list, .swiss-modernism-2-0__note) { margin-top: calc(var(--unit) * 4); }
+  .swiss-modernism-2-0__stack > * { grid-column: 4 / -1; }
+  .swiss-modernism-2-0__gap, .swiss-modernism-2-0__stack > .swiss-modernism-2-0__gap { grid-column: 1 / span 3; }
+  .swiss-modernism-2-0__arch { grid-column: 5 / -1; }
+  .swiss-modernism-2-0__arch:nth-of-type(2) { grid-column: 7 / span 4; }
+  .swiss-modernism-2-0__arch:nth-of-type(3) { grid-column: 9 / span 2; }
+  .swiss-modernism-2-0__list b { grid-column: 1 / span 3; }
+  .swiss-modernism-2-0__list span { grid-column: 4 / -3; }
+  .swiss-modernism-2-0__list i { grid-column: -3 / -1; }
+}
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #fff; }
+main { flex: 1; }
+.top { padding-block: 8px 0; }
+.cols { display: contents; }
+.cols i { padding-bottom: 8px; font: 12px/16px "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--grey); }
+.name { font-weight: 700; }
+.nav { display: grid; grid-template-columns: subgrid; }
+.nav a { justify-self: start; color: inherit; text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) { .nav a { grid-column: span 3; } }
+</style>
+</head>
+<body>
+<header class="swiss-modernism-2-0 top">
+  <div class="cols" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+  <p class="name" style="--span:4;--row:2;--at-s:1">Tunnelmuseum Oberfirn</p>
+  <nav class="nav" style="--at:8;--span:5;--row:2"><a href="#route">Route</a><a href="#halls">Halls</a><a href="#visit">Visit</a></nav>
+</header>
+<!-- use:start -->
+<main class="swiss-modernism-2-0">
+  <h1 class="swiss-modernism-2-0__title" style="--span:7;--row:1;--at-s:1">Straight<br>through</h1>
+  <div class="swiss-modernism-2-0__block" style="--at:8;--span:5;--row:1/span 3;--at-s:1">
+    <i class="swiss-modernism-2-0__arch"></i><i class="swiss-modernism-2-0__arch"></i><i class="swiss-modernism-2-0__arch"></i>
+    <p class="swiss-modernism-2-0__lead">9.2 km</p>
+  </div>
+  <div class="swiss-modernism-2-0__gap" style="--n:8;--at:3;--span:1;--row:2" aria-hidden="true">64</div>
+  <p class="swiss-modernism-2-0__lead" style="--at:4;--span:4;--row:3">Walk the old railway bore, end to end.</p>
+  <div class="swiss-modernism-2-0__gap" style="--n:4;--at:3;--span:1;--row:4" aria-hidden="true">32</div>
+  <section class="swiss-modernism-2-0__stack" id="route" style="--at:3;--span:5;--row:5;--at-s:1">
+    <h2 class="swiss-modernism-2-0__head">Cool, level and lit</h2>
+    <div class="swiss-modernism-2-0__gap" style="--n:1" aria-hidden="true">8</div>
+    <p>The track is gone and the floor is flat. Nine halls open off the main bore, each named by the crew that cut it. Bring a coat: it is 11 °C all year.</p>
+    <div class="swiss-modernism-2-0__gap" style="--n:2" aria-hidden="true">16</div>
+    <a class="swiss-modernism-2-0__link" href="#visit">Book a crossing</a>
+  </section>
+  <ul class="swiss-modernism-2-0__list" id="halls" style="--at:8;--span:5;--row:5;--at-s:1">
+    <li><b>0.0</b><span>North portal</span><i>1881</i></li>
+    <li><b>2.4</b><span>Drill hall</span><i>1884</i></li>
+    <li><b>5.1</b><span>Breakthrough</span><i>1889</i></li>
+    <li><b>9.2</b><span>South portal</span><i>1891</i></li>
+  </ul>
+  <p class="swiss-modernism-2-0__note" id="visit" style="--span:2;--row:5"><b>Open daily</b>6 May to 31 October<br>9.00 to 17.00<br>Last entry 14.00</p>
+</main>
+<!-- use:end -->
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five seats to Orrholm</title>
+<style id="scene">
+:root{--red:#b3372b;--sky:#d3e5ea;--ink:#10243e;--paper:#fbf4e6;--new:#ffc928}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sky)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide,.tall{position:fixed;inset:0;width:100%;height:100%;overflow:visible}
+.tall{display:none}
+text{font-family:"Avenir Next Condensed","Roboto Condensed","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;font-weight:500;fill:var(--ink)}
+.b{font-weight:700}
+.h{font-weight:800;letter-spacing:-.01em}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.p{fill:var(--paper)}
+.s{fill:#b9d3dd}
+.f{fill:#66625a}
+.n{fill:var(--new)}
+.red{fill:var(--red)}
+.ink{fill:var(--ink)}
+.flap{fill:#1f3d62}
+.back{fill:#7498ab}
+.wire{fill:none;stroke:var(--ink);stroke-width:4}
+.wire.in{stroke:var(--paper)}
+.rule{stroke:#d5c9b1;stroke-width:1.5;fill:none}
+.slit{stroke:var(--ink);stroke-width:3}
+
+/* resting state: C is written, the event is on its way, the board still says 3 */
+.two,.ok,.a2{opacity:0}
+.wide{--cx:0px;--cy:96px;--ex:60px;--ey:0px}
+.tall{--cx:0px;--cy:-28px;--ex:0px;--ey:28px}
+
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+
+@media (prefers-reduced-motion:no-preference){
+.cmd,.row,.evt,.two,.ok{animation:12s linear -5s infinite}
+.cmd{animation-name:cmd}
+.row{animation-name:row}
+.evt{animation-name:evt}
+.two{animation-name:two}
+.ok{animation-name:ok}
+.c{--d:-5s}
+.c2{--d:-3.667s}
+.c3{--d:-6.333s}
+.q{animation:q 4s linear var(--d) infinite}
+.an{animation:an 4s linear var(--d) infinite}
+.a2{animation:a2 12s linear var(--d) infinite}
+}
+@keyframes cmd{
+0%{opacity:0;transform:translate(var(--cx),var(--cy))}
+4%{opacity:1;transform:translate(var(--cx),var(--cy));animation-timing-function:ease-in-out}
+20%,95%{opacity:1;transform:translate(0px,0px)}
+99%,100%{opacity:0;transform:translate(0px,0px)}}
+@keyframes row{0%,21%{opacity:0}25%,96%{opacity:1}100%{opacity:0}}
+@keyframes evt{
+0%,25%{opacity:0;transform:translate(calc(var(--ex)*-1),calc(var(--ey)*-1))}
+28%{opacity:1;transform:translate(calc(var(--ex)*-1),calc(var(--ey)*-1));animation-timing-function:ease-in-out}
+64%,95%{opacity:1;transform:translate(var(--ex),var(--ey))}
+99%,100%{opacity:0;transform:translate(var(--ex),var(--ey))}}
+@keyframes two{0%,65%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}
+@keyframes ok{0%,22%{opacity:1}25%,65%{opacity:0}67%,100%{opacity:1}}
+@keyframes q{
+0%{opacity:0;transform:translateY(70px)}
+8%{opacity:1;transform:translateY(62px)}
+42%{opacity:1;transform:translateY(-66px)}
+49%,100%{opacity:0;transform:translateY(-70px)}}
+@keyframes an{
+0%,49%{opacity:0;transform:translateY(-70px)}
+56%{opacity:1;transform:translateY(-64px)}
+91%{opacity:1;transform:translateY(66px)}
+98%,100%{opacity:0;transform:translateY(70px)}}
+@keyframes a2{0%,66.6%{opacity:0}66.7%,100%{opacity:1}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="man"><circle cy="-66" r="20"/><path d="M-38 0v-12a26 26 0 0 1 26-26h24a26 26 0 0 1 26 26v12z"/></g>
+<g id="lane" fill="none" stroke="#10243e" stroke-width="2.5"><path stroke-dasharray="3 6" d="M-36 186V8"/><path d="M-43 16l7-9 7 9M28 4v180M21 176l7 9 7-9"/></g>
+<g id="ask"><circle cx="-36" cy="95" r="17" fill="#fff" stroke="#10243e" stroke-width="2.5"/><text class="b m" x="-36" y="103" font-size="23">?</text></g>
+<g id="a3"><rect class="ink" x="-8" y="78" width="72" height="34" rx="3"/><text class="b m p" x="28" y="103" font-size="22">3 left</text></g>
+<g id="an2"><rect class="ink" x="-8" y="78" width="72" height="34" rx="3"/><text class="b m n" x="28" y="103" font-size="22">2 left</text></g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A booking changes the seat ledger on the write side. An event carries the change to a separate departure board, which answers everyone who only wants to look.">
+<rect class="red" x="-3000" y="-3000" width="3572" height="7000"/>
+<text class="h p" x="60" y="96" font-size="92">Write</text>
+<text class="p" x="64" y="160" font-size="24">one booking at a time</text>
+<text class="h" x="756" y="96" font-size="92">Read</text>
+<text x="760" y="160" font-size="24">any number of looks</text>
+
+<path class="wire in" d="M224 666V478m-10 12l10-12 10 12"/>
+<path class="wire" d="M384 330H754m-13-11l13 11-13 11"/>
+
+<g transform="translate(64 190)">
+<rect width="320" height="280" fill="#fbf4e6"/><rect width="66" height="280" fill="#eadfc8"/>
+<path class="rule" d="M0 56H320M0 112H320M0 168H320M0 224H320"/>
+<g font-size="28"><g class="b m"><text x="33" y="38">A</text><text x="33" y="94">B</text><text x="33" y="150">C</text><text x="33" y="206">D</text><text x="33" y="262">E</text></g>
+<text x="90" y="38">Ilse</text><text x="90" y="94">Tomas</text><text class="f" x="90" y="150">free</text><text class="f" x="90" y="206">free</text><text class="f" x="90" y="262">free</text>
+<g class="row"><rect class="n" y="112" width="320" height="56"/><text class="b m" x="33" y="150">C</text><text class="b" x="90" y="150">Runa</text></g></g>
+</g>
+
+<g transform="translate(760 190)">
+<rect class="ink" width="456" height="280" rx="6"/>
+<text class="s" x="28" y="43" font-size="28">08:40 &#160;Orrholm</text>
+<rect class="flap" x="28" y="74" width="150" height="178" rx="6"/>
+<text class="b m p" x="103" y="224" font-size="168">3</text>
+<text class="b p" x="204" y="172" font-size="46">seats left</text>
+<circle class="n" cx="212" cy="215" r="6"/><text class="n" x="228" y="222" font-size="22">a moment behind</text>
+<g class="ok"><rect class="ink" x="200" y="196" width="240" height="40"/><circle class="s" cx="212" cy="215" r="6"/><text class="s" x="228" y="222" font-size="22">up to date</text></g>
+<g class="two"><rect class="flap" x="28" y="74" width="150" height="178" rx="6"/><text class="b m n" x="103" y="224" font-size="168">2</text></g>
+<path class="slit" d="M28 163H178"/>
+</g>
+
+<g transform="translate(119 476)"><g class="cmd"><path fill="#fff" d="M0 20L105 0L210 20V92H0Z"/><text class="m" x="105" y="42" font-size="20">command</text><text class="b m" x="105" y="75" font-size="28">Book seat C</text></g></g>
+<g transform="translate(452 288)"><g class="evt"><path class="n" stroke="#10243e" stroke-width="3" d="M0 0H214L240 42L214 84H0Z"/><text x="16" y="30" font-size="20">event</text><text class="b" x="16" y="63" font-size="26">Seat C booked</text></g></g>
+
+<text class="e" x="780" y="572" font-size="21">query</text>
+<text x="1186" y="572" font-size="21">answer</text>
+<g class="c" transform="translate(850 470)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+<g class="c c2" transform="translate(980 470)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+<g class="c c3" transform="translate(1110 470)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+
+<use class="p" href="#man" transform="translate(224 758)"/>
+<g class="back"><use href="#man" transform="translate(785 758) scale(.86)"/><use href="#man" transform="translate(915 758) scale(.86)"/><use href="#man" transform="translate(1045 758) scale(.86)"/><use href="#man" transform="translate(1175 758) scale(.86)"/></g>
+<g class="ink"><use href="#man" transform="translate(850 758)"/><use href="#man" transform="translate(980 758)"/><use href="#man" transform="translate(1110 758)"/></g>
+<rect class="ink" x="-3000" y="756" width="7000" height="3000"/>
+<text class="m p" x="224" y="785" font-size="21">Runa</text>
+<text class="m p" x="980" y="785" font-size="21">everyone else</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A booking changes the seat ledger on the write side. An event carries the change down to a separate departure board, which answers everyone who only wants to look.">
+<rect class="red" x="-3000" y="-3000" width="7000" height="3344"/>
+<text class="h p" x="18" y="60" font-size="56">Write</text>
+<text class="p" x="20" y="102" font-size="15">one booking at a time</text>
+<text class="h" x="19" y="383" font-size="40">Read</text>
+<text x="20" y="416" font-size="14">any number of looks</text>
+
+<use class="p" href="#man" transform="translate(290 64) scale(.62)"/>
+<text class="p" x="322" y="50" font-size="15">Runa</text>
+<path class="wire in" d="M290 67V156m-8-9l8 9 8-9"/>
+<path class="wire" d="M290 300V425m-8-10l8 10 8-10"/>
+
+<g transform="translate(20 160)">
+<rect width="350" height="140" fill="#fbf4e6"/><rect width="44" height="140" fill="#eadfc8"/>
+<path class="rule" d="M0 28H350M0 56H350M0 84H350M0 112H350"/>
+<g font-size="17"><g class="b m"><text x="22" y="20">A</text><text x="22" y="48">B</text><text x="22" y="76">C</text><text x="22" y="104">D</text><text x="22" y="132">E</text></g>
+<text x="60" y="20">Ilse</text><text x="60" y="48">Tomas</text><text class="f" x="60" y="76">free</text><text class="f" x="60" y="104">free</text><text class="f" x="60" y="132">free</text>
+<g class="row"><rect class="n" y="56" width="350" height="28"/><text class="b m" x="22" y="76">C</text><text class="b" x="60" y="76">Runa</text></g></g>
+</g>
+
+<g transform="translate(20 430)">
+<rect class="ink" width="350" height="120" rx="5"/>
+<rect class="flap" x="14" y="14" width="74" height="92" rx="4"/>
+<text class="b m p" x="51" y="91" font-size="88">3</text>
+<text class="s" x="106" y="30" font-size="17">08:40 &#160;Orrholm</text>
+<text class="b p" x="105" y="68" font-size="31">seats left</text>
+<circle class="n" cx="110" cy="94" r="4.5"/><text class="n" x="121" y="99" font-size="16">a moment behind</text>
+<g class="ok"><rect class="ink" x="102" y="81" width="200" height="28"/><circle class="s" cx="110" cy="94" r="4.5"/><text class="s" x="121" y="99" font-size="16">up to date</text></g>
+<g class="two"><rect class="flap" x="14" y="14" width="74" height="92" rx="4"/><text class="b m n" x="51" y="91" font-size="88">2</text></g>
+<path class="slit" d="M14 60H88"/>
+</g>
+
+<g transform="translate(210 96)"><g class="cmd"><path fill="#fff" d="M0 0H160V46L80 60L0 46Z"/><text class="m" x="80" y="17" font-size="14">command</text><text class="b m" x="80" y="39" font-size="20">Book seat C</text></g></g>
+<g transform="translate(202 332)"><g class="evt"><path class="n" stroke="#10243e" stroke-width="2" d="M0 0H176V46L88 60L0 46Z"/><text class="m" x="88" y="17" font-size="14">event</text><text class="b m" x="88" y="39" font-size="20">Seat C booked</text></g></g>
+
+<text class="e" x="52" y="626" font-size="14">query</text>
+<text x="336" y="626" font-size="14">answer</text>
+<g class="c" transform="translate(96 553) scale(.72)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+<g class="c c2" transform="translate(190 553) scale(.72)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+<g class="c c3" transform="translate(284 553) scale(.72)"><use href="#lane"/><use class="q" href="#ask"/><g class="an"><use href="#a3"/><use class="a2" href="#an2"/></g></g>
+
+<g class="back"><use href="#man" transform="translate(49 762) scale(.6)"/><use href="#man" transform="translate(143 762) scale(.6)"/><use href="#man" transform="translate(237 762) scale(.6)"/><use href="#man" transform="translate(331 762) scale(.6)"/></g>
+<g class="ink"><use href="#man" transform="translate(96 762) scale(.7)"/><use href="#man" transform="translate(190 762) scale(.7)"/><use href="#man" transform="translate(284 762) scale(.7)"/></g>
+<rect class="ink" x="-3000" y="760" width="7000" height="3000"/>
+<text class="m p" x="190" y="785" font-size="15">everyone else</text>
+</svg>
+</body>
+</html>

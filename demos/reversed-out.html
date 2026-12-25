@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winter sailings, Tolvane to Skerra</title>
+<style id="core">
+.reversed-out {
+  --ink: #0e3f34;              /* the one dark colour that gets printed */
+  --paper: #f4ead6;            /* the bare sheet; the letters take this colour */
+  --margin: 24px;              /* unprinted border around the block */
+  --pad: clamp(20px, 7%, 48px); /* space between block edge and type */
+  --size: min(32cqi, 15rem);   /* headline size, relative to the block */
+  --face: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Noto Serif", serif;
+  display: grid;
+  padding: var(--margin);
+  background: var(--paper);
+}
+/* White type + multiply: ink darkens the sheet, white leaves it untouched,
+   so whatever paper lies beneath shows through the letters. */
+.reversed-out__plate {
+  container-type: inline-size;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+  padding: var(--pad);
+  background: var(--ink);
+  color: #fff;
+  mix-blend-mode: multiply;
+  font-family: var(--face);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;   /* keep the dark block when printed */
+}
+.reversed-out__type {
+  margin: 0;
+  padding-bottom: .16em;       /* room for descenders */
+  font-size: var(--size);
+  font-weight: 900;
+  line-height: .84;
+  letter-spacing: -.03em;
+}
+/* Small light type looks thinner on dark: a bit more weight and air. */
+.reversed-out__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5em;
+  margin: 0;
+  font-size: clamp(14px, 3.4cqi, 20px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .01em;
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #f4ead6; }
+.sheet {
+  --ink: #0e3f34;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100vh;
+  min-height: 100svh;
+  /* one sheet of flecked paper under both halves */
+  background: #f4ead6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' fill='none' stroke='%23946f3c' stroke-width='1.1' stroke-linecap='round' opacity='.42'%3E%3Cpath d='M22 31q5-4 9 1M88 14l3 5M141 52q6 1 8 6M214 27l6-2M51 88l2 5M112 104q4-5 10-3M187 92l5 4M239 118q-4 4-3 9M29 149l6 1M83 171q5 3 4 8M152 158l3-5M206 183q6-2 9 2M124 206l5-2M11 203l2-4'/%3E%3C/svg%3E");
+}
+.half {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.half .reversed-out {
+  --ink: inherit;
+  --paper: transparent;
+  --margin: 0px;
+  --pad: 44px 48px 20px;
+  --size: min(32cqi, 24svh);
+}
+.art {
+  display: block;
+  width: 100%;
+  height: 18vw;
+  height: round(18vw, 1px);
+  background: var(--ink);
+  color: #fff;
+  fill: currentColor;
+  mix-blend-mode: multiply;
+}
+/* the same job printed the ordinary way round */
+.half--plain .reversed-out__plate,
+.half--plain .art { background: none; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .sheet { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+  .half .reversed-out { --pad: 20px 24px 10px; --size: min(30cqi, 14svh); }
+  .reversed-out__plate { gap: 8px; }
+  .art { height: 27vw; height: round(27vw, 1px); }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="half half--plain">
+    <section class="reversed-out">
+      <div class="reversed-out__plate">
+        <p class="reversed-out__note"><span>Winter sailings</span><span>October to March</span></p>
+        <h1 class="reversed-out__type">Night<br>Ferry</h1>
+        <p class="reversed-out__note"><span>Leaves Tolvane 23:40</span><span>Reaches Skerra 06:15</span></p>
+      </div>
+    </section>
+    <svg class="art" viewBox="0 0 640 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="230">
+        <path fill="#fff" d="M0 0h640v230H0z"/>
+        <g fill="none" stroke="#000">
+          <path stroke-width="8" stroke-dasharray="12 8" d="M136 125h236"/>
+          <path stroke-width="7" stroke-dasharray="8 8" d="M166 101h170"/>
+          <path stroke-width="3" d="M80 153h360"/>
+          <path stroke-width="5" d="M190 74h60"/>
+          <path stroke-width="2.5" stroke-linecap="round" d="M52 205q15-7 30 0t30 0 30 0M236 212q15-7 30 0t30 0 30 0 30 0M452 203q15-7 30 0t30 0 30 0"/>
+        </g>
+      </mask>
+      <g id="ferry" mask="url(#cuts)">
+        <path d="M0 184q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V230H0z"/>
+        <path d="M92 140h342c-8 20-18 36-32 54H112c-10-16-17-34-20-54zM118 136v-22h262l18 22zM148 110V92h192l14 18zM194 88l7-24h36l-5 24zM318 88V68h4v20z"/>
+        <path d="M548 78a26 26 0 1 0 22 40a24 24 0 0 1-22-40z"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="half">
+    <!-- use:start -->
+    <section class="reversed-out">
+      <div class="reversed-out__plate">
+        <p class="reversed-out__note"><span>Winter sailings</span><span>October to March</span></p>
+        <h2 class="reversed-out__type">Night<br>Ferry</h2>
+        <p class="reversed-out__note"><span>Leaves Tolvane 23:40</span><span>Reaches Skerra 06:15</span></p>
+      </div>
+    </section>
+    <!-- use:end -->
+    <svg class="art" viewBox="0 0 640 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#ferry"/></svg>
+  </div>
+</main>
+</body>
+</html>

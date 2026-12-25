@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Shepherd below Vaelmoor Abbey</title>
+<style id="core">
+.romanticism{
+  --night:#121a24;   /* storm top, deepest cold */
+  --slate:#374a5b;   /* cloud body, near valleys */
+  --mist:#94a5af;    /* what distance dissolves into */
+  --ice:#e4e3d6;     /* lit snow */
+  --shade:#3b5166;   /* snow in shadow */
+  --ember:#e2a04c;   /* the band of light */
+  --glow:#fff1c8;    /* heart of the light */
+  --earth:#0b0f13;   /* the figure */
+  --relief:.75;      /* strength of the raised paint, 0-1 */
+  display:block;width:100%;max-width:1280px;height:auto;isolation:isolate;
+  /* the sky: one burst of light over a cold-warm-cold fade */
+  background:
+    radial-gradient(36.7% 58.75% at 63.3% 30.6%,var(--glow),#f8d088 28%,color-mix(in srgb,var(--ember) 60%,transparent) 62%,transparent),
+    linear-gradient(var(--night),var(--slate) 30%,#a8764a 41%,var(--ember) 49%,#c6aa8b 57%,var(--mist) 67% 85%,var(--slate));
+}
+/* treatments: put one on any plain shape or group */
+.romanticism__cloud{filter:url(#romanticism-cloud)}
+.romanticism__rock{filter:url(#romanticism-rock)}
+.romanticism__mist{filter:url(#romanticism-mist);fill:#c6cfd2}
+.romanticism__relief{filter:url(#romanticism-canvas);mix-blend-mode:soft-light;opacity:var(--relief)}
+/* melts into the mist at its foot */
+.romanticism__far{mask:url(#romanticism-fade)}
+.romanticism__lit{fill:var(--ice)}
+.romanticism__shade{fill:var(--shade)}
+.romanticism__figure{fill:var(--earth);stroke:var(--earth);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<style id="scene">
+body{margin:0;background:#0b0f13}
+.board{position:relative;width:1280px;height:800px;overflow:hidden}
+.ruin{position:absolute;inset:0;display:block}
+.stone{filter:url(#brush)}
+.soft{filter:url(#soft)}
+.flock{fill:#a9a593}
+.rooks{fill:none;stroke:#10161c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="board">
+<!-- use:start -->
+<svg class="romanticism" viewBox="0 0 1280 800" role="img" aria-label="A tiny shepherd with a lantern faces icy peaks under a breaking storm">
+<defs>
+<radialGradient id="romanticism-storm" gradientUnits="userSpaceOnUse" cx="810" cy="280" r="860"><stop stop-color="#866850"/><stop offset=".28" stop-color="#5a5560"/><stop offset=".58" stop-color="var(--slate)"/><stop offset="1" stop-color="var(--night)"/></radialGradient>
+<radialGradient id="romanticism-rim" gradientUnits="userSpaceOnUse" cx="810" cy="245" r="500"><stop stop-color="var(--glow)"/><stop offset="1" stop-color="var(--ember)" stop-opacity="0"/></radialGradient>
+<radialGradient id="romanticism-lamp"><stop stop-color="var(--glow)"/><stop offset=".2" stop-color="#ffc45c" stop-opacity=".8"/><stop offset="1" stop-color="var(--ember)" stop-opacity="0"/></radialGradient>
+<linearGradient id="romanticism-melt" x2="0" y2="1"><stop offset=".45" stop-color="#fff"/><stop offset=".95" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="romanticism-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#romanticism-melt)"/></mask>
+<filter id="romanticism-cloud" y="-20%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".006 .01" numOctaves="5" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="210" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="4" result="s"/><feDiffuseLighting in="n" surfaceScale="70" diffuseConstant="1.5" lighting-color="#fff"><fePointLight x="810" y="330" z="290"/></feDiffuseLighting><feGaussianBlur stdDeviation="1.1"/><feComposite in2="s" operator="arithmetic" k1="1.1" k3=".2"/></filter>
+<filter id="romanticism-rock" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".02 .027" numOctaves="5" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="s"/><feDiffuseLighting in="n" surfaceScale="17" diffuseConstant="1.4" lighting-color="#fff"><feDistantLight azimuth="236" elevation="45"/></feDiffuseLighting><feComposite in2="s" operator="arithmetic" k1=".95" k3=".1"/></filter>
+<filter id="romanticism-mist" filterUnits="userSpaceOnUse" x="-60" y="400" width="1400" height="460" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="16" result="s"/><feTurbulence type="fractalNoise" baseFrequency=".004 .017" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.8 0 0 0 -.75"/><feComposite in="s" operator="in"/></filter>
+<filter id="romanticism-canvas" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022 .15" numOctaves="3" seed="2"/><feDiffuseLighting surfaceScale="3.2" diffuseConstant=".71" lighting-color="#fff"><feDistantLight azimuth="250" elevation="45"/></feDiffuseLighting></filter>
+</defs>
+<path class="romanticism__cloud" fill="url(#romanticism-storm)" stroke="url(#romanticism-rim)" stroke-width="18" d="M-120-120H1000C960-30 945 30 885 62C805 85 790 140 720 158C650 165 640 225 560 240C450 250 410 300 300 296C180 298 60 345-120 335ZM1012-120H1400V365C1300 345 1240 300 1150 285C1120 228 1056 225 1044 160C985 120 1002 40 1012-120ZM690 232q80-22 150-4q-60 20-150 4"/>
+<g class="romanticism__rock"><g class="romanticism__far" fill="#8799a8">
+<path id="romanticism-massif" d="M420 590L505 505 598 440 632 446 690 372 716 378 770 306 796 312 858 226 902 296 930 306 968 372 996 362 1056 290 1130 384 1166 376 1214 432 1320 470V640H420Z"/>
+<path class="romanticism__shade" d="M858 226L902 296 930 306 968 372 990 430 1000 520 940 590 905 520 918 470 880 430 892 380 862 340 870 290ZM1056 290L1130 384 1166 376 1214 432 1320 470V600H1150L1120 520 1130 460 1086 420 1094 370 1062 335ZM690 372L716 378 742 420 760 500 720 560 706 480 712 430 688 400Z"/>
+<path class="romanticism__lit" d="M858 226L796 312 770 306 745 342 790 350 776 400 812 392 800 450 846 420 838 370 862 340 870 290ZM1056 290L996 362 1010 400 1000 440 1040 410 1050 450 1086 420 1094 370 1062 335ZM690 372L640 436 668 440 650 480 690 460 712 430 688 400Z"/>
+</g></g>
+<ellipse class="romanticism__mist" cx="800" cy="555" rx="540" ry="44"/>
+<g class="romanticism__rock">
+<path class="romanticism__far" fill="#71869a" d="M-60 522L60 496 260 490 440 478 610 536 700 522 800 556 1010 560 1200 502 1340 474V700H-60Z"/>
+<path class="romanticism__far" fill="#50667a" d="M-60 572L90 556 330 562 540 642 690 658 930 640 1130 566 1340 536V790H-60Z"/>
+<path class="romanticism__far" fill="#2c3d4b" d="M640 790L740 712 910 700 1080 630 1340 576V870H640Z"/>
+</g>
+<g class="romanticism__mist"><ellipse cx="610" cy="604" rx="300" ry="34"/><ellipse cx="960" cy="706" rx="400" ry="30" opacity=".75"/></g>
+<path class="romanticism__rock" fill="#192023" stroke="#94703f" stroke-width="3" d="M-60 604L60 598 140 610 260 606 380 612 470 608 590 627 636 630 660 646 668 690 700 706 720 744 790 764 900 752 1000 770 1120 758 1340 726V880H-60Z"/>
+<g class="romanticism__figure" transform="translate(606 634) scale(1.18)">
+<circle cx="-15" cy="-19" r="58" fill="url(#romanticism-lamp)" stroke="none"/>
+<path d="M-2-44L-3-39C-8-36-9-20-12-3L-4 2H6L10-4C8-20 8-35 3-39L2-44ZM-7-44Q0-46 7-44L3-45Q3-50 0-50T-3-45Z"/>
+<path fill="none" d="M13 4L10-46c0-6-7-6-6-1M7-31L11-28M-5-33L-14-27"/>
+<path fill="#fff3c0" d="M-18-23h6v7h-6zM-15-23v-4"/>
+</g>
+<rect class="romanticism__relief" x="-120" y="-180" width="1520" height="1160" transform="rotate(-13 640 400)"/>
+</svg>
+<!-- use:end -->
+<svg class="ruin" viewBox="0 0 1280 800" width="1280" height="800" aria-hidden="true">
+<defs>
+<linearGradient id="stone" x2="0" y2="1"><stop stop-color="#2b333b"/><stop offset=".6" stop-color="#1b2228"/><stop offset="1" stop-color="#12181c"/></linearGradient>
+<linearGradient id="rain" x2="0" y2="1"><stop stop-color="#26323e" stop-opacity=".85"/><stop offset="1" stop-color="#26323e" stop-opacity="0"/></linearGradient>
+<linearGradient id="ray" x2="0" y2="1"><stop stop-color="#fff1c8"/><stop offset="1" stop-color="#e2a04c" stop-opacity="0"/></linearGradient>
+<radialGradient id="edge" cx=".56" cy=".45" r=".72"><stop offset=".55" stop-color="#05080c" stop-opacity="0"/><stop offset="1" stop-color="#05080c" stop-opacity=".68"/></radialGradient>
+<pattern id="hatch" width="64" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-34)"><g fill="none" stroke-linecap="round" stroke-width="2.2"><path stroke="#eceade" d="M4 8h22M34 14h14M12 22h30M50 28h10M2 34h16M26 41h24"/><path stroke="#2f4456" d="M8 12h18M40 19h16M6 28h20M30 35h18"/></g></pattern>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="11"/></filter>
+<filter id="brush" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .08" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="s"/><feColorMatrix in="n" values="2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 1"/><feComposite in2="s" operator="arithmetic" k1=".7" k3=".65"/></filter>
+<path id="abbey" fill-rule="evenodd" d="M0 12L2-120 10-128 12-196 22-204 27-234 32-204 40-198 42-222 58-240 74-262 88-282 96-278 101-290 108-268 120-262 124-240 139-228 143-205 150-200 153-212 158-238 163-212 168-198 170-150 178-140 181-106 192-112 204-105 222-109 230-97 240-93 248-84C238-80 232-66 231-48V12ZM58-60H118V-150C118-180 104-205 88-222C72-205 58-180 58-150ZM74 14H102V-22C102-36 94-44 88-48C82-44 74-36 74-22ZM184 14H217V-50C217-70 208-82 201-88C194-82 184-70 184-50ZM19-90H29V-128Q28-138 24-144Q20-138 19-128ZM149-90H159V-128Q158-138 154-144Q150-138 149-128ZM262 12L263-30 268-42 273-38 277-54 281-34 283 12ZM296 12l3-14 9-4 7 10 2 8z"/>
+<path id="ewe" d="M-7-5c0-5 4-6 8-6s8 2 7 6l-1 5H5.500V-4h-8v4H-4zM7-10l5 2-1 3H7z"/>
+<path id="rook" d="M-9-3Q-4-5 0 0Q4-6 10-4"/>
+</defs>
+<g class="romanticism__rock" opacity=".28"><use href="#romanticism-massif" class="romanticism__far" fill="url(#hatch)"/></g>
+<path class="soft" fill="url(#ray)" opacity=".36" d="M850 70L540 530H670L872 80ZM880 70L750 570H850L896 80ZM904 60L985 560H1100L922 70Z"/>
+<path class="soft" fill="url(#rain)" d="M1130 270H1340V580H1020Z"/>
+<g class="stone"><g transform="translate(118 612) scale(.96)">
+<use href="#abbey" x="5" y="1" fill="#a87a48"/>
+<use href="#abbey" fill="url(#stone)"/>
+<path fill="none" stroke="#1d252b" stroke-width="3.500" d="M78-58V-140Q78-160 69-172M98-58V-138Q98-156 88-168Q78-156 78-140M98-138Q99-158 109-172M58-104H79"/>
+</g></g>
+<g class="romanticism__mist" opacity=".5"><ellipse cx="250" cy="618" rx="230" ry="13"/></g>
+<path fill="none" stroke="#d79a50" stroke-width="1.6" stroke-linecap="round" transform="translate(606 634) scale(1.18)" d="M4-38C9-34 9-20 11-4"/>
+<g class="flock"><use href="#ewe" x="486" y="617"/><use href="#ewe" x="511" y="622"/><use href="#ewe" x="536" y="626"/><use href="#ewe" transform="translate(462 618) scale(-.9 .9)"/></g>
+<g class="rooks"><use href="#rook" x="352" y="388"/><use href="#rook" transform="translate(386 364) scale(.8)"/><use href="#rook" transform="translate(414 396) rotate(-14) scale(.7)"/><use href="#rook" transform="translate(442 372) scale(.55)"/></g>
+<rect width="1280" height="800" fill="url(#edge)"/>
+</svg>
+</div>
+</body>
+</html>

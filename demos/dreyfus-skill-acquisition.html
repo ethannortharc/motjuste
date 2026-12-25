@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ines and the dough, week 1 to year 10</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--wall:#1c3841;--paper:#f3f7f6;--blue:#1b4a70;--ink:#29160c;--dough:#f4e4c4}
+body{min-height:100vh;background:var(--wall);color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+main{display:flex;flex-direction:column;height:100vh;min-height:740px}
+header{flex:0 0 96px;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:0 30px;color:#f6ead2}
+h1{font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
+header p{font-size:16px;margin-top:4px;color:#c3d3d4}
+.way{display:flex;align-items:center;gap:16px;font-size:19px;white-space:nowrap}
+.way svg{width:340px;height:34px;flex:0 1 auto;min-width:0}
+.way b{font-weight:400;color:#a9cde4}
+.way i{color:#f3b765}
+.stages{flex:1;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;list-style:none;border-top:5px solid #8da5a8}
+.stage{display:flex;flex-direction:column;min-width:0}
+.up{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
+.art{display:block;width:220px;overflow:visible;flex:none}
+.step{flex:0 0 calc((100vh - 101px)*var(--k));background:var(--c);padding:16px 20px 18px;display:flex;flex-direction:column}
+.stage:nth-child(1){--k:.28;--w:54%;--c:#ebdfc6}
+.stage:nth-child(2){--k:.36;--w:57%;--c:#e8cc97}
+.stage:nth-child(3){--k:.44;--w:61%;--c:#e0ad60}
+.stage:nth-child(4){--k:.52;--w:65%;--c:#d08643}
+.stage:nth-child(5){--k:.6;--w:69%;--c:#86371a;color:#fff1d8}
+.when{font-size:14px;line-height:18px}
+h2{font-size:29px;line-height:31px;font-weight:700;letter-spacing:-.01em}
+.say{font-size:18px;line-height:1.3;margin-top:7px;font-style:italic}
+.now{font-size:96px;line-height:1;font-style:normal;font-weight:700;margin-top:34px;letter-spacing:-.03em;color:#ffd58d}
+.teach{margin-top:auto;padding-top:7px;font-size:16px;line-height:20px}
+.teach span{display:block;font-size:13px;line-height:16px}
+
+/* order slips on the rail: the rules she leans on */
+.slip{width:194px;background:var(--paper);color:var(--blue);padding:10px 0 12px;list-style:none;font:16px/33px ui-monospace,Menlo,Consolas,monospace}
+.slip li{padding:0 14px;border-top:1px solid #bccfd9;white-space:nowrap}
+.slip .t{border:0;font-weight:700;line-height:28px}
+.box li:not(.t)::before{content:"";display:inline-block;width:11px;height:11px;border:2px solid var(--blue);margin-right:10px}
+.box .ok::before{background:var(--blue)}
+.box .on{background:var(--blue);color:#fff;font-weight:700}
+.box .on::before{border-color:#fff!important}
+.slip .hand{font:italic 18px/33px "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#a13d12}
+.pick{width:140px;padding:8px 0}
+.pick li:first-child{border:0}
+.pick li{text-align:center}
+.pick .a{background:#f6cf95}
+
+/* rigid ticking on the left, fluid touch on the right */
+.tick{transform-origin:28px 82px;transform:rotate(0deg);animation:tick 12s steps(12) infinite}
+.press{animation:press 5s ease-in-out infinite}
+.dent{transform-origin:132px 188px;animation:dent 5s ease-in-out infinite}
+.pick .a{animation:weigh 6s ease-in-out infinite}
+.pick .b{animation:weigh 6s ease-in-out -3s infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+@keyframes press{0%,100%{transform:translateY(-15px)}35%,70%{transform:none}}
+@keyframes dent{0%,100%{transform:scale(.6,.5)}35%,70%{transform:none}}
+@keyframes weigh{0%,40%,100%{background:#f6cf95}50%,90%{background:#f3f7f6}}
+
+@media (max-width:1000px){
+main{height:auto;min-height:100vh}
+header{flex:none;display:block;padding:14px 14px 10px}
+h1{font-size:30px}
+header p{font-size:14px;margin-top:2px}
+.way{font-size:15px;gap:10px;margin-top:6px}
+.way svg{height:20px;flex:1}
+.stages{grid-template-columns:100%;grid-auto-rows:minmax(150px,auto)}
+.stage{flex-direction:row}
+.step{order:-1;flex:0 0 var(--w);padding:10px 12px 11px 14px}
+.up{gap:8px;min-width:0}
+.art{width:104px}
+h2{font-size:21px;line-height:23px}
+.when{font-size:13px;line-height:16px}
+.say{font-size:15px;margin-top:4px}
+.now{font-size:60px;margin-top:4px}
+.teach{font-size:14px;line-height:17px;padding-top:6px}
+.slip{width:calc(100% - 20px);max-width:200px;padding:3px 0 5px;font-size:13px;line-height:21px}
+.slip li{padding:0 8px}
+.slip .t{line-height:20px}
+.slip .hand{font-size:14px;line-height:21px}
+.box li:not(.t)::before{width:8px;height:8px;margin-right:6px}
+.long li:nth-child(n+2):nth-child(-n+4),.long li:nth-child(n+8){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Is the dough ready?</h1><p>One baker, one question, ten years</p></div>
+<div class="way"><b>by the rule</b>
+<svg viewBox="0 0 400 40" aria-hidden="true"><defs><linearGradient id="g"><stop offset=".3" stop-color="#a9cde4"/><stop offset=".7" stop-color="#f3b765"/></linearGradient></defs><path d="M2 32H38V10H74V32H110V10H146V30H176C214 30 214 8 250 10S292 36 330 28S370 12 397 14" fill="none" stroke="url(#g)" stroke-width="4"/></svg>
+<i>by feel</i></div>
+</header>
+
+<ol class="stages">
+<li class="stage">
+<div class="up">
+<ul class="slip box long"><li class="t">RECIPE</li><li class="ok">Flour 500 g</li><li class="ok">Water 350 g</li><li class="ok">Salt 10 g</li><li class="ok">Knead 10 min</li><li class="on">Rest 60 min</li><li>Fold 4 times</li><li>Bake at 230°</li></ul>
+<svg class="art" viewBox="0 0 220 110" role="img" aria-label="Dough beside a timer">
+<defs><g id="d"><path d="M60 110C48 62 88 40 132 40S218 62 206 110Z" fill="#f4e4c4"/><path d="M60 110C57 98 57 89 60 81C76 101 178 104 207 86C209 93 208 101 206 110Z" fill="#dfc594"/></g></defs>
+<use href="#d"/>
+<path d="M14 110L20 98M42 110L36 98" stroke="#f3f7f6" stroke-width="5"/>
+<circle cx="28" cy="82" r="24" fill="#f3f7f6"/>
+<circle cx="28" cy="82" r="18" fill="none" stroke="#1b4a70" stroke-width="4" stroke-dasharray="2 7.425"/>
+<path class="tick" d="M28 84V67" stroke="#c2451a" stroke-width="4"/>
+</svg>
+</div>
+<div class="step"><p class="when">Week 1</p><h2>Novice</h2><p class="say">“The timer says 60. So it’s ready.”</p><p class="teach"><span>Teach with</span>exact steps</p></div>
+</li>
+
+<li class="stage">
+<div class="up">
+<ul class="slip box"><li class="t">RECIPE</li><li class="ok">Knead 10 min</li><li class="on">Rest 60 min</li><li class="hand">cold day: longer</li><li class="hand">sticky: wet hands</li></ul>
+<svg class="art" viewBox="0 0 220 110" role="img" aria-label="Dough beside a thermometer reading cold">
+<use href="#d"/>
+<path d="M28 34V96" stroke="#f3f7f6" stroke-width="16" stroke-linecap="round"/>
+<circle cx="28" cy="96" r="13" fill="#f3f7f6"/><circle cx="28" cy="96" r="8" fill="#3f86b5"/>
+<path d="M28 96V74" stroke="#3f86b5" stroke-width="6"/>
+</svg>
+</div>
+<div class="step"><p class="when">Month 4</p><h2>Advanced beginner</h2><p class="say">“It’s cold in here. I’ll give it longer.”</p><p class="teach"><span>Teach with</span>examples from real days</p></div>
+</li>
+
+<li class="stage">
+<div class="up">
+<ul class="slip"><li class="t">MY PLAN</li><li>03:00 mix</li><li>05:00 shape</li><li>06:15 bake</li></ul>
+<svg class="art" viewBox="0 0 220 110" role="img" aria-label="Dough under a dashed outline of the height she is aiming for">
+<use href="#d"/>
+<path d="M46 110C32 46 78 22 132 22S234 46 219 110" fill="none" stroke="#f3f7f6" stroke-width="3" stroke-dasharray="8 7"/>
+</svg>
+</div>
+<div class="step"><p class="when">Year 1</p><h2>Competent</h2><p class="say">“I chose the slow rise. If it fails, that’s on me.”</p><p class="teach"><span>Teach with</span>goals to plan for</p></div>
+</li>
+
+<li class="stage">
+<div class="up">
+<ul class="slip pick"><li class="a">fold it?</li><li class="b">warm it?</li></ul>
+<svg class="art" viewBox="0 0 220 110" role="img" aria-label="A slack dough, seen as a whole">
+<path d="M42 110C30 60 78 40 132 40S236 60 223 110Z" fill="#d08643" opacity=".55"/>
+<use href="#d" transform="translate(0 27.5) scale(1 .75)"/>
+</svg>
+</div>
+<div class="step"><p class="when">Year 4</p><h2>Proficient</h2><p class="say">“Sluggish. I saw that at once. Now, which fix?”</p><p class="teach"><span>Teach with</span>whole cases to compare</p></div>
+</li>
+
+<li class="stage">
+<div class="up" style="justify-content:flex-end">
+<svg class="art" viewBox="0 0 220 250" role="img" aria-label="Her finger pressing the dough, no recipe in sight">
+<use href="#d" y="140"/>
+<ellipse class="dent" cx="132" cy="188" rx="16" ry="5" fill="#c9a669"/>
+<g class="press" fill="none" stroke="#d3966b" stroke-linecap="round" stroke-linejoin="round">
+<path d="M190 20L162 96" stroke-width="36"/>
+<path d="M260 -162L184 36" stroke="#e6eeec" stroke-width="54" stroke-linecap="butt"/>
+<path d="M175 28L198 37" stroke="#b9cacb" stroke-width="7" transform="translate(-4 3)"/>
+<path d="M142 102L160 94L176 102L174 118L146 120Z" fill="#d3966b" stroke-width="16"/>
+<path d="M154 118V138M168 116V134M180 110V126" stroke-width="15"/>
+<path d="M138 102L118 124L116 138" stroke-width="13"/>
+<path d="M141 112L134 150L132 184" stroke-width="16"/>
+<path d="M147 124L145 140M161 124V138M174 120V131" stroke="#9b5f3a" stroke-width="2.5"/>
+</g>
+<path d="M116 188Q132 198 148 188L150 206H114Z" fill="#f4e4c4"/>
+</svg>
+</div>
+<div class="step"><p class="when">Year 10</p><h2>Expert</h2><p class="say now">Now.</p><p class="teach"><span>Teach with</span>the full picture, no steps</p></div>
+</li>
+</ol>
+</main>
+</body>
+</html>

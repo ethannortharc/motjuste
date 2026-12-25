@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferry booking app: buy a ticket, live since 4 May</title>
+<style id="scene">
+:root{--ink:#14303a;--mist:#e2eaea;--screen:#d8432a;--logic:#eba722;--data:#1c827d;--bank:#1d3a5f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--mist)}
+body{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+svg{display:block;width:100%;height:100vh;height:100svh}
+.wide{min-height:520px}
+.defs{position:absolute;width:0;height:0}
+.tall{display:none}
+@media (max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}}
+text{fill:var(--ink)}
+.b{font-weight:700}
+.m{text-anchor:middle}
+.e{text-anchor:end}
+.w{fill:#fff}
+/* finished slice */
+.s1{color:var(--screen)}.s2{color:var(--logic)}.s3{color:var(--data)}.s4{color:var(--bank)}
+.pipe{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+.chev{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* slices still to come */
+.slab path{stroke:#8ba2a6;stroke-width:1.5;stroke-dasharray:7 6}
+.slab path:nth-child(1){fill:#f0d5cd}
+.slab path:nth-child(2){fill:#f1e4c3}
+.slab path:nth-child(3){fill:#c9dfdc}
+.slab path:nth-child(4){fill:#c6d0da}
+.slab path:nth-child(5){fill:#f6e4de}
+.cut{fill:none;stroke:#6d878d;stroke-width:2;stroke-dasharray:7 6}
+.plan{fill:none;stroke:#6d878d;stroke-width:2}
+.soon text{fill:#3d5860}
+.lab text{font-weight:600}
+/* one request, down through every layer and back up */
+.dot{fill:#fff;stroke:var(--ink);stroke-width:3}
+.d1{transform:translate(14px,165px)}
+.d2{transform:translate(146px,235px)}
+@media (prefers-reduced-motion:no-preference){
+.dot{animation:trip 9s linear infinite}
+.d2{animation-delay:-4.5s}
+}
+@keyframes trip{
+0%{transform:translate(28px,50px)}
+1.7%{transform:translate(14px,50px)}
+42.1%{transform:translate(14px,388px)}
+57.9%{transform:translate(146px,388px)}
+98.3%{transform:translate(146px,50px)}
+100%{transform:translate(132px,50px)}
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="layer">
+<path fill="currentColor" d="M0 0H160L194-24V76L160 100H0z"/>
+<path fill="#06141c" opacity=".28" d="M160 0L194-24V76L160 100z"/>
+</g>
+<path id="down" class="chev" d="M9 97l5 6 5-6"/>
+<path id="up" class="chev" d="M141 103l5-6 5 6"/>
+<g id="person">
+<path d="M-8-36V-2M8-36V-2" stroke="#14303a" stroke-width="10"/>
+<path d="M-15 0h14M1 0h14" stroke="#14303a" stroke-width="5" stroke-linecap="round"/>
+<path d="M-13-72L-21-46" stroke="#c98a10" stroke-width="8" stroke-linecap="round"/>
+<path d="M-20-32L-15-76Q0-90 15-76L20-32z" fill="#eba722"/>
+<path d="M0-82V-32" stroke="#c98a10" stroke-width="2"/>
+<circle cy="-94" r="12" fill="#b97a55"/>
+<path d="M-13-92A13 13 0 0 1 12-99Q0-100-6-88z" fill="#14303a"/>
+<path d="M12-72L32-92" stroke="#eba722" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(36 -100) rotate(-14)">
+<rect x="-17" y="-11" width="38" height="21" rx="2" fill="#fff" stroke="#14303a" stroke-width="2"/>
+<path d="M10-10V10" stroke="#14303a" stroke-width="1.5" stroke-dasharray="2 2.5"/>
+<path d="M-11-3H4M-11 3H-1" stroke="#d8432a" stroke-width="2.5"/>
+</g>
+</g>
+<g id="slice">
+<use href="#layer" class="s4" y="300"/>
+<use href="#layer" class="s3" y="200"/>
+<use href="#layer" class="s2" y="100"/>
+<use href="#layer" class="s1"/>
+<path fill="#ee7a60" d="M0 0L34-24H194L160 0z"/>
+<path class="pipe" d="M28 50H14V388H146V50H132"/>
+<use href="#down"/><use href="#down" y="100"/><use href="#down" y="200"/>
+<use href="#up"/><use href="#up" y="100"/><use href="#up" y="200"/>
+<rect x="28" y="28" width="104" height="44" rx="8" fill="#fff"/>
+<text x="80" y="56" class="b m" font-size="16">Buy ticket</text>
+<text x="80" y="145" class="b m" font-size="16">Seat free?</text>
+<text x="80" y="169" class="m" font-size="15">yes, 31 left</text>
+<rect x="28" y="213" width="104" height="74" fill="#fff"/>
+<path fill="#9fcac6" d="M28 213h104v13H28z"/>
+<path d="M28 252h104M28 270h104" stroke="#9fcac6" stroke-width="2"/>
+<text x="80" y="245" class="b m" font-size="15">No. 0412</text>
+<rect x="28" y="311" width="104" height="64" rx="7" fill="#fff"/>
+<path fill="#8ea3bb" d="M28 321h104v11H28z"/>
+<text x="80" y="358" class="b m" font-size="15">£6.40 paid</text>
+<use href="#person" x="62" y="-10"/>
+</g>
+</defs>
+</svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="A ferry booking app drawn as a block of four layers: screen, logic, database and bank. One narrow piece, buy a ticket, is cut through all four layers, finished and live, with a passenger standing on it. The other pieces are still pale outlines with later dates.">
+<g font-size="24"><text x="100" y="58" class="b">Ferry</text><text x="100" y="93">booking app</text></g>
+<g class="slab">
+<path d="M540 240H1180L1224 209V339L1180 370H540z"/>
+<path d="M540 370H1180L1224 339V469L1180 500H540z"/>
+<path d="M540 500H1180L1224 469V599L1180 630H540z"/>
+<path d="M540 630H1180L1224 599V729L1180 760H540z"/>
+<path d="M540 240L584 209H1224L1180 240z"/>
+</g>
+<path fill="#14303a" opacity=".08" d="M1180 240L1224 209V729L1180 760z"/>
+<path class="cut" d="M700 760V240L744 209M860 760V240L904 209M1020 760V240L1064 209"/>
+<g class="soon" font-size="18">
+<g transform="translate(570 136)"><path id="pf" class="plan" d="M0 90V0H140V62H0"/><text x="12" y="23" class="b">Pick a seat</text><text x="12" y="50">8 May</text></g>
+<g transform="translate(730 136)"><use href="#pf"/><text x="12" y="23" class="b">Bring a bike</text><text x="12" y="50">12 May</text></g>
+<g transform="translate(890 136)"><use href="#pf"/><text x="12" y="23" class="b">Get a refund</text><text x="12" y="50">15 May</text></g>
+<g transform="translate(1050 136)"><use href="#pf"/><text x="12" y="23" class="b">Change date</text><text x="12" y="50">19 May</text></g>
+</g>
+<g class="lab e" font-size="24">
+<text x="206" y="313">Screen</text><text x="206" y="443">Logic</text><text x="206" y="573">Database</text><text x="206" y="703">Bank</text>
+</g>
+<g transform="translate(230 240) scale(1.3)">
+<use href="#slice"/>
+<circle class="dot d1" r="7"/><circle class="dot d2" r="7"/>
+</g>
+<path d="M444 225V22" stroke="#14303a" stroke-width="6" stroke-linecap="round"/>
+<path fill="#d8432a" d="M447 24H734L714 71L734 118H447z"/>
+<text x="466" y="65" class="b w" font-size="38">Buy a ticket</text>
+<text x="466" y="104" class="w" font-size="23">live since 4 May</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="A ferry booking app drawn as four layers. One narrow piece, buy a ticket, is cut through all of them, finished and live. The next pieces are pale outlines with later dates.">
+<text x="14" y="36" class="b" font-size="16">Ferry</text><text x="14" y="60" font-size="16">booking app</text>
+<g class="slab">
+<path d="M296 364H1000V469H296z"/>
+<path d="M296 469H1000V574H296z"/>
+<path d="M296 574H1000V679H296z"/>
+<path d="M296 679H1000V784H296z"/>
+<path d="M296 364L332 339H1000V364z"/>
+</g>
+<path class="cut" d="M328 784V364L364 339M360 784V364L396 339M392 784V364L428 339M424 784V364L460 339M456 784V364L492 339M488 784V364L524 339M520 784V364L556 339M552 784V364L588 339"/>
+<g class="soon e" font-size="14">
+<path class="plan" d="M376 352V24H214V50H376M344 352V58H182V84H344M312 352V92H150V118H312"/>
+<text x="367" y="42">Get a refund, 15 May</text>
+<text x="335" y="76">Bring a bike, 12 May</text>
+<text x="303" y="110">Pick a seat, 8 May</text>
+</g>
+<g class="lab e" font-size="15">
+<text x="78" y="422">Screen</text><text x="78" y="527">Logic</text><text x="78" y="632">Database</text><text x="78" y="737">Bank</text>
+</g>
+<g transform="translate(86 364) scale(1.05)">
+<use href="#slice"/>
+<circle class="dot d1" r="7"/><circle class="dot d2" r="7"/>
+</g>
+<path d="M259 351V134" stroke="#14303a" stroke-width="5" stroke-linecap="round"/>
+<path fill="#d8432a" d="M257 136H46L60 170L46 204H257z"/>
+<text x="76" y="166" class="b w" font-size="26">Buy a ticket</text>
+<text x="76" y="193" class="w" font-size="16">live since 4 May</text>
+</svg>
+</body>
+</html>

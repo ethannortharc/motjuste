@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry cancellation alerts, draft 4</title>
+<style id="scene">
+:root{
+  --sea:#174c55;--deep:#103a42;--foam:#e6f2ef;--sheet:#f5f8f7;--ink:#10272e;--soft:#48616a;
+  --rule:#c3d0cf;--buoy:#d23c12;--flag:#ffdc52;
+  font-size:clamp(16px,min(1.25vw,2vh),27px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:var(--sea);color:var(--ink);
+  font-family:"Gill Sans","Gill Sans MT","Gill Sans Nova",Calibri,"Trebuchet MS",sans-serif;
+  font-size:1.0625rem;line-height:1.3;
+  display:grid;grid-template-columns:minmax(0,1fr) 18.25rem;
+  padding:1.5rem 0 1.5rem 1.75rem;
+}
+ul,ol{list-style:none}
+.sheet{
+  background:var(--sheet);border-right:.625rem solid var(--buoy);
+  padding:1.5rem 2rem 1.6rem;
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;
+}
+.top{display:flex;justify-content:space-between;gap:1rem;color:var(--soft)}
+.top b{color:var(--ink)}
+h2{font-size:1.125rem;font-weight:700;color:var(--sea);line-height:1.2;margin-bottom:.35rem}
+h1{font-size:3.1rem;line-height:1.02;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--buoy)}
+.mid{display:grid;grid-template-columns:16.5rem minmax(0,1fr) 13.75rem;gap:2rem}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem}
+.goal p:first-of-type{font-size:2.5rem;font-weight:700;line-height:1.05;white-space:nowrap}
+.goal p:first-of-type span{color:var(--soft);font-weight:400}
+.goal svg{display:block;width:15.4rem;height:auto;margin:.4rem 0 .3rem}
+.who li+li{margin-top:.5rem}
+.who span,.open span{display:block;color:var(--soft)}
+.must{counter-reset:n}
+.must li{counter-increment:n;position:relative;padding:.3rem 0 .3rem 2.1rem;border-top:1px solid var(--rule)}
+.must li::before{
+  content:counter(n);position:absolute;left:0;top:.28rem;width:1.45rem;height:1.45rem;border-radius:50%;
+  background:var(--buoy);color:#fff;font-weight:700;font-size:.95rem;line-height:1.45rem;text-align:center;
+}
+.well li{padding:.22rem 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem}
+.well b{white-space:nowrap}
+.phone{display:block;width:13.75rem;height:auto;align-self:center}
+.phone text{font-size:15px;fill:var(--ink)}
+.phone .n{fill:#fff;font-weight:700;text-anchor:middle}
+.low{display:grid;grid-template-columns:16.5rem 15rem minmax(0,1fr);gap:2rem;border-top:2px solid var(--ink);padding-top:.9rem}
+.lim li+li,.open li+li{margin-top:.4rem}
+mark{background:var(--flag);color:inherit;padding:.05rem .3rem;margin-left:-.3rem;font-weight:700}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.25rem;color:var(--soft)}
+.signs svg{display:block;width:100%;height:1.9rem;border-bottom:1px solid var(--ink);overflow:visible}
+.signs path{fill:none;stroke:#1d3fa3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.last{stroke-dasharray:1 2;animation:sign 11s linear infinite}
+.off{
+  color:var(--foam);padding:1.2rem 1.2rem .6rem 2.6rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.off h2{color:#fff;font-size:2.35rem;line-height:1}
+.off ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:1rem}
+.off li{
+  --r:2deg;transform:rotate(var(--r));
+  background:var(--deep);border:2px dashed #7fb0b1;padding:.8rem .9rem .85rem;
+}
+.off li b{display:block;font-size:1.5rem;line-height:1.1;margin-bottom:.2rem}
+.off li:nth-child(1){--r:-1.5deg;--x:-2.45rem;--y:0;animation:creep 11s ease-in-out infinite}
+.off li:nth-child(3){--r:-2.2deg}
+.off li:nth-child(4){--r:1.2deg}
+@keyframes creep{
+  0%,8%,78%,100%{transform:translate(0,0) rotate(var(--r))}
+  38%,50%{transform:translate(var(--x),var(--y)) rotate(0deg)}
+}
+@keyframes sign{
+  0%,12%{stroke-dashoffset:1.02;opacity:1}
+  34%,92%{stroke-dashoffset:0;opacity:1}
+  99%{stroke-dashoffset:0;opacity:0}
+  100%{stroke-dashoffset:1.02;opacity:0}
+}
+@media (max-width:1040px){
+  :root{font-size:16px}
+  body{grid-template-columns:minmax(0,1fr);padding:.75rem .75rem 1.5rem}
+  .sheet{border-right:0;border-bottom:.625rem solid var(--buoy);padding:1.25rem 1.25rem 1.75rem;gap:1.6rem}
+  .top{flex-wrap:wrap;gap:0 1rem}
+  h1{font-size:clamp(2.3rem,7vw,3.4rem)}
+  .mid,.low{grid-template-columns:minmax(0,1fr);gap:1.6rem}
+  .col{gap:1.6rem}
+  .off{padding:2.6rem .5rem .5rem;flex-direction:column-reverse}
+  .off h2{text-align:center}
+  .off li:nth-child(1){--x:0;--y:-2.45rem}
+}
+@media (min-width:640px) and (max-width:1040px){
+  .mid{grid-template-columns:1fr 1fr}
+  .low{grid-template-columns:1fr 1fr}
+  .phone{grid-column:1/-1;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .last,.off li:nth-child(1){animation:none}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="top"><b>Ferry cancellation alerts</b><span>Skerrin Sound Ferries, draft 4, 12 September</span></div>
+
+  <section>
+    <h2>Problem</h2>
+    <h1>Every week, <em>41 people</em> walk to a ferry that isn’t sailing.</h1>
+  </section>
+
+  <div class="mid">
+    <div class="col">
+      <section class="goal">
+        <h2>Goal</h2>
+        <p><span>41 →</span> under 5</p>
+        <svg viewBox="0 0 246 15" role="img" aria-label="41 figures, 4 of them still coloured">
+          <defs>
+            <g id="man"><circle cx="3" cy="2.6" r="2"/><rect x="1.2" y="5.6" width="3.6" height="9" rx="1.6"/></g>
+            <pattern id="few" width="6" height="15" patternUnits="userSpaceOnUse"><use href="#man" fill="#d23c12"/></pattern>
+            <pattern id="rest" width="6" height="15" patternUnits="userSpaceOnUse"><use href="#man" fill="#b4c5c5"/></pattern>
+          </defs>
+          <rect width="24" height="15" fill="url(#few)"/>
+          <rect x="24" width="222" height="15" fill="url(#rest)"/>
+        </svg>
+        <p>wasted walks a week, by 1 March</p>
+      </section>
+      <section>
+        <h2>Users</h2>
+        <ul class="who">
+          <li><b>Ines, nurse, on the 06:10</b><span>Must know before 05:35, when she leaves home</span></li>
+          <li><b>Tobias, 71, no smartphone</b><span>Wants a plain text, not an app</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>It must</h2>
+        <ol class="must">
+          <li>Let riders pick the boats they take</li>
+          <li>Text them when one is cancelled</li>
+          <li>Name the next boat</li>
+          <li>End the alerts when they reply STOP</li>
+        </ol>
+      </section>
+      <section>
+        <h2>How well</h2>
+        <ul class="well">
+          <li><span>Text sent within</span><b>60 seconds</b></li>
+          <li><span>Weakest signal it works on</span><b>2G</b></li>
+          <li><span>Unused numbers deleted after</span><b>30 days</b></li>
+        </ul>
+      </section>
+    </div>
+
+    <svg class="phone" viewBox="0 0 220 318" role="img" aria-label="Dashed sketch of a phone with the four numbered requirements marked on it. Not built yet.">
+      <rect x="22" y="3" width="176" height="284" rx="20" fill="#fff" stroke="#174c55" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <text x="46" y="35">My boats</text>
+      <g fill="none" stroke="#174c55" stroke-width="1.5">
+        <rect x="46" y="44" width="62" height="27"/><rect x="116" y="44" width="62" height="27"/>
+        <rect x="116" y="226" width="66" height="32" rx="8"/>
+      </g>
+      <text x="58" y="63">06:10</text><text x="128" y="63">17:45</text>
+      <rect x="46" y="92" width="136" height="54" rx="8" fill="#10272e"/>
+      <text x="57" y="114" style="fill:#fff">06:10 to Aldsay</text>
+      <text x="57" y="134" style="fill:#fff;font-weight:700">is cancelled</text>
+      <rect x="46" y="154" width="136" height="54" rx="8" fill="#d5e6e4"/>
+      <text x="57" y="176">Next boat</text>
+      <text x="57" y="196" style="font-weight:700">07:40</text>
+      <text x="149" y="247" text-anchor="middle">STOP</text>
+      <g fill="#d23c12"><circle cx="22" cy="57" r="12"/><circle cx="22" cy="119" r="12"/><circle cx="22" cy="181" r="12"/><circle cx="22" cy="242" r="12"/></g>
+      <text class="n" x="22" y="62">1</text><text class="n" x="22" y="124">2</text><text class="n" x="22" y="186">3</text><text class="n" x="22" y="247">4</text>
+      <text x="110" y="310" text-anchor="middle" style="fill:#48616a">Not built yet</text>
+    </svg>
+  </div>
+
+  <div class="low">
+    <section>
+      <h2>Constraints</h2>
+      <ul class="lim">
+        <li>Live before the winter timetable, 1 November</li>
+        <li>One clerk on duty, so one button to send</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Open questions</h2>
+      <ul class="open">
+        <li><mark>Who pays for the texts?</mark><span>Marta, by 19 September</span></li>
+        <li><mark>Night sailings too?</mark><span>Olu, by 26 September</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Agreed before building</h2>
+      <div class="signs">
+        <div><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M8 24C14 4 22 2 20 14S12 28 24 18s10-8 12 0 8-8 12-4 2 8 10 2 10-4 16 0 14-2 26-6"/></svg>Design</div>
+        <div><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M10 6v18M10 6c20-6 22 10 2 10 14 0 16 10 26 6s6-10 12-4 6 4 12-2 8 8 16 2 12-2 22 2"/></svg>Engineering</div>
+        <div><svg viewBox="0 0 120 30" aria-hidden="true"><path d="M8 22 20 4l8 20 10-18 4 18c8 0 8-10 14-8s0 10 8 6 8-10 14-4 10 2 26-6"/></svg>Harbour office</div>
+        <div><svg viewBox="0 0 120 30" aria-hidden="true"><path class="last" pathLength="1" d="M14 4C10 16 8 26 14 25s14-6 20-9 4 9 10 7 6-12 12-8-2 14 6 9 8-10 14-6 8 6 30-8"/></svg>Legal</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside class="off">
+  <h2>Out of scope</h2>
+  <ul>
+    <li><b>Seat booking</b>Next year, if alerts work</li>
+    <li><b>Live boat map</b>Boats carry no tracker</li>
+    <li><b>Refunds</b>Stay at the ticket window</li>
+    <li><b>Freight</b>Has its own phone desk</li>
+  </ul>
+</aside>
+</body>
+</html>

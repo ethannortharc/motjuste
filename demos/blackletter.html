@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Abtei Wabenthal, honey label</title>
+<style id="core">
+.blackletter {
+  --ink: #1d1511;      /* letter colour */
+  --initial: #b0241c;  /* painted capital */
+  --size: 9rem;        /* height of one line, ascender to descender */
+  --nib-x: 1.2px;      /* pen nib, 1/15 of its width... */
+  --nib-y: -1px;       /* ...and of its rise: together they set weight and pen angle */
+  --hair: 2.4px;       /* thinnest line the pen can make */
+  display: flex;
+  flex-wrap: wrap;     /* a long word may break between its lines */
+  justify-content: center;
+  margin: 0;
+  color: var(--ink);
+}
+.blackletter__line {
+  display: block;
+  flex: none;
+  width: auto;
+  height: var(--size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--hair);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.blackletter__initial { fill: var(--initial); stroke: none; }
+.blackletter__penwork { stroke: var(--initial); }
+
+/* The broad nib: each step doubles the skeleton along the pen edge (2, 4, 8, 16 copies) */
+.blackletter__n1 { transform: translate(var(--nib-x), var(--nib-y)); }
+.blackletter__n2 { transform: translate(calc(var(--nib-x) * 2), calc(var(--nib-y) * 2)); }
+.blackletter__n3 { transform: translate(calc(var(--nib-x) * 4), calc(var(--nib-y) * 4)); }
+.blackletter__n4 { transform: translate(calc(var(--nib-x) * 8), calc(var(--nib-y) * 8)); }
+
+/* Other hands hold the pen differently */
+.blackletter--rotunda { --nib-x: 1.27px; --nib-y: -.6px; }
+.blackletter--schwabacher { --nib-x: 1.13px; --nib-y: -.87px; }
+.blackletter--bastarda { --nib-x: .87px; --nib-y: -.87px; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  padding: 36px;
+  background: radial-gradient(ellipse at 50% 40%, #eda92c, #c67a14 60%, #8d4a0b);
+  color: #1d1511;
+  font: 20px/1.35 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 40px 58px 34px;
+  background: radial-gradient(ellipse at center, #f6ebcd 40%, #ead7a9);
+  border: 2px solid #1d1511;
+  outline: 1px solid #1d1511;
+  outline-offset: -12px;
+  box-shadow: 0 0 0 10px #f1e3bd, 0 14px 40px 8px #5b2c0599;
+}
+.top { display: flex; justify-content: space-between; gap: 6px 24px; }
+.top p { margin: 0; }
+.top p:nth-child(2) { font-style: italic; }
+figure { margin: 0; }
+figcaption { text-align: center; font-style: italic; }
+.main { --w: min(22.2vw, 38vh); }
+.main .blackletter { --size: var(--w); }
+.main figcaption { margin-top: 10px; color: #a01f18; }
+.hands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid #1d1511;
+}
+.hands .blackletter { --size: min(4.7vw, 64px); }
+.hands figcaption { margin-top: 8px; font-size: 18px; }
+@media (max-width: 760px) {
+  body { padding: 18px; font-size: 16px; }
+  .label { padding: 26px 20px 22px; gap: 14px; box-shadow: 0 0 0 6px #f1e3bd, 0 8px 24px 4px #5b2c0599; outline-offset: -9px; }
+  .top { flex-wrap: wrap; }
+  .top p:nth-child(2) { order: 3; width: 100%; text-align: center; }
+  .main { --w: min(35vw, 19vh); }
+  .main figcaption { margin-top: 4px; }
+  .hands { grid-template-columns: 1fr; gap: 8px; padding-top: 14px; }
+  .hands figure { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+  .hands .blackletter { --size: min(12.8vw, 56px); }
+  .hands figcaption { margin: 0; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<main class="label">
+  <div class="top">
+    <p>Abtei Wabenthal</p>
+    <p>Lime blossom and heather, gathered in late July</p>
+    <p>500 g</p>
+  </div>
+
+  <figure class="main">
+<!-- use:start -->
+<div class="blackletter" role="img" aria-label="Klosterhonig" lang="de">
+  <svg class="blackletter__line" viewBox="-16 -182 496 222">
+    <defs>
+      <path id="bl-f" d="M166-152q7 5 8 14V-13l11 13M177-146q7-3 10-11
+        M211-13V-80l16-13 18 15c5 20 5 42 0 62l-21 16z
+        M277 14q3-10 3-24V-132l16-20 16 12M273-87l7 6
+        M318-104V-13l12 13M309-82h26
+        M395-15L377 0l-13-13V-80l16-13 15 14v8l-27 22
+        M418-93l9 11V-13l11 13M433-79l15-14 12 11
+        M483-152q7 5 8 14V-11l8 10M494-146q7-3 10-11M497-79l16-14 15 14c5 30 4 62-10 88q-6 9-16 14
+        M565-13V-80l16-13 18 15c5 20 5 42 0 62l-21 16z
+        M626-93l9 11V-11l8 10M641-79l16-14 15 14V-13l11 13
+        M699-93l9 11V-13l11 13M712-128l9 10
+        M781-18L758-1l-13-13V-80l16-13 20 13V8c0 12-8 20-18 27l-18-12M781-80l9-8"/>
+      <g id="bl-f1"><use href="#bl-f"/><use href="#bl-f" class="blackletter__n1"/></g>
+      <g id="bl-f2"><use href="#bl-f1"/><use href="#bl-f1" class="blackletter__n2"/></g>
+      <g id="bl-f3"><use href="#bl-f2"/><use href="#bl-f2" class="blackletter__n3"/></g>
+      <g id="bl-f4"><use href="#bl-f3"/><use href="#bl-f3" class="blackletter__n4"/></g>
+    </defs>
+    <path class="blackletter__initial" d="M10-174H64Q54-150 54-84Q54-20 64 6H10Q20-20 20-84Q20-150 10-174z
+      M37-150Q30-84 37-20Q44-84 37-150z
+      M52-84C78-92 84-112 90-134C96-160 116-178 140-172C156-168 160-148 148-140C140-134 128-138 130-150C118-148 118-128 110-112C102-94 84-80 52-76z
+      M60-84C96-92 122-72 128-42C131-22 140-8 162-14C156 2 140 10 124 8C100 6 96-16 92-38C88-62 78-76 60-78z
+      M134-88a7 7 0 1 1 14 0a7 7 0 1 1-14 0z"/>
+    <path class="blackletter__penwork" d="M2 24c-12-8-12-30-9-90s-6-92 7-112"/>
+    <use href="#bl-f4"/>
+  </svg>
+  <svg class="blackletter__line" viewBox="480 -182 332 222"><use href="#bl-f4"/></svg>
+</div>
+<!-- use:end -->
+    <figcaption>Fraktur</figcaption>
+  </figure>
+
+  <div class="hands">
+    <figure>
+      <div class="blackletter blackletter--textura" role="img" aria-label="Klosterhonig" lang="de">
+        <svg class="blackletter__line" viewBox="-16 -160 734 200">
+          <defs>
+            <path id="bl-t" d="M-8-133l13 15h-5V-13h-8l13 14M-12-72l12-10M10-72l30-40 14 14M24-82l16 20V-13l12 13M80-138l11 13h-5V-13h-6l11 13M124-13V-80l16-13 20 15V-16L140 0zM190-13l11 13M196-10V-126l15-13 14 12M234-104V-13l13 13M225-82h24M309-14L293 0l-15-13V-80l16-13 15 13v10l-27 22M330-95l11 13h-5V-13h-6l11 13M346-82l14-13 11 13M392-138l11 13h-5V-13h-6l11 13M406-80l16-13 14 13V-6l-10 14M472-13V-80l16-13 20 15V-16L488 0zM538-95l11 13h-5V-13h-6l11 13M553-79l23-16 11 13h-5V-13h-6l11 13M614-95l11 13h-5V-13h-6l11 13M622-122l14-12M694-16L672 0l-14-13V-80l16-13 20 13V22l-16 14-20-14"/>
+            <g id="bl-t1"><use href="#bl-t"/><use href="#bl-t" class="blackletter__n1"/></g>
+            <g id="bl-t2"><use href="#bl-t1"/><use href="#bl-t1" class="blackletter__n2"/></g>
+            <g id="bl-t3"><use href="#bl-t2"/><use href="#bl-t2" class="blackletter__n3"/></g>
+          </defs>
+          <use href="#bl-t3"/><use href="#bl-t3" class="blackletter__n4"/>
+        </svg>
+      </div>
+      <figcaption>Textura</figcaption>
+    </figure>
+    <figure>
+      <div class="blackletter blackletter--rotunda" role="img" aria-label="Klosterhonig" lang="de">
+        <svg class="blackletter__line" viewBox="-16 -160 806 200">
+          <defs>
+            <path id="bl-r" d="M-12-138H0V0M8-74Q34-84 38-116l14 2M14-78Q36-74 42-40T64-2M96-138V-14q2 14 16 13M158-100C132-90 130-10 156 0C188-6 186-84 158-100zM214 0V-118q2-22 18-24l14 8M254-108V-18q2 18 16 17l8-5M246-92h30M342-20Q334 0 324 0C298-8 300-88 324-100Q340-100 340-76L310-52M372-98l6 6V0M384-84l16-14 14 8M444-138V0M450-82Q464-98 472-98Q486-94 486-62Q486-22 466 6M538-100C512-90 510-10 536 0C568-6 566-84 538-100zM590-98l6 6V0M602-82Q616-98 624-98Q638-94 638-70V-14q2 14 12 13M676-98l6 6V-14q2 14 12 13M686-124l10-5M766-20Q754 0 742 0C718-10 718-90 744-100L766-90V6Q764 30 740 32Q726 32 716 22"/>
+            <g id="bl-r1"><use href="#bl-r"/><use href="#bl-r" class="blackletter__n1"/></g>
+            <g id="bl-r2"><use href="#bl-r1"/><use href="#bl-r1" class="blackletter__n2"/></g>
+            <g id="bl-r3"><use href="#bl-r2"/><use href="#bl-r2" class="blackletter__n3"/></g>
+          </defs>
+          <use href="#bl-r3"/><use href="#bl-r3" class="blackletter__n4"/>
+        </svg>
+      </div>
+      <figcaption>Rotunda</figcaption>
+    </figure>
+    <figure>
+      <div class="blackletter blackletter--schwabacher" role="img" aria-label="Klosterhonig" lang="de">
+        <svg class="blackletter__line" viewBox="-18 -160 740 200">
+          <defs>
+            <path id="bl-s" d="M-8-132l8 8V-10l8 10M8-72Q30-88 36-122l14 8M20-80Q44-60 42-30L54 0l12-9M88-136l6 8V-12l9 12M146-95C124-78 122-20 142 0C170-20 172-70 146-95zM192 12L194-10V-120l14-16 15 10M230-104V-12l10 12 8-7M222-84h26M308-16L292 0C272-14 270-74 292-95l16 14v8L280-52M331-94l7 10V-12l9 12M344-78l14-16 12 12M394-136l6 8V-8l6 8M406-76L422-95Q442-74 440-40Q436 0 414 18M486-95C464-78 462-20 482 0C510-20 512-70 486-95zM529-94l7 10V-9l7 9M542-76L556-94Q572-86 573-70V-12l9 12M603-94l7 10V-12l9 12M614-126l8 9M654-88C644-60 646-14 664 0L686-18M650-88H700M686-88V6Q682 28 664 32L644 20"/>
+            <g id="bl-s1"><use href="#bl-s"/><use href="#bl-s" class="blackletter__n1"/></g>
+            <g id="bl-s2"><use href="#bl-s1"/><use href="#bl-s1" class="blackletter__n2"/></g>
+            <g id="bl-s3"><use href="#bl-s2"/><use href="#bl-s2" class="blackletter__n3"/></g>
+          </defs>
+          <use href="#bl-s3"/><use href="#bl-s3" class="blackletter__n4"/>
+        </svg>
+      </div>
+      <figcaption>Schwabacher</figcaption>
+    </figure>
+    <figure>
+      <div class="blackletter blackletter--bastarda" role="img" aria-label="Klosterhonig" lang="de">
+        <svg class="blackletter__line" viewBox="-18 -160 712 200">
+          <defs>
+            <path id="bl-b" d="M-16-116Q-4-140 10-126L2-10l10 10M10-66Q34-84 36-114Q44-132 56-116M20-74Q42-60 42-28T72-4M94-96L112-124Q114-144 100-138Q92-132 92-110L90-12l9 12 8-8M146-92Q128-84 128-40T142 0Q162-14 164-50Q164-80 140-88M180 38Q194-20 198-110Q202-146 220-142l10 10M228-108L222-14l9 14 10-9M214-86h28M294-16L278 0Q262-10 264-46T282-92l12 12-26 34M314-90l8 8L320-12l9 12M324-66L344-92l12 10M388-96L406-124Q408-144 394-138Q386-132 385-110L382 0M386-62L406-92Q422-76 418-40Q410 8 384 32M464-92Q446-84 446-40T460 0Q480-14 482-50Q482-80 458-88M504-90l8 8L510 0M514-62L536-92l10 12L544-12l9 12 8-8M578-90l8 8L584-12l9 12 8-8M592-120l14-10M660-18L640 0Q624-10 626-46T646-92L664-84Q666-20 654 12Q638 38 612 34M664-84l14-8"/>
+            <g id="bl-b1"><use href="#bl-b"/><use href="#bl-b" class="blackletter__n1"/></g>
+            <g id="bl-b2"><use href="#bl-b1"/><use href="#bl-b1" class="blackletter__n2"/></g>
+            <g id="bl-b3"><use href="#bl-b2"/><use href="#bl-b2" class="blackletter__n3"/></g>
+          </defs>
+          <use href="#bl-b3"/><use href="#bl-b3" class="blackletter__n4"/>
+        </svg>
+      </div>
+      <figcaption>Bastarda</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

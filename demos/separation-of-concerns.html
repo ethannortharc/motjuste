@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tern Island ferry, booking 318</title>
+<style id="scene">
+:root{--ink:#10222f;--g:84px;--sheet:#fdfefe}
+*{box-sizing:border-box;margin:0}
+html{height:100%;background:#eaf0f2}
+body{height:100vh;min-height:780px;padding:28px;display:grid;color:var(--ink);
+  font-family:"Gill Sans","Gill Sans MT","Avenir Next",Avenir,"Segoe UI",Candara,sans-serif;
+  font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:1fr 1fr 1.9fr;gap:var(--g);width:100%;max-width:1500px;max-height:920px;margin:auto;height:100%}
+section{position:relative;border-radius:4px}
+.kept{background:#86c5e8}
+.costs{background:#f8d150}
+.looks{background:#ff6d45;--r:3deg;
+  --sx:150px;--sy:50%;
+  --tx:calc(100% - 140px);--ty:calc(50% - 174px);
+  --px:calc(100% - 128px);--py:calc(50% + 100px)}
+h2{position:absolute;left:26px;top:24px;font-size:44px;line-height:1;font-weight:600;letter-spacing:-.01em}
+.state{position:absolute;left:28px;bottom:28px;font-size:18px;line-height:1;padding:8px 13px;border:2px solid var(--ink);border-radius:99px;white-space:nowrap}
+.looks .state{background:var(--ink);color:#fff}
+
+/* the work inside each part */
+.sheet{position:absolute;z-index:3;left:26px;right:26px;top:50%;transform:translateY(-50%);background:var(--sheet);padding:10px 14px}
+.kept .sheet{margin-top:-18px;padding:8px 0}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font-size:15px;font-weight:400;height:36px}
+td{height:38px;border-top:1px solid #cddbe2}
+.kept :is(th,td){text-align:center}
+.kept tr:nth-child(5) td{background:var(--ink);color:#fff;font-weight:600;border-color:var(--ink)}
+.costs td{height:48px;border:0}
+.costs td+td{text-align:right}
+.costs tr:last-child td{border-top:3px solid var(--ink);font-size:46px;font-weight:600;height:76px}
+
+/* the one thin line between parts */
+.wire{position:absolute;z-index:2;height:4px;margin-top:-2px;top:50%;left:-220px;right:50%;background:var(--ink)}
+.looks .wire{right:auto;width:370px}
+.wire i{position:absolute;width:20px;height:20px;margin:-8px 0 0 -10px;left:178px;top:0;border-radius:50%;background:#fff;border:4px solid var(--ink);animation:along 5s linear infinite backwards}
+.looks .wire i{animation-delay:2.5s}
+.looks .wire::after{content:"";position:absolute;right:-13px;top:-11px;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.wire b{position:absolute;left:136px;width:var(--g);bottom:18px;text-align:center;font-size:20px;line-height:1}
+@keyframes along{0%{left:0}45%,100%{left:100%}}
+
+/* two looks for the same ticket */
+.paper,.phone{position:absolute;z-index:4;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.paper{--w:230px;--h:140px;left:var(--tx);top:var(--ty);rotate:var(--r);padding:16px 26px;
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(circle at 0 50%,transparent 11px,var(--sheet) 11.5px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%,transparent 11px,var(--sheet) 11.5px) right/51% 100% no-repeat;
+  animation:paper 18s ease-in-out infinite}
+.phone{--w:176px;--h:330px;left:var(--sx);top:var(--sy);background:var(--ink);border-radius:26px;padding:8px;
+  animation:phone 18s ease-in-out infinite}
+.screen{height:100%;border-radius:19px;background:#0c6170;color:#fff;padding:22px 16px 16px;display:flex;flex-direction:column;align-items:center}
+.place{font-size:20px;line-height:1.35;white-space:nowrap}
+.who{font-size:15px;line-height:1.35;margin-top:3px;white-space:nowrap}
+.sum{font-size:46px;line-height:1.1}
+.phone .sum{font-size:52px;font-weight:600;margin-top:10px}
+.boat{display:block;flex:none;fill:currentColor;width:72px;height:48px;margin-bottom:10px}
+.paper .boat{position:absolute;right:24px;bottom:20px;width:42px;height:28px;margin:0}
+.bars{margin-top:auto;width:100%;height:58px;border:8px solid #fff;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 3px,#fff 3px 5px,var(--ink) 5px 6px,#fff 6px 10px,var(--ink) 10px 12px,#fff 12px 13px)}
+@keyframes phone{
+  0%,36%,100%{left:var(--sx);top:var(--sy);rotate:0deg}
+  40%,95%{left:var(--sx);top:var(--py);rotate:0deg}
+  46%,90%{left:var(--px);top:var(--py);rotate:var(--r)}}
+@keyframes paper{
+  0%,46%,91%,100%{left:var(--tx);top:var(--ty);rotate:var(--r)}
+  50%,87%{left:var(--sx);top:var(--ty);rotate:0deg}
+  54%,83%{left:var(--sx);top:var(--sy);rotate:0deg}}
+
+@media (max-width:1239px){
+  :root{--g:36px}
+  body{height:auto;min-height:100vh;padding:12px}
+  main{display:flex;flex-direction:column;max-width:560px;max-height:none;height:auto}
+  section{padding:12px 14px 14px}
+  .looks{height:384px;--r:0deg;--sx:calc(100% - 104px);--sy:190px;--tx:98px;--ty:102px;--px:79px;--py:268px}
+  h2{position:static;display:inline-block;font-size:24px;line-height:28px;margin-right:6px}
+  h2 br{display:none}
+  .state{position:static;display:inline-block;font-size:13px;padding:3px 8px;border-width:1px;vertical-align:3px}
+  .sheet,.kept .sheet{position:relative;left:0;right:0;top:0;transform:none;margin-top:6px;padding:2px 12px}
+  .kept .sheet{padding:0}
+  table{font-size:15px}
+  th{font-size:13px;height:22px}
+  td{height:23px}
+  .kept tr:is(:nth-child(2),:nth-child(3),:nth-child(n+7)){display:none}
+  .costs td{height:25px}
+  .costs tr:last-child td{height:38px;font-size:28px;border-width:2px}
+  .wire,.looks .wire{left:auto;right:102px;width:4px;height:auto;top:-76px;bottom:50%;margin:0}
+  .looks .wire{bottom:auto;height:266px}
+  .wire i{left:2px;top:58px;width:16px;height:16px;border-width:3px;margin:-8px 0 0 -8px;animation-name:down}
+  .looks .wire::after{right:-9px;top:auto;bottom:-11px;width:22px;height:22px}
+  .wire b{left:18px;top:40px;bottom:auto;width:auto;font-size:16px;line-height:36px}
+  @keyframes down{0%{top:0}45%,100%{top:100%}}
+  .paper{--w:168px;--h:100px;padding:9px 20px}
+  .phone{--w:130px;--h:196px;border-radius:20px;padding:6px}
+  .screen{border-radius:14px;padding:10px}
+  .place{font-size:16px}
+  .who{font-size:13px}
+  .sum{font-size:30px}
+  .phone .sum{font-size:34px;margin-top:0}
+  .boat{width:42px;height:28px;margin-bottom:2px}
+  .paper .boat{width:33px;height:22px;right:18px;bottom:14px}
+  .bars{height:36px;border-width:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .paper,.phone,.wire i{animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="boat" viewBox="0 0 48 32"><path d="M3 19h42l-7 10H10zM13 10h20v7H13zM22 2h7v6h-7z"/></symbol>
+</svg>
+<main aria-label="A ferry ticket system in three parts: records, fare rules and ticket design. The design is swapped from paper to phone while the other two stay as they are.">
+
+  <section class="kept">
+    <h2>What <br>is kept</h2>
+    <p class="state">not touched</p>
+    <div class="sheet"><table>
+      <tr><th>No.</th><th>Adult</th><th>Child</th></tr>
+      <tr><td>315</td><td>2</td><td>0</td></tr>
+      <tr><td>316</td><td>1</td><td>0</td></tr>
+      <tr><td>317</td><td>2</td><td>3</td></tr>
+      <tr><td>318</td><td>1</td><td>1</td></tr>
+      <tr><td>319</td><td>4</td><td>0</td></tr>
+      <tr><td>320</td><td>1</td><td>2</td></tr>
+      <tr><td>321</td><td>2</td><td>1</td></tr>
+    </table></div>
+  </section>
+
+  <section class="costs">
+    <div class="wire"><i></i><b>#318</b></div>
+    <h2>What <br>it costs</h2>
+    <p class="state">not touched</p>
+    <div class="sheet"><table>
+      <tr><td>1 adult, full</td><td>7.00</td></tr>
+      <tr><td>1 child, half</td><td>3.50</td></tr>
+      <tr><td colspan="2" style="text-align:right">10.50</td></tr>
+    </table></div>
+  </section>
+
+  <section class="looks">
+    <div class="wire"><i></i><b>10.50</b></div>
+    <h2>How <br>it looks</h2>
+    <p class="state">changed today</p>
+    <div class="paper">
+      <p class="place">Tern Island</p>
+      <p class="who">1 adult, 1 child</p>
+      <p class="sum">10.50</p>
+      <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+    </div>
+    <div class="phone"><div class="screen">
+      <svg class="boat" aria-hidden="true"><use href="#boat"/></svg>
+      <p class="place">Tern Island</p>
+      <p class="who">1 adult, 1 child</p>
+      <p class="sum">10.50</p>
+      <div class="bars"></div>
+    </div></div>
+  </section>
+
+</main>
+</body>
+</html>

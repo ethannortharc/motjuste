@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelpline: one address, three apps</title>
+<style id="scene">
+:root{--ink:#072a2e;--sea:#12494e;--air:#d9e5e0;--paper:#fbfdf6;--a:#ff8152;--b:#ffc930;--c:#86cbf7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--air)}
+svg{display:block}
+.defs{position:absolute;width:0;height:0}
+.wide{width:100vw;height:100vh}
+.tall{display:none;width:100%;max-width:520px;height:auto;margin:0 auto}
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:21px;fill:var(--ink)}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:19px}
+.f{font-size:16px}
+.h{font-weight:700;font-size:26px}
+.k{font-weight:700}
+.big{font-size:30px;font-weight:700}
+.e{text-anchor:end}
+.mid{text-anchor:middle}
+text.w{fill:#eef6f1}
+.a{fill:var(--a)}.b{fill:var(--b)}.c{fill:var(--c)}
+.cluster{fill:var(--sea);stroke:var(--ink);stroke-width:14}
+.gate{fill:var(--ink)}
+.bar,.sheet{fill:var(--paper)}
+.s1{fill:#a9c5bf}.s2{fill:#c9dcd5}
+.l{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.l.a{stroke:var(--a)}.l.b{stroke:var(--b)}.l.c{stroke:var(--c)}
+.l.n{stroke:var(--ink)}
+.l.p{stroke:#eef6f1}
+.reads{fill:none;stroke:#eef6f1;stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round}
+.node{fill:var(--ink);stroke:#eef6f1;stroke-width:6}
+.l.a,.l.b,.l.c{fill:none}
+.d{stroke:var(--ink);stroke-width:4;animation:9s linear infinite}
+.wide .d.a{animation-name:wa}.wide .d.b{animation-name:wb}.wide .d.c{animation-name:wc}
+.tall .d.a{animation-name:ta}.tall .d.b{animation-name:tb}.tall .d.c{animation-name:tc}
+.d:nth-child(2){animation-delay:-7.5s}
+.d:nth-child(3){animation-delay:-6s}
+.d:nth-child(4){animation-delay:-4.5s}
+.d:nth-child(5){animation-delay:-3s}
+.d:nth-child(6){animation-delay:-1.5s}
+@keyframes wa{
+0%{transform:translate(322px,435px)}3%{transform:translate(376px,435px)}
+13.7%{transform:translate(376px,555px)}23.9%{transform:translate(490px,555px)}
+31.3%{transform:translate(560px,510px)}56.3%{transform:translate(840px,510px)}
+84%{transform:translate(840px,200px)}93%,100%{transform:translate(950px,200px)}}
+@keyframes wb{
+0%{transform:translate(322px,555px)}48%{transform:translate(880px,555px)}
+61.9%{transform:translate(880px,400px)}68%,100%{transform:translate(950px,400px)}}
+@keyframes wc{
+0%{transform:translate(322px,675px)}3%{transform:translate(376px,675px)}
+13.7%{transform:translate(376px,555px)}23.9%{transform:translate(490px,555px)}
+31.3%{transform:translate(560px,600px)}66%,100%{transform:translate(950px,600px)}}
+@keyframes ta{
+0%{transform:translate(76px,107px)}3.7%{transform:translate(76px,145px)}
+6.7%{transform:translate(44px,145px)}47.3%,100%{transform:translate(44px,565px)}}
+@keyframes tb{
+0%{transform:translate(195px,107px)}3.7%{transform:translate(195px,145px)}
+18.2%{transform:translate(44px,145px)}33.2%{transform:translate(44px,300px)}
+41%{transform:translate(84px,370px)}53.5%{transform:translate(84px,500px)}
+64.2%{transform:translate(195px,500px)}70.5%,100%{transform:translate(195px,565px)}}
+@keyframes tc{
+0%{transform:translate(314px,107px)}3.7%{transform:translate(314px,145px)}
+29.7%{transform:translate(44px,145px)}44.6%{transform:translate(44px,300px)}
+54.9%{transform:translate(124px,370px)}64%{transform:translate(124px,465px)}
+82.3%{transform:translate(314px,465px)}92%,100%{transform:translate(314px,565px)}}
+@media (max-width:1000px){
+.wide{display:none}.tall{display:block}
+.tall text{font-size:16px}
+.tall .m{font-size:15px}
+.tall .f{font-size:13px}
+.tall .h{font-size:18px}
+.tall .big{font-size:22px}
+.tall .l{stroke-width:5}
+.tall .node{stroke-width:5}
+.tall .cluster{stroke-width:9}
+}
+@media (prefers-reduced-motion:reduce){.d{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<pattern id="box" width="60" height="30" patternUnits="userSpaceOnUse"><path fill="#072a2e" d="M0 0h52v22H0z"/><path stroke="#fff" stroke-opacity=".28" stroke-width="2" d="M10 4v14M18 4v14M26 4v14M34 4v14M42 4v14"/></pattern>
+</defs></svg>
+
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="Three requests to kelpline.example enter a cluster through one gate. The controller there reads a rules file and sends each path to its own service.">
+<rect class="cluster" x="440" y="40" width="808" height="720"/>
+<text class="k" x="30" y="92">Outside</text>
+<text class="k w" x="930" y="100">Inside the cluster</text>
+
+<text class="m big" x="30" y="322">kelpline.example</text>
+<text x="30" y="356">one address, three apps</text>
+
+<path class="l n" d="M330 435H376V675H330M330 555H414"/>
+
+<path class="reads" d="M535 388V438"/>
+<text class="w" x="552" y="420">reads</text>
+
+<path class="gate" d="M410 440H660V640H410z"/>
+<text class="h w" x="432" y="480">Controller</text>
+<path class="l p" d="M413 555H490"/>
+<path class="l a" d="M490 555L560 510H840V200H935"/>
+<path class="l c" d="M490 555L560 600H935"/>
+<path class="l b" d="M490 555H880V400H935"/>
+<circle class="node" cx="490" cy="555" r="15"/>
+
+<g>
+<circle class="d a" r="12" style="transform:translate(720px,510px)"/>
+<circle class="d b" r="12" style="transform:translate(440px,555px)"/>
+<circle class="d c" r="12" style="transform:translate(376px,625px)"/>
+<circle class="d a" r="12" style="transform:translate(840px,300px)"/>
+<circle class="d b" r="12" style="transform:translate(880px,470px)"/>
+<circle class="d c" r="12" style="transform:translate(780px,600px)"/>
+</g>
+
+<g>
+<path class="bar" d="M30 411H344V459H30zM30 531H344V579H30zM30 651H344V699H30z"/>
+<path class="a" d="M234 417H338V453H234z"/><path class="b" d="M234 537H338V573H234z"/><path class="c" d="M234 657H338V693H234z"/>
+<g class="e"><text class="m" x="230" y="441">kelpline.example</text><text class="m" x="230" y="561">kelpline.example</text><text class="m" x="230" y="681">kelpline.example</text></g>
+<text class="m k" x="240" y="441">/tickets</text><text class="m k" x="240" y="561">/times</text><text class="m k" x="240" y="681">/freight</text>
+</g>
+
+<path class="s1" d="M520 110H780V170H520z"/><text class="m f" x="534" y="131">booking.yaml</text>
+<path class="s2" d="M510 140H790V200H510z"/><text class="m f" x="524" y="161">cargo.yaml</text>
+<path class="sheet" d="M500 170H800V388H500z"/>
+<text class="h" x="518" y="207">Rules</text><text class="m f e" x="784" y="205">routes.yaml</text>
+<text class="m" x="518" y="243">kelpline.example</text>
+<path class="a" d="M518 258H622V290H518z"/><path class="b" d="M518 298H622V330H518z"/><path class="c" d="M518 338H622V370H518z"/>
+<text class="m k" x="524" y="280">/tickets</text><text class="m k" x="524" y="320">/times</text><text class="m k" x="524" y="360">/freight</text>
+<text class="m" x="636" y="280">→</text><text class="m" x="636" y="320">→</text><text class="m" x="636" y="360">→</text>
+<text class="m" x="668" y="280">booking</text><text class="m" x="668" y="320">timetable</text><text class="m" x="668" y="360">cargo</text>
+
+<g transform="translate(930 140)"><path class="a" d="M0 0H280V120H0z"/><text class="h" x="24" y="46">booking</text><rect transform="translate(24 72)" width="180" height="30" fill="url(#box)"/></g>
+<g transform="translate(930 340)"><path class="b" d="M0 0H280V120H0z"/><text class="h" x="24" y="46">timetable</text><rect transform="translate(24 72)" width="120" height="30" fill="url(#box)"/></g>
+<g transform="translate(930 540)"><path class="c" d="M0 0H280V120H0z"/><text class="h" x="24" y="46">cargo</text><rect transform="translate(24 72)" width="240" height="30" fill="url(#box)"/></g>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="Three requests to kelpline.example enter a cluster through one gate. The controller there reads a rules file and sends each path to its own service.">
+<rect class="cluster" x="12" y="190" width="366" height="592"/>
+<text class="m big" x="24" y="40">kelpline.example</text>
+<text x="24" y="66">one address, three apps</text>
+<text class="k e" x="366" y="40">Outside</text>
+<text class="k w" x="172" y="224">Inside the cluster</text>
+
+<path class="l n" d="M314 115V145H44V174M76 115V145M195 115V145"/>
+<path class="reads" d="M156 356H172"/>
+<path class="gate" d="M20 172H152V430H20z"/>
+<text class="k w" x="62" y="222">Controller</text>
+<path class="l p" d="M44 175V300"/>
+<path class="l c" d="M44 300L124 370V465H314V550"/>
+<path class="l b" d="M44 300L84 370V500H195V550"/>
+<path class="l a" d="M44 300V550"/>
+<circle class="node" cx="44" cy="300" r="11"/>
+
+<g>
+<circle class="d a" r="9" style="transform:translate(44px,480px)"/>
+<circle class="d b" r="9" style="transform:translate(44px,250px)"/>
+<circle class="d c" r="9" style="transform:translate(240px,145px)"/>
+<circle class="d a" r="9" style="transform:translate(44px,400px)"/>
+<circle class="d b" r="9" style="transform:translate(150px,500px)"/>
+<circle class="d c" r="9" style="transform:translate(240px,465px)"/>
+</g>
+
+<path class="a" d="M24 90H128V122H24z"/><path class="b" d="M143 90H247V122H143z"/><path class="c" d="M262 90H366V122H262z"/>
+<g class="mid"><text class="m k" x="76" y="111">/tickets</text><text class="m k" x="195" y="111">/times</text><text class="m k" x="314" y="111">/freight</text></g>
+
+<path class="s1" d="M184 238H352V284H184z"/><text class="m f" x="194" y="255">booking.yaml</text>
+<path class="s2" d="M178 261H358V300H178z"/><text class="m f" x="188" y="278">cargo.yaml</text>
+<path class="sheet" d="M172 284H364V430H172z"/>
+<text class="h" x="182" y="308">Rules</text><text class="m f e" x="355" y="307">routes.yaml</text>
+<text class="m f" x="182" y="330">kelpline.example</text>
+<path class="a" d="M182 341H254V365H182z"/><path class="b" d="M182 369H254V393H182z"/><path class="c" d="M182 397H254V421H182z"/>
+<text class="m f k" x="186" y="358">/tickets</text><text class="m f k" x="186" y="386">/times</text><text class="m f k" x="186" y="414">/freight</text>
+<text class="m f" x="262" y="358">→</text><text class="m f" x="262" y="386">→</text><text class="m f" x="262" y="414">→</text>
+<text class="m f" x="282" y="358">booking</text><text class="m f" x="282" y="386">timetable</text><text class="m f" x="282" y="414">cargo</text>
+
+<g class="mid">
+<g transform="translate(24 545)"><path class="a" d="M0 0H104V210H0z"/><text class="k" x="52" y="36">booking</text><rect transform="translate(26 62)" width="60" height="90" fill="url(#box)"/></g>
+<g transform="translate(143 545)"><path class="b" d="M0 0H104V210H0z"/><text class="k" x="52" y="36">timetable</text><rect transform="translate(26 62)" width="60" height="60" fill="url(#box)"/></g>
+<g transform="translate(262 545)"><path class="c" d="M0 0H104V210H0z"/><text class="k" x="52" y="36">cargo</text><rect transform="translate(26 62)" width="60" height="120" fill="url(#box)"/></g>
+</g>
+</svg>
+</body>
+</html>

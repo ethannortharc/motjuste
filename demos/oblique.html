@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glacier, twelve degrees</title>
+<style id="core">
+.oblique {
+  --oblique-font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif; /* sans families with a drawn slanted cut */
+  --oblique-size: clamp(56px, 22vw, 240px); /* letter size */
+  --oblique-angle: 12deg;    /* lean of the guides; the families above are drawn at 12deg */
+  --oblique-inset: .2em;     /* space at the left and right */
+  --oblique-ice: #cde6ed;    /* upright letters, lower ground */
+  --oblique-deep: #0a4750;   /* slanted letters, upper ground */
+  font-family: var(--oblique-font);
+  font-weight: 700;
+}
+.oblique__line {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: .04em var(--oblique-inset) .2em;
+  font-size: var(--oblique-size);
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: var(--oblique-ice);
+  background: var(--oblique-deep);
+}
+/* Asks for the family's own slanted cut, with its corrected curves.
+   A transform: skewX() would only distort the upright. */
+.oblique__line--lean {
+  font-style: oblique;
+  color: var(--oblique-deep);
+  background: var(--oblique-ice);
+}
+/* Guides: vertical above, bent to the letter angle below */
+.oblique__line::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -2em;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px .2em);
+  opacity: .2;
+}
+.oblique__line--lean::before {
+  transform: skewX(calc(var(--oblique-angle) * -1));
+  transform-origin: top;
+}
+</style>
+<style id="scene">
+:root { --deep: #0a4750; --ice: #cde6ed; --snow: #f0f7f8; --flag: #f2572b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--snow); color: var(--deep); font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif; }
+.sheet { min-height: 100vh; display: grid; grid-template: auto 1fr / minmax(0, 1fr); overflow: hidden; }
+.sheet__words { position: relative; }
+.sheet .oblique { --oblique-size: min(20.6vw, 32.8vh); --oblique-inset: 5vw; }
+
+.gauge { position: absolute; right: 5%; bottom: 0; height: 50%; overflow: visible; fill: none; stroke: var(--deep); }
+.gauge text { font-size: 40px; font-weight: 700; letter-spacing: -.02em; fill: var(--deep); stroke: none; }
+.gauge .gauge__zero { fill: var(--ice); }
+.gauge__lean { stroke: var(--flag); stroke-width: 4; stroke-linejoin: round; }
+
+.notes { display: flex; justify-content: space-between; align-items: center; padding: 14px 5%; }
+.row { display: flex; align-items: flex-start; gap: 60px; }
+.row--o { width: 340px; gap: 0; justify-content: space-around; }
+.cell { margin: 0; text-align: center; font-size: 14px; line-height: 17px; color: #2b626b; }
+.cell b, .cell svg { display: block; height: 82px; margin: 0 auto 8px; color: var(--deep); }
+.cell b { font-size: 114px; line-height: 82px; }
+.cell .is-up { color: #86bccb; }
+.cell .is-lean { font-style: oblique; }
+.cell .is-cursive { font-family: Georgia, "Times New Roman", "Liberation Serif", serif; font-style: italic; color: #5d8d96; }
+.sign { font-size: 40px; line-height: 104px; font-weight: 400; color: var(--deep); }
+.sign--not { color: var(--flag); }
+.ring { fill: none; stroke: var(--deep); stroke-width: 24; }
+.tick { stroke: #ff7d57; stroke-width: 4; }
+
+@media (max-width: 860px) {
+  .sheet .oblique { --oblique-size: 27vw; }
+  .sheet .oblique__line--lean { padding-bottom: calc(.2em + 215px); }
+  .gauge { right: auto; left: 50%; width: 330px; height: auto; transform: translateX(-50%); }
+  .gauge__far { display: none; }
+  .notes { flex-direction: column; justify-content: space-evenly; gap: 20px; padding: 16px 20px; }
+  .row { width: 100%; max-width: 350px; gap: 0; justify-content: space-between; }
+  .row--o { justify-content: space-around; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <div class="sheet__words">
+    <!-- use:start -->
+    <div class="oblique">
+      <p class="oblique__line">glacier</p>
+      <p class="oblique__line oblique__line--lean">glacier</p>
+    </div>
+    <!-- use:end -->
+    <svg class="gauge" viewBox="-180 -327 360 327" role="img" aria-label="Protractor reading twelve degrees from vertical">
+      <path d="M-170 0A170 170 0 0 1 170 0" fill="#f0f7f8" stroke-width="2"/>
+      <path d="M-164 0A164 164 0 0 1 164 0" pathLength="180" stroke-width="12" stroke-dasharray=".5 1.5" stroke-dashoffset=".25"/>
+      <path d="M-158 0A158 158 0 0 1 158 0" pathLength="180" stroke-width="24" stroke-dasharray=".8 9.2" stroke-dashoffset=".4"/>
+      <path d="M0 0V-170A170 170 0 0 1 35.3 -166.3Z" fill="#f2572b" fill-opacity=".3" stroke="none"/>
+      <path d="M0 0V-240" stroke-width="2" stroke-dasharray="7 6"/>
+      <path class="gauge__lean" d="M0 0L50 -235"/>
+      <text x="66" y="-212">12°</text>
+      <g class="gauge__far">
+        <path class="gauge__lean" d="M50 -235L69.5 -327V-660"/>
+        <text class="gauge__zero" x="86" y="-539">0°</text>
+      </g>
+    </svg>
+  </div>
+
+  <section class="notes" aria-label="Letter details">
+    <div class="row">
+      <p class="cell"><b class="is-up">a</b>Upright</p>
+      <span class="sign">=</span>
+      <p class="cell"><b class="is-lean">a</b>Leaning</p>
+      <span class="sign sign--not">≠</span>
+      <p class="cell"><b class="is-cursive">a</b>Cursive</p>
+    </div>
+    <div class="row row--o">
+      <p class="cell">
+        <svg viewBox="-50 -60 100 100" width="82" aria-hidden="true">
+          <circle class="ring" r="28" transform="skewX(-12)"/>
+          <path class="tick" d="M-9.6 -10.7L-24.1 -26.8M13.2 -11.9L33.1 -29.8"/>
+        </svg>Skewed 90 / 111
+      </p>
+      <p class="cell">
+        <svg viewBox="-50 -60 100 100" width="82" aria-hidden="true">
+          <ellipse class="ring" rx="31.1" ry="25.2" transform="rotate(-42)"/>
+          <path class="tick" d="M-8.8 -9.8L-24.9 -27.6M14.2 -12.8L32 -28.8"/>
+        </svg>Redrawn 100 / 100
+      </p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

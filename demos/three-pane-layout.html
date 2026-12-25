@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lampwick letter archive</title>
+<style id="core">
+.three-pane-layout {
+  --folders: clamp(170px, 16vw, 250px); /* width of the first column */
+  --items: clamp(260px, 29vw, 440px);   /* width of the second; the third takes the rest */
+  --folders-row: 108px;                 /* the same two, as heights on a phone */
+  --items-row: 236px;
+  --height: 100dvh;                     /* height of the whole frame */
+  --tone-1: #c3ccce;                    /* column backgrounds, left to right */
+  --tone-2: #dde3e3;
+  --tone-3: #f5f7f6;
+  --rule: #9caaad;                      /* dividing lines */
+  --ink: #1d2b31;                       /* text and selected folder */
+  --accent: #c4231a;                    /* selected item */
+  position: relative; height: var(--height); overflow: hidden;
+  background: var(--tone-3); color: var(--ink);
+  font: 15px/1.4 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.three-pane-layout *, .three-pane-layout { box-sizing: border-box; }
+
+/* A list is one column. It stays unpositioned so the pane inside it can sit beside it. */
+.three-pane-layout__list {
+  width: var(--folders); height: 100%; overflow: auto; overscroll-behavior: contain;
+  background: var(--tone-1); border-right: 1px solid var(--rule);
+}
+.three-pane-layout__next .three-pane-layout__list { width: var(--items); background: var(--tone-2); }
+.three-pane-layout__head {
+  position: sticky; top: 0; z-index: 1; margin: 0; padding: 26px 20px 14px;
+  background: inherit; font-size: 22px; line-height: 1.25;
+}
+
+/* A row is a radio button; the pane right after it opens when it is chosen. */
+.three-pane-layout__row {
+  position: relative; display: grid; grid-template-columns: 1fr auto;
+  align-items: baseline; gap: 4px 12px; padding: 10px 20px;
+}
+.three-pane-layout__row input {
+  appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer;
+}
+.three-pane-layout__row input:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.three-pane-layout__row :is(small, time, span) { font-size: 13.5px; opacity: .88; }
+.three-pane-layout__row span { grid-column: 1 / -1; }
+.three-pane-layout__row:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.three-pane-layout__row:has(:checked) { background: var(--ink); color: #fff; }
+.three-pane-layout__next .three-pane-layout__row { padding-block: 17px; border-bottom: 1px solid var(--rule); }
+.three-pane-layout__next .three-pane-layout__row:has(:checked) { background: var(--accent); }
+
+/* Everything to the right of a list: first the items, then the reading area. */
+.three-pane-layout__next { display: none; position: absolute; inset: 0 0 0 var(--folders); }
+.three-pane-layout__row:has(:checked) + .three-pane-layout__next { display: block; }
+.three-pane-layout__next .three-pane-layout__next {
+  left: var(--items); overflow: auto; overscroll-behavior: contain;
+  padding: clamp(22px, 4.6vw, 68px); background: var(--tone-3); font-size: 18px; line-height: 1.6;
+}
+.three-pane-layout__next h2 { margin: 0 0 .35em; }
+.three-pane-layout__next p { max-width: 34em; margin: 1em 0 0; }
+
+@media (max-width: 760px) {
+  .three-pane-layout .three-pane-layout__list { width: 100%; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .three-pane-layout > .three-pane-layout__list { display: flex; flex-wrap: wrap; height: var(--folders-row); }
+  .three-pane-layout > .three-pane-layout__list > .three-pane-layout__head { flex: 1 0 100%; padding: 14px 20px 8px; }
+  .three-pane-layout > .three-pane-layout__list > .three-pane-layout__row { flex: 1; grid-template-columns: 1fr; gap: 0; padding: 7px 4px; text-align: center; font-size: 14px; }
+  .three-pane-layout__next { inset: var(--folders-row) 0 0; }
+  .three-pane-layout__next .three-pane-layout__list { height: var(--items-row); }
+  .three-pane-layout__next .three-pane-layout__head { display: none; }
+  .three-pane-layout__next .three-pane-layout__row { padding-block: 12px; }
+  .three-pane-layout__next .three-pane-layout__next { inset: var(--items-row) 0 0; }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #c3ccce; }
+.lampwick { position: relative; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.lampwick :is(h1, h2, article) { font-family: var(--serif); }
+.lampwick :is(h1, h2) { font-weight: 600; letter-spacing: -.01em; }
+.lampwick h1 { font-size: 25px; }
+.lampwick h1 small { display: block; font: 13.5px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; letter-spacing: 0; }
+.lampwick label b { font-weight: 600; }
+.lampwick article { font-size: 19px; }
+.lampwick article h2 { font-size: clamp(29px, 3.5vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+.lampwick article > small {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; max-width: 40.3em;
+  padding: 8px 0 12px; margin-bottom: 26px; border-bottom: 1px solid #9caaad;
+  font: 14px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+.lampwick article em { font-size: 1.25em; }
+.lampwick > svg { position: absolute; left: 0; bottom: 0; width: calc(clamp(170px, 16vw, 250px) - 1px); pointer-events: none; }
+@media (max-width: 760px), (max-height: 640px) { .lampwick > svg { display: none; } }
+@media (max-width: 760px) {
+  .lampwick h1 { display: flex; justify-content: space-between; align-items: baseline; font-size: 23px; }
+  .lampwick article { font-size: 17px; }
+  .lampwick article > small { margin-bottom: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="lampwick">
+<!-- use:start -->
+<main class="three-pane-layout">
+<div class="three-pane-layout__list">
+  <h1 class="three-pane-layout__head">Lampwick <small>Keepers’ letters, 1931</small></h1>
+
+  <label class="three-pane-layout__row"><input type="radio" name="folder">Skerries <small>2</small></label>
+  <div class="three-pane-layout__next"><div class="three-pane-layout__list">
+    <h2 class="three-pane-layout__head">Skerries</h2>
+    <label class="three-pane-layout__row"><input type="radio" name="skerries" checked><b>Puffins in the coal store</b><time>30 May</time><span>Four of them, and they have opinions about the door.</span></label>
+    <article class="three-pane-layout__next"><h2>Puffins in the coal store</h2><small>Anselm Thrane, Hollow Skerry <time>30 May 1931</time></small>
+      <p>Four of them, and they have opinions about the door. I now carry the coal up at noon, when they are out fishing.</p><p><em>Anselm Thrane</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="skerries"><b>A new pane of glass</b><time>11 Apr</time><span>It travelled in a mattress and arrived without a scratch.</span></label>
+    <article class="three-pane-layout__next"><h2>A new pane of glass</h2><small>Anselm Thrane, Hollow Skerry <time>11 April 1931</time></small>
+      <p>It travelled in a mattress and arrived without a scratch. The mattress stays with us, if the Society has no objection.</p><p><em>Anselm Thrane</em></p></article>
+  </div></div>
+
+  <label class="three-pane-layout__row"><input type="radio" name="folder" checked>East Banks <small>6</small></label>
+  <div class="three-pane-layout__next"><div class="three-pane-layout__list">
+    <h2 class="three-pane-layout__head">East Banks</h2>
+    <label class="three-pane-layout__row"><input type="radio" name="east"><b>Paint for the gallery rail</b><time>21 Nov</time><span>Two tins came ashore dented but sound. I shall start on the lee side.</span></label>
+    <article class="three-pane-layout__next"><h2>Paint for the gallery rail</h2><small>Tobias Fenn, Tern Ledge <time>21 November 1931</time></small>
+      <p>Two tins came ashore dented but sound. I shall start on the lee side and go round as the wind allows.</p><p>If it allows nothing, expect half a white rail until spring.</p><p><em>Tobias Fenn</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="east" checked><b>Eleven nights of fog</b><time>14 Nov</time><span>The horn has not rested since Tuesday week, and neither has the kettle.</span></label>
+    <article class="three-pane-layout__next"><h2>Eleven nights of fog</h2><small>Edda Marrick, Tern Ledge <time>14 November 1931</time></small>
+      <p>Dear Secretary,</p>
+      <p>The horn has not rested since Tuesday week, and neither has the kettle. From the gallery I can see my own hand, the rail it is holding, and nothing else of the world you live in.</p>
+      <p>Tobias keeps the first watch and I keep the second. We pass on the stairs and report like ships: lamp burning, glass wiped, no change. On the sixth night he had set out two cups, and we sat on the landing until the tea went cold.</p>
+      <p>This morning a line appeared in the east, thin as a pencil stroke. Then a gull, then the bell buoy, then all of the sea at once. I shut off the horn. The quiet was so large that we both stood up.</p>
+      <p>Please send oil, and a book with no weather in it.</p>
+      <p><em>Edda Marrick</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="east"><b>A visitor on the rocks</b><time>2 Nov</time><span>A young seal, quite unhurt, who regards the landing steps as her own.</span></label>
+    <article class="three-pane-layout__next"><h2>A visitor on the rocks</h2><small>Edda Marrick, Tern Ledge <time>2 November 1931</time></small>
+      <p>A young seal, quite unhurt, who regards the landing steps as her own. We have been using the ladder.</p><p><em>Edda Marrick</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="east"><b>Wick trimmings, again</b><time>19 Oct</time><span>You asked how short is too short. I have measured it against a match.</span></label>
+    <article class="three-pane-layout__next"><h2>Wick trimmings, again</h2><small>Tobias Fenn, Tern Ledge <time>19 October 1931</time></small>
+      <p>You asked how short is too short. I have measured it against a match, and the answer is the width of the match.</p><p><em>Tobias Fenn</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="east"><b>The relief boat was late</b><time>6 Oct</time><span>Nine days late, with the flour wet and the newspapers perfectly dry.</span></label>
+    <article class="three-pane-layout__next"><h2>The relief boat was late</h2><small>Edda Marrick, Tern Ledge <time>6 October 1931</time></small>
+      <p>Nine days late, with the flour wet and the newspapers perfectly dry. We have read a great deal and baked very little.</p><p><em>Edda Marrick</em></p></article>
+    <label class="three-pane-layout__row"><input type="radio" name="east"><b>On winding the clockwork</b><time>28 Sep</time><span>Every four hours, by hand, and never once while thinking of supper.</span></label>
+    <article class="three-pane-layout__next"><h2>On winding the clockwork</h2><small>Tobias Fenn, Tern Ledge <time>28 September 1931</time></small>
+      <p>Every four hours, by hand, and never once while thinking of supper. I lost count that way in August and had to begin again.</p><p><em>Tobias Fenn</em></p></article>
+  </div></div>
+
+  <label class="three-pane-layout__row"><input type="radio" name="folder">The Sound <small>1</small></label>
+  <div class="three-pane-layout__next"><div class="three-pane-layout__list">
+    <h2 class="three-pane-layout__head">The Sound</h2>
+    <label class="three-pane-layout__row"><input type="radio" name="sound" checked><b>Ferry lights at midnight</b><time>8 Aug</time><span>She dips her lamp to us now, and we have begun to wait up for it.</span></label>
+    <article class="three-pane-layout__next"><h2>Ferry lights at midnight</h2><small>Ilse Corrow, Mutton Point <time>8 August 1931</time></small>
+      <p>She dips her lamp to us now, and we have begun to wait up for it. I trust this is within the rules.</p><p><em>Ilse Corrow</em></p></article>
+  </div></div>
+
+  <label class="three-pane-layout__row"><input type="radio" name="folder">Far Shoals <small>1</small></label>
+  <div class="three-pane-layout__next"><div class="three-pane-layout__list">
+    <h2 class="three-pane-layout__head">Far Shoals</h2>
+    <label class="three-pane-layout__row"><input type="radio" name="shoals" checked><b>The garden has taken</b><time>17 Jul</time><span>Three cabbages in a fish crate, lashed down at both ends.</span></label>
+    <article class="three-pane-layout__next"><h2>The garden has taken</h2><small>Joss Averill, Long Shoal <time>17 July 1931</time></small>
+      <p>Three cabbages in a fish crate, lashed down at both ends. They lean east, as we all do here.</p><p><em>Joss Averill</em></p></article>
+  </div></div>
+</div>
+</main>
+<!-- use:end -->
+<svg viewBox="0 0 200 340" aria-hidden="true">
+  <path fill="#dbe2e2" opacity=".75" d="M110 86 200 46v80ZM110 86 0 56v60Z"/>
+  <path fill="#8fa0a4" d="M98 102h24l8 190H90ZM92 98h36v5H92ZM99 74a11 11 0 0 1 22 0ZM109 54h2v10h-2Z"/>
+  <path fill="#b3bfc2" d="M96 150h28l1.7 40H94.3ZM92.6 230h34.8l1.3 32H91.3Z"/>
+  <path fill="#f5f7f6" stroke="#8fa0a4" stroke-width="2" d="M102 75h16v23h-16Z"/>
+  <path fill="#7d8f94" d="m0 314 40-17 36-10h64l28 13 32 8v32H0Z"/>
+</svg>
+</div>
+</body>
+</html>

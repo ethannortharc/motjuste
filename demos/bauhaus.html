@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kippklotz, toy block workshop</title>
+<style id="core">
+.bauhaus {
+  --red: #cf2318;     /* flat primaries: no tints, no gradients */
+  --blue: #1a479f;
+  --yellow: #f6bd16;
+  --paper: #f5f0e3;   /* off-white ground */
+  --ink: #111;        /* outlines, shadows, text */
+  --line: 6px;        /* thickness of every outline */
+  --drop: 8px;        /* hard shadow offset and button travel */
+  --board: 28rem;     /* largest size of the block board */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--line);   /* the ink background shows through as grid lines */
+  border: var(--line) solid var(--ink);
+  background: var(--ink);
+  color: var(--ink);
+  font: 500 1.25rem/1.35 Futura, "Century Gothic", "URW Gothic", "Avenir Next", Helvetica, Arial, sans-serif;
+}
+.bauhaus, .bauhaus * { box-sizing: border-box; }
+.bauhaus__copy, .bauhaus__field { padding: clamp(1.25rem, 4vw, 3rem); }
+.bauhaus__copy {
+  container-type: inline-size;
+  display: grid;
+  align-content: space-between;
+  gap: 1.25rem;
+  background: var(--paper);
+}
+.bauhaus__copy > * { margin: 0; }
+.bauhaus__title {
+  font-size: 23cqi;
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.bauhaus__keys { display: flex; flex-wrap: wrap; gap: 1.25rem; min-width: 0; padding: 0 0 var(--drop); border: 0; }
+.bauhaus__keys legend { padding: 0 0 .6rem; font-size: 1rem; }
+
+/* The button has no transition: it is either up, half down or down */
+.bauhaus__button {
+  --push: 0px;
+  position: relative;
+  padding: .8rem 1.5rem;
+  border: var(--line) solid var(--ink);
+  background: var(--red);
+  color: var(--paper);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translate(var(--push), var(--push));
+  box-shadow: calc(var(--drop) - var(--push)) calc(var(--drop) - var(--push)) 0 var(--ink);
+}
+.bauhaus__button input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.bauhaus__button:hover { --push: calc(var(--drop) / 2); }
+.bauhaus__button:active, .bauhaus__button:has(:checked) { --push: var(--drop); }
+.bauhaus__button:has(:focus-visible) { outline: 4px solid var(--blue); outline-offset: 4px; }
+
+.bauhaus__field { display: grid; place-items: center; background: var(--yellow); }
+.bauhaus__board {
+  display: block;
+  width: min(100%, var(--board));
+  border: var(--line) solid var(--ink);
+  background: var(--paper);
+  box-shadow: calc(var(--drop) * 1.5) calc(var(--drop) * 1.5) 0 var(--ink);
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: var(--line);
+  stroke-linejoin: round;
+}
+.bauhaus__board * { vector-effect: non-scaling-stroke; }
+.bauhaus__red { fill: var(--red); }
+.bauhaus__blue { fill: var(--blue); }
+.bauhaus__yellow { fill: var(--yellow); }
+
+/* Second build: the triangle and the arcs trade places */
+.bauhaus__arcs { transform: translate(400px, 400px) scale(-1); }
+.bauhaus:has([value="2"]:checked) .bauhaus__arcs { transform: none; }
+.bauhaus:has([value="2"]:checked) .bauhaus__triangle { transform: translate(200px, 400px) scale(1, -1); }
+</style>
+<style id="scene">
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); background: #f5f0e3; }
+main { display: grid; }
+main > .bauhaus { --board: min(40vw, 100svh - 20rem); }
+
+.bar { grid-template-columns: 2fr 1fr 1fr; border-bottom: 0; }
+.sets { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; font-size: 1rem; }
+.bar a, .sets a { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; background: var(--paper); color: inherit; text-decoration: none; }
+.bar a { padding-block: 1rem; }
+.bar a:first-child { padding-left: 3rem; font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-transform: uppercase; }
+.bar a:hover, .sets a:hover { background: var(--yellow); color: var(--ink); }
+.bar a:active, .sets a:active { background: var(--ink); color: var(--paper); }
+.bar a:focus-visible, .sets a:focus-visible { outline: 4px solid var(--red); outline-offset: -8px; }
+.sets a:last-child:not(:hover, :active) { background: var(--blue); color: var(--paper); }
+.sets strong { display: block; font-size: 1.125rem; line-height: 1.2; text-transform: uppercase; }
+.icon { flex: none; width: 72px; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; fill: var(--paper); }
+.logo { width: 84px; }
+.gap { fill: none; stroke: currentColor; stroke-dasharray: 9 7; }
+
+@media (max-width: 900px) {
+  .sets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bauhaus { --line: 4px; --drop: 6px; }
+  main > .bauhaus { --board: 16.5rem; font-size: 1.125rem; }
+  .bar { grid-template-columns: 1fr auto auto; }
+  .bar a { padding: .8rem .75rem; font-size: 1rem; }
+  .bar a:first-child { padding-left: .75rem; gap: .5rem; font-size: 1rem; }
+  .logo { width: 48px; }
+  .sets a { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+<header class="bauhaus bar">
+  <a href="#top" id="top">
+    <svg class="icon logo" viewBox="0 0 84 28" aria-hidden="true"><circle class="bauhaus__red" cx="14" cy="14" r="11"/><path class="bauhaus__blue" d="M31 3h22v22H31z"/><path class="bauhaus__yellow" d="M58 25L70 3l12 22z"/></svg>
+    Kippklotz
+  </a>
+  <a href="#sets">Sets</a>
+  <a href="#repairs">Repairs</a>
+</header>
+
+<main>
+<!-- use:start -->
+<section class="bauhaus">
+  <div class="bauhaus__copy">
+    <h1 class="bauhaus__title">Build it<br>twice</h1>
+    <p>Four beech blocks and no glue. Make a house, knock it flat, make an ice cream.</p>
+    <fieldset class="bauhaus__keys">
+      <legend>Pick a build</legend>
+      <label class="bauhaus__button"><input type="radio" name="build" value="1" checked>House</label>
+      <label class="bauhaus__button"><input type="radio" name="build" value="2">Ice cream</label>
+    </fieldset>
+  </div>
+  <div class="bauhaus__field">
+    <svg class="bauhaus__board" viewBox="0 0 400 400" role="img" aria-label="Red circle, blue square, yellow triangle and black arcs stacked in a grid">
+      <path class="bauhaus__arcs" fill-rule="evenodd" d="M0 0H200A200 200 0 0 1 0 200ZM0 0H140A140 140 0 0 1 0 140ZM0 0H70A70 70 0 0 1 0 70Z"/>
+      <circle class="bauhaus__red" cx="300" cy="100" r="100"/>
+      <path class="bauhaus__blue" d="M0 200H200V400H0Z"/>
+      <path class="bauhaus__yellow bauhaus__triangle" d="M0 200L100 0L200 200Z"/>
+      <path d="M200 0V400M0 200H400"/>
+    </svg>
+  </div>
+</section>
+<!-- use:end -->
+</main>
+
+<nav class="bauhaus sets" id="sets" aria-label="Block sets">
+  <a href="#sets">
+    <svg class="icon" viewBox="0 0 72 72" aria-hidden="true"><path class="bauhaus__blue" d="M10 36h52v32H10z"/><path class="bauhaus__yellow" d="M10 36L36 5l26 31z"/></svg>
+    <span><strong>House set</strong>4 blocks, €24</span>
+  </a>
+  <a href="#sets">
+    <svg class="icon" viewBox="0 0 72 72" aria-hidden="true"><path class="bauhaus__red" d="M4 32H68V68H54A18 18 0 0 0 18 68H4Z"/><path class="bauhaus__yellow" d="M18 32L36 6l18 26z"/></svg>
+    <span><strong>Bridge set</strong>9 blocks, €46</span>
+  </a>
+  <a href="#sets">
+    <svg class="icon" viewBox="0 0 72 72" aria-hidden="true"><path class="bauhaus__blue" d="M4 34h22v34H4z"/><path class="bauhaus__yellow" d="M4 34L15 12l11 22z"/><path d="M26 18h20v50H26z"/><path class="bauhaus__red" d="M26 18a10 10 0 0 1 20 0z"/><path class="bauhaus__yellow" d="M46 68V46h22v22z"/><circle class="bauhaus__red" cx="57" cy="35" r="11"/></svg>
+    <span><strong>Town set</strong>16 blocks, €78</span>
+  </a>
+  <a href="#repairs" id="repairs">
+    <svg class="icon" viewBox="0 0 72 72" aria-hidden="true"><path class="gap" d="M5 66L36 6l31 60z"/></svg>
+    <span><strong>Lost a block?</strong>We cut you a new one.</span>
+  </a>
+</nav>
+</body>
+</html>

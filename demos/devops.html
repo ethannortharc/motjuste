@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The crew that keeps its own ticket scanner</title>
+<style id="scene">
+:root{--ink:#10292f;--land:#dbe7df;--sea:#0f4350;--band:#ff6d38;--coat:#ffcb3d;--old:#b4bfbc}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--old)}
+.stage{height:100vh;min-height:560px;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%;overflow:visible}
+.stage .tall{display:none}
+.defs{position:absolute;width:0;height:0}
+text{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:600;fill:var(--ink);font-size:20px}
+.mid text,.m{text-anchor:middle}
+.e{text-anchor:end}
+.w text{font-size:48px;font-weight:800;letter-spacing:-.5px}
+.code{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:18px;font-weight:400}
+.b{font-weight:800}
+.s{font-size:18px}
+.on{fill:#eaf4ef}
+.land{fill:var(--land)}.sea{fill:var(--sea)}.old{fill:var(--old)}
+.ring{fill:none;stroke:var(--band)}
+.slab{fill:var(--band)}
+.card{fill:#fff}
+.hi{fill:var(--coat)}
+.flow{stroke-dasharray:8 5;animation:flow 1.6s linear infinite}
+.tok{offset-rotate:auto;animation:ride 26s linear infinite}
+.wide .tok{offset-path:path("M234 66H1046A178 178 0 0 1 1224 244V426A178 178 0 0 1 1046 604H234A178 178 0 0 1 56 426V244A178 178 0 0 1 234 66Z");offset-distance:60%;animation-delay:-15.6s}
+.tall .tok{offset-path:path("M116 28H274A98 98 0 0 1 372 126V554A98 98 0 0 1 274 652H116A98 98 0 0 1 18 554V126A98 98 0 0 1 116 28Z");offset-distance:75%;animation-delay:-19.5s}
+.boat{animation:bob 6s ease-in-out infinite alternate}
+.groups rect:nth-of-type(1){fill:#d3e0e3}
+.groups rect:nth-of-type(2){fill:#ddd7e6}
+.groups rect:nth-of-type(3){fill:#e8dec8}
+.groups rect:nth-of-type(4){fill:#d7e2c9}
+.tall text{font-size:15px}
+.tall .w text{font-size:27px}
+.tall .code{font-size:14px}
+.tall .s{font-size:13px}
+@keyframes flow{to{stroke-dashoffset:-13}}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes bob{to{transform:translateY(4px)}}
+@media (max-width:820px),(orientation:portrait){
+.stage .wide{display:none}
+.stage .tall{display:block}
+}
+@media (prefers-reduced-motion:reduce){.flow,.tok,.boat{animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<g id="p" stroke="#10292f" stroke-width="3" stroke-linejoin="round">
+<path d="M-50 2V-28Q-50 -70 0 -70Q50 -70 50 -28V2Z" fill="#ffcb3d"/>
+<path d="M0 -58V2M-32 2V-24M32 2V-24" fill="none"/>
+<path d="M-20 -70L0 -52L20 -70Z" fill="#fff3c9"/>
+<circle cy="-98" r="29" fill="currentColor"/>
+<path d="M-10 -97v2M10 -97v2M-8 -84Q0 -77 8 -84" fill="none" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="team">
+<g transform="translate(-96)" color="#e9b48d">
+<circle cx="0" cy="-134" r="13" fill="#7a2f1d"/>
+<use href="#p"/>
+<path d="M-31 -96Q-32 -130 0 -130Q32 -130 31 -96Q22 -114 2 -115Q-20 -114 -31 -96Z" fill="#7a2f1d"/>
+</g>
+<g transform="translate(96)" color="#f2cba8">
+<use href="#p"/>
+<path d="M-31 -98Q-30 -131 2 -130Q31 -130 31 -98L20 -112H-18Z" fill="#10292f"/>
+<path d="M-29 -92Q-26 -66 0 -66Q26 -66 29 -92Q18 -88 12 -90H-12Q-18 -88 -29 -92ZM-9 -84H9Q0 -74 -9 -84Z" fill="#10292f" fill-rule="evenodd"/>
+</g>
+<g color="#9a6240">
+<use href="#p"/>
+<path d="M-30 -106Q-30 -136 0 -136Q30 -136 30 -106Z" fill="#2f8f9d" stroke="#10292f" stroke-width="3"/>
+<path d="M-32 -106H32" stroke="#10292f" stroke-width="9" stroke-linecap="round"/>
+</g>
+</g>
+<g id="a"><path class="flow" d="M0 0H-28" stroke="currentColor" stroke-width="5" fill="none"/><path d="M-24 -11L-41 0L-24 11Z" fill="currentColor"/></g>
+<path id="c" d="M-7 -11L6 0L-7 11" fill="none" stroke="#10292f" stroke-width="5" opacity=".5"/>
+<g id="t"><path d="M-25 -15H25V-6A6 6 0 0 0 25 6V15H-25V6A6 6 0 0 0 -25 -6Z" fill="#fff" stroke="#10292f" stroke-width="3" stroke-linejoin="round"/><path d="M-11 -7V7M-5 -7V7M2 -7V7M6 -7V7M12 -7V7" stroke="#10292f" stroke-width="3"/></g>
+<path id="q" fill="#43575c" d="M-28 -16h16v16h-16zM-8 -16h16v16h-16zM12 -16h16v16h-16zM-18 -36h16v16h-16zM2 -36h16v16h-16zM-8 -56h16v16h-16z"/>
+<g id="ferry">
+<g class="boat">
+<path d="M115 0h24v24h-24z" fill="#ff6d38"/>
+<path d="M36 20h132v28H36z" fill="#b9d6d3"/>
+<path d="M48 33H158" stroke="#0f4350" stroke-width="9" stroke-dasharray="12 8"/>
+<path d="M0 46H212L192 78H22Z" fill="#fff"/>
+</g>
+<path d="M-10 78q14 -10 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0V88H-10Z" fill="#0f4350"/>
+<path d="M-10 78q14 -10 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#62b0b4" stroke-width="4"/>
+</g>
+</defs>
+</svg>
+<main class="stage">
+<svg class="wide" viewBox="0 0 1280 800" role="img" aria-label="One crew of three stands on a single unbroken loop: build, test, ship, run, watch, fix. A fault at the pier comes straight back to them. Below, the old way: four separate groups with work piling up between them.">
+<path class="land" d="M-2000 -2000H640V660H-2000Z"/>
+<path class="sea" d="M640 -2000H3280V660H640Z"/>
+<path class="old" d="M-2000 660H3280V3000H-2000Z"/>
+<rect class="ring" x="104" y="114" width="1072" height="442" rx="130" stroke-width="88"/>
+<path class="slab" d="M460 520V404Q460 392 472 392H808Q820 392 820 404V520Z"/>
+<g class="w mid">
+<text x="290" y="132">Build</text><text x="500" y="132">Test</text><text x="780" y="132">Ship</text><text x="985" y="132">Run</text>
+<text x="950" y="574">Watch</text><text x="330" y="574">Fix</text>
+<text x="640" y="477">One team</text>
+</g>
+<use href="#c" x="402" y="115"/><use href="#c" x="640" y="115"/><use href="#c" x="886" y="115"/>
+<use href="#c" transform="translate(1176 335) rotate(90)"/>
+<use href="#c" transform="translate(640 556) rotate(180)"/>
+<use href="#c" transform="translate(104 335) rotate(-90)"/>
+<use href="#team" transform="translate(640 392) scale(1.1)"/>
+<g class="mid"><text class="s" x="534" y="421">Mira</text><text class="s" x="640" y="421">Joss</text><text class="s" x="746" y="421">Teo</text></g>
+
+<text x="184" y="204">Development</text>
+<rect class="card" x="184" y="224" width="256" height="164" rx="4"/>
+<text class="b" x="202" y="256">Ticket scanner</text>
+<path d="M202 270H422" stroke="#10292f" stroke-width="2"/>
+<text class="code" x="202" y="300">+ read torn tickets</text>
+<rect class="hi" x="192" y="313" width="240" height="29"/>
+<text class="code" x="202" y="333">+ read wet tickets</text>
+<text class="s" x="202" y="371">Mira, 14:25</text>
+<path d="M184 442H310" stroke="#8fa9a2" stroke-width="20" stroke-dasharray="20 6"/>
+<path class="slab" d="M236 432h20v20h-20z"/>
+<text class="s" x="322" y="448">one small part</text>
+<use href="#a" x="486" y="328" color="#10292f"/>
+
+<text class="on e" x="1096" y="204">Production</text>
+<use href="#ferry" x="866" y="218"/>
+<rect class="card" x="850" y="322" width="246" height="80" rx="4"/>
+<circle cx="874" cy="346" r="8" fill="#d8321c"/>
+<text class="s" x="892" y="352">14:10, Pier 3</text>
+<text class="b" x="867" y="384" style="font-size:23px">Wet tickets fail</text>
+<text class="on s" x="850" y="434">goes to the people</text>
+<text class="on s" x="850" y="458">who wrote it</text>
+<use href="#a" x="846" y="352" color="#ffcb3d"/>
+<g class="tok"><use href="#t"/></g>
+
+<text class="b" x="60" y="724" style="font-size:28px">Before</text>
+<text class="s" x="60" y="750">4 groups, 3 queues</text>
+<g class="groups mid">
+<rect x="250" y="698" width="170" height="64"/><rect x="517" y="698" width="170" height="64"/><rect x="784" y="698" width="170" height="64"/><rect x="1050" y="698" width="170" height="64"/>
+<text x="335" y="737">Dev</text><text x="602" y="737">Test</text><text x="869" y="737">Release</text><text x="1135" y="737">Support</text>
+</g>
+<use href="#q" x="468" y="762"/><use href="#q" x="735" y="762"/><use href="#q" x="1002" y="762"/>
+</svg>
+
+<svg class="tall" viewBox="0 0 390 800" role="img" aria-label="One crew of three on a single unbroken loop: build, test, ship, run, watch, fix. A fault at the pier comes straight back to them. Below, the old way: four groups with queues between them.">
+<path class="land" d="M-2000 -2000H2390V353H-2000Z"/>
+<path class="sea" d="M-2000 353H2390V684H-2000Z"/>
+<path class="old" d="M-2000 684H2390V3000H-2000Z"/>
+<rect class="ring" x="46" y="56" width="298" height="568" rx="70" stroke-width="52"/>
+<path class="slab" d="M60 322H294Q302 322 302 330V376Q302 384 294 384H60Z"/>
+<g class="w mid">
+<text x="125" y="66">Build</text><text x="264" y="66">Test</text>
+<text transform="translate(335 440) rotate(90)">Ship</text>
+<text x="264" y="633">Run</text><text x="125" y="633">Watch</text>
+<text transform="translate(55 230) rotate(-90)">Fix</text>
+<text x="195" y="372">One team</text>
+</g>
+<use href="#c" transform="translate(198 57) scale(.7)"/>
+<use href="#c" transform="translate(344 250) rotate(90) scale(.7)"/>
+<use href="#c" transform="translate(204 624) rotate(180) scale(.7)"/>
+<use href="#c" transform="translate(46 480) rotate(-90) scale(.7)"/>
+<use href="#team" transform="translate(195 322) scale(.6)"/>
+<g class="mid"><text class="s" x="137" y="341">Mira</text><text class="s" x="195" y="341">Joss</text><text class="s" x="253" y="341">Teo</text></g>
+
+<text x="88" y="107">Development</text>
+<rect class="card" x="88" y="117" width="214" height="84" rx="3"/>
+<text class="b" x="98" y="138">Ticket scanner</text>
+<text class="s e" x="293" y="138" style="font-size:12px">14:25</text>
+<text class="code" x="98" y="162">+ read torn tickets</text>
+<rect class="hi" x="92" y="171" width="206" height="23"/>
+<text class="code" x="98" y="187">+ read wet tickets</text>
+<use href="#a" transform="translate(195 235) rotate(90) scale(.7)" color="#10292f"/>
+
+<use href="#a" transform="translate(104 424) rotate(90) scale(.8)" color="#ffcb3d"/>
+<text class="on s" x="122" y="413">to the people who wrote it</text>
+<rect class="card" x="88" y="430" width="214" height="56" rx="3"/>
+<circle cx="104" cy="446" r="5" fill="#d8321c"/>
+<text class="s" x="116" y="451">14:10, Pier 3</text>
+<text class="b" x="98" y="475" style="font-size:18px">Wet tickets fail</text>
+<use href="#ferry" transform="translate(118 498) scale(.74)"/>
+<text class="on m" x="195" y="584">Production</text>
+<g class="tok"><use href="#t" transform="scale(.6)"/></g>
+
+<text x="24" y="714"><tspan class="b">Before:</tspan> 4 groups, 3 queues</text>
+<g class="groups mid">
+<rect x="24" y="732" width="66" height="38"/><rect x="116" y="732" width="66" height="38"/><rect x="208" y="732" width="66" height="38"/><rect x="300" y="732" width="66" height="38"/>
+<text class="s" x="57" y="756">Dev</text><text class="s" x="149" y="756">Test</text><text class="s" x="241" y="756">Release</text><text class="s" x="333" y="756">Support</text>
+</g>
+<use href="#q" transform="translate(103 770) scale(.36)"/><use href="#q" transform="translate(195 770) scale(.36)"/><use href="#q" transform="translate(287 770) scale(.36)"/>
+</svg>
+</main>
+</body>
+</html>

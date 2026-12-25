@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pitch 14, Marram Sands</title>
+<style id="core">
+.vintage-analog-retro-film {
+  --width: 640px;       /* print width; border and type scale with it */
+  --ratio: 4 / 3;       /* shape of the picture window */
+  --tilt: -2.2deg;      /* how casually the print lies */
+  --soft: .8px;         /* missed focus */
+  --fade: .84;          /* lower = blacks lift further towards --tint */
+  --tint: #c98f6c;      /* colour the shadows fade to */
+  --grain: .5;          /* grain strength, 0 to 1 */
+  --leak: #ee3f1a;      /* body of the light leak */
+  --leak-hot: #ffc56e;  /* burnt-out heart of the leak */
+  --frame: #efe4cc;     /* aged print border */
+  --noise: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.36' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='2.4 0 0 0 -.7 1.7 .7 0 0 -.7 1.7 0 .7 0 -.7 0 0 0 0 1'/></filter><rect width='300' height='300' filter='url(%23g)'/></svg>");
+  --dust: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='none'><path d='M148 60q14 38 5 92M520 96q22 6 31-9M66 410l3 2M402 40l2 3M610 470q-9 20 4 41M318 540l4 1M700 250l2 2M246 214l2 3M455 300l3-1' fill='none' stroke='%23fff6df' stroke-width='2' stroke-linecap='round'/></svg>");
+  box-sizing: border-box;
+  width: var(--width);
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: calc(var(--width) * .045) calc(var(--width) * .045) 0;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #fff6, #b9894a33), linear-gradient(var(--frame), var(--frame)) 0 0 / 0 0, var(--noise);
+  background-color: var(--frame);
+  background-blend-mode: normal, normal, soft-light;
+  box-shadow: inset 0 0 0 1px #fff7, inset 0 0 40px #b9853f40, 0 2px 3px #3b201455, 0 22px 44px -10px #3b201480;
+  transform: rotate(var(--tilt));
+}
+.vintage-analog-retro-film__photo {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 3px;
+  background: var(--tint);
+}
+.vintage-analog-retro-film__photo > :is(img, svg, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--fade);
+  filter: blur(var(--soft)) sepia(.24) saturate(.86) contrast(.92);
+  transform: scale(1.03);
+}
+/* light leak */
+.vintage-analog-retro-film__photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mix-blend-mode: hard-light;
+  transform-origin: 100% 40%;
+  background:
+    radial-gradient(42% 84% at 103% 35%, var(--leak-hot) 14%, var(--leak) 48%, transparent),
+    linear-gradient(98deg, transparent 66%, #ff7b3a59 75%, transparent 83%),
+    radial-gradient(46% 40% at 0 0, #f3a75a80, transparent),
+    linear-gradient(270deg, #e8643240, transparent 65%);
+}
+/* grain, dust and a tired vignette */
+.vintage-analog-retro-film__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  mix-blend-mode: hard-light;
+  opacity: var(--grain);
+  background: var(--dust) 0 0 / 100% 100%, var(--noise);
+  box-shadow: inset 0 0 calc(var(--width) * .13) #3a1a10b3;
+}
+.vintage-analog-retro-film__date {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  z-index: 1;
+  font: 600 max(14px, calc(var(--width) * .026))/1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .08em;
+  color: #ffc27a;
+  text-shadow: 0 0 2px #ff5a1f, 0 0 9px #ff3d0a;
+}
+.vintage-analog-retro-film__note {
+  padding: .75em .3em 1.1em;
+  font: max(18px, calc(var(--width) * .032))/1.25 "Bradley Hand", "Segoe Print", Noteworthy, cursive;
+  color: #57453c;
+  text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vintage-analog-retro-film__photo::before { animation: vintage-analog-retro-film-leak 7s ease-in-out infinite alternate; }
+}
+@keyframes vintage-analog-retro-film-leak {
+  from { opacity: .82; transform: scaleX(.9); }
+  to { opacity: 1; transform: scaleX(1.08); }
+}
+</style>
+<style id="scene">
+body { margin: 0; background: #e4d6b9; color: #5a3828; }
+.page {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 0 44px 0 56px;
+  background:
+    radial-gradient(38% 70% at 106% 36%, #e2622f73, transparent),
+    linear-gradient(91deg, transparent 27.6%, #7d532e2e 27.75%, #fff8e27a 27.95%, transparent 28.6%),
+    linear-gradient(179.4deg, transparent 63%, #7d532e24 63.2%, #fff8e266 63.5%, transparent 64.2%),
+    radial-gradient(22% 26% at 8% 62%, #a7733a38, transparent),
+    radial-gradient(90% 90% at 45% 42%, transparent 50%, #8a572b73),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='p' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='.02' numOctaves='6' seed='8' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='2.2' lighting-color='%23fff1d6'><feDistantLight azimuth='225' elevation='63'/></feDiffuseLighting></filter><rect width='600' height='600' filter='url(%23p)'/></svg>");
+}
+.copy {
+  align-self: start;
+  padding-top: 11svh;
+  font: 17px/1.55 "American Typewriter", "Courier New", Courier, monospace;
+}
+.copy h1 {
+  margin: 0 0 .5em;
+  font-size: clamp(34px, 3.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  color: #a5432a;
+}
+.copy p { margin: 0; max-width: 19em; }
+.print { position: relative; }
+.print > figure { --width: min(66vw, 104svh); margin: 0; }
+.print::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 38%;
+  width: 128px;
+  height: 36px;
+  transform: rotate(2deg);
+  background: repeating-linear-gradient(92deg, #fff2 0 3px, transparent 3px 11px), linear-gradient(#dcb768a6, #c99c4b99);
+  clip-path: polygon(0 0, 100% 0, 98% 14%, 100% 28%, 98% 42%, 100% 56%, 98% 70%, 100% 84%, 98% 100%, 2% 100%, 0 86%, 2% 72%, 0 58%, 2% 44%, 0 30%, 2% 15%);
+}
+.strip { position: absolute; left: 0; bottom: 0; width: min(80svh, 50vw); pointer-events: none; }
+@media (max-width: 1080px) {
+  .page { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 28px; padding: 26px 5vw 130px; }
+  .copy { justify-self: start; padding: 0; font-size: 16px; line-height: 1.45; }
+  .copy h1 { margin-bottom: .3em; }
+  .copy p { max-width: 24em; }
+  .print > figure { --width: min(90vw, 80svh); --ratio: 1; }
+  .print::after { width: 92px; height: 28px; }
+  .strip { width: min(100%, 460px); }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="copy">
+    <h1>The last week of September</h1>
+    <p>The site shop had shut and the sea was still warm. We left the chair out for whoever came next.</p>
+  </div>
+  <div class="print">
+<!-- use:start -->
+<figure class="vintage-analog-retro-film">
+  <div class="vintage-analog-retro-film__photo">
+    <svg viewBox="0 0 880 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="An empty caravan and a striped deckchair on the sand in low sun">
+      <defs>
+        <linearGradient id="varf-sky" x2="0" y2="1"><stop stop-color="#6f9196"/><stop offset=".55" stop-color="#cdbb9b"/><stop offset="1" stop-color="#f0b17a"/></linearGradient>
+        <linearGradient id="varf-sand" x2="0" y2="1"><stop stop-color="#dfb27a"/><stop offset="1" stop-color="#85593a"/></linearGradient>
+        <linearGradient id="varf-lit"><stop stop-color="#38201d" stop-opacity=".62"/><stop offset=".55" stop-color="#8a5a3a" stop-opacity=".1"/><stop offset="1" stop-color="#ffdc9e" stop-opacity=".6"/></linearGradient>
+        <linearGradient id="varf-glass" x2="1" y2="1"><stop stop-color="#2f4547"/><stop offset=".6" stop-color="#5d5f56"/><stop offset="1" stop-color="#e9ae74"/></linearGradient>
+        <radialGradient id="varf-sun"><stop stop-color="#fff0c4"/><stop offset=".3" stop-color="#ffd68f" stop-opacity=".7"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></radialGradient>
+        <pattern id="varf-dab" width="58" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-2)"><g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M2 5q9-3 21 0M31 15q9 2 19-1" stroke="#fff0cc"/><path d="M34 4h13M6 18q8 2 17 0" stroke="#64402a"/></g></pattern>
+        <filter id="varf-cloud" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".004 .017" numOctaves="4" seed="11"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .89 0 0 0 0 .74 3.4 0 0 0 -1.6"/></filter>
+        <filter id="varf-blur" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="varf-paint" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".05 .07" numOctaves="3" seed="4"/>
+          <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".016 .04" numOctaves="4" seed="9"/>
+          <feColorMatrix values="0 0 0 0 .32 0 0 0 0 .18 0 0 0 0 .13 2 0 0 0 -.92"/>
+          <feComposite operator="atop" in2="d"/>
+        </filter>
+        <clipPath id="varf-van"><path d="M150 410C138 350 138 296 152 250Q166 206 214 202L430 200Q478 202 492 246C503 292 506 350 498 410Z"/></clipPath>
+        <g id="varf-tuft" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M0 0Q-4-30-22-46M2 0Q0-34-8-62M4 0Q6-34 10-58M6 0Q14-28 34-44M1 0Q-14-18-36-24M6 0Q20-14 44-20" stroke="#55512f"/><path d="M3 0Q2-30 22-66M0 0Q-8-28-14-38M5 0Q16-20 26-30" stroke="#cdb56e"/></g>
+        <g id="varf-clump"><use href="#varf-tuft"/><use href="#varf-tuft" transform="translate(38 7) scale(-.85 .9)"/><use href="#varf-tuft" transform="translate(-34 9) scale(.8 .7)"/></g>
+        <path id="varf-stripe" d="M655 345C642 385 628 445 612 462C600 473 584 466 571 462l7.9 3.7C592 470 608 477 620 466C636 449 650 389 663 349Z"/>
+      </defs>
+      <g filter="url(#varf-paint)">
+        <path fill="url(#varf-sky)" d="M-30-30H910V330H-30z"/>
+        <path d="M-30-30H910V310H-30z" filter="url(#varf-cloud)" opacity=".75"/>
+        <path fill="#7d7568" d="M-30 325V296Q40 280 96 300T260 325z"/>
+        <path fill="#54797b" d="M-30 322H910V400H-30z"/>
+        <path fill="url(#varf-dab)" opacity=".5" d="M-30 326H910V400H-30z"/>
+        <circle cx="800" cy="290" r="270" fill="url(#varf-sun)"/>
+        <path d="M-30 390Q120 354 300 378T640 384T910 372V700H-30z" fill="url(#varf-sand)" stroke="#f7e3bd" stroke-width="5"/>
+        <path d="M-30 400H910V700H-30z" fill="url(#varf-dab)" opacity=".32"/>
+        <path d="M-30 640Q200 560 420 622T910 590V700H-30z" fill="#6d452e" opacity=".45" filter="url(#varf-blur)"/>
+        <path d="M165 440H505L470 474L60 506L30 474z" fill="#3d231d" opacity=".62" filter="url(#varf-blur)"/>
+
+        <path d="M172 404H486V428H172z" fill="#2f1e1b"/>
+        <path d="M182 424V446M476 424V446M496 412L542 426V444" fill="none" stroke="#3f2a23" stroke-width="6"/>
+        <rect x="292" y="189" width="62" height="16" rx="5" fill="#b9a27f"/>
+        <g clip-path="url(#varf-van)">
+          <path fill="#ecdcb9" d="M130 190H520V420H130z"/>
+          <path fill="#c2602f" d="M130 334H520V420H130z"/>
+          <path d="M130 326H520" stroke="#5c3d30" stroke-width="6"/>
+          <path d="M130 353H520M130 371H520M130 389H520" stroke="#6e301d" stroke-width="2" opacity=".5"/>
+          <g fill="url(#varf-glass)" stroke="#a8947a" stroke-width="5"><rect x="176" y="243" width="90" height="62" rx="13"/><rect x="390" y="243" width="82" height="62" rx="13"/><rect x="311" y="247" width="38" height="44" rx="7" stroke-width="3"/></g>
+          <path d="M181 248h19q2 30-11 52h-8zM261 248h-19q-2 30 11 52h8zM395 248h17q2 30-10 52h-7zM467 248h-17q-2 30 10 52h7z" fill="#e0a05c" opacity=".85"/>
+          <rect x="301" y="233" width="58" height="190" rx="8" fill="none" stroke="#6d4a38" stroke-width="3"/>
+          <path d="M309 330v14" stroke="#f3e4c4" stroke-width="5"/>
+          <path fill="url(#varf-lit)" d="M138 190H506V420H138z"/>
+          <path d="M168 230Q182 212 220 210H430Q468 212 482 250" fill="none" stroke="#fff4d8" stroke-width="5" opacity=".7"/>
+        </g>
+        <path d="M192 411a38 38 0 0 1 76 0z" fill="#2b1b19"/>
+        <circle cx="230" cy="421" r="27" fill="#241918"/><circle cx="230" cy="421" r="12" fill="#c9b18a"/>
+        <path d="M300 432h62" stroke="#5a3b2d" stroke-width="10"/>
+
+        <g transform="translate(-152 -80) scale(1.2)">
+          <path d="M560 527L410 540L370 566L470 586L615 553L710 508L655 482z" fill="#3d231d" opacity=".6" filter="url(#varf-blur)"/>
+          <g fill="none" stroke="#6b4128" stroke-width="6" stroke-linecap="round"><path d="M655 345L560 527L615 553M571 462L655 482L710 508"/></g>
+          <path d="M655 345C642 385 628 445 612 462C600 473 584 466 571 462l55 26C639 492 655 499 667 488C683 471 697 411 710 371z" fill="#f1e2bf"/>
+          <g fill="#bf4424"><use href="#varf-stripe"/><use href="#varf-stripe" x="15.7" y="7.4"/><use href="#varf-stripe" x="31.4" y="14.9"/><use href="#varf-stripe" x="47.1" y="22.3"/></g>
+          <path d="M655 345C642 385 628 445 612 462C600 473 584 466 571 462l55 26C639 492 655 499 667 488C683 471 697 411 710 371z" fill="url(#varf-lit)" opacity=".7"/>
+          <g fill="none" stroke="#a86d3f" stroke-width="6.5" stroke-linecap="round"><path d="M655 345L710 371L615 553M571 462L626 488L710 508"/></g>
+          <path d="M712 372L618 551" stroke="#ffdc9e" stroke-width="1.8"/>
+        </g>
+
+        <use href="#varf-clump" transform="translate(150 456) scale(.62)"/>
+        <use href="#varf-clump" transform="translate(410 452) scale(.5)"/>
+        <use href="#varf-clump" transform="translate(790 452) scale(.75)"/>
+        <use href="#varf-clump" transform="translate(70 610) scale(1.7)"/>
+        <use href="#varf-clump" transform="translate(215 672) scale(-1.5 1.4)"/>
+        <use href="#varf-clump" transform="translate(800 690) scale(1.8 1.5)"/>
+      </g>
+    </svg>
+    <span class="vintage-analog-retro-film__date">'84 9 28</span>
+  </div>
+  <figcaption class="vintage-analog-retro-film__note">pitch 14, nobody left but us</figcaption>
+</figure>
+<!-- use:end -->
+  </div>
+
+  <svg class="strip" viewBox="0 0 640 430" aria-hidden="true">
+    <defs>
+      <filter id="s-blur" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="s-neg" x2="0" y2="1"><stop stop-color="#34201f"/><stop offset=".6" stop-color="#8a4726"/><stop offset=".62" stop-color="#d98d55"/><stop offset=".68" stop-color="#54362c"/><stop offset="1" stop-color="#a4603a"/></linearGradient>
+      <linearGradient id="s-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="560" y2="430"><stop stop-color="#1d0d09" stop-opacity=".5"/><stop offset=".3" stop-color="#ffdcae" stop-opacity="0"/><stop offset=".47" stop-color="#ffe6c2" stop-opacity=".5"/><stop offset=".56" stop-color="#ffdcae" stop-opacity=".08"/><stop offset="1" stop-color="#1d0d09" stop-opacity=".55"/></linearGradient>
+      <mask id="s-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="430"><path fill="#fff" d="M0 0H640V430H0z"/><g fill="none" stroke="#000" stroke-width="10"><circle cx="60" cy="760" r="611" stroke-dasharray="8 9.4"/><circle cx="60" cy="760" r="509" stroke-dasharray="8 6.5"/></g></mask>
+      <g id="s-frame"><rect y="159" width="120" height="82" rx="3" fill="url(#s-neg)"/><path d="M22 217q-4-32 12-35h38q14 1 12 35z" fill="#2a2524"/><path d="M31 190h14v11H31zM60 190h15v11H60zM88 226l13-24M88 212l14 13" fill="#f0b071" stroke="#f0b071" stroke-width="2"/></g>
+      <g id="s-frame2"><rect y="159" width="120" height="82" rx="3" fill="url(#s-neg)"/><circle cx="82" cy="193" r="11" fill="#1f1716"/><path d="M0 241q30-26 66-15t54-4v19z" fill="#3a2a26"/><path d="M28 230v-48M20 190h16" stroke="#f0b071" stroke-width="3"/></g>
+    </defs>
+    <circle cx="42" cy="780" r="560" fill="none" stroke="#3b1f12" stroke-width="112" opacity=".5" filter="url(#s-blur)"/>
+    <g mask="url(#s-holes)">
+      <circle cx="60" cy="760" r="560" fill="none" stroke="#5e2a15" stroke-width="124" opacity=".95"/>
+      <g opacity=".93">
+        <use href="#s-frame2" transform="rotate(-11 60 760)"/>
+        <use href="#s-frame" transform="rotate(2.1 60 760)"/>
+        <use href="#s-frame2" transform="rotate(15.2 60 760)"/>
+        <use href="#s-frame" transform="rotate(28.3 60 760)"/>
+        <use href="#s-frame2" transform="rotate(41.4 60 760)"/>
+        <use href="#s-frame" transform="rotate(54.5 60 760)"/>
+      </g>
+      <circle cx="60" cy="760" r="560" fill="none" stroke="url(#s-sheen)" stroke-width="124"/>
+      <circle cx="60" cy="760" r="621" fill="none" stroke="#ffcf9a" stroke-width="1.5" opacity=".6"/>
+    </g>
+  </svg>
+</main>
+</body>
+</html>

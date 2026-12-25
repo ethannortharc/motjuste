@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Great Marrow Show: enter your vegetable</title>
+<style id="core">
+.form-layout {
+  --accent: #4a27a6;      /* the one filled button, focus ring */
+  --ink: #2c1a5e;         /* labels and group headings */
+  --hint: #5f5a70;        /* helper text */
+  --error: #b81c34;       /* border and message of a wrong field */
+  --line: #8f84ad;        /* field borders */
+  --surface: #f1eefa;     /* form background */
+  --field-gap: 1.125rem;  /* between fields */
+  --group-gap: 2.25rem;   /* between groups, about twice the field gap */
+  --column: 15rem;        /* narrowest field before columns stack */
+  --heading-font: Superclarendon, "Bookman Old Style", Rockwell, Georgia, serif;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--group-gap);
+  max-width: 48.75rem;
+  padding: 2.25rem clamp(1.25rem, 5vw, 3rem);
+  background: var(--surface);
+  color: var(--ink);
+  font: 1rem/1.25 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+.form-layout__group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column)), 1fr));
+  gap: var(--field-gap) 1.25rem;
+  min-width: 0; margin: 0; padding: 0; border: 0;
+}
+.form-layout__heading { padding: 0 0 .75rem; font: 700 1.3rem/1.75rem var(--heading-font); }
+.form-layout__field { display: grid; gap: .375rem; align-content: start; min-width: 0; }
+.form-layout__field--wide { grid-column: 1 / -1; }
+.form-layout__label { font-size: .9375rem; font-weight: 600; }
+.form-layout__input {
+  box-sizing: border-box; width: 100%; height: 2.625rem; margin: 0; padding: 0 .75rem;
+  border: 1px solid var(--line); border-radius: 5px;
+  background: #fff; color: #1d1535; font: inherit;
+}
+select.form-layout__input {
+  appearance: none; -webkit-appearance: none; padding-right: 2.25rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232c1a5e' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right .875rem center;
+}
+.form-layout__input:hover { border-color: var(--ink); }
+.form-layout :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.form-layout__hint, .form-layout__error { margin: 0; font-size: .84375rem; line-height: 1.125rem; }
+.form-layout__hint { color: var(--hint); }
+.form-layout__error { display: none; gap: .375rem; color: var(--error); font-weight: 600; }
+.form-layout__error::before {
+  content: "!"; flex: none; width: 1.125rem; border-radius: 50%;
+  background: var(--error); color: #fff; font-size: .75rem; font-weight: 800; text-align: center;
+}
+/* Wrong after the visitor used it, or already checked (--checked). The message takes the hint's place. */
+.form-layout__input:is(:user-invalid, .form-layout__input--checked:invalid) {
+  border: 2px solid var(--error); padding-left: calc(.75rem - 1px); background-color: #fff5f5;
+}
+.form-layout__input:is(:user-invalid, .form-layout__input--checked:invalid) ~ .form-layout__error { display: flex; }
+.form-layout__input:is(:user-invalid, .form-layout__input--checked:invalid) ~ .form-layout__hint { display: none; }
+.form-layout__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.form-layout__submit, .form-layout__quiet {
+  min-height: 3rem; padding: 0 1.75rem; border: 0; border-radius: 5px;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+.form-layout__submit:hover { background: var(--ink); }
+.form-layout__quiet { padding: 0 .75rem; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.form-layout__quiet:hover { text-decoration-thickness: 2px; }
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 780px);
+  background: #f1eefa; color: #2c1a5e; font: 1.0625rem/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+main { display: grid; align-content: center; }
+.poster {
+  --table: 64px;
+  display: flex; flex-direction: column; box-sizing: border-box; padding: 40px 48px 0;
+  background: linear-gradient(to top, #b7a7e2 var(--table), #d8cff1 var(--table));
+}
+/* min-content sets one word per line; the line height clears the font's full glyph box */
+.poster h1 {
+  width: min-content; margin: 0 0 16px;
+  font: 700 clamp(38px, 5.6vw, 72px)/1.25 Superclarendon, "Bookman Old Style", Rockwell, Georgia, serif;
+  letter-spacing: -.02em;
+}
+.poster p { margin: 0; }
+.poster strong { display: block; font-weight: 700; }
+.poster svg { display: block; width: 100%; max-width: 56vh; margin: auto 0 calc(var(--table) / 2); }
+@media (max-width: 1179px) {
+  body { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  main { justify-content: center; grid-template-columns: minmax(0, 780px); }
+  .poster { --table: 28px; flex-direction: row; justify-content: center; gap: 12px; padding: 20px 20px 0; font-size: .9375rem; line-height: 1.4; }
+  .poster div { flex: 1.15; min-width: 0; max-width: 380px; padding-bottom: 48px; }
+  .poster h1 { margin-bottom: 10px; }
+  .poster svg { flex: 1; min-width: 0; max-width: 320px; }
+}
+</style>
+</head>
+<body>
+<header class="poster">
+  <div>
+    <h1>Great Marrow Show</h1>
+    <p><strong>Saturday 4 September 2027</strong> Lower Pipwick Village Hall</p>
+  </div>
+  <svg viewBox="0 0 460 400" aria-hidden="true">
+    <defs><clipPath id="skin"><path id="marrow" d="M30 108C30 52 110 34 210 30c110-6 208 14 208 82s-98 88-208 82C110 190 30 166 30 108Z"/></clipPath></defs>
+    <path d="M205 215h40v45h-40z" fill="#6d57b0"/>
+    <path d="M150 248h150q14 0 17 14l25 122q3 14-12 14H120q-15 0-12-14l25-122q3-14 17-14Z" fill="#8f7bcb"/>
+    <circle cx="225" cy="322" r="58" fill="#fff"/>
+    <circle cx="225" cy="322" r="46" fill="none" stroke="#2c1a5e" stroke-width="9" pathLength="120" stroke-dasharray="1.2 8.8"/>
+    <path d="m225 322 27-27" stroke="#b81c34" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="225" cy="322" r="7" fill="#2c1a5e"/>
+    <g transform="rotate(-3 225 110)">
+      <path d="M46 88 10 68 2 98l40 28Z" fill="#7c9a45" stroke="#7c9a45" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M406 92c14-28 34-22 32-4 16 2 18 20 6 26 8 16-10 30-38 18Z" fill="#f0b32e"/>
+      <use href="#marrow" fill="#47753a"/>
+      <g clip-path="url(#skin)" fill="none" stroke="#b3cb76" stroke-width="13" stroke-dasharray="46 5 70 4 22 6">
+        <path d="M24 108C110 20 330 10 424 112"/>
+        <path d="M24 108C110 62 330 56 424 112" stroke-dashoffset="30"/>
+        <path d="M24 108c86 0 306 2 400 4" stroke-dashoffset="75"/>
+        <path d="M24 108c86 46 306 56 400 4" stroke-dashoffset="12"/>
+        <path d="M24 108c86 92 306 106 400 4" stroke-dashoffset="54"/>
+      </g>
+    </g>
+    <path d="M44 176h362c-8 38-70 52-181 52S52 214 44 176Z" fill="#6d57b0"/>
+    <path d="M36 176h378" stroke="#2c1a5e" stroke-width="8" stroke-linecap="round"/>
+  </svg>
+</header>
+<main>
+<!-- use:start -->
+<form class="form-layout" method="dialog">
+  <fieldset class="form-layout__group">
+    <legend class="form-layout__heading">Grower</legend>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="grower">Full name</label>
+      <input class="form-layout__input" id="grower" name="grower" value="Nell Aldergate" autocomplete="name" required aria-describedby="grower-hint">
+      <p class="form-layout__hint" id="grower-hint">As it should appear on the prize card</p>
+      <p class="form-layout__error">Enter your full name</p>
+    </div>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="phone">Phone number</label>
+      <input class="form-layout__input" id="phone" name="phone" type="tel" value="01632 960 147" autocomplete="tel" required aria-describedby="phone-hint">
+      <p class="form-layout__hint" id="phone-hint">We only ring on show day</p>
+      <p class="form-layout__error">Enter a phone number</p>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-layout__group">
+    <legend class="form-layout__heading">Vegetable</legend>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="class">Class</label>
+      <select class="form-layout__input" id="class" name="class" aria-describedby="class-hint">
+        <option>Heaviest marrow</option><option>Best striped marrow</option><option>Longest runner bean</option><option>Oddest carrot</option>
+      </select>
+      <p class="form-layout__hint" id="class-hint">One entry per grower in each class</p>
+    </div>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="weight">Weight</label>
+      <input class="form-layout__input form-layout__input--checked" id="weight" name="weight" value="about two stone" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?( ?kg)?" title="Enter the weight in kilograms" required aria-describedby="weight-error">
+      <p class="form-layout__hint">In kilograms, stalk included</p>
+      <p class="form-layout__error" id="weight-error">Enter the weight in kilograms</p>
+    </div>
+    <div class="form-layout__field form-layout__field--wide">
+      <label class="form-layout__label" for="entry">Name of your entry</label>
+      <input class="form-layout__input" id="entry" name="entry" value="The Duchess of Pipwick" required aria-describedby="entry-hint">
+      <p class="form-layout__hint" id="entry-hint">The judge reads this aloud, so keep it polite</p>
+      <p class="form-layout__error">Give your entry a name</p>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-layout__group">
+    <legend class="form-layout__heading">Delivery day</legend>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="day">Day</label>
+      <select class="form-layout__input" id="day" name="day" aria-describedby="day-hint">
+        <option>Friday 3 September</option><option>Saturday 4 September</option>
+      </select>
+      <p class="form-layout__hint" id="day-hint">Judging starts at 10 am on Saturday</p>
+    </div>
+    <div class="form-layout__field">
+      <label class="form-layout__label" for="time">Arrival time</label>
+      <select class="form-layout__input" id="time" name="time" aria-describedby="time-hint">
+        <option>8 am to 9 am</option><option selected>4 pm to 5 pm</option><option>5 pm to 6 pm</option>
+      </select>
+      <p class="form-layout__hint" id="time-hint">Use the side door on Tithe Lane</p>
+    </div>
+  </fieldset>
+
+  <div class="form-layout__actions">
+    <button class="form-layout__submit">Enter the show</button>
+    <button class="form-layout__quiet" type="reset">Undo changes</button>
+  </div>
+</form>
+<!-- use:end -->
+</main>
+</body>
+</html>

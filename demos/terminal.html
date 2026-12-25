@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corvane Display, sheet 12</title>
+<style id="core">
+.terminal {
+  --terminal-ink: #17182b;     /* the letter */
+  --terminal-accent: #e23d17;  /* the last bit of the stroke, ring and leader */
+  --terminal-paper: #f7edda;   /* ground behind the letter */
+  --terminal-line: 3px;        /* ring and leader weight, in drawing units */
+  --terminal-size: 320px;      /* widest the drawing may grow */
+  display: block;
+  width: min(100%, var(--terminal-size));
+  height: auto;
+  background: var(--terminal-paper);
+  fill: var(--terminal-ink);
+}
+/* the same outline again, clipped to the ring and recoloured */
+.terminal__end {
+  fill: var(--terminal-accent);
+  stroke: var(--terminal-accent);
+  stroke-width: 1.5px;         /* hides the dark fringe of the ink below */
+}
+.terminal__ring,
+.terminal__lead {
+  fill: none;
+  stroke: var(--terminal-accent);
+  stroke-width: var(--terminal-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.terminal__name {
+  font: italic 40px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+.terminal__name--mid { text-anchor: middle; }
+</style>
+<style id="scene">
+* { box-sizing: border-box; margin: 0; }
+body {
+  --rule: 1px solid #17182b38;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #f7edda;
+  color: #17182b;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 32px 15px;
+  border-bottom: var(--rule);
+}
+h1 { font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+header p { font-size: 17px; }
+main {
+  display: grid;
+  grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+  min-height: 0;
+}
+figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+figure + figure { border-left: var(--rule); }
+figure .terminal { width: 100%; height: 100%; overflow: visible; }
+figcaption { position: relative; padding: 8px 32px 20px; font-size: 18px; line-height: 1.4; }
+
+@media (max-width: 760px) {
+  body { min-height: 720px; }
+  header { padding: 11px 16px 10px; }
+  h1 { font-size: 21px; }
+  header p { font-size: 14px; }
+  main { grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); }
+  figure:nth-child(3) { border-left: 0; }
+  figure:nth-child(n+3) { border-top: var(--rule); }
+  figcaption { padding: 6px 8px 11px 16px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Corvane Display</h1>
+  <p>Sheet 12, lowercase</p>
+</header>
+<main>
+  <figure>
+<!-- use:start -->
+<svg class="terminal" viewBox="-32 40 320 640" role="img" aria-label="Lowercase a whose upper stroke ends in a ball">
+  <clipPath id="terminal-clip-a"><circle cx="80" cy="288" r="60"/></clipPath>
+  <path id="terminal-a" d="M38 292C38 222 98 172 170 172C264 172 312 218 312 308V516C312 546 322 558 338 558C350 558 358 554 368 546V568C350 582 330 590 302 590C262 590 238 572 230 534C206 570 172 590 124 590C64 590 22 552 22 490C22 384 140 362 228 344V308C228 234 208 198 162 198C112 198 78 222 68 258A40 40 0 1 1 38 292ZM228 370C166 384 110 404 110 478C110 524 132 550 164 550C190 550 214 536 228 512Z"/>
+  <use class="terminal__end" href="#terminal-a" clip-path="url(#terminal-clip-a)"/>
+  <circle class="terminal__ring" cx="80" cy="288" r="60"/>
+  <path class="terminal__lead" d="M38 246L14 222V104"/>
+  <text class="terminal__name" x="-2" y="88">Ball</text>
+</svg>
+<!-- use:end -->
+    <figcaption>Warm, a little dressy</figcaption>
+  </figure>
+
+  <figure>
+    <svg class="terminal" viewBox="14 40 320 640" role="img" aria-label="Lowercase r whose arm widens into a flare">
+      <clipPath id="terminal-clip-r"><circle cx="250" cy="211" r="70"/></clipPath>
+      <path id="terminal-r" d="M34 178C44 240 46 300 46 380C46 470 44 530 34 584H134C124 530 120 470 120 380V340C120 256 156 214 206 214C240 214 270 232 288 262L276 158C256 170 232 174 200 174C166 174 138 196 120 238L116 178Z"/>
+      <use class="terminal__end" href="#terminal-r" clip-path="url(#terminal-clip-r)"/>
+      <circle class="terminal__ring" cx="250" cy="211" r="70"/>
+      <path class="terminal__lead" d="M250 141V104"/>
+      <text class="terminal__name terminal__name--mid" x="250" y="88">Flare</text>
+    </svg>
+    <figcaption>Quiet, as if carved</figcaption>
+  </figure>
+
+  <figure>
+    <svg class="terminal" viewBox="42 40 320 640" role="img" aria-label="Lowercase c whose upper stroke is cut off at a slant">
+      <clipPath id="terminal-clip-c"><circle cx="272" cy="252" r="60"/></clipPath>
+      <path id="terminal-c" d="M18 381C18 262 88 172 184 172C252 172 300 212 316 284L232 256C226 236 208 228 184 228C132 228 100 284 100 381C100 478 132 534 184 534C210 534 228 524 234 502L322 476C308 548 256 590 184 590C88 590 18 500 18 381Z"/>
+      <use class="terminal__end" href="#terminal-c" clip-path="url(#terminal-clip-c)"/>
+      <circle class="terminal__ring" cx="272" cy="252" r="60"/>
+      <path class="terminal__lead" d="M272 192V104"/>
+      <text class="terminal__name terminal__name--mid" x="272" y="88">Shear</text>
+    </svg>
+    <figcaption>Brisk, clear when small</figcaption>
+  </figure>
+
+  <figure>
+    <svg class="terminal" viewBox="-6 40 320 640" role="img" aria-label="Lowercase h whose stem stands on a bracketed serif">
+      <clipPath id="terminal-clip-h"><circle cx="106" cy="552" r="88"/></clipPath>
+      <path id="terminal-h" d="M64-300H148V262C168 204 212 172 262 172C332 172 366 214 366 292V500C366 548 374 564 402 566V584H246V566C274 564 282 548 282 500V300C282 238 268 206 232 206C190 206 148 252 148 320V500C148 548 156 564 184 566V584H28V566C56 564 64 548 64 500Z"/>
+      <use class="terminal__end" href="#terminal-h" clip-path="url(#terminal-clip-h)"/>
+      <circle class="terminal__ring" cx="106" cy="552" r="88"/>
+      <path class="terminal__lead" d="M168 614L198 644"/>
+      <text class="terminal__name" x="208" y="662">Serif</text>
+    </svg>
+    <figcaption>Steady for long pages</figcaption>
+  </figure>
+</main>
+</body>
+</html>

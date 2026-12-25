@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three requests at the ferry ticket desk</title>
+<style id="scene">
+:root{--night:#12323a;--ink:#0e252b;--paper:#f3f8f6;--fare:#ff8d6e;--print:#8fc9f2;--store:#f6d055;
+--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace}
+html{font-size:max(8px,min(calc(100vw / 128),calc(100vh / 80)));background:var(--night);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-content:center;background:var(--night);color:var(--paper);font-family:var(--sans)}
+main{position:relative;width:128rem;height:80rem}
+main>*{position:absolute}
+.wires{inset:0;width:100%;height:100%;fill:none}
+.phone{display:none}
+
+h2{font-size:4.4rem;line-height:1.08;font-weight:700;letter-spacing:-.02em;white-space:nowrap;top:6rem}
+.h-one{left:5rem}
+.h-each{left:87rem}
+
+/* colour = whose reason to change */
+.f{--c:var(--fare)}.p{--c:var(--print)}.s{--c:var(--store)}
+
+ol{list-style:none}
+li{font-family:var(--mono);color:var(--ink);background:var(--c);display:flex;align-items:center;white-space:pre;border-top:1px solid rgba(14,37,43,.22)}
+del{text-decoration-thickness:.14em}
+ins{text-decoration:none;font-weight:700;background:var(--paper);padding:.05em .3em;margin-left:.45em}
+
+.tangle{left:5rem;top:20rem;width:36rem;height:54rem;background:var(--paper);color:var(--ink)}
+.tangle h3{height:6rem;line-height:6rem;padding:0 1.8rem;font-size:2.5rem}
+.tangle li{height:4.8rem;padding:0 1.8rem;font-size:1.75rem}
+.tangle li:nth-child(3n+1){--c:var(--fare)}
+.tangle li:nth-child(3n+2){--c:var(--print)}
+.tangle li:nth-child(3n){--c:var(--store)}
+.tangle p{height:4.8rem;line-height:4.8rem;padding:0 1.8rem;font-size:1.9rem;font-weight:700}
+
+.ask{left:55rem;width:22rem;height:11rem;padding:0 1.8rem;display:flex;flex-direction:column;justify-content:center;border:.3rem solid var(--c);background:var(--night)}
+.ask span{font-size:1.6rem;line-height:1.4;color:var(--c)}
+.ask b{font-size:2.1rem;line-height:1.2}
+.ask.f{background:var(--c);color:var(--ink)}
+.ask.f span{color:inherit}
+.ask.f{top:22.5rem}.ask.p{top:41.5rem}.ask.s{top:60.5rem}
+
+.one{left:87rem;width:36rem;height:16rem;background:var(--c);color:var(--ink)}
+.one.f{top:20rem}.one.p{top:39rem}.one.s{top:58rem}
+.one header{height:5.2rem;padding:0 1.8rem;display:flex;align-items:center;justify-content:space-between}
+.one h3{font-size:2.5rem}
+.one header span{font-size:1.6rem;font-weight:600}
+.one li{height:3.4rem;padding:0 1.8rem;font-size:1.75rem}
+
+/* the ring marks everything the change reaches */
+.hit::after{content:"";position:absolute;inset:-.9rem;border:.4rem solid var(--paper);animation:ring 5s ease-in-out infinite}
+.wire{stroke:var(--c);stroke-width:2.5}
+.live{stroke:var(--c);stroke-width:7}
+.dot{stroke:var(--paper);stroke-width:19;stroke-linecap:round;stroke-dasharray:.01 300;stroke-dashoffset:-50;animation:go 5s ease-in-out infinite}
+@keyframes go{0%{stroke-dashoffset:0;opacity:1}46%{stroke-dashoffset:-100;opacity:1}50%,99%{stroke-dashoffset:-100;opacity:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ring{0%,42%{opacity:.4}54%,78%{opacity:1}100%{opacity:.4}}
+
+@media (max-width:1040px){
+html{font-size:min(calc(100vw / 39),15px)}
+main{width:39rem;height:79rem}
+.desk{display:none}.phone{display:block}
+.wires.phone{height:80rem}
+br{display:none}
+h2{font-size:2.2rem;top:1.5rem;line-height:1.2}
+.h-one{left:1.6rem}
+.h-each{left:17rem;top:36.8rem}
+.tangle{left:1.6rem;top:5.6rem;width:35.8rem;height:28.9rem}
+.tangle h3{height:3.4rem;line-height:3.4rem;padding:0 1rem;font-size:1.7rem}
+.tangle li{height:2.5rem;padding:0 1rem;font-size:1.3rem}
+.tangle p{height:3rem;line-height:3rem;padding:0 1rem;font-size:1.5rem}
+.ask{left:4.6rem;width:10rem;height:9.4rem;padding:0 .7rem;border-width:.2rem}
+.ask span{font-size:1.3rem}
+.ask b{font-size:1.4rem}
+.ask.f{top:41.9rem}.ask.p{top:54.3rem}.ask.s{top:66.7rem}
+.one{left:17rem;width:20.4rem;height:11.2rem}
+.one.f{top:41rem}.one.p{top:53.4rem}.one.s{top:65.8rem}
+.one header{height:3.2rem;padding:0 1rem}
+.one h3{font-size:1.6rem}
+.one header span{font-size:1.3rem}
+.one li{height:2.6rem;padding:0 1rem;font-size:1.3rem}
+.hit::after{inset:-.55rem;border-width:.22rem}
+.live{stroke-width:5}
+.dot{stroke-width:12}
+}
+@media (prefers-reduced-motion:reduce){.hit::after,.dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<svg class="wires desk" viewBox="0 0 1280 800" aria-hidden="true">
+<g class="s"><path class="wire" d="M550 660C480 660 480 380 410 380M550 660C480 660 480 524 410 524M550 660C480 660 480 668 410 668M770 660H870"/></g>
+<g class="p"><path class="wire" d="M550 470C480 470 480 332 410 332M550 470C480 470 480 476 410 476M550 470C480 470 480 620 410 620M770 470H870"/></g>
+<g class="f"><path class="wire" d="M550 280C480 280 480 284 410 284M550 280C480 280 480 572 410 572"/>
+<path class="live" d="M550 280C480 280 480 428 410 428M770 280H870"/></g>
+<path class="dot" pathLength="100" d="M550 280C480 280 480 428 410 428"/>
+<path class="dot" pathLength="100" d="M770 280H870"/>
+</svg>
+<svg class="wires phone" viewBox="0 0 390 800" aria-hidden="true">
+<g class="s"><path class="wire" d="M50 714H34Q22 714 22 702V342M144 714H172"/></g>
+<g class="p"><path class="wire" d="M50 590H46Q35 590 35 579V342M144 590H172"/></g>
+<g class="f"><path class="live" d="M96 422V342M144 466H172"/></g>
+<path class="dot" pathLength="100" d="M96 422V342"/>
+<path class="dot" pathLength="100" d="M144 466H172"/>
+</svg>
+
+<h2 class="h-one">Three reasons <br>to change</h2>
+<section class="tangle hit">
+<h3>FerryTicket</h3>
+<ol>
+<li>base = 8.00</li>
+<li>width_mm = 58</li>
+<li>keep_years = 3</li>
+<li>child = base * <del>0.7</del><ins>0.5</ins></li>
+<li>draw_logo(width_mm)</li>
+<li>db.insert(ticket)</li>
+<li>total = base + child</li>
+<li>print_row(total)</li>
+<li>db.commit()</li>
+</ol>
+<p>1 edit, 9 lines to retest</p>
+</section>
+
+<div class="ask f"><span>Purser</span><b>Children ride half price</b></div>
+<div class="ask p"><span>Print shop</span><b>Use 80 mm paper</b></div>
+<div class="ask s"><span>Archive</span><b>Keep tickets 7 years</b></div>
+
+<h2 class="h-each">One reason <br>each</h2>
+<section class="one f hit">
+<header><h3>FareRules</h3><span>3 to retest</span></header>
+<ol><li>base = 8.00</li><li>child = base * <del>0.7</del><ins>0.5</ins></li><li>total = base + child</li></ol>
+</section>
+<section class="one p">
+<header><h3>TicketPrinter</h3><span>untouched</span></header>
+<ol><li>width_mm = 58</li><li>draw_logo(width_mm)</li><li>print_row(total)</li></ol>
+</section>
+<section class="one s">
+<header><h3>TicketStore</h3><span>untouched</span></header>
+<ol><li>keep_years = 3</li><li>db.insert(ticket)</li><li>db.commit()</li></ol>
+</section>
+</main>
+</body>
+</html>

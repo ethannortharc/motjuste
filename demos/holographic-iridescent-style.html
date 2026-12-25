@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glide Club, card 0417</title>
+<style id="core">
+.holographic-iridescent-style {
+  --pink: #ff74c9;      /* the four film colours */
+  --violet: #a184ff;
+  --cyan: #55e2fb;
+  --lime: #c9fb55;
+  --silver: #e4e7ed;    /* bare foil between the colours */
+  --ink: #0b0b0f;       /* type and icon */
+  --width: 44rem;       /* largest card width */
+  --ratio: 8 / 5;       /* card proportions */
+  --title: 18cqi;       /* title size, relative to the card */
+  --speed: 9s;          /* one sweep of the colour bands */
+  width: min(100%, var(--width));
+  container-type: inline-size;
+  perspective: 1200px;
+}
+.holographic-iridescent-style__face {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: var(--ratio);
+  padding: max(18px, 5.5cqi);
+  border-radius: max(18px, 4cqi);
+  color: var(--ink);
+  background: var(--silver);
+  font: 600 clamp(13px, 2.3cqi, 22px)/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  box-shadow: inset 0 0 0 1.5px #ffffffd9, 0 2px 3px #2a235033, 0 44px 60px -26px #2a235080;
+  transform: rotateX(4deg) rotateY(-8deg);
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+/* Two oversized sheets slide under the type: colour bands, then bright folds */
+.holographic-iridescent-style__face::before,
+.holographic-iridescent-style__face::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+  animation: holographic-iridescent-style-slide var(--speed) ease-in-out infinite alternate;
+}
+.holographic-iridescent-style__face::before {
+  background:
+    radial-gradient(circle at 12% 118%, transparent 34%, color-mix(in srgb, var(--cyan) 75%, transparent) 45%, transparent 55%, color-mix(in srgb, var(--pink) 70%, transparent) 66%, transparent 77%),
+    repeating-conic-gradient(at 64% -5%, var(--silver) 0deg, var(--pink) 7deg, var(--violet) 14deg, var(--cyan) 21deg, var(--silver) 27deg, var(--lime) 35deg, var(--silver) 45deg);
+}
+/* Each fold: white swells to a hard edge, then a thin shadow fades away */
+.holographic-iridescent-style__face::after {
+  --shade: #3c326e38;
+  background:
+    linear-gradient(118deg, transparent 20%, #fff 31%, var(--shade) 31.2%, transparent 37%, transparent 53%, #fffffff0 59%, var(--shade) 59.2%, transparent 64%, transparent 74%, #fff 82%, var(--shade) 82.2%, transparent 88%),
+    linear-gradient(130deg, transparent 38%, #ffffffbf 45%, var(--shade) 45.2%, transparent 50%, transparent 65%, #ffffffd9 69%, var(--shade) 69.2%, transparent 73%);
+  animation-duration: calc(var(--speed) * 1.3);
+  animation-direction: alternate-reverse;
+}
+.holographic-iridescent-style:hover .holographic-iridescent-style__face { transform: rotateX(-6deg) rotateY(11deg); }
+.holographic-iridescent-style:hover .holographic-iridescent-style__face::before { transform: translateX(13%); }
+.holographic-iridescent-style:hover .holographic-iridescent-style__face::after { transform: translateX(-13%); }
+.holographic-iridescent-style__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.holographic-iridescent-style__row svg { width: max(46px, 9cqi); height: auto; }
+.holographic-iridescent-style__title {
+  margin: auto 0 .16em -.05em;
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -.045em;
+}
+@keyframes holographic-iridescent-style-slide {
+  from { translate: -10% -3%; }
+  to { translate: 10% 3%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holographic-iridescent-style__face,
+  .holographic-iridescent-style__face::before,
+  .holographic-iridescent-style__face::after { animation: none; transition: none; }
+}
+</style>
+<style id="scene">
+body { margin: 0; }
+.rink {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(26px, 3.6vw, 48px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  overflow: hidden;
+  color: #16171c;
+  background: radial-gradient(120% 110% at 22% 0, #f6f7f9, #e2e5ea 52%, #cdd2da);
+  font: 500 16px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.rink h1 {
+  margin: 0;
+  max-width: 12em;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.02em;
+}
+.rink__note { margin: 0; max-width: 19em; }
+.rink__card {
+  position: relative;
+  z-index: 0;
+  place-self: center;
+  width: min(100%, 640px);
+  rotate: -7deg;
+  animation: rink-float 6s ease-in-out infinite alternate;
+}
+/* coloured light the foil throws onto the page */
+.rink__card::before {
+  content: "";
+  position: absolute;
+  inset: 24% 6% -9% -5%;
+  z-index: -1;
+  background: linear-gradient(100deg, #ff9bd8, #b9a6ff 32%, #8cecfb 60%, #dcfb92);
+  filter: blur(44px);
+  opacity: .5;
+}
+.rink .holographic-iridescent-style { --width: 100%; }
+@keyframes rink-float { from { translate: 0 5px; } to { translate: 0 -5px; } }
+
+@media (min-width: 1000px) and (min-height: 660px) {
+  .rink { grid-template-rows: 1fr; }
+  .rink > * { grid-area: 1 / 1; }
+  .rink h1 { place-self: start; }
+  .rink__note { place-self: end; }
+  .rink__card { width: min(64vw, 102vh); }
+}
+@media (max-width: 560px) {
+  .rink__card { width: min(100%, 310px); rotate: -5deg; }
+  .rink .holographic-iridescent-style { --ratio: 5 / 7.6; --title: 34cqi; }
+}
+@media (prefers-reduced-motion: reduce) { .rink__card { animation: none; } }
+</style>
+</head>
+<body>
+<main class="rink">
+  <h1>Friday skate. Doors at seven, lights low by eight.</h1>
+  <div class="rink__card">
+<!-- use:start -->
+<div class="holographic-iridescent-style">
+  <div class="holographic-iridescent-style__face">
+    <div class="holographic-iridescent-style__row">
+      <svg viewBox="0 0 64 64" width="64" height="64" fill="currentColor" stroke="currentColor" stroke-linecap="round" role="img" aria-label="Roller skate">
+        <path stroke="none" d="M13 3h18a2 2 0 0 1 2 2v17c0 4 3 6 7 7l8 2c6 1.500 9 5 9 11v3H11V5a2 2 0 0 1 2-2zM8 47.500h51v4.500H8z"/>
+        <path stroke-width="3" d="M34 9h5M34 15.500h5M35 22h5"/>
+        <g fill="none" stroke-width="3.600"><circle cx="18" cy="57" r="4.600"/><circle cx="48" cy="57" r="4.600"/></g>
+      </svg>
+      <span>No. 0417</span>
+    </div>
+    <p class="holographic-iridescent-style__title">Glide Club</p>
+    <div class="holographic-iridescent-style__row">
+      <span>Odalys Fenn</span>
+      <span>Skate size 39</span>
+      <span>Until June 2028</span>
+    </div>
+  </div>
+</div>
+<!-- use:end -->
+  </div>
+  <p class="rink__note">Show your card at the desk for skates, a locker and the late session.</p>
+</main>
+</body>
+</html>

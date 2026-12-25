@@ -1,0 +1,34 @@
+a41c7e2 tidy: clear names and no dead lines in fare(), behaviour unchanged
+diff --git a/fares.py b/fares.py
+--- a/fares.py
++++ b/fares.py
+@@ -4,13 +4,10 @@ def surch(d,w):
+   return tmp2   # why 3?
+ 
+ 
+-def fare(x, p):
+-    # p = p * 0.9
+-    # old promo??
+-    tmp = p
+-    if x < 12:
+-        tmp = p * 0.5
+-    return tmp
++def fare(age, price):
++    if age < 12:
++        return price * 0.5
++    return price
+ 
+ 
+ def bike(p,b):
+b09e25d fix: charge half fare at age 12 (ticket 318)
+diff --git a/fares.py b/fares.py
+--- a/fares.py
++++ b/fares.py
+@@ -5,7 +5,7 @@ def surch(d,w):
+ 
+ 
+ def fare(age, price):
+-    if age < 12:
++    if age <= 12:
+         return price * 0.5
+     return price

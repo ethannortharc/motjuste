@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tove renews Salt Roads</title>
+<style id="scene">
+:root{--ground:#12302b;--ink:#0d2420;--mint:#d5eedf;--n:276px;--l:226px;--x:26px;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);color:var(--ink);font:500 17px/1.4 var(--sans)}
+main{min-height:100vh;min-height:100svh;max-width:1420px;margin:auto;padding:32px 40px 34px;display:grid;grid-template:auto 1fr/minmax(0,1fr) 326px;gap:20px 36px}
+h1{grid-column:1/-1;font:500 32px/1.3 var(--serif);color:var(--mint)}
+h2{font:700 48px/1 var(--serif);letter-spacing:-.015em}
+
+.stack{position:relative;display:grid;grid-auto-rows:1fr;gap:6px}
+.slab{position:relative;display:grid;grid-template-columns:var(--n) var(--l) minmax(0,1fr);align-items:center;background:var(--c)}
+.slab:nth-child(1){--c:#d3eedd}
+.slab:nth-child(2){--c:#a3d6bd}
+.slab:nth-child(3){--c:#6fb99c}
+.slab:nth-child(4){--c:#ff7443}
+.who{padding-left:30px}
+.who p{margin-top:8px;font-size:18px}
+.what{grid-column:3;padding:0 20px 0 14px}
+
+/* the top edge a layer offers to the one above */
+.tab{position:absolute;left:var(--n);top:-50px;width:var(--l);height:51px;background:var(--c);border:6px solid var(--ground);border-bottom:0;padding-left:calc(var(--x) + 52px);font:600 16px/44px var(--mono);white-space:nowrap}
+.tab::before,.tab::after{content:"";position:absolute;top:16px;left:calc(var(--x) - 12px);border:7.5px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
+.tab::after{left:calc(var(--x) + 19px);border-top:0;border-bottom:12px solid var(--ink)}
+
+.track{position:absolute;top:12.5%;bottom:12.5%;left:calc(var(--n) + var(--x));width:34px;border:3px solid var(--ink);border-radius:8px}
+.move{position:absolute;top:0;height:100%;width:32px;left:calc(var(--n) + var(--x) - 14.5px);transform:translate(0,50%);animation:go 18s ease-in-out infinite}
+.move i{position:absolute;top:12.5%;left:0;width:32px;height:24px;margin-top:-12px;background:#fffef6;border:3px solid var(--ink);animation:tint 18s linear infinite}
+.move i::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:10px;border:solid var(--ink);border-width:2px 0}
+@keyframes go{
+0%,5%{transform:translate(0,0)}
+12%,17%{transform:translate(0,25%)}
+24%,29%{transform:translate(0,50%)}
+36%,41%{transform:translate(0,75%)}
+45%,48%{transform:translate(31px,75%)}
+55%,58%{transform:translate(31px,50%)}
+65%,68%{transform:translate(31px,25%)}
+75%,94%{transform:translate(31px,0)}
+100%{transform:translate(0,0)}}
+@keyframes tint{0%,41%{background:#fffef6}45%,94%{background:#ffd640}100%{background:#fffef6}}
+
+.ui{display:inline-block;background:#fffef6;padding:11px 14px 13px;border:2px solid var(--ink)}
+.ui b{display:block}
+.due{display:inline-grid}
+.due span{grid-area:1/1;animation:before 18s linear infinite}
+.due span+span{opacity:0;font-weight:700;background:#ffd640;animation-name:after}
+@keyframes before{0%,75%{opacity:1}75.1%,97%{opacity:0}97.1%,100%{opacity:1}}
+@keyframes after{0%,75%{opacity:0}75.1%,97%{opacity:1}97.1%,100%{opacity:0}}
+.key{display:block;width:max-content;margin-top:6px;padding:5px 12px;background:var(--ink);color:#fffef6;font-size:15px;font-weight:600}
+ul{list-style:none}
+table{border-collapse:collapse;font:600 16px/1.3 var(--mono)}
+th,td{border:2px solid var(--ink);padding:6px 11px;text-align:left;white-space:nowrap}
+th{background:var(--ink);color:#ffd9c9}
+
+.side{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:6px;color:var(--mint)}
+.note{grid-row:1/4;position:relative;padding-left:40px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.note::before{content:"";position:absolute;inset:0 auto 0 0;width:15px;border:3px solid #6fb99c;border-left:0}
+.note strong{font:500 36px/1.16 var(--serif)}
+.note span{margin-top:14px;max-width:250px}
+.old{position:relative;border:2px dashed #ff9b77;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px}
+.old h2{font-size:27px;white-space:nowrap}
+.old p{margin-top:6px;font-size:16px}
+.old .lip{position:absolute;left:58px;bottom:100%;height:44px;padding:0 22px;background:var(--ground);border:2px dashed #ff9b77;border-bottom:0;font:600 16px/40px var(--mono);white-space:nowrap}
+.old svg{width:88px;flex:none;fill:none;stroke:#ff9b77;stroke-width:2.5}
+
+@media (max-width:1119px){
+:root{--n:calc(100% - 180px);--l:180px;--x:14px}
+body{font-size:13px;line-height:1.3}
+main{padding:12px 12px 14px;grid-template:auto 1fr auto/minmax(0,1fr);gap:10px}
+h1{font-size:20px;line-height:1.15}
+h2{font-size:26px}
+.slab{grid-template-columns:var(--n) var(--l);align-content:center;row-gap:6px;padding:8px 0}
+.who{padding-left:12px}
+.who p{font-size:13px;margin-top:2px}
+.what{grid-column:1;padding:0 0 0 12px}
+.tab{top:-42px;height:43px;font-size:13px;line-height:36px}
+.tab::before,.tab::after{top:12px}
+.ui{padding:4px 7px 6px}
+.ui b,.ui>span:not(.key){display:inline}
+.due{display:inline-grid}
+.key{font-size:13px;padding:3px 8px;margin-top:3px}
+table{font-size:13px}
+th,td{padding:2px 6px}
+.side{grid-template:auto/minmax(0,1fr) 186px;gap:14px}
+.note{grid-row:auto;padding:0}
+.note::before{display:none}
+.note strong{font-size:19px}
+.note span{margin-top:5px}
+.old{margin-top:34px;padding:12px}
+.old h2{font-size:19px}
+.old p{font-size:13px;margin-top:3px}
+.old .lip{left:22px;height:32px;padding:0 14px;font-size:13px;line-height:29px}
+.old svg{width:44px}
+}
+@media (prefers-reduced-motion:reduce){.move,.move i,.due span{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tove keeps her library book two more weeks</h1>
+<div class="stack">
+  <section class="slab">
+    <div class="who"><h2>Screen</h2><p>shows and asks</p></div>
+    <div class="what"><div class="ui"><b>Salt Roads</b> <span>due <span class="due"><span>14 May</span><span aria-hidden="true">28 May</span></span></span><span class="key">Keep 2 more weeks</span></div></div>
+  </section>
+  <section class="slab">
+    <span class="tab">renew(loan)</span>
+    <div class="who"><h2>Service</h2><p>runs the task</p></div>
+    <ul class="what"><li>1. extend loan 88</li><li>2. word the reply</li></ul>
+  </section>
+  <section class="slab">
+    <span class="tab">extend(loan)</span>
+    <div class="who"><h2>Rules</h2><p>decides</p></div>
+    <ul class="what"><li>✓ nobody is waiting</li><li>✓ renewed once of 3</li><li><b>+ 14 days</b></li></ul>
+  </section>
+  <section class="slab">
+    <span class="tab">load, save</span>
+    <div class="who"><h2>Storage</h2><p>remembers</p></div>
+    <div class="what"><table><tr><th>loan</th><th>due</th></tr><tr><td>88</td><td><s>14</s> 28 May</td></tr></table></div>
+  </section>
+  <div class="track"></div>
+  <div class="move"><i></i></div>
+</div>
+<aside class="side">
+  <p class="note"><strong>The green layers did not change.</strong><span>Storage was swapped for a new one with the same top edge.</span></p>
+  <div class="old">
+    <span class="lip">load, save</span>
+    <div><h2>Card drawer</h2><p>the old storage</p></div>
+    <svg viewBox="0 0 92 86" aria-hidden="true">
+      <defs><g id="d"><path d="M2 2h40v24H2zM15 11h14v6H15z"/></g></defs>
+      <use href="#d"/><use href="#d" x="46"/>
+      <use href="#d" y="29"/><use href="#d" x="46" y="29"/>
+      <use href="#d" y="58"/><use href="#d" x="46" y="58"/>
+    </svg>
+  </div>
+</aside>
+</main>
+</body>
+</html>

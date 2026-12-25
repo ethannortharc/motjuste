@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drawer 14: Latin Letters</title>
+<style id="core">
+.classification {
+  --size: clamp(6rem, 15cqi, 12rem);        /* height of the big letters */
+  --gap: clamp(.5rem, 1vw, .75rem);         /* width of the dividers */
+  --frame: #2c3720;                         /* tray and dividers */
+  --serif: #c99f6a;                         /* lining of the serif group */
+  --sans: #efe6cd;                          /* lining of the sans group */
+  --written: #5f6e3a;                       /* lining of the pen-written group */
+  --ink: #1f2616;                           /* letters and labels */
+  --card: #fffaea;                          /* tags, and letters on dark lining */
+  --label: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; /* tag typeface */
+  container-type: inline-size;
+  box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gap);
+  padding: var(--gap); border-radius: 6px;
+  background: var(--frame); color: var(--ink); font: 1rem/1.3 var(--label);
+}
+.classification__browse { display: flex; justify-content: center; gap: .75rem; padding: .25rem; }
+.classification__browse label {
+  position: relative; padding: .3rem .8rem; border-radius: 3px; cursor: pointer;
+  background: var(--lining, transparent); color: var(--on, var(--ink)); font-size: .9375rem;
+}
+.classification__browse input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.classification__browse label:has(:checked) { box-shadow: 0 0 0 2px var(--frame), 0 0 0 4px var(--card); }
+.classification__browse label:has(:focus-visible) { outline: 2px solid var(--card); outline-offset: 6px; }
+.classification__grid {
+  flex: 1; display: grid; grid: auto-flow 1fr / repeat(4, minmax(0, 1fr)); gap: var(--gap);
+  margin: 0; padding: 0; list-style: none;
+}
+.classification__class {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(.5rem, 1.2cqi, 1rem); border-radius: 2px;
+  background-color: var(--lining); color: var(--on, var(--ink)); transition: opacity .3s;
+}
+/* The strut puts every typeface on one shared baseline, whatever its metrics */
+.classification__sample {
+  width: fit-content; margin: auto; padding-bottom: .3em; white-space: nowrap;
+  font-size: calc(var(--size) * var(--fit, 1)); line-height: 0;
+}
+.classification__sample::before { content: ""; display: inline-block; height: .74em; }
+.classification__sample svg { width: 1.16em; height: 1em; margin-bottom: -.26em; fill: currentColor; stroke: currentColor; }
+.classification__tag {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline;
+  margin: 0; padding: .4rem .7rem; background: var(--card); color: var(--ink);
+  font-size: .8125rem; box-shadow: 0 1px 3px rgb(0 0 0 / .35);
+}
+.classification__tag strong { font-size: 1.0625rem; }
+.classification__tag small { grid-column: 1 / -1; font-size: inherit; }
+
+/* Genres: one lining each */
+.classification--serif { --lining: var(--serif); }
+.classification--sans { --lining: var(--sans); }
+.classification--written { --lining: var(--written); --on: var(--card); }
+/* Classes: one shared style each */
+.classification--old-style .classification__sample { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Garamond, serif; }
+.classification--transitional .classification__sample { font-family: Baskerville, "Libre Baskerville", "Times New Roman", serif; }
+.classification--didone .classification__sample { font-family: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", serif; }
+.classification--slab .classification__sample { --fit: .95; font-family: Rockwell, "Roboto Slab", "Courier New", serif; font-weight: 700; }
+.classification--grotesque .classification__sample { --fit: .95; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; }
+.classification--geometric .classification__sample { --fit: .95; font-family: Futura, "Century Gothic", "URW Gothic", Jost, sans-serif; font-weight: 500; }
+.classification--script .classification__sample { --fit: .95; font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", Z003, cursive; font-weight: 700; }
+
+/* Browsing: the other genres step back */
+.classification:has([value="serif"]:checked) .classification__class:not(.classification--serif),
+.classification:has([value="sans"]:checked) .classification__class:not(.classification--sans),
+.classification:has([value="written"]:checked) .classification__class:not(.classification--written) { opacity: .16; }
+
+@container (max-width: 720px) {
+  .classification__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .classification__tag { display: block; padding: .25rem .4rem; font-size: .75rem; text-align: center; }
+  .classification__tag strong { display: block; font-size: .9375rem; line-height: 1.2; }
+  .classification__tag small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .classification__class { transition: none; } }
+</style>
+<style id="scene">
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  background: linear-gradient(#98a27a, #b9c09d 45%, #aab38b);
+}
+.cabinet {
+  position: relative; z-index: 1; flex: none; height: 26px;
+  background: linear-gradient(#5c6b3e, #485631 80%, #2a341d);
+  box-shadow: 0 8px 18px rgb(20 26 10 / .55);
+}
+.drawer {
+  flex: 1; display: flex; flex-direction: column; box-sizing: border-box;
+  width: min(1440px, 100% - 64px); margin: 0 auto 28px;
+  border: solid #4d5b34; border-width: 0 12px; border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 0 #28321b, 0 22px 34px -6px rgb(25 32 12 / .6), 0 6px 60px rgb(25 32 12 / .3);
+}
+.drawer .classification { flex: 1; border-radius: 0; }
+.drawer .classification__class { box-shadow: inset 0 7px 14px -4px rgb(20 16 4 / .5), inset 5px 0 10px -5px rgb(20 16 4 / .4), inset 0 0 0 1px rgb(20 16 4 / .25); }
+.drawer li.classification--serif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.17' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .23 0 0 0 0 .08 3 0 0 0 -1.6'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* Letters lie a little above the lining, held by a brass pin */
+.drawer .classification__sample { position: relative; filter: drop-shadow(2px 4px 2px rgb(30 22 6 / .4)); }
+.drawer .classification__sample::after {
+  content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%;
+  left: calc(var(--stem, .165) * 1em - 6px); bottom: calc(.64em - 6px);
+  background: radial-gradient(circle at 35% 30%, #fff8dc, #dcae49 45%, #7d5614);
+  box-shadow: 3px 4px 3px rgb(0 0 0 / .45);
+}
+.drawer .classification--grotesque { --stem: .145; }
+.drawer .classification--geometric { --stem: .13; }
+.drawer .classification--script { --stem: .38; }
+.drawer .classification--blackletter { --stem: .205; }
+
+.front {
+  display: flex; align-items: center; justify-content: space-around;
+  height: 62px; border-radius: 0 0 4px 4px;
+  background: linear-gradient(#66754a, #4d5b34 12%, #435030);
+}
+.front::before, .front::after {
+  content: ""; width: 28px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #fff3c4, #cf9f3e 45%, #76510f);
+  box-shadow: 0 5px 7px rgb(0 0 0 / .45);
+}
+.front h1 {
+  margin: 0; padding: .35rem 1.4rem; border: 3px solid #c0923a; border-radius: 3px;
+  background: #fffaea; color: #1f2616; box-shadow: 0 2px 5px rgb(0 0 0 / .4), inset 0 2px 4px rgb(60 40 0 / .3);
+  font: 600 1.125rem/1.25 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (max-width: 720px) {
+  .cabinet { height: 12px; }
+  .drawer { width: calc(100% - 16px); margin-bottom: 14px; border-width: 0 4px; }
+  .front { height: 52px; }
+  .front h1 { padding: .25rem .8rem; font-size: 1rem; }
+  .front::before, .front::after { width: 22px; height: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="cabinet"></div>
+<main class="drawer">
+<!-- use:start -->
+<div class="classification">
+  <div class="classification__browse" role="radiogroup" aria-label="Show">
+    <label style="--on: var(--card)"><input type="radio" name="genre" value="all" checked>All</label>
+    <label class="classification--serif"><input type="radio" name="genre" value="serif">Serif</label>
+    <label class="classification--sans"><input type="radio" name="genre" value="sans">Sans serif</label>
+    <label class="classification--written"><input type="radio" name="genre" value="written">Written</label>
+  </div>
+  <ul class="classification__grid" role="list">
+    <li class="classification__class classification--serif classification--old-style">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Old Style</strong> <span>1470–1750</span> <small>Slanted stress, soft serifs</small></p>
+    </li>
+    <li class="classification__class classification--serif classification--transitional">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Transitional</strong> <span>1750–1790</span> <small>Upright stress, crisp serifs</small></p>
+    </li>
+    <li class="classification__class classification--serif classification--didone">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Didone</strong> <span>1780–1850</span> <small>Hairlines against thick stems</small></p>
+    </li>
+    <li class="classification__class classification--serif classification--slab">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Slab</strong> <span>1815–1900</span> <small>Square serifs, even weight</small></p>
+    </li>
+    <li class="classification__class classification--sans classification--grotesque">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Grotesque</strong> <span>1830–1950</span> <small>No serifs, slight contrast</small></p>
+    </li>
+    <li class="classification__class classification--sans classification--geometric">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Geometric</strong> <span>1920–1940</span> <small>Built on circle and line</small></p>
+    </li>
+    <li class="classification__class classification--written classification--script">
+      <span class="classification__sample">Rg</span>
+      <p class="classification__tag"><strong>Script</strong> <span>1550–1850</span> <small>Flowing strokes of a pen</small></p>
+    </li>
+    <li class="classification__class classification--written classification--blackletter">
+      <span class="classification__sample"><svg viewBox="0 -74 116 100" role="img" aria-label="Rg"><path d="M14-58l13-10v50l-13 10zM14-9l13-10 11 9-13 10zM2-60l13-10 12 8-13 10zM26-62l13-10 16 11-13 10zM42-52l13-10v14l-13 10zM42-38l13-10-16 13-13 10zM28-30l13-10 14 11-13 10zM42-20l13-10v11l-13 10zM42-9l13-10 12 9-13 10zM7-58h2v48h-2zM3-9l13-10 9 7-13 10zM70-37l12-9v29l-12 9zM70-9l12-9 13 10-12 9zM79-42l12-9 13 8-12 9zM92-36l12-9v48l-12 9zM92 12l12-9-11 11-12 9zM66 12l12-9 15 11-12 9zM94-38l12-9 8 6-12 9z"/></svg></span>
+      <p class="classification__tag"><strong>Blackletter</strong> <span>1150–1500</span> <small>Broken, broad-nib strokes</small></p>
+    </li>
+  </ul>
+</div>
+<!-- use:end -->
+<div class="front"><h1>Drawer 14: Latin Letters</h1></div>
+</main>
+</body>
+</html>

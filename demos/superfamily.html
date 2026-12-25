@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marrow, specimen 14</title>
+<style id="core">
+@property --superfamily-weight { syntax: "<number>"; inherits: true; initial-value: 16; }
+.superfamily {
+  --superfamily-weight: 16; /* stem of the large letters, in 1/100 of cap height */
+  --lightest: 10;           /* the large letters swell between these two */
+  --boldest: 22;
+  --pace: 7s;               /* time from lightest to boldest */
+  --paper: #c98a88;         /* background */
+  --flesh: #fff3ea;         /* large letters */
+  --line: #4f0a21;          /* skeleton, small letters, text */
+  --bone: 1.7;              /* skeleton thickness */
+  --slant: 0deg; --thin: 1; --fit: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  row-gap: 2rem; margin: 0; padding: 0; list-style: none;
+  background: var(--paper); color: var(--line); text-align: center;
+  animation: superfamily-swell var(--pace) ease-in-out infinite alternate;
+}
+@keyframes superfamily-swell {
+  from { --superfamily-weight: var(--lightest); }
+  to { --superfamily-weight: var(--boldest); }
+}
+.superfamily svg { display: block; width: 100%; height: auto; overflow: visible; }
+.superfamily__defs { position: absolute; }
+.superfamily__family--serif { --face: Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+.superfamily__family--sans { --face: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+.superfamily__family--slab { --face: Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", serif; }
+.superfamily__family--mono { --face: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+.superfamily__name { margin: .5rem 0 .4rem; font: 500 1.25rem/1.2 var(--face); }
+.superfamily__steps { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0 1rem .3rem; font: 12px/1.3 var(--face); }
+.superfamily__hero { color: var(--flesh); }
+.superfamily .superfamily__cuts { --fit: 1; width: calc(100% - 2rem); margin: 0 auto; }
+
+/* one weight number drives every genre; --fit keeps cap height even across weights */
+.superfamily__ink {
+  fill: none; stroke: currentColor; stroke-width: calc(var(--superfamily-weight) * 1px);
+  transform: skewX(var(--slant)) scale(calc(200 / (200 + var(--superfamily-weight) * var(--thin) * var(--fit))));
+}
+.superfamily__ink--serif { --thin: .4; }
+.superfamily__nib { stroke-width: calc(var(--superfamily-weight) * .4px); }
+.superfamily__bracket { fill: currentColor; stroke-linejoin: round; }
+.superfamily__slab { stroke-width: calc(var(--superfamily-weight) * 1.4px); stroke-linecap: square; }
+.superfamily__round { stroke-linecap: round; stroke-linejoin: round; }
+.superfamily__foot { transform: translate(0, calc(var(--superfamily-weight) * -.5px)); }
+.superfamily__toe { transform: translate(calc(var(--superfamily-weight) * -.265px), calc(var(--superfamily-weight) * -.424px)); }
+
+.superfamily__bone { fill: none; stroke: var(--line); stroke-width: calc(var(--bone) * 1px); }
+.superfamily__joint { stroke-width: calc(var(--bone) * 3px); stroke-linecap: round; }
+.superfamily__guide { fill: none; stroke: var(--line); stroke-width: 1px; opacity: .4; vector-effect: non-scaling-stroke; }
+.superfamily__guide--cell { stroke-dasharray: 3 3; opacity: .7; }
+
+.superfamily__cuts use:nth-child(5n+1) { --superfamily-weight: 5; }
+.superfamily__cuts use:nth-child(5n+2) { --superfamily-weight: 9; }
+.superfamily__cuts use:nth-child(5n+3) { --superfamily-weight: 13; }
+.superfamily__cuts use:nth-child(5n+4) { --superfamily-weight: 18; }
+.superfamily__cuts use:nth-child(5n) { --superfamily-weight: 24; }
+.superfamily__cuts use:nth-child(n+6) { --slant: -10deg; }
+@media (prefers-reduced-motion: reduce) { .superfamily { animation: none; } }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; align-content: center; justify-items: center; background: #c98a88; color: #4f0a21; }
+main { width: min(100% - 64px, 152vh); padding: 20px 0; }
+.head { display: grid; grid-template-columns: 1fr auto 1fr; }
+.head h1 { margin: 0; font: 400 clamp(40px, 8vh, 88px)/1 Charter, "Bitstream Charter", Cambria, Georgia, serif; letter-spacing: -.02em; }
+.head p { margin: 0; font: 16px/1.45 Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+.head h1 + p { margin-top: 10px; font-size: 18px; }
+.imprint { text-align: right; }
+.root { --line: #4f0a21; --bone: 2; display: block; height: 25vh; aspect-ratio: 124 / 110.5; overflow: visible; }
+.branches { display: block; width: 100%; height: auto; fill: none; stroke: #4f0a21; stroke-width: 3; }
+@media (min-width: 760px) { .superfamily { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 759px) {
+  main { width: min(100% - 32px, 560px); padding: 16px 0; }
+  .head { grid-template-columns: auto 1fr; column-gap: 28px; }
+  .root { grid-row: 1 / 3; width: 110px; height: auto; margin-left: -46px; }
+  .title { grid-area: 1 / 2; }
+  .imprint { grid-area: 2 / 2; text-align: left; align-self: end; padding-bottom: 6px; }
+  .imprint br { display: none; }
+  .head h1 + p { margin-top: 4px; font-size: 16px; }
+  .head p { font-size: 14px; }
+  .branches { display: none; }
+  .superfamily { grid-template-columns: 1fr; row-gap: 0; text-align: left; }
+  .superfamily__family { position: relative; display: grid; grid-template-columns: 38% 1fr; column-gap: 8px; align-content: center; padding: 8px 0 6px 24px; }
+  .superfamily__hero { grid-row: 1 / 4; align-self: center; }
+  .superfamily__name { margin: 0 0 3px; font-size: 18px; }
+  .superfamily__steps { margin: 0 0 3px; text-align: center; }
+  .superfamily .superfamily__cuts { width: 100%; }
+  .superfamily__family::before, .superfamily__family::after { content: ""; position: absolute; left: 8px; }
+  .superfamily__family::before { top: 0; bottom: 0; border-left: 2px solid; }
+  .superfamily__family:last-child::before { bottom: 50%; }
+  .superfamily__family::after { top: 50%; width: 14px; border-top: 2px solid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+  <div class="title"><h1>Marrow</h1><p>Forty styles, one set of bones.</p></div>
+  <svg class="root" viewBox="-90 -110 124 110.5" aria-hidden="true"><use href="#superfamily-bone"/></svg>
+  <p class="imprint">Fennick Type Office<br> Specimen 14</p>
+</header>
+<svg class="branches" viewBox="0 0 1184 58" aria-hidden="true"><path d="M592 0V26M148 58V40Q148 26 162 26H1022Q1036 26 1036 40V58M444 26V58M740 26V58"/></svg>
+<!-- use:start -->
+<svg class="superfamily__defs" width="0" height="0" aria-hidden="true"><defs>
+  <clipPath id="superfamily-base"><path d="M-90-160H90V0H-90z"/></clipPath>
+  <path id="superfamily-guide" class="superfamily__guide" d="M-70-100H70M-70-48H70M-70 0H70"/>
+  <g id="superfamily-bone" class="superfamily__bone">
+    <path d="M-28 0V-100H0A26 26 0 0 1 0-48H-28M0-48L30 0"/>
+    <path class="superfamily__joint" d="M-28 0h.01M-28-100h.01M-28-48h.01M0-100h.01M0-48h.01M26-74h.01M30 0h.01"/>
+  </g>
+  <path id="superfamily-body" d="M-28 0V-100H0A26 26 0 0 1 0-48H-28M0-48L36 9.6"/>
+  <g id="superfamily-serif" class="superfamily__ink superfamily__ink--serif" clip-path="url(#superfamily-base)">
+    <g class="superfamily__nib" transform="scale(2.5 1)">
+      <path d="M-11.2 0V-100H0A10.4 26 0 0 1 0-48H-11.2M0-48L14.4 9.6"/>
+      <path class="superfamily__bracket" d="M-15.6-1Q-11.2-2-11.2-14Q-11.2-2-6.8-1zM7.6-1Q10.9-2 8.5-14Q11.6-2 16.8-1zM-15.6-100Q-11.2-98-11.2-87V-100z"/>
+    </g>
+  </g>
+  <g id="superfamily-sans" class="superfamily__ink" clip-path="url(#superfamily-base)"><use href="#superfamily-body"/></g>
+  <g id="superfamily-slab" class="superfamily__ink" clip-path="url(#superfamily-base)">
+    <use href="#superfamily-body"/>
+    <path stroke-linecap="square" d="M-40-100H-28"/>
+    <path class="superfamily__slab" d="M-38 0H-20M21 0H39"/>
+  </g>
+  <g id="superfamily-mono" class="superfamily__ink" clip-path="url(#superfamily-base)">
+    <g class="superfamily__round">
+      <path d="M-28-50V-100H0A26 26 0 0 1 0-48H-28M0-48L18-19.2"/>
+      <path class="superfamily__foot" d="M-28-60V0"/>
+      <path class="superfamily__toe" d="M16-22.4L30 0"/>
+    </g>
+  </g>
+</defs></svg>
+<ul class="superfamily">
+  <li class="superfamily__family superfamily__family--serif">
+    <svg class="superfamily__hero" viewBox="-70 -116 140 122" aria-hidden="true"><use href="#superfamily-guide"/><use href="#superfamily-serif"/><use href="#superfamily-bone"/></svg>
+    <h2 class="superfamily__name">Marrow Serif</h2>
+    <div class="superfamily__steps"><span>300</span><span>400</span><span>500</span><span>700</span><span>900</span></div>
+    <svg class="superfamily__cuts" viewBox="0 -104 550 240" aria-hidden="true"><use href="#superfamily-serif" x="55"/><use href="#superfamily-serif" x="165"/><use href="#superfamily-serif" x="275"/><use href="#superfamily-serif" x="385"/><use href="#superfamily-serif" x="495"/><use href="#superfamily-serif" x="55" y="132"/><use href="#superfamily-serif" x="165" y="132"/><use href="#superfamily-serif" x="275" y="132"/><use href="#superfamily-serif" x="385" y="132"/><use href="#superfamily-serif" x="495" y="132"/></svg>
+  </li>
+  <li class="superfamily__family superfamily__family--sans">
+    <svg class="superfamily__hero" viewBox="-70 -116 140 122" aria-hidden="true"><use href="#superfamily-guide"/><use href="#superfamily-sans"/><use href="#superfamily-bone"/></svg>
+    <h2 class="superfamily__name">Marrow Sans</h2>
+    <div class="superfamily__steps"><span>300</span><span>400</span><span>500</span><span>700</span><span>900</span></div>
+    <svg class="superfamily__cuts" viewBox="0 -104 550 240" aria-hidden="true"><use href="#superfamily-sans" x="55"/><use href="#superfamily-sans" x="165"/><use href="#superfamily-sans" x="275"/><use href="#superfamily-sans" x="385"/><use href="#superfamily-sans" x="495"/><use href="#superfamily-sans" x="55" y="132"/><use href="#superfamily-sans" x="165" y="132"/><use href="#superfamily-sans" x="275" y="132"/><use href="#superfamily-sans" x="385" y="132"/><use href="#superfamily-sans" x="495" y="132"/></svg>
+  </li>
+  <li class="superfamily__family superfamily__family--slab">
+    <svg class="superfamily__hero" viewBox="-70 -116 140 122" aria-hidden="true"><use href="#superfamily-guide"/><use href="#superfamily-slab"/><use href="#superfamily-bone"/></svg>
+    <h2 class="superfamily__name">Marrow Slab</h2>
+    <div class="superfamily__steps"><span>300</span><span>400</span><span>500</span><span>700</span><span>900</span></div>
+    <svg class="superfamily__cuts" viewBox="0 -104 550 240" aria-hidden="true"><use href="#superfamily-slab" x="55"/><use href="#superfamily-slab" x="165"/><use href="#superfamily-slab" x="275"/><use href="#superfamily-slab" x="385"/><use href="#superfamily-slab" x="495"/><use href="#superfamily-slab" x="55" y="132"/><use href="#superfamily-slab" x="165" y="132"/><use href="#superfamily-slab" x="275" y="132"/><use href="#superfamily-slab" x="385" y="132"/><use href="#superfamily-slab" x="495" y="132"/></svg>
+  </li>
+  <li class="superfamily__family superfamily__family--mono">
+    <svg class="superfamily__hero" viewBox="-70 -116 140 122" aria-hidden="true"><use href="#superfamily-guide"/><path class="superfamily__guide superfamily__guide--cell" d="M-55-116V6M55-116V6"/><use href="#superfamily-mono"/><use href="#superfamily-bone"/></svg>
+    <h2 class="superfamily__name">Marrow Mono</h2>
+    <div class="superfamily__steps"><span>300</span><span>400</span><span>500</span><span>700</span><span>900</span></div>
+    <svg class="superfamily__cuts" viewBox="0 -104 550 240" aria-hidden="true"><use href="#superfamily-mono" x="55"/><use href="#superfamily-mono" x="165"/><use href="#superfamily-mono" x="275"/><use href="#superfamily-mono" x="385"/><use href="#superfamily-mono" x="495"/><use href="#superfamily-mono" x="55" y="132"/><use href="#superfamily-mono" x="165" y="132"/><use href="#superfamily-mono" x="275" y="132"/><use href="#superfamily-mono" x="385" y="132"/><use href="#superfamily-mono" x="495" y="132"/><path class="superfamily__guide superfamily__guide--cell" d="M0-104V136M110-104V136M220-104V136M330-104V136M440-104V136M550-104V136"/></svg>
+  </li>
+</ul>
+<!-- use:end -->
+</main>
+</body>
+</html>

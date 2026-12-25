@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lamp post on Tern Street</title>
+<style id="scene">
+:root{--sky:#93b8b0;--ink:#11282c;--red:#cf4022;--deep:#a92f15;--light:#f7e4a0;--paper:#fffaee;--road:#47706b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sky);overflow:hidden}
+.scene{display:block;width:100vw;height:100vh;height:100dvh}
+.tall{display:none}
+.defs{position:absolute;width:0;height:0}
+text{fill:var(--ink);font-family:"Avenir Next","Gill Sans","Segoe UI",Helvetica,Arial,sans-serif;font-weight:500}
+.m{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+.b{font-weight:700}
+.ink{fill:var(--ink)}
+.red{fill:var(--red)}
+.deep{fill:var(--deep)}
+.light{fill:var(--light)}
+.paper{fill:var(--paper)}
+.road{fill:var(--road)}
+.line{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.inside{stroke:var(--paper)}
+.cable{stroke:var(--red)}
+.flow{stroke:var(--light);stroke-dasharray:4 28}
+.key{fill:var(--deep);font-weight:700}
+.dot{fill:var(--paper);stroke:var(--ink);transform:translate(calc(var(--dx)*.45),0)}
+.found{fill:none;stroke:var(--light);stroke-width:9}
+.wide{--dx:130px;--dy:66px;--away:124px}
+.tall{--dx:28px;--dy:76px;--away:40px}
+.wide .name{font-size:40px}
+.wide .does{font-size:26px}
+.wide .when{font-size:22px}
+.tall .name{font-size:17px}
+.tall .does{font-size:15px}
+.tall .when{font-size:14px}
+@media (max-aspect-ratio:1/1){
+  .wide{display:none}
+  .tall{display:block}
+}
+@media (prefers-reduced-motion:no-preference){
+  .slide{animation:dock 12s ease-in-out infinite}
+  .dot{animation:ask 6s ease-in-out infinite}
+  .found{animation:found 6s ease-in-out infinite}
+  .flow{animation:flow 1.8s linear infinite}
+}
+@keyframes dock{
+  0%,22%{transform:translate(var(--away),0)}
+  36%,90%{transform:translate(0,0)}
+  100%{transform:translate(var(--away),0)}
+}
+@keyframes ask{
+  0%{transform:translate(0,0);opacity:0}
+  6%{transform:translate(0,0);opacity:1}
+  28%{transform:translate(var(--dx),0);opacity:1}
+  46%{transform:translate(var(--dx),var(--dy));opacity:1}
+  52%,100%{transform:translate(var(--dx),var(--dy));opacity:0}
+}
+@keyframes found{
+  0%,44%{opacity:0}
+  52%,90%{opacity:1}
+  100%{opacity:0}
+}
+@keyframes flow{to{stroke-dashoffset:-32}}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <g id="clamp">
+      <rect class="deep" x="26" y="-8" width="64" height="16"/>
+      <rect class="red" x="-30" y="-24" width="60" height="48" rx="5"/>
+      <circle class="ink" cx="-17" r="5"/>
+      <circle class="ink" cx="17" r="5"/>
+    </g>
+    <rect id="slat" class="red" x="84" y="-7" width="104" height="15" rx="7.5"/>
+    <g id="air">
+      <use href="#clamp"/>
+      <rect class="deep" x="126" y="-54" width="20" height="108"/>
+      <use href="#slat" y="-48"/>
+      <use href="#slat" y="-24"/>
+      <use href="#slat"/>
+      <use href="#slat" y="24"/>
+      <use href="#slat" y="48"/>
+    </g>
+    <g id="siren">
+      <use href="#clamp"/>
+      <path class="red" d="M84-25h28l66-32v114l-66-32H84z"/>
+      <ellipse class="deep" cx="178" rx="11" ry="57"/>
+    </g>
+    <g id="charger">
+      <use href="#clamp"/>
+      <rect class="red" x="84" y="-60" width="104" height="150" rx="12"/>
+      <rect class="ink" x="100" y="-44" width="72" height="66" rx="6"/>
+      <path class="light" d="M142-38l-26 32h17l-5 22 27-33h-17z"/>
+      <rect class="deep" x="100" y="38" width="72" height="8" rx="4"/>
+    </g>
+    <g id="van">
+      <path class="paper" d="M0-26V-66Q2-78 16-82L48-92 84-136Q91-145 104-145H278Q296-145 296-127V-26z"/>
+      <path class="ink" d="M66-92L98-128H132V-92z"/>
+      <path class="ink" d="M146-128h56v36h-56z"/>
+      <rect class="light" y="-64" width="14" height="16" rx="4"/>
+      <circle class="ink" cx="66" cy="-28" r="29"/>
+      <circle class="ink" cx="228" cy="-28" r="29"/>
+      <circle class="road" cx="66" cy="-28" r="11"/>
+      <circle class="road" cx="228" cy="-28" r="11"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="scene wide" viewBox="0 0 1280 800" role="img" aria-label="A street lamp from 1974, never altered, carries a clamped-on air sensor and a charger while a siren is being attached. A van asks the lamp for its charger by name and is charged by it.">
+  <rect class="road" x="-3000" y="690" width="7000" height="3000"/>
+  <path class="light" d="M215 160H385L510 716H90z"/>
+
+  <path class="line" stroke-width="22" d="M600 200Q600 118 520 118H320"/>
+  <rect class="ink" x="580" y="66" width="40" height="630" rx="8"/>
+  <rect class="ink" x="556" y="664" width="88" height="34" rx="5"/>
+  <path class="ink" d="M200 162H400L364 104H236z"/>
+  <text class="b" x="644" y="98" font-size="46">Lamp</text>
+  <text x="644" y="132" font-size="24">built 1974, never altered</text>
+  <text class="m b" x="300" y="268" font-size="30" text-anchor="middle">light()</text>
+
+  <g transform="translate(600 236)">
+    <use href="#air"/>
+    <text class="m b name" x="214" y="-14">"air"</text>
+    <text class="m does" x="214" y="20">measure()</text>
+    <text class="when" x="214" y="50">added 2019</text>
+  </g>
+  <g transform="translate(600 385)">
+    <g class="slide">
+      <use href="#siren"/>
+      <text class="m b name" x="214" y="-14">"siren"</text>
+      <text class="m does" x="214" y="20">warn()</text>
+      <text class="when" x="214" y="50">added today</text>
+    </g>
+  </g>
+
+  <path class="line" stroke-width="5" d="M468 452H580"/>
+  <path class="line inside" stroke-width="5" d="M583 452H600V524"/>
+
+  <g transform="translate(600 548)">
+    <use href="#charger"/>
+    <rect class="found" x="76" y="-68" width="120" height="166" rx="18"/>
+    <text class="m b name" x="214" y="-14">"charger"</text>
+    <text class="m does" x="214" y="20">charge()</text>
+    <text class="when" x="214" y="50">added 2023</text>
+  </g>
+
+  <use href="#van" x="150" y="694"/>
+  <path class="line cable" stroke-width="11" d="M712 636C712 762 540 754 512 690S484 630 444 630"/>
+  <path class="line flow" stroke-width="5" d="M712 636C712 762 540 754 512 690S484 630 444 630"/>
+  <circle class="deep" cx="440" cy="630" r="12"/>
+
+  <path class="paper" d="M138 418H462Q472 418 472 428V476Q472 486 462 486H310L286 520V486H138Q128 486 128 476V428Q128 418 138 418z"/>
+  <text class="m" x="300" y="460" font-size="26" text-anchor="middle">lamp.get(<tspan class="key">"charger"</tspan>)</text>
+  <circle class="dot" cx="470" cy="452" r="11" stroke-width="5"/>
+</svg>
+
+<svg class="scene tall" viewBox="0 0 390 800" role="img" aria-label="A street lamp from 1974, never altered, carries a clamped-on air sensor and a charger while a siren is being attached. A van asks the lamp for its charger by name and is charged by it.">
+  <rect class="road" x="-2000" y="700" width="4400" height="3000"/>
+  <path class="light" d="M22 98H110L130 716H2z"/>
+
+  <path class="line" stroke-width="12" d="M150 120Q150 74 116 74H72"/>
+  <rect class="ink" x="139" y="42" width="22" height="662" rx="5"/>
+  <rect class="ink" x="127" y="686" width="46" height="18" rx="3"/>
+  <path class="ink" d="M14 99H118L99 67H33z"/>
+  <text class="b" x="176" y="66" font-size="30">Lamp</text>
+  <text x="176" y="90" font-size="15">built 1974, never altered</text>
+  <text class="m b" x="66" y="164" font-size="17" text-anchor="middle">light()</text>
+
+  <g transform="translate(150 200)">
+    <use href="#air" transform="scale(.55)"/>
+    <text class="m b name" x="114" y="-13">"air"</text>
+    <text class="m does" x="114" y="8">measure()</text>
+    <text class="when" x="114" y="28">added 2019</text>
+  </g>
+  <g transform="translate(150 368)">
+    <g class="slide">
+      <use href="#siren" transform="scale(.55)"/>
+      <text class="m b name" x="114" y="-13">"siren"</text>
+      <text class="m does" x="114" y="8">warn()</text>
+      <text class="when" x="114" y="28">added today</text>
+    </g>
+  </g>
+
+  <path class="line" stroke-width="3.5" d="M120 468H139"/>
+  <path class="line inside" stroke-width="3.5" d="M141 468H150V546"/>
+
+  <g transform="translate(150 560)">
+    <use href="#charger" transform="scale(.55)"/>
+    <rect class="found" style="stroke-width:5" x="42" y="-37" width="66" height="91" rx="10"/>
+    <text class="m b name" x="116" y="-13">"charger"</text>
+    <text class="m does" x="116" y="8">charge()</text>
+    <text class="when" x="116" y="28">added 2023</text>
+  </g>
+
+  <use href="#van" transform="translate(6 702) scale(.38)"/>
+  <path class="line cable" stroke-width="7" d="M212 608C212 752 146 746 138 706S130 677 118 677"/>
+  <path class="line flow" stroke-width="3" d="M212 608C212 752 146 746 138 706S130 677 118 677"/>
+  <circle class="deep" cx="117" cy="677" r="6"/>
+
+  <path class="paper" d="M18 438H114Q121 438 121 445V491Q121 498 114 498H74L62 516V498H18Q11 498 11 491V445Q11 438 18 438z"/>
+  <text class="m" x="20" y="463" font-size="15">lamp.get(</text>
+  <text class="m" x="20" y="485" font-size="15"><tspan class="key">"charger"</tspan>)</text>
+  <circle class="dot" cx="122" cy="468" r="6.5" stroke-width="3"/>
+</svg>
+
+</body>
+</html>

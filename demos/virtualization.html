@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cupboard server at Larkfield Vets</title>
+<style id="scene">
+*{box-sizing:border-box;margin:0;padding:0}
+body{--ink:#15231e;--bg:#dbe6dd;background:var(--bg);color:var(--ink);font:500 15px/1.35 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.a{--k:2;--c:#ff7d4d;--t:#ff7d4d38}
+.b{--k:3;--c:#3d8bff;--t:#3d8bff30}
+.c{--k:4;--c:#f5be2e;--t:#f5be2e40}
+main{display:grid;height:100vh;height:100svh;min-height:680px;max-width:1480px;margin:auto;padding:28px 32px 38px;column-gap:16px;
+grid-template-columns:126px minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) 30px;
+grid-template-rows:minmax(0,1fr) 52px 84px 44px 30px 68px}
+main>*{min-width:0;min-height:0}
+h1,h2{font-size:33px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h1{grid-area:1/1/2/3;align-self:start}
+h2{grid-area:6/1/7/4;align-self:center;padding-left:24px;color:var(--bg);font-size:29px}
+h2 br{display:none}
+.note{grid-area:1/4/2/6;align-self:start;font-size:19px;line-height:1.3;font-weight:600;padding-top:3px}
+.place{grid-area:6/4/7/6;align-self:center;justify-self:end;padding-right:24px;color:#9fb5a9;font-size:14px}
+
+/* the metal */
+.host{grid-area:3/1/7/6;background:var(--ink);border-radius:8px;box-shadow:0 10px 0 #070f0c,inset 0 2px 0 #40584d}
+.board{grid-area:3/2/6/5;background:#263c33;margin:10px -8px 0;border-radius:4px}
+.lab{grid-column:1;align-self:center;padding-left:24px;color:#c9d8ce;font-size:14px;line-height:1.2}
+.l1{grid-row:3;padding-top:14px}.l2{grid-row:4}.l3{grid-row:5}
+.lab b{color:#fff}
+.cpu,.mem,.net,.beam,.vm{grid-column:var(--k)}
+.cpu,.mem{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.cpu{grid-row:3;padding-top:16px}
+.mem{grid-row:4}
+.cpu i,.mem i{margin:3px;background:var(--c);border-radius:3px}
+.cpu i{box-shadow:inset 0 0 0 6px var(--c),inset 0 0 0 8px #15231e80;animation:work 2.8s ease-in-out infinite}
+.cpu i:nth-child(3n+2){animation-delay:-.9s}
+.cpu i:nth-child(3n){animation-delay:-1.9s}
+.mem i{background:linear-gradient(90deg,#15231eb0 62%,transparent 0) 6px 50%/18px 46% repeat-x var(--c)}
+.net{grid-row:5;align-self:center;height:8px;margin:0 3px;background:linear-gradient(90deg,var(--c) 64%,transparent 0) 0 0/22px 100%;animation:right 1.5s linear infinite}
+.port{grid-area:5/5;align-self:center;position:relative;height:20px;width:22px;border:3px solid #c9d8ce;border-radius:3px}
+/* the cable ends exactly at the window edge: 43px to the edge of main, plus the side margin on wide screens */
+.port::after{content:"";position:absolute;left:100%;top:3px;width:calc(43px + max(0px,50vw - 740px));height:8px;background:#5d776a}
+.c.cpu i,.c.mem i,.c.net{animation:none;opacity:.42}
+
+/* what rises out of it */
+.beam{grid-row:2;background:radial-gradient(circle,var(--c) 3px,transparent 3.6px) 0 0/25% 18px var(--t);animation:up 1.6s linear infinite}
+.b.beam{background-size:12.5% 18px}
+.c.beam{animation:none;background-image:none}
+
+/* the computers made of software */
+.vm{grid-row:1;align-self:end;height:73%;display:flex;flex-direction:column;align-items:center}
+.b.vm{height:100%}
+.vm::after{content:"";order:1;width:44px;height:22px;border:dashed var(--ink);border-width:0 2px}
+.vm::before{content:"";order:2;width:46%;height:9px;border:2px dashed var(--ink);border-bottom:0;border-radius:5px 5px 0 0}
+.mon{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;border:2px dashed var(--ink);border-radius:12px;padding:9px}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:4px;overflow:hidden}
+.bar{display:flex;justify-content:space-between;background:var(--c);padding:4px 10px;font-size:14px;font-weight:600}
+.app{padding:9px 12px 5px;font-size:20px;line-height:1.2;font-weight:700}
+.spec{padding:8px 3px 0;font-size:13px;line-height:1.3}
+.spec b{display:block;font-size:14px}
+li{list-style:none;display:flex;gap:12px;padding:5px 12px;font-variant-numeric:tabular-nums}
+li:first-of-type{background:var(--t);font-weight:700}
+.b .scr{background:#0d1d42;color:#dcebff}
+.b .bar{color:var(--ink)}
+.b .app{display:flex;justify-content:space-between;align-items:baseline}
+.b .app span{font-size:15px;font-weight:500}
+svg{flex:1;min-height:0;width:100%;display:block;overflow:hidden;padding:0 10px 10px;fill:none;stroke:#dcebff;stroke-linecap:round;stroke-linejoin:round}
+.scan{animation:scan 9s ease-in-out infinite alternate}
+.c .scr{background:repeating-linear-gradient(135deg,#f5be2e 0 16px,#eab01c 16px 32px)}
+.c .bar{background:var(--ink);color:#f5be2e}
+.dead{margin:auto;text-align:center;font-size:16px;font-weight:600}
+.dead b{display:block;font-size:43px;line-height:1.1;letter-spacing:-.03em}
+
+@keyframes work{50%{opacity:.62}}
+@keyframes right{to{background-position:22px 0}}
+@keyframes down{to{background-position:0 22px}}
+@keyframes up{to{background-position:0 -18px}}
+@keyframes across{to{background-position:18px 0}}
+@keyframes scan{from{transform:translateX(-165px)}to{transform:translateX(175px)}}
+
+@media(max-width:900px){
+.a{--k:3}.b{--k:4}.c{--k:5}
+main{min-height:760px;max-width:620px;padding:12px;column-gap:0;
+grid-template-columns:43px 41px 48px 20px minmax(0,1fr);
+grid-template-rows:54px 38px minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr) 34px}
+h1{grid-area:1/5;font-size:20px;padding:6px 0 0 2px}
+h2{grid-area:1/1/2/4;font-size:16px;line-height:1.15;padding:4px 0 0 10px;letter-spacing:-.02em}
+h2 br{display:inline}
+.note,.place,.d,li:nth-of-type(4),.vm::before,.vm::after{display:none}
+.host{grid-area:1/1/7/4;box-shadow:inset 0 2px 0 #40584d}
+.board{grid-area:3/1/6/4;margin:0 5px}
+.lab{grid-row:2;padding:0;font-size:12px;text-align:center;align-self:center}
+.lab b{display:block;font-size:14px}
+.l1{grid-column:3}.l2{grid-column:2}.l3{grid-column:1}
+.cpu,.mem,.net,.beam,.vm{grid-row:var(--k)}
+.cpu,.mem{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:1fr;padding:0;margin:5px 0}
+.cpu{grid-column:3;margin-right:7px}
+.mem{grid-column:2}
+.mem i{background:linear-gradient(#15231eb0 62%,transparent 0) 50% 5px/46% 16px repeat-y var(--c)}
+.net{grid-column:1;justify-self:center;align-self:stretch;width:8px;height:auto;margin:8px 0;background:linear-gradient(var(--c) 64%,transparent 0) 0 0/100% 22px;animation-name:down}
+.port{grid-area:6/1;justify-self:center}
+.port::after{left:4px;top:100%;width:8px;height:20px}
+.beam{grid-column:4;margin:5px 0;background-size:18px 25%;animation-name:across}
+.b.beam{background-size:18px 12.5%}
+.vm,.b.vm{grid-column:5;height:auto;align-self:stretch;margin:5px 0}
+.mon{padding:6px;border-radius:9px}
+.bar{font-size:12px;padding:3px 8px}
+.app{font-size:15px;padding:4px 8px 2px}
+.b .app span{font-size:12px}
+li{font-size:13px;padding:1px 8px;gap:9px}
+.spec{font-size:12px;padding-top:4px;line-height:1.25}
+.spec b{font-size:12px}
+.dead{font-size:13px}.dead b{font-size:33px}
+svg{padding:0 6px 6px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Three computers<br>made of software</h1>
+<p class="note">One crashes.<br>The other two carry on.</p>
+
+<div class="host"></div><div class="board"></div>
+<p class="lab l1"><b>16</b> cores</p>
+<p class="lab l2"><b>64</b> GB<span class="d"> memory</span></p>
+<p class="lab l3"><b>1</b><span class="d"> network</span> cable</p>
+
+<div class="cpu a"><i></i><i></i><i></i><i></i></div>
+<div class="cpu b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="cpu c"><i></i><i></i><i></i><i></i></div>
+<div class="mem a"><i></i><i></i></div>
+<div class="mem b"><i></i><i></i><i></i><i></i></div>
+<div class="mem c"><i></i><i></i></div>
+<div class="net a"></div><div class="net b"></div><div class="net c"></div>
+<div class="port"></div>
+<div class="beam a"></div><div class="beam b"></div><div class="beam c"></div>
+
+<section class="vm a"><div class="mon">
+<div class="scr">
+<p class="bar"><span>Fernix 9</span><span>09:14</span></p>
+<p class="app">Bookings</p>
+<ul><li><span>09:10</span>Biscuit</li><li><span>09:30</span>Olive</li><li><span>09:50</span>Pim</li><li><span>10:10</span>Moss</li></ul>
+</div>
+<p class="spec"><b>This computer</b>4 cores · 16 GB · 10.0.0.11</p>
+</div></section>
+
+<section class="vm b"><div class="mon">
+<div class="scr">
+<p class="bar"><span>Halden 12</span><span>09:14</span></p>
+<p class="app">X-rays <span>Biscuit, beagle</span></p>
+<svg viewBox="10 8 390 212" role="img" aria-label="X-ray of a beagle that has swallowed a key">
+<path fill="#25488a" stroke="none" d="M70 80C110 58 230 58 270 72C285 60 290 40 305 28C320 14 345 18 352 34L384 48C392 54 388 66 376 68L340 76C325 90 315 110 300 128L296 200L312 206V212H276L268 140C230 152 170 146 138 128L122 160L132 200L146 206V212H110L98 160C84 140 66 120 70 92C50 84 30 60 24 30C23 22 32 22 34 30C42 56 54 72 70 80Z"/>
+<path stroke-width="7" stroke-linecap="butt" stroke-dasharray="7 3" d="M30 34C42 62 58 78 78 84C130 74 220 74 268 84C286 76 296 56 312 46"/>
+<path stroke-width="3" opacity=".8" d="M180 84q15 26-3 48M193 84q15 28-3 52M206 84q15 29-3 54M219 85q15 29-3 54M232 86q15 28-3 52M245 87q15 26-3 48M258 89q13 22-3 42"/>
+<path stroke-width="5" d="M272 90L284 130L283 170L286 204H300M84 88L116 128L108 162L122 204H136"/>
+<path stroke-width="11" d="M272 90h.1M284 130h.1M283 170h.1M84 88h.1M116 128h.1M108 162h.1"/>
+<path stroke-width="3" fill="#8fb4ea" d="M308 46C308 28 340 24 348 40L378 52C380 60 372 62 362 62L330 66C316 64 308 58 308 46Z"/>
+<circle cx="336" cy="43" r="5" fill="#0d1d42" stroke="none"/>
+<path stroke="#ffd95e" stroke-width="5" d="M143 108H170V117M160 108V115M143 108a8 8 0 1 0-16 0a8 8 0 1 0 16 0"/>
+<path class="scan" stroke="#3d8bff" stroke-width="3" d="M205 14V214"/>
+</svg>
+</div>
+<p class="spec"><b>This computer</b>8 cores · 32 GB · 10.0.0.12</p>
+</div></section>
+
+<section class="vm c"><div class="mon">
+<div class="scr">
+<p class="bar"><span>Ostrel 4</span><span>09:12</span></p>
+<p class="dead"><b>Crashed</b>Only payroll</p>
+</div>
+<p class="spec"><b>This computer</b>4 cores · 16 GB · 10.0.0.13</p>
+</div></section>
+
+<h2>One computer <br>made of metal</h2>
+<p class="place">Larkfield Vets, back cupboard</p>
+</main>
+</body>
+</html>

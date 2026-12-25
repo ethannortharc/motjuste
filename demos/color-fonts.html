@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Palomita Block</title>
+<style id="core">
+/* Each glyph is a stack of layers, and each layer points at a palette entry.
+   With a real COLR font file, the same swap is made with
+   @font-palette-values { override-colors } and font-palette. */
+.color-fonts {
+  --color-fonts-0: #5c0f30; /* entry 0: shade and engraving */
+  --color-fonts-1: #ff4d8d; /* entry 1: letter face */
+  --color-fonts-2: #ffa21f; /* entry 2: stripes */
+  --color-fonts-3: #fff1d6; /* entry 3: inline */
+  --color-fonts-size: min(20vw, 15rem); /* letter height */
+}
+.color-fonts--override {
+  --color-fonts-0: #160f4a;
+  --color-fonts-1: #4b39ef;
+  --color-fonts-2: #c9f23a;
+  --color-fonts-3: #f4ffe0;
+}
+.color-fonts--mono { /* only the face is inked */
+  --color-fonts-0: transparent;
+  --color-fonts-1: #17120f;
+  --color-fonts-2: transparent;
+  --color-fonts-3: transparent;
+}
+.color-fonts__word {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--color-fonts-size);
+  line-height: 1;
+}
+.color-fonts__glyph { flex: none; width: auto; height: 1em; }
+.color-fonts__defs { position: absolute; width: 0; height: 0; }
+
+.color-fonts__shade {
+  fill: var(--color-fonts-0);
+  stroke: var(--color-fonts-0);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+.color-fonts__face { fill: var(--color-fonts-1); }
+.color-fonts__stripes { fill: var(--color-fonts-2); }
+.color-fonts__cut,
+.color-fonts__inline {
+  fill: none;
+  stroke: var(--color-fonts-0);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.color-fonts__inline { stroke: var(--color-fonts-3); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: #1fc9c3; color: #5c0f30;
+  font: 700 17px/1.2 Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", Georgia, serif;
+}
+.flags {
+  height: 84px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 84'%3E%3Cpath fill='%2312aba7' fill-rule='evenodd' d='M0 0H128V4H124V72a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0a10 10 0 0 1-20 0V4H0zM64 12l7 10-7 10-7-10zM64 44l7 10-7 10-7-10zM38 38l10-7 10 7-10 7zM70 38l10-7 10 7-10 7zM16 14h16l-8 12zM96 14h16l-8 12zM16 62h16l-8-12zM96 62h16l-8-12z'/%3E%3C/svg%3E") top center / 128px 84px round no-repeat;
+}
+.stage {
+  --color-fonts-size: min(20.3vw, 44vh);
+  align-self: center; justify-self: center; padding: 20px 0 28px;
+}
+.stage .color-fonts__word { flex-wrap: nowrap; }
+.note { display: flex; justify-content: space-between; gap: 16px; margin: 0 6px 14px; }
+
+.cuts {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 0; padding: 0; border: 0; min-width: 0; background: #fffaf0;
+}
+.cut {
+  display: grid; gap: 14px; align-content: start;
+  grid-template-areas: "name" "word" "chips";
+  padding: 24px 32px 22px; cursor: pointer;
+}
+.cut + .cut { border-left: 1px solid #5c0f3033; }
+.cut:hover { background: #fff1d6; }
+.cut:has(:checked) { box-shadow: inset 0 6px #5c0f30; }
+.cut:has(:focus-visible) { outline: 3px solid #5c0f30; outline-offset: -10px; }
+.name { grid-area: name; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+.name input { width: 18px; height: 18px; margin: 0; accent-color: #5c0f30; }
+.name small { grid-column: 2; font-size: 13px; font-weight: 400; color: #7c4254; }
+.mini { grid-area: word; display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1034 / 228; }
+.chips { grid-area: chips; display: flex; gap: 6px; }
+.chips i { flex: 1; font: 12px/1.3 ui-monospace, Menlo, Consolas, monospace; color: #5c0f30; }
+.chips i::before {
+  content: ""; display: block; height: 18px; margin-bottom: 4px;
+  background: var(--color-fonts-0); box-shadow: inset 0 0 0 1px #5c0f3040;
+}
+.chips i:nth-child(2)::before, .chips i:only-child::before { background: var(--color-fonts-1); }
+.chips i:nth-child(3)::before { background: var(--color-fonts-2); }
+.chips i:nth-child(4)::before { background: var(--color-fonts-3); }
+
+/* the chosen cut also sets the big word */
+body:has(#mono:checked) .stage {
+  --color-fonts-0: transparent; --color-fonts-1: #17120f;
+  --color-fonts-2: transparent; --color-fonts-3: transparent;
+}
+body:has(#over:checked) .stage {
+  --color-fonts-0: #160f4a; --color-fonts-1: #4b39ef;
+  --color-fonts-2: #c9f23a; --color-fonts-3: #f4ffe0;
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .flags { height: 50px; background-size: 76px 50px; }
+  .stage { --color-fonts-size: calc((100vw - 40px) / 2.58); width: 100%; padding: 12px 20px 16px; }
+  .stage .color-fonts__word { flex-wrap: wrap; justify-content: center; }
+  .stage .color-fonts__glyph:nth-child(-n+3) { height: 1.29em; }
+  .note { margin: 0 2px 10px; font-size: 14px; }
+  .cuts { grid-template-columns: 1fr; }
+  .cut { grid-template-areas: "name word" "chips chips"; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; padding: 13px 20px 9px; }
+  .cut + .cut { border: 0; border-top: 1px solid #5c0f3033; }
+  .mini { width: 150px; }
+  .chips i::before { height: 14px; margin-bottom: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="flags"></div>
+
+<main class="stage color-fonts">
+<p class="note"><span>Palomita Block</span><span>Pick a palette below</span></p>
+<!-- use:start -->
+<svg class="color-fonts__defs" aria-hidden="true"><defs>
+  <clipPath id="cf-bands"><path d="M-9 92H210v4H-9zM-9 106H210v7H-9zM-9 123H210v10H-9zM-9 143H210v14H-9zM-9 167H210v40H-9z"/></clipPath>
+  <g id="cf-f">
+    <g class="color-fonts__shade"><path id="cf-f1" d="M0 0H152V50H86V74H136V128H86V152H108V200H0V152H22V48H0Z"/><use href="#cf-f1" y="16"/></g>
+    <use href="#cf-f1" class="color-fonts__face"/><use href="#cf-f1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-f2" d="M54 24V176M24 176H84M24 24H128M54 101H112"/></g><use href="#cf-f2" class="color-fonts__inline"/>
+  </g>
+  <g id="cf-i">
+    <g class="color-fonts__shade"><path id="cf-i1" d="M0 0H108V48H86V152H108V200H0V152H22V48H0Z"/><use href="#cf-i1" y="16"/></g>
+    <use href="#cf-i1" class="color-fonts__face"/><use href="#cf-i1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-i2" d="M54 24V176M24 24H84M24 176H84"/></g><use href="#cf-i2" class="color-fonts__inline"/>
+  </g>
+  <g id="cf-e">
+    <g class="color-fonts__shade"><path id="cf-e1" d="M0 0H150V50H86V74H138V126H86V150H154V200H0V152H22V48H0Z"/><use href="#cf-e1" y="16"/></g>
+    <use href="#cf-e1" class="color-fonts__face"/><use href="#cf-e1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-e2" d="M54 24V176M24 24H126M54 100H114M24 176H130"/></g><use href="#cf-e2" class="color-fonts__inline"/>
+  </g>
+  <g id="cf-s">
+    <g class="color-fonts__shade"><path id="cf-s1" d="M74 0H148V50H74A12 12 0 0 0 74 74H88A72 63 0 0 1 88 200H8V150H88A12 12 0 0 0 88 126H74A72 63 0 0 1 74 0Z"/><use href="#cf-s1" y="16"/></g>
+    <use href="#cf-s1" class="color-fonts__face"/><use href="#cf-s1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-s2" d="M124 25H74A42 37.5 0 0 0 74 100H88A42 37.5 0 0 1 88 175H32"/></g><use href="#cf-s2" class="color-fonts__inline"/>
+  </g>
+  <g id="cf-t">
+    <g class="color-fonts__shade"><path id="cf-t1" d="M0 0H190V88H150V52H127V152H150V200H40V152H63V52H40V88H0Z"/><use href="#cf-t1" y="16"/></g>
+    <use href="#cf-t1" class="color-fonts__face"/><use href="#cf-t1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-t2" d="M95 26V176M64 176H126M20 64V26H170V64"/></g><use href="#cf-t2" class="color-fonts__inline"/>
+  </g>
+  <g id="cf-a">
+    <g class="color-fonts__shade"><path id="cf-a1" d="M58 0H142L184 152H200V200H112V156H122L118 142H82L78 156H88V200H0V152H16ZM100 46L84 108H116Z"/><use href="#cf-a1" y="16"/></g>
+    <use href="#cf-a1" class="color-fonts__face"/><use href="#cf-a1" class="color-fonts__stripes" clip-path="url(#cf-bands)"/>
+    <g class="color-fonts__cut" transform="translate(4 4)"><path id="cf-a2" d="M24 176H64M136 176H176M46 176L82 25H118L154 176M58 125H142"/></g><use href="#cf-a2" class="color-fonts__inline"/>
+  </g>
+</defs></svg>
+<div class="color-fonts">
+  <div class="color-fonts__word" role="img" aria-label="Fiesta">
+    <svg class="color-fonts__glyph" viewBox="-6 -6 164 228"><use href="#cf-f"/></svg>
+    <svg class="color-fonts__glyph" viewBox="-6 -6 120 228"><use href="#cf-i"/></svg>
+    <svg class="color-fonts__glyph" viewBox="-6 -6 166 228"><use href="#cf-e"/></svg>
+    <svg class="color-fonts__glyph" viewBox="-4 -6 170 228"><use href="#cf-s"/></svg>
+    <svg class="color-fonts__glyph" viewBox="-6 -6 202 228"><use href="#cf-t"/></svg>
+    <svg class="color-fonts__glyph" viewBox="-6 -6 212 228"><use href="#cf-a"/></svg>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+
+<svg class="color-fonts__defs" aria-hidden="true"><defs><g id="word">
+  <use href="#cf-f" x="6" y="6"/><use href="#cf-i" x="170" y="6"/><use href="#cf-e" x="290" y="6"/><use href="#cf-s" x="454" y="6"/><use href="#cf-t" x="626" y="6"/><use href="#cf-a" x="828" y="6"/>
+</g></defs></svg>
+
+<fieldset class="cuts" aria-label="Palette">
+  <label class="cut color-fonts color-fonts--mono">
+    <span class="name"><input type="radio" name="cut" id="mono">Monochromatic<small>one flat ink</small></span>
+    <svg class="mini" viewBox="0 0 1034 228" aria-hidden="true"><use href="#word"/></svg>
+    <span class="chips"><i>#17120f</i></span>
+  </label>
+  <label class="cut color-fonts">
+    <span class="name"><input type="radio" name="cut" id="base" checked>Default<small>stored in the file</small></span>
+    <svg class="mini" viewBox="0 0 1034 228" aria-hidden="true"><use href="#word"/></svg>
+    <span class="chips"><i>#5c0f30</i><i>#ff4d8d</i><i>#ffa21f</i><i>#fff1d6</i></span>
+  </label>
+  <label class="cut color-fonts color-fonts--override">
+    <span class="name"><input type="radio" name="cut" id="over">Override<small>swapped in CSS</small></span>
+    <svg class="mini" viewBox="0 0 1034 228" aria-hidden="true"><use href="#word"/></svg>
+    <span class="chips"><i>#160f4a</i><i>#4b39ef</i><i>#c9f23a</i><i>#f4ffe0</i></span>
+  </label>
+</fieldset>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The duck at sixty litres</title>
+<style id="scene">
+:root{--ink:#10303f;--water:#0f5673;--lite:#3d93ad;--red:#cf331d;--sun:#f6ca3c;--shade:#dba726}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--shade);color:var(--ink);font-family:Futura,"Avenir Next","Century Gothic","Trebuchet MS",sans-serif;font-weight:700;overflow-x:hidden}
+main{height:100vh;min-height:680px;display:grid;grid-template-rows:59fr 41fr}
+section{--n:44px;--top:80px;--pad:14px;--start:-155px;--k:206px;
+  display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:30px;
+  padding:34px 48px 0;min-height:0}
+.set{background:var(--sun);border-bottom:5px solid var(--ink)}
+.add{--n:34px;--top:86px;--k:128px;padding:26px 48px 34px}
+
+/* the button */
+.k{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:calc(var(--n)/2 + 26px)}
+.k b{flex:none;width:var(--k);height:var(--k);border-radius:50%;display:grid;place-content:center;
+  background:var(--red);color:#fff;font-size:35px;line-height:1.12;
+  border:5px solid var(--ink);box-shadow:0 10px 0 var(--ink)}
+.k span{margin-top:30px;font-size:21px;line-height:1.25;max-width:230px}
+.add .k b{background:var(--ink);font-size:23px;box-shadow:0 6px 0 #0008}
+.add .k span{margin-top:18px;font-size:17px}
+
+/* the wire and the five moments */
+ol{list-style:none;position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:0}
+ol::before{content:"";position:absolute;left:var(--start);right:10%;top:calc(var(--n)/2 - 2px);height:46px;
+  border:solid var(--ink);border-width:4px 0 0 4px;border-radius:18px 0 0 0}
+li{position:relative;padding:var(--top) var(--pad) 0;min-height:0;display:grid}
+li i{position:absolute;z-index:2;top:0;left:50%;width:var(--n);height:var(--n);margin-left:calc(var(--n)/-2);
+  border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;font-style:normal;font-size:19px;line-height:1}
+.add i{font-size:15px}
+li:first-child i{background:none;color:var(--ink);width:90px;margin-left:-45px;height:20px;top:calc(var(--n)/2 + 11px);font-size:17px}
+.set li:nth-child(n+2)::before{content:"";position:absolute;left:50%;top:var(--n);height:calc(var(--top) - var(--n));margin-left:-2px;border-left:4px solid var(--ink)}
+
+/* tank, water, duck */
+.t{position:relative;border:4px solid var(--ink);border-top:0;border-radius:0 0 14px 14px;
+  background:repeating-linear-gradient(to top,transparent 0 calc(20% - 2px),var(--ink) calc(20% - 2px) 20%) 0 0/11px 100% no-repeat,#fff7d8}
+.add .t{background-color:#f3dc9b}
+.w{position:absolute;left:0;right:0;bottom:0;height:60%;background:var(--water);box-shadow:inset 0 5px 0 var(--lite);border-radius:0 0 9px 9px}
+.w svg{position:absolute;bottom:100%;left:20%;width:60%;height:auto;display:block;aspect-ratio:100/74}
+.w b{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:35px;line-height:1;white-space:nowrap}
+.w .was{opacity:0}
+li:first-child .w{height:20%}
+.add .w svg{left:32%;width:36%}
+.add .w b{font-size:22px;bottom:7px}
+.add li:nth-child(n+3) .w{height:100%}
+/* one level, all the way along */
+.set li:nth-child(n+2):not(:last-child) .t::after{content:"";position:absolute;left:calc(100% + 4px);width:calc(var(--pad)*2);bottom:calc(60% - 4px);border-top:4px dashed var(--red)}
+/* over the rim */
+.add li:nth-child(n+4) .t::before{content:"";position:absolute;z-index:-1;inset:-7px -11px -4px;background:var(--lite);border-radius:14px 14px 0 0}
+.add li:nth-child(n+4) .t::after{content:"";position:absolute;z-index:-1;left:-17px;right:-17px;bottom:-15px;height:20px;border-radius:50%;background:var(--lite)}
+.add li:nth-child(5) .t::before{inset:-11px -14px -4px}
+.add li:nth-child(5) .t::after{left:-30px;right:-30px;bottom:-20px;height:28px}
+.add li:nth-child(4) svg{transform:translate(8%,-10%) rotate(-9deg)}
+.add li:nth-child(5) svg{transform:translate(62%,-4%) rotate(24deg)}
+
+/* the press travelling along the wire */
+.set ol::after{content:"";position:absolute;z-index:1;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  background:#fff;border:4px solid var(--red);left:80%;top:calc(var(--n)/2);animation:go 15s -3.6s linear infinite}
+.set .k b{animation:press 15s -3.6s ease-out infinite}
+.set li:nth-child(2) .w{animation:rise 15s -3.6s ease-in-out infinite}
+.set li:nth-child(2) .now{animation:now 15s -3.6s linear infinite}
+.set .was{animation:now 15s -3.6s linear infinite reverse;animation-name:was;animation-direction:normal}
+@keyframes go{
+  0%,20%,40%,60%{left:var(--start);top:calc(var(--n)/2);opacity:0}
+  1.5%,21.5%,41.5%,61.5%{left:var(--start);top:calc(var(--n)/2);opacity:1}
+  11%{left:30%;top:calc(var(--n)/2);opacity:1} 14%{left:30%;top:var(--top);opacity:1} 15%{left:30%;top:var(--top);opacity:0}
+  31%{left:50%;top:calc(var(--n)/2);opacity:1} 34%{left:50%;top:var(--top);opacity:1} 35%{left:50%;top:var(--top);opacity:0}
+  51%{left:70%;top:calc(var(--n)/2);opacity:1} 54%{left:70%;top:var(--top);opacity:1} 55%{left:70%;top:var(--top);opacity:0}
+  71%{left:90%;top:calc(var(--n)/2);opacity:1} 74%{left:90%;top:var(--top);opacity:1} 75%{left:90%;top:var(--top);opacity:0}
+  100%{left:90%;top:var(--top);opacity:0}
+}
+@keyframes press{
+  0%,20%,40%,60%{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+  3%,18.5%,23%,38.5%,43%,58.5%,63%,98.5%{transform:none;box-shadow:0 10px 0 var(--ink)}
+  100%{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}
+}
+@keyframes rise{0%,14%{height:20%}20%,94%{height:60%}99%,100%{height:20%}}
+@keyframes now{0%,16%{opacity:0}18%,95%{opacity:1}97%,100%{opacity:0}}
+@keyframes was{0%,14%{opacity:1}16%,97%{opacity:0}99%,100%{opacity:1}}
+
+@media (max-width:1000px) and (min-width:761px){
+  section{grid-template-columns:190px minmax(0,1fr);--k:160px;--start:-125px;--pad:9px;padding-left:28px;padding-right:28px}
+  .k b{font-size:27px}.w b{font-size:26px}.add .w b{font-size:17px}
+}
+@media (max-width:760px){
+  main{grid-template-rows:57fr 43fr}
+  section{--n:30px;--top:58px;--pad:5px;--k:106px;--start:53px;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:16px 16px 0}
+  .add{--n:28px;--top:64px;--k:80px;--start:40px;padding:14px 16px 26px}
+  .k{flex-direction:row;padding:0;text-align:left}
+  .k b{font-size:20px;border-width:4px;text-align:center}
+  .k span,.add .k span{margin:0 0 0 20px;font-size:19px;max-width:215px}
+  .add .k b{font-size:16px}.add .k span{font-size:16px}
+  ol::before{top:0;height:calc(var(--n)/2 + 2px);border-width:0 0 4px 4px;border-radius:0 0 0 12px}
+  li i,.add i{font-size:14px}
+  li:first-child i{font-size:13px;width:60px;margin-left:-30px;height:16px;top:calc(var(--n)/2 + 9px)}
+  .t{border-width:3px;border-top:0}
+  .w svg{left:12%;width:76%}
+  .add .w svg{left:24%;width:52%}
+  .w b{font-size:18px;bottom:10px}
+  .add .w b{font-size:14px;bottom:5px}
+  .add li:nth-child(n+4) .t::before{inset:-5px -6px -3px}
+  .add li:nth-child(n+4) .t::after{left:-8px;right:-8px;bottom:-11px;height:15px}
+  .add li:nth-child(5) .t::before{inset:-8px -7px -3px}
+  .add li:nth-child(5) .t::after{left:-13px;right:-13px;bottom:-14px;height:19px}
+  .add li:nth-child(5) svg{transform:translate(38%,-6%) rotate(22deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .set ol::after,.set .k b,.set .w,.set .w b,.set li:nth-child(2) .w,.set li:nth-child(2) .now{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="d" viewBox="0 0 100 74">
+    <path d="M6 36Q22 48 42 43Q56 39 54 26A17 17 0 1 1 84 32Q80 40 85 51Q87 66 78 74H24Q8 62 6 36Z" fill="#fff" stroke="#10303f" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M86 17L98 25L85 30Z" fill="#cf331d" stroke="#10303f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 55Q46 66 62 51" fill="none" stroke="#10303f" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="75" cy="19" r="3" fill="#10303f"/>
+  </symbol>
+</svg>
+<main>
+  <section class="set">
+    <div class="k"><b>Fill to<br>60 L</b><span>Same level, however many presses</span></div>
+    <ol>
+      <li><i>before</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>20 L</b></div></div></li>
+      <li><i>1×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b class="now">60 L</b><b class="was" aria-hidden="true">20 L</b></div></div></li>
+      <li><i>2×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>60 L</b></div></div></li>
+      <li><i>3×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>60 L</b></div></div></li>
+      <li><i>4×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>60 L</b></div></div></li>
+    </ol>
+  </section>
+  <section class="add">
+    <div class="k"><b>Add<br>40 L</b><span>Not so here: every press adds more</span></div>
+    <ol>
+      <li><i>before</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>20 L</b></div></div></li>
+      <li><i>1×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>60 L</b></div></div></li>
+      <li><i>2×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>100 L</b></div></div></li>
+      <li><i>3×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>140 L</b></div></div></li>
+      <li><i>4×</i><div class="t"><div class="w"><svg viewBox="0 0 100 74" aria-hidden="true"><use href="#d"/></svg><b>180 L</b></div></div></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

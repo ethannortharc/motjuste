@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Harbour Tide Notice</title>
+<style id="scene">
+:root{
+  --land:#f4dfa3; --sea:#a6cfe1; --shoal:#cfe6ef; --ink:#1b2932; --course:#a81468; --paper:#fffdf5;
+  --r:max(46px,calc((100vh - 160px)/9)); --s:calc(var(--r)*2);
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif)}
+main{display:grid;grid-template-columns:440px minmax(0,1fr);gap:14px;min-height:100vh}
+section{position:relative;overflow:hidden}
+ol{list-style:none;position:relative}
+code{font-family:var(--mono);white-space:pre;font-variant-ligatures:none}
+
+header{position:relative;z-index:1;height:120px;padding:24px 0 0 36px}
+header p{font-size:17px;line-height:1.2}
+h1,h2{font-size:36px;line-height:1.15;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.was h1{font-size:32px;font-weight:500}
+
+/* before: the coast wanders through one function body */
+.was{background:var(--sea)}
+.run{position:relative}
+.run svg{position:absolute;left:0;top:0;width:1000px;height:calc(var(--r)*9);overflow:visible}
+.shoal{fill:none;stroke:var(--shoal);stroke-width:32px;stroke-linejoin:round}
+.coast{fill:var(--land);stroke:var(--ink);stroke-width:2px}
+.course{fill:none;stroke:var(--course);stroke-width:3px;stroke-dasharray:8 6}
+.was li{position:relative;height:var(--r);display:flex;align-items:center;padding-left:36px;font-size:15px}
+.was .d{padding-left:110px}
+li::before{content:"";position:absolute;left:13px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--ink)}
+.was .d::before{left:87px}
+
+/* after: a straight quay, steps on land, mechanics in the water */
+.now{display:grid;grid-template-columns:minmax(0,424fr) minmax(0,404fr)}
+.land{background:var(--land)}
+.land header{padding-left:52px}
+.sea{background:var(--sea);border-left:3px solid var(--ink);box-shadow:inset 16px 0 0 var(--shoal)}
+.sea header{padding-left:38px}
+.sea h2{font-style:italic;font-weight:500}
+.steps::before{content:"";position:absolute;left:27px;top:calc(var(--r)/2);bottom:calc(var(--s)/2);border-left:3px dashed var(--course)}
+.steps li{position:relative;height:var(--s);display:flex;align-items:center;padding-left:52px;font-size:18px}
+.steps li:first-child{height:var(--r);font-size:16px}
+.steps li::before{left:23.5px}
+.steps li+li::after{content:"";flex:1;margin-left:10px;border-top:2px solid var(--ink)}
+.steps b{font-weight:700}
+.help{padding-top:var(--r)}
+.help li{position:relative;height:var(--s);display:flex;align-items:center;padding-left:26px}
+.help li::before{left:0;width:26px;height:2px;margin-top:-1px;border-radius:0}
+.help code{display:block;border-left:2px solid var(--ink);padding:2px 0 2px 11px;font-size:13px;line-height:1.5}
+.help b{font-size:14px}
+
+/* the reader's eye, following the course */
+.eye{position:absolute;left:7px;top:calc(var(--r)/2 - 11px);width:22px;height:22px;border-radius:50%;background:var(--course);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--course)}
+.was .eye{transform:translate(74px,calc(var(--r)*3));animation:dive 14s linear infinite}
+.steps .eye{left:17.5px;transform:translateY(calc(var(--r)*.5 + var(--s)*.5));animation:glide 14s linear infinite}
+@keyframes dive{
+  0%{transform:translate(0,0);opacity:0}
+  4%{opacity:1}
+  18%{transform:translate(0,calc(var(--r)*1.3))}
+  26%{transform:translate(74px,calc(var(--r)*1.7))}
+  50%{transform:translate(74px,calc(var(--r)*4.3))}
+  58%{transform:translate(0,calc(var(--r)*4.7))}
+  64%{transform:translate(0,calc(var(--r)*5.3))}
+  72%{transform:translate(74px,calc(var(--r)*5.7))}
+  92%{transform:translate(74px,calc(var(--r)*8))}
+  96%{opacity:1}
+  100%{transform:translate(74px,calc(var(--r)*8));opacity:0}
+}
+@keyframes glide{
+  0%{transform:translateY(0);opacity:0}
+  4%{opacity:1}
+  92%{transform:translateY(calc(var(--r)*.5 + var(--s)*3.5))}
+  96%{opacity:1}
+  100%{transform:translateY(calc(var(--r)*.5 + var(--s)*3.5));opacity:0}
+}
+
+@media (max-width:1239px){
+  :root{--r:34px;--s:36px}
+  main{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+  header{height:82px;padding-top:16px}
+  header p{font-size:15px}
+  h1,h2{font-size:29px}
+  .was h1{font-size:27px}
+  .was{padding-bottom:14px}
+  .was li{font-size:13px}
+  .now{grid-template-columns:minmax(0,1fr)}
+  .land{padding-bottom:16px}
+  .steps li{font-size:16px}
+  .steps li:first-child{font-size:14px}
+  .steps li+li::after{display:none}
+  .sea{border-left:0;border-top:3px solid var(--ink);box-shadow:inset 0 14px 0 var(--shoal);padding-bottom:22px}
+  .sea header{padding:26px 0 0 20px;height:94px}
+  .help{padding-top:0}
+  .help li{height:auto;padding:0 0 16px 20px}
+  .help li::before{display:none}
+  .help code{font-size:12px}
+  .help b{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .was .eye,.steps .eye{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="was" aria-label="Before: one function body mixes steps with mechanics">
+    <header><p>Before</p><h1>Dives in and out</h1></header>
+    <div class="run">
+      <svg viewBox="0 0 1000 9" preserveAspectRatio="none" aria-hidden="true">
+        <defs><path id="c" vector-effect="non-scaling-stroke" d="M-50-9H346V1.6C346 2 340 2 300 2H124C80 2 76 2.05 76 2.5V4.5C76 4.95 80 5 124 5H300C340 5 346 5 346 5.3V5.7C346 6 340 6 300 6H124C80 6 76 6.05 76 6.5V30H-50Z"/></defs>
+        <use href="#c" class="shoal"/>
+        <use href="#c" class="coast"/>
+        <path class="course" vector-effect="non-scaling-stroke" d="M18 .5V1.8L92 2.2V4.8L18 5.2V5.8L92 6.2V8.5"/>
+      </svg>
+      <ol>
+        <li><code>def post_tide_notice(station):</code></li>
+        <li><code>readings = read_gauge(station)</code></li>
+        <li class="d"><code>high = readings[0]</code></li>
+        <li class="d"><code>for r in readings:</code></li>
+        <li class="d"><code>  if r[1] &gt; high[1]: high = r</code></li>
+        <li><code>notice = write_notice(high)</code></li>
+        <li class="d"><code>s = create_connection(BOARD)</code></li>
+        <li class="d"><code>s.sendall(notice.encode())</code></li>
+        <li class="d"><code>s.close()</code></li>
+      </ol>
+      <i class="eye"></i>
+    </div>
+  </section>
+
+  <section class="now" aria-label="After: the function holds only steps, helpers hold the mechanics">
+    <div class="land">
+      <header><p>After</p><h2>What happens</h2></header>
+      <ol class="steps">
+        <li><code>def post_tide_notice(station):</code></li>
+        <li><code>readings = <b>read_gauge</b>(station)</code></li>
+        <li><code>high = <b>find_high_tide</b>(readings)</code></li>
+        <li><code>notice = <b>write_notice</b>(high)</code></li>
+        <li><code><b>pin_to_board</b>(notice)</code><i class="eye"></i></li>
+      </ol>
+    </div>
+    <div class="sea">
+      <header><p>Named helpers</p><h2>How it happens</h2></header>
+      <ol class="help">
+        <li><code><b>read_gauge</b>
+text = Path(f"{station}.csv").read_text()
+rows = [r.split(";") for r in text.split()]
+return [(t, float(m)) for t, m in rows]</code></li>
+        <li><code><b>find_high_tide</b>
+return max(readings, key=lambda r: r[1])</code></li>
+        <li><code><b>write_notice</b>
+time, metres = high
+return f"High tide {time}, {metres:.1f} m"</code></li>
+        <li><code><b>pin_to_board</b>
+with create_connection(BOARD) as s:
+  s.sendall(notice.encode())</code></li>
+      </ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

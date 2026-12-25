@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldersund Hall, lobby sign</title>
+<style id="core">
+.kerning-kerning-pairs {
+  --size: min(22vw, 18rem);  /* display size of the word */
+  --ink: #16130f;            /* letters */
+  --paper: #ffe48a;          /* background */
+  --gap: #ff6cab;            /* fill for loose gaps */
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 var(--size)/.72 Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+.kerning-kerning-pairs__line {
+  margin: 0;
+  padding-bottom: max(.3em, 64px); /* room for the tags */
+  white-space: nowrap;
+  isolation: isolate;
+  font-kerning: normal;            /* keep the font's own pairs on */
+}
+/* Wrap only the first letter of a problem pair.
+   --k is the whole correction, in 1/1000 em. */
+.kerning-kerning-pairs__pair {
+  --k: 0;
+  display: inline-block;
+  position: relative;
+  margin-right: calc(var(--k) * .001em);
+  counter-reset: kern var(--k);
+}
+.kerning-kerning-pairs__auto { display: inline-block; position: relative; }
+
+/* Tags: they print the value that is really applied */
+@counter-style kern-minus { system: extends decimal; negative: "\2212"; }
+.kerning-kerning-pairs__pair::after,
+.kerning-kerning-pairs__auto::after {
+  content: attr(data-pair) " " counter(kern, kern-minus);
+  position: absolute;
+  top: 100%;
+  left: 90%;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 66%;
+  margin-top: .8em;
+  padding: .2em .25em;
+  transform: translateX(-50%);
+  border-radius: .2em;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: max(12px, .07em);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+.kerning-kerning-pairs__auto::after {
+  content: attr(data-pair) " auto";
+  left: 50%;
+  max-width: 33%;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px;
+  color: inherit;
+}
+
+/* Uncorrected line, with the loose gaps filled in */
+.kerning-kerning-pairs__line--off { font-kerning: none; }
+.kerning-kerning-pairs__line--off .kerning-kerning-pairs__pair::after {
+  left: 100%;
+  background: var(--gap);
+  color: var(--ink);
+}
+.kerning-kerning-pairs__line--off .kerning-kerning-pairs__pair::before {
+  content: "";
+  display: inline-block;
+  position: relative;
+  z-index: -1;
+  width: 1.1em;
+  height: .715em;
+  margin-right: -1.1em;
+  background: var(--gap);
+  clip-path: var(--shape);
+}
+/* Gap outlines: their edges hide under the letter strokes */
+.kerning-kerning-pairs [data-pair=AV] { --shape: polygon(.39em 0, .812em 0, 1.047em 100%, .625em 100%); }
+.kerning-kerning-pairs [data-pair=VA] { --shape: polygon(.577em 0, .999em 0, .764em 100%, .342em 100%); }
+.kerning-kerning-pairs [data-pair=AT] { --shape: polygon(.39em 0, .782em 0, .782em .06em, 1.012em .06em, 1.012em 100%, .625em 100%); }
+.kerning-kerning-pairs [data-pair=TA] { --shape: polygon(.55em 0, .943em 0, .708em 100%, .32em 100%, .32em .06em, .55em .06em); }
+.kerning-kerning-pairs [data-pair=LT] { --shape: polygon(.15em 0, .671em 0, .671em .06em, .901em .06em, .901em 100%, .54em 100%, .54em .66em, .15em .66em); }
+</style>
+<style id="scene">
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #ffe48a;
+  color: #16130f;
+  font: 16px/1.25 Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+header, .strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 4vw 0;
+}
+header p, .strip p { margin: 0; }
+header p:first-child { font-weight: 700; }
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 20px 4vw 0;
+}
+main .kerning-kerning-pairs { --size: min(22vw, 35vh); }
+main .close-up { display: none; }
+
+.strip {
+  padding-block: 26px;
+  background: #16130f;
+  color: #ffe48a;
+}
+.strip p { flex: 1; }
+.strip p:last-child { text-align: right; }
+.strip .even {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: .72;
+  font-kerning: none;
+}
+.even i { font-style: normal; }
+.even i + i::before {
+  content: "";
+  display: inline-block;
+  width: .3em;
+  height: .715em;
+  background: #ff6cab;
+}
+
+@media (max-width: 600px) {
+  header { padding-top: 18px; font-size: 14px; }
+  main { padding-top: 24px; }
+  main .kerning-kerning-pairs { --size: 22vw; }
+  main .close-up {
+    --size: 34vw;
+    display: flex;
+    justify-content: space-between;
+  }
+  .strip { flex-wrap: wrap; gap: 18px 12px; padding-block: 24px; font-size: 14px; }
+  .strip .even {
+    order: -1;
+    flex: 0 0 100%;
+    justify-content: space-between;
+    font-size: 15.5vw;
+  }
+  .strip p:last-child { flex: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <p>Aldersund Hall, lobby sign</p>
+  <p>Values in 1/1000 em</p>
+</header>
+
+<main>
+<!-- use:start -->
+<div class="kerning-kerning-pairs">
+  <p class="kerning-kerning-pairs__line kerning-kerning-pairs__line--off" role="img" aria-label="AVATAR, every pair at 0"><span class="kerning-kerning-pairs__pair" data-pair="AV">A</span><span class="kerning-kerning-pairs__pair" data-pair="VA">V</span><span class="kerning-kerning-pairs__pair" data-pair="AT">A</span><span class="kerning-kerning-pairs__pair" data-pair="TA">T</span>AR</p>
+  <p class="kerning-kerning-pairs__line" role="img" aria-label="AVATAR, four pairs tightened"><span class="kerning-kerning-pairs__pair" data-pair="AV" style="--k:-140">A</span><span class="kerning-kerning-pairs__pair" data-pair="VA" style="--k:-140">V</span><span class="kerning-kerning-pairs__pair" data-pair="AT" style="--k:-120">A</span><span class="kerning-kerning-pairs__pair" data-pair="TA" style="--k:-120">T</span><span class="kerning-kerning-pairs__auto" data-pair="AR">AR</span></p>
+</div>
+<!-- use:end -->
+
+<div class="kerning-kerning-pairs close-up">
+  <p class="kerning-kerning-pairs__line kerning-kerning-pairs__line--off" role="img" aria-label="LT at 0"><span class="kerning-kerning-pairs__pair" data-pair="LT">L</span>T</p>
+  <p class="kerning-kerning-pairs__line" role="img" aria-label="LT tightened"><span class="kerning-kerning-pairs__pair" data-pair="LT" style="--k:-150">L</span>T</p>
+</div>
+</main>
+
+<footer class="strip">
+  <p><b>Tracking +300</b></p>
+  <div class="even" role="img" aria-label="AVATAR, evenly spaced"><i>A</i><i>V</i><i>A</i><i>T</i><i>A</i><i>R</i></div>
+  <p>Same space at every gap</p>
+</footer>
+</body>
+</html>

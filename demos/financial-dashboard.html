@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Crooked Thimble: season accounts 2025/26</title>
+<style id="core">
+.financial-dashboard{
+  --paper:#f9f2e2;       /* background */
+  --ink:#2e1f1b;         /* text and figures */
+  --muted:#6f5c4b;       /* labels, folios, notes */
+  --rule:#dccdb0;        /* hairlines */
+  --accent:#6d1a2d;      /* headings, balances, button */
+  --gain:#1c6842;        /* better than budget, cash in */
+  --gain-tint:#e0ebd5;
+  --loss:#b8281b;        /* worse than budget, cash out */
+  --loss-tint:#f8ddd1;
+  --peak:62;             /* top of the cash chart, same unit as --from / --to */
+  --display:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",serif;
+  display:flex;flex-wrap:wrap;gap:1.6rem 3rem;padding:.5rem clamp(1rem,3.2vw,2.5rem) 1.5rem;
+  background:var(--paper);color:var(--ink);
+  font:.875rem/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.financial-dashboard [data-trend=gain]{--tone:var(--gain);--tint:var(--gain-tint)}
+.financial-dashboard [data-trend=loss]{--tone:var(--loss);--tint:var(--loss-tint)}
+
+/* headline figures */
+.financial-dashboard__figures{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:end;gap:.9rem 1.5rem;margin:0;padding:.8rem 0;border-block:2px solid var(--accent);border-bottom:1px solid var(--rule)}
+.financial-dashboard__figures div{flex:1 1 9.5rem}
+.financial-dashboard__figures div:first-child{flex:1.7 1 19rem}
+.financial-dashboard__figures dt{color:var(--muted)}
+.financial-dashboard__figures dd{margin:0;white-space:nowrap;font-weight:600;color:var(--tone,inherit)}
+.financial-dashboard__figures dt+dd{font:400 1.55rem/1.35 var(--display)}
+.financial-dashboard__figures div:first-child dt+dd{font-size:3.3rem;line-height:1.1;color:var(--accent)}
+
+/* the two panels size themselves, so no page breakpoints are needed */
+.financial-dashboard__books,.financial-dashboard__cash{container-type:inline-size;min-width:0;display:flex;flex-direction:column}
+.financial-dashboard__books{flex:1 1 min(40rem,100%)}
+.financial-dashboard__cash{flex:1 1 min(28rem,100%)}
+.financial-dashboard__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;min-height:2.25rem;margin-bottom:.4rem}
+.financial-dashboard h2{margin:0;font:600 1.3rem/1.2 var(--display);color:var(--accent)}
+.financial-dashboard__note{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin:.7rem 0 0;padding:0;list-style:none;font-size:.78rem;color:var(--muted)}
+.financial-dashboard__note :target{background:var(--accent);color:var(--paper);box-shadow:0 0 0 .3em var(--accent)}
+
+/* budget, actual, variance */
+.financial-dashboard__table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+.financial-dashboard__table :is(th,td){padding:.45em .55em;font-weight:inherit}
+.financial-dashboard__table tr>:first-child{text-align:left;padding-left:0}
+.financial-dashboard__table tr{border-bottom:1px solid var(--rule)}
+.financial-dashboard__table thead{color:var(--muted);font-size:.8rem}
+.financial-dashboard__table a{color:var(--muted);font-size:.78rem;text-underline-offset:.2em}
+.financial-dashboard__table tr[data-trend] td:nth-last-child(-n+2){background:var(--tint);color:var(--tone);font-weight:600}
+.financial-dashboard__total{font-weight:700;border-top:1px solid var(--ink)}
+.financial-dashboard__table .financial-dashboard__total--net{border-block:1px solid var(--accent);border-bottom:4px double var(--accent);color:var(--accent)}
+@container (max-width:36rem){
+  .financial-dashboard__table,.financial-dashboard__table :is(thead,tbody){display:block}
+  .financial-dashboard__table tr{display:grid;grid-template-columns:1fr 1fr 1fr 3.9em;padding:.35em 0;font-size:.8125rem}
+  .financial-dashboard__table :is(th,td){padding:.1em .3em}
+  .financial-dashboard__table tr>:first-child{grid-column:span 3}
+}
+
+/* cash waterfall: each step runs --from one balance --to the next */
+.financial-dashboard__flow{flex:1;min-height:15rem;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:1.3rem 0 1.9rem;padding:0;list-style:none;font-size:.78rem;white-space:nowrap;border-bottom:1px solid var(--ink)}
+.financial-dashboard__flow li{--lo:min(var(--from),var(--to));--hi:max(var(--from),var(--to));position:relative}
+.financial-dashboard__flow :is(i,b,span),.financial-dashboard__flow li::after{position:absolute}
+.financial-dashboard__flow i{inset-inline:17%;bottom:calc(var(--lo)/var(--peak)*100%);height:calc((var(--hi) - var(--lo))/var(--peak)*100%);background:var(--tone,var(--accent))}
+.financial-dashboard__flow li:not(:last-child)::after{content:"";left:83%;width:34%;bottom:calc(var(--to)/var(--peak)*100%);border-top:1px solid var(--muted)}
+.financial-dashboard__flow :is(b,span){left:50%;transform:translateX(-50%)}
+.financial-dashboard__flow span{top:calc(100% + .45em);color:var(--muted)}
+.financial-dashboard__flow b{bottom:calc(var(--hi)/var(--peak)*100% + 3px);font-weight:600;color:var(--tone,inherit)}
+.financial-dashboard__flow [data-trend=loss] b{bottom:auto;top:calc(100% - var(--lo)/var(--peak)*100% + 3px)}
+@container (max-width:26rem){ /* narrow: the same steps, turned on their side */
+  .financial-dashboard__flow{display:block;min-height:0;margin:.3rem 0 0;font-size:.8125rem;border:0}
+  .financial-dashboard__flow li{--x:calc((100% - 11.6em)/var(--peak));height:2.3em;line-height:2.3em}
+  .financial-dashboard__flow i{inset:.4em auto .4em calc(4.6em + var(--x)*var(--lo));width:calc(var(--x)*(var(--hi) - var(--lo)));height:auto}
+  .financial-dashboard__flow li:not(:last-child)::after{left:calc(4.6em + var(--x)*var(--to));top:1.9em;bottom:auto;width:0;height:.8em;border:0;border-left:1px solid var(--muted)}
+  .financial-dashboard__flow span{left:0;top:0;transform:none}
+  .financial-dashboard__flow b,.financial-dashboard__flow [data-trend=loss] b{inset:0 0 auto auto;transform:none}
+}
+
+/* export */
+.financial-dashboard__button{padding:.5em 1em;border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:var(--paper);font:600 .8125rem/1.3 inherit;font-family:inherit;cursor:pointer}
+.financial-dashboard__button:hover{background:var(--paper);color:var(--accent)}
+.financial-dashboard :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.financial-dashboard__export{box-sizing:border-box;width:min(35rem,calc(100vw - 2rem));margin:auto;padding:1.4rem;border:1px solid var(--accent);background:var(--paper);color:var(--ink)}
+.financial-dashboard__export::backdrop{background:#2e1f1b80}
+.financial-dashboard__export pre{margin:.8rem 0 1rem;padding:.9rem;background:#fffaf0;font:.75rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;-webkit-user-select:all;user-select:all}
+</style>
+<style id="scene">
+body{margin:0;background:#f9f2e2;color:#2e1f1b}
+.page{max-width:82rem;margin:auto}
+.valance{position:relative;z-index:1;height:25px;background:linear-gradient(#54121f,#54121f) 0 0/100% 5px no-repeat,radial-gradient(circle at 50% 0,#6d1a2d 0 18.5px,#f9f2e2 19px 20px,#c8923a 20.5px 22px,transparent 22.6px) 50% 0/40px 25px repeat-x}
+.masthead{display:flex;justify-content:space-between;gap:1rem;padding:0 clamp(1rem,3.2vw,2.5rem);font:.95rem/1.4 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+.masthead h1{margin:.6rem 0 .1rem;font:600 clamp(1.6rem,3.4vw,2.5rem)/1.1 "Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",serif;color:#6d1a2d;letter-spacing:-.01em}
+.masthead p{margin:0 0 .8rem;color:#6f5c4b}
+.puppet{flex:none;width:100px;height:97px;margin-top:-12px;transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){
+  .puppet{animation:sway 7s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+}
+</style>
+</head>
+<body>
+<div class="valance"></div>
+<div class="page">
+<header class="masthead">
+  <div><h1>The Crooked Thimble</h1><p>Puppet theatre accounts, 1 September 2025 to 30 June 2026</p></div>
+  <svg class="puppet" viewBox="0 0 120 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M60 0V18M28 0V52M92 0V44" stroke="#8a7560"/>
+    <path d="M53 84L49 97L54 109H47M67 84L73 96L68 109H75" stroke="#2e1f1b" stroke-width="4.5"/>
+    <path d="M54 60L39 64L28 52M66 60L81 60L92 44" stroke="#6d1a2d" stroke-width="5.5"/>
+    <path d="M60 52L43 84Q60 92 77 84Z" fill="#c8923a"/>
+    <path d="M60 60l4 6-4 6-4-6zM60 74l4 6-4 6-4-6z" fill="#6d1a2d"/>
+    <circle cx="60" cy="43" r="11" fill="#ecc39a"/>
+    <path d="M56 43v.1M64 43v.1" stroke="#2e1f1b" stroke-width="2.4"/><path d="M57 48q3 2.5 6 0" stroke="#6d1a2d" stroke-width="1.4"/>
+    <path d="M60 15L46 39Q60 32 74 39Z" fill="#6d1a2d"/>
+  </svg>
+</header>
+<main>
+<!-- use:start -->
+<div class="financial-dashboard">
+  <dl class="financial-dashboard__figures">
+    <div><dt>Net result</dt><dd>£39,835.60</dd><dd data-trend="gain">+£7,835.60 (+24.5%) against budget</dd></div>
+    <div><dt>Total income</dt><dd>£282,580.50</dd><dd data-trend="gain">+£10,080.50 (+3.7%)</dd></div>
+    <div><dt>Total costs</dt><dd>−£242,744.90</dd><dd data-trend="loss">−£2,244.90 (−0.9%)</dd></div>
+    <div><dt>Cash at bank</dt><dd>£54,455.85</dd><dd data-trend="gain">+£39,835.60 in season</dd></div>
+  </dl>
+
+  <section class="financial-dashboard__books">
+    <div class="financial-dashboard__bar">
+      <h2>Budget and actual</h2>
+      <button class="financial-dashboard__button" type="button" popovertarget="fd-export">Export for audit</button>
+    </div>
+    <table class="financial-dashboard__table">
+      <thead><tr><th scope="col">Account</th><th scope="col">Folio</th><th scope="col">Budget</th><th scope="col">Actual</th><th scope="col">Variance</th><th scope="col">%</th></tr></thead>
+      <tbody>
+        <tr data-trend="gain"><th scope="row">Ticket revenue</th><td><a href="#fd-bx">BX 12</a></td><td>£184,000.00</td><td>£197,462.50</td><td>+£13,462.50</td><td>+7.3%</td></tr>
+        <tr data-trend="loss"><th scope="row">School workshops</th><td><a href="#fd-bx">BX 94</a></td><td>£36,500.00</td><td>£33,118.00</td><td>−£3,382.00</td><td>−9.3%</td></tr>
+        <tr><th scope="row">Grants and gifts</th><td><a href="#fd-gr">GR 02</a></td><td>£52,000.00</td><td>£52,000.00</td><td>£0.00</td><td>0.0%</td></tr>
+        <tr class="financial-dashboard__total" data-trend="gain"><th scope="row">Total income</th><td></td><td>£272,500.00</td><td>£282,580.50</td><td>+£10,080.50</td><td>+3.7%</td></tr>
+        <tr data-trend="loss"><th scope="row">Puppeteers and crew</th><td><a href="#fd-py">PY 31</a></td><td>−£118,000.00</td><td>−£121,640.75</td><td>−£3,640.75</td><td>−3.1%</td></tr>
+        <tr data-trend="gain"><th scope="row">Puppets and materials</th><td><a href="#fd-in">IN 18</a></td><td>−£41,200.00</td><td>−£37,905.20</td><td>+£3,294.80</td><td>+8.0%</td></tr>
+        <tr data-trend="loss"><th scope="row">Hall and heating</th><td><a href="#fd-in">IN 27</a></td><td>−£63,000.00</td><td>−£66,284.30</td><td>−£3,284.30</td><td>−5.2%</td></tr>
+        <tr data-trend="gain"><th scope="row">Posters and print</th><td><a href="#fd-in">IN 33</a></td><td>−£18,300.00</td><td>−£16,914.65</td><td>+£1,385.35</td><td>+7.6%</td></tr>
+        <tr class="financial-dashboard__total" data-trend="loss"><th scope="row">Total costs</th><td></td><td>−£240,500.00</td><td>−£242,744.90</td><td>−£2,244.90</td><td>−0.9%</td></tr>
+        <tr class="financial-dashboard__total financial-dashboard__total--net" data-trend="gain"><th scope="row">Net result</th><td></td><td>£32,000.00</td><td>£39,835.60</td><td>+£7,835.60</td><td>+24.5%</td></tr>
+      </tbody>
+    </table>
+    <ul class="financial-dashboard__note">
+      <li id="fd-bx"><b>BX</b> Box office ledger</li><li id="fd-gr"><b>GR</b> Grant letters</li><li id="fd-py"><b>PY</b> Payroll</li><li id="fd-in"><b>IN</b> Supplier invoices</li>
+    </ul>
+  </section>
+
+  <section class="financial-dashboard__cash">
+    <div class="financial-dashboard__bar"><h2>Cash flow</h2></div>
+    <ol class="financial-dashboard__flow">
+      <li style="--from:0;--to:14.62"><span>Opening</span><i></i><b>£14,620.25</b></li>
+      <li style="--from:14.62;--to:5.71" data-trend="loss"><span>Sep–Oct</span><i></i><b>−£8,914.30</b></li>
+      <li style="--from:5.71;--to:46.98" data-trend="gain"><span>Nov–Dec</span><i></i><b>+£41,276.85</b></li>
+      <li style="--from:46.98;--to:34.5" data-trend="loss"><span>Jan–Feb</span><i></i><b>−£12,480.15</b></li>
+      <li style="--from:34.5;--to:59.01" data-trend="gain"><span>Mar–Apr</span><i></i><b>+£24,510.20</b></li>
+      <li style="--from:59.01;--to:54.46" data-trend="loss"><span>May–Jun</span><i></i><b>−£4,557.00</b></li>
+      <li style="--from:0;--to:54.46"><span>Closing</span><i></i><b>£54,455.85</b></li>
+    </ol>
+    <p class="financial-dashboard__note">Closing balance agrees to bank statement 41, 30 June 2026</p>
+  </section>
+
+  <div class="financial-dashboard__export" id="fd-export" popover>
+    <h2>Ledger extract</h2>
+    <pre tabindex="0">account,folio,budget,actual,variance
+Ticket revenue,BX 12,184000.00,197462.50,13462.50
+School workshops,BX 94,36500.00,33118.00,-3382.00
+Grants and gifts,GR 02,52000.00,52000.00,0.00
+Puppeteers and crew,PY 31,-118000.00,-121640.75,-3640.75
+Puppets and materials,IN 18,-41200.00,-37905.20,3294.80
+Hall and heating,IN 27,-63000.00,-66284.30,-3284.30
+Posters and print,IN 33,-18300.00,-16914.65,1385.35
+Net result,,32000.00,39835.60,7835.60</pre>
+    <div class="financial-dashboard__bar">Click the lines to select them all, then copy.
+      <button class="financial-dashboard__button" type="button" popovertarget="fd-export" popovertargetaction="hide">Close</button></div>
+  </div>
+</div>
+<!-- use:end -->
+</main>
+</div>
+</body>
+</html>
