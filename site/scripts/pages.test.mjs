@@ -23,6 +23,25 @@ test("no page is wider than its window, and the page policy stops nothing", asyn
     assert.equal(await wide(p), 0, `${path} at ${width}`); assert.deepEqual(errors.filter((e) => !(path === "/404" && e.includes("404"))), [], `${path} at ${width}`); await close();
   }
 });
+test("the bar above keeps all it holds inside the window, whatever its width, also beside a scrollbar", async () => {
+  for (const path of ["/", "/zh/", "/methods/"]) {
+    const { p, close } = await open(path, { reducedMotion: "reduce" });
+    for (const width of [320, 390, 600, 601, 900, 1024, 1100, 1101, 1110, 1120, 1133, 1150, 1180, 1181, 1200, 1280]) for (const taken of width > 1000 ? [0, 17] : [0]) {
+      await p.setViewportSize({ width, height: 800 });
+      const faults = await p.evaluate((taken) => {
+        document.documentElement.style.paddingRight = `${taken}px`; // what a scrollbar takes on Windows; @media does not know of it
+        const parts = [".bar__home", ".bar__nav", ".bar__find", ".bar__more"].map((x) => [x, document.querySelector(x), document.querySelector(x).getBoundingClientRect()]);
+        return parts.flatMap(([x, el, r], i) => [
+          !r.width || !r.height || r.left < -0.5 || r.right > innerWidth - taken + 0.5 ? `${x} stands from ${r.left} to ${r.right}` : [],
+          r.height > 50 ? `${x} runs over two lines` : [],
+          el.scrollWidth > el.clientWidth && !(x === ".bar__nav" && innerWidth <= 1100) ? `${x} is cut off` : [],
+          parts.slice(i + 1).filter(([, , q]) => r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom).map(([y]) => `${x} lies over ${y}`)].flat());
+      }, taken);
+      assert.deepEqual(faults, [], `${path} at ${width}, ${taken} of it taken`);
+    }
+    await close();
+  }
+});
 test("the opening: a chosen word puts its look on, and the turning stops until asked for", async () => {
   const { p, errors, close } = await open("/"), look = () => p.getAttribute("[data-world]", "data-look"), going = () => p.evaluate(() => document.querySelector("[data-hero]").classList.contains("is-going"));
   assert.equal(await going(), true); assert.equal(await p.getAttribute("html", "data-over"), "dark");
@@ -36,7 +55,7 @@ test("the opening: a chosen word puts its look on, and the turning stops until a
   const clock = () => p.evaluate(() => { const a = document.getAnimations().find((x) => x.animationName === "rail-go"); return [a.playState, a.effect.getTiming().duration]; });
   await p.waitForSelector(".is-leaving", { state: "detached" }); await p.mouse.move(5, 300); assert.deepEqual(await clock(), ["running", 7000]);
   await p.hover("[data-world] [data-play]"); assert.deepEqual(await clock(), ["paused", 7000]);
-  await p.evaluate(() => scrollTo({ top: 1400, behavior: "instant" })); await p.waitForFunction(() => !document.documentElement.dataset.over);
+  await p.evaluate(() => scrollTo({ top: 1400, behavior: "instant" })); await p.waitForFunction(() => !document.documentElement.dataset.over); assert.equal(await p.isVisible(".bar__find"), true);
   assert.deepEqual(errors, []); await close();
   const calm = await open("/", { reducedMotion: "reduce" }); assert.equal(await calm.p.evaluate(() => document.querySelector("[data-hero]").classList.contains("is-going")), false);
   assert.equal(await calm.p.isVisible("[data-stop]"), false); await calm.p.click("button[data-look=art-deco]"); assert.equal(await calm.p.locator(".is-leaving").count(), 0); await calm.close();

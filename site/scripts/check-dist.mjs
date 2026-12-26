@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { ALWAYS, EVENTS } from "../src/lib/said.ts";
+import { build, search } from "../src/lib/search.ts";
 import { foreign } from "./language.mjs";
 
 const dist = "dist", faults = [], say = (f, w) => faults.push(`${f}: ${w}`);
@@ -34,6 +35,20 @@ for (const f of pages) {
     if (hash) { const target = [to, to.replace(/\/$/, "") + "/index.html"].map((x) => dist + x).find((x) => existsSync(x) && statSync(x).isFile()); if (!idsOf(target).has(hash)) say(f, `no such place on the page: ${url}`); }
   }
   for (const [, slug] of markup.matchAll(/\sdata-demo="([^"]+)"/g)) if (!have.has(`/demo/${slug}.html`)) say(f, `no demo ${slug}`);
+}
+// the README in each language: it leads to pages of the site in that language and to files that are here, and one finds what it says one finds
+const ix = build(JSON.parse(readFileSync("dist/words.json", "utf8")));
+for (const [f, chinese, beside] of [["README.md", false, ["[中文](README.zh.md)", "[CONTRIBUTING.en.md](CONTRIBUTING.en.md)"]], ["README.zh.md", true, ["[English](README.md)", "[CONTRIBUTING.md](CONTRIBUTING.md)"]]]) {
+  const text = readFileSync(`../${f}`, "utf8"), links = [...text.matchAll(/\]\(([^)\s]+)\)|\s(?:href|src|srcset)="([^"]+)"/g)].map((m) => m[1] ?? m[2]);
+  for (const url of links) {
+    const to = new URL(url, "file:///"), ours = to.host === "motjuste.ethanhbzhou.com";
+    if (!["https:", "file:"].includes(to.protocol) || (ours ? !there(to.pathname) : to.protocol === "file:" && !existsSync(`..${to.pathname}`))) say(f, `leads nowhere: ${url}`);
+    if (ours && /^\/zh(\/|$)/.test(to.pathname) !== chinese) say(f, `a page in the other language: ${url}`);
+  }
+  for (const link of beside) if (!text.includes(link)) say(f, `without ${link}`);
+  const finds = [...text.matchAll(/^\| ([^|`]+) \| \[([^\]]+)\]\(https:\/\/[^/]+(?:\/zh)?\/terms\/([^/]+)\/\)\s*\|\s*$/gm)];
+  if (finds.length !== 4) say(f, `${finds.length} examples of what one finds, not 4`);
+  for (const [, query, name, slug] of finds) { const [first] = search(ix, query, 14); if (first?.s !== slug || name !== (chinese ? first.z : first.e)) say(f, `“${query}” finds ${first?.s} first, not ${name}`); }
 }
 const long = readdirSync("../terms/zh").filter((f) => f.endsWith(".md")).length;
 let shown = 0;

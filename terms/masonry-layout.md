@@ -49,6 +49,9 @@ snippets:
   - text: 'Use a masonry layout: equal-width columns where each card keeps its natural height and packs directly under the card above, with no aligned rows.'
     lang: en
     model: '*'
+  - text: 用瀑布流（masonry）布局：所有列等宽，每张卡片保持自己内容的高度，紧接在同列上一张的下面，不留横向对齐的行，整体底边参差不齐。
+    lang: zh
+    model: '*'
 relations:
   related:
     - bento-grid
